@@ -14,6 +14,7 @@
 		Map as MapIcon,
 		Menu,
 		MessageSquareText,
+		Scale,
 		Search,
 		Shield,
 		Users,
@@ -46,6 +47,7 @@
 		{ path: '/regions', labelKey: 'nav.regions', icon: Globe },
 		{ path: '/relationships', labelKey: 'nav.relationships', icon: HeartHandshake },
 		{ path: '/database', labelKey: 'nav.database', icon: Database },
+		{ path: '/mechanics', labelKey: 'nav.mechanics', icon: Scale },
 		{ path: '/dialogues', labelKey: 'nav.dialogues', icon: MessageSquareText },
 		{ path: '/animations', labelKey: 'nav.animations', icon: Film },
 		{ path: '/secrets', labelKey: 'nav.secrets', icon: KeyRound },
@@ -154,7 +156,7 @@
 				</div>
 			</div>
 
-			<!-- Desktop Navigation Tabs Row (11 Routes) -->
+			<!-- Desktop Navigation Tabs Row (12 Routes) -->
 			<nav
 				aria-label="Primary Navigation"
 				class="hidden flex-wrap items-center gap-1 border-t border-[#8f7a3e]/45 py-1.5 xl:flex"
@@ -165,7 +167,7 @@
 					<a
 						href={routeHref(item.path)}
 						aria-current={active ? 'page' : undefined}
-						class="inline-flex shrink-0 items-center gap-1 rounded-md border px-2 py-1 text-[11.5px] font-semibold whitespace-nowrap transition {active
+						class="inline-flex shrink-0 items-center gap-1 rounded-md border px-1.5 py-1 text-[11px] font-semibold whitespace-nowrap transition {active
 							? 'border-[#2c2010] bg-[#c89a3c] font-bold text-[#2b1e10] shadow-xs'
 							: 'border-transparent text-[#4b3822] hover:border-[#8f7a3e]/60 hover:bg-[#f6efd9]/80 hover:text-[#2b1e10]'}"
 					>

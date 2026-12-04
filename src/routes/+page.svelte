@@ -12,6 +12,7 @@
 		KeyRound,
 		Map as MapIcon,
 		MessageSquareText,
+		Scale,
 		ShieldAlert,
 		Sparkles,
 		Swords,
@@ -342,6 +343,17 @@
 				en: 'Weapons & items with artwork & icon sheet, 152 classes & caps, 32 skills with formulas & learner reverse-index, 27 terrains, 85 shops.',
 				ja: '武器・道具232種、クラス152種、スキル32種（習得者逆引き）、地形27種、ショップ85件の総合データ辞典。',
 				vi: 'Kho dữ liệu 232 vũ khí/vật phẩm, 152 lớp nhân vật, 32 kỹ năng, 27 địa hình và 85 cửa hàng.'
+			}
+		},
+		{
+			href: '/mechanics',
+			icon: Scale,
+			title: () => t('nav.mechanics'),
+			badge: 'Formulas & Calc',
+			desc: {
+				en: 'ROM-verified unit stats, critical hit & combat formulas, interactive combat calculator, skill proc rates, and Awareness notes.',
+				ja: 'ROM検証済みの能力値・必殺計算式、戦闘シミュレータ、スキル発動率、見切りや特殊キャラ仕様の解説。',
+				vi: 'Giải thích chỉ số, công thức chiến đấu & chí mạng, máy tính mô phỏng trận đấu và lưu ý nhân vật đặc biệt.'
 			}
 		},
 		{

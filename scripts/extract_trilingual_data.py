@@ -33,6 +33,7 @@ from typing import Any
 from PIL import Image
 
 from character_lore_data import attach_character_lore
+from mechanics_data import build_mechanics_data
 
 
 # ---------------------------------------------------------------------------
@@ -4680,6 +4681,10 @@ def main():
                 })
         sh_ent["maps"] = refs
     (out_data / "shops.json").write_text(json.dumps(shops_clean, ensure_ascii=False, indent=2), "utf-8")
+
+    # 6b. ROM-Verified Game Mechanics & Calculator Parameters -> static/data/mechanics.json
+    mechanics = build_mechanics_data(characters, items, skills, terrains)
+    (out_data / "mechanics.json").write_text(json.dumps(mechanics, ensure_ascii=False, indent=2), "utf-8")
 
     # -----------------------------------------------------------------------
     # 7. Animations Manifest (strictly >=90 frames for BUxxx!) & Unused Report

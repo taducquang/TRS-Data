@@ -148,6 +148,14 @@
 			href: '/database'
 		},
 		{
+			id: 'route-mechanics',
+			group: t('cmd.routes'),
+			label: t('nav.mechanics'),
+			sublabel: '/mechanics',
+			searchText: `${t('nav.mechanics')} mechanics stats crit critical formula calculator awareness skills`,
+			href: '/mechanics'
+		},
+		{
 			id: 'route-dialogues',
 			group: t('cmd.routes'),
 			label: t('nav.dialogues'),

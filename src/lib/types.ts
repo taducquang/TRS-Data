@@ -650,3 +650,61 @@ export interface UnusedReportData {
 	summary?: Record<string, unknown>;
 	[key: string]: unknown;
 }
+
+export interface MechanicsStat {
+	key: string;
+	label: LocalizedText;
+	cap: LocalizedText;
+	summary: LocalizedText;
+	details: LocalizedText;
+}
+
+export interface MechanicsFormula {
+	id: string;
+	category: 'offense' | 'accuracy' | 'crit' | 'speed' | 'progression';
+	title: LocalizedText;
+	equation: LocalizedText;
+	explanation: LocalizedText;
+	notes?: LocalizedText | null;
+}
+
+export interface MechanicsCalculatorParams {
+	sklHitMult: number;
+	asAvoidMult: number;
+	lukAvoidMult: number;
+	sklCritDiv: number;
+	lukCritEvaMult: number;
+	doubleAttackDiff: number;
+	critDamageMode: string;
+	charismaBonus: number;
+	starKillThreshold: number;
+	starCritPerKill: number;
+	starCritMax: number;
+}
+
+export interface MechanicsSkillGroup {
+	id: string;
+	title: LocalizedText;
+	summary: LocalizedText;
+	skillIds: number[];
+	statEffects: LocalizedText;
+}
+
+export interface MechanicsSpecialNote {
+	id: string;
+	badge: LocalizedText;
+	title: LocalizedText;
+	summary: LocalizedText;
+	details: LocalizedText;
+	charIds: number[];
+	skillIds: number[];
+	itemIds: number[];
+}
+
+export interface MechanicsData {
+	stats: MechanicsStat[];
+	formulas: MechanicsFormula[];
+	calculatorParams: MechanicsCalculatorParams;
+	skillGroups: MechanicsSkillGroup[];
+	specialNotes: MechanicsSpecialNote[];
+}

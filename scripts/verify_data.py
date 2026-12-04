@@ -716,6 +716,83 @@ def main() -> int:
     if missing_unused_imgs:
         errors.append(f"unused.json: missing imageRelPath files on disk: {missing_unused_imgs[:10]}")
 
+    # 10b. Mechanics & Calculator Parameters (static/data/mechanics.json)
+    mech_path = data_dir / "mechanics.json"
+    mech_stats = mech_formulas = mech_groups = mech_notes = 0
+    if not mech_path.exists():
+        errors.append("mechanics.json: missing static/data/mechanics.json")
+    else:
+        mech = json.loads(mech_path.read_text("utf-8"))
+        m_stats = mech.get("stats") or []
+        m_formulas = mech.get("formulas") or []
+        m_calc = mech.get("calculatorParams") or {}
+        m_groups = mech.get("skillGroups") or []
+        m_notes = mech.get("specialNotes") or []
+        mech_stats = len(m_stats)
+        mech_formulas = len(m_formulas)
+        mech_groups = len(m_groups)
+        mech_notes = len(m_notes)
+        expected_stat_keys = {"hp", "str", "mag", "skl", "agi", "luk", "def", "wlv", "mov"}
+        got_stat_keys = {s.get("key") for s in m_stats}
+        if len(m_stats) != 9 or got_stat_keys != expected_stat_keys:
+            errors.append(f"mechanics.json: expected 9 stats {sorted(expected_stat_keys)}, got {got_stat_keys}")
+        for st_m in m_stats:
+            assert_trilingual_field(st_m.get("label"), f"mechanics.stat.{st_m.get('key')}.label", errors)
+            assert_trilingual_field(st_m.get("cap"), f"mechanics.stat.{st_m.get('key')}.cap", errors)
+            assert_trilingual_field(st_m.get("summary"), f"mechanics.stat.{st_m.get('key')}.summary", errors)
+            assert_trilingual_field(st_m.get("details"), f"mechanics.stat.{st_m.get('key')}.details", errors)
+        if len(m_formulas) < 8:
+            errors.append(f"mechanics.json: expected >=8 formulas, got {len(m_formulas)}")
+        valid_fcats = {"offense", "accuracy", "crit", "speed", "progression"}
+        for fm_m in m_formulas:
+            fid_m = fm_m.get("id", "?")
+            if fm_m.get("category") not in valid_fcats:
+                errors.append(f"mechanics.json: formula.{fid_m} invalid category {fm_m.get('category')!r}")
+            assert_trilingual_field(fm_m.get("title"), f"mechanics.formula.{fid_m}.title", errors)
+            assert_trilingual_field(fm_m.get("equation"), f"mechanics.formula.{fid_m}.equation", errors)
+            assert_trilingual_field(fm_m.get("explanation"), f"mechanics.formula.{fid_m}.explanation", errors)
+            if fm_m.get("notes") is not None:
+                assert_trilingual_field(fm_m.get("notes"), f"mechanics.formula.{fid_m}.notes", errors)
+        req_calc_num = ("sklHitMult", "asAvoidMult", "lukAvoidMult", "sklCritDiv", "lukCritEvaMult", "doubleAttackDiff", "charismaBonus", "starKillThreshold", "starCritPerKill", "starCritMax")
+        for ck in req_calc_num:
+            if not isinstance(m_calc.get(ck), (int, float)):
+                errors.append(f"mechanics.json: calculatorParams.{ck} missing/non-numeric ({m_calc.get(ck)!r})")
+        if m_calc.get("critDamageMode") != "2x_attack":
+            errors.append(f"mechanics.json: expected calculatorParams.critDamageMode='2x_attack', got {m_calc.get('critDamageMode')!r}")
+        if len(m_groups) < 4:
+            errors.append(f"mechanics.json: expected >=4 skillGroups, got {len(m_groups)}")
+        skill_id_set = {sk["id"] for sk in skills}
+        for sg in m_groups:
+            gid = sg.get("id", "?")
+            assert_trilingual_field(sg.get("title"), f"mechanics.skillGroup.{gid}.title", errors)
+            assert_trilingual_field(sg.get("summary"), f"mechanics.skillGroup.{gid}.summary", errors)
+            assert_trilingual_field(sg.get("statEffects"), f"mechanics.skillGroup.{gid}.statEffects", errors)
+            if not sg.get("skillIds"):
+                errors.append(f"mechanics.json: skillGroup.{gid} empty skillIds")
+            for sid in sg.get("skillIds") or []:
+                if sid not in skill_id_set:
+                    errors.append(f"mechanics.json: skillGroup.{gid} unknown skillId {sid}")
+        if len(m_notes) < 7:
+            errors.append(f"mechanics.json: expected >=7 specialNotes, got {len(m_notes)}")
+        for sn in m_notes:
+            nid = sn.get("id", "?")
+            assert_trilingual_field(sn.get("badge"), f"mechanics.specialNote.{nid}.badge", errors)
+            assert_trilingual_field(sn.get("title"), f"mechanics.specialNote.{nid}.title", errors)
+            assert_trilingual_field(sn.get("summary"), f"mechanics.specialNote.{nid}.summary", errors)
+            assert_trilingual_field(sn.get("details"), f"mechanics.specialNote.{nid}.details", errors)
+            for cid in sn.get("charIds") or []:
+                if cid not in char_by_id:
+                    errors.append(f"mechanics.json: specialNote.{nid} unknown charId {cid}")
+            for sid in sn.get("skillIds") or []:
+                if sid not in skill_id_set:
+                    errors.append(f"mechanics.json: specialNote.{nid} unknown skillId {sid}")
+            for iid in sn.get("itemIds") or []:
+                if iid not in item_ids_set:
+                    errors.append(f"mechanics.json: specialNote.{nid} unknown itemId {iid}")
+        mech_raw = mech_path.read_text("utf-8")
+        if re.search(r"SLPS_031\.77|0x[0-9A-Fa-f]{4,}|TRS-Remake|MasterCatalog\.cs|CombatResolver\.cs", mech_raw):
+            errors.append("mechanics.json: contains developer/ROM jargon")
+
     # 11. Size budgets (<250 MB total static/, <25 MB max single file)
     total_bytes = 0
     max_file = ("", 0)
@@ -762,6 +839,7 @@ def main() -> int:
     print(f"Relations  : {rel.get('recordCount')} records, {rel.get('edgeCount')} directional edges")
     print(f"Animations : {len(battle)} battle (min frameCount={min((b['frameCount'] for b in battle), default=0)}), {len(anims.get('units', []))} units, {len(anims.get('portraits', []))} portraits, {len(anims.get('battleBackgrounds', []))} BGs")
     print(f"Maps       : {len(maps_idx)}")
+    print(f"Mechanics  : {mech_stats} stats, {mech_formulas} formulas, {mech_groups} skillGroups, {mech_notes} specialNotes")
     print(f"Unused     : {len(unused_items)} items, {len(unused_json.get('idGaps', []))} ID gaps (Portraits={unused_json.get('categoryCounts', {}).get('Portraits', 0)})")
     print(f"Static Size: {total_mb:.2f} MB total, max file {max_file[0]} ({max_mb:.2f} MB)")
     print(f"Hygiene    : {'PASS (0 local paths)' if not hygiene_hits else f'FAIL ({len(hygiene_hits)} hits)'}")
