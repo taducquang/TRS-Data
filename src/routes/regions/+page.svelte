@@ -12,26 +12,11 @@
 		MapPin,
 		Shield
 	} from 'lucide-svelte';
-	import DataTable from '$lib/components/DataTable.svelte';
 	import { loc, t } from '$lib/stores/i18n.svelte';
 	import { assetUrl, fetchData } from '$lib/utils/assets';
-	import type { DataTableColumn, FactionEntry, RegionsData } from '$lib/types';
-
-	interface TeamRecord {
-		index: number;
-		teamId: number;
-		gold: number;
-		flags: number;
-		udataFileName: string;
-	}
-
-	interface TeamsJson {
-		recordCount: number;
-		teams: TeamRecord[];
-	}
+	import type { FactionEntry, RegionsData } from '$lib/types';
 
 	let regionsData = $state<RegionsData | null>(null);
-	let teamsData = $state<TeamsJson | null>(null);
 	let loading = $state(true);
 	let errorMsg = $state('');
 
@@ -40,16 +25,11 @@
 	let showAllOverlays = $state(false);
 	let showPins = $state(true);
 	let showCloseupInInspector = $state(false);
-	let teamSearch = $state('');
 
 	onMount(async () => {
 		try {
-			const [reg, tm] = await Promise.all([
-				fetchData<RegionsData>('regions.json'),
-				fetchData<TeamsJson>('teams.json')
-			]);
+			const reg = await fetchData<RegionsData>('regions.json');
 			regionsData = reg;
-			teamsData = tm;
 			if (reg.regions.length > 0) {
 				selectedRegionId = reg.regions[0].id;
 			}
@@ -75,14 +55,6 @@
 	function resolveFaction(factionId: string): FactionEntry | null {
 		return factionMap.get(factionId) ?? null;
 	}
-
-	let teamColumns = $derived<DataTableColumn<TeamRecord>[]>([
-		{ key: 'index', label: '#', sortValue: (r) => r.index },
-		{ key: 'teamId', label: 'Team / Ch ID', sortValue: (r) => r.teamId },
-		{ key: 'udataFileName', label: 'UDATA File', sortValue: (r) => r.udataFileName },
-		{ key: 'gold', label: 'Gold', align: 'right', sortValue: (r) => r.gold },
-		{ key: 'flags', label: 'Flags', align: 'right', sortValue: (r) => r.flags }
-	]);
 </script>
 
 <svelte:head>
@@ -109,9 +81,9 @@
 			</h1>
 			<p class="max-w-3xl text-sm text-trs-muted">
 				{loc({
-					en: 'Interactive PS1 continent map with toggleable GM*.webp region overlays, clickable campaign realm pins, and ROM TEAMDT.DAT faction registry.',
-					ja: 'リーベリア大陸全図にGM*.webp地域オーバーレイと各王国・勢力解説、ROMのTEAMDT.DAT（78部隊）を収録。',
-					vi: 'Bản đồ lục địa Lieberia với lớp phủ vùng GM*.webp bật/tắt được, điểm mốc chiến dịch và bảng 78 đội quân TEAMDT.DAT.'
+					en: 'Interactive continent map with toggleable region highlights, clickable realm pins, and kingdoms & factions lore.',
+					ja: 'リーベリア大陸全図に各地域のハイライト表示、クリック可能な領地ピン、王国・勢力解説を収録。',
+					vi: 'Bản đồ lục địa Lieberia với lớp phủ vùng bật/tắt được, điểm mốc các vương quốc và thông tin phe phái.'
 				})}
 			</p>
 		</div>
@@ -143,7 +115,7 @@
 			>
 				<Globe class="size-3.5" aria-hidden="true" />
 				<span>
-					{loc({ en: 'All GM* Overlays', ja: '全地域オーバーレイ', vi: 'Tất cả lớp GM*' })}
+					{loc({ en: 'All Region Overlays', ja: '全地域ハイライト', vi: 'Tất cả lớp phủ vùng' })}
 				</span>
 			</button>
 			<button
@@ -178,14 +150,13 @@
 					<div class="flex items-center gap-2">
 						<Compass class="size-4 text-trs-gold-strong" aria-hidden="true" />
 						<span class="font-display text-sm font-bold text-trs-heading">
-							world_map.webp (960×720)
+							{loc({
+								en: 'Continent of Lieberia',
+								ja: 'リーベリア大陸',
+								vi: 'Lục địa Lieberia'
+							})}
 						</span>
 					</div>
-					{#if selectedRegion}
-						<span class="rounded-full bg-trs-gold-soft px-2.5 py-0.5 font-mono text-[11px] font-semibold text-trs-heading">
-							{selectedRegion.overlay.split('/').pop()}
-						</span>
-					{/if}
 				</div>
 
 				<div class="relative aspect-4/3 w-full overflow-hidden bg-[#dfd3ae]">
@@ -253,8 +224,8 @@
 									class="rounded border border-trs-border bg-trs-surface px-2 py-0.5 text-[11px] font-semibold text-trs-ink hover:border-trs-gold"
 								>
 									{showCloseupInInspector
-										? loc({ en: 'Hide GM* Map', ja: '地域図を隠す', vi: 'Ẩn ảnh vùng' })
-										: loc({ en: 'Show GM* Map', ja: '地域図を表示', vi: 'Xem ảnh vùng' })}
+										? loc({ en: 'Hide Region Closeup', ja: '地域図を隠す', vi: 'Ẩn cận cảnh vùng' })
+										: loc({ en: 'Show Region Closeup', ja: '地域図を表示', vi: 'Xem cận cảnh vùng' })}
 								</button>
 							</div>
 							<h2 class="mt-2 font-display text-xl font-bold text-trs-heading">
@@ -364,43 +335,5 @@
 				{/each}
 			</div>
 		</section>
-
-		<!-- ROM Team Registry (teams.json) -->
-		{#if teamsData}
-			<section class="space-y-3">
-				<DataTable
-					title={loc({
-						en: `ROM Team Table (TEAMDT.DAT — ${teamsData.recordCount} entries)`,
-						ja: `ROM部隊テーブル (TEAMDT.DAT — ${teamsData.recordCount}件)`,
-						vi: `Bảng Đội quân ROM (TEAMDT.DAT — ${teamsData.recordCount} mục)`
-					})}
-					subtitle={loc({
-						en: 'Authoritative SLPS_031.77 / TEAMDT.DAT chapter team IDs, starting gold, flags, and UDATA bindings.',
-						ja: 'SLPS_031.77 / TEAMDT.DAT の部隊ID・初期資金・フラグ・UDATAファイル対応表。',
-						vi: 'Bảng ánh xạ mã đội, ngân sách khởi đầu, cờ trạng thái và tệp UDATA từ TEAMDT.DAT.'
-					})}
-					rows={teamsData.teams}
-					columns={teamColumns}
-					bind:searchQuery={teamSearch}
-					pageSize={20}
-				>
-					{#snippet cell(row, col)}
-						{#if col.key === 'index'}
-							<span class="font-mono text-xs text-trs-muted">#{row.index}</span>
-						{:else if col.key === 'teamId'}
-							<span class="rounded bg-trs-gold-soft px-2 py-0.5 font-mono text-xs font-bold text-trs-heading">
-								{row.teamId}
-							</span>
-						{:else if col.key === 'udataFileName'}
-							<span class="font-mono text-xs font-semibold text-trs-ink">{row.udataFileName}</span>
-						{:else if col.key === 'gold'}
-							<span class="font-mono text-xs text-trs-ink">{row.gold.toLocaleString()} G</span>
-						{:else if col.key === 'flags'}
-							<span class="font-mono text-xs text-trs-muted">0x{row.flags.toString(16).toUpperCase()}</span>
-						{/if}
-					{/snippet}
-				</DataTable>
-			</section>
-		{/if}
 	{/if}
 </div>
