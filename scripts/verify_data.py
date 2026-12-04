@@ -452,6 +452,21 @@ def main() -> int:
         assert_trilingual_field(sl.get("caption"), f"walkthrough.endingSlides[{idx_s}].caption", errors)
         if "Ending Slide #" in (sl.get("caption") or {}).get("en", ""):
             errors.append(f"walkthrough.endingSlides[{idx_s}]: generic placeholder caption")
+    dt_list = wt.get("desertTreasures") or []
+    if len(dt_list) != 10:
+        errors.append(f"walkthrough.json: expected 10 desertTreasures on BM28, got {len(dt_list)}")
+    for idx_dt, dt in enumerate(dt_list):
+        if not isinstance(dt.get("x"), int) or not isinstance(dt.get("y"), int) or dt.get("itemId") not in item_ids_set:
+            errors.append(f"walkthrough.desertTreasures[{idx_dt}]: invalid coordinates or itemId {dt!r}")
+            break
+        assert_trilingual_field(dt.get("note"), f"walkthrough.desertTreasures[{idx_dt}].note", errors)
+    for pf_field in ("secretsHtml", "worldHtml", "splitsHtml", "overviewHtml"):
+        pf_val = wt.get(pf_field) or ""
+        if "`" in pf_val or (pf_field != "worldHtml" and "<code>" in pf_val):
+            errors.append(f"walkthrough.{pf_field}: contains raw backtick or <code> tag")
+        for bad_tok in ("slps_tables.json", "udataMapTable.secondary", "subId 1..17", "16 Narron", "(item 153)", "Holmes's Second World Map Key Nodes", "Holmes&rsquo;s Second World Map Key Nodes"):
+            if bad_tok in pf_val:
+                errors.append(f"walkthrough.{pf_field}: contains forbidden player-facing jargon/ID {bad_tok!r}")
 
     # 7. Dialogues >90% alignment (file-level & record-level for EN and VI)
     dlg_idx = json.loads((data_dir / "dialogues/index.json").read_text("utf-8"))
@@ -480,6 +495,16 @@ def main() -> int:
     for item in dlg_idx:
         assert_trilingual_field(item.get("title"), f"dialogues.{item.get('id')}.title", errors)
         fpath = data_dir / "dialogues/files" / f"{item['id']}.json"
+        if item["id"] in ("MB1_DMESPL", "MB1_DMESPLH", "MB1_DMESPLJ") and fpath.exists():
+            d_obj = json.loads(fpath.read_text("utf-8"))
+            for d_ent in d_obj.get("entries", []):
+                if d_ent.get("isMetadata"):
+                    continue
+                for tr_d in d_ent.get("turns") or []:
+                    sp_nm = (tr_d.get("speakerName") or {}).get("en", "")
+                    if not tr_d.get("speakerCharId") or sp_nm == "Narrator":
+                        errors.append(f"dialogues.{item['id']}: recordId={d_ent.get('recordId')} has speaker {sp_nm!r} (expected real character)")
+                        break
         if not fpath.exists():
             errors.append(f"dialogues: missing file {fpath}")
             continue

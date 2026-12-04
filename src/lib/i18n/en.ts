@@ -145,6 +145,16 @@ const en: Record<string, string> = {
 	'rel.type.comrade': 'Comrade',
 	'rel.type.rival': 'Rival',
 
+	'secrets.desertTitle': 'Map 25 (BM28) — Buried Desert Treasures',
+	'secrets.desertSubtitle': '10 hidden items buried across the Dakruon Dunes on Map 25 (BM28).',
+	'secrets.desertHoverHint': 'Hover or click any numbered pin or item card to locate its exact tile.',
+	'secrets.morseGuideTitle': 'Morse Tower (1F–6F) & World Map Skirmishes',
+	'secrets.morseGuideBody':
+		'Available along Holmes’s route, Morse Tower offers five repeatable monster floors (1F–5F) for safe EXP and weapon training, plus the sacred 6F Altar where the Star of Life revives fallen allies. Repeatable World Map skirmishes also unlock across Lieberia for extra gold, drops, and training.',
+	'secrets.skirmishGuideTitle': 'Repeatable World Map Skirmishes',
+	'secrets.skirmishGuideBody':
+		'Roaming monster and bandit encounters appear at marked World Map nodes between story chapters, allowing Holmes’s squad to grind levels, farm healing herbs/items, and raise weapon proficiency freely.',
+
 	'status.hp': 'HP',
 	'status.lv': 'Lv',
 	'status.mv': 'Mv',

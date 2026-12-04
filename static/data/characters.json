@@ -238,6 +238,18 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 1,
+        "sceneIndex": 0,
+        "preview": "...Gaah... So this is how my journey ends..."
+      },
+      {
         "fileId": "MB1_MB0",
         "file": "MB0.MES",
         "title": {
@@ -3545,6 +3557,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 2,
+        "sceneIndex": 1,
+        "preview": "Sorry, Lord Runan..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 2,
+        "sceneIndex": 0,
+        "preview": "Captain... I'm sorry..."
+      },
+      {
         "fileId": "MB1_MB0",
         "file": "MB0.MES",
         "title": {
@@ -4012,6 +4048,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 3,
+        "sceneIndex": 2,
+        "preview": "Forgive me, Lord Runan... I couldn't fulfill my duty..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 3,
+        "sceneIndex": 1,
+        "preview": "My only regret is that... I could not die at Lord Runan's side..."
+      },
       {
         "fileId": "MB1_MB0",
         "file": "MB0.MES",
@@ -4677,6 +4737,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 4,
+        "sceneIndex": 3,
+        "preview": "So this, is what it's like... at the end... huh...?"
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 4,
+        "sceneIndex": 2,
+        "preview": "It seems I have to... Say goodbye here..."
+      },
+      {
         "fileId": "MB1_MB0",
         "file": "MB0.MES",
         "title": {
@@ -5278,6 +5362,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 5,
+        "sceneIndex": 4,
+        "preview": "Aaah... Mother..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 5,
+        "sceneIndex": 3,
+        "preview": "Aaah... Father, save me...!"
+      },
       {
         "fileId": "MB1_MB0",
         "file": "MB0.MES",
@@ -6194,6 +6302,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 6,
+        "sceneIndex": 5,
+        "preview": "Father... Have I... Have I been a good knight?"
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 6,
+        "sceneIndex": 4,
+        "preview": "Lady Sasha... Forgive me..."
+      },
+      {
         "fileId": "MB1_MB0",
         "file": "MB0.MES",
         "title": {
@@ -6828,6 +6960,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 7,
+        "sceneIndex": 6,
+        "preview": "I am to... die here? In such a place...?"
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 7,
+        "sceneIndex": 5,
+        "preview": "Enteh... I'm sorry..."
+      },
+      {
         "fileId": "MB1_MB100",
         "file": "MB100.MES",
         "title": {
@@ -7394,6 +7550,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 8,
+        "sceneIndex": 7,
+        "preview": "Curses... Is this all the fight I had in me...?"
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 8,
+        "sceneIndex": 6,
+        "preview": "Sorry... Plum..."
+      },
+      {
         "fileId": "MB1_MB105",
         "file": "MB105.MES",
         "title": {
@@ -7878,6 +8058,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 9,
+        "sceneIndex": 8,
+        "preview": "Gah... I still..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 9,
+        "sceneIndex": 7,
+        "preview": "I'm sorry, Father... I wasn't meant to be a warrior..."
+      },
       {
         "fileId": "MB1_MB124",
         "file": "MB124.MES",
@@ -8603,6 +8807,18 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 10,
+        "sceneIndex": 9,
+        "preview": "Lord Runan..."
+      },
       {
         "fileId": "MB1_MB105",
         "file": "MB105.MES",
@@ -9569,6 +9785,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 11,
+        "sceneIndex": 10,
+        "preview": "Tsk... How foolish..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 11,
+        "sceneIndex": 8,
+        "preview": "I guess it's time to go... on my own journey..."
+      },
+      {
         "fileId": "MB1_MB135",
         "file": "MB135.MES",
         "title": {
@@ -9882,17 +10122,17 @@
           }
         },
         {
-          "fileId": "MB1_MB65",
-          "sceneId": 0,
+          "fileId": "MB1_DMESPLH",
+          "sceneId": 11,
           "context": {
-            "en": "Story Event 65 (MB65) — Eugen, Runan, Lionel — Scene #0",
-            "ja": "ストーリー会話 65 (MB65) — オイゲン・リュナン・ライネル — シーン #0",
-            "vi": "Hội thoại Cốt truyện 65 (MB65) — Oigen, RUNAN, LIONEL — Cảnh #0"
+            "en": "Character Death Quotes (Holmes Route) — Scene #11",
+            "ja": "キャラクター死亡台詞（ホームズ軍） — シーン #11",
+            "vi": "Lời trăn trối khi tử trận (Tuyến Holmes) — Cảnh #11"
           },
           "text": {
-            "en": "Oh, don't worry about that. We've secured the inside of the castle, and all of Codha's troops have surrendered. Not only that... We got the wretched man himself, too.",
-            "ja": "その心配はないぜ 城内は俺たちが制圧した コッダの兵も全員降伏したし ほら、こいつもこの通り……",
-            "vi": "Không cần phải lo. Bọn ta đã áp chế hết cả trong thành rồi. Đám lính Codda cũng đã đầu hàng hết rồi.Cả tên này cũng vậy, nhìn đi..."
+            "en": "I guess it's time to go... on my own journey...",
+            "ja": "気ままな旅も…… 結構楽しかったぜ……",
+            "vi": "Hạ phương tịch mịch bỏ đời biệt tăm..."
           }
         }
       ]
@@ -10169,6 +10409,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 12,
+        "sceneIndex": 11,
+        "preview": "No... How could I...?"
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 12,
+        "sceneIndex": 9,
+        "preview": "No... How could I...?"
+      },
       {
         "fileId": "MB1_MB107",
         "file": "MB107.MES",
@@ -10676,6 +10940,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 13,
+        "sceneIndex": 12,
+        "preview": "Sorry... I can't come along... any further..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 13,
+        "sceneIndex": 10,
+        "preview": "Forgive me, Captain... I can't go with you, to the end..."
+      },
       {
         "fileId": "MB1_MB12",
         "file": "MB12.MES",
@@ -11277,6 +11565,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 14,
+        "sceneIndex": 13,
+        "preview": "Hah... How humiliating..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 14,
+        "sceneIndex": 11,
+        "preview": "Urk... What a mess..."
+      },
+      {
         "fileId": "MB1_MB136",
         "file": "MB136.MES",
         "title": {
@@ -11762,6 +12074,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 15,
+        "sceneIndex": 14,
+        "preview": "Mother... Forgive me..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 15,
+        "sceneIndex": 12,
+        "preview": "Princess Maria... Please be safe..."
+      },
+      {
         "fileId": "MB1_MB11",
         "file": "MB11.MES",
         "title": {
@@ -12219,6 +12555,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 16,
+        "sceneIndex": 15,
+        "preview": "Mom, I'm sorry... I can't... write you... any more..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 16,
+        "sceneIndex": 13,
+        "preview": "I wanted to see my hometown... One more times before I die..."
+      },
+      {
         "fileId": "MB1_MB135",
         "file": "MB135.MES",
         "title": {
@@ -12400,17 +12760,17 @@
           }
         },
         {
-          "fileId": "MB1_MB66",
-          "sceneId": 1,
+          "fileId": "MB1_DMESPLH",
+          "sceneId": 16,
           "context": {
-            "en": "Story Event 66 (MB66) — Raffin, Sharon, Narron — Scene #1",
-            "ja": "ストーリー会話 66 (MB66) — ラフィン・シャロン・ナロン — シーン #1",
-            "vi": "Hội thoại Cốt truyện 66 (MB66) — LAFIN, SHARON, NARON — Cảnh #1"
+            "en": "Character Death Quotes (Holmes Route) — Scene #16",
+            "ja": "キャラクター死亡台詞（ホームズ軍） — シーン #16",
+            "vi": "Lời trăn trối khi tử trận (Tuyến Holmes) — Cảnh #16"
           },
           "text": {
-            "en": "Sharon...? It really is you, isn't it?",
-            "ja": "シャロン？…… シャロンなの？……",
-            "vi": "Sharon... Sharon đó à..."
+            "en": "I wanted to see my hometown... One more times before I die...",
+            "ja": "死ぬ前に一度…… 故郷に……",
+            "vi": "Đến chết vẫn chưa trở về cố hương lần nào..."
           }
         }
       ]
@@ -12557,6 +12917,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 17,
+        "sceneIndex": 16,
+        "preview": "I guess I wasn't as tough... as I thought..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 17,
+        "sceneIndex": 14,
+        "preview": "My luck... it really is terrible..."
+      },
       {
         "fileId": "MB1_MB20",
         "file": "MB20.MES",
@@ -12966,6 +13350,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 18,
+        "sceneIndex": 17,
+        "preview": "Mel, forgive me..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 18,
+        "sceneIndex": 15,
+        "preview": "I'm sorry, Mel... I couldn't keep our promise..."
+      },
       {
         "fileId": "MB1_MB107",
         "file": "MB107.MES",
@@ -13599,6 +14007,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 19,
+        "sceneIndex": 18,
+        "preview": "Damn... I screwed up..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 19,
+        "sceneIndex": 16,
+        "preview": "For one such as me... To be in such a terrible straits...!"
+      },
+      {
         "fileId": "MB1_MB28",
         "file": "MB28.MES",
         "title": {
@@ -14146,6 +14578,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 20,
+        "sceneIndex": 19,
+        "preview": "Holmes..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 20,
+        "sceneIndex": 17,
+        "preview": "Holmes..."
+      },
       {
         "fileId": "MB1_MB100",
         "file": "MB100.MES",
@@ -15561,6 +16017,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 21,
+        "sceneIndex": 20,
+        "preview": "Aaah... Roger...!"
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 21,
+        "sceneIndex": 18,
+        "preview": "Roger... I'm sorry..."
+      },
+      {
         "fileId": "MB1_MB12",
         "file": "MB12.MES",
         "title": {
@@ -16245,6 +16725,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 22,
+        "sceneIndex": 21,
+        "preview": "No... I can still...!"
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 22,
+        "sceneIndex": 19,
+        "preview": "Rishel..."
+      },
+      {
         "fileId": "MB1_MB14",
         "file": "MB14.MES",
         "title": {
@@ -16755,6 +17259,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 23,
+        "sceneIndex": 22,
+        "preview": "Mom... Dad... I'll... see you soon..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 23,
+        "sceneIndex": 20,
+        "preview": "Sorry, Captain... I guess my journey... ends here..."
+      },
+      {
         "fileId": "MB1_MB10",
         "file": "MB10.MES",
         "title": {
@@ -17174,6 +17702,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 24,
+        "sceneIndex": 23,
+        "preview": "Lady Sharon... Please forgive me..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 24,
+        "sceneIndex": 21,
+        "preview": "No...! This cannot be...!"
+      },
       {
         "fileId": "MB1_MB17",
         "file": "MB17.MES",
@@ -17624,6 +18176,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 25,
+        "sceneIndex": 24,
+        "preview": "Lord Runan... It's all in your hands now..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 25,
+        "sceneIndex": 22,
+        "preview": "Lord Holmes... Take care..."
+      },
       {
         "fileId": "MB1_MB10",
         "file": "MB10.MES",
@@ -18350,6 +18926,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 27,
+        "sceneIndex": 25,
+        "preview": "Lord Lionheart..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 27,
+        "sceneIndex": 23,
+        "preview": "I'm sorry... Lord Lionheart..."
+      },
+      {
         "fileId": "MB1_MB10",
         "file": "MB10.MES",
         "title": {
@@ -18780,6 +19380,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 28,
+        "sceneIndex": 26,
+        "preview": "I'm surprised I lasted this long... I've nothing... to regret..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 28,
+        "sceneIndex": 24,
+        "preview": "Such a boring way to go..."
+      },
       {
         "fileId": "MB1_MB10",
         "file": "MB10.MES",
@@ -19235,6 +19859,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 29,
+        "sceneIndex": 27,
+        "preview": "Katri..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 29,
+        "sceneIndex": 25,
+        "preview": "Katri..."
+      },
       {
         "fileId": "MB1_MB128",
         "file": "MB128.MES",
@@ -19707,6 +20355,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 30,
+        "sceneIndex": 28,
+        "preview": "Everyone... I'm so sorry..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 30,
+        "sceneIndex": 26,
+        "preview": "I'm sorry, Attrom... Lord Lionheart..."
+      },
       {
         "fileId": "MB1_MB102",
         "file": "MB102.MES",
@@ -20189,6 +20861,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 31,
+        "sceneIndex": 29,
+        "preview": "Kreiss... Where are you...?"
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 31,
+        "sceneIndex": 27,
+        "preview": "Kreiss... Where are you...?"
+      },
+      {
         "fileId": "MB1_MB142",
         "file": "MB142.MES",
         "title": {
@@ -20480,17 +21176,17 @@
           }
         },
         {
-          "fileId": "MG1_GEVMSG66",
-          "sceneId": 188,
+          "fileId": "MB1_DMESPL",
+          "sceneId": 31,
           "context": {
-            "en": "Holmes Route Interlude 66 — Runan, Enteh, Eugen — Scene #188",
-            "ja": "ホームズ編 幕間イベント 66 — リュナン・エンテ・オイゲン — シーン #188",
-            "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 66 — RUNAN, ENTEH, Oigen — Cảnh #188"
+            "en": "Character Death Quotes (Runan / General) — Scene #31",
+            "ja": "キャラクター死亡台詞（一般・リュナン軍） — シーン #31",
+            "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan) — Cảnh #31"
           },
           "text": {
-            "en": "No, I understand. I am returning to Verje tomorrow. I don't suppose we shall ever meet again.",
-            "ja": "わかりました…… 私はヴェルジェに戻ります もう二度と あなたにはお会いいたしません",
-            "vi": "Em hiểu rồi...Em sẽ trở về Verge. Sẽ không còn gặp lại chàng nữa."
+            "en": "Kreiss... Where are you...?",
+            "ja": "クライス様…… どこなの……",
+            "vi": "Claiss ơi... Đang ở đâu..."
           }
         }
       ]
@@ -20585,6 +21281,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 32,
+        "sceneIndex": 30,
+        "preview": "It's just like... Narcus said... War is terrible..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 32,
+        "sceneIndex": 28,
+        "preview": "It seems... I can't... go any further..."
+      },
       {
         "fileId": "MB1_MB122",
         "file": "MB122.MES",
@@ -20820,6 +21540,20 @@
           }
         },
         {
+          "fileId": "MB1_DMESPL",
+          "sceneId": 32,
+          "context": {
+            "en": "Character Death Quotes (Runan / General) — Scene #32",
+            "ja": "キャラクター死亡台詞（一般・リュナン軍） — シーン #32",
+            "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan) — Cảnh #32"
+          },
+          "text": {
+            "en": "It's just like... Narcus said... War is terrible...",
+            "ja": "フニキの…… 言ったとおりだね…… 戦いなんて……",
+            "vi": "Đúng như huynh nói... Chiến tranh thật là......"
+          }
+        },
+        {
           "fileId": "MB1_MB144",
           "sceneId": 4,
           "context": {
@@ -20831,20 +21565,6 @@
             "en": "Wow... Plum, can you teach me to dance like that?",
             "ja": "いいなぁ…… おいらも教えてもらおうかなぁ……",
             "vi": "Hay quá...Tui cũng phải học mới được..."
-          }
-        },
-        {
-          "fileId": "MB1_MB122",
-          "sceneId": 7,
-          "context": {
-            "en": "Island & Location Event 122 (MB122) — Ahab, Holmes, Katri — Scene #7",
-            "ja": "拠点・ダンジョン会話 122 (MB122) — アハブ・ホームズ・カトリ — シーン #7",
-            "vi": "Hội thoại Đảo & Địa điểm 122 (MB122) — AHABU, HOLMES, KATORI — Cảnh #7"
-          },
-          "text": {
-            "en": "Rishel, I'm here! I'm all right now...",
-            "ja": "リシュエル、もういいんだ おいら、無事だから……",
-            "vi": "Rishuel,đủ rùi đó.Tui thoát rùi..."
           }
         }
       ]
@@ -21014,6 +21734,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 33,
+        "sceneIndex": 31,
+        "preview": "I'm sorry... I couldn't fulfill my duty..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 33,
+        "sceneIndex": 29,
+        "preview": "Mother... I wanted to see you again..."
+      },
       {
         "fileId": "MB1_MB137",
         "file": "MB137.MES",
@@ -21385,6 +22129,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 34,
+        "sceneIndex": 32,
+        "preview": "I'm sorry, my sisters..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 34,
+        "sceneIndex": 30,
+        "preview": "Mother... I'm sorry, I can't come home..."
+      },
       {
         "fileId": "MB1_MB11",
         "file": "MB11.MES",
@@ -21990,6 +22758,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 35,
+        "sceneIndex": 33,
+        "preview": "No... I can't die like this...!"
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 35,
+        "sceneIndex": 31,
+        "preview": "Meriel... Sorry...!"
+      },
+      {
         "fileId": "MB1_MB122",
         "file": "MB122.MES",
         "title": {
@@ -22465,6 +23257,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 36,
+        "sceneIndex": 34,
+        "preview": "Arkis, I... I'm sorry..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 36,
+        "sceneIndex": 32,
+        "preview": "I only wanted to become... a good knight..."
+      },
       {
         "fileId": "MB1_MB40",
         "file": "MB40.MES",
@@ -23033,6 +23849,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 37,
+        "sceneIndex": 35,
+        "preview": "No...  How could this happen...?"
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 37,
+        "sceneIndex": 33,
+        "preview": "No... How could this happen...?"
+      },
       {
         "fileId": "MB1_MB100",
         "file": "MB100.MES",
@@ -26515,6 +27355,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 38,
+        "sceneIndex": 36,
+        "preview": "Kuh... This is where it ends, huh? Holmes... Sorry, my friend..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 38,
+        "sceneIndex": 34,
+        "preview": "Gah... This is the end, huh...? Holmes... I'm sorry, buddy..."
+      },
+      {
         "fileId": "MB1_MB101",
         "file": "MB101.MES",
         "title": {
@@ -27845,6 +28709,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 39,
+        "sceneIndex": 37,
+        "preview": "There is nothing to regret... I've lived my life... fully..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 39,
+        "sceneIndex": 35,
+        "preview": "I pray that you live on..."
+      },
+      {
         "fileId": "MB1_MB135",
         "file": "MB135.MES",
         "title": {
@@ -27958,6 +28846,20 @@
       },
       "notableQuotes": [
         {
+          "fileId": "MB1_DMESPL",
+          "sceneId": 39,
+          "context": {
+            "en": "Character Death Quotes (Runan / General) — Scene #39",
+            "ja": "キャラクター死亡台詞（一般・リュナン軍） — シーン #39",
+            "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan) — Cảnh #39"
+          },
+          "text": {
+            "en": "There is nothing to regret... I've lived my life... fully...",
+            "ja": "悔いはない…… 私は充分に、生きた……",
+            "vi": "Đời ta chẳng có gì phải hối hận cả..."
+          }
+        },
+        {
           "fileId": "MB1_MB22",
           "sceneId": 5,
           "context": {
@@ -27983,20 +28885,6 @@
             "en": "Yes, Sir Holmes. I am Lee, a minister of Verje in service of Count Marlon. I am not physically strong, but I know a few spells that could help you out.",
             "ja": "伯爵様にお仕えしております 司祭のリーでございます 戦いの場は不得手ではございますが 私のような者でも お役に立てればと思いまして",
             "vi": "Thầy tu chứ không phải thầy chùa. Trong Tear Ring Saga không có chùa. Bần đạo là tư tế Lee phục vụ cho ngài Bá tước.Tuy không giỏi chiến trận nhưng hẳn sẽ có ích cho các vị."
-          }
-        },
-        {
-          "fileId": "MG1_GEVMSG10",
-          "sceneId": 65616,
-          "context": {
-            "en": "Runan Route Interlude 10 — Sasha, Runan, Eugen — Scene #65616",
-            "ja": "リュナン編 幕間イベント 10 — サーシャ・リュナン・オイゲン — シーン #65616",
-            "vi": "Sự kiện Chuyển tiếp Tuyến Runan 10 — SASHA, RUNAN, Oigen — Cảnh #65616"
-          },
-          "text": {
-            "en": "Plum, is something wrong? You look like you've been crying.",
-            "ja": "プラム、どうしたのだ 泣いていたようだが……",
-            "vi": "Plum,sao mà khóc thút thít vậy..."
           }
         }
       ]
@@ -28121,6 +29009,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 40,
+        "sceneIndex": 38,
+        "preview": "Brother..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 40,
+        "sceneIndex": 36,
+        "preview": "No... Raffin, save me...!"
+      },
       {
         "fileId": "MB1_MB22",
         "file": "MB22.MES",
@@ -28578,6 +29490,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 41,
+        "sceneIndex": 39,
+        "preview": "Lord Runan... Barge is in your hands now..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 41,
+        "sceneIndex": 37,
+        "preview": "I can't fall here... There's no way I can be defeated...!"
+      },
       {
         "fileId": "MB1_MB17",
         "file": "MB17.MES",
@@ -29167,6 +30103,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 43,
+        "sceneIndex": 40,
+        "preview": "It seems I could only... accompany you this far..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 43,
+        "sceneIndex": 38,
+        "preview": "Letena..."
+      },
+      {
         "fileId": "MB1_MB135",
         "file": "MB135.MES",
         "title": {
@@ -29365,17 +30325,17 @@
           }
         },
         {
-          "fileId": "MG1_GEVMSG10",
-          "sceneId": 78,
+          "fileId": "MB1_DMESPL",
+          "sceneId": 43,
           "context": {
-            "en": "Runan Route Interlude 10 — Sasha, Runan, Eugen — Scene #78",
-            "ja": "リュナン編 幕間イベント 10 — サーシャ・リュナン・オイゲン — シーン #78",
-            "vi": "Sự kiện Chuyển tiếp Tuyến Runan 10 — SASHA, RUNAN, Oigen — Cảnh #78"
+            "en": "Character Death Quotes (Runan / General) — Scene #43",
+            "ja": "キャラクター死亡台詞（一般・リュナン軍） — シーン #43",
+            "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan) — Cảnh #43"
           },
           "text": {
-            "en": "Actually, this is just a short visit. I'm afraid that the war is still far from over.",
-            "ja": "いや、軍団移動の途中なんだ この戦いが終わるのは まだまだ先になるだろうな",
-            "vi": "Ta tranh thủ về thăm nàng tí thôi. Còn lâu lắm cuộc chiến này mới kết thúc."
+            "en": "It seems I could only... accompany you this far...",
+            "ja": "ご一緒できるのは…… ここまでのようです……",
+            "vi": "Thôi thì thôi nhé Có ngần ấy thôi..."
           }
         }
       ]
@@ -29496,6 +30456,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 44,
+        "sceneIndex": 41,
+        "preview": "I'm sorry... Lord Runan..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 44,
+        "sceneIndex": 39,
+        "preview": "Raquel... Sis..."
+      },
       {
         "fileId": "MB1_MB135",
         "file": "MB135.MES",
@@ -29933,6 +30917,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 45,
+        "sceneIndex": 42,
+        "preview": "Lord Runan... Take care, of yourself..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 45,
+        "sceneIndex": 40,
+        "preview": "How can it end like this...? Such a shame..."
+      },
       {
         "fileId": "MB1_MB11",
         "file": "MB11.MES",
@@ -30759,6 +31767,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 47,
+        "sceneIndex": 43,
+        "preview": "I can't fall here... Not now...!"
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 47,
+        "sceneIndex": 41,
+        "preview": "No... I will not be defeated...!"
+      },
       {
         "fileId": "MB1_MB104",
         "file": "MB104.MES",
@@ -32085,6 +33117,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 49,
+        "sceneIndex": 44,
+        "preview": "O Goddess Yutona... Please, just this once... Bestow on me the power to fight...!"
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 49,
+        "sceneIndex": 42,
+        "preview": "O Goddess Yutona... Please, just this once... Bestow on me the power to fight...!"
+      },
+      {
         "fileId": "MB1_MB104",
         "file": "MB104.MES",
         "title": {
@@ -32514,17 +33570,17 @@
           }
         },
         {
-          "fileId": "MB1_MB75",
-          "sceneId": 0,
+          "fileId": "MB1_DMESPL",
+          "sceneId": 49,
           "context": {
-            "en": "Story Event 75 (MB75) — Tia, Runan, Holmes — Scene #0",
-            "ja": "ストーリー会話 75 (MB75) — ティーエ・リュナン・ホームズ — シーン #0",
-            "vi": "Hội thoại Cốt truyện 75 (MB75) — TIA, RUNAN, HOLMES — Cảnh #0"
+            "en": "Character Death Quotes (Runan / General) — Scene #49",
+            "ja": "キャラクター死亡台詞（一般・リュナン軍） — シーン #49",
+            "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan) — Cảnh #49"
           },
           "text": {
-            "en": "The great Mother Earth Miradona...? I-It can't be... I must be seeing things...",
-            "ja": "大地母神ミラドナ？…… ま、まさか…… これは幻なの……",
-            "vi": "Đại địa mẫu thần Miradona...? Lẽ,lẽ nào... Đây là ảo giác sao..."
+            "en": "O Goddess Yutona... Please, just this once... Bestow on me the power to fight...!",
+            "ja": "女神ユトナよ…… 今一度、私に 戦うための力を……！",
+            "vi": "Hỡi nữ thần Yuthna... Bây giờ hãy ban cho tôi sức mạnh lần nữa!"
           }
         }
       ]
@@ -33263,6 +34319,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 53,
+        "sceneIndex": 45,
+        "preview": "If I die... Will anyone mourn me...?"
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 53,
+        "sceneIndex": 43,
+        "preview": "I wish I could've stayed... a little longer..."
+      },
+      {
         "fileId": "MB1_MB122",
         "file": "MB122.MES",
         "title": {
@@ -33526,6 +34606,20 @@
           }
         },
         {
+          "fileId": "MB1_DMESPLH",
+          "sceneId": 53,
+          "context": {
+            "en": "Character Death Quotes (Holmes Route) — Scene #53",
+            "ja": "キャラクター死亡台詞（ホームズ軍） — シーン #53",
+            "vi": "Lời trăn trối khi tử trận (Tuyến Holmes) — Cảnh #53"
+          },
+          "text": {
+            "en": "I wish I could've stayed... a little longer...",
+            "ja": "もっと…… みんなと一緒に いたかったな……",
+            "vi": "Vầng trăng ai xẻ làm đôi..."
+          }
+        },
+        {
           "fileId": "MB1_MB6",
           "sceneId": 6,
           "context": {
@@ -33537,20 +34631,6 @@
             "en": "Hey Xeno, where do you think Katri went?",
             "ja": "ねえ、ゼノ アトリ、どうしちやったのかな……",
             "vi": "Nè Xeno,Katori làm sao vậy ta..."
-          }
-        },
-        {
-          "fileId": "MB1_MB122",
-          "sceneId": 11,
-          "context": {
-            "en": "Island & Location Event 122 (MB122) — Ahab, Holmes, Katri — Scene #11",
-            "ja": "拠点・ダンジョン会話 122 (MB122) — アハブ・ホームズ・カトリ — シーン #11",
-            "vi": "Hội thoại Đảo & Địa điểm 122 (MB122) — AHABU, HOLMES, KATORI — Cảnh #11"
-          },
-          "text": {
-            "en": "You're so lucky, Katri...",
-            "ja": "いいなぁ……アトリ……",
-            "vi": "Tốt quá...Katori..."
           }
         }
       ]
@@ -35119,6 +36199,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 63,
+        "sceneIndex": 64,
+        "preview": "Theodora... Please... Please protect... my nephew..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 63,
+        "sceneIndex": 61,
+        "preview": "Theodora... Please... Please protect... my nephew..."
+      },
+      {
         "fileId": "MB1_MB107",
         "file": "MB107.MES",
         "title": {
@@ -35742,6 +36846,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 65,
+        "sceneIndex": 46,
+        "preview": "No... I don't... want this..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 65,
+        "sceneIndex": 44,
+        "preview": "Bartz..."
+      },
       {
         "fileId": "MB1_MB1",
         "file": "MB1.MES",
@@ -36645,6 +37773,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 68,
+        "sceneIndex": 47,
+        "preview": "Liza... I'm sorry..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 68,
+        "sceneIndex": 45,
+        "preview": "Sorry, Vals... I can't protect your son anymore..."
+      },
+      {
         "fileId": "MB1_MB30",
         "file": "MB30.MES",
         "title": {
@@ -37117,6 +38269,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 69,
+        "sceneIndex": 48,
+        "preview": "Guh... I'm really... such a fool..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 69,
+        "sceneIndex": 46,
+        "preview": "Hah... I'm really... such a fool..."
+      },
+      {
         "fileId": "MB1_MB124",
         "file": "MB124.MES",
         "title": {
@@ -37478,6 +38654,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 70,
+        "sceneIndex": 49,
+        "preview": "Sorry, everyone... I can't heal... your wounds anymore..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 70,
+        "sceneIndex": 47,
+        "preview": "O Goddess Yutona... I am coming to your side..."
+      },
+      {
         "fileId": "MB1_MB36",
         "file": "MB36.MES",
         "title": {
@@ -37590,6 +38790,34 @@
       },
       "notableQuotes": [
         {
+          "fileId": "MB1_DMESPL",
+          "sceneId": 70,
+          "context": {
+            "en": "Character Death Quotes (Runan / General) — Scene #70",
+            "ja": "キャラクター死亡台詞（一般・リュナン軍） — シーン #70",
+            "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan) — Cảnh #70"
+          },
+          "text": {
+            "en": "Sorry, everyone... I can't heal... your wounds anymore...",
+            "ja": "ごめんね、みんな…… もうケガ 治してあげられない……",
+            "vi": "Mình không thể trị thương cho mọi người được nữa rồi..."
+          }
+        },
+        {
+          "fileId": "MB1_DMESPLH",
+          "sceneId": 70,
+          "context": {
+            "en": "Character Death Quotes (Holmes Route) — Scene #70",
+            "ja": "キャラクター死亡台詞（ホームズ軍） — シーン #70",
+            "vi": "Lời trăn trối khi tử trận (Tuyến Holmes) — Cảnh #70"
+          },
+          "text": {
+            "en": "O Goddess Yutona... I am coming to your side...",
+            "ja": "ユトナ女神よ…… 貴方の御許へ参ります……",
+            "vi": "Nữ thần Yuthna... Con về bên người..."
+          }
+        },
+        {
           "fileId": "MB1_MB37",
           "sceneId": 5,
           "context": {
@@ -37601,34 +38829,6 @@
             "en": "Hey, mister! I'm going to go with these people!",
             "ja": "おじいさん 私、この人たちと一緒に行きます",
             "vi": "Này ông ơi,cháu sẽ đi cùng những người này."
-          }
-        },
-        {
-          "fileId": "MB1_MB36",
-          "sceneId": 3,
-          "context": {
-            "en": "Story Event 36 (MB36) — Runan, Eugen, Simon — Scene #3",
-            "ja": "ストーリー会話 36 (MB36) — リュナン・オイゲン・シモン — シーン #3",
-            "vi": "Hội thoại Cốt truyện 36 (MB36) — RUNAN, Oigen, SIMON — Cảnh #3"
-          },
-          "text": {
-            "en": "I was trying to get home, of course! Those nasty Gerxel idiots had me chained up in Zoa Valley, but I finally broke out. I was almost back to the village here, too, but then a sandstorm kicked up.",
-            "ja": "私…… ゾーフの谷から逃げてきたの それで生まれ故郷の フルアナに戻ろうとして 途中で砂嵐に……",
-            "vi": "Cháu... Cháu chạy trốn khỏi thung lũng Zoa, toan trở về quê hương Alcana thì dọc đường gặp bão cát..."
-          }
-        },
-        {
-          "fileId": "MG1_GEVMSG35",
-          "sceneId": 360,
-          "context": {
-            "en": "World Map Interlude 35 — Holmes, Runan, Shigen — Scene #360",
-            "ja": "ワールドマップ幕間 35 — ホームズ・リュナン・シゲン — シーン #360",
-            "vi": "Sự kiện Bản đồ Thế giới 35 — HOLMES, RUNAN, SHIGEN — Cảnh #360"
-          },
-          "text": {
-            "en": "Are you guys headed through the desert?",
-            "ja": "あなたたち、フルアナ砂漠に行くの？",
-            "vi": "Các vị cũng đi sa mạc Alcana à?"
           }
         }
       ]
@@ -37714,7 +38914,20 @@
         ]
       }
     ],
-    "dialogueRefs": [],
+    "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 71,
+        "sceneIndex": 50,
+        "preview": "I die for justice. There is nothing to regret..."
+      }
+    ],
     "growths": {
       "hp": 10,
       "str": 10,
@@ -37763,7 +38976,22 @@
         "vi": "Xuất hiện trong 1 đội hình chiến đấu, mở đầu tại Thử nghiệm / Đội hình Bonus (UDATAT11)."
       },
       "endingNote": null,
-      "notableQuotes": []
+      "notableQuotes": [
+        {
+          "fileId": "MB1_DMESPL",
+          "sceneId": 71,
+          "context": {
+            "en": "Character Death Quotes (Runan / General) — Scene #71",
+            "ja": "キャラクター死亡台詞（一般・リュナン軍） — シーン #71",
+            "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan) — Cảnh #71"
+          },
+          "text": {
+            "en": "I die for justice. There is nothing to regret...",
+            "ja": "正義のために死ねるんだ 後悔なんかねぇぜ……",
+            "vi": "Chết vì chính nghĩa, chẳng có gì phải hối tiếc."
+          }
+        }
+      ]
     }
   },
   {
@@ -37911,6 +39139,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 72,
+        "sceneIndex": 51,
+        "preview": "Everyone... I pray for your victory..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 72,
+        "sceneIndex": 48,
+        "preview": "This is how it ends, huh...? Sorry, Lord Alfred..."
+      },
       {
         "fileId": "MB1_MB100",
         "file": "MB100.MES",
@@ -38153,17 +39405,17 @@
           }
         },
         {
-          "fileId": "MB1_MB100",
-          "sceneId": 3,
+          "fileId": "MB1_DMESPLH",
+          "sceneId": 72,
           "context": {
-            "en": "Island & Location Event 100 (MB100) — Samson, Mercenary, Alicia — Scene #3",
-            "ja": "拠点・ダンジョン会話 100 (MB100) — サムソン・傭兵・エリシャ — シーン #3",
-            "vi": "Hội thoại Đảo & Địa điểm 100 (MB100) — SAMSON, Lính đánh thuê, ELICIA — Cảnh #3"
+            "en": "Character Death Quotes (Holmes Route) — Scene #72",
+            "ja": "キャラクター死亡台詞（ホームズ軍） — シーン #72",
+            "vi": "Lời trăn trối khi tử trận (Tuyến Holmes) — Cảnh #72"
           },
           "text": {
-            "en": "Yes. Thank you for stopping those men.",
-            "ja": "ええ、ありがとう……",
-            "vi": "Vâng,cám ơn..."
+            "en": "This is how it ends, huh...? Sorry, Lord Alfred...",
+            "ja": "これまでなの…… フフリード様……",
+            "vi": "Ngài Afreed... Hãy bảo trọng..."
           }
         }
       ]
@@ -38363,6 +39615,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 73,
+        "sceneIndex": 52,
+        "preview": "Lord Runan... Please bring peace, to Lieberia..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 73,
+        "sceneIndex": 49,
+        "preview": "Martel, Frau... Please forgive... me..."
+      },
       {
         "fileId": "MB1_MB109",
         "file": "MB109.MES",
@@ -38779,6 +40055,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 74,
+        "sceneIndex": 53,
+        "preview": "This war... will end soon, right...?"
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 74,
+        "sceneIndex": 50,
+        "preview": "I leave everything to you..."
+      },
       {
         "fileId": "MB1_MB116",
         "file": "MB116.MES",
@@ -39275,6 +40575,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 75,
+        "sceneIndex": 54,
+        "preview": "My singing... Was it all... worthless...?"
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 75,
+        "sceneIndex": 51,
+        "preview": "No... I can't die... I want to... keep singing...!"
+      },
+      {
         "fileId": "MB1_MB116",
         "file": "MB116.MES",
         "title": {
@@ -39536,17 +40860,17 @@
           }
         },
         {
-          "fileId": "MB1_MB116",
-          "sceneId": 1,
+          "fileId": "MB1_DMESPLH",
+          "sceneId": 75,
           "context": {
-            "en": "Island & Location Event 116 (MB116) — Salia Elder, Lyria, Temple Sister — Scene #1",
-            "ja": "拠点・ダンジョン会話 116 (MB116) — サリアの古老・リーリエ・シスター — シーン #1",
-            "vi": "Hội thoại Đảo & Địa điểm 116 (MB116) — Trưởng lão Salia, RIRIE, Nữ tu — Cảnh #1"
+            "en": "Character Death Quotes (Holmes Route) — Scene #75",
+            "ja": "キャラクター死亡台詞（ホームズ軍） — シーン #75",
+            "vi": "Lời trăn trối khi tử trận (Tuyến Holmes) — Cảnh #75"
           },
           "text": {
-            "en": "Oh, it's Mr. Priest! A very good morning to you!",
-            "ja": "あっ、司祭様 おはようございます",
-            "vi": "Ah chào ngài tư tế!"
+            "en": "No... I can't die... I want to... keep singing...!",
+            "ja": "あたし……もう…… 歌えないの……？ そんなの……いや……",
+            "vi": "Chết rồi muội sẽ tiếp tục hát cho Diêm Vương nghe..."
           }
         }
       ]
@@ -39697,6 +41021,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 76,
+        "sceneIndex": 65,
+        "preview": "Uncle Barbarossa... Father... I'm sorry..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 76,
+        "sceneIndex": 62,
+        "preview": "Uncle Barbarossa... Father... I'm so sorry..."
+      },
       {
         "fileId": "MB1_MB11",
         "file": "MB11.MES",
@@ -40061,6 +41409,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 77,
+        "sceneIndex": 55,
+        "preview": "Such a boring way to go... Like I said, it's not my style to fall on the battlefield..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 77,
+        "sceneIndex": 52,
+        "preview": "Heh... I couldn't do any good... after all..."
+      },
+      {
         "fileId": "MB1_MB44",
         "file": "MB44.MES",
         "title": {
@@ -40180,6 +41552,20 @@
       },
       "notableQuotes": [
         {
+          "fileId": "MB1_DMESPL",
+          "sceneId": 77,
+          "context": {
+            "en": "Character Death Quotes (Runan / General) — Scene #77",
+            "ja": "キャラクター死亡台詞（一般・リュナン軍） — シーン #77",
+            "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan) — Cảnh #77"
+          },
+          "text": {
+            "en": "Such a boring way to go... Like I said, it's not my style to fall on the battlefield...",
+            "ja": "つまんねえ終わり方だぜ…… 戦場で散るなんて 柄じやないってのに……",
+            "vi": "Chết vì đánh là cái chết đáng tránh."
+          }
+        },
+        {
           "fileId": "MB1_MB44",
           "sceneId": 4,
           "context": {
@@ -40205,20 +41591,6 @@
             "en": "Aaaugh... That really hurts... This war's just been... one huge upset... I didn't even find a nice girl to settle down with...",
             "ja": "あーあ……ピリピリしちやって 嫌になるぜ、こんな戦争はよぉ どっかに 可愛い子でもいないかなぁ……",
             "vi": "Trời,bực hết cả mình rồi... Chán cuộc chiến này quá. Sao không có em nào dễ thương tìm tới mình vậy hè."
-          }
-        },
-        {
-          "fileId": "MB1_MB44",
-          "sceneId": 6,
-          "context": {
-            "en": "Story Event 44 (MB44) — Barker, Ernst, Stephanie — Scene #6",
-            "ja": "ストーリー会話 44 (MB44) — バルカ・エルンスト・エストファーネ — シーン #6",
-            "vi": "Hội thoại Cốt truyện 44 (MB44) — BALCA, ERUNSTH, ESTFANE — Cảnh #6"
-          },
-          "text": {
-            "en": "I hear you've got some ladies among you, so I'd prefer to pull my punches... But I can't see a thing from inside this box, so I can't tell who's a man or woman. So get ready, 'cause I'm not holding back!",
-            "ja": "ちっ……来やがった！ 相手が可愛い娘ちやんだってんなら 手加減してやりてぇところだが 生憎、こいつを操りながらじや いちいち男か女かまでは 見分けていられないんでな 思いっきり行くぜ、覚悟しな！",
-            "vi": "Tặc...Đến rồi sao! Nếu đối thủ là cô gái trẻ đẹp thì ta còn nương tay,nhưng như này thì chẳng biết được nam nữ nên cứ xông lên bừa vậy!Chịu chết đi!!"
           }
         }
       ]
@@ -42132,6 +43504,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 83,
+        "sceneIndex": 56,
+        "preview": "Sylphis... It seems... I couldn't be by your side... in the end..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 83,
+        "sceneIndex": 53,
+        "preview": "Sylphis... It seems... I couldn't return... in the end..."
+      },
+      {
         "fileId": "MB1_MB109",
         "file": "MB109.MES",
         "title": {
@@ -42319,31 +43715,31 @@
           }
         },
         {
-          "fileId": "MB1_MB114",
-          "sceneId": 2,
+          "fileId": "MB1_DMESPL",
+          "sceneId": 83,
           "context": {
-            "en": "Island & Location Event 114 (MB114) — Richard, Temujin, Alfred — Scene #2",
-            "ja": "拠点・ダンジョン会話 114 (MB114) — リチャード・テムジン・アフリード — シーン #2",
-            "vi": "Hội thoại Đảo & Địa điểm 114 (MB114) — RICHARD, TEMJIN, AFREED — Cảnh #2"
+            "en": "Character Death Quotes (Runan / General) — Scene #83",
+            "ja": "キャラクター死亡台詞（一般・リュナン軍） — シーン #83",
+            "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan) — Cảnh #83"
           },
           "text": {
-            "en": "Kuh... I'm going to have to withdraw for the time being.",
-            "ja": "くっ…… やむをえぬ ここは一先ず引き上げだ",
-            "vi": "Chết tiệt... Thôi đành tạm rút khỏi đây vậy."
+            "en": "Sylphis... It seems... I couldn't be by your side... in the end...",
+            "ja": "シルフィ…… 結局、君の元へは 帰れぬようだな……",
+            "vi": "Rốt cuộc ta không trở về bên Silphy được..."
           }
         },
         {
-          "fileId": "MB1_MB57",
-          "sceneId": 65545,
+          "fileId": "MB1_DMESPLH",
+          "sceneId": 83,
           "context": {
-            "en": "Story Event 57 (MB57) — Katri, Carla, Resshea — Scene #65545",
-            "ja": "ストーリー会話 57 (MB57) — カトリ・カルラ・レシエ — シーン #65545",
-            "vi": "Hội thoại Cốt truyện 57 (MB57) — KATORI, Ca Lâu La, LESHE — Cảnh #65545"
+            "en": "Character Death Quotes (Holmes Route) — Scene #83",
+            "ja": "キャラクター死亡台詞（ホームズ軍） — シーン #83",
+            "vi": "Lời trăn trối khi tử trận (Tuyến Holmes) — Cảnh #83"
           },
           "text": {
-            "en": "Are you sure you want to go through with this, Richard?",
-            "ja": "リチャード、本気なのだな お前は死ぬことになるが それでもいいのだな",
-            "vi": "Richard,nhà ngươi thực sự quyết tâm chứ?Như vậy thì ngươi sẽ mất mạng đó.Liệu như vậy ổn chứ?"
+            "en": "Sylphis... It seems... I couldn't return... in the end...",
+            "ja": "シルフィ…… 結局、君の元へは 帰れぬようだな……",
+            "vi": "Sylphi...Rốt cuộc ta cũng không về bên nàng được..."
           }
         }
       ]
@@ -42525,6 +43921,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 84,
+        "sceneIndex": 57,
+        "preview": "Gah... This can't be...!"
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 84,
+        "sceneIndex": 54,
+        "preview": "I didn't want to go out... like this..."
+      },
       {
         "fileId": "MB1_MB100",
         "file": "MB100.MES",
@@ -42951,6 +44371,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 85,
+        "sceneIndex": 58,
+        "preview": "No... There's still something... I must do...!"
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 85,
+        "sceneIndex": 55,
+        "preview": "Renee... I'm sorry..."
+      },
       {
         "fileId": "MB1_MB102",
         "file": "MB102.MES",
@@ -43639,6 +45083,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 87,
+        "sceneIndex": 59,
+        "preview": "Altair, my love... It seems we were both fated to die on by the sword..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 87,
+        "sceneIndex": 56,
+        "preview": "Altair... I'll see you again soon..."
+      },
+      {
         "fileId": "MB1_MB106",
         "file": "MB106.MES",
         "title": {
@@ -44228,6 +45696,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 88,
+        "sceneIndex": 60,
+        "preview": "Don't worry about me... To fall... in battle... Isn't a bad way to go..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 88,
+        "sceneIndex": 57,
+        "preview": "Princess Maria... May the Goddess's favor rest on you..."
+      },
+      {
         "fileId": "MB1_MB107",
         "file": "MB107.MES",
         "title": {
@@ -44451,6 +45943,20 @@
           }
         },
         {
+          "fileId": "MB1_DMESPL",
+          "sceneId": 88,
+          "context": {
+            "en": "Character Death Quotes (Runan / General) — Scene #88",
+            "ja": "キャラクター死亡台詞（一般・リュナン軍） — シーン #88",
+            "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan) — Cảnh #88"
+          },
+          "text": {
+            "en": "Don't worry about me... To fall... in battle... Isn't a bad way to go...",
+            "ja": "気になさるな…… 戦場で……果てるのも…… 悪くはない……",
+            "vi": "Đi đâu loanh quanh cho đời mỏi mệt..."
+          }
+        },
+        {
           "fileId": "MB1_MB141",
           "sceneId": 0,
           "context": {
@@ -44462,20 +45968,6 @@
             "en": "Push on, men! Lionheart may be powerful, but it's only him and his men guarding the castle! We have numbers on our side!",
             "ja": "おい、館はまだ制圧できぬのか！ いくらレオンハートと言えども 敵はたった一人ではないか！ 何をグズグズしているのだ！！",
             "vi": "Vẫn chưa chiếm được dinh hả!? Dù Leonhart có là thần thánh phương nào đi nữa thì địch vẫn chỉ có một mình thôi! Cớ sao các ngươi lại lề mề vậy!!"
-          }
-        },
-        {
-          "fileId": "MB1_MB121",
-          "sceneId": 1,
-          "context": {
-            "en": "Island & Location Event 121 (MB121) — Canaan Lookout, Zachariah, Holmes — Scene #1",
-            "ja": "拠点・ダンジョン会話 121 (MB121) — 見張り兵・ザカリア・ホームズ — シーン #1",
-            "vi": "Hội thoại Đảo & Địa điểm 121 (MB121) — Lính canh, ZACARIA, HOLMES — Cảnh #1"
-          },
-          "text": {
-            "en": "So, it's come to this... Very well, I shall be your opponent!",
-            "ja": "よかろう 私が相手になってやろう",
-            "vi": "Được,đối thủ của các ngươi là ta đây! Tiếp chiêu!!"
           }
         }
       ]
@@ -46050,6 +47542,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 100,
+        "sceneIndex": 66,
+        "preview": "Geh heh heh... Such fools..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 100,
+        "sceneIndex": 63,
+        "preview": "Geh heh heh... Such fools..."
+      },
+      {
         "fileId": "MB1_MB102",
         "file": "MB102.MES",
         "title": {
@@ -46328,7 +47844,32 @@
         ]
       }
     ],
-    "dialogueRefs": [],
+    "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 101,
+        "sceneIndex": 67,
+        "preview": "O Holy Gerxel... Into your hands, I..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 101,
+        "sceneIndex": 64,
+        "preview": "O Holy Gerxel... Into your hands, I..."
+      }
+    ],
     "growths": {
       "hp": 35,
       "str": 5,
@@ -46366,7 +47907,36 @@
         "vi": "Boss Chương 32 (BM78) — Đền thờ Salia."
       },
       "endingNote": null,
-      "notableQuotes": []
+      "notableQuotes": [
+        {
+          "fileId": "MB1_DMESPL",
+          "sceneId": 101,
+          "context": {
+            "en": "Character Death Quotes (Runan / General) — Scene #101",
+            "ja": "キャラクター死亡台詞（一般・リュナン軍） — シーン #101",
+            "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan) — Cảnh #101"
+          },
+          "text": {
+            "en": "O Holy Gerxel... Into your hands, I...",
+            "ja": "ガーゼル神よ あなたの御許に……",
+            "vi": "Hỡi thần Garzel, hãy ban cho ta..."
+          }
+        },
+        {
+          "fileId": "MB1_DMESPLH",
+          "sceneId": 101,
+          "context": {
+            "en": "Character Death Quotes (Holmes Route) — Scene #101",
+            "ja": "キャラクター死亡台詞（ホームズ軍） — シーン #101",
+            "vi": "Lời trăn trối khi tử trận (Tuyến Holmes) — Cảnh #101"
+          },
+          "text": {
+            "en": "O Holy Gerxel... Into your hands, I...",
+            "ja": "ガーゼル神よ あなたの御許に……",
+            "vi": "Hỡi thần Garzel... Ta về bên ngài..."
+          }
+        }
+      ]
     }
   },
   {
@@ -49882,6 +51452,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 116,
+        "sceneIndex": 68,
+        "preview": "Well... fought..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 116,
+        "sceneIndex": 65,
+        "preview": "Well... fought..."
+      },
       {
         "fileId": "MB1_MB42",
         "file": "MB42.MES",
@@ -53534,6 +55128,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 133,
+        "sceneIndex": 69,
+        "preview": "Kuh... This was all... I could do, huh? Sister... I'm sorry... Forgive me..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 133,
+        "sceneIndex": 66,
+        "preview": "Kuh... This was all... I could do, huh? Sister... I'm sorry... Forgive me..."
+      },
+      {
         "fileId": "MB1_MB127",
         "file": "MB127.MES",
         "title": {
@@ -53721,17 +55339,17 @@
           }
         },
         {
-          "fileId": "MB1_MB146",
-          "sceneId": 65543,
+          "fileId": "MB1_DMESPL",
+          "sceneId": 133,
           "context": {
-            "en": "Island & Location Event 146 (MB146) — Holmes, Shigen, Galley Cook — Scene #65543",
-            "ja": "拠点・ダンジョン会話 146 (MB146) — ホームズ・シゲン・船の料理番 — シーン #65543",
-            "vi": "Hội thoại Đảo & Địa điểm 146 (MB146) — HOLMES, SHIGEN, Đầu bếp tàu — Cảnh #65543"
+            "en": "Character Death Quotes (Runan / General) — Scene #133",
+            "ja": "キャラクター死亡台詞（一般・リュナン軍） — シーン #133",
+            "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan) — Cảnh #133"
           },
           "text": {
-            "en": "Theodora?! What are you talking about, Sis? What's happening back home?",
-            "ja": "姉上！？ どうしたのだ ソフィフで何かあったのか？",
-            "vi": "Đại tỷ!? Vì sao vậy?Sophia có chuyện gì à?"
+            "en": "Kuh... This was all... I could do, huh? Sister... I'm sorry... Forgive me...",
+            "ja": "くっ…… これが俺の……実力なのか…… 姉上……すまぬ…… 許してくれ……",
+            "vi": "Đây là thực lực của ta sao trời..."
           }
         }
       ]
@@ -53887,6 +55505,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 134,
+        "sceneIndex": 70,
+        "preview": "To think... that I would fall to mere pirates...!"
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 134,
+        "sceneIndex": 67,
+        "preview": "To think... that I would fall to mere pirates...!"
+      },
+      {
         "fileId": "MB1_MB123",
         "file": "MB123.MES",
         "title": {
@@ -53975,6 +55617,20 @@
             "en": "Hear the shrieks of our wyverns and despair! This sea will be dyed red with your blood!",
             "ja": "我ら竜騎士団の恐怖を胸に 海のもくずとなるがいい！",
             "vi": "Nỗi kinh hoàng của Long kỵ sĩ đội bọn ta sẽ biến cả đại dương nhuốm đỏ trong máu của các ngươi!"
+          }
+        },
+        {
+          "fileId": "MB1_DMESPL",
+          "sceneId": 134,
+          "context": {
+            "en": "Character Death Quotes (Runan / General) — Scene #134",
+            "ja": "キャラクター死亡台詞（一般・リュナン軍） — シーン #134",
+            "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan) — Cảnh #134"
+          },
+          "text": {
+            "en": "To think... that I would fall to mere pirates...!",
+            "ja": "くっ…… 海賊ごときに……！",
+            "vi": "Lũ hải tặc!"
           }
         }
       ]
@@ -54080,6 +55736,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 135,
+        "sceneIndex": 71,
+        "preview": "D-Damn you... I won't forget this... Gaaah..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 135,
+        "sceneIndex": 68,
+        "preview": "D-Damn you... I won't forget this... Gaaah..."
+      },
+      {
         "fileId": "MB1_MB123",
         "file": "MB123.MES",
         "title": {
@@ -54157,17 +55837,31 @@
           }
         },
         {
-          "fileId": "MG1_GEVMSG57",
-          "sceneId": 119,
+          "fileId": "MB1_DMESPL",
+          "sceneId": 135,
           "context": {
-            "en": "Holmes Route Interlude 57 — Katri, Holmes, Xyon — Scene #119",
-            "ja": "ホームズ編 幕間イベント 57 — カトリ・ホームズ・シオン — シーン #119",
-            "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 57 — KATORI, HOLMES, SION — Cảnh #119"
+            "en": "Character Death Quotes (Runan / General) — Scene #135",
+            "ja": "キャラクター死亡台詞（一般・リュナン軍） — シーン #135",
+            "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan) — Cảnh #135"
           },
           "text": {
-            "en": "As they're headed here anyway, Xyon, so I thought it better to...",
-            "ja": "奴らは グラナダ沖に向かっているそうだ",
-            "vi": "Hình như chúng đang tiến về khơi Granada."
+            "en": "D-Damn you... I won't forget this... Gaaah...",
+            "ja": "き……貴様ら…… おぼえていろよ…… ぐふっ",
+            "vi": "Lũ bây... Hãy nhớ đó!"
+          }
+        },
+        {
+          "fileId": "MB1_DMESPLH",
+          "sceneId": 135,
+          "context": {
+            "en": "Character Death Quotes (Holmes Route) — Scene #135",
+            "ja": "キャラクター死亡台詞（ホームズ軍） — シーン #135",
+            "vi": "Lời trăn trối khi tử trận (Tuyến Holmes) — Cảnh #135"
+          },
+          "text": {
+            "en": "D-Damn you... I won't forget this... Gaaah...",
+            "ja": "き……貴様ら…… おぼえていろよ…… ぐふっ",
+            "vi": "Lũ tụi bây... Hãy nhớ đó!"
           }
         }
       ]
@@ -54281,6 +55975,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 136,
+        "sceneIndex": 72,
+        "preview": "Aaugh... Long live... Canaan...!"
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 136,
+        "sceneIndex": 69,
+        "preview": "Aaugh... Long live... Canaan...!"
+      },
+      {
         "fileId": "MB1_MB123",
         "file": "MB123.MES",
         "title": {
@@ -54369,6 +56087,20 @@
             "en": "Damned pirates... Hold fast, men! Protect the cargo at all costs!",
             "ja": "海賊め…… みんな怯むな！ 積み荷を奪われてはならぬ！",
             "vi": "Bọn hải tặc khốn kiếp... Mọi người đừng sợ!Đừng để chúng cướp hàng hóa!"
+          }
+        },
+        {
+          "fileId": "MB1_DMESPL",
+          "sceneId": 136,
+          "context": {
+            "en": "Character Death Quotes (Runan / General) — Scene #136",
+            "ja": "キャラクター死亡台詞（一般・リュナン軍） — シーン #136",
+            "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan) — Cảnh #136"
+          },
+          "text": {
+            "en": "Aaugh... Long live... Canaan...!",
+            "ja": "うっ…… アナンよ……永遠なれ……",
+            "vi": "Caanan trường tồn vĩnh viễn!!"
           }
         }
       ]
@@ -54541,6 +56273,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 137,
+        "sceneIndex": 73,
+        "preview": "Uggghhh... Damn it all...!"
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 137,
+        "sceneIndex": 70,
+        "preview": "Uggghhh... Damn it all...!"
+      },
+      {
         "fileId": "MB1_MB100",
         "file": "MB100.MES",
         "title": {
@@ -54644,17 +56400,17 @@
           }
         },
         {
-          "fileId": "MG1_GEVMSG50",
-          "sceneId": 104,
+          "fileId": "MB1_DMESPL",
+          "sceneId": 137,
           "context": {
-            "en": "Holmes Route Interlude 50 — Maerchen, Lionheart, Holmes — Scene #104",
-            "ja": "ホームズ編 幕間イベント 50 — メルヘン・レオンハート・ホームズ — シーン #104",
-            "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 50 — MELHEN, LEONHART, HOLMES — Cảnh #104"
+            "en": "Character Death Quotes (Runan / General) — Scene #137",
+            "ja": "キャラクター死亡台詞（一般・リュナン軍） — シーン #137",
+            "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan) — Cảnh #137"
           },
           "text": {
-            "en": "Is that really true!? All right, I got it. Now that those Razelian punks are outta the picture, we've got this in the bag! All right, men! To Port Saura! This could be our biggest haul yet!",
-            "ja": "それは本当か！ よし、わかったぜ あの小僧さえいなけりやこっちのもんだ ソラの港まで押し出して 手当たり次第に暴れまくってやる！！",
-            "vi": "Thiệt hôn hả!? Hay lắm,ta hiểu rồi! Thằng nhãi đó không còn là trời thương ta rồi! Chuẩn bị bùng dô cảng Sola rồi quậy tưng bừng đi!"
+            "en": "Uggghhh... Damn it all...!",
+            "ja": "うぐぐぐ……",
+            "vi": "Argh......"
           }
         }
       ]
@@ -54801,6 +56557,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 138,
+        "sceneIndex": 74,
+        "preview": "Guh... Such a mess..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 138,
+        "sceneIndex": 71,
+        "preview": "Guh... Such a mess..."
+      },
       {
         "fileId": "MB1_MB13",
         "file": "MB13.MES",
@@ -55855,6 +57635,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 140,
+        "sceneIndex": 75,
+        "preview": "This... This can't be... Puny soldiers... from Verje... can't be this strong...!"
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 140,
+        "sceneIndex": 72,
+        "preview": "This... This can't be... Puny soldiers... from Verje... can't be this strong...!"
+      },
+      {
         "fileId": "MB1_MB28",
         "file": "MB28.MES",
         "title": {
@@ -55980,31 +57784,31 @@
           }
         },
         {
-          "fileId": "MB1_MB5",
-          "sceneId": 5,
+          "fileId": "MB1_DMESPL",
+          "sceneId": 140,
           "context": {
-            "en": "Story Event 5 (MB5) — Enteh, Runan, Maruj — Scene #5",
-            "ja": "ストーリー会話 5 (MB5) — エンテ・リュナン・マルジュ — シーン #5",
-            "vi": "Hội thoại Cốt truyện 5 (MB5) — ENTEH, RUNAN, MARUJU — Cảnh #5"
+            "en": "Character Death Quotes (Runan / General) — Scene #140",
+            "ja": "キャラクター死亡台詞（一般・リュナン軍） — シーン #140",
+            "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan) — Cảnh #140"
           },
           "text": {
-            "en": "Hmm, she could be a spy... Send a few men to dispose of her.",
-            "ja": "王妃の手の者かもしれんな 兵を送って始末せい！",
-            "vi": "Có lẽ là người của Vương phi. Phái binh đến mà khử!"
+            "en": "This... This can't be... Puny soldiers... from Verje... can't be this strong...!",
+            "ja": "話が違うぞ…… ヴェルジェの兵ごときが これほど強いはずが……！",
+            "vi": "Tụi lính Verge sao mà mạnh dữ..."
           }
         },
         {
-          "fileId": "MB1_MB28",
-          "sceneId": 8,
+          "fileId": "MB1_DMESPLH",
+          "sceneId": 140,
           "context": {
-            "en": "Story Event 28 (MB28) — Russ, Yazam, Eritz — Scene #8",
-            "ja": "ストーリー会話 28 (MB28) — ルース・ヤーザム・エリッツ — シーン #8",
-            "vi": "Hội thoại Cốt truyện 28 (MB28) — LOOTH, YAZAM, ELITH — Cảnh #8"
+            "en": "Character Death Quotes (Holmes Route) — Scene #140",
+            "ja": "キャラクター死亡台詞（ホームズ軍） — シーン #140",
+            "vi": "Lời trăn trối khi tử trận (Tuyến Holmes) — Cảnh #140"
           },
           "text": {
-            "en": "Filthy rebels! You will fall by my blade!",
-            "ja": "おのれ…… 国賊どもめがっ！",
-            "vi": "Khốn kiếp... Cái lũ quốc tặc! Cái đồ cướp nước!"
+            "en": "This... This can't be... Puny soldiers... from Verje... can't be this strong...!",
+            "ja": "話が違うぞ…… ヴェルジェの兵ごときが これほど強いはずが……！",
+            "vi": "Tụi lính Verge sao mà mạnh dữ..."
           }
         }
       ]
@@ -57059,6 +58863,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 144,
+        "sceneIndex": 76,
+        "preview": "It can't be! How could this fort be taken by such a hodgepodge of an army?!"
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 144,
+        "sceneIndex": 73,
+        "preview": "It can't be...! How could this fort be taken by such a hodgepodge of an army?!"
+      },
+      {
         "fileId": "MB1_MB25",
         "file": "MB25.MES",
         "title": {
@@ -57222,17 +59050,17 @@
           }
         },
         {
-          "fileId": "MB1_MB9",
-          "sceneId": 6,
+          "fileId": "MB1_DMESPLH",
+          "sceneId": 144,
           "context": {
-            "en": "Story Event 9 (MB9) — Runan, Welt Elder, Eugen — Scene #6",
-            "ja": "ストーリー会話 9 (MB9) — リュナン・ウェルトの老人・オイゲン — シーン #6",
-            "vi": "Hội thoại Cốt truyện 9 (MB9) — RUNAN, Trưởng bối Welt, Oigen — Cảnh #6"
+            "en": "Character Death Quotes (Holmes Route) — Scene #144",
+            "ja": "キャラクター死亡台詞（ホームズ軍） — シーン #144",
+            "vi": "Lời trăn trối khi tử trận (Tuyến Holmes) — Cảnh #144"
           },
           "text": {
-            "en": "W-Who the hell are you!? Aaughh! P-Please stop! Don't kill me!",
-            "ja": "な、なんだお前は！ ぐぐぐ……苦しい、止めてくれ……",
-            "vi": "Sao,mày là thằng khốn nào! Khặc...Ngạt thở...Thả tao ra!"
+            "en": "It can't be...! How could this fort be taken by such a hodgepodge of an army?!",
+            "ja": "バアな……！ 寄せ集めの烏合の衆に この砦を落とされるとは……！",
+            "vi": "Không thể nào...! Chỉ là một lũ ô hợp!"
           }
         }
       ]
@@ -57365,6 +59193,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 145,
+        "sceneIndex": 77,
+        "preview": "You dogs...! Don't you dare... touch... my treasures...!"
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 145,
+        "sceneIndex": 74,
+        "preview": "You dogs...! Don't you dare... touch... my treasures...!"
+      },
+      {
         "fileId": "MB1_MB10",
         "file": "MB10.MES",
         "title": {
@@ -57466,31 +59318,31 @@
           }
         },
         {
-          "fileId": "MB1_MB38",
-          "sceneId": 2,
+          "fileId": "MB1_DMESPL",
+          "sceneId": 145,
           "context": {
-            "en": "Story Event 38 (MB38) — Mintz, Guard, Carnell — Scene #2",
-            "ja": "ストーリー会話 38 (MB38) — ミンツ・警備兵・カーネル — シーン #2",
-            "vi": "Hội thoại Cốt truyện 38 (MB38) — MINTZ, Lính gác, CARNEL — Cảnh #2"
+            "en": "Character Death Quotes (Runan / General) — Scene #145",
+            "ja": "キャラクター死亡台詞（一般・リュナン軍） — シーン #145",
+            "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan) — Cảnh #145"
           },
           "text": {
-            "en": "Stop it, stop it, stop it! Why won't you die already?!",
-            "ja": "くそっ、追いつかれたか！ こんなところで死んでたまるかっ！",
-            "vi": "Khốn kiếp,chúng đã đuổi tới đây rồi sao!Chó chết chó chết chó... Giặc tới nhà con gà cũng thiến, nhầm,cũng chiến..."
+            "en": "You dogs...! Don't you dare... touch... my treasures...!",
+            "ja": "野良犬どもめ…… わしの宝に…… 触る……な……",
+            "vi": "Lũ chó hoang chớ có động vào báu vật của ta..."
           }
         },
         {
-          "fileId": "MG1_GEVMSG12",
-          "sceneId": 17,
+          "fileId": "MB1_DMESPLH",
+          "sceneId": 145,
           "context": {
-            "en": "Runan Route Interlude 12 — Welt Elder, Pavlov, Carnell — Scene #17",
-            "ja": "リュナン編 幕間イベント 12 — ウェルトの老人・パブロフ・カーネル — シーン #17",
-            "vi": "Sự kiện Chuyển tiếp Tuyến Runan 12 — Trưởng bối Welt, PABLOF, CARNEL — Cảnh #17"
+            "en": "Character Death Quotes (Holmes Route) — Scene #145",
+            "ja": "キャラクター死亡台詞（ホームズ軍） — シーン #145",
+            "vi": "Lời trăn trối khi tử trận (Tuyến Holmes) — Cảnh #145"
           },
           "text": {
-            "en": "You're quite the busy man, Pavlov.",
-            "ja": "パブロフ伯爵 何かとお忙しいようですな",
-            "vi": "Bá tước Pablof có vẻ bận rộn quá nhỉ."
+            "en": "You dogs...! Don't you dare... touch... my treasures...!",
+            "ja": "野良犬どもめ…… わしの宝に…… 触る……な……",
+            "vi": "Bọn chó hoang... Chớ có động vào bảo vật của ta..."
           }
         }
       ]
@@ -57686,6 +59538,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 146,
+        "sceneIndex": 61,
+        "preview": "Gah... That really hurts... Remember well... you dastard: My name is Maerchen! Uwahhh...!"
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 146,
+        "sceneIndex": 58,
+        "preview": "Dammit...! This really hurts! Gah... Remember this face! My name is Maerchen! Remember... me..."
+      },
       {
         "fileId": "MB1_MB102",
         "file": "MB102.MES",
@@ -57980,6 +59856,20 @@
       },
       "notableQuotes": [
         {
+          "fileId": "MB1_DMESPLH",
+          "sceneId": 146,
+          "context": {
+            "en": "Character Death Quotes (Holmes Route) — Scene #146",
+            "ja": "キャラクター死亡台詞（ホームズ軍） — シーン #146",
+            "vi": "Lời trăn trối khi tử trận (Tuyến Holmes) — Cảnh #146"
+          },
+          "text": {
+            "en": "Dammit...! This really hurts! Gah... Remember this face! My name is Maerchen! Remember... me...",
+            "ja": "くぅ……いてえよ 貴様ら……覚えていやがれ 俺の名はメルヘン……だ ぐふっ",
+            "vi": "Tụi bây nhớ đó... Đau quá đi... Tên tao là Melhen!"
+          }
+        },
+        {
           "fileId": "MB1_MB128",
           "sceneId": 6,
           "context": {
@@ -57994,31 +59884,17 @@
           }
         },
         {
-          "fileId": "MB1_MB106",
-          "sceneId": 2,
+          "fileId": "MB1_DMESPL",
+          "sceneId": 146,
           "context": {
-            "en": "Island & Location Event 106 (MB106) — Maerchen, Renee, Krishna — Scene #2",
-            "ja": "拠点・ダンジョン会話 106 (MB106) — メルヘン・レネ・クリシーヌ — シーン #2",
-            "vi": "Hội thoại Đảo & Địa điểm 106 (MB106) — MELHEN, LENE, CRISEENU — Cảnh #2"
+            "en": "Character Death Quotes (Runan / General) — Scene #146",
+            "ja": "キャラクター死亡台詞（一般・リュナン軍） — シーン #146",
+            "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan) — Cảnh #146"
           },
           "text": {
-            "en": "What have you idiots done?! I said catch her, not scare her off the side of the ship!",
-            "ja": "ば、ばかやろ 海に突き落としてどおすんでぇ！",
-            "vi": "Ngu như bò! Đẩy nó xuống biển làm gì hả!"
-          }
-        },
-        {
-          "fileId": "MB1_MB102",
-          "sceneId": 0,
-          "context": {
-            "en": "Island & Location Event 102 (MB102) — Attrom, Maerchen, Renee — Scene #0",
-            "ja": "拠点・ダンジョン会話 102 (MB102) — アトロム・メルヘン・レネ — シーン #0",
-            "vi": "Hội thoại Đảo & Địa điểm 102 (MB102) — ATROM, MELHEN, LENE — Cảnh #0"
-          },
-          "text": {
-            "en": "Your sister? Oh, you must mean that girl. Hey, Renee! Is this guy your brother?",
-            "ja": "姉さんだと？ ああ、あの女のことか おい、レネ こいつはお前の弟なのか",
-            "vi": "Đại tỷ hả? Là nữ nhân đó sao. Nè Lene! Cái thằng oắt con này là đệ của cô hả?"
+            "en": "Gah... That really hurts... Remember well... you dastard: My name is Maerchen! Uwahhh...!",
+            "ja": "くぅ……いてえよ 貴様ら……覚えていやがれ 俺の名はメルヘン……だ ぐふっ",
+            "vi": "Mẹ nó,đau quá đi! Tên tao là Melhen...... Hãy nhớ đó!"
           }
         }
       ]
@@ -58412,7 +60288,32 @@
         ]
       }
     ],
-    "dialogueRefs": [],
+    "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 148,
+        "sceneIndex": 78,
+        "preview": "N...No way...  How could I... Urgghh..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 148,
+        "sceneIndex": 75,
+        "preview": "N...No way...  How could I... Urgghh..."
+      }
+    ],
     "growths": {
       "hp": 20,
       "str": 20,
@@ -58450,7 +60351,36 @@
         "vi": "Phó tướng tại Chương 20 (BM25)."
       },
       "endingNote": null,
-      "notableQuotes": []
+      "notableQuotes": [
+        {
+          "fileId": "MB1_DMESPL",
+          "sceneId": 148,
+          "context": {
+            "en": "Character Death Quotes (Runan / General) — Scene #148",
+            "ja": "キャラクター死亡台詞（一般・リュナン軍） — シーン #148",
+            "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan) — Cảnh #148"
+          },
+          "text": {
+            "en": "N...No way... How could I... Urgghh...",
+            "ja": "ま……まさか……この俺が…… ううっ……",
+            "vi": "Đời quá phũ!"
+          }
+        },
+        {
+          "fileId": "MB1_DMESPLH",
+          "sceneId": 148,
+          "context": {
+            "en": "Character Death Quotes (Holmes Route) — Scene #148",
+            "ja": "キャラクター死亡台詞（ホームズ軍） — シーン #148",
+            "vi": "Lời trăn trối khi tử trận (Tuyến Holmes) — Cảnh #148"
+          },
+          "text": {
+            "en": "N...No way... How could I... Urgghh...",
+            "ja": "ま……まさか……この俺が…… ううっ……",
+            "vi": "Lẽ nào ta lại... Chết là sao..."
+          }
+        }
+      ]
     }
   },
   {
@@ -58613,6 +60543,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 150,
+        "sceneIndex": 79,
+        "preview": "Lord Chancellor... I fought to the death... Do not harm... my family..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 150,
+        "sceneIndex": 76,
+        "preview": "Lord Chancellor... I fought to the death... Do not harm... my family..."
+      },
+      {
         "fileId": "MB1_MB28",
         "file": "MB28.MES",
         "title": {
@@ -58688,6 +60642,34 @@
       "endingNote": null,
       "notableQuotes": [
         {
+          "fileId": "MB1_DMESPL",
+          "sceneId": 150,
+          "context": {
+            "en": "Character Death Quotes (Runan / General) — Scene #150",
+            "ja": "キャラクター死亡台詞（一般・リュナン軍） — シーン #150",
+            "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan) — Cảnh #150"
+          },
+          "text": {
+            "en": "Lord Chancellor... I fought to the death... Do not harm... my family...",
+            "ja": "宰相よ…… わしは最後まで戦った…… 妻と子には……手を出すな……",
+            "vi": "Hỡi Tể tướng... Ta đã chiến đấu tới cùng,chớ có động vào vợ con ta!"
+          }
+        },
+        {
+          "fileId": "MB1_DMESPLH",
+          "sceneId": 150,
+          "context": {
+            "en": "Character Death Quotes (Holmes Route) — Scene #150",
+            "ja": "キャラクター死亡台詞（ホームズ軍） — シーン #150",
+            "vi": "Lời trăn trối khi tử trận (Tuyến Holmes) — Cảnh #150"
+          },
+          "text": {
+            "en": "Lord Chancellor... I fought to the death... Do not harm... my family...",
+            "ja": "宰相よ…… わしは最後まで戦った…… 妻と子には……手を出すな……",
+            "vi": "Tể tướng...Ta đã chiến đấu...Chớ có động vào vợ con ta!"
+          }
+        },
+        {
           "fileId": "MB1_MB28",
           "sceneId": 2,
           "context": {
@@ -58699,34 +60681,6 @@
             "en": "I commend your bravery in facing me, but you are no match for my lance!",
             "ja": "わしに向かってくるとはよい度胸だ この鋼の憧のサビにしてくれよう！",
             "vi": "Khá khen cho lòng quả cảm dám xông vào ta! Làm mồi cho ngọn cương thương này đi!"
-          }
-        },
-        {
-          "fileId": "MB1_MB3",
-          "sceneId": 7,
-          "context": {
-            "en": "Story Event 3 (MB3) — Welt Woman, Welt Townsman, Welt Villager — Scene #7",
-            "ja": "ストーリー会話 3 (MB3) — ウェルトの女性・ウェルトの市民・ウェルトの町人 — シーン #7",
-            "vi": "Hội thoại Cốt truyện 3 (MB3) — Phụ nữ Welt, Dân thành Welt, Người dân Welt — Cảnh #7"
-          },
-          "text": {
-            "en": "Excellent... Our cavalry will make mincemeat of them. Give the order to engage the enemy. I shall give a grand reward to whomever brings me their commander's head! This is your chance to move up in the world, men!",
-            "ja": "ほほう、歩兵を含む混賊軍か 騎馬部隊のよい餌食だな よし、全軍同時に突撃せよ 一撃を与えた後離脱 間合いを取って有利に戦え 敵の首を得た者には その身分によって賞金を与える これは出世のチャンスだ 早いもの勝ちだぞ！",
-            "vi": "Hà hà,chúng là đội quân hỗn hợp gồm bộ binh à.Mồi ngon cho kỵ binh của chúng ta đây. Được,toàn quân đồng thời đột kích! Sau khi tấn công một đợt thì nhất tề thoát ly!Hãy tính toán cự ly để chiến đấu có lợi nhất! Kẻ nào lấy được thủ cấp của địch thì ta sẽ ban thưởng theo thân phận! Đây là cơ hội để xuất thế lập thân! Binh quý thần tốc,phải đánh ngay!"
-          }
-        },
-        {
-          "fileId": "MG1_GEVMSG07",
-          "sceneId": 65539,
-          "context": {
-            "en": "Runan Route Interlude 7 — Codha, Zoa Strategist, Eritz — Scene #65539",
-            "ja": "リュナン編 幕間イベント 7 — コッダ・ゾーア軍師・エリッツ — シーン #65539",
-            "vi": "Sự kiện Chuyển tiếp Tuyến Runan 7 — CODDA, Quân sư Zoa, ELITH — Cảnh #65539"
-          },
-          "text": {
-            "en": "Lord Codha, you summoned me?",
-            "ja": "コッダ伯爵、お呼びとか？",
-            "vi": "Bá tước Codda,ngài cho gọi tôi?"
           }
         }
       ]
@@ -58856,7 +60810,32 @@
         ]
       }
     ],
-    "dialogueRefs": [],
+    "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 151,
+        "sceneIndex": 80,
+        "preview": "O God... Please forgive us our sins..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 151,
+        "sceneIndex": 77,
+        "preview": "O God... Please forgive us our sins..."
+      }
+    ],
     "growths": {
       "hp": 20,
       "str": 20,
@@ -58894,7 +60873,36 @@
         "vi": "Phó tướng Giám mục tại Chương 17 (BM11)."
       },
       "endingNote": null,
-      "notableQuotes": []
+      "notableQuotes": [
+        {
+          "fileId": "MB1_DMESPL",
+          "sceneId": 151,
+          "context": {
+            "en": "Character Death Quotes (Runan / General) — Scene #151",
+            "ja": "キャラクター死亡台詞（一般・リュナン軍） — シーン #151",
+            "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan) — Cảnh #151"
+          },
+          "text": {
+            "en": "O God... Please forgive us our sins...",
+            "ja": "神よ…… 罪深き我らに慈悲を……",
+            "vi": "Hỡi thần linh... Xin hãy thương xót chúng con tội lỗi..."
+          }
+        },
+        {
+          "fileId": "MB1_DMESPLH",
+          "sceneId": 151,
+          "context": {
+            "en": "Character Death Quotes (Holmes Route) — Scene #151",
+            "ja": "キャラクター死亡台詞（ホームズ軍） — シーン #151",
+            "vi": "Lời trăn trối khi tử trận (Tuyến Holmes) — Cảnh #151"
+          },
+          "text": {
+            "en": "O God... Please forgive us our sins...",
+            "ja": "神よ…… 罪深き我らに慈悲を……",
+            "vi": "Hỡi thần linh... Hãy rũ lòng thương xót chúng con tội lỗi..."
+          }
+        }
+      ]
     }
   },
   {
@@ -59023,6 +61031,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 152,
+        "sceneIndex": 81,
+        "preview": "Ugh... I failed..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 152,
+        "sceneIndex": 78,
+        "preview": "Ugh... I failed..."
+      },
       {
         "fileId": "MB1_MB0",
         "file": "MB0.MES",
@@ -59380,6 +61412,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 155,
+        "sceneIndex": 82,
+        "preview": "Kuh... You imbeciles...!"
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 155,
+        "sceneIndex": 79,
+        "preview": "Kuh... You imbeciles...!"
+      },
       {
         "fileId": "MB1_MB122",
         "file": "MB122.MES",
@@ -59781,6 +61837,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 156,
+        "sceneIndex": 62,
+        "preview": "Shigen..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 156,
+        "sceneIndex": 59,
+        "preview": "Shigen... I'm glad that I could see you again..."
+      },
       {
         "fileId": "MB1_MB107",
         "file": "MB107.MES",
@@ -60608,6 +62688,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 160,
+        "sceneIndex": 83,
+        "preview": "Damn... Perhaps... Siding with Chancellor Codha... was a mistake after all..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 160,
+        "sceneIndex": 80,
+        "preview": "Damn... Perhaps... Siding with Chancellor Codha... was a mistake after all..."
+      },
+      {
         "fileId": "MB1_MB28",
         "file": "MB28.MES",
         "title": {
@@ -60745,31 +62849,31 @@
           }
         },
         {
-          "fileId": "MB1_MB7",
-          "sceneId": 1,
+          "fileId": "MB1_DMESPL",
+          "sceneId": 160,
           "context": {
-            "en": "Story Event 7 (MB7) — Roger, Codha, Berom — Scene #1",
-            "ja": "ストーリー会話 7 (MB7) — ロジャー・コッダ・ベロム — シーン #1",
-            "vi": "Hội thoại Cốt truyện 7 (MB7) — ROGER, CODDA, BEROM — Cảnh #1"
+            "en": "Character Death Quotes (Runan / General) — Scene #160",
+            "ja": "キャラクター死亡台詞（一般・リュナン軍） — シーン #160",
+            "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan) — Cảnh #160"
           },
           "text": {
-            "en": "Yes, sir! I shall dispatch our best troops to engage them at once. I will stand guard here, so feel free to return to the palace, milord.",
-            "ja": "はっ、ただちに 精鋭部隊を差し向けます ここは私が守りますゆえ 宰相は王宮内にお戻りください",
-            "vi": "Vâng,tiểu nhân sẽ lập tức phái đội quân tinh nhuệ đến. Tiểu nhân sẽ phòng thủ nơi này, Tể tướng cứ trở về Vương cung."
+            "en": "Damn... Perhaps... Siding with Chancellor Codha... was a mistake after all...",
+            "ja": "くそっ…… 宰相の下についたのは 間違いだったか……",
+            "vi": "Chết tiệt... Ta theo Tể tướng là sai lầm sao..."
           }
         },
         {
-          "fileId": "MB1_MB7",
-          "sceneId": 2,
+          "fileId": "MB1_DMESPLH",
+          "sceneId": 160,
           "context": {
-            "en": "Story Event 7 (MB7) — Roger, Codha, Berom — Scene #2",
-            "ja": "ストーリー会話 7 (MB7) — ロジャー・コッダ・ベロム — シーン #2",
-            "vi": "Hội thoại Cốt truyện 7 (MB7) — ROGER, CODDA, BEROM — Cảnh #2"
+            "en": "Character Death Quotes (Holmes Route) — Scene #160",
+            "ja": "キャラクター死亡台詞（ホームズ軍） — シーン #160",
+            "vi": "Lời trăn trối khi tử trận (Tuyến Holmes) — Cảnh #160"
           },
           "text": {
-            "en": "Yes, sir! I shall dispatch our best troops to engage them at once. I will stand guard here, so feel free to return to the palace, milord.",
-            "ja": "はっ、ただちに 精鋭部隊を差し向けます ここは私が守りますゆえ 宰相は王宮内にお戻りください",
-            "vi": "Vâng,tiểu nhân sẽ lập tức phái đội quân tinh nhuệ đến. Tiểu nhân sẽ phòng thủ nơi này, Tể tướng cứ trở về Vương cung."
+            "en": "Damn... Perhaps... Siding with Chancellor Codha... was a mistake after all...",
+            "ja": "くそっ…… 宰相の下についたのは 間違いだったか……",
+            "vi": "Ta theo Tể tướng là sai lầm sao..."
           }
         }
       ]
@@ -60891,6 +62995,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 161,
+        "sceneIndex": 84,
+        "preview": "Guh... O God of Darkness, lead my soul into your embrace..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 161,
+        "sceneIndex": 81,
+        "preview": "Guh... O God of Darkness, lead my soul into your embrace..."
+      },
+      {
         "fileId": "MB1_MB33",
         "file": "MB33.MES",
         "title": {
@@ -60968,17 +63096,31 @@
           }
         },
         {
-          "fileId": "MG1_GEVMSG08",
-          "sceneId": 24,
+          "fileId": "MB1_DMESPL",
+          "sceneId": 161,
           "context": {
-            "en": "Runan Route Interlude 8 — Guenchaos, Townsfolk, Cunedd — Scene #24",
-            "ja": "リュナン編 幕間イベント 8 — グエンカオス・町民・クヌード — シーン #24",
-            "vi": "Sự kiện Chuyển tiếp Tuyến Runan 8 — GUEN CHAOS, Dân thị trấn, KUNUDO — Cảnh #24"
+            "en": "Character Death Quotes (Runan / General) — Scene #161",
+            "ja": "キャラクター死亡台詞（一般・リュナン軍） — シーン #161",
+            "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan) — Cảnh #161"
           },
           "text": {
-            "en": "Your Excellency. I believe that, since we have had such difficulty in finding it, it must be in the hands of Octavus's daughter after all.",
-            "ja": "グエン様 これだけ探しても見つからぬとなると やはりオクトバスの娘が 持っておるのでございましょう",
-            "vi": "Ngài Guen,đã tìm kiếm vậy rồi mà vẫn không thấy thì hẳn là đứa con gái của Octovas đang giữ rồi."
+            "en": "Guh... O God of Darkness, lead my soul into your embrace...",
+            "ja": "ぐっ…… 暗黒神よ 我が魂を御許に……",
+            "vi": "Hỡi hắc ám thần, hãy lấy đi linh hồn ta!"
+          }
+        },
+        {
+          "fileId": "MB1_DMESPLH",
+          "sceneId": 161,
+          "context": {
+            "en": "Character Death Quotes (Holmes Route) — Scene #161",
+            "ja": "キャラクター死亡台詞（ホームズ軍） — シーン #161",
+            "vi": "Lời trăn trối khi tử trận (Tuyến Holmes) — Cảnh #161"
+          },
+          "text": {
+            "en": "Guh... O God of Darkness, lead my soul into your embrace...",
+            "ja": "ぐっ…… 暗黒神よ 我が魂を御許に……",
+            "vi": "Hỡi Hắc ám thần... Linh hồn ta về bên ngài..."
           }
         }
       ]
@@ -61658,6 +63800,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 163,
+        "sceneIndex": 85,
+        "preview": "Gah... O Great Gerxel... Bring your retribution upon these foolish heathens..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 163,
+        "sceneIndex": 82,
+        "preview": "Gah... O Great Gerxel... Bring your retribution upon these foolish heathens..."
+      },
+      {
         "fileId": "MB1_MB11",
         "file": "MB11.MES",
         "title": {
@@ -61735,17 +63901,31 @@
           }
         },
         {
-          "fileId": "MB1_MB38",
-          "sceneId": 6,
+          "fileId": "MB1_DMESPL",
+          "sceneId": 163,
           "context": {
-            "en": "Story Event 38 (MB38) — Mintz, Guard, Carnell — Scene #6",
-            "ja": "ストーリー会話 38 (MB38) — ミンツ・警備兵・カーネル — シーン #6",
-            "vi": "Hội thoại Cốt truyện 38 (MB38) — MINTZ, Lính gác, CARNEL — Cảnh #6"
+            "en": "Character Death Quotes (Runan / General) — Scene #163",
+            "ja": "キャラクター死亡台詞（一般・リュナン軍） — シーン #163",
+            "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan) — Cảnh #163"
           },
           "text": {
-            "en": "Go, my minions! Subdue these fools for me!",
-            "ja": "くっ…… 息子たちよ、何をしておる こやつらを、わしに近づけるなっ！",
-            "vi": "Điên thật... Hỡi lũ con ta,các ngươi đang làm gì vậy!?Chớ có để bọn chúng tới gần ta!"
+            "en": "Gah... O Great Gerxel... Bring your retribution upon these foolish heathens...",
+            "ja": "くっ…… ガーゼル神よ こやつらに災いあれ……！",
+            "vi": "Hỡi thần Garzel, hãy giáng tai họa xuống đầu chúng!"
+          }
+        },
+        {
+          "fileId": "MB1_DMESPLH",
+          "sceneId": 163,
+          "context": {
+            "en": "Character Death Quotes (Holmes Route) — Scene #163",
+            "ja": "キャラクター死亡台詞（ホームズ軍） — シーン #163",
+            "vi": "Lời trăn trối khi tử trận (Tuyến Holmes) — Cảnh #163"
+          },
+          "text": {
+            "en": "Gah... O Great Gerxel... Bring your retribution upon these foolish heathens...",
+            "ja": "くっ…… ガーゼル神よ こやつらに災いあれ……！",
+            "vi": "Hỡi thần Garzel, hãy giáng tai họa xuống đầu chúng..."
           }
         }
       ]
@@ -61840,6 +64020,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 164,
+        "sceneIndex": 86,
+        "preview": "Damn you... Gramud's little brat...!"
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 164,
+        "sceneIndex": 83,
+        "preview": "Damn you... Gramud's little brat...!"
+      },
       {
         "fileId": "MB1_MB34",
         "file": "MB34.MES",
@@ -62366,7 +64570,32 @@
         ]
       }
     ],
-    "dialogueRefs": [],
+    "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 167,
+        "sceneIndex": 87,
+        "preview": "Gaaah... Be with me at the end, O God..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 167,
+        "sceneIndex": 84,
+        "preview": "Gaaah... Be with me at the end, O God..."
+      }
+    ],
     "growths": {
       "hp": 20,
       "str": 20,
@@ -62404,7 +64633,36 @@
         "vi": "Phó tướng Triệu hồi sư Chương 12 (BM65)."
       },
       "endingNote": null,
-      "notableQuotes": []
+      "notableQuotes": [
+        {
+          "fileId": "MB1_DMESPL",
+          "sceneId": 167,
+          "context": {
+            "en": "Character Death Quotes (Runan / General) — Scene #167",
+            "ja": "キャラクター死亡台詞（一般・リュナン軍） — シーン #167",
+            "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan) — Cảnh #167"
+          },
+          "text": {
+            "en": "Gaaah... Be with me at the end, O God...",
+            "ja": "クッ…… 邪神は我と共にあり……",
+            "vi": "Khặc khặc... Tà thần muôn năm..."
+          }
+        },
+        {
+          "fileId": "MB1_DMESPLH",
+          "sceneId": 167,
+          "context": {
+            "en": "Character Death Quotes (Holmes Route) — Scene #167",
+            "ja": "キャラクター死亡台詞（ホームズ軍） — シーン #167",
+            "vi": "Lời trăn trối khi tử trận (Tuyến Holmes) — Cảnh #167"
+          },
+          "text": {
+            "en": "Gaaah... Be with me at the end, O God...",
+            "ja": "クッ…… 邪神は我と共にあり……",
+            "vi": "Khặc... Tà thần luôn ở bên bọn ta..."
+          }
+        }
+      ]
     }
   },
   {
@@ -62518,7 +64776,32 @@
         ]
       }
     ],
-    "dialogueRefs": [],
+    "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 168,
+        "sceneIndex": 88,
+        "preview": "Damn you! I won't forget this... Gaaah..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 168,
+        "sceneIndex": 85,
+        "preview": "Damn you! I won't forget this... Gaaah..."
+      }
+    ],
     "growths": {
       "hp": 0,
       "str": 0,
@@ -62556,7 +64839,36 @@
         "vi": "Phó tướng sơn tặc Chương 17 (BM11)."
       },
       "endingNote": null,
-      "notableQuotes": []
+      "notableQuotes": [
+        {
+          "fileId": "MB1_DMESPL",
+          "sceneId": 168,
+          "context": {
+            "en": "Character Death Quotes (Runan / General) — Scene #168",
+            "ja": "キャラクター死亡台詞（一般・リュナン軍） — シーン #168",
+            "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan) — Cảnh #168"
+          },
+          "text": {
+            "en": "Damn you! I won't forget this... Gaaah...",
+            "ja": "ちくしょう 覚えてやがれ…… ぐふっ",
+            "vi": "Chó chết... Hãy nhớ đó..."
+          }
+        },
+        {
+          "fileId": "MB1_DMESPLH",
+          "sceneId": 168,
+          "context": {
+            "en": "Character Death Quotes (Holmes Route) — Scene #168",
+            "ja": "キャラクター死亡台詞（ホームズ軍） — シーン #168",
+            "vi": "Lời trăn trối khi tử trận (Tuyến Holmes) — Cảnh #168"
+          },
+          "text": {
+            "en": "Damn you! I won't forget this... Gaaah...",
+            "ja": "ちくしょう 覚えてやがれ…… ぐふっ",
+            "vi": "Súc sinh! Hãy nhớ đó!"
+          }
+        }
+      ]
     }
   },
   {
@@ -62656,6 +64968,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 169,
+        "sceneIndex": 89,
+        "preview": "Such a shame... Your Majesty...  Please forgive me...!"
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 169,
+        "sceneIndex": 86,
+        "preview": "Such a shame... Your Majesty...  Please forgive me...!"
+      },
       {
         "fileId": "MB1_MB18",
         "file": "MB18.MES",
@@ -62924,6 +65260,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 170,
+        "sceneIndex": 90,
+        "preview": "So, the great Condor Squad... falls here..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 170,
+        "sceneIndex": 87,
+        "preview": "So, the great Condor Squad... falls here..."
+      },
+      {
         "fileId": "MB1_MB142",
         "file": "MB142.MES",
         "title": {
@@ -63063,17 +65423,17 @@
           }
         },
         {
-          "fileId": "MB1_MB142",
-          "sceneId": 0,
+          "fileId": "MB1_DMESPL",
+          "sceneId": 170,
           "context": {
-            "en": "Island & Location Event 142 (MB142) — Andrew, Simon, Philip — Scene #0",
-            "ja": "拠点・ダンジョン会話 142 (MB142) — アンデレ・シモン・ピリポ — シーン #0",
-            "vi": "Hội thoại Đảo & Địa điểm 142 (MB142) — ANDELA, SIMON, PIRIPO — Cảnh #0"
+            "en": "Character Death Quotes (Runan / General) — Scene #170",
+            "ja": "キャラクター死亡台詞（一般・リュナン軍） — シーン #170",
+            "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan) — Cảnh #170"
           },
           "text": {
-            "en": "Ridiculous, that's what. He's been itching to see combat again for such a long time, he refuses to do anything short of charging the enemy head-on. That fool is sprinting to his own death.",
-            "ja": "話にならん 功に焦って自滅したいらしい",
-            "vi": "Chẳng nói chuyện gì được. Có vẻ hắn muốn tranh công và sẽ tự diệt mình thôi."
+            "en": "So, the great Condor Squad... falls here...",
+            "ja": "無敵のコンドルが…… 破られたと……いうのか……",
+            "vi": "Condor bất bại ta giờ thành thất bại rồi sao..."
           }
         }
       ]
@@ -63198,6 +65558,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 171,
+        "sceneIndex": 91,
+        "preview": "Agh... Please don't kill me...!"
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 171,
+        "sceneIndex": 88,
+        "preview": "Agh... Please don't kill me...!"
+      },
+      {
         "fileId": "MB1_MB142",
         "file": "MB142.MES",
         "title": {
@@ -63298,6 +65682,20 @@
             "en": "Welcome back, Captain Simon. What were Sir Zepp's orders?",
             "ja": "シモン、戻ったのか ゼップは何と言っていた？",
             "vi": "Simon,về rồi sao? Tên Zepp nói gì vậy?"
+          }
+        },
+        {
+          "fileId": "MB1_DMESPL",
+          "sceneId": 171,
+          "context": {
+            "en": "Character Death Quotes (Runan / General) — Scene #171",
+            "ja": "キャラクター死亡台詞（一般・リュナン軍） — シーン #171",
+            "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan) — Cảnh #171"
+          },
+          "text": {
+            "en": "Agh... Please don't kill me...!",
+            "ja": "くっ…… やるな……！",
+            "vi": "Khốn kiếp...!"
           }
         }
       ]
@@ -63422,6 +65820,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 172,
+        "sceneIndex": 92,
+        "preview": "How could we... lose to them?"
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 172,
+        "sceneIndex": 89,
+        "preview": "How could we... lose to them...?"
+      },
+      {
         "fileId": "MB1_MB142",
         "file": "MB142.MES",
         "title": {
@@ -63525,17 +65947,17 @@
           }
         },
         {
-          "fileId": "MB1_MB36",
-          "sceneId": 1,
+          "fileId": "MB1_DMESPLH",
+          "sceneId": 172,
           "context": {
-            "en": "Story Event 36 (MB36) — Runan, Eugen, Simon — Scene #1",
-            "ja": "ストーリー会話 36 (MB36) — リュナン・オイゲン・シモン — シーン #1",
-            "vi": "Hội thoại Cốt truyện 36 (MB36) — RUNAN, Oigen, SIMON — Cảnh #1"
+            "en": "Character Death Quotes (Holmes Route) — Scene #172",
+            "ja": "キャラクター死亡台詞（ホームズ軍） — シーン #172",
+            "vi": "Lời trăn trối khi tử trận (Tuyến Holmes) — Cảnh #172"
           },
           "text": {
-            "en": "Leave it to us, Captain!",
-            "ja": "いつでも出られますぜ、隊長！",
-            "vi": "Tui có thể xuất trận bất cứ lúc nào,thưa đội trưởng!"
+            "en": "How could we... lose to them...?",
+            "ja": "俺たちが…… こんな奴らに……",
+            "vi": "Ta mà thảm bại vì bọn ất ơ này sao..."
           }
         }
       ]
@@ -63660,6 +66082,30 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 173,
+        "sceneIndex": 93,
+        "preview": "Will I never... return home to Sophia...?"
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 173,
+        "sceneIndex": 90,
+        "preview": "Will I never... return home to Sophia...?"
+      },
+      {
         "fileId": "MB1_MB142",
         "file": "MB142.MES",
         "title": {
@@ -63760,6 +66206,20 @@
             "en": "Let's go! Face the wrath of the Condor Squad!",
             "ja": "……ゆくぞ！",
             "vi": "...Đi nào!"
+          }
+        },
+        {
+          "fileId": "MB1_DMESPL",
+          "sceneId": 173,
+          "context": {
+            "en": "Character Death Quotes (Runan / General) — Scene #173",
+            "ja": "キャラクター死亡台詞（一般・リュナン軍） — シーン #173",
+            "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan) — Cảnh #173"
+          },
+          "text": {
+            "en": "Will I never... return home to Sophia...?",
+            "ja": "ソフィフへは…… 帰れんか……",
+            "vi": "Ta không trở về Sophia được sao..."
           }
         }
       ]
@@ -63883,6 +66343,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 174,
+        "sceneIndex": 94,
+        "preview": "Such... strength..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 174,
+        "sceneIndex": 91,
+        "preview": "Such... strength..."
+      },
       {
         "fileId": "MB1_MB142",
         "file": "MB142.MES",
@@ -100551,7 +103035,32 @@
         ]
       }
     ],
-    "dialogueRefs": [],
+    "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 238,
+        "sceneIndex": 95,
+        "preview": "You pathetic insects...! You shall all feel the wrath of Gerxel's judgment!"
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 238,
+        "sceneIndex": 92,
+        "preview": "You pathetic insects...! You shall all feel the wrath of Gerxel's judgment!"
+      }
+    ],
     "growths": {
       "hp": 20,
       "str": 20,
@@ -100589,7 +103098,36 @@
         "vi": "Chỉ huy địch Chương 38 (BM32) — Sinh mệnh lụi tàn."
       },
       "endingNote": null,
-      "notableQuotes": []
+      "notableQuotes": [
+        {
+          "fileId": "MB1_DMESPL",
+          "sceneId": 238,
+          "context": {
+            "en": "Character Death Quotes (Runan / General) — Scene #238",
+            "ja": "キャラクター死亡台詞（一般・リュナン軍） — シーン #238",
+            "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan) — Cảnh #238"
+          },
+          "text": {
+            "en": "You pathetic insects...! You shall all feel the wrath of Gerxel's judgment!",
+            "ja": "愚か者どもめ…… ガーゼル神の裁きを受けて 滅ぼされるがいい……",
+            "vi": "Lũ ngu xuẩn... Các ngươi sẽ bị Tà thần Garzel phán xét!"
+          }
+        },
+        {
+          "fileId": "MB1_DMESPLH",
+          "sceneId": 238,
+          "context": {
+            "en": "Character Death Quotes (Holmes Route) — Scene #238",
+            "ja": "キャラクター死亡台詞（ホームズ軍） — シーン #238",
+            "vi": "Lời trăn trối khi tử trận (Tuyến Holmes) — Cảnh #238"
+          },
+          "text": {
+            "en": "You pathetic insects...! You shall all feel the wrath of Gerxel's judgment!",
+            "ja": "愚か者どもめ…… ガーゼル神の裁きを受けて 滅ぼされるがいい……",
+            "vi": "Hỡi lũ ngu xuẩn... Hãy đón nhận sự phán xét của thần Garzel..."
+          }
+        }
+      ]
     }
   },
   {
@@ -100745,6 +103283,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 65775,
+        "sceneIndex": 96,
+        "preview": "Ugghhh... You cursed heathens..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 65775,
+        "sceneIndex": 93,
+        "preview": "Ugghhh... You cursed heathens..."
+      },
       {
         "fileId": "MB1_MB130",
         "file": "MB130.MES",
@@ -104707,6 +107269,30 @@
       }
     ],
     "dialogueRefs": [
+      {
+        "fileId": "MB1_DMESPL",
+        "file": "DMESPL.MES",
+        "title": {
+          "en": "Character Death Quotes (Runan / General)",
+          "ja": "キャラクター死亡台詞（一般・リュナン軍）",
+          "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"
+        },
+        "recordId": 263,
+        "sceneIndex": 63,
+        "preview": "Maruj... I leave everything to you..."
+      },
+      {
+        "fileId": "MB1_DMESPLH",
+        "file": "DMESPLH.MES",
+        "title": {
+          "en": "Character Death Quotes (Holmes Route)",
+          "ja": "キャラクター死亡台詞（ホームズ軍）",
+          "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"
+        },
+        "recordId": 263,
+        "sceneIndex": 60,
+        "preview": "Maruj... I leave everything to you..."
+      },
       {
         "fileId": "MB1_MB24",
         "file": "MB24.MES",

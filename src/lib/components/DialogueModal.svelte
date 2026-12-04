@@ -93,16 +93,25 @@
 		let currentSide: 'left' | 'right' = 'left';
 
 		for (const entry of displayedEntries) {
+			const firstSpeaker: unknown = entry.speakers?.[0];
+			const fallbackPortraitId =
+				typeof firstSpeaker === 'string'
+					? firstSpeaker
+					: typeof firstSpeaker === 'number'
+						? `EF${String(firstSpeaker).padStart(3, '0')}`
+						: null;
+			const fallbackEfId =
+				fallbackPortraitId && fallbackPortraitId.startsWith('BF')
+					? `EF${fallbackPortraitId.slice(2)}`
+					: fallbackPortraitId;
 			const turns: DialogueTurn[] =
 				entry.turns && entry.turns.length > 0
 					? entry.turns
 					: [
 							{
-								speakerPortraitId: entry.speakers?.[0]
-									? `EF${String(entry.speakers[0]).padStart(3, '0')}`
-									: null,
-								speakerPortraitPath: entry.speakers?.[0]
-									? `assets/sprites/portraits/EF${String(entry.speakers[0]).padStart(3, '0')}/portrait.webp`
+								speakerPortraitId: fallbackPortraitId,
+								speakerPortraitPath: fallbackEfId
+									? `assets/sprites/portraits/${fallbackEfId}/portrait.webp`
 									: null,
 								speakerCharId: null,
 								speakerName: null,
@@ -247,7 +256,7 @@
 						<div class="flex w-20 shrink-0 flex-col items-center gap-1">
 							<PortraitBox
 								portraitId={item.turn.speakerPortraitId}
-								portraitPath={item.turn.speakerPortraitPath}
+								portraitPath={item.turn.speakerPortraitPath ?? item.turn.portraitPath ?? null}
 								alt={item.turn.speakerName ? loc(item.turn.speakerName) : 'Speaker'}
 								size="md"
 								tone={isHighlight ? 'gold' : 'neutral'}

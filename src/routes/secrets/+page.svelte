@@ -2,201 +2,54 @@
 	import { onMount } from 'svelte';
 	import { base } from '$app/paths';
 	import {
-		CheckCircle2,
 		ChevronRight,
-		Circle,
 		Compass,
 		ExternalLink,
 		KeyRound,
-		RotateCcw,
+		MapPin,
 		ShieldAlert,
 		ShoppingBag,
-		TowerControl
+		Sparkles,
+		TowerControl,
+		Users
 	} from 'lucide-svelte';
+	import CharacterStatusSheet from '$lib/components/CharacterStatusSheet.svelte';
+	import PortraitBox from '$lib/components/PortraitBox.svelte';
 	import { loc, t } from '$lib/stores/i18n.svelte';
 	import { assetUrl, fetchData } from '$lib/utils/assets';
-	import type { LocalizedText, TrsItem, WalkthroughData } from '$lib/types';
+	import { itemIconIndex, spriteIconStyle } from '$lib/utils/icons';
+	import type {
+		Character,
+		LocalizedText,
+		MapIndexEntry,
+		RelationshipsData,
+		ShopEntry,
+		TrsClass,
+		TrsItem,
+		TrsSkill,
+		WalkthroughData
+	} from '$lib/types';
 
 	type SecretTab = 'secrets' | 'morse' | 'shops' | 'audit';
 
-	interface RuntimeShopEntry {
-		index: number;
-		key: number;
-		sub: number;
-		kind: number;
-		count: number;
-		items: number[];
-	}
-
 	interface ShopsData {
-		entries: RuntimeShopEntry[];
+		entries: ShopEntry[];
 		chapterOrder: unknown[];
 		pairs: unknown[];
 	}
 
-	interface ChecklistItem {
-		id: string;
-		group: 'picks' | 'leteena' | 'plum' | 'splits' | 'treasures';
-		label: LocalizedText;
-		mapId?: string;
-	}
-
-	const STORAGE_KEY = 'trs-secrets-checklist-v1';
-
-	const checklistItems: ChecklistItem[] = [
+	const keyCharacterGroups: Array<{ title: LocalizedText; charIds: number[] }> = [
 		{
-			id: 'pick1-narron-or-lee',
-			group: 'picks',
-			label: {
-				en: 'Welt 1st Pick (Post-Map 1): Choose Narron (Elite), Lee (Defense Staff), Ezekiel (Leteena), or Ruka',
-				ja: 'ウェルト第1選択（1章後）: ナロン・リー（守りの杖）・エゼキエル（レティーナ）・ルカから選択',
-				vi: 'Chọn tướng lần 1 (Sau C1): Narron, Lee (Trượng phòng thủ), Ezekiel (Leteena) hoặc Ruka'
-			}
+			title: { en: 'Welt Palace Choices (Picks 1 & 2)', ja: 'ウェルト選択加入候補', vi: 'Lựa chọn Hoàng cung Welt' },
+			charIds: [16, 39, 43, 44, 11]
 		},
 		{
-			id: 'pick2-brahd',
-			group: 'picks',
-			label: {
-				en: 'Welt/Brahd 2nd Pick (Pre-Split 1): Pick Ezekiel (if needed for Leteena) or Lionel (Spear Knight)',
-				ja: '第2選択（第1分岐前）: レティーナ目的ならエゼキエル、戦力重視ならライオネルを選択',
-				vi: 'Chọn tướng lần 2 (Trước chia quân 1): Chọn Ezekiel (nếu lấy Leteena) hoặc Lionel'
-			}
+			title: { en: 'Letena & Plum Chains', ja: 'レティーナ・プラム関連', vi: 'Chuỗi sự kiện Letena & Plum' },
+			charIds: [31, 70, 3, 4, 65, 8, 10]
 		},
 		{
-			id: 'plum-m2-mirror',
-			group: 'plum',
-			label: {
-				en: "Map 2 (BM02): Enteh visits (23,22) for Plum; Barts → Enteh → Plum visit (24,22) for Lan's Mirror",
-				ja: '第2章(BM02): エンテで(23,22)訪問しプラム加入→バーツ→エンテ→プラム順で(24,22)訪問しランの手鏡入手',
-				vi: 'Chương 2 (BM02): Enteh vào nhà (23,22) thu Plum; Barts → Enteh → Plum vào (24,22) lấy Gương Lan'
-			},
-			mapId: 'BM02'
-		},
-		{
-			id: 'plum-m14-dancer',
-			group: 'plum',
-			label: {
-				en: 'Map 14 (BM55): Have Barts or Holmes visit House 4 to rescue Plum & promote to Dancer',
-				ja: '第14章(BM55): バーツまたはホームズで4番の家を訪れ、プラムを救出して踊り子に昇格',
-				vi: 'Chương 14 (BM55): Dùng Barts hoặc Holmes vào Nhà số 4 giải cứu Plum thành Dancer'
-			},
-			mapId: 'BM55'
-		},
-		{
-			id: 'let-split1',
-			group: 'leteena',
-			label: {
-				en: 'Leteena Step 1–2: Recruit Ezekiel + send BOTH Kreiss & Arkis to Holmes at Split 1 (Post-Map 8)',
-				ja: 'レティーナ条件1-2: エゼキエル加入＋第1分岐(8章後)でクライス＆アーキスの両方をホームズ隊へ',
-				vi: 'Leteena Bước 1–2: Thu Ezekiel + đưa cả Kreiss và Arkis theo Holmes ở Chia quân 1'
-			}
-		},
-		{
-			id: 'let-verje-123',
-			group: 'leteena',
-			label: {
-				en: 'Leteena Step 3–5: Visit Verje 3 times (Both alive → Healing Drop on Kreiss → Amulet on Kreiss)',
-				ja: 'レティーナ条件3-5: ヴェルジェを3回訪問（両者生存→クライスに癒しの雫→クライスにお守り）',
-				vi: 'Leteena Bước 3–5: Thăm Verje 3 lần (Cả 2 còn sống → Healing Drop → Amulet trên Kreiss)'
-			}
-		},
-		{
-			id: 'let-m25-recruit',
-			group: 'leteena',
-			label: {
-				en: 'Leteena Step 6–8: Send Kreiss to Runan (Split 2), defeat Marco & visit (7,22) in Map 25; keep Ezekiel alive at Split 3',
-				ja: 'レティーナ条件6-8: 第2分岐でクライスをリュナン隊へ→25章でマルコ撃破＆(7,22)訪問→第3分岐でエゼキエル生存',
-				vi: 'Leteena Bước 6–8: Chuyển Kreiss sang Runan (Chia 2), hạ Marco & thăm (7,22) ở C25; giữ Ezekiel sống ở Chia 3'
-			},
-			mapId: 'BM28'
-		},
-		{
-			id: 'split1-raffin',
-			group: 'splits',
-			label: {
-				en: 'Split 1: Send Raffin to Runan for Map 10 (BM10) Dragon Knight promotion with Sharon',
-				ja: '第1分岐: ラフィンをリュナン隊へ送り、10章(BM10)クリア時にシャロン生存でドラゴンナイト昇格',
-				vi: 'Chia quân 1: Đưa Raffin theo Runan để thăng Dragon Knight ở Chương 10 (BM10) cùng Sharon'
-			},
-			mapId: 'BM10'
-		},
-		{
-			id: 'split2-26ab',
-			group: 'splits',
-			label: {
-				en: 'Split 2: Send Kreiss (+ Arkis if going South to 26B for Rina) to Runan',
-				ja: '第2分岐: クライス（南の26Bでリナ加入を狙うならアーキスも）をリュナン隊へ',
-				vi: 'Chia quân 2: Đưa Kreiss (+ Arkis nếu đi nhánh Nam 26B thu Rina) sang đội Runan'
-			}
-		},
-		{
-			id: 'split3-final',
-			group: 'splits',
-			label: {
-				en: 'Split 3 (Final): Pair Sasha + Kate; send Mintz to Runan (Map 34 Hagaru) + Thief + Anti-Armor gear',
-				ja: '第3分岐(最終): サーシャ＆ケイトを同隊に。ミンツはリュナン隊(34章ハガル加入)＋盗賊・特効武器',
-				vi: 'Chia quân 3 (Cuối): Giữ Sasha + Kate cùng đội; đưa Mintz cho Runan (C34 Hagaru) + đạo chích'
-			}
-		},
-		{
-			id: 'm25-t1',
-			group: 'treasures',
-			label: { en: 'Map 25 (14,12) — MHP Plus', ja: '25章 (14,12) — MHPプラス', vi: 'C25 (14,12) — MHP Plus' },
-			mapId: 'BM28'
-		},
-		{
-			id: 'm25-t2',
-			group: 'treasures',
-			label: { en: 'Map 25 (22,12) — Guilty Heart (Mug)', ja: '25章 (22,12) — ギルティハート', vi: 'C25 (22,12) — Guilty Heart' },
-			mapId: 'BM28'
-		},
-		{
-			id: 'm25-t3',
-			group: 'treasures',
-			label: { en: 'Map 25 (9,15) — Move Again Book', ja: '25章 (9,15) — 再移動の書', vi: 'C25 (9,15) — Sách Tái Di Chuyển' },
-			mapId: 'BM28'
-		},
-		{
-			id: 'm25-t4',
-			group: 'treasures',
-			label: { en: 'Map 25 (16,16) — AGI Plus', ja: '25章 (16,16) — AGIプラス', vi: 'C25 (16,16) — AGI Plus' },
-			mapId: 'BM28'
-		},
-		{
-			id: 'm25-t5',
-			group: 'treasures',
-			label: { en: 'Map 25 (7,17) — LUK Plus', ja: '25章 (7,17) — LUKプラス', vi: 'C25 (7,17) — LUK Plus' },
-			mapId: 'BM28'
-		},
-		{
-			id: 'm25-t6',
-			group: 'treasures',
-			label: { en: 'Map 25 (12,17) — MAG Plus', ja: '25章 (12,17) — MAGプラス', vi: 'C25 (12,17) — MAG Plus' },
-			mapId: 'BM28'
-		},
-		{
-			id: 'm25-t7',
-			group: 'treasures',
-			label: { en: 'Map 25 (17,19) — POW Plus', ja: '25章 (17,19) — POWプラス', vi: 'C25 (17,19) — POW Plus' },
-			mapId: 'BM28'
-		},
-		{
-			id: 'm25-t8',
-			group: 'treasures',
-			label: { en: 'Map 25 (13,21) — SKL Plus', ja: '25章 (13,21) — SKLプラス', vi: 'C25 (13,21) — SKL Plus' },
-			mapId: 'BM28'
-		},
-		{
-			id: 'm25-t9',
-			group: 'treasures',
-			label: { en: 'Map 25 (11,22) — Super Proof', ja: '25章 (11,22) — スーパープルーフ', vi: 'C25 (11,22) — Super Proof' },
-			mapId: 'BM28'
-		},
-		{
-			id: 'm25-t10',
-			group: 'treasures',
-			label: { en: 'Map 25 (22,22) — DEF Plus', ja: '25章 (22,22) — DEFプラス', vi: 'C25 (22,22) — DEF Plus' },
-			mapId: 'BM28'
+			title: { en: 'Splits & Secret Events', ja: '部隊分岐・特殊イベント', vi: 'Chia quân & Sự kiện ẩn' },
+			charIds: [45, 41, 28, 5, 6, 156, 38, 87]
 		}
 	];
 
@@ -212,49 +65,80 @@
 	const arenaLocations = [
 		{ mapId: 'BM07', chapter: 'Map 7', coords: '(13, 17)', note: { en: 'Welt Liberation Arena', ja: 'ウェルト解放戦 闘技場', vi: 'Đấu trường Giải phóng Welt' } },
 		{ mapId: 'BM55', chapter: 'Map 14', coords: '(5, 6)', note: { en: 'Brahd / Oaks Arena', ja: 'オークス/ブラード 闘技場', vi: 'Đấu trường Thị trấn Oaks' } },
-		{ mapId: 'BM72', chapter: 'Verge Hub', coords: '(7, 8)', note: { en: 'Verge / Senay Hub Arena (also BM96)', ja: 'ヴェルジェ/セネ 闘技場 (BM96共通)', vi: 'Đấu trường Verje / Senay' } },
+		{ mapId: 'BM72', chapter: 'Verge Hub', coords: '(7, 8)', note: { en: 'Verge / Senay Hub Arena', ja: 'ヴェルジェ/セネ 闘技場', vi: 'Đấu trường Verje / Senay' } },
 		{ mapId: 'BM105', chapter: 'Map 29', coords: '(11, 7)', note: { en: 'Granada Endgame Arena', ja: 'グラナダ奪還戦 闘技場', vi: 'Đấu trường Granada C29' } },
 		{ mapId: 'BM18', chapter: 'Map 35', coords: '(1, 2)', note: { en: 'Late-Game Julius Map Arena', ja: '35章ユリウス戦 闘技場', vi: 'Đấu trường Chương 35' } }
 	];
 
-	const secretShopNotes: Record<number, LocalizedText> = {
-		55: { en: 'Map 15 (BM104) — Brahd Oasis Secret Shop (requires Guild Key)', ja: '15章 (BM104) ブラードの秘密の店（要ギルドの鍵）', vi: 'Chương 15 (BM104) — Cửa hàng bí mật Brahd (cần Guild Key)' },
-		57: { en: 'Map 22 (BM108) — Brahd Revisit Secret Shop (requires Guild Key)', ja: '22章 (BM108) ブラード再訪 秘密の店（要ギルドの鍵）', vi: 'Chương 22 (BM108) — Cửa hàng bí mật Brahd lần 2' },
-		67: { en: 'Map 26A (BM16) — Ghost Operation Secret Shop (requires Guild Key)', ja: '26章A (BM16) ゴースト作戦 秘密の店（要ギルドの鍵）', vi: 'Chương 26A (BM16) — Cửa hàng bí mật nhánh Bắc' },
-		84: { en: 'Map 31 (BM79) — Traitor Dark Magic Secret Shop (requires Guild Key)', ja: '31章 (BM79) 闇魔法 秘密の店（要ギルドの鍵）', vi: 'Chương 31 (BM79) — Cửa hàng Ma thuật Hắc ám bí mật' },
-		24: { en: 'Map 9 (BM90) — Rare Frontier Shop (sub=4, kind=0)', ja: '9章 (BM90) レアショップ', vi: 'Chương 9 (BM90) — Cửa hàng hiếm' },
-		49: { en: 'Map 18 (BM12) — Black Forest Rare Shop (sub=4, kind=0)', ja: '18章 (BM12) 黒の森 レアショップ', vi: 'Chương 18 (BM12) — Cửa hàng hiếm Hắc Lâm' },
-		64: { en: 'Map 25 (BM28) — Desert Rare Staves Shop (sub=4, kind=0)', ja: '25章 (BM28) 砂漠 レア杖ショップ', vi: 'Chương 25 (BM28) — Cửa hàng Trượng hiếm Sa mạc' }
+	const secretShopNotes: Record<number, { mapId: string; text: LocalizedText }> = {
+		55: {
+			mapId: 'BM104',
+			text: { en: 'Map 15 (BM104) — Brahd Oasis Secret Shop (Guild Key)', ja: '15章 (BM104) ブラードの秘密の店（要ギルドの鍵）', vi: 'Chương 15 (BM104) — Cửa hàng bí mật Brahd (cần Guild Key)' }
+		},
+		57: {
+			mapId: 'BM108',
+			text: { en: 'Map 22 (BM108) — Brahd Revisit Secret Shop (Guild Key)', ja: '22章 (BM108) ブラード再訪 秘密の店（要ギルドの鍵）', vi: 'Chương 22 (BM108) — Cửa hàng bí mật Brahd lần 2' }
+		},
+		67: {
+			mapId: 'BM16',
+			text: { en: 'Map 26A (BM16) — Ghost Operation Secret Shop (Guild Key)', ja: '26章A (BM16) ゴースト作戦 秘密の店（要ギルドの鍵）', vi: 'Chương 26A (BM16) — Cửa hàng bí mật nhánh Bắc' }
+		},
+		84: {
+			mapId: 'BM79',
+			text: { en: 'Map 31 (BM79) — Traitor Dark Magic Secret Shop (Guild Key)', ja: '31章 (BM79) 闇魔法 秘密の店（要ギルドの鍵）', vi: 'Chương 31 (BM79) — Cửa hàng Ma thuật Hắc ám bí mật' }
+		},
+		24: {
+			mapId: 'BM90',
+			text: { en: 'Map 9 (BM90) — Rare Frontier Shop', ja: '9章 (BM90) レアショップ', vi: 'Chương 9 (BM90) — Cửa hàng hiếm' }
+		},
+		49: {
+			mapId: 'BM12',
+			text: { en: 'Map 18 (BM12) — Black Forest Rare Shop', ja: '18章 (BM12) 黒の森 レアショップ', vi: 'Chương 18 (BM12) — Cửa hàng hiếm Hắc Lâm' }
+		},
+		64: {
+			mapId: 'BM28',
+			text: { en: 'Map 25 (BM28) — Desert Rare Staves Shop', ja: '25章 (BM28) 砂漠 レア杖ショップ', vi: 'Chương 25 (BM28) — Cửa hàng Trượng hiếm Sa mạc' }
+		}
 	};
 
 	let wtData = $state<WalkthroughData | null>(null);
 	let items = $state<TrsItem[]>([]);
+	let characters = $state<Character[]>([]);
+	let classes = $state<TrsClass[]>([]);
+	let skills = $state<TrsSkill[]>([]);
+	let relationships = $state<RelationshipsData | null>(null);
 	let shopsData = $state<ShopsData | null>(null);
+	let bm28Meta = $state<MapIndexEntry | null>(null);
 	let loading = $state(true);
 	let errorMsg = $state('');
 	let activeTab = $state<SecretTab>('secrets');
-	let checkedIds = $state<Set<string>>(new Set());
+
+	let hoveredTreasureIdx = $state<number | null>(null);
+	let pinnedTreasureIdx = $state<number | null>(null);
+	let inspectedChar = $state<Character | null>(null);
+
+	let activeTreasureIdx = $derived(hoveredTreasureIdx ?? pinnedTreasureIdx);
 
 	onMount(async () => {
 		try {
-			const saved = localStorage.getItem(STORAGE_KEY);
-			if (saved) {
-				const arr = JSON.parse(saved);
-				if (Array.isArray(arr)) checkedIds = new Set(arr);
-			}
-		} catch {
-			// Ignore storage errors
-		}
-
-		try {
-			const [wt, it, sh] = await Promise.all([
+			const [wt, it, sh, ch, cl, sk, rel, mps] = await Promise.all([
 				fetchData<WalkthroughData>('walkthrough.json'),
 				fetchData<TrsItem[]>('items.json'),
-				fetchData<ShopsData>('shops.json')
+				fetchData<ShopsData>('shops.json'),
+				fetchData<Character[]>('characters.json'),
+				fetchData<TrsClass[]>('classes.json'),
+				fetchData<TrsSkill[]>('skills.json'),
+				fetchData<RelationshipsData>('relationships.json'),
+				fetchData<MapIndexEntry[]>('maps/index.json')
 			]);
 			wtData = wt;
 			items = it;
 			shopsData = sh;
+			characters = ch;
+			classes = cl;
+			skills = sk;
+			relationships = rel;
+			bm28Meta = mps.find((m) => m.mapId.toUpperCase() === 'BM28') ?? null;
 		} catch (err) {
 			errorMsg = err instanceof Error ? err.message : t('app.error');
 		} finally {
@@ -263,52 +147,58 @@
 	});
 
 	let itemMap = $derived(new Map(items.map((i) => [i.id, i])));
+	let charMap = $derived(new Map(characters.map((c) => [c.id, c])));
+	let classMap = $derived(new Map(classes.map((c) => [c.id, c])));
+	let skillMap = $derived(new Map(skills.map((s) => [s.id, s])));
+
+	let desertTreasures = $derived(wtData?.desertTreasures ?? []);
+	let activeTreasure = $derived(
+		activeTreasureIdx != null
+			? (desertTreasures.find((d) => d.index === activeTreasureIdx) ?? null)
+			: null
+	);
 
 	let secretShops = $derived.by(() => {
 		if (!shopsData) return [];
-		return shopsData.entries.filter((e) => e.kind === 3 || e.sub === 4);
+		return shopsData.entries.filter((e) => Number(e.kind) === 3 || Number(e.sub) === 4);
 	});
 
-	function toggleChecklist(id: string) {
-		const next = new Set(checkedIds);
-		if (next.has(id)) next.delete(id);
-		else next.add(id);
-		checkedIds = next;
-		try {
-			localStorage.setItem(STORAGE_KEY, JSON.stringify([...next]));
-		} catch {
-			// Ignore storage errors
-		}
-	}
-
-	function resetChecklist() {
-		checkedIds = new Set();
-		try {
-			localStorage.removeItem(STORAGE_KEY);
-		} catch {
-			// Ignore storage errors
-		}
-	}
-
-	function rewriteAssetUrlsInHtml(htmlStr: string): string {
-		return htmlStr
+	function rewriteAssetUrlsInHtml(htmlStr: string, isAudit = false): string {
+		let out = htmlStr
 			.replace(/<div class="section-head">[\s\S]*?<\/div>/, '')
-			.replace(
-				/<div class="vis-box">\s*<h3>Morse Tower 1F[\s\S]*?<\/h3>[\s\S]*?<\/figure>\s*<\/div>\s*<\/div>/,
-				''
-			)
 			.replace(/\bWellt\b/g, 'Welt')
 			.replace(/\bKodda\s*\(Codha\)/gi, 'Codha')
 			.replace(/\bCodha\s*\(Kodda\)/gi, 'Codha')
 			.replace(/src="assets\/([^"]+)"/g, (_, p1) => `src="${assetUrl(`assets/${p1}`)}"`);
-	}
 
-	let completedCount = $derived(checkedIds.size);
+		if (!isAudit) {
+			out = out
+				.replace(/<details[^>]*id="sec-m25-treasures"[^>]*>[\s\S]*?<\/details>/, '')
+				.replace(
+					/<div class="vis-box">\s*<h3>Morse Tower 1F[\s\S]*?<\/h3>[\s\S]*?<\/figure>\s*<\/div>\s*<\/div>/,
+					''
+				)
+				.replace(
+					/<div class="vis-box">\s*<h3>Holmes[\s\S]*?Key Nodes[\s\S]*?<\/h3>[\s\S]*?<\/figure>\s*<\/div>\s*<\/div>/,
+					''
+				);
+		}
+		return out;
+	}
 </script>
 
 <svelte:head>
 	<title>{t('nav.secrets')} — {t('app.title')}</title>
 </svelte:head>
+
+<svelte:window
+	onkeydown={(e) => {
+		if (e.key === 'Escape') {
+			if (inspectedChar) inspectedChar = null;
+			else if (pinnedTreasureIdx !== null) pinnedTreasureIdx = null;
+		}
+	}}
+/>
 
 <div class="space-y-6">
 	<!-- Page Heading -->
@@ -323,35 +213,18 @@
 			</nav>
 			<h1 class="font-display text-2xl font-bold text-trs-heading sm:text-3xl">
 				{loc({
-					en: 'Secrets A–G, Morse Tower & ROM Audit',
-					ja: '隠し要素 A–G・モースの塔・ROM監査',
-					vi: 'Bí mật A–G, Tháp Morse & Kiểm toán ROM'
+					en: 'Secrets, Desert Treasures & Morse Tower',
+					ja: '隠し要素・砂漠の財宝・モースの塔',
+					vi: 'Bí mật, Kho báu Sa mạc & Tháp Morse'
 				})}
 			</h1>
 			<p class="max-w-3xl text-sm text-trs-muted">
 				{loc({
-					en: 'Missable recruitment chains (Leteena, Plum, Raffin), Party Splits 1–3, Morse Tower 1F–6F Revival Shrine, Secret Shops & Arenas, and SLPS_031.77 / Ghidra verification notes.',
-					ja: '取り返しのつかない加入条件（レティーナ・プラム・ラフィン）、3回の部隊編成、モースの塔1F〜6F蘇生の神殿、秘密の店、ROM検証資料。',
-					vi: 'Chuỗi thu phục dễ bỏ lỡ (Leteena, Plum, Raffin), Chia quân 1–3, Tháp Morse 1F–6F, Cửa hàng bí mật & Đấu trường, cùng hồ sơ kiểm toán ROM.'
+					en: 'Interactive Map 25 buried treasures, missable recruitment chains (Leteena, Plum, Raffin), Party Splits 1–3, Morse Tower 1F–6F Revival Shrine, Secret Shops & Arenas, and ROM verification audit.',
+					ja: '25章砂漠の埋蔵アイテムマップ、取り返しのつかない加入条件（レティーナ・プラム・ラフィン）、3回の部隊編成、モースの塔1F〜6F、秘密の店、ROM監査資料。',
+					vi: 'Bản đồ tương tác 10 kho báu sa mạc Chương 25, chuỗi thu phục (Leteena, Plum, Raffin), Chia quân 1–3, Tháp Morse 1F–6F, Cửa hàng bí mật & Hồ sơ kiểm toán ROM.'
 				})}
 			</p>
-		</div>
-
-		<div class="flex items-center gap-2">
-			<span class="rounded-full border border-trs-gold/50 bg-trs-gold-soft px-3 py-1 text-xs font-semibold text-trs-heading">
-				{completedCount} / {checklistItems.length}
-				{loc({ en: 'checked', ja: '達成', vi: 'đã đánh dấu' })}
-			</span>
-			{#if completedCount > 0}
-				<button
-					type="button"
-					onclick={resetChecklist}
-					class="inline-flex items-center gap-1 rounded-lg border border-trs-border bg-trs-surface px-2.5 py-1 text-xs font-semibold text-trs-muted hover:border-trs-gold hover:text-trs-ink"
-				>
-					<RotateCcw class="size-3.5" aria-hidden="true" />
-					<span>{t('app.reset')}</span>
-				</button>
-			{/if}
 		</div>
 	</div>
 
@@ -366,7 +239,7 @@
 				: 'border-transparent text-trs-muted hover:border-trs-border-strong hover:text-trs-ink'}"
 		>
 			<KeyRound class="size-4" aria-hidden="true" />
-			<span>{loc({ en: 'Secrets A–G & Splits', ja: '隠し要素 A–G・分岐', vi: 'Bí mật A–G & Chia quân' })}</span>
+			<span>{loc({ en: 'Desert Treasures & Secrets', ja: '砂漠の財宝・隠し要素', vi: 'Kho báu & Bí mật' })}</span>
 		</button>
 		<button
 			type="button"
@@ -412,63 +285,239 @@
 	{:else if wtData}
 		{#if activeTab === 'secrets'}
 			<div class="space-y-6">
-				<!-- Interactive Playthrough Progress Checklist -->
-				<section class="trs-scroll-frame p-5">
-					<div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-trs-border pb-3">
-						<div>
-							<h2 class="font-display text-lg font-bold text-trs-heading">
-								{loc({
-									en: 'Interactive Missables & Desert Treasure Tracker',
-									ja: '取り返し要素・砂漠埋蔵品チェックリスト',
-									vi: 'Danh sách Theo dõi Bí mật & Kho báu Sa mạc'
-								})}
-							</h2>
-							<p class="text-xs text-trs-muted">
-								{loc({
-									en: 'Saved automatically in browser localStorage.',
-									ja: 'ブラウザのlocalStorageに自動保存されます。',
-									vi: 'Tự động lưu vào localStorage trên trình duyệt.'
-								})}
-							</p>
-						</div>
-					</div>
-
-					<div class="grid grid-cols-1 gap-2 md:grid-cols-2">
-						{#each checklistItems as item (item.id)}
-							{@const checked = checkedIds.has(item.id)}
-							<div
-								class="flex items-start justify-between gap-2 rounded-lg border px-3 py-2.5 transition {checked
-									? 'border-emerald-700/40 bg-emerald-50/90'
-									: 'border-trs-border bg-trs-surface hover:border-trs-gold'}"
-							>
-								<button
-									type="button"
-									onclick={() => toggleChecklist(item.id)}
-									class="flex flex-1 items-start gap-2.5 text-left text-xs"
-								>
-									{#if checked}
-										<CheckCircle2 class="mt-0.5 size-4 shrink-0 text-emerald-700" aria-hidden="true" />
-									{:else}
-										<Circle class="mt-0.5 size-4 shrink-0 text-trs-muted" aria-hidden="true" />
-									{/if}
-									<span class={checked ? 'text-trs-muted line-through' : 'font-medium text-trs-ink'}>
-										{loc(item.label)}
-									</span>
-								</button>
-								{#if item.mapId}
-									<a
-										href="{base}/maps/?id={item.mapId}"
-										class="shrink-0 rounded border border-trs-border bg-trs-surface-alt px-1.5 py-0.5 font-mono text-[10px] font-semibold text-trs-heading hover:border-trs-gold"
-									>
-										{item.mapId}
-									</a>
-								{/if}
+				<!-- Interactive Map 25 (BM28) — All 10 Buried Desert Treasures -->
+				{#if desertTreasures.length > 0}
+					{@const tilesX = bm28Meta?.tilesX ?? 26}
+					{@const tilesY = bm28Meta?.tilesY ?? 24}
+					{@const pixW = bm28Meta?.pixelWidth ?? 624}
+					{@const pixH = bm28Meta?.pixelHeight ?? 480}
+					<section class="trs-scroll-frame space-y-4 p-5 sm:p-6">
+						<div class="flex flex-wrap items-start justify-between gap-3 border-b border-trs-border pb-3">
+							<div class="space-y-1">
+								<div class="flex items-center gap-2">
+									<Sparkles class="size-5 text-trs-gold-strong" aria-hidden="true" />
+									<h2 class="font-display text-lg font-bold text-trs-heading sm:text-xl">
+										{t('secrets.desertTitle')}
+									</h2>
+								</div>
+								<p class="text-xs text-trs-muted">{t('secrets.desertSubtitle')}</p>
+								<p class="text-xs font-medium text-trs-heading">{t('secrets.desertHoverHint')}</p>
 							</div>
-						{/each}
-					</div>
-				</section>
+							<a
+								href="{base}/maps/?id=BM28"
+								class="inline-flex items-center gap-1.5 rounded-lg border border-[#8f7a3e] bg-[#c89a3c]/25 px-3 py-1.5 text-xs font-semibold text-trs-heading transition hover:bg-[#c89a3c]/40"
+							>
+								<span>BM28</span>
+								<ExternalLink class="size-3.5" aria-hidden="true" />
+							</a>
+						</div>
 
-				<!-- Detailed ROM-Verified Secrets A-G Reference -->
+						<div class="grid grid-cols-1 gap-5 xl:grid-cols-12">
+							<!-- Left: Interactive BM28 Desert Map with 10 Numbered Golden Pins -->
+							<div class="xl:col-span-6">
+								<div class="rounded-xl border border-trs-border bg-[#dfd3ae] p-2.5">
+									<div
+										class="relative mx-auto w-full overflow-hidden rounded-lg border border-[#8f7a3e]/80 shadow-sm"
+										style="aspect-ratio: {pixW} / {pixH};"
+									>
+										<img
+											src={assetUrl('maps/BM28.webp')}
+											alt="Map 25 BM28 Desert"
+											class="pixelated block size-full object-fill"
+										/>
+
+										{#each desertTreasures as tr (tr.index)}
+											{@const leftPct = ((tr.x + 0.5) / tilesX) * 100}
+											{@const topPct = ((tr.y + 0.5) / tilesY) * 100}
+											{@const isActive = activeTreasureIdx === tr.index}
+											<button
+												type="button"
+												onmouseenter={() => (hoveredTreasureIdx = tr.index)}
+												onmouseleave={() => {
+													if (hoveredTreasureIdx === tr.index) hoveredTreasureIdx = null;
+												}}
+												onfocus={() => (hoveredTreasureIdx = tr.index)}
+												onblur={() => {
+													if (hoveredTreasureIdx === tr.index) hoveredTreasureIdx = null;
+												}}
+												onclick={() =>
+													(pinnedTreasureIdx = pinnedTreasureIdx === tr.index ? null : tr.index)}
+												aria-label="#{tr.index} {loc(tr.itemName)} ({tr.x},{tr.y})"
+												style="left: {leftPct}%; top: {topPct}%;"
+												class="group absolute -translate-x-1/2 -translate-y-1/2 focus:outline-none {isActive
+													? 'z-30'
+													: 'z-10'}"
+											>
+												{#if isActive}
+													<span
+														class="pointer-events-none absolute -inset-2 animate-ping rounded-full bg-[#fde047]/70"
+													></span>
+												{/if}
+												<span
+													class="relative flex size-6 items-center justify-center rounded-full border-2 font-mono text-[11px] font-extrabold shadow-md transition-transform {isActive
+														? 'scale-125 border-[#9e2a2b] bg-[#fde047] text-[#2b1e10] ring-2 ring-[#9e2a2b]/50'
+														: 'border-[#2b1e10] bg-[#e0b248] text-[#2b1e10] group-hover:scale-110 group-hover:bg-[#fde047]'}"
+												>
+													{tr.index}
+												</span>
+											</button>
+										{/each}
+
+										{#if activeTreasure}
+											{@const tipItem = itemMap.get(activeTreasure.itemId)}
+											{@const tipLeft = ((activeTreasure.x + 0.5) / tilesX) * 100}
+											{@const tipTop = ((activeTreasure.y + 0.5) / tilesY) * 100}
+											<div
+												class="pointer-events-none absolute z-40 flex max-w-[230px] -translate-x-1/2 items-center gap-2 rounded-lg border border-[#8f7a3e] bg-[#faf5e8]/95 px-2.5 py-2 text-xs shadow-xl {tipTop <
+												30
+													? 'translate-y-5'
+													: '-translate-y-[calc(100%+18px)]'}"
+												style="left: {Math.min(78, Math.max(22, tipLeft))}%; top: {tipTop}%;"
+											>
+												{#if tipItem?.artworkPath}
+													<img
+														src={assetUrl(tipItem.artworkPath)}
+														alt={loc(activeTreasure.itemName)}
+														class="pixelated size-9 shrink-0 rounded border border-trs-border bg-[#efe4c2] object-contain"
+													/>
+												{:else if tipItem}
+													<span
+														class="inline-block shrink-0 rounded border border-trs-border bg-[#efe4c2]"
+														style={spriteIconStyle(itemIconIndex(tipItem), 1.5)}
+													></span>
+												{/if}
+												<div class="min-w-0">
+													<div class="truncate font-bold text-trs-heading">
+														#{activeTreasure.index} {loc(activeTreasure.itemName)}
+													</div>
+													<div class="font-mono text-[10px] font-semibold text-[#9e2a2b]">
+														({activeTreasure.x}, {activeTreasure.y})
+													</div>
+													<div class="line-clamp-2 text-[10px] leading-snug text-trs-muted">
+														{loc(activeTreasure.note)}
+													</div>
+												</div>
+											</div>
+										{/if}
+									</div>
+								</div>
+							</div>
+
+							<!-- Right: Interactive 10-Treasure Card Grid -->
+							<div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:col-span-6">
+								{#each desertTreasures as tr (tr.index)}
+									{@const it = itemMap.get(tr.itemId)}
+									{@const isActive = activeTreasureIdx === tr.index}
+									<button
+										type="button"
+										onmouseenter={() => (hoveredTreasureIdx = tr.index)}
+										onmouseleave={() => {
+											if (hoveredTreasureIdx === tr.index) hoveredTreasureIdx = null;
+										}}
+										onfocus={() => (hoveredTreasureIdx = tr.index)}
+										onblur={() => {
+											if (hoveredTreasureIdx === tr.index) hoveredTreasureIdx = null;
+										}}
+										onclick={() =>
+											(pinnedTreasureIdx = pinnedTreasureIdx === tr.index ? null : tr.index)}
+										class="flex items-start gap-2.5 rounded-xl border p-2.5 text-left transition {isActive
+											? 'border-[#9e2a2b] bg-[#fde68a]/40 ring-2 ring-[#c89a3c]'
+											: 'border-trs-border bg-trs-surface hover:border-trs-gold hover:bg-trs-surface-alt/70'}"
+									>
+										<div class="relative flex size-11 shrink-0 items-center justify-center rounded-lg border border-trs-border bg-[#efe4c2]">
+											{#if it?.artworkPath}
+												<img
+													src={assetUrl(it.artworkPath)}
+													alt={loc(tr.itemName)}
+													loading="lazy"
+													class="pixelated size-9 object-contain"
+												/>
+											{:else if it}
+												<span
+													class="pixelated inline-block"
+													style={spriteIconStyle(itemIconIndex(it), 2)}
+												></span>
+											{/if}
+											<span
+												class="absolute -top-1.5 -left-1.5 flex size-5 items-center justify-center rounded-full border border-[#2b1e10] bg-[#e0b248] font-mono text-[10px] font-extrabold text-[#2b1e10]"
+											>
+												{tr.index}
+											</span>
+										</div>
+										<div class="min-w-0 flex-1">
+											<div class="flex items-center justify-between gap-1.5">
+												<span class="truncate text-xs font-bold text-trs-heading">
+													{loc(tr.itemName)}
+												</span>
+												<span class="inline-flex shrink-0 items-center gap-0.5 rounded border border-trs-border bg-trs-surface-alt px-1.5 py-0.5 font-mono text-[10px] font-semibold text-trs-ink">
+													<MapPin class="size-2.5 text-[#9e2a2b]" aria-hidden="true" />
+													({tr.x},{tr.y})
+												</span>
+											</div>
+											<p class="mt-0.5 text-[11px] leading-snug text-trs-muted">
+												{loc(tr.note)}
+											</p>
+										</div>
+									</button>
+								{/each}
+							</div>
+						</div>
+					</section>
+				{/if}
+
+				<!-- Key Missable & Chain Characters Strip (Clickable Status Sheets) -->
+				{#if characters.length > 0}
+					<section class="trs-card space-y-3 p-5">
+						<div class="flex flex-wrap items-center justify-between gap-2 border-b border-trs-border pb-2.5">
+							<div class="flex items-center gap-2">
+								<Users class="size-4 text-trs-gold-strong" aria-hidden="true" />
+								<h2 class="font-display text-base font-bold text-trs-heading">
+									{loc({
+										en: 'Key Missable & Event Characters',
+										ja: '主要な分岐・限定加入キャラクター',
+										vi: 'Nhân vật Sự kiện & Chia quân Quan trọng'
+									})}
+								</h2>
+							</div>
+							<span class="text-xs text-trs-muted">{t('status.clickDetails')}</span>
+						</div>
+
+						<div class="grid grid-cols-1 gap-3 lg:grid-cols-3">
+							{#each keyCharacterGroups as grp (grp.title.en)}
+								<div class="rounded-lg border border-trs-border bg-trs-surface-alt/70 p-3">
+									<div class="mb-2 text-[11px] font-bold tracking-wider text-trs-heading uppercase">
+										{loc(grp.title)}
+									</div>
+									<div class="flex flex-wrap gap-1.5">
+										{#each grp.charIds as cid (cid)}
+											{@const ch = charMap.get(cid)}
+											{#if ch}
+												<button
+													type="button"
+													onclick={() => (inspectedChar = ch)}
+													class="flex items-center gap-1.5 rounded-lg border border-trs-border bg-trs-surface px-2 py-1 text-xs font-semibold text-trs-ink transition hover:border-trs-gold hover:bg-trs-gold-soft/50"
+												>
+													<PortraitBox
+														portraitId={ch.portraitId}
+														portraitPath={ch.portraitPath ?? ch.portraits?.[0]?.path ?? null}
+														alt={loc(ch.name)}
+														size="sm"
+														transparentBg={true}
+														tone={ch.isPlayable ? 'ally' : 'gold'}
+														class="size-7!"
+													/>
+													<span>{loc(ch.name)}</span>
+												</button>
+											{/if}
+										{/each}
+									</div>
+								</div>
+							{/each}
+						</div>
+					</section>
+				{/if}
+
+				<!-- Detailed Secrets A-G Reference -->
 				<section class="trs-card p-5 sm:p-6">
 					<div class="prose-trs overflow-x-auto">
 						{@html rewriteAssetUrlsInHtml(wtData.secretsHtml)}
@@ -477,6 +526,28 @@
 			</div>
 		{:else if activeTab === 'morse'}
 			<div class="space-y-6">
+				<!-- Plain-Language Overview Cards -->
+				<section class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+					<div class="trs-card space-y-2 p-5">
+						<div class="flex items-center gap-2">
+							<TowerControl class="size-5 text-trs-gold-strong" aria-hidden="true" />
+							<h2 class="font-display text-base font-bold text-trs-heading">
+								{t('secrets.morseGuideTitle')}
+							</h2>
+						</div>
+						<p class="text-sm leading-relaxed text-trs-ink">{t('secrets.morseGuideBody')}</p>
+					</div>
+					<div class="trs-card space-y-2 p-5">
+						<div class="flex items-center gap-2">
+							<Compass class="size-5 text-trs-gold-strong" aria-hidden="true" />
+							<h2 class="font-display text-base font-bold text-trs-heading">
+								{t('secrets.skirmishGuideTitle')}
+							</h2>
+						</div>
+						<p class="text-sm leading-relaxed text-trs-ink">{t('secrets.skirmishGuideBody')}</p>
+					</div>
+				</section>
+
 				<!-- Morse Tower 1F-6F Floor Cards -->
 				<section class="trs-scroll-frame p-5">
 					<div class="mb-4 flex items-center justify-between border-b border-trs-border pb-3">
@@ -521,7 +592,7 @@
 					</div>
 				</section>
 
-				<!-- Detailed World Map / Skirmishes / Morse Notes -->
+				<!-- World Map / Skirmishes / Morse Notes (Plain Human Language) -->
 				<section class="trs-card p-5 sm:p-6">
 					<div class="prose-trs overflow-x-auto">
 						{@html rewriteAssetUrlsInHtml(wtData.worldHtml)}
@@ -542,34 +613,47 @@
 						</h2>
 						<p class="text-xs text-trs-muted">
 							{loc({
-								en: 'Guild Key sources: (1) Hidden sand tile on Map 9 (BM90) with Narsus, or (2) Forge Thief Sword + Bridge Key at Ligria.',
-								ja: 'ギルドの鍵入手: (1) 第9章BM90の砂地（ナルサス）、または (2) リグリア鍛冶でシーフソード＋跳ね橋の鍵を合成。',
-								vi: 'Cách lấy Guild Key: (1) Ô cát ẩn ở Chương 9 (BM90) bằng Narsus, hoặc (2) Rèn Thief Sword + Bridge Key tại Ligria.'
+								en: 'Guild Key sources: Hidden sand tile on Map 9 (BM90) with Narsus, or forge Thief Sword + Bridge Key at Ligria.',
+								ja: 'ギルドの鍵入手: 第9章BM90の砂地（ナルサス）、またはリグリア鍛冶でシーフソード＋跳ね橋の鍵を合成。',
+								vi: 'Cách lấy Guild Key: Ô cát ẩn ở Chương 9 (BM90) bằng Narsus, hoặc rèn Thief Sword + Bridge Key tại Ligria.'
 							})}
 						</p>
 					</div>
 
 					<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-						{#each secretShops as sh (sh.index)}
+						{#each secretShops as sh, sidx (`shop-${sh.index ?? sidx}`)}
+							{@const idxNum = Number(sh.index ?? sidx)}
+							{@const isSecret = Number(sh.kind) === 3}
+							{@const noteInfo = secretShopNotes[idxNum]}
+							{@const fallbackMap = sh.maps?.[0]}
+							{@const mapId = noteInfo?.mapId ?? fallbackMap?.mapId ?? null}
 							<div class="trs-scroll-frame space-y-3 p-5">
 								<div class="flex items-start justify-between gap-2">
 									<div>
 										<div class="flex flex-wrap items-center gap-2">
-											<span class="rounded-full border px-2.5 py-0.5 text-[11px] font-semibold {sh.kind === 3
+											<span class="rounded-full border px-2.5 py-0.5 text-[11px] font-semibold {isSecret
 												? 'border-purple-700/35 bg-purple-100 text-purple-900'
 												: 'border-amber-700/35 bg-amber-100 text-amber-900'}">
-												{sh.kind === 3
-													? loc({ en: 'Secret Shop (kind=3)', ja: '秘密の店 (kind=3)', vi: 'Shop Bí mật (kind=3)' })
-													: loc({ en: 'Special Rare Shop', ja: '特殊レア店', vi: 'Shop Hiếm Đặc biệt' })}
+												{isSecret
+													? loc({ en: 'Guild Key Secret Shop', ja: '秘密の店', vi: 'Cửa hàng Bí mật' })
+													: loc({ en: 'Special Rare Shop', ja: '特殊レア店', vi: 'Cửa hàng Hiếm' })}
 											</span>
-											<span class="font-mono text-xs text-trs-muted">
-												shop[{sh.index}] • chId={sh.key}
-											</span>
+											{#if mapId}
+												<a
+													href="{base}/maps/?id={mapId}"
+													class="inline-flex items-center gap-1 rounded border border-trs-border bg-trs-surface-alt px-2 py-0.5 font-mono text-[11px] font-semibold text-trs-heading hover:border-trs-gold"
+												>
+													<span>{mapId}</span>
+													<ExternalLink class="size-3" aria-hidden="true" />
+												</a>
+											{/if}
 										</div>
 										<h3 class="mt-1.5 font-display text-sm font-bold text-trs-heading">
-											{secretShopNotes[sh.index]
-												? loc(secretShopNotes[sh.index])
-												: `Shop #${sh.index} (Key ${sh.key})`}
+											{noteInfo
+												? loc(noteInfo.text)
+												: fallbackMap
+													? loc(fallbackMap.label)
+													: loc({ en: 'Special Shop', ja: '特殊ショップ', vi: 'Cửa hàng Đặc biệt' })}
 										</h3>
 									</div>
 								</div>
@@ -579,12 +663,25 @@
 										{@const it = itemMap.get(itemId)}
 										<div class="flex items-center justify-between gap-2 px-3 py-2 text-xs">
 											<a
-												href="{base}/database/?tab=items&q={encodeURIComponent(it ? loc(it.name) : '')}"
-												class="font-semibold text-trs-heading hover:underline"
+												href="{base}/database/?tab={it?.itemGroup === 'weapon' ? 'weapons' : 'items'}&q={encodeURIComponent(it ? loc(it.name) : '')}"
+												class="flex min-w-0 items-center gap-2 font-semibold text-trs-heading hover:underline"
 											>
-												{it ? loc(it.name) : `Item #${itemId}`}
+												{#if it?.artworkPath}
+													<img
+														src={assetUrl(it.artworkPath)}
+														alt={loc(it.name)}
+														loading="lazy"
+														class="pixelated size-6 shrink-0 rounded border border-trs-border bg-[#efe4c2] object-contain"
+													/>
+												{:else if it}
+													<span
+														class="pixelated inline-block shrink-0 rounded border border-trs-border bg-[#efe4c2]"
+														style={spriteIconStyle(itemIconIndex(it), 1)}
+													></span>
+												{/if}
+												<span class="truncate">{it ? loc(it.name) : '—'}</span>
 											</a>
-											<div class="flex items-center gap-3 font-mono text-trs-muted">
+											<div class="flex shrink-0 items-center gap-3 font-mono text-trs-muted">
 												{#if it}
 													<span>{it.uses} {t('stats.uses')}</span>
 													<span class="font-bold text-trs-ink">{it.shopPrice.toLocaleString()} G</span>
@@ -639,12 +736,44 @@
 			<!-- ROM & Ghidra Audit -->
 			<section class="trs-card p-5 sm:p-6">
 				<div class="prose-trs overflow-x-auto">
-					{@html rewriteAssetUrlsInHtml(wtData.auditHtml)}
+					{@html rewriteAssetUrlsInHtml(wtData.auditHtml, true)}
 				</div>
 			</section>
 		{/if}
 	{/if}
 </div>
+
+<!-- PS1 Character Status Sheet Modal -->
+{#if inspectedChar}
+	<div
+		class="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-3 backdrop-blur-xs sm:p-6"
+		role="dialog"
+		aria-modal="true"
+		aria-label={loc(inspectedChar.name)}
+	>
+		<button
+			type="button"
+			onclick={() => (inspectedChar = null)}
+			class="absolute inset-0 cursor-default"
+			aria-label={t('app.close')}
+		></button>
+		<div class="relative z-10 max-h-[92vh] w-full max-w-5xl overflow-y-auto">
+			<CharacterStatusSheet
+				character={inspectedChar}
+				classesById={classMap}
+				itemsById={itemMap}
+				skillsById={skillMap}
+				charactersById={charMap}
+				{relationships}
+				onSelectCharacter={(cid) => {
+					const next = charMap.get(cid);
+					if (next) inspectedChar = next;
+				}}
+				onClose={() => (inspectedChar = null)}
+			/>
+		</div>
+	</div>
+{/if}
 
 <style>
 	:global(.prose-trs details.card) {

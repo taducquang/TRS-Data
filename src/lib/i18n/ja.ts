@@ -145,6 +145,16 @@ const ja: Record<string, string> = {
 	'rel.type.comrade': '戦友',
 	'rel.type.rival': '好敵手',
 
+	'secrets.desertTitle': '第25章（BM28）砂漠の埋蔵アイテム',
+	'secrets.desertSubtitle': '第25章（BM28）ダクリオン砂漠の各地に埋まっている全10個の隠し財宝です。',
+	'secrets.desertHoverHint': '番号ピンまたはアイテムカードにカーソルを合わせるかクリックすると座標を確認できます。',
+	'secrets.morseGuideTitle': 'モールスの塔（1F〜6F）とフリーマップ遭遇戦',
+	'secrets.morseGuideBody':
+		'ホームズ隊ルートで挑めるモールスの塔は、1F〜5Fが育成や武器熟練度稼ぎに適した繰り返し攻略可能な魔物フロア、最上階6Fが「命の星」で倒れた仲間を蘇生できる復活の祭壇となっています。ワールドマップ上の遭遇戦でも経験値や所持金・ドロップ品を稼ぐことができます。',
+	'secrets.skirmishGuideTitle': 'ワールドマップ遭遇戦（フリーバトル）',
+	'secrets.skirmishGuideBody':
+		'本編マップの合間にリーベリア各地の拠点で魔物や盗賊との遭遇戦が発生し、ホームズ隊のレベル上げや資金・回復アイテム集めに活用できます。',
+
 	'status.hp': 'HP',
 	'status.lv': 'Lv',
 	'status.mv': 'Mv',

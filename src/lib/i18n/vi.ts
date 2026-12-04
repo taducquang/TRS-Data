@@ -145,6 +145,16 @@ const vi: Record<string, string> = {
 	'rel.type.comrade': 'Chiến hữu',
 	'rel.type.rival': 'Đối thủ',
 
+	'secrets.desertTitle': 'Chương 25 (BM28) — Kho báu chôn dưới sa mạc',
+	'secrets.desertSubtitle': '10 vật phẩm bí mật chôn rải rác trên sa mạc Dakruon ở Chương 25 (BM28).',
+	'secrets.desertHoverHint': 'Di chuột hoặc nhấn vào số thứ tự trên bản đồ hay thẻ vật phẩm để xem tọa độ chính xác.',
+	'secrets.morseGuideTitle': 'Tháp Morse (Tầng 1–6) & Giao tranh Bản đồ Thế giới',
+	'secrets.morseGuideBody':
+		'Mở trên tuyến đường của Holmes, Tháp Morse có 5 tầng quái vật (1F–5F) cho phép luyện cấp và rèn kỹ năng lặp lại an toàn, cùng Bệ thờ Tầng 6F nơi dùng Ngôi Sao Sinh Mệnh (Star of Life) hồi sinh đồng đội đã ngã xuống. Ngoài ra, các trận giao tranh ngẫu nhiên trên bản đồ thế giới giúp luyện cấp và kiếm thêm vàng, vật phẩm.',
+	'secrets.skirmishGuideTitle': 'Các trận giao tranh trên Bản đồ Thế giới',
+	'secrets.skirmishGuideBody':
+		'Các nhóm quái vật và sơn tặc xuất hiện lặp lại tại nhiều điểm trên bản đồ giữa các chương, giúp đội quân của Holmes dễ dàng cày cấp, thu thập thảo dược và tăng độ thông thạo vũ khí.',
+
 	'status.hp': 'HP',
 	'status.lv': 'Lv',
 	'status.mv': 'Mv',

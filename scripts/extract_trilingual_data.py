@@ -3730,6 +3730,26 @@ def main():
                 vn_turns = v_rec.get("turns", []) if v_rec else []
                 aligned_turns = align_dialogue_turns(en_turns, ja_turns, vn_turns, resolve_dialogue_speaker)
 
+                # Character Death Quotes (DMESPL / DMESPLH / DMESPLJ) index speakers by recordId % 65536 == charId
+                if stem.upper().startswith("DMES"):
+                    if int(rid) == 75535 or (not en_txt and not vi_txt and ja_txt in ("", "。")):
+                        continue
+                    death_cid = int(rid) % 65536
+                    if death_cid in char_by_id:
+                        d_ch = char_by_id[death_cid]
+                        d_ppath = d_ch.get("talkPortraitPath") or d_ch.get("portraitPath")
+                        d_pid: int | None = d_ch.get("portraitId")
+                        if d_ppath:
+                            m_dp = re.search(r"(\d+)\.webp$", d_ppath)
+                            if m_dp:
+                                d_pid = int(m_dp.group(1))
+                        for t_ent in aligned_turns:
+                            if t_ent.get("speakerCharId") is None:
+                                t_ent["speakerPortraitId"] = d_pid
+                                t_ent["speakerCharId"] = death_cid
+                                t_ent["speakerName"] = d_ch["name"]
+                                t_ent["portraitPath"] = d_ppath
+
                 speakers: list[int] = []
                 for t_ent in aligned_turns:
                     spid = t_ent["speakerPortraitId"]
@@ -4416,6 +4436,135 @@ def main():
         s_num = int(m_es.group(1)) if m_es else idx_es
         if s_num in ENDING_SLIDES_META:
             es["caption"] = ENDING_SLIDES_META[s_num]
+
+    # Build ROM-verified 10 Desert Treasures for Map 25 (BM28) from BM28.meta.json + BM28.events.json OP_0B
+    DESERT_NOTE_MAP: dict[int, dict[str, str]] = {
+        153: {"en": "MHP Plus (+7 Max HP)", "ja": "HPプラス（最大HP+7）", "vi": "Tăng HP tối đa (+7 MHP)"},
+        188: {"en": "Teaches Mug / Steal skill", "ja": "スキル「強奪」を習得", "vi": "Học kỹ năng Mug (Trộm đồ)"},
+        191: {"en": "Teaches Re-move (Canto) skill", "ja": "スキル「再移動」を習得", "vi": "Học kỹ năng Re-move (Tái di chuyển)"},
+        149: {"en": "AGI Plus (+2 Speed)", "ja": "AGIプラス（速さ+2）", "vi": "Tăng Nhanh nhẹn (+2 AGI)"},
+        150: {"en": "LUK Plus (+3 Luck)", "ja": "LUKプラス（幸運+3）", "vi": "Tăng May mắn (+3 LUK)"},
+        152: {"en": "MAG Plus (+2 Magic)", "ja": "MAGプラス（魔力+2）", "vi": "Tăng Ma thuật (+2 MAG)"},
+        147: {"en": "POW Plus (+2 Strength)", "ja": "POWプラス（力+2）", "vi": "Tăng Sức mạnh (+2 STR)"},
+        148: {"en": "SKL Plus (+3 Skill)", "ja": "SKLプラス（技+3）", "vi": "Tăng Kỹ năng (+3 SKL)"},
+        201: {"en": "Raises max level cap by +10", "ja": "Lv上限を+10引き上げる", "vi": "Tăng giới hạn cấp tối đa +10"},
+        151: {"en": "DEF Plus (+2 Defense)", "ja": "DEFプラス（守備+2）", "vi": "Tăng Phòng ngự (+2 DEF)"},
+    }
+    bm28_meta_p = extracted / "maps/BM28.meta.json"
+    bm28_ev_p = extracted / "maps/BM28.events.json"
+    desert_treasures: list[dict[str, Any]] = []
+    if bm28_meta_p.exists() and bm28_ev_p.exists():
+        bm28_m = json.loads(bm28_meta_p.read_text("utf-8"))
+        bm28_e = json.loads(bm28_ev_p.read_text("utf-8"))
+        sc28 = {int(s["sceneId"]): s for s in bm28_e.get("scenes", []) if s.get("sceneId") is not None}
+        ev28_spots = [sp for sp in bm28_m.get("interactiveSpots", []) if sp.get("kind") == "Event"]
+        ev28_spots.sort(key=lambda sp: (int(sp["y"]), int(sp["x"])))
+        for idx_dt, sp_dt in enumerate(ev28_spots, 1):
+            sc_obj = sc28.get(int(sp_dt.get("eventSceneId") or 0), {})
+            opb_hex = next((ins.get("operandsHex", "") for ins in sc_obj.get("instructions", []) if ins.get("mnemonic") == "OP_0B"), "")
+            if len(opb_hex) >= 6:
+                iid_dt = int(opb_hex[4:6], 16)
+                it_dt = item_by_id.get(iid_dt)
+                desert_treasures.append({
+                    "index": idx_dt,
+                    "x": int(sp_dt["x"]),
+                    "y": int(sp_dt["y"]),
+                    "itemId": iid_dt,
+                    "itemName": it_dt["name"] if it_dt else {"en": f"Item #{iid_dt}", "ja": f"アイテム#{iid_dt}", "vi": f"Vật phẩm #{iid_dt}"},
+                    "note": DESERT_NOTE_MAP.get(iid_dt, {"en": "Buried desert treasure", "ja": "砂漠の埋蔵アイテム", "vi": "Kho báu chôn dưới cát"}),
+                })
+    wt["desertTreasures"] = desert_treasures
+
+    def clean_player_facing_html(raw_html: str) -> str:
+        if not raw_html:
+            return raw_html
+        s = raw_html
+        # Canonical character & item names in player-facing text
+        s = s.replace("Yuni", "Juni").replace("Leteene", "Letena").replace("Rennie", "Renee")
+        s = re.sub(r"\b(?:Sun)\b", "San", s)
+        s = re.sub(r"\b(?:Kreis)\b", "Kreiss", s)
+        s = normalize_en_canonical(s)
+        # Strip numeric IDs & developer jargon (kept cleanly in auditHtml only)
+        s = re.sub(r"\(\s*<code>item\s+\d+(?:,\s*[^<)]*)?</code>\s*(,\s*[^)]+)?\)", lambda m: f"({m.group(1).lstrip(', ')})" if m.group(1) else "", s, flags=re.I)
+        s = re.sub(r"\(\s*<code>item\s+\d+</code>\s*\)", "", s, flags=re.I)
+        s = re.sub(r"\b(?:item|skill|class|subId)\s+\d+(?:\.\.\d+)?\b", "", s, flags=re.I)
+        s = re.sub(r"<code[^>]*>(?:\d+\s*:\s*|\d+\s+)([^<]*)</code>", r"\1", s)
+        # Convert ALL HTML <code>...</code> inside .prose and literal backticks (including empty <code></code>)
+        s = re.sub(r"<strong>\s*<code[^>]*>(.*?)</code>\s*</strong>", r"<strong>\1</strong>", s, flags=re.S)
+        s = re.sub(r"<code[^>]*>(.*?)</code>", r"\1", s, flags=re.S)
+        s = re.sub(r"`([^`]+)`", r"\1", s)
+        # Standardize canonical class & item names
+        for old_n, new_n in (
+            ("Knight Proof", "Knight Crest"),
+            ("Hero Proof", "Hero Crest"),
+            ("Sage Proof", "Sage's Cloak"),
+            ("Super Proof", "Occult Book"),
+            ("Gold Knight", "Gold Paladin"),
+            ("Rook Knight", "Cavalier"),
+            ("Bow Master", "Sniper"),
+        ):
+            s = re.sub(rf"\b{re.escape(old_n)}\b", new_n, s)
+        s = re.sub(r"\b\d{1,3}\s+(?=(?:Narron|Lee|Ezekiel|Luca|Lionel|Narcus|Sharon|Billford|Sierra|Rebecca|Raffin|Sasha|Letena|Plum|Krishna|Gold Knight|Gold Paladin|Sergeant|Bow Master|Sniper|Arena Fighter|Amulet)\b)", "", s)
+        s = re.sub(r"\b(?:SUB_VM|REQ_FLAG|IF_COND|OP_[0-9A-Za-z]+)\([^\)]*\)|\b(?:SUB_VM|REQ_FLAG|IF_COND|OP_[0-9A-Za-z]+)\b", "", s)
+        s = re.sub(r",?\s*spotCode\s*=\s*\d+", "", s)
+        s = re.sub(r"\b(?:Holmes|Runan|Narron|Lee|Ezekiel|Luca|Sasha|Kate|Enteh|Plum|Kreiss|Arkis|Letena|Sierra|Krishna)\s*\(\d+\)", lambda m: m.group(0).split("(")[0].strip(), s)
+        s = re.sub(r"\(\s*(?:SC|Sc)\s*\d+(?:\.\.\d+|/\d+)?\s*\)", "", s)
+        s = re.sub(r"\b(?:SC|Sc)\s*\d+(?:\.\.\d+|/\d+)?\b", "", s)
+        s = re.sub(r"\b(?:slps_tables\.json|udataMapTable(?:\.secondary)?|evtDispatch|bmDispatch|MasterCatalog\.cs(?::\d+)?|sub=\d+,\s*kind=\d+|cid=\d+|shop\[\d+\])\b", "", s)
+        s = re.sub(r"\[\s*\d+\s*\]", "", s)
+        s = re.sub(r"\(\s*[,/\s]*\)", "", s)
+        s = re.sub(r",\s*,+", ",", s)
+        s = re.sub(r"\(\s*[,/]\s*", "(", s)
+        s = re.sub(r"[,/]\s*\)", ")", s)
+        s = re.sub(r"\(\s*\)", "", s)
+        s = re.sub(r"<strong>\s*</strong>", "", s)
+        s = re.sub(r"\s{2,}", " ", s)
+        return s.strip()
+
+    if wt.get("overviewHtml"):
+        wt["overviewHtml"] = clean_player_facing_html(wt["overviewHtml"])
+    if wt.get("secretsHtml"):
+        wt["secretsHtml"] = clean_player_facing_html(wt["secretsHtml"])
+    if wt.get("splitsHtml"):
+        wt["splitsHtml"] = clean_player_facing_html(wt["splitsHtml"])
+
+    # Clean worldHtml: remove "Holmes's Second World Map Key Nodes", preserve Morse Tower 1F-6F gallery,
+    # and emit crystal-clear player-facing World Map Skirmish & Morse Tower 1F-6F guides (zero ROM/code jargon).
+    orig_world = wt.get("worldHtml") or ""
+    orig_world = re.sub(r'<div class="vis-box"><h3>Holmes(?:&rsquo;|\'|&#39;)s Second World Map Key Nodes</h3>.*?</div>\s*</div>', "", orig_world, flags=re.S)
+    morse_vis_m = re.search(r'<div class="vis-box"><h3>Morse Tower 1F–5F.*?</div>\s*</div>\s*</div>', orig_world, flags=re.S)
+    if not morse_vis_m:
+        morse_vis_m = re.search(r'<div class="vis-box"><h3>Morse Tower.*?</div>\s*</div>', orig_world, flags=re.S)
+    morse_gallery_html = morse_vis_m.group(0) if morse_vis_m else ""
+    if morse_gallery_html:
+        morse_gallery_html = re.sub(r"\.png\b", "", morse_gallery_html)
+        morse_gallery_html = re.sub(r"<title>Event \([^)]+\)", "<title>Event", morse_gallery_html)
+    wt["worldHtml"] = (
+        '<div class="section-head"><h2>World Maps, Skirmishes &amp; Morse Tower (1F–6F)</h2>'
+        '<p>Once the First Split begins at Chapter 11, Holmes can freely revisit towns, skirmishes, treasure caves, and climb the 6-floor Tower of Morse.</p></div>'
+        + morse_gallery_html
+        + '<details class="card" id="wm-travel" open><summary><div class="sum-main"><span class="ct">World Map Travel &amp; Skirmishes (Chapters 1–10 vs. Chapter 11+)</span></div></summary><div class="cb prose">'
+        '<ul><li><strong>Chapters 1–10:</strong> Strictly linear progression along Runan\'s route, punctuated only by scripted palace/harbor stops (Welt Palace after Map 1, Port Torus between Maps 8 and 9).</li>'
+        '<li><strong>Chapter 11+:</strong> Holmes unlocks free World Map backtracking between Isla, Brahd, Taurus Coast, and monster caves, enabling repeatable training encounters and forge/skill shop visits.</li></ul></div></details>'
+        '<details class="card" id="wm-encounters" open><summary><div class="sum-main"><span class="ct">Holmes\'s World Map Skirmishes &amp; Caves</span></div></summary><div class="cb prose">'
+        '<ul><li><strong>Taurus Coast &amp; Plains:</strong> Roaming Taurus bandits &amp; mercenaries carrying Gold Bags and early weapons.</li>'
+        '<li><strong>Isla Swamp &amp; Ruined Shrine:</strong> Repeatable Zombies, Grey Mummies, Skeletons, Harpies, and Gargoyles — the classic EXP &amp; class-training farm on Holmes\'s route.</li>'
+        '<li><strong>Granite, Mermel &amp; Erial Caves:</strong> High-level Savages, Dragon Zombies, Arch Ogres, Witches, and Dark Mages; watch for steal/crit threats and treasure caves holding Goddess Shield &amp; Save Staff.</li>'
+        '<li><strong>Liguria Bridge &amp; Desert Oasis:</strong> Later optional stops on Holmes\'s route; clearing Desert Oasis grants the <strong>Luna Sword</strong> and chests holding the <strong>Reeve Bible</strong>, Master Bow, and Master Axe.</li></ul></div></details>'
+        '<details class="card" id="wm-splits" open><summary><div class="sum-main"><span class="ct">Split Timing &amp; Cross-Route Missables</span></div></summary><div class="cb prose">'
+        '<ol><li><strong>Brahd Reunion &amp; Second Split:</strong> Happens after Map 23 (once Runan clears Maps 17–19 and Holmes finishes Maps 20–23). Strip Zieg\'s inventory before the split.</li>'
+        '<li><strong>Letena vs. Rebecca Chain:</strong> Send both Arkis &amp; Kreiss with Holmes at Split 1, visit Verje three times (bringing a Healing Drop on the second visit and an Amulet on the third), then transfer Kreiss back to Runan at Split 2 and keep Ezekiel alive so Letena stays permanently.</li>'
+        '<li><strong>Plum &amp; Raffin Secrets:</strong> If Lee was picked at Welt Palace, Plum gets the Defense Staff after Map 2; visiting Map 10\'s north house triggers Plum\'s rescue by Bartz or Holmes in Map 14 Town of Oaks to promote her into Dancer; keeping Sharon alive on Map 10 promotes Raffin into Wyvern Knight.</li></ol></div></details>'
+        '<details class="card" id="wm-morse" open><summary><div class="sum-main"><span class="ct">Morse Tower 1F–5F &amp; 6F Revival Shrine</span></div></summary><div class="cb prose">'
+        '<ul><li><strong>Unlock &amp; Traversal:</strong> Unlocked on Holmes\'s route after Map 30. Clearing each floor opens the exit stair to advance to the next floor or retreat to the World Map.</li>'
+        '<li><strong>Chest RNG Rule (10 Visits Limit):</strong> Chests on 1F–5F roll randomized rare drops (stat boosters including rare <strong>MOV Plus</strong> on 5F, element shields, Occult Books, Dragon Flutes). Contents lock for the run as soon as you open any chest inside — save on the World Map before entering, and note chests stop refilling after 10 tower climbs.</li>'
+        '<li><strong>1F–3F Threat Watch:</strong> Golems, Harpies, Gargoyles, Mummies, Dragon Zombies, and Priests with long-range magic — keep fragile allies holding valuables away from <strong>Thief Sword</strong> thieves!</li>'
+        '<li><strong>4F–5F Highlights:</strong> 4F is guarded by Lv 30 Arch Opuses; 5F adds Lv 30 Priests wielding <strong>God Hand</strong> &amp; <strong>Bolganone</strong> plus Thief Sword bandits. If Krishna left with <strong>Dakruon</strong> earlier, talk to her on 5F with Shigen or Holmes to reclaim it.</li>'
+        '<li><strong>6F Revival Shrine (Dakruon Altar):</strong> Bring <strong>Dakruon</strong> to revive up to <strong>3 fallen party members</strong> who died earlier in the campaign, and loot the two fixed chests containing a <strong>Goddess Shield</strong> and the <strong>Prelude</strong> tome.</li></ul></div></details>'
+        '<details class="card" id="wm-clear-vs" open><summary><div class="sum-main"><span class="ct">Clear Save &amp; 2-Player VS Mode</span></div></summary><div class="cb prose">'
+        '<ul><li><strong>Clear Save:</strong> Completing Map 40 unlocks Clear Data saving, preserving your final party\'s stats and weapons for VS Mode battles.</li>'
+        '<li><strong>VS Arena:</strong> Supports head-to-head battles using saved Clear Data teams or preset champion squads across the Arena maps.</li></ul></div></details>'
+    )
 
     (out_data / "walkthrough.json").write_text(json.dumps(wt, ensure_ascii=False, indent=2), "utf-8")
 

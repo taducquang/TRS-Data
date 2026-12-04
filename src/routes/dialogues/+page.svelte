@@ -236,6 +236,7 @@
 
 	function resolvePortraitPath(turn: DialogueTurn, char: Character | null): string | null {
 		if (turn.speakerPortraitPath) return turn.speakerPortraitPath;
+		if (turn.portraitPath) return turn.portraitPath;
 		if (char?.talkPortraitPath) return char.talkPortraitPath;
 		if (char?.portraitPath) return char.portraitPath;
 		if (turn.speakerPortraitId) {

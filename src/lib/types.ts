@@ -402,11 +402,21 @@ export interface EndingSlide {
 	caption: string | LocalizedText;
 }
 
+export interface DesertTreasureEntry {
+	index: number;
+	x: number;
+	y: number;
+	itemId: number;
+	itemName: LocalizedText;
+	note: LocalizedText;
+}
+
 export interface WalkthroughData {
 	overviewHtml: string;
 	chapters: WalkthroughChapter[];
 	endingSlides: EndingSlide[];
 	endingsHtml: string;
+	desertTreasures?: DesertTreasureEntry[];
 	roster: unknown[];
 	worldHtml: string;
 	secretsHtml: string;
@@ -494,6 +504,7 @@ export interface DialogueIndexEntry {
 export interface DialogueTurn {
 	speakerPortraitId: string | null;
 	speakerPortraitPath: string | null;
+	portraitPath?: string | null;
 	speakerCharId: number | null;
 	speakerName: LocalizedText | null;
 	text: LocalizedText;
