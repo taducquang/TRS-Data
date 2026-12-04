@@ -218,7 +218,7 @@
 	let supportPairsCount = $state(127);
 	let supportRecordsCount = $state(59);
 	let dialoguesCount = $state(227);
-	let unusedCount = $state(602);
+	let unusedCount = $state(527);
 	let selectedFlowId = $state('pre-1');
 
 	let selectedFlow = $derived(flowNodes.find((n) => n.id === selectedFlowId) ?? flowNodes[0]);
@@ -372,20 +372,20 @@
 			title: () => t('nav.secrets'),
 			badge: 'A–G + Audit',
 			desc: {
-				en: 'Interactive checklists for Picks 1–2, Leteena chain, Plum events, Party Splits 1–3, Morse Tower 1F–6F, Secret Shops, and Ghidra audit.',
-				ja: '選択イベント、レティーナ、プラム、3回の部隊編成、モースの塔、秘密の店、ROM/Ghidra検証記録。',
-				vi: 'Danh sách kiểm tra bí mật A–G, chuỗi Leteena, Plum, Chia quân 1–3, Tháp Morse 1F–6F và kiểm toán ROM.'
+				en: 'Interactive Map 25 buried treasures, Picks 1–2, Letena chain, Plum events, Party Splits 1–3, Morse Tower 1F–6F, Secret Shops, and ROM audit.',
+				ja: '25章砂漠の財宝マップ、選択イベント、レティーナ、プラム、3回の部隊編成、モースの塔、秘密の店、ROM検証記録。',
+				vi: 'Bản đồ kho báu Chương 25, chuỗi Letena, Plum, Chia quân 1–3, Tháp Morse 1F–6F, Cửa hàng bí mật và kiểm toán ROM.'
 			}
 		},
 		{
 			href: '/unused',
 			icon: Sparkles,
 			title: () => t('nav.unused'),
-			badge: '627 Cut/Stub',
+			badge: '527 Cut/Stub',
 			desc: {
-				en: 'Verified unused, unreferenced, and stub PS1 disc assets (627 Suspect/Stub items + 12 ID gap analyses) with lightbox previews.',
-				ja: 'PS1ディスクから発掘された未使用・未参照・欠番・テストデータ627件と12種の欠番解析カタログ。',
-				vi: 'Danh mục 627 tài nguyên đĩa PS1 bị cắt/chưa dùng/rỗng và 12 phân tích khoảng trống ID kèm xem chi tiết.'
+				en: 'Rich visual explorer of unused portraits, beta items, cut maps, unreferenced UDATA formations, scripts, and battle VFX.',
+				ja: '未使用顔グラ・没アイテム・未採用マップ・未使用部隊編成・スクリプト・VFXのビジュアルカタログ。',
+				vi: 'Danh mục trực quan chân dung thử nghiệm, vật phẩm bị cắt, bản đồ ẩn, đội hình UDATA và hiệu ứng VFX.'
 			}
 		}
 	];
@@ -758,7 +758,7 @@
 							<span
 								class="rounded-full border border-trs-border bg-trs-surface-alt px-2 py-0.5 font-mono text-[11px] font-semibold text-trs-muted"
 							>
-								{mod.badge}
+								{mod.href === '/unused' ? `${unusedCount} Cut/Stub` : mod.badge}
 							</span>
 						</div>
 						<p class="mt-3 text-sm leading-relaxed text-trs-muted">{loc(mod.desc)}</p>

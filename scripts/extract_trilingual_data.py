@@ -557,6 +557,7 @@ def decode_ja_mes_turns(j_rec: dict[str, Any], glyph_map: dict[int, str] | None 
 
 # Verified portrait ID -> speaker resolution for story NPCs, dialogue villagers, & expression variants
 STORY_PORTRAIT_SPEAKERS: dict[int, dict[str, Any]] = {
+    0: {"charId": 63},     # Julius Full Portrait (EF000)
     132: {"charId": None, "name": {"en": "Eugen", "ja": "オイゲン", "vi": "Oigen"}},
     143: {"charId": None, "name": {"en": "Queen Liza", "ja": "リーザ王妃", "vi": "Vương hậu Liza"}},
     506: {"charId": None, "name": {"en": "Theodora", "ja": "テオドラ", "vi": "Theodora"}},
@@ -567,6 +568,7 @@ STORY_PORTRAIT_SPEAKERS: dict[int, dict[str, Any]] = {
     21: {"charId": None, "name": {"en": "Alchemist", "ja": "錬金術師", "vi": "Nhà giả kim"}},
     22: {"charId": None, "name": {"en": "Elder Woman", "ja": "老婆", "vi": "Bà lão"}},
     27: {"charId": None, "name": {"en": "Innkeeper", "ja": "宿屋の女将", "vi": "Chủ quán trọ"}},
+    28: {"charId": None, "name": {"en": "Innkeeper / Villager NPC", "ja": "宿屋・村人NPC", "vi": "Chủ quán trọ / Dân làng NPC"}},
     41: {"charId": None, "name": {"en": "Dance Master", "ja": "踊りの師匠", "vi": "Bậc thầy vũ đạo"}},
     42: {"charId": None, "name": {"en": "Imperial Scout", "ja": "帝国密使", "vi": "Trinh sát Đế quốc"}},
     45: {"charId": None, "name": {"en": "Townsman", "ja": "町の男", "vi": "Người dân"}},
@@ -683,10 +685,13 @@ STORY_PORTRAIT_SPEAKERS: dict[int, dict[str, Any]] = {
     561: {"charId": None, "name": {"en": "Lookout", "ja": "見張り", "vi": "Lính canh"}},
     562: {"charId": None, "name": {"en": "Galley Cook", "ja": "船の料理番", "vi": "Đầu bếp tàu"}},
     563: {"charId": None, "name": {"en": "Imperial Aide", "ja": "帝国参謀", "vi": "Tham mưu Đế quốc"}},
-    # Verified IE1 expression / outfit variants for active characters
+    # Verified IE1 / EM1 expression & outfit variants for active characters
     6: {"charId": 21},     # Mel alt outfit
     58: {"charId": 33},    # San casual/story
+    135: {"charId": 4},    # Arkis Story Casual
+    202: {"charId": 129},  # Richard Throne Portrait
     214: {"charId": 37},   # Holmes (Promoted)
+    243: {"charId": 65},   # Plum Dancer Attire
     386: {"charId": 12},   # Zieg (Zoa Noble Tunic)
     416: {"charId": 10},   # Enteh shrine variant
     417: {"charId": 49},   # Tia alt outfit
@@ -696,27 +701,33 @@ STORY_PORTRAIT_SPEAKERS: dict[int, dict[str, Any]] = {
     503: {"charId": 1},    # Runan beta Great Lord (blue hair)
     507: {"charId": 10},   # Enteh (Royal Gown)
     508: {"charId": 10},   # Enteh (Shrine / Tearful)
+    511: {"charId": 65},   # Plum Full Dancer
     512: {"charId": 23},   # Leonie alt expression
     513: {"charId": 37},   # Holmes (Bandana Variant)
     514: {"charId": 37},   # Holmes (Hero Armor)
     521: {"charId": 10},   # Enteh (Soft Expression)
+    526: {"charId": 74},   # Raquel Full Portrait
     529: {"charId": 37},   # Holmes (Green Tunic Variant)
     535: {"charId": 37},   # Holmes (Hero Armor Alt)
+    559: {"charId": 146},  # Maerchen Full Portrait
 }
 
 # Genuine unused/cut prototypes (NOT active NPCs — kept in unused.json, labeled honestly in portraitAnims)
 CUT_PROTOTYPE_PORTRAITS: dict[int, dict[str, str]] = {
-    0: {"en": "Cut Prototype Portrait (EF000)", "ja": "未使用プロトタイプ (EF000)", "vi": "Chân dung Thử nghiệm (EF000)"},
     7: {"en": "Cut Knight Prototype (EF007)", "ja": "未使用騎士プロトタイプ (EF007)", "vi": "Chân dung Kỵ sĩ Thử nghiệm (EF007)"},
     11: {"en": "Cut Noble Prototype (EF011)", "ja": "未使用貴族プロトタイプ (EF011)", "vi": "Chân dung Quý tộc Thử nghiệm (EF011)"},
-    12: {"en": "Cut Cavalier Prototype (EF012)", "ja": "未使用騎兵プロトタイプ (EF012)", "vi": "Chân dung Kỵ binh Thử nghiệm (EF012)"},
+    12: {"en": "Runan (Beta Portrait)", "ja": "リュナン（初期案ポートレート）", "vi": "Runan (Chân dung Bản thử nghiệm)"},
     13: {"en": "Cut Youth Prototype (EF013)", "ja": "未使用少年プロトタイプ (EF013)", "vi": "Chân dung Thiếu niên Thử nghiệm (EF013)"},
     15: {"en": "Cut Pegasus Prototype (EF015)", "ja": "未使用天馬騎士プロトタイプ (EF015)", "vi": "Chân dung Thiên mã Thử nghiệm (EF015)"},
-    28: {"en": "Unused Housewoman Portrait (EF028)", "ja": "未使用町人女性 (EF028)", "vi": "Chân dung Phụ nữ Chưa dùng (EF028)"},
-    243: {"en": "Unused Dancer Prototype (EF243)", "ja": "未使用踊り子プロトタイプ (EF243)", "vi": "Chân dung Vũ nữ Thử nghiệm (EF243)"},
-    511: {"en": "Unused Dancer Prototype (EF511)", "ja": "未使用踊り子プロトタイプ (EF511)", "vi": "Chân dung Vũ nữ Thử nghiệm (EF511)"},
-    526: {"en": "Unused Youth Prototype (EF526)", "ja": "未使用青年プロトタイプ (EF526)", "vi": "Chân dung Thiếu niên Thử nghiệm (EF526)"},
-    559: {"en": "Unused Pirate Prototype (EF559)", "ja": "未使用海賊プロトタイプ (EF559)", "vi": "Chân dung Hải tặc Thử nghiệm (EF559)"},
+    20: {"en": "Beta Noblewoman Prototype (EF020)", "ja": "未使用貴婦人プロトタイプ (EF020)", "vi": "Quý bà Bản thử nghiệm (EF020)"},
+    24: {"en": "Beta Green-Haired Noble Prototype (EF024)", "ja": "未使用緑髪貴婦人プロトタイプ (EF024)", "vi": "Thiếu nữ Tóc lục Thử nghiệm (EF024)"},
+    162: {"en": "Beta Purple-Haired Lady Prototype (EF162)", "ja": "未使用紫髪女性プロトタイプ (EF162)", "vi": "Thiếu nữ Tóc tím Thử nghiệm (EF162)"},
+    185: {"en": "Beta Zoa Emperor / High Bishop Prototype (EF185)", "ja": "未使用ゾーア皇帝・司祭プロトタイプ (EF185)", "vi": "Hoàng đế / Tư tế Zoa Thử nghiệm (EF185)"},
+    187: {"en": "Beta Shrine Maiden Prototype (EF187)", "ja": "未使用巫女プロトタイプ (EF187)", "vi": "Vu nữ Thử nghiệm (EF187)"},
+    220: {"en": "Beta Knight / Cavalier Prototype (EF220)", "ja": "未使用騎士プロトタイプ (EF220)", "vi": "Kỵ sĩ Thử nghiệm (EF220)"},
+    248: {"en": "Beta Winged Valkyrie Prototype (EF248)", "ja": "未使用翼の天馬騎士プロトタイプ (EF248)", "vi": "Nữ chiến binh Cánh Thử nghiệm (EF248)"},
+    317: {"en": "Beta Pegasus Knight Prototype (EF317)", "ja": "未使用天馬騎士プロトタイプ (EF317)", "vi": "Thiên mã Kỵ sĩ Thử nghiệm (EF317)"},
+    381: {"en": "Beta Silver General / King Prototype (EF381)", "ja": "未使用将軍・国王プロトタイプ (EF381)", "vi": "Tướng quân / Quốc vương Thử nghiệm (EF381)"},
 }
 
 # Verified alternate / casual portraits from /EM1/ (bf) or /IE1/ (ef) to attach to existing characters
@@ -726,6 +737,12 @@ ALT_CHARACTER_PORTRAITS: dict[int, list[tuple[str, int, dict[str, str]]]] = {
         ("bf", 499, {"en": "Great Lord (Promoted)", "ja": "ロード（昇格後）", "vi": "Lãnh chúa (Thăng cấp)"}),
         ("ef", 502, {"en": "Beta Portrait (Lord)", "ja": "初期案（ロード）", "vi": "Phác thảo (Lãnh chúa)"}),
         ("ef", 503, {"en": "Beta Portrait (Great Lord)", "ja": "初期案（上級職）", "vi": "Phác thảo (Thăng cấp)"}),
+        ("bf", 12, {"en": "Beta Portrait", "ja": "初期案ポートレート", "vi": "Chân dung Bản thử nghiệm"}),
+        ("ef", 12, {"en": "Full Beta Portrait", "ja": "初期案（立ち絵）", "vi": "Chân dung Bản thử nghiệm (Đầy đủ)"}),
+    ],
+    4: [
+        ("bf", 135, {"en": "Story Casual", "ja": "イベント（普段着）", "vi": "Thường phục Sự kiện"}),
+        ("ef", 135, {"en": "Full Story Casual", "ja": "立ち絵（普段着）", "vi": "Thường phục (Đầy đủ)"}),
     ],
     5: [
         ("ef", 333, {"en": "Story Expression", "ja": "イベント表情", "vi": "Biểu cảm Cốt truyện"}),
@@ -775,12 +792,30 @@ ALT_CHARACTER_PORTRAITS: dict[int, list[tuple[str, int, dict[str, str]]]] = {
         ("ef", 522, {"en": "Dancer Disguise", "ja": "踊り子変装", "vi": "Cải trang Vũ nữ"}),
         ("ef", 528, {"en": "Story Expression", "ja": "イベント表情", "vi": "Biểu cảm Cốt truyện"}),
     ],
-    65: [("ef", 524, {"en": "Dancer Dress", "ja": "踊り子衣装", "vi": "Trang phục Vũ nữ"})],
+    63: [
+        ("ef", 0, {"en": "Full Portrait", "ja": "立ち絵（全身）", "vi": "Chân dung Đầy đủ"}),
+    ],
+    65: [
+        ("bf", 243, {"en": "Dancer Attire", "ja": "踊り子", "vi": "Trang phục Vũ nữ"}),
+        ("ef", 243, {"en": "Dancer Portrait", "ja": "踊り子（立ち絵）", "vi": "Vũ nữ (Cốt truyện)"}),
+        ("ef", 511, {"en": "Full Dancer", "ja": "踊り子（全身）", "vi": "Vũ nữ (Đầy đủ)"}),
+        ("ef", 524, {"en": "Dancer Dress", "ja": "踊り子衣装", "vi": "Trang phục Vũ nữ (Khác)"}),
+    ],
+    74: [
+        ("ef", 526, {"en": "Full Portrait", "ja": "立ち絵（全身）", "vi": "Chân dung Đầy đủ"}),
+    ],
     75: [("ef", 523, {"en": "Superstar Dress", "ja": "スター衣装", "vi": "Trang phục Ca sĩ"})],
     76: [("ef", 505, {"en": "Tearful Expression", "ja": "涙・イベント", "vi": "Biểu cảm Rơi lệ"})],
     78: [("ef", 506, {"en": "Red Wyvern Armor", "ja": "紅竜騎士鎧", "vi": "Giáp Xích Long Kỵ sĩ"})],
     89: [("bf", 364, {"en": "Imprisoned King", "ja": "幽閉の王", "vi": "Quốc vương Bị giam"})],
+    129: [
+        ("bf", 202, {"en": "Throne Portrait", "ja": "玉座ポートレート", "vi": "Chân dung Ngai vàng"}),
+        ("ef", 202, {"en": "Full Throne Portrait", "ja": "玉座（立ち絵）", "vi": "Chân dung Ngai vàng (Đầy đủ)"}),
+    ],
     132: [("bf", 430, {"en": "Saint Yutona / Epilogue", "ja": "ユトナ・エピローグ", "vi": "Thánh Yutona / Hậu truyện"})],
+    146: [
+        ("ef", 559, {"en": "Full Portrait", "ja": "立ち絵（全身）", "vi": "Chân dung Đầy đủ"}),
+    ],
     152: [("bf", 100, {"en": "Casual / Variant", "ja": "別衣装・ストーリー", "vi": "Trang phục khác"})],
     156: [("ef", 510, {"en": "Wounded / Poisoned", "ja": "負傷・イベント", "vi": "Trọng thương / Sự kiện"})],
     162: [("ef", 534, {"en": "Dark Witch Cloak", "ja": "暗黒魔女マント", "vi": "Áo choàng Ma nữ"})],
@@ -4852,25 +4887,28 @@ def main():
         img_tasks.append((ui_icons_src / "ui_icons_sheet.png", out_assets / "ui/icons/ui_icons_sheet.webp", True, 100))
 
     # Unused content report -> static/data/unused.json & static/assets/unused/
-    # Separate /EM1/ (BFxxx: class cards 501..799 except X-box stubs, items 801..976, character BF variants)
-    # from /IE1/ (EFxxx: dialogue speakers, character EF variants) so BF class cards 501..652 never hide unused EF prototypes!
+    # Separate /EM1/ (BFxxx) from /IE1/ (EFxxx); retain verified beta portraits (e.g. Runan Beta BF012/EF012) cleanly labeled.
+    BETA_KEEP_UNUSED_PIDS: set[int] = {12}
     active_bf_nums: set[int] = (
         (set(range(501, 800)) - xbox_bf_ids)
         | set(range(801, 977))
-        | {214, 499}
+        | {214, 499, 28, 135, 202, 243}
         | {pid for pid in ACTIVE_NPC_PORTRAIT_IDS if pid < 500}
         | {pid for pid in dialogue_speaker_pids if pid < 500}
-    )
+    ) - BETA_KEEP_UNUSED_PIDS
     active_ef_nums: set[int] = (
         ACTIVE_NPC_PORTRAIT_IDS
         | dialogue_speaker_pids
-    )
+        | {0, 28, 135, 202, 243, 511, 526, 559}
+    ) - BETA_KEEP_UNUSED_PIDS
     for ch in characters:
         for pid_s in [ch.get("portraitId")] + [pv.get("id") for pv in ch.get("portraits") or []]:
             if isinstance(pid_s, str):
                 m_p = re.match(r"^(BF|EF)(\d+)$", pid_s)
                 if m_p:
                     pnum_c = int(m_p.group(2))
+                    if pnum_c in BETA_KEEP_UNUSED_PIDS:
+                        continue
                     if m_p.group(1) == "BF":
                         active_bf_nums.add(pnum_c)
                     else:
@@ -4878,7 +4916,7 @@ def main():
         tp_s = ch.get("talkPortraitPath")
         if isinstance(tp_s, str):
             m_t = re.search(r"EF(\d+)", tp_s)
-            if m_t:
+            if m_t and int(m_t.group(1)) not in BETA_KEEP_UNUSED_PIDS:
                 active_ef_nums.add(int(m_t.group(1)))
     for cl in classes:
         for cp in (cl.get("classPortraitPath"), cl.get("altClassPortraitPath")):
@@ -4893,6 +4931,48 @@ def main():
             if m_p:
                 active_bf_nums.add(int(m_p.group(1)))
 
+    # Collect genuinely obtainable in-game itemIds so story swords/scrolls aren't falsely flagged unused
+    obtainable_item_ids: set[int] = {21, 27, 29, 94, 117, 121, 138, 188, 191, 202}
+    for ep_u in (extracted / "maps").glob("BM*.events.json"):
+        ev_u = json.loads(ep_u.read_text("utf-8"))
+        for sc_u in ev_u.get("scenes", []):
+            for ins_u in sc_u.get("instructions", []):
+                if ins_u.get("mnemonic") == "OP_0B" and len(ins_u.get("operandsHex", "")) >= 6:
+                    obtainable_item_ids.add(int(ins_u["operandsHex"][4:6], 16))
+    for mp_u in map_payloads.values():
+        for sp_u in mp_u.get("interactiveSpots", []):
+            if int(sp_u.get("itemId") or 0) > 0:
+                obtainable_item_ids.add(int(sp_u["itemId"]))
+        for r_u in mp_u.get("rosters", []):
+            for it_u in r_u.get("items", []):
+                iid_u = int(it_u["itemId"] if isinstance(it_u, dict) else it_u)
+                if iid_u > 0:
+                    obtainable_item_ids.add(iid_u)
+    for sh_u in shops_clean.get("entries", []):
+        for iid_u in sh_u.get("items", []):
+            if int(iid_u) > 0:
+                obtainable_item_ids.add(int(iid_u))
+    for ch_u in characters:
+        for it_u in (ch_u.get("startingWeapons") or []) + (ch_u.get("startingItems") or []):
+            if int(it_u.get("itemId") or 0) > 0:
+                obtainable_item_ids.add(int(it_u["itemId"]))
+    for dt_u in wt.get("desertTreasures") or []:
+        if int(dt_u.get("itemId") or 0) > 0:
+            obtainable_item_ids.add(int(dt_u["itemId"]))
+
+    # Index all UDATA*.json rosters & dialogue entries for Units/Events/Scripts enrichment
+    udata_full_by_stem: dict[str, dict[str, Any]] = {}
+    for uf_p in (extracted / "data/rosters").glob("UDATA*.json"):
+        udata_full_by_stem[uf_p.stem.upper()] = json.loads(uf_p.read_text("utf-8"))
+    dlg_by_recid: dict[int, dict[str, Any]] = {}
+    for df_id, d_ents in dlg_entries_by_fid.items():
+        if not df_id.startswith("MB1_"):
+            continue
+        for de in d_ents:
+            drid = de.get("recordId")
+            if isinstance(drid, int) and not de.get("isMetadata") and drid not in dlg_by_recid:
+                dlg_by_recid[drid] = de
+
     kept_unused_rels: set[str] = set()
     if (unused_dir / "data.json").exists():
         udata = json.loads((unused_dir / "data.json").read_text("utf-8"))
@@ -4903,19 +4983,285 @@ def main():
             st = item.get("status")
             if st not in ("Suspect", "Stub"):
                 continue
-            if item.get("category") == "Portraits":
-                meta_p = item.get("meta") or {}
-                if meta_p.get("referencedByUdata") or meta_p.get("referencedByMes"):
+            cat_u = str(item.get("category", "Other"))
+            iid_s = str(item.get("id") or "")
+            meta_u = item.get("meta") or {}
+
+            if cat_u == "Portraits":
+                if meta_u.get("referencedByUdata") or meta_u.get("referencedByMes"):
                     continue
-                iid_s = str(item.get("id") or "")
                 m_bf = re.search(r"(?:BF|EF)(\d+)", str(item.get("name") or iid_s))
-                if m_bf:
-                    pnum_u = int(m_bf.group(1))
-                    if iid_s.startswith("ie1:") or "EF" in str(item.get("name") or ""):
-                        if pnum_u in active_ef_nums:
-                            continue
-                    elif pnum_u in active_bf_nums:
+                is_ef_u = iid_s.startswith("ie1:") or "EF" in str(item.get("name") or "")
+                pnum_u = int(m_bf.group(1)) if m_bf else -1
+                if pnum_u >= 0:
+                    if is_ef_u and pnum_u in active_ef_nums:
                         continue
+                    if (not is_ef_u) and pnum_u in active_bf_nums:
+                        continue
+                    prefix_p = "EF" if is_ef_u else "BF"
+                    if pnum_u == 12:
+                        lbl_p = {
+                            "en": f"{prefix_p}012 — Runan ({'Full ' if is_ef_u else ''}Beta Portrait)",
+                            "ja": f"{prefix_p}012 — リュナン（初期案{'立ち絵' if is_ef_u else ''}）",
+                            "vi": f"{prefix_p}012 — Runan (Chân dung Thử nghiệm)",
+                        }
+                        item["name"] = lbl_p["en"]
+                        item["localizedName"] = lbl_p
+                        item["summary"] = {
+                            "en": "Cut early-development portrait of Runan retained in ROM archives.",
+                            "ja": "開発初期のリュナン未使用ポートレート。",
+                            "vi": "Chân dung Runan bản thử nghiệm đầu còn lưu trong ROM.",
+                        }
+                    elif pnum_u in CUT_PROTOTYPE_PORTRAITS:
+                        cp_t = CUT_PROTOTYPE_PORTRAITS[pnum_u]
+                        base_n = re.sub(r"\s*\(EF\d+\)$", "", cp_t["en"])
+                        item["name"] = f"{prefix_p}{pnum_u:03d} — {base_n}"
+                        item["localizedName"] = {
+                            "en": f"{prefix_p}{pnum_u:03d} — {base_n}",
+                            "ja": f"{prefix_p}{pnum_u:03d} — {re.sub(r'\\s*\\(EF\\d+\\)$', '', cp_t['ja'])}",
+                            "vi": f"{prefix_p}{pnum_u:03d} — {re.sub(r'\\s*\\(EF\\d+\\)$', '', cp_t['vi'])}",
+                        }
+                        item["summary"] = {
+                            "en": "Unreferenced prototype character portrait in ROM portrait archive.",
+                            "ja": "ROM内に残された未参照のプロトタイプ顔グラフィック。",
+                            "vi": "Chân dung nhân vật thử nghiệm chưa được tham chiếu trong ROM.",
+                        }
+                    else:
+                        cls_guess = (pnum_u - 500) if 501 <= pnum_u <= 652 else ((pnum_u - 650) if 651 <= pnum_u <= 799 else None)
+                        if cls_guess and cls_guess in class_by_id:
+                            cn = class_by_id[cls_guess]["name"]
+                            item["localizedName"] = {
+                                "en": f"{prefix_p}{pnum_u:03d} — Unused {cn['en']} Card",
+                                "ja": f"{prefix_p}{pnum_u:03d} — 未使用 {cn['ja']}",
+                                "vi": f"{prefix_p}{pnum_u:03d} — Thẻ lớp Chưa dùng ({cn['vi']})",
+                            }
+                        else:
+                            item["localizedName"] = {
+                                "en": f"{prefix_p}{pnum_u:03d} — Unreferenced {'Full ' if is_ef_u else ''}Portrait",
+                                "ja": f"{prefix_p}{pnum_u:03d} — 未使用{'立ち絵' if is_ef_u else '顔グラフィック'}",
+                                "vi": f"{prefix_p}{pnum_u:03d} — Chân dung Chưa tham chiếu",
+                            }
+                        item["summary"] = {
+                            "en": "Unreferenced ROM portrait entry not linked to any unit or dialogue opcode.",
+                            "ja": "ユニット・会話のどちらからも参照されない未使用顔グラフィック。",
+                            "vi": "Mục chân dung trong ROM không gắn với nhân vật hay hội thoại nào.",
+                        }
+
+            elif cat_u == "Items":
+                m_it = re.match(r"^item:(\d+)$", iid_s)
+                iid_num = int(m_it.group(1)) if m_it else int(meta_u.get("id") or 0)
+                if iid_num in obtainable_item_ids:
+                    continue
+                it_obj = item_by_id.get(iid_num)
+                if it_obj:
+                    item["itemId"] = iid_num
+                    item["localizedName"] = it_obj["name"]
+                    item["localizedDesc"] = it_obj["description"]
+                    item["imageRelPath"] = it_obj.get("artworkPath")
+                    item["iconIndex"] = it_obj.get("wpic")
+                    item["wpic"] = it_obj.get("wpic")
+                    item["itemType"] = it_obj.get("type")
+                    min_r, max_r = it_obj.get("minRange"), it_obj.get("maxRange")
+                    rng_str = f"{min_r}" if min_r == max_r else f"{min_r}~{max_r}"
+                    item["itemStats"] = {
+                        "atk": it_obj.get("atk"),
+                        "hit": it_obj.get("hit"),
+                        "crt": it_obj.get("crit"),
+                        "wt": it_obj.get("weight"),
+                        "uses": it_obj.get("uses"),
+                        "range": rng_str,
+                        "price": it_obj.get("shopPrice"),
+                        "type": it_obj.get("type"),
+                        "itemGroup": it_obj.get("itemGroup"),
+                    }
+                    is_hex_dummy = bool(re.match(r"^(?:[0-9A-F]{2}|Item #\d+)$", it_obj["name"]["en"]))
+                    item["isEmptyStub"] = bool(it_obj.get("isStub") or iid_num >= 205 or is_hex_dummy)
+                    if it_obj.get("isStub") or iid_num >= 205 or is_hex_dummy:
+                        item["summary"] = {
+                            "en": "Internal system/random-chest placeholder ID (not an equippable item).",
+                            "ja": "内部システム・ランダム宝箱用のプレースホルダーID。",
+                            "vi": "ID hệ thống nội bộ / rương ngẫu nhiên (không phải vật phẩm thật).",
+                        }
+                    elif it_obj["name"]["en"].startswith("Broken") or iid_num in (31, 47, 63, 79):
+                        item["summary"] = {
+                            "en": "Unused/broken weapon placeholder slot in ROM item table.",
+                            "ja": "ROMアイテムテーブル内の破損武器・未使用枠。",
+                            "vi": "Ô vũ khí hỏng / chưa sử dụng trong bảng vật phẩm ROM.",
+                        }
+                    else:
+                        item["summary"] = {
+                            "en": "Cut or enemy/internal-only item not awarded in normal campaign progression.",
+                            "ja": "通常プレイでは入手できない未使用・敵専用アイテム。",
+                            "vi": "Vật phẩm bị cắt hoặc chỉ nội bộ / địch dùng, không nhận được trong chiến dịch.",
+                        }
+
+            elif cat_u == "Maps":
+                map_id_u = str(item.get("name") or iid_s.replace("map:", "")).upper()
+                mp_obj = map_payloads.get(map_id_u)
+                item["mapId"] = map_id_u
+                if (out_assets / "maps" / f"{map_id_u}.webp").exists():
+                    item["imageRelPath"] = f"assets/maps/{map_id_u}.webp"
+                    kept_unused_rels.add(item["imageRelPath"])
+                if mp_obj:
+                    tx, ty = mp_obj.get("tilesX"), mp_obj.get("tilesY")
+                    rcnt = len(mp_obj.get("rosters") or [])
+                    item["tilesX"] = tx
+                    item["tilesY"] = ty
+                    item["rosterCount"] = rcnt
+                    item["localizedName"] = {
+                        "en": f"{map_id_u} ({tx}×{ty} tiles)",
+                        "ja": f"{map_id_u}（{tx}×{ty}マス）",
+                        "vi": f"{map_id_u} ({tx}×{ty} ô)",
+                    }
+                    if map_id_u in ("BM40", "BM41", "BM42", "BM43", "BM44", "BM45", "BM46", "BM47", "BM48", "BM49", "BM80", "BM81", "BM82", "BM83", "BM84", "BM85", "BM86", "BM87", "BM88") or map_id_u.startswith("BM19") or map_id_u.startswith("BM20"):
+                        item["summary"] = {
+                            "en": f"2-Player VS Mode / Arena battle map ({tx}×{ty} tiles, excluded from main story campaign).",
+                            "ja": f"2P対戦・闘技場専用マップ（{tx}×{ty}マス／本編未使用）。",
+                            "vi": f"Bản đồ Đấu trường / Chế độ Đấu đôi 2 người ({tx}×{ty} ô).",
+                        }
+                    elif map_id_u in ("BM15", "BM58", "BM59"):
+                        item["summary"] = {
+                            "en": f"Overworld / Town preparation hub map ({tx}×{ty} tiles) backing world-map shop menus.",
+                            "ja": f"ワールドマップ拠点・ショップ画面用の街マップ（{tx}×{ty}マス）。",
+                            "vi": f"Bản đồ Thị trấn / Chuẩn bị trên Bản đồ Thế giới ({tx}×{ty} ô).",
+                        }
+                    elif rcnt > 0:
+                        item["summary"] = {
+                            "en": f"Optional skirmish or side-encounter map ({tx}×{ty} tiles, {rcnt} unit slots).",
+                            "ja": f"フリーマップ・寄り道遭遇戦用マップ（{tx}×{ty}マス・{rcnt}ユニット）。",
+                            "vi": f"Bản đồ Giao tranh phụ / Đụng độ trên đường ({tx}×{ty} ô, {rcnt} đơn vị).",
+                        }
+                    else:
+                        item["summary"] = {
+                            "en": f"Cut or test battle map ({tx}×{ty} tiles) with no campaign chapter assignment.",
+                            "ja": f"本編未採用の未使用・テスト用マップ（{tx}×{ty}マス）。",
+                            "vi": f"Bản đồ thử nghiệm hoặc bị cắt ({tx}×{ty} ô), không gắn vào chương chính.",
+                        }
+
+            elif cat_u == "Units":
+                uf_stem = str(item.get("name") or iid_s.replace("unit:", "")).upper()
+                u_full = udata_full_by_stem.get(uf_stem, {})
+                recs_raw = [r for r in u_full.get("records", []) if not r.get("isZeroStub")]
+                act_cnt = len(recs_raw)
+                item["totalUnits"] = act_cnt
+                if act_cnt == 0:
+                    item["isEmptyStub"] = True
+                    item["previewUnits"] = []
+                    item["localizedName"] = {
+                        "en": f"{uf_stem} (Empty Slot)",
+                        "ja": f"{uf_stem}（空スロット）",
+                        "vi": f"{uf_stem} (Ô trống)",
+                    }
+                    item["summary"] = {
+                        "en": "Empty 100-byte ROM slot (0 units).",
+                        "ja": "ユニットデータ無しの空ROMスロット（0体）。",
+                        "vi": "Ô dữ liệu ROM 100 byte trống (0 đơn vị).",
+                    }
+                else:
+                    item["isEmptyStub"] = False
+                    pre_units: list[dict[str, Any]] = []
+                    for r_u in recs_raw[:24]:
+                        u_in = r_u.get("unit") or {}
+                        ucid = int(r_u.get("decodedCharId") or u_in.get("nameId") or 0)
+                        uclid = int(r_u.get("decodedClassId") or u_in.get("classId") or 0)
+                        ulv = int(r_u.get("decodedLevel") or u_in.get("lv") or 1)
+                        ch_rec = char_by_id.get(ucid)
+                        cl_rec = class_by_id.get(uclid)
+                        u_items = [
+                            item_by_id[int(it_s["itemId"])]["name"]
+                            for it_s in (r_u.get("decodedItems") or [])
+                            if int(it_s.get("itemId") or 0) in item_by_id
+                        ]
+                        pre_units.append({
+                            "charId": ucid,
+                            "name": ch_rec["name"] if ch_rec else {"en": f"Unit #{ucid}", "ja": f"ユニット#{ucid}", "vi": f"Đơn vị #{ucid}"},
+                            "className": cl_rec["name"] if cl_rec else {"en": f"Class #{uclid}", "ja": f"クラス#{uclid}", "vi": f"Lớp #{uclid}"},
+                            "level": ulv,
+                            "portraitPath": (ch_rec.get("portraitPath") if ch_rec else None) or (cl_rec.get("classPortraitPath") if cl_rec else None),
+                            "mapSpritePath": (ch_rec.get("mapSpritePath") if ch_rec else None) or (cl_rec.get("mapSpritePath") if cl_rec else None),
+                            "items": u_items,
+                        })
+                    item["previewUnits"] = pre_units
+                    item["localizedName"] = {
+                        "en": f"{uf_stem} ({act_cnt} units)",
+                        "ja": f"{uf_stem}（{act_cnt}体）",
+                        "vi": f"{uf_stem} ({act_cnt} đơn vị)",
+                    }
+                    if uf_stem.startswith("UDATAV"):
+                        desc_u = {"en": f"VS Mode preset team ({act_cnt} units).", "ja": f"対戦モード用プリセット部隊（{act_cnt}体）。", "vi": f"Đội hình mẫu Chế độ Đấu đôi ({act_cnt} đơn vị)."}
+                    elif uf_stem.startswith("UDATAA"):
+                        desc_u = {"en": f"Arena opponent squad ({act_cnt} units).", "ja": f"闘技場の敵部隊データ（{act_cnt}体）。", "vi": f"Đội hình đối thủ Đấu trường ({act_cnt} đơn vị)."}
+                    elif uf_stem.startswith("UDATAT"):
+                        desc_u = {"en": f"Cut or developer test roster ({act_cnt} units).", "ja": f"開発テスト・没シナリオ部隊（{act_cnt}体）。", "vi": f"Danh sách thử nghiệm / kịch bản bị cắt ({act_cnt} đơn vị)."}
+                    elif uf_stem == "UDATAD01":
+                        desc_u = {"en": f"Master playable hero template pool ({act_cnt} units).", "ja": f"全味方ユニット初期テンプレート枠（{act_cnt}体）。", "vi": f"Bảng mẫu toàn bộ nhân vật phe ta ({act_cnt} đơn vị)."}
+                    else:
+                        desc_u = {"en": f"Supplementary or unused event spawn group ({act_cnt} units).", "ja": f"イベント援軍・未使用配置グループ（{act_cnt}体）。", "vi": f"Nhóm quân tiếp viện / sự kiện chưa gắn bản đồ ({act_cnt} đơn vị)."}
+                    item["summary"] = desc_u
+
+            elif cat_u == "Scripts":
+                sc_stem = str(item.get("name") or "").split("/")[-1].upper()
+                fid_s = f"MB1_{sc_stem}"
+                ents_s = dlg_entries_by_fid.get(fid_s, [])
+                item["dialogueFileId"] = fid_s if ents_s else None
+                pre_lines = [
+                    {
+                        "en": (e["text"].get("en") or "").replace("\n", " ")[:140],
+                        "ja": (e["text"].get("ja") or "").replace("\n", " ")[:140],
+                        "vi": (e["text"].get("vi") or "").replace("\n", " ")[:140],
+                    }
+                    for e in ents_s
+                    if not e.get("isMetadata") and (e["text"].get("en") or e["text"].get("ja"))
+                ][:3]
+                item["previewLines"] = pre_lines
+                if sc_stem == "KANJI":
+                    item["localizedName"] = {"en": "MB1/KANJI — PS1 Font Glyph Table", "ja": "MB1/KANJI — フォント文字テーブル", "vi": "MB1/KANJI — Bảng Ký tự Hệ thống"}
+                    item["summary"] = {"en": "384-glyph PS1 dialogue font lookup table (non-dialogue asset).", "ja": "会話フォント描画用の384字グリフ定義テーブル。", "vi": "Bảng tra cứu 384 ký tự phông chữ PS1 (không phải hội thoại)."}
+                elif sc_stem in ("DMESPL", "DMESPLH"):
+                    ttl_d = DIALOGUE_EXPLICIT_TITLES.get(sc_stem, {"en": sc_stem, "ja": sc_stem, "vi": sc_stem})
+                    item["localizedName"] = {"en": f"MB1/{sc_stem} — {ttl_d['en']}", "ja": f"MB1/{sc_stem} — {ttl_d['ja']}", "vi": f"MB1/{sc_stem} — {ttl_d['vi']}"}
+                    item["summary"] = {"en": f"Active character death quote table ({len(ents_s)} decoded lines, indexed by Character ID).", "ja": f"キャラID別の死亡時台詞データ（全{len(ents_s)}件・解読済）。", "vi": f"Bảng lời trăn trối theo mã nhân vật ({len(ents_s)} dòng đã giải mã)."}
+                else:
+                    item["localizedName"] = {"en": f"MB1/{sc_stem} — Unused Script Stub", "ja": f"MB1/{sc_stem} — 未使用スクリプト枠", "vi": f"MB1/{sc_stem} — Đoạn mã Kịch bản Trống"}
+                    item["summary"] = {"en": "Single blank EOF punctuation stub in MB1 archive.", "ja": "句点1文字のみの空スクリプト終端枠。", "vi": "Khung kết thúc trống chỉ có 1 dấu chấm trong kho MB1."}
+
+            elif cat_u == "Events":
+                ins_cnt = int(meta_u.get("instructionCount") or len(meta_u.get("instructions") or []))
+                ev_spawns = meta_u.get("spawns") or []
+                ev_dlgs = meta_u.get("dialogues") or []
+                pre_u_ev = []
+                for sp_e in ev_spawns[:6]:
+                    ecid = int(sp_e.get("charId") or 0)
+                    ch_e = char_by_id.get(ecid)
+                    if ch_e:
+                        pre_u_ev.append({"charId": ecid, "name": ch_e["name"], "portraitPath": ch_e.get("portraitPath")})
+                pre_l_ev = []
+                for dl_e in ev_dlgs[:3]:
+                    mid_e = int(dl_e.get("messageId") or 0)
+                    de_e = dlg_by_recid.get(mid_e)
+                    if de_e:
+                        pre_l_ev.append({
+                            "en": (de_e["text"].get("en") or "").replace("\n", " ")[:120],
+                            "ja": (de_e["text"].get("ja") or "").replace("\n", " ")[:120],
+                            "vi": (de_e["text"].get("vi") or "").replace("\n", " ")[:120],
+                        })
+                item["previewUnits"] = pre_u_ev
+                item["previewLines"] = pre_l_ev
+                is_stub_ev = ins_cnt <= 4 and not pre_u_ev and not pre_l_ev
+                item["isEmptyStub"] = is_stub_ev
+                if is_stub_ev:
+                    item["summary"] = {
+                        "en": f"Empty event stub ({ins_cnt} opcodes, no spawns or dialogue).",
+                        "ja": f"空のイベントスタブ（命令数 {ins_cnt}・配置/会話なし）。",
+                        "vi": f"Sự kiện rỗng ({ins_cnt} lệnh, không đơn vị hay hội thoại).",
+                    }
+                else:
+                    item["summary"] = {
+                        "en": f"Unreferenced event bytecode ({ins_cnt} opcodes).",
+                        "ja": f"マップ未紐付けイベントスクリプト（命令数 {ins_cnt}）。",
+                        "vi": f"Kịch bản sự kiện chưa gắn bản đồ ({ins_cnt} lệnh).",
+                    }
+
             rel = item.get("imageRelPath")
             if rel and rel.startswith("assets/"):
                 sub = rel[len("assets/"):]
@@ -4923,28 +5269,31 @@ def main():
                 dst_sub = re.sub(r"\.png$", ".webp", sub, flags=re.I)
                 dst_img = out_assets / "unused" / dst_sub
                 decoded_from_rom = False
-                if not args.skip_assets or not dst_img.exists():
-                    m_u_bf = re.search(r"(?:^|/)portraits/BF(\d+)\.png$", sub, re.I)
-                    m_u_ef = re.search(r"(?:^|/)portraits_ie1/EF(\d+)\.png$", sub, re.I)
-                    if m_u_bf and int(m_u_bf.group(1)) in em1_bf_raw:
-                        im_u = decode_tim_rgba(em1_bf_raw[int(m_u_bf.group(1))], force_opaque=False)
+                if cat_u == "Portraits":
+                    m_u_bf = re.search(r"(?:^|/)portraits/BF(\d+)\.(?:png|webp)$", sub, re.I)
+                    m_u_ef = re.search(r"(?:^|/)portraits_ie1/EF(\d+)\.(?:png|webp)$", sub, re.I)
+                    bf_num_u = int(m_u_bf.group(1)) if m_u_bf else -1
+                    ef_num_u = int(m_u_ef.group(1)) if m_u_ef else -1
+                    force_redecode = not args.skip_assets or not dst_img.exists() or bf_num_u in (12,)
+                    if force_redecode and bf_num_u in em1_bf_raw:
+                        im_u = decode_tim_rgba(em1_bf_raw[bf_num_u], force_opaque=False)
                         if im_u is not None:
                             dst_img.parent.mkdir(parents=True, exist_ok=True)
                             im_u.save(dst_img, "WEBP", lossless=True, method=4)
                             decoded_from_rom = True
-                    elif m_u_ef and int(m_u_ef.group(1)) in ie1_ef_raw:
-                        im_u = decode_tim_rgba(ie1_ef_raw[int(m_u_ef.group(1))], force_opaque=False)
+                    elif force_redecode and ef_num_u in ie1_ef_raw:
+                        im_u = decode_tim_rgba(ie1_ef_raw[ef_num_u], force_opaque=False)
                         if im_u is not None:
                             dst_img.parent.mkdir(parents=True, exist_ok=True)
                             im_u.crop((0, 0, min(128, im_u.width), min(128, im_u.height))).save(dst_img, "WEBP", lossless=True, method=4)
                             decoded_from_rom = True
-                if not decoded_from_rom and not dst_img.exists() and src_img.exists():
+                if not decoded_from_rom and not dst_img.exists() and src_img.exists() and not rel.startswith("assets/maps/") and not rel.startswith("assets/sprites/"):
                     img_tasks.append((src_img, dst_img, True, 100))
-                item["imageRelPath"] = f"assets/unused/{dst_sub}"
+                if not rel.startswith("assets/maps/") and not rel.startswith("assets/sprites/"):
+                    item["imageRelPath"] = f"assets/unused/{dst_sub}"
                 kept_unused_rels.add(item["imageRelPath"])
             kept_items.append(item)
-            cat = item.get("category", "Other")
-            cat_counts[cat] = cat_counts.get(cat, 0) + 1
+            cat_counts[cat_u] = cat_counts.get(cat_u, 0) + 1
             anom_counts[st] = anom_counts.get(st, 0) + 1
         # Prune orphaned unused portrait files that became active (e.g. BF653..792, BF334/346/386/416)
         for u_sub_dir in ("portraits", "portraits_ie1"):

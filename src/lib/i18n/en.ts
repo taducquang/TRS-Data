@@ -155,6 +155,13 @@ const en: Record<string, string> = {
 	'secrets.skirmishGuideBody':
 		'Roaming monster and bandit encounters appear at marked World Map nodes between story chapters, allowing Holmes’s squad to grind levels, farm healing herbs/items, and raise weapon proficiency freely.',
 
+	'unused.hideEmptyStubs': 'Hide empty stubs',
+	'unused.openMap': 'Inspect Map',
+	'unused.openDialogue': 'Open in Dialogues',
+	'unused.unitsInside': 'Units Inside',
+	'unused.dialoguePreview': 'Decoded Text Preview',
+	'unused.emptyStubBadge': 'Empty Stub',
+
 	'status.hp': 'HP',
 	'status.lv': 'Lv',
 	'status.mv': 'Mv',

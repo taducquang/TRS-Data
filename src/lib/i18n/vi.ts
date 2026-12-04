@@ -155,6 +155,13 @@ const vi: Record<string, string> = {
 	'secrets.skirmishGuideBody':
 		'Các nhóm quái vật và sơn tặc xuất hiện lặp lại tại nhiều điểm trên bản đồ giữa các chương, giúp đội quân của Holmes dễ dàng cày cấp, thu thập thảo dược và tăng độ thông thạo vũ khí.',
 
+	'unused.hideEmptyStubs': 'Ẩn mục trống',
+	'unused.openMap': 'Xem bản đồ',
+	'unused.openDialogue': 'Mở trong Hội thoại',
+	'unused.unitsInside': 'Đơn vị bên trong',
+	'unused.dialoguePreview': 'Trích đoạn văn bản',
+	'unused.emptyStubBadge': 'Mục trống',
+
 	'status.hp': 'HP',
 	'status.lv': 'Lv',
 	'status.mv': 'Mv',

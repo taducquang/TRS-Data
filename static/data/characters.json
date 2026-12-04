@@ -53,6 +53,26 @@
           "vi": "Phác thảo (Thăng cấp)"
         },
         "source": "IE1"
+      },
+      {
+        "id": "BF012",
+        "path": "assets/sprites/portraits_bf/BF012.webp",
+        "label": {
+          "en": "Beta Portrait",
+          "ja": "初期案ポートレート",
+          "vi": "Chân dung Bản thử nghiệm"
+        },
+        "source": "EM1"
+      },
+      {
+        "id": "EF012",
+        "path": "assets/sprites/portraits/EF012/portrait.webp",
+        "label": {
+          "en": "Full Beta Portrait",
+          "ja": "初期案（立ち絵）",
+          "vi": "Chân dung Bản thử nghiệm (Đầy đủ)"
+        },
+        "source": "IE1"
       }
     ],
     "mapSpriteId": "U067",
@@ -4551,6 +4571,26 @@
           "vi": "Luke Knight"
         },
         "source": "EM1"
+      },
+      {
+        "id": "BF135",
+        "path": "assets/sprites/portraits_bf/BF135.webp",
+        "label": {
+          "en": "Story Casual",
+          "ja": "イベント（普段着）",
+          "vi": "Thường phục Sự kiện"
+        },
+        "source": "EM1"
+      },
+      {
+        "id": "EF135",
+        "path": "assets/sprites/portraits/EF135/portrait.webp",
+        "label": {
+          "en": "Full Story Casual",
+          "ja": "立ち絵（普段着）",
+          "vi": "Thường phục (Đầy đủ)"
+        },
+        "source": "IE1"
       }
     ],
     "mapSpriteId": "U009",
@@ -36075,6 +36115,16 @@
           "vi": "Dragon Lord"
         },
         "source": "EM1"
+      },
+      {
+        "id": "EF000",
+        "path": "assets/sprites/portraits/EF000/portrait.webp",
+        "label": {
+          "en": "Full Portrait",
+          "ja": "立ち絵（全身）",
+          "vi": "Chân dung Đầy đủ"
+        },
+        "source": "IE1"
       }
     ],
     "mapSpriteId": "U037",
@@ -36740,12 +36790,42 @@
         "source": "EM1"
       },
       {
+        "id": "BF243",
+        "path": "assets/sprites/portraits_bf/BF243.webp",
+        "label": {
+          "en": "Dancer Attire",
+          "ja": "踊り子",
+          "vi": "Trang phục Vũ nữ"
+        },
+        "source": "EM1"
+      },
+      {
+        "id": "EF243",
+        "path": "assets/sprites/portraits/EF243/portrait.webp",
+        "label": {
+          "en": "Dancer Portrait",
+          "ja": "踊り子（立ち絵）",
+          "vi": "Vũ nữ (Cốt truyện)"
+        },
+        "source": "IE1"
+      },
+      {
+        "id": "EF511",
+        "path": "assets/sprites/portraits/EF511/portrait.webp",
+        "label": {
+          "en": "Full Dancer",
+          "ja": "踊り子（全身）",
+          "vi": "Vũ nữ (Đầy đủ)"
+        },
+        "source": "IE1"
+      },
+      {
         "id": "EF524",
         "path": "assets/sprites/portraits/EF524/portrait.webp",
         "label": {
           "en": "Dancer Dress",
           "ja": "踊り子衣装",
-          "vi": "Trang phục Vũ nữ"
+          "vi": "Trang phục Vũ nữ (Khác)"
         },
         "source": "IE1"
       }
@@ -39934,6 +40014,16 @@
           "vi": "Bow Master"
         },
         "source": "EM1"
+      },
+      {
+        "id": "EF526",
+        "path": "assets/sprites/portraits/EF526/portrait.webp",
+        "label": {
+          "en": "Full Portrait",
+          "ja": "立ち絵（全身）",
+          "vi": "Chân dung Đầy đủ"
+        },
+        "source": "IE1"
       }
     ],
     "mapSpriteId": "U252",
@@ -53356,6 +53446,26 @@
           "vi": "King Knight"
         },
         "source": "EM1"
+      },
+      {
+        "id": "BF202",
+        "path": "assets/sprites/portraits_bf/BF202.webp",
+        "label": {
+          "en": "Throne Portrait",
+          "ja": "玉座ポートレート",
+          "vi": "Chân dung Ngai vàng"
+        },
+        "source": "EM1"
+      },
+      {
+        "id": "EF202",
+        "path": "assets/sprites/portraits/EF202/portrait.webp",
+        "label": {
+          "en": "Full Throne Portrait",
+          "ja": "玉座（立ち絵）",
+          "vi": "Chân dung Ngai vàng (Đầy đủ)"
+        },
+        "source": "IE1"
       }
     ],
     "mapSpriteId": "U012",
@@ -59372,6 +59482,16 @@
           "vi": "Đầu mục"
         },
         "source": "EM1"
+      },
+      {
+        "id": "EF559",
+        "path": "assets/sprites/portraits/EF559/portrait.webp",
+        "label": {
+          "en": "Full Portrait",
+          "ja": "立ち絵（全身）",
+          "vi": "Chân dung Đầy đủ"
+        },
+        "source": "IE1"
       }
     ],
     "mapSpriteId": "U100",

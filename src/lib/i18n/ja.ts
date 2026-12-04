@@ -155,6 +155,13 @@ const ja: Record<string, string> = {
 	'secrets.skirmishGuideBody':
 		'本編マップの合間にリーベリア各地の拠点で魔物や盗賊との遭遇戦が発生し、ホームズ隊のレベル上げや資金・回復アイテム集めに活用できます。',
 
+	'unused.hideEmptyStubs': '空スタブを非表示',
+	'unused.openMap': 'マップを見る',
+	'unused.openDialogue': '会話ブラウザで開く',
+	'unused.unitsInside': '収録ユニット',
+	'unused.dialoguePreview': 'テキスト抜粋',
+	'unused.emptyStubBadge': '空スタブ',
+
 	'status.hp': 'HP',
 	'status.lv': 'Lv',
 	'status.mv': 'Mv',

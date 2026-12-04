@@ -206,7 +206,8 @@ def main() -> int:
 
     # Alternate & story portrait checks (including BF650+classId isFemale cards & EF500..535 story variants)
     for alt_cid, alt_bf in (
-        (1, "EF502"), (1, "EF503"),
+        (1, "BF012"), (1, "EF012"), (1, "EF502"), (1, "EF503"),
+        (4, "BF135"), (4, "EF135"),
         (5, "BF334"), (5, "EF504"),
         (10, "EF507"), (10, "EF508"), (10, "EF521"), (10, "BF425"), (10, "BF416"), (10, "BF008"),
         (12, "BF386"), (12, "EF532"), (12, "EF533"),
@@ -217,8 +218,12 @@ def main() -> int:
         (37, "EF513"), (37, "EF514"), (37, "EF530"),
         (47, "EF500"),
         (49, "BF417"), (49, "EF525"),
+        (63, "EF000"),
+        (65, "BF243"), (65, "EF243"), (65, "EF511"),
+        (74, "EF526"),
         (76, "EF505"), (78, "EF506"),
-        (89, "BF364"), (132, "BF430"),
+        (89, "BF364"), (129, "BF202"), (129, "EF202"), (132, "BF430"),
+        (146, "EF559"),
         (152, "BF100"), (156, "EF510"), (162, "EF534"),
         (206, "BF768"), (228, "BF790"), (266, "BF052"),
     ):
@@ -641,12 +646,44 @@ def main() -> int:
     if not bm04_houses or bm04_houses[0].get("dialogueFileId") != "MB1_MB4":
         errors.append(f"maps/BM04.json: (2,2) House missing dialogueFileId=MB1_MB4 ({bm04_houses})")
 
-    # 10b. Unused.json truthfulness (0 Standard/System/Special/Duplicate, 0 active BF/EF portraits, and 0 missing asset files)
+    # 10b. Unused.json truthfulness, portrait attribution & rich metadata across all categories
     unused_json = json.loads((data_dir / "unused.json").read_text("utf-8"))
     unused_items = unused_json.get("items", [])
     bad_unused = [x.get("status") for x in unused_items if x.get("status") not in ("Suspect", "Stub")]
     if bad_unused:
         errors.append(f"unused.json: found {len(bad_unused)} non-(Suspect|Stub) items")
+    unused_ids_set = {x.get("id") for x in unused_items}
+    for exp_removed_p in ("ie1:EF000", "portrait:BF135", "ie1:EF135", "ie1:EF526", "ie1:EF559", "portrait:BF243", "ie1:EF243", "ie1:EF511", "portrait:BF202", "ie1:EF202", "portrait:BF028", "ie1:EF028", "item:27", "item:29", "item:21"):
+        if exp_removed_p in unused_ids_set:
+            errors.append(f"unused.json: active/obtainable {exp_removed_p!r} should be removed from unused.json")
+    for un_it in unused_items:
+        cat_chk = un_it.get("category")
+        if cat_chk == "Portraits":
+            if un_it.get("id") in ("portrait:BF012", "ie1:EF012") and ("Runan" not in str(un_it.get("name", "")) or "Beta Portrait" not in str(un_it.get("name", ""))):
+                errors.append(f"unused.json: {un_it.get('id')} must be labeled Runan (Beta Portrait), got {un_it.get('name')!r}")
+        elif cat_chk == "Items":
+            if not isinstance(un_it.get("localizedName"), dict) or (not un_it.get("imageRelPath") and un_it.get("iconIndex") is None):
+                errors.append(f"unused.json: item {un_it.get('id')} missing localizedName or visual path/iconIndex")
+                break
+        elif cat_chk == "Maps":
+            mp_rel = un_it.get("imageRelPath")
+            if not mp_rel or not (static_dir / mp_rel).exists():
+                errors.append(f"unused.json: map {un_it.get('id')} invalid/missing imageRelPath {mp_rel!r}")
+                break
+        elif cat_chk == "Units":
+            if not un_it.get("isEmptyStub") and not un_it.get("previewUnits"):
+                errors.append(f"unused.json: non-empty unit {un_it.get('id')} missing previewUnits")
+                break
+        elif cat_chk == "Scripts":
+            for pl_s in un_it.get("previewLines") or []:
+                if "[G:" in str(pl_s.get("ja", "")):
+                    errors.append(f"unused.json: script {un_it.get('id')} previewLines contains [G: leak")
+                    break
+        elif cat_chk == "Events":
+            for pl_e in un_it.get("previewLines") or []:
+                if "[G:" in str(pl_e.get("ja", "")):
+                    errors.append(f"unused.json: event {un_it.get('id')} previewLines contains [G: leak")
+                    break
     xbox_card_ids = {505, 508, 512, 514, 516, 518, 526, 533, 536, 583, 642, 656, 684}
     forbidden_unused_bf = (
         (set(range(501, 800)) - xbox_card_ids)

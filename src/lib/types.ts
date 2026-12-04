@@ -574,6 +574,28 @@ export interface AnimationsManifest {
 
 export type AnimationsData = AnimationsManifest;
 
+export interface UnusedPreviewUnit {
+	charId?: number | null;
+	name: LocalizedText;
+	className: LocalizedText;
+	level?: number | null;
+	portraitPath?: string | null;
+	mapSpritePath?: string | null;
+	items?: LocalizedText[];
+}
+
+export interface UnusedItemStats {
+	atk?: number;
+	hit?: number;
+	crt?: number;
+	wt?: number;
+	uses?: number;
+	range?: string | number;
+	price?: number;
+	type?: number | string;
+	itemGroup?: string;
+}
+
 export interface UnusedItem {
 	id?: string;
 	category?: string;
@@ -581,6 +603,23 @@ export interface UnusedItem {
 	name?: string;
 	discPath?: string;
 	description?: string;
+	localizedName?: LocalizedText;
+	localizedDesc?: LocalizedText;
+	summary?: LocalizedText;
+	isEmptyStub?: boolean;
+	itemId?: number;
+	iconIndex?: number;
+	wpic?: number;
+	itemType?: number;
+	itemStats?: UnusedItemStats;
+	mapId?: string;
+	tilesX?: number;
+	tilesY?: number;
+	rosterCount?: number;
+	totalUnits?: number;
+	previewUnits?: UnusedPreviewUnit[];
+	dialogueFileId?: string | null;
+	previewLines?: LocalizedText[];
 	sizeBytes?: number;
 	width?: number;
 	height?: number;
@@ -593,7 +632,7 @@ export interface UnusedItem {
 	meta?: Record<string, unknown>;
 	anomaly?: string;
 	anomalies?: string[];
-	imageRelPath?: string;
+	imageRelPath?: string | null;
 	[key: string]: unknown;
 }
 
