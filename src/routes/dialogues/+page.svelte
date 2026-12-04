@@ -135,19 +135,42 @@
 		return 'world';
 	}
 
+	const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
+
+	function filePrefixRank(d: DialogueIndexEntry): number {
+		const f = d.file.toUpperCase();
+		if (/^MB\d+\.MES$/.test(f)) {
+			const n = Number(f.slice(2, -4));
+			return n <= 99 ? 0 : 2;
+		}
+		if (f.startsWith('GMOP')) return 1;
+		if (f.startsWith('GEVMSG')) return 3;
+		if (f.startsWith('MBSHOP') || f.startsWith('EV')) return 4;
+		if (f.startsWith('DMESP')) return 5;
+		if (f.startsWith('GM')) return 6;
+		return 7;
+	}
+
 	let filteredFiles = $derived.by(() => {
 		const q = fileSearch.trim().toLowerCase();
-		return dialogueIndex.filter((d) => {
-			if (groupFilter !== 'ALL' && classifyFile(d) !== groupFilter) return false;
-			if (!q) return true;
-			const titleText = d.title ? `${d.title.en} ${d.title.ja} ${d.title.vi}` : '';
-			return (
-				d.id.toLowerCase().includes(q) ||
-				d.file.toLowerCase().includes(q) ||
-				titleText.toLowerCase().includes(q) ||
-				d.preview.toLowerCase().includes(q)
-			);
-		});
+		return dialogueIndex
+			.filter((d) => {
+				if (groupFilter !== 'ALL' && classifyFile(d) !== groupFilter) return false;
+				if (!q) return true;
+				const titleText = d.title ? `${d.title.en} ${d.title.ja} ${d.title.vi}` : '';
+				return (
+					d.id.toLowerCase().includes(q) ||
+					d.file.toLowerCase().includes(q) ||
+					titleText.toLowerCase().includes(q) ||
+					d.preview.toLowerCase().includes(q)
+				);
+			})
+			.sort((a, b) => {
+				const ra = filePrefixRank(a);
+				const rb = filePrefixRank(b);
+				if (ra !== rb) return ra - rb;
+				return collator.compare(a.file, b.file);
+			});
 	});
 
 	let activeIndexMeta = $derived(dialogueIndex.find((d) => d.id === activeFileId) ?? null);
@@ -261,7 +284,11 @@
 				{t('nav.dialogues')}
 			</h1>
 			<p class="text-xs text-trs-muted">
-				{dialogueIndex.length} aligned MB1 / MG1 script archives across English (v1.04), Japanese (SLPS_031.77), and Vietnamese.
+				{loc({
+					en: `${dialogueIndex.length} aligned MB1 / MG1 script archives across English (v1.04), Japanese (SLPS_031.77), and Vietnamese.`,
+					ja: `MB1 / MG1 会話スクリプト全${dialogueIndex.length}件（英語 v1.04・日本語 SLPS_031.77・ベトナム語対応）。`,
+					vi: `${dialogueIndex.length} tệp kịch bản MB1 / MG1 đối chiếu 3 ngôn ngữ Anh (v1.04), Nhật (SLPS_031.77) và Việt.`
+				})}
 			</p>
 		</div>
 
@@ -309,16 +336,20 @@
 							<input
 								type="text"
 								bind:value={fileSearch}
-								placeholder="Search chapter, title, or line…"
+								placeholder={loc({
+									en: 'Search chapter, title, or line…',
+									ja: '章・タイトル・台詞で検索…',
+									vi: 'Tìm theo chương, tiêu đề hoặc câu thoại…'
+								})}
 								class="block w-full rounded-lg border border-trs-border bg-trs-bg/60 py-1.5 pr-3 pl-9 text-xs text-trs-ink placeholder:text-trs-muted focus:border-trs-gold focus:ring-2 focus:ring-trs-gold/30"
 							/>
 						</div>
 						<div class="grid grid-cols-2 gap-1 text-xs font-bold sm:grid-cols-4 xl:grid-cols-2">
 							{#each [
 								{ id: 'ALL', label: `${t('app.all')} (${dialogueIndex.length})` },
-								{ id: 'story', label: 'Story Chapters' },
-								{ id: 'world', label: 'World & Events' },
-								{ id: 'system', label: 'Death & System' }
+								{ id: 'story', label: loc({ en: 'Story Chapters', ja: '本編会話', vi: 'Cốt truyện' }) },
+								{ id: 'world', label: loc({ en: 'World & Events', ja: 'ワールド・イベント', vi: 'Thế giới & Sự kiện' }) },
+								{ id: 'system', label: loc({ en: 'Death & System', ja: '死亡・システム', vi: 'Hệ thống & Khác' }) }
 							] as grp}
 								<button
 									type="button"
@@ -382,7 +413,9 @@
 						<span class="shrink-0 rounded border border-trs-border bg-trs-surface-alt px-1.5 py-0.5 font-mono text-[10px] text-trs-muted">
 							{activeFile?.file ?? activeFileId}
 						</span>
-						<span class="shrink-0 text-trs-muted">({visibleEntries.length} scenes)</span>
+						<span class="shrink-0 text-trs-muted">
+							({visibleEntries.length} {loc({ en: 'scenes', ja: '件', vi: 'cảnh' })})
+						</span>
 					</div>
 
 					<div class="flex flex-wrap items-center gap-2">
@@ -391,13 +424,17 @@
 							<input
 								type="text"
 								bind:value={entrySearch}
-								placeholder="Search inside script…"
+								placeholder={loc({
+									en: 'Search inside script…',
+									ja: 'スクリプト内を検索…',
+									vi: 'Tìm trong kịch bản…'
+								})}
 								class="w-52 rounded-lg border border-trs-border bg-trs-bg/60 py-1.5 pr-3 pl-8 text-xs text-trs-ink placeholder:text-trs-muted focus:border-trs-gold"
 							/>
 						</div>
 						<label class="inline-flex items-center gap-1.5 rounded-lg border border-trs-border bg-trs-surface-alt px-2.5 py-1.5 font-semibold text-trs-ink">
 							<input type="checkbox" bind:checked={showMetadata} class="rounded text-[#a47418]" />
-							<span>Metadata</span>
+							<span>{loc({ en: 'Metadata', ja: 'メタデータ', vi: 'Dữ liệu phụ' })}</span>
 						</label>
 					</div>
 				</div>

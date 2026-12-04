@@ -213,7 +213,7 @@
     "maxHpCap": 60,
     "luckCap": 30,
     "movCap": 12,
-    "classPortraitPath": "assets/sprites/portraits_bf/BF505.webp",
+    "classPortraitPath": null,
     "caps": {
       "mhp": 18,
       "str": 17,
@@ -263,7 +263,7 @@
     "maxHpCap": 60,
     "luckCap": 30,
     "movCap": 12,
-    "classPortraitPath": "assets/sprites/portraits_bf/BF506.webp",
+    "classPortraitPath": null,
     "caps": {
       "mhp": 18,
       "str": 16,

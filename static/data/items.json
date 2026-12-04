@@ -2,6 +2,7 @@
   {
     "id": 1,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Slim Sword",
       "ja": "たんけん",
@@ -31,6 +32,7 @@
   {
     "id": 2,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Iron Sword",
       "ja": "てつの剣",
@@ -60,6 +62,7 @@
   {
     "id": 3,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Steel Sword",
       "ja": "はがねの剣",
@@ -89,6 +92,7 @@
   {
     "id": 4,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Silver Sword",
       "ja": "ぎんの剣",
@@ -118,6 +122,7 @@
   {
     "id": 5,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Rapier",
       "ja": "レイピア",
@@ -147,6 +152,7 @@
   {
     "id": 6,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Estoc",
       "ja": "エストック",
@@ -176,6 +182,7 @@
   {
     "id": 7,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Iron Blade",
       "ja": "てつの大剣",
@@ -205,6 +212,7 @@
   {
     "id": 8,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Steel Blade",
       "ja": "はがねの大剣",
@@ -234,6 +242,7 @@
   {
     "id": 9,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Killing Edge",
       "ja": "キルブレード",
@@ -263,6 +272,7 @@
   {
     "id": 10,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Scimitar",
       "ja": "シミター",
@@ -292,6 +302,7 @@
   {
     "id": 11,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Brave Sword",
       "ja": "マスターソード",
@@ -321,6 +332,7 @@
   {
     "id": 12,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Shieldblade",
       "ja": "シールドソード",
@@ -350,6 +362,7 @@
   {
     "id": 13,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Levin Sword",
       "ja": "サンダーソード",
@@ -379,6 +392,7 @@
   {
     "id": 14,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Swordbreaker",
       "ja": "ソードブレイカー",
@@ -408,6 +422,7 @@
   {
     "id": 15,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Main Gauche",
       "ja": "マンゴーシュ",
@@ -437,6 +452,7 @@
   {
     "id": 16,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Armorslayer",
       "ja": "アーマーキラー",
@@ -466,6 +482,7 @@
   {
     "id": 17,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Thief's Dagger",
       "ja": "シーフソード",
@@ -495,6 +512,7 @@
   {
     "id": 18,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Shamshir",
       "ja": "シャムシール",
@@ -524,6 +542,7 @@
   {
     "id": 19,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Wardblade",
       "ja": "ホーリーソード",
@@ -553,6 +572,7 @@
   {
     "id": 20,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "*Schram",
       "ja": "☆シュラム",
@@ -582,6 +602,7 @@
   {
     "id": 21,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "*Sol",
       "ja": "☆マインスター",
@@ -611,6 +632,7 @@
   {
     "id": 22,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "*Lukuud",
       "ja": "☆ルクード",
@@ -640,6 +662,7 @@
   {
     "id": 23,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "*Dullahan",
       "ja": "☆デュラハン",
@@ -669,6 +692,7 @@
   {
     "id": 24,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Slayer Sword",
       "ja": "ソルの剣",
@@ -698,6 +722,7 @@
   {
     "id": 25,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Luna",
       "ja": "ルナの剣",
@@ -727,6 +752,7 @@
   {
     "id": 26,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Paragon",
       "ja": "ステラの剣",
@@ -756,6 +782,7 @@
   {
     "id": 27,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "*Varunastra",
       "ja": "☆聖剣リーヴェ",
@@ -785,6 +812,7 @@
   {
     "id": 28,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "*Vayavyastra",
       "ja": "☆聖剣カナン",
@@ -814,6 +842,7 @@
   {
     "id": 29,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "*Agneyastra",
       "ja": "☆聖剣サリア",
@@ -843,6 +872,7 @@
   {
     "id": 30,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "*Bhaumastra",
       "ja": "☆聖剣レダ",
@@ -872,6 +902,7 @@
   {
     "id": 31,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Iron Sword",
       "ja": "てつの剣",
@@ -892,7 +923,7 @@
     "maxRange": 1,
     "grade": 3,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF831.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF802.webp",
     "exclusiveCharId": 0,
     "effectId": 25,
     "pricePerUse": 0,
@@ -901,6 +932,7 @@
   {
     "id": 32,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Slim Lance",
       "ja": "ほそみのやり",
@@ -921,7 +953,7 @@
     "maxRange": 1,
     "grade": 2,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF832.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF831.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 10,
@@ -930,6 +962,7 @@
   {
     "id": 33,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Iron Lance",
       "ja": "てつのやり",
@@ -950,7 +983,7 @@
     "maxRange": 1,
     "grade": 4,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF833.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF832.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 20,
@@ -959,6 +992,7 @@
   {
     "id": 34,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Steel Lance",
       "ja": "はがねのやり",
@@ -979,7 +1013,7 @@
     "maxRange": 1,
     "grade": 7,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF834.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF833.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 30,
@@ -988,6 +1022,7 @@
   {
     "id": 35,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Silver Lance",
       "ja": "ぎんのやり",
@@ -1008,7 +1043,7 @@
     "maxRange": 1,
     "grade": 11,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF835.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF834.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 100,
@@ -1017,6 +1052,7 @@
   {
     "id": 36,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Brave Lance",
       "ja": "マスタースピア",
@@ -1037,7 +1073,7 @@
     "maxRange": 1,
     "grade": 13,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF836.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF835.webp",
     "exclusiveCharId": 0,
     "effectId": 1,
     "pricePerUse": 80,
@@ -1046,6 +1082,7 @@
   {
     "id": 37,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Javelin",
       "ja": "てやり",
@@ -1066,7 +1103,7 @@
     "maxRange": 2,
     "grade": 5,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF837.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF836.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 20,
@@ -1075,6 +1112,7 @@
   {
     "id": 38,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Killer Lance",
       "ja": "ニードルスピア",
@@ -1095,7 +1133,7 @@
     "maxRange": 1,
     "grade": 8,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF838.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF837.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 100,
@@ -1104,6 +1142,7 @@
   {
     "id": 39,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Greatlance",
       "ja": "ランス",
@@ -1124,7 +1163,7 @@
     "maxRange": 1,
     "grade": 6,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF839.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF838.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 40,
@@ -1133,6 +1172,7 @@
   {
     "id": 40,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "*Canaan Spear",
       "ja": "☆カナンのやり",
@@ -1153,7 +1193,7 @@
     "maxRange": 2,
     "grade": 10,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF840.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF839.webp",
     "exclusiveCharId": 0,
     "effectId": 27,
     "pricePerUse": 0,
@@ -1162,6 +1202,7 @@
   {
     "id": 41,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Pilum",
       "ja": "ピラム",
@@ -1182,7 +1223,7 @@
     "maxRange": 2,
     "grade": 9,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF841.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF840.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 50,
@@ -1191,6 +1232,7 @@
   {
     "id": 42,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Spear",
       "ja": "ジャベリン",
@@ -1211,7 +1253,7 @@
     "maxRange": 2,
     "grade": 14,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF842.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF841.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 120,
@@ -1220,6 +1262,7 @@
   {
     "id": 43,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Devil Lance",
       "ja": "デビルスピア",
@@ -1240,7 +1283,7 @@
     "maxRange": 1,
     "grade": 1,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF843.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF842.webp",
     "exclusiveCharId": 0,
     "effectId": 22,
     "pricePerUse": 10,
@@ -1249,6 +1292,7 @@
   {
     "id": 44,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Blessed Lance",
       "ja": "ドラゴンスピア",
@@ -1269,7 +1313,7 @@
     "maxRange": 1,
     "grade": 15,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF844.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF843.webp",
     "exclusiveCharId": 0,
     "effectId": 6,
     "pricePerUse": 300,
@@ -1278,6 +1322,7 @@
   {
     "id": 45,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "*Salia Spear",
       "ja": "☆サリアのやり",
@@ -1298,7 +1343,7 @@
     "maxRange": 2,
     "grade": 11,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF845.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF844.webp",
     "exclusiveCharId": 0,
     "effectId": 1,
     "pricePerUse": 0,
@@ -1307,6 +1352,7 @@
   {
     "id": 46,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "*Leda Spear",
       "ja": "☆レダのやり",
@@ -1327,7 +1373,7 @@
     "maxRange": 2,
     "grade": 8,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF846.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF845.webp",
     "exclusiveCharId": 0,
     "effectId": 12,
     "pricePerUse": 0,
@@ -1336,6 +1382,7 @@
   {
     "id": 47,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Broken Lance",
       "ja": "こわれた槍",
@@ -1356,7 +1403,7 @@
     "maxRange": 1,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF847.webp",
+    "artworkPath": null,
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 10,
@@ -1365,6 +1412,7 @@
   {
     "id": 48,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Hand Axe",
       "ja": "ておの",
@@ -1385,7 +1433,7 @@
     "maxRange": 2,
     "grade": 1,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF848.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF846.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 10,
@@ -1394,6 +1442,7 @@
   {
     "id": 49,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Iron Axe",
       "ja": "てつの斧",
@@ -1414,7 +1463,7 @@
     "maxRange": 1,
     "grade": 3,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF849.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF847.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 10,
@@ -1423,6 +1472,7 @@
   {
     "id": 50,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Steel Axe",
       "ja": "はがねの斧",
@@ -1443,7 +1493,7 @@
     "maxRange": 1,
     "grade": 4,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF850.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF848.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 30,
@@ -1452,6 +1502,7 @@
   {
     "id": 51,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Killer Axe",
       "ja": "シザーアクス",
@@ -1472,7 +1523,7 @@
     "maxRange": 1,
     "grade": 9,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF851.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF849.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 50,
@@ -1481,6 +1532,7 @@
   {
     "id": 52,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Tomahawk",
       "ja": "ハチェット",
@@ -1501,7 +1553,7 @@
     "maxRange": 2,
     "grade": 10,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF852.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF850.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 80,
@@ -1510,6 +1562,7 @@
   {
     "id": 53,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Silver Axe",
       "ja": "ぎんの斧",
@@ -1530,7 +1583,7 @@
     "maxRange": 1,
     "grade": 11,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF853.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF851.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 100,
@@ -1539,6 +1592,7 @@
   {
     "id": 54,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Halberd",
       "ja": "ポールアクス",
@@ -1559,7 +1613,7 @@
     "maxRange": 1,
     "grade": 8,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF854.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF852.webp",
     "exclusiveCharId": 0,
     "effectId": 4,
     "pricePerUse": 50,
@@ -1568,6 +1622,7 @@
   {
     "id": 55,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "@Foul Claw",
       "ja": "★デビルクロー",
@@ -1588,7 +1643,7 @@
     "maxRange": 1,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF855.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF853.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 0,
@@ -1597,6 +1652,7 @@
   {
     "id": 56,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Hammer",
       "ja": "ハンマー",
@@ -1617,7 +1673,7 @@
     "maxRange": 1,
     "grade": 5,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF856.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF854.webp",
     "exclusiveCharId": 0,
     "effectId": 2,
     "pricePerUse": 20,
@@ -1626,6 +1682,7 @@
   {
     "id": 57,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "*Dolharken",
       "ja": "☆ドルハーケン",
@@ -1646,7 +1703,7 @@
     "maxRange": 1,
     "grade": 13,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF857.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF855.webp",
     "exclusiveCharId": 0,
     "effectId": 12,
     "pricePerUse": 0,
@@ -1655,6 +1712,7 @@
   {
     "id": 58,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "@Foul Fist",
       "ja": "★デビルハンド",
@@ -1675,7 +1733,7 @@
     "maxRange": 1,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF858.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF856.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 0,
@@ -1684,6 +1742,7 @@
   {
     "id": 59,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "@Ops",
       "ja": "★オープス",
@@ -1704,7 +1763,7 @@
     "maxRange": 1,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF859.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF857.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 0,
@@ -1713,6 +1772,7 @@
   {
     "id": 60,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Shieldaxe",
       "ja": "シールドアクス",
@@ -1733,7 +1793,7 @@
     "maxRange": 1,
     "grade": 12,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF860.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF858.webp",
     "exclusiveCharId": 0,
     "effectId": 18,
     "pricePerUse": 100,
@@ -1742,6 +1802,7 @@
   {
     "id": 61,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Blessed Axe",
       "ja": "ドラゴンアクス",
@@ -1762,7 +1823,7 @@
     "maxRange": 1,
     "grade": 15,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF861.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF859.webp",
     "exclusiveCharId": 0,
     "effectId": 6,
     "pricePerUse": 200,
@@ -1771,6 +1832,7 @@
   {
     "id": 62,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Brave Axe",
       "ja": "マスターアクス",
@@ -1791,7 +1853,7 @@
     "maxRange": 1,
     "grade": 12,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF862.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF860.webp",
     "exclusiveCharId": 0,
     "effectId": 1,
     "pricePerUse": 50,
@@ -1800,6 +1862,7 @@
   {
     "id": 63,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Broken Axe",
       "ja": "こわれた斧",
@@ -1820,7 +1883,7 @@
     "maxRange": 1,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF863.webp",
+    "artworkPath": null,
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 10,
@@ -1829,6 +1892,7 @@
   {
     "id": 64,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Wooden Bow",
       "ja": "てゆみ",
@@ -1849,7 +1913,7 @@
     "maxRange": 2,
     "grade": 2,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF864.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF861.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 10,
@@ -1858,6 +1922,7 @@
   {
     "id": 65,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Iron Bow",
       "ja": "てつの弓",
@@ -1878,7 +1943,7 @@
     "maxRange": 2,
     "grade": 6,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF865.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF862.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 30,
@@ -1887,6 +1952,7 @@
   {
     "id": 66,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Silver Bow",
       "ja": "ぎんの弓",
@@ -1907,7 +1973,7 @@
     "maxRange": 2,
     "grade": 11,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF866.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF863.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 100,
@@ -1916,6 +1982,7 @@
   {
     "id": 67,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Steel Bow",
       "ja": "はがねの弓",
@@ -1936,7 +2003,7 @@
     "maxRange": 2,
     "grade": 8,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF867.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF864.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 50,
@@ -1945,6 +2012,7 @@
   {
     "id": 68,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Blessed Bow",
       "ja": "ドラゴンアロー",
@@ -1965,7 +2033,7 @@
     "maxRange": 3,
     "grade": 14,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF868.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF865.webp",
     "exclusiveCharId": 0,
     "effectId": 6,
     "pricePerUse": 300,
@@ -1974,6 +2042,7 @@
   {
     "id": 69,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "@Harpy Bow",
       "ja": "★ハーピィロッド",
@@ -1994,7 +2063,7 @@
     "maxRange": 2,
     "grade": 1,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF869.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF866.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 0,
@@ -2003,6 +2072,7 @@
   {
     "id": 70,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Brave Bow",
       "ja": "マスターボウ",
@@ -2023,7 +2093,7 @@
     "maxRange": 2,
     "grade": 12,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF870.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF867.webp",
     "exclusiveCharId": 0,
     "effectId": 1,
     "pricePerUse": 80,
@@ -2032,6 +2102,7 @@
   {
     "id": 71,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Longbow",
       "ja": "ロングボウ",
@@ -2052,7 +2123,7 @@
     "maxRange": 3,
     "grade": 10,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF871.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF868.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 120,
@@ -2061,6 +2132,7 @@
   {
     "id": 72,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Bowgun",
       "ja": "ボウガン",
@@ -2081,7 +2153,7 @@
     "maxRange": 2,
     "grade": 3,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF872.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF869.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 30,
@@ -2090,6 +2162,7 @@
   {
     "id": 73,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Brave Crossbow",
       "ja": "リピータボウ",
@@ -2110,7 +2183,7 @@
     "maxRange": 2,
     "grade": 7,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF873.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF870.webp",
     "exclusiveCharId": 0,
     "effectId": 1,
     "pricePerUse": 40,
@@ -2119,6 +2192,7 @@
   {
     "id": 74,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Arbalest",
       "ja": "アーバンレスト",
@@ -2139,7 +2213,7 @@
     "maxRange": 4,
     "grade": 15,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF874.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF871.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 200,
@@ -2148,6 +2222,7 @@
   {
     "id": 75,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Killer Crossbow",
       "ja": "スピニングボウ",
@@ -2168,7 +2243,7 @@
     "maxRange": 2,
     "grade": 9,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF875.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF872.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 100,
@@ -2177,6 +2252,7 @@
   {
     "id": 76,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Chu-ko-nu",
       "ja": "ガトリングボウ",
@@ -2197,7 +2273,7 @@
     "maxRange": 2,
     "grade": 10,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF876.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF873.webp",
     "exclusiveCharId": 0,
     "effectId": 28,
     "pricePerUse": 60,
@@ -2206,6 +2282,7 @@
   {
     "id": 77,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Arrowspate",
       "ja": "クインクレイン",
@@ -2226,7 +2303,7 @@
     "maxRange": 7,
     "grade": 4,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF877.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF874.webp",
     "exclusiveCharId": 0,
     "effectId": 31,
     "pricePerUse": 200,
@@ -2235,6 +2312,7 @@
   {
     "id": 78,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Stonehoist",
       "ja": "ストーンヘッジ",
@@ -2255,7 +2333,7 @@
     "maxRange": 7,
     "grade": 5,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF878.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF875.webp",
     "exclusiveCharId": 0,
     "effectId": 31,
     "pricePerUse": 200,
@@ -2264,6 +2342,7 @@
   {
     "id": 79,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Broken Bow",
       "ja": "こわれた弓",
@@ -2284,7 +2363,7 @@
     "maxRange": 2,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF879.webp",
+    "artworkPath": null,
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 10,
@@ -2293,6 +2372,7 @@
   {
     "id": 80,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Fire",
       "ja": "ファイアー",
@@ -2313,7 +2393,7 @@
     "maxRange": 2,
     "grade": 3,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF880.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF876.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 80,
@@ -2322,6 +2402,7 @@
   {
     "id": 81,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Elfire",
       "ja": "ヘルファイアー",
@@ -2342,7 +2423,7 @@
     "maxRange": 2,
     "grade": 6,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF881.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF877.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 120,
@@ -2351,6 +2432,7 @@
   {
     "id": 82,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Bolganone",
       "ja": "ボルガノン",
@@ -2371,7 +2453,7 @@
     "maxRange": 2,
     "grade": 12,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF882.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF878.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 180,
@@ -2380,6 +2462,7 @@
   {
     "id": 83,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Meteor",
       "ja": "メティオール",
@@ -2400,7 +2483,7 @@
     "maxRange": 5,
     "grade": 13,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF883.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF879.webp",
     "exclusiveCharId": 0,
     "effectId": 31,
     "pricePerUse": 220,
@@ -2409,6 +2492,7 @@
   {
     "id": 84,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Ifrit",
       "ja": "イフリード",
@@ -2429,7 +2513,7 @@
     "maxRange": 3,
     "grade": 15,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF884.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF880.webp",
     "exclusiveCharId": 0,
     "effectId": 23,
     "pricePerUse": 300,
@@ -2438,6 +2522,7 @@
   {
     "id": 85,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Thunder",
       "ja": "サンダー",
@@ -2458,7 +2543,7 @@
     "maxRange": 2,
     "grade": 4,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF885.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF881.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 80,
@@ -2467,6 +2552,7 @@
   {
     "id": 86,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Elthunder",
       "ja": "ライトニング",
@@ -2487,7 +2573,7 @@
     "maxRange": 2,
     "grade": 8,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF886.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF882.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 120,
@@ -2496,6 +2582,7 @@
   {
     "id": 87,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "*Dire Thunder",
       "ja": "☆ブレンサンダ",
@@ -2516,7 +2603,7 @@
     "maxRange": 2,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF887.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF883.webp",
     "exclusiveCharId": 72,
     "effectId": 1,
     "pricePerUse": 0,
@@ -2525,6 +2612,7 @@
   {
     "id": 88,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Thoron",
       "ja": "ゴッドアハンド",
@@ -2545,7 +2633,7 @@
     "maxRange": 2,
     "grade": 12,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF888.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF884.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 300,
@@ -2554,6 +2642,7 @@
   {
     "id": 89,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Darkthunder",
       "ja": "イビルサンダ",
@@ -2574,7 +2663,7 @@
     "maxRange": 3,
     "grade": 15,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF889.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF885.webp",
     "exclusiveCharId": 0,
     "effectId": 23,
     "pricePerUse": 300,
@@ -2583,6 +2672,7 @@
   {
     "id": 90,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Wind",
       "ja": "ウインド",
@@ -2603,7 +2693,7 @@
     "maxRange": 2,
     "grade": 5,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF890.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF886.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 60,
@@ -2612,6 +2702,7 @@
   {
     "id": 91,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Blizzard",
       "ja": "ブリザード",
@@ -2632,7 +2723,7 @@
     "maxRange": 2,
     "grade": 7,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF891.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF887.webp",
     "exclusiveCharId": 0,
     "effectId": 25,
     "pricePerUse": 100,
@@ -2641,6 +2732,7 @@
   {
     "id": 92,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "*Wundergust",
       "ja": "☆ヴンダーガスト",
@@ -2661,7 +2753,7 @@
     "maxRange": 2,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF892.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF888.webp",
     "exclusiveCharId": 50,
     "effectId": 0,
     "pricePerUse": 0,
@@ -2670,6 +2762,7 @@
   {
     "id": 93,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Tornado",
       "ja": "トーネード",
@@ -2690,7 +2783,7 @@
     "maxRange": 2,
     "grade": 14,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF893.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF889.webp",
     "exclusiveCharId": 0,
     "effectId": 23,
     "pricePerUse": 300,
@@ -2699,6 +2792,7 @@
   {
     "id": 94,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "*Sylphid",
       "ja": "☆シルフィード",
@@ -2719,7 +2813,7 @@
     "maxRange": 2,
     "grade": 7,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF894.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF890.webp",
     "exclusiveCharId": 0,
     "effectId": 25,
     "pricePerUse": 0,
@@ -2728,6 +2822,7 @@
   {
     "id": 95,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "*Sunflame",
       "ja": "☆サンフレイム",
@@ -2748,7 +2843,7 @@
     "maxRange": 3,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF895.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF891.webp",
     "exclusiveCharId": 35,
     "effectId": 18,
     "pricePerUse": 0,
@@ -2757,6 +2852,7 @@
   {
     "id": 96,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Moonlight",
       "ja": "ムーンライト",
@@ -2777,7 +2873,7 @@
     "maxRange": 2,
     "grade": 7,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF896.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF892.webp",
     "exclusiveCharId": 0,
     "effectId": 27,
     "pricePerUse": 300,
@@ -2786,6 +2882,7 @@
   {
     "id": 97,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "*Starlight",
       "ja": "☆スターライト",
@@ -2806,7 +2903,7 @@
     "maxRange": 2,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF897.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF893.webp",
     "exclusiveCharId": 22,
     "effectId": 24,
     "pricePerUse": 0,
@@ -2815,6 +2912,7 @@
   {
     "id": 98,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "*Canticle",
       "ja": "☆プレリュード",
@@ -2835,7 +2933,7 @@
     "maxRange": 2,
     "grade": 10,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF898.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF894.webp",
     "exclusiveCharId": 0,
     "effectId": 25,
     "pricePerUse": 0,
@@ -2844,6 +2942,7 @@
   {
     "id": 99,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "*Aura Rain",
       "ja": "☆オーラレイン",
@@ -2864,7 +2963,7 @@
     "maxRange": 15,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF899.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF895.webp",
     "exclusiveCharId": 22,
     "effectId": 29,
     "pricePerUse": 0,
@@ -2873,6 +2972,7 @@
   {
     "id": 100,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Swarm",
       "ja": "イビルワーム",
@@ -2893,7 +2993,7 @@
     "maxRange": 3,
     "grade": 4,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF900.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF896.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 100,
@@ -2902,6 +3002,7 @@
   {
     "id": 101,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Nosferatu",
       "ja": "ジャヌーラ",
@@ -2922,7 +3023,7 @@
     "maxRange": 2,
     "grade": 7,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF901.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF897.webp",
     "exclusiveCharId": 0,
     "effectId": 27,
     "pricePerUse": 100,
@@ -2931,6 +3032,7 @@
   {
     "id": 102,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Death",
       "ja": "デス",
@@ -2951,7 +3053,7 @@
     "maxRange": 2,
     "grade": 10,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF902.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF898.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 150,
@@ -2960,6 +3062,7 @@
   {
     "id": 103,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "@Zahhak",
       "ja": "★ザッハーク",
@@ -2980,7 +3083,7 @@
     "maxRange": 2,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF903.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF899.webp",
     "exclusiveCharId": 0,
     "effectId": 26,
     "pricePerUse": 0,
@@ -2989,6 +3092,7 @@
   {
     "id": 104,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Tumahann",
       "ja": "トゥマハーン",
@@ -3009,7 +3113,7 @@
     "maxRange": 3,
     "grade": 15,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF904.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF900.webp",
     "exclusiveCharId": 0,
     "effectId": 25,
     "pricePerUse": 70,
@@ -3018,6 +3122,7 @@
   {
     "id": 105,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "@Black Rain",
       "ja": "★ブラックレイン",
@@ -3038,7 +3143,7 @@
     "maxRange": 15,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF905.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF901.webp",
     "exclusiveCharId": 0,
     "effectId": 29,
     "pricePerUse": 0,
@@ -3047,6 +3152,7 @@
   {
     "id": 106,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Black Hole",
       "ja": "ブラックホール",
@@ -3067,7 +3173,7 @@
     "maxRange": 3,
     "grade": 14,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF906.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF902.webp",
     "exclusiveCharId": 0,
     "effectId": 23,
     "pricePerUse": 250,
@@ -3076,6 +3182,7 @@
   {
     "id": 107,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Earthquake",
       "ja": "アースクエイク",
@@ -3096,7 +3203,7 @@
     "maxRange": 15,
     "grade": 15,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF907.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF903.webp",
     "exclusiveCharId": 0,
     "effectId": 29,
     "pricePerUse": 400,
@@ -3105,6 +3212,7 @@
   {
     "id": 108,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Land Burst",
       "ja": "ランドバースト",
@@ -3125,7 +3233,7 @@
     "maxRange": 3,
     "grade": 14,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF908.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF904.webp",
     "exclusiveCharId": 0,
     "effectId": 23,
     "pricePerUse": 300,
@@ -3134,6 +3242,7 @@
   {
     "id": 109,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Kishar's Wrath",
       "ja": "バウクラッシュ",
@@ -3154,7 +3263,7 @@
     "maxRange": 5,
     "grade": 13,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF909.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF905.webp",
     "exclusiveCharId": 0,
     "effectId": 23,
     "pricePerUse": 320,
@@ -3163,6 +3272,7 @@
   {
     "id": 110,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "*Breath",
       "ja": "☆ブレスS",
@@ -3183,7 +3293,7 @@
     "maxRange": 2,
     "grade": 1,
     "wpic": 3,
-    "artworkPath": "assets/sprites/portraits_bf/BF910.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF906.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 0,
@@ -3192,6 +3302,7 @@
   {
     "id": 111,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "@Shadowflame",
       "ja": "★闇のブレス",
@@ -3212,7 +3323,7 @@
     "maxRange": 3,
     "grade": 30,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF911.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF907.webp",
     "exclusiveCharId": 0,
     "effectId": 23,
     "pricePerUse": 0,
@@ -3221,6 +3332,7 @@
   {
     "id": 112,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "*Fierce Breath",
       "ja": "☆ブレスL",
@@ -3241,7 +3353,7 @@
     "maxRange": 2,
     "grade": 1,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF912.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF908.webp",
     "exclusiveCharId": 0,
     "effectId": 23,
     "pricePerUse": 0,
@@ -3250,6 +3362,7 @@
   {
     "id": 113,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Heal",
       "ja": "いやしの杖",
@@ -3270,7 +3383,7 @@
     "maxRange": 1,
     "grade": 1,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF913.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF909.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 100,
@@ -3279,6 +3392,7 @@
   {
     "id": 114,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Physic",
       "ja": "とおいやしの杖",
@@ -3299,7 +3413,7 @@
     "maxRange": 15,
     "grade": 6,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF914.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF910.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 300,
@@ -3308,6 +3422,7 @@
   {
     "id": 115,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "*Save",
       "ja": "☆きおくの杖",
@@ -3328,7 +3443,7 @@
     "maxRange": 15,
     "grade": 2,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF915.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF911.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 0,
@@ -3337,6 +3452,7 @@
   {
     "id": 116,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "*Hammerne",
       "ja": "☆リペアの杖",
@@ -3357,7 +3473,7 @@
     "maxRange": 1,
     "grade": 14,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF916.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF912.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 0,
@@ -3366,6 +3482,7 @@
   {
     "id": 117,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "*Enarmor",
       "ja": "☆まもりの杖",
@@ -3386,7 +3503,7 @@
     "maxRange": 1,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF917.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF913.webp",
     "exclusiveCharId": 65,
     "effectId": 0,
     "pricePerUse": 0,
@@ -3395,6 +3512,7 @@
   {
     "id": 118,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "*Exorcise",
       "ja": "☆はじゃの杖",
@@ -3415,7 +3533,7 @@
     "maxRange": 15,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF918.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF914.webp",
     "exclusiveCharId": 30,
     "effectId": 0,
     "pricePerUse": 0,
@@ -3424,6 +3542,7 @@
   {
     "id": 119,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "*Silence",
       "ja": "☆ちんもくの杖",
@@ -3444,7 +3563,7 @@
     "maxRange": 15,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF919.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF915.webp",
     "exclusiveCharId": 31,
     "effectId": 0,
     "pricePerUse": 0,
@@ -3453,6 +3572,7 @@
   {
     "id": 120,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "*Empower",
       "ja": "☆ちからの杖",
@@ -3473,7 +3593,7 @@
     "maxRange": 1,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF920.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF916.webp",
     "exclusiveCharId": 75,
     "effectId": 0,
     "pricePerUse": 0,
@@ -3482,6 +3602,7 @@
   {
     "id": 121,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "*Ensorcel",
       "ja": "☆まりょくの杖",
@@ -3502,7 +3623,7 @@
     "maxRange": 1,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF921.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF917.webp",
     "exclusiveCharId": 21,
     "effectId": 0,
     "pricePerUse": 0,
@@ -3511,6 +3632,7 @@
   {
     "id": 122,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Zombie",
       "ja": "ゾンビの杖",
@@ -3531,7 +3653,7 @@
     "maxRange": 1,
     "grade": 3,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF922.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF918.webp",
     "exclusiveCharId": 0,
     "effectId": 30,
     "pricePerUse": 300,
@@ -3540,6 +3662,7 @@
   {
     "id": 123,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Skeleton",
       "ja": "スケルトンの杖",
@@ -3560,7 +3683,7 @@
     "maxRange": 1,
     "grade": 9,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF923.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF919.webp",
     "exclusiveCharId": 0,
     "effectId": 30,
     "pricePerUse": 350,
@@ -3569,6 +3692,7 @@
   {
     "id": 124,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Ogre",
       "ja": "オーガの杖",
@@ -3589,7 +3713,7 @@
     "maxRange": 1,
     "grade": 5,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF924.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF920.webp",
     "exclusiveCharId": 0,
     "effectId": 30,
     "pricePerUse": 350,
@@ -3598,6 +3722,7 @@
   {
     "id": 125,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Gargoyle",
       "ja": "ガーゴイルの杖",
@@ -3618,7 +3743,7 @@
     "maxRange": 1,
     "grade": 15,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF925.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF921.webp",
     "exclusiveCharId": 0,
     "effectId": 30,
     "pricePerUse": 400,
@@ -3627,6 +3752,7 @@
   {
     "id": 126,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Harpy",
       "ja": "ハーピィの杖",
@@ -3647,7 +3773,7 @@
     "maxRange": 1,
     "grade": 12,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF926.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF922.webp",
     "exclusiveCharId": 0,
     "effectId": 30,
     "pricePerUse": 400,
@@ -3656,6 +3782,7 @@
   {
     "id": 127,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "Golem",
       "ja": "ゴーレムの杖",
@@ -3676,7 +3803,7 @@
     "maxRange": 1,
     "grade": 8,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF927.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF923.webp",
     "exclusiveCharId": 0,
     "effectId": 30,
     "pricePerUse": 500,
@@ -3685,6 +3812,7 @@
   {
     "id": 128,
     "isStub": false,
+    "itemGroup": "weapon",
     "name": {
       "en": "*Warp",
       "ja": "☆てんそうの杖",
@@ -3705,7 +3833,7 @@
     "maxRange": 1,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF928.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF924.webp",
     "exclusiveCharId": 30,
     "effectId": 0,
     "pricePerUse": 0,
@@ -3714,6 +3842,7 @@
   {
     "id": 129,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Herb",
       "ja": "やくそう",
@@ -3734,7 +3863,7 @@
     "maxRange": 0,
     "grade": 1,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF929.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF925.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 400,
@@ -3743,6 +3872,7 @@
   {
     "id": 130,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Fruit",
       "ja": "いやしのかじつ",
@@ -3763,7 +3893,7 @@
     "maxRange": 0,
     "grade": 1,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF930.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF926.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 700,
@@ -3772,6 +3902,7 @@
   {
     "id": 131,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Elixir",
       "ja": "いやしのしずく",
@@ -3792,7 +3923,7 @@
     "maxRange": 0,
     "grade": 1,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF931.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF927.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 1000,
@@ -3801,6 +3932,7 @@
   {
     "id": 132,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Miracle Charm",
       "ja": "おまもり",
@@ -3821,7 +3953,7 @@
     "maxRange": 0,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF932.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF928.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 5000,
@@ -3830,6 +3962,7 @@
   {
     "id": 133,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Knight Crest",
       "ja": "ナイトのあかし",
@@ -3850,7 +3983,7 @@
     "maxRange": 0,
     "grade": 1,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF933.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF929.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 7800,
@@ -3859,6 +3992,7 @@
   {
     "id": 134,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Hero Crest",
       "ja": "ゆうしゃのあかし",
@@ -3879,7 +4013,7 @@
     "maxRange": 0,
     "grade": 1,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF934.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF930.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 7800,
@@ -3888,6 +4022,7 @@
   {
     "id": 135,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Sage's Cloak",
       "ja": "せいじゃのあかし",
@@ -3908,7 +4043,7 @@
     "maxRange": 0,
     "grade": 1,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF935.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF931.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 7800,
@@ -3917,6 +4052,7 @@
   {
     "id": 136,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Door Key",
       "ja": "とびらのカギ",
@@ -3937,7 +4073,7 @@
     "maxRange": 0,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF936.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF932.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 500,
@@ -3946,6 +4082,7 @@
   {
     "id": 137,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Mystery Key",
       "ja": "??のカギ",
@@ -3966,7 +4103,7 @@
     "maxRange": 0,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF937.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF933.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 0,
@@ -3975,6 +4112,7 @@
   {
     "id": 138,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "*Member Key",
       "ja": "☆ギルドのカギ",
@@ -3995,7 +4133,7 @@
     "maxRange": 0,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF938.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF934.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 0,
@@ -4004,6 +4142,7 @@
   {
     "id": 139,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Emblem of Canaan",
       "ja": "カナンエムブレム",
@@ -4024,7 +4163,7 @@
     "maxRange": 0,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF939.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF935.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 0,
@@ -4033,6 +4172,7 @@
   {
     "id": 140,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Emblem of Reeve",
       "ja": "リーバエムブレム",
@@ -4053,7 +4193,7 @@
     "maxRange": 0,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF940.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF936.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 0,
@@ -4062,6 +4202,7 @@
   {
     "id": 141,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Emblem of Salia",
       "ja": "サリアエムブレム",
@@ -4082,7 +4223,7 @@
     "maxRange": 0,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF941.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF937.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 0,
@@ -4091,6 +4232,7 @@
   {
     "id": 142,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Emblem of Leda",
       "ja": "レダエムブレム",
@@ -4111,7 +4253,7 @@
     "maxRange": 0,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF942.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF938.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 0,
@@ -4120,6 +4262,7 @@
   {
     "id": 143,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Ring of Canaan",
       "ja": "リングオブカナン",
@@ -4140,7 +4283,7 @@
     "maxRange": 0,
     "grade": 1,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF943.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF939.webp",
     "exclusiveCharId": 0,
     "effectId": 1,
     "pricePerUse": 0,
@@ -4149,6 +4292,7 @@
   {
     "id": 144,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Ring of Reeve",
       "ja": "リングオブリーヴ",
@@ -4169,7 +4313,7 @@
     "maxRange": 0,
     "grade": 1,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF944.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF940.webp",
     "exclusiveCharId": 0,
     "effectId": 1,
     "pricePerUse": 0,
@@ -4178,6 +4322,7 @@
   {
     "id": 145,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Ring of Salia",
       "ja": "リングオブサリア",
@@ -4198,7 +4343,7 @@
     "maxRange": 0,
     "grade": 1,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF945.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF941.webp",
     "exclusiveCharId": 0,
     "effectId": 1,
     "pricePerUse": 0,
@@ -4207,6 +4352,7 @@
   {
     "id": 146,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Ring of Leda",
       "ja": "リングオブレダ",
@@ -4227,7 +4373,7 @@
     "maxRange": 0,
     "grade": 1,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF946.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF942.webp",
     "exclusiveCharId": 0,
     "effectId": 1,
     "pricePerUse": 0,
@@ -4236,6 +4382,7 @@
   {
     "id": 147,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Energy Potion",
       "ja": "POWプラス",
@@ -4256,7 +4403,7 @@
     "maxRange": 0,
     "grade": 1,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF947.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF943.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 8000,
@@ -4265,6 +4412,7 @@
   {
     "id": 148,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Secret Potion",
       "ja": "SKLプラス",
@@ -4285,7 +4433,7 @@
     "maxRange": 0,
     "grade": 1,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF948.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF944.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 8000,
@@ -4294,6 +4442,7 @@
   {
     "id": 149,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Wing Potion",
       "ja": "AGIプラス",
@@ -4314,7 +4463,7 @@
     "maxRange": 0,
     "grade": 1,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF949.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF945.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 8000,
@@ -4323,6 +4472,7 @@
   {
     "id": 150,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Goddess Potion",
       "ja": "LUKプラス",
@@ -4343,7 +4493,7 @@
     "maxRange": 0,
     "grade": 1,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF950.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF946.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 8000,
@@ -4352,6 +4502,7 @@
   {
     "id": 151,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Dragon Potion",
       "ja": "DEFプラス",
@@ -4372,7 +4523,7 @@
     "maxRange": 0,
     "grade": 1,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF951.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF947.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 8000,
@@ -4381,6 +4532,7 @@
   {
     "id": 152,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Spirit Potion",
       "ja": "MAGプラス",
@@ -4401,7 +4553,7 @@
     "maxRange": 0,
     "grade": 1,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF952.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF948.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 8000,
@@ -4410,6 +4562,7 @@
   {
     "id": 153,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Angelic Potion",
       "ja": "MHPプラス",
@@ -4430,7 +4583,7 @@
     "maxRange": 0,
     "grade": 1,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF953.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF949.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 8000,
@@ -4439,6 +4592,7 @@
   {
     "id": 154,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Swift Potion",
       "ja": "MOVプラス",
@@ -4459,7 +4613,7 @@
     "maxRange": 0,
     "grade": 1,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF954.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF950.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 8000,
@@ -4468,6 +4622,7 @@
   {
     "id": 155,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "*Goddess Shield",
       "ja": "☆めがみのたて",
@@ -4488,7 +4643,7 @@
     "maxRange": 0,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF955.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF951.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 0,
@@ -4497,6 +4652,7 @@
   {
     "id": 156,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "*Salia Codex",
       "ja": "☆サリアの聖書",
@@ -4517,7 +4673,7 @@
     "maxRange": 0,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF956.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF952.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 0,
@@ -4526,6 +4682,7 @@
   {
     "id": 157,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "*Reeve Codex",
       "ja": "☆リーヴェの聖書",
@@ -4546,7 +4703,7 @@
     "maxRange": 0,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF957.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF953.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 0,
@@ -4555,6 +4712,7 @@
   {
     "id": 158,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "*Dragon Scute",
       "ja": "☆ドラゴンメイル",
@@ -4575,7 +4733,7 @@
     "maxRange": 0,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF958.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF954.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 0,
@@ -4584,6 +4742,7 @@
   {
     "id": 159,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "*Dragon Skin",
       "ja": "☆聖竜のウロコ",
@@ -4604,7 +4763,7 @@
     "maxRange": 0,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF959.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF955.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 0,
@@ -4613,6 +4772,7 @@
   {
     "id": 160,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Crest",
       "ja": "もんしょう",
@@ -4633,7 +4793,7 @@
     "maxRange": 0,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF960.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF956.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 0,
@@ -4642,6 +4802,7 @@
   {
     "id": 161,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "*Flame Shield",
       "ja": "☆ほのおのたて",
@@ -4662,7 +4823,7 @@
     "maxRange": 0,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF961.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF957.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 0,
@@ -4671,6 +4832,7 @@
   {
     "id": 162,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "*Thunder Shield",
       "ja": "☆いかづちのたて",
@@ -4691,7 +4853,7 @@
     "maxRange": 0,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF962.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF958.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 0,
@@ -4700,6 +4862,7 @@
   {
     "id": 163,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "*Wind Shield",
       "ja": "☆かぜのたて",
@@ -4720,7 +4883,7 @@
     "maxRange": 0,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF963.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF959.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 0,
@@ -4729,6 +4892,7 @@
   {
     "id": 164,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Silver Shield",
       "ja": "ぎんのたて",
@@ -4749,7 +4913,7 @@
     "maxRange": 0,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF964.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF960.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 4000,
@@ -4758,6 +4922,7 @@
   {
     "id": 165,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Steel Shield",
       "ja": "はがねのたて",
@@ -4778,7 +4943,7 @@
     "maxRange": 0,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF965.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF961.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 2000,
@@ -4787,6 +4952,7 @@
   {
     "id": 166,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Iron Shield",
       "ja": "てつのたて",
@@ -4807,7 +4973,7 @@
     "maxRange": 0,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF966.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF962.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 1000,
@@ -4816,6 +4982,7 @@
   {
     "id": 167,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Leather Shield",
       "ja": "かわのたて",
@@ -4836,7 +5003,7 @@
     "maxRange": 0,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF967.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF963.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 500,
@@ -4845,6 +5012,7 @@
   {
     "id": 168,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Magic Shield",
       "ja": "まほうのたて",
@@ -4865,7 +5033,7 @@
     "maxRange": 0,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF968.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF964.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 2000,
@@ -4874,6 +5042,7 @@
   {
     "id": 169,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Money Bag",
       "ja": "きんかのふくろ",
@@ -4894,7 +5063,7 @@
     "maxRange": 0,
     "grade": 1,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF969.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF965.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 4500,
@@ -4903,6 +5072,7 @@
   {
     "id": 170,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Smith's Hammer",
       "ja": "リペアハンマー",
@@ -4923,7 +5093,7 @@
     "maxRange": 0,
     "grade": 1,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF970.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF966.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 8000,
@@ -4932,6 +5102,7 @@
   {
     "id": 171,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "*Dakruon",
       "ja": "☆ダクリュオン",
@@ -4952,7 +5123,7 @@
     "maxRange": 0,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF971.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF967.webp",
     "exclusiveCharId": 0,
     "effectId": 1,
     "pricePerUse": 0,
@@ -4961,6 +5132,7 @@
   {
     "id": 172,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "@Azoth",
       "ja": "★エリクサー",
@@ -4981,7 +5153,7 @@
     "maxRange": 0,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF972.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF968.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 0,
@@ -4990,6 +5162,7 @@
   {
     "id": 173,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Bridge Key",
       "ja": "はしのカギ",
@@ -5010,7 +5183,7 @@
     "maxRange": 0,
     "grade": 0,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF973.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF969.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 2000,
@@ -5019,6 +5192,7 @@
   {
     "id": 174,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "*Pegasus Flute",
       "ja": "☆天馬の笛",
@@ -5039,7 +5213,7 @@
     "maxRange": 0,
     "grade": 1,
     "wpic": 0,
-    "artworkPath": "assets/sprites/portraits_bf/BF974.webp",
+    "artworkPath": "assets/sprites/portraits_bf/BF970.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 0,
@@ -5048,6 +5222,7 @@
   {
     "id": 175,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "AE",
       "ja": "☆ソウルブレード",
@@ -5068,7 +5243,7 @@
     "maxRange": 0,
     "grade": 1,
     "wpic": 1,
-    "artworkPath": "assets/sprites/portraits_bf/BF975.webp",
+    "artworkPath": null,
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 0,
@@ -5077,6 +5252,7 @@
   {
     "id": 176,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "AF",
       "ja": "☆ダンシングソル",
@@ -5097,7 +5273,7 @@
     "maxRange": 0,
     "grade": 1,
     "wpic": 1,
-    "artworkPath": "assets/sprites/portraits_bf/BF976.webp",
+    "artworkPath": null,
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 0,
@@ -5106,6 +5282,7 @@
   {
     "id": 177,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "B0",
       "ja": "☆ライフソーサー",
@@ -5135,6 +5312,7 @@
   {
     "id": 178,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "B1",
       "ja": "☆アーマーキル",
@@ -5164,6 +5342,7 @@
   {
     "id": 179,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "B2",
       "ja": "☆スターダスト",
@@ -5193,6 +5372,7 @@
   {
     "id": 180,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "B3",
       "ja": "☆イニシアチブ",
@@ -5222,6 +5402,7 @@
   {
     "id": 181,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "B4",
       "ja": "☆パワーシールド",
@@ -5251,6 +5432,7 @@
   {
     "id": 182,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "B5",
       "ja": "☆インディード",
@@ -5280,6 +5462,7 @@
   {
     "id": 183,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "B6",
       "ja": "☆バイタリティ",
@@ -5309,6 +5492,7 @@
   {
     "id": 184,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "B7",
       "ja": "☆Dクラッシュ",
@@ -5338,6 +5522,7 @@
   {
     "id": 185,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "B8",
       "ja": "☆フライングソル",
@@ -5367,6 +5552,7 @@
   {
     "id": 186,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "B9",
       "ja": "盗賊の書",
@@ -5396,6 +5582,7 @@
   {
     "id": 187,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "BA",
       "ja": "ワープの書",
@@ -5425,6 +5612,7 @@
   {
     "id": 188,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Mug Scroll",
       "ja": "やましい心",
@@ -5445,7 +5633,7 @@
     "maxRange": 0,
     "grade": 1,
     "wpic": 1,
-    "artworkPath": null,
+    "artworkPath": "assets/sprites/portraits_bf/BF971.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 5000,
@@ -5454,6 +5642,7 @@
   {
     "id": 189,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "BC",
       "ja": "カギ開けの書",
@@ -5483,6 +5672,7 @@
   {
     "id": 190,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "BD",
       "ja": "突撃の書",
@@ -5512,6 +5702,7 @@
   {
     "id": 191,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Canto Scroll",
       "ja": "再移動の書",
@@ -5532,7 +5723,7 @@
     "maxRange": 0,
     "grade": 1,
     "wpic": 1,
-    "artworkPath": null,
+    "artworkPath": "assets/sprites/portraits_bf/BF972.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 0,
@@ -5541,6 +5732,7 @@
   {
     "id": 192,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "BF",
       "ja": "素質の書",
@@ -5570,6 +5762,7 @@
   {
     "id": 193,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "C0",
       "ja": "魔物じてん",
@@ -5599,6 +5792,7 @@
   {
     "id": 194,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "C1",
       "ja": "森のひみつ",
@@ -5628,6 +5822,7 @@
   {
     "id": 195,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "C2",
       "ja": "草原のひみつ",
@@ -5657,6 +5852,7 @@
   {
     "id": 196,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "C3",
       "ja": "山のひみつ",
@@ -5686,6 +5882,7 @@
   {
     "id": 197,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "C4",
       "ja": "うみがスキ",
@@ -5715,6 +5912,7 @@
   {
     "id": 198,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "C5",
       "ja": "辺境のひみつ",
@@ -5744,6 +5942,7 @@
   {
     "id": 199,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "C6",
       "ja": "砂漠のひみつ",
@@ -5773,6 +5972,7 @@
   {
     "id": 200,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "C7",
       "ja": "城のひみつ",
@@ -5802,6 +6002,7 @@
   {
     "id": 201,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Occult Book",
       "ja": "スーパープルフ",
@@ -5822,7 +6023,7 @@
     "maxRange": 0,
     "grade": 1,
     "wpic": 1,
-    "artworkPath": null,
+    "artworkPath": "assets/sprites/portraits_bf/BF975.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 8000,
@@ -5831,6 +6032,7 @@
   {
     "id": 202,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Lan's Mirror",
       "ja": "ランのてかがみ",
@@ -5851,7 +6053,7 @@
     "maxRange": 0,
     "grade": 0,
     "wpic": 4,
-    "artworkPath": null,
+    "artworkPath": "assets/sprites/portraits_bf/BF974.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 0,
@@ -5860,6 +6062,7 @@
   {
     "id": 203,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Master Potion",
       "ja": "WLVプラス",
@@ -5880,7 +6083,7 @@
     "maxRange": 0,
     "grade": 1,
     "wpic": 2,
-    "artworkPath": null,
+    "artworkPath": "assets/sprites/portraits_bf/BF973.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 8000,
@@ -5889,6 +6092,7 @@
   {
     "id": 204,
     "isStub": false,
+    "itemGroup": "item",
     "name": {
       "en": "Wyvern Flute",
       "ja": "神竜の笛",
@@ -5909,7 +6113,7 @@
     "maxRange": 0,
     "grade": 1,
     "wpic": 5,
-    "artworkPath": null,
+    "artworkPath": "assets/sprites/portraits_bf/BF976.webp",
     "exclusiveCharId": 0,
     "effectId": 0,
     "pricePerUse": 0,
@@ -5918,6 +6122,7 @@
   {
     "id": 205,
     "isStub": true,
+    "itemGroup": "item",
     "name": {
       "en": "Item #205",
       "ja": "Item #205",
@@ -5947,6 +6152,7 @@
   {
     "id": 206,
     "isStub": true,
+    "itemGroup": "item",
     "name": {
       "en": "Item #206",
       "ja": "Item #206",
@@ -5976,6 +6182,7 @@
   {
     "id": 207,
     "isStub": true,
+    "itemGroup": "item",
     "name": {
       "en": "Item #207",
       "ja": "Item #207",
@@ -6005,6 +6212,7 @@
   {
     "id": 208,
     "isStub": true,
+    "itemGroup": "item",
     "name": {
       "en": "Item #208",
       "ja": "Item #208",
@@ -6034,6 +6242,7 @@
   {
     "id": 209,
     "isStub": true,
+    "itemGroup": "item",
     "name": {
       "en": "Item #209",
       "ja": "Item #209",
@@ -6063,6 +6272,7 @@
   {
     "id": 210,
     "isStub": true,
+    "itemGroup": "item",
     "name": {
       "en": "Item #210",
       "ja": "Item #210",
@@ -6092,6 +6302,7 @@
   {
     "id": 211,
     "isStub": true,
+    "itemGroup": "item",
     "name": {
       "en": "Item #211",
       "ja": "Item #211",
@@ -6121,6 +6332,7 @@
   {
     "id": 212,
     "isStub": true,
+    "itemGroup": "item",
     "name": {
       "en": "Item #212",
       "ja": "Item #212",
@@ -6150,6 +6362,7 @@
   {
     "id": 213,
     "isStub": true,
+    "itemGroup": "item",
     "name": {
       "en": "Item #213",
       "ja": "Item #213",
@@ -6179,6 +6392,7 @@
   {
     "id": 214,
     "isStub": true,
+    "itemGroup": "item",
     "name": {
       "en": "Item #214",
       "ja": "Item #214",
@@ -6208,6 +6422,7 @@
   {
     "id": 215,
     "isStub": true,
+    "itemGroup": "item",
     "name": {
       "en": "Item #215",
       "ja": "Item #215",
@@ -6237,6 +6452,7 @@
   {
     "id": 216,
     "isStub": true,
+    "itemGroup": "item",
     "name": {
       "en": "Item #216",
       "ja": "Item #216",
@@ -6266,6 +6482,7 @@
   {
     "id": 217,
     "isStub": true,
+    "itemGroup": "item",
     "name": {
       "en": "Item #217",
       "ja": "Item #217",
@@ -6295,6 +6512,7 @@
   {
     "id": 218,
     "isStub": true,
+    "itemGroup": "item",
     "name": {
       "en": "Item #218",
       "ja": "Item #218",
@@ -6324,6 +6542,7 @@
   {
     "id": 219,
     "isStub": true,
+    "itemGroup": "item",
     "name": {
       "en": "Item #219",
       "ja": "Item #219",
@@ -6353,6 +6572,7 @@
   {
     "id": 220,
     "isStub": true,
+    "itemGroup": "item",
     "name": {
       "en": "Item #220",
       "ja": "Item #220",
@@ -6382,6 +6602,7 @@
   {
     "id": 221,
     "isStub": true,
+    "itemGroup": "item",
     "name": {
       "en": "Item #221",
       "ja": "Item #221",
@@ -6411,6 +6632,7 @@
   {
     "id": 222,
     "isStub": true,
+    "itemGroup": "item",
     "name": {
       "en": "Item #222",
       "ja": "Item #222",
@@ -6440,6 +6662,7 @@
   {
     "id": 223,
     "isStub": true,
+    "itemGroup": "item",
     "name": {
       "en": "Item #223",
       "ja": "Item #223",
@@ -6469,6 +6692,7 @@
   {
     "id": 224,
     "isStub": true,
+    "itemGroup": "item",
     "name": {
       "en": "Item #224",
       "ja": "Item #224",
@@ -6498,6 +6722,7 @@
   {
     "id": 225,
     "isStub": true,
+    "itemGroup": "item",
     "name": {
       "en": "Item #225",
       "ja": "Item #225",
@@ -6527,6 +6752,7 @@
   {
     "id": 226,
     "isStub": true,
+    "itemGroup": "item",
     "name": {
       "en": "Item #226",
       "ja": "Item #226",
@@ -6556,6 +6782,7 @@
   {
     "id": 227,
     "isStub": true,
+    "itemGroup": "item",
     "name": {
       "en": "Item #227",
       "ja": "Item #227",
@@ -6585,6 +6812,7 @@
   {
     "id": 228,
     "isStub": true,
+    "itemGroup": "item",
     "name": {
       "en": "Item #228",
       "ja": "Item #228",
@@ -6614,6 +6842,7 @@
   {
     "id": 229,
     "isStub": true,
+    "itemGroup": "item",
     "name": {
       "en": "Item #229",
       "ja": "Item #229",
@@ -6643,6 +6872,7 @@
   {
     "id": 230,
     "isStub": true,
+    "itemGroup": "item",
     "name": {
       "en": "Item #230",
       "ja": "Item #230",
@@ -6672,6 +6902,7 @@
   {
     "id": 231,
     "isStub": true,
+    "itemGroup": "item",
     "name": {
       "en": "Item #231",
       "ja": "Item #231",
@@ -6701,6 +6932,7 @@
   {
     "id": 232,
     "isStub": true,
+    "itemGroup": "item",
     "name": {
       "en": "Item #232",
       "ja": "Item #232",

@@ -83,6 +83,23 @@ const vi: Record<string, string> = {
 	'home.openMaps': 'Mở Trình Xem Bản Đồ',
 	'home.campaignFlow': 'Sơ Đồ Nhánh Chiến Dịch',
 	'home.modules': 'Các Phân Hệ Lưu Trữ',
+	'home.creditsTitle': 'Ghi Nhận Bản Dịch',
+	'home.creditsEn': 'Bản dịch Tiếng Anh (v1.04)',
+	'home.creditsVi': 'Bản dịch Tiếng Việt',
+
+	'wt.newRecruits': 'Tân binh gia nhập',
+
+	'maps.shopInventory': 'Danh sách hàng bán',
+	'maps.houseVisit': 'Sự kiện Nhà / Thăm viếng',
+	'maps.openDialogue': 'Mở hội thoại',
+	'maps.rewardItem': 'Vật phẩm nhận được',
+	'maps.unitSpawns': 'Đơn vị trên bản đồ',
+
+	'anim.classes': 'Nghề (Class)',
+	'anim.monsters': 'Quái vật',
+	'anim.heroes': 'Anh hùng',
+	'anim.variants': 'Biến thể / Vũ khí',
+	'anim.portraitExpr': 'Biểu cảm chân dung',
 
 	'chars.playable': 'Nhân Vật Thu Phục',
 	'chars.npcs': 'Trùm & NPC',
@@ -92,6 +109,8 @@ const vi: Record<string, string> = {
 	'chars.startingItems': 'Trang Bị Khởi Đầu',
 
 	'db.weapons': 'Vũ Khí & Đồ',
+	'db.weaponsMagic': 'Vũ khí & Phép thuật',
+	'db.itemsConsumables': 'Vật phẩm & Tiêu hao',
 	'db.classes': 'Nghề (Class)',
 	'db.skills': 'Kỹ Năng',
 	'db.terrains': 'Địa Hình',

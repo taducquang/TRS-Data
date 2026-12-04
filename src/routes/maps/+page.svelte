@@ -6,12 +6,15 @@
 		BookOpen,
 		ChevronRight,
 		Eye,
+		Gift,
 		Grid,
+		Home,
 		Layers,
 		MapPin,
 		MessageSquareText,
 		Search,
 		Shield,
+		ShoppingBag,
 		Sparkles,
 		Users
 	} from 'lucide-svelte';
@@ -20,19 +23,36 @@
 	import DialogueModal from '$lib/components/DialogueModal.svelte';
 	import MapViewerCanvas, {
 		type MapDataPayload,
+		type MapSpotMarker,
 		type SelectedSelection
 	} from '$lib/components/MapViewerCanvas.svelte';
 	import { i18n, loc, t } from '$lib/stores/i18n.svelte';
-	import { fetchData } from '$lib/utils/assets';
+	import { assetUrl, fetchData } from '$lib/utils/assets';
+	import { itemIconIndex, spriteIconStyle } from '$lib/utils/icons';
 	import type {
 		Character,
 		DialogueIndexEntry,
+		LocalizedText,
 		MapIndexEntry,
 		TrsClass,
 		TrsItem,
+		TrsSkill,
 		TrsTerrain,
 		WalkthroughData
 	} from '$lib/types';
+
+	interface RuntimeShopEntry {
+		index: number;
+		key: number;
+		sub: number;
+		kind: number;
+		count: number;
+		items: number[];
+	}
+
+	interface ShopsPayload {
+		entries: RuntimeShopEntry[];
+	}
 
 	interface RosterItemEntry {
 		itemId: number;
@@ -72,6 +92,8 @@
 	let characters = $state<Character[]>([]);
 	let classes = $state<TrsClass[]>([]);
 	let items = $state<TrsItem[]>([]);
+	let skills = $state<TrsSkill[]>([]);
+	let shops = $state<ShopsPayload | null>(null);
 	let walkthrough = $state<WalkthroughData | null>(null);
 	let dialogueIndex = $state<DialogueIndexEntry[]>([]);
 
@@ -79,7 +101,11 @@
 	let activeMap = $state<FullMapDetail | null>(null);
 	let selected = $state<SelectedSelection>(null);
 	let inspectedChar = $state<Character | null>(null);
-	let dialogueModalState = $state<{ fileId: string; title?: string } | null>(null);
+	let dialogueModalState = $state<{
+		fileId: string;
+		highlightRecordId?: number | null;
+		title?: string;
+	} | null>(null);
 
 	let mapSearch = $state('');
 	let mapCategory = $state<'all' | 'story' | 'other'>('all');
@@ -95,6 +121,8 @@
 	let charsById = $derived(new Map(characters.map((c) => [c.id, c])));
 	let classesById = $derived(new Map(classes.map((c) => [c.id, c])));
 	let itemsById = $derived(new Map(items.map((it) => [it.id, it])));
+	let skillsById = $derived(new Map(skills.map((s) => [s.id, s])));
+	let shopsById = $derived(new Map((shops?.entries ?? []).map((s) => [s.index, s])));
 	let dialoguesById = $derived(new Map(dialogueIndex.map((d) => [d.id, d])));
 
 	let chapterByMapId = $derived.by(() => {
@@ -108,6 +136,10 @@
 	let activeChapter = $derived(chapterByMapId.get(activeMapId) ?? null);
 
 	let matchingDialogueEntry = $derived.by(() => {
+		if (activeMap?.dialogueFileId) {
+			const direct = dialoguesById.get(activeMap.dialogueFileId);
+			if (direct) return direct;
+		}
 		const numMatch = /^BM0*(\d+)$/i.exec(activeMapId);
 		if (numMatch) {
 			const candidate = `MB1_MB${Number(numMatch[1])}`;
@@ -121,6 +153,81 @@
 		}
 		return dialoguesById.get('MB1_MB0') ?? dialogueIndex[0] ?? null;
 	});
+
+	let mergedMapSpots = $derived.by<MapSpotMarker[]>(() => {
+		if (!activeMap) return [];
+		const byCoord = new Map<string, MapSpotMarker>();
+		for (const raw of activeMap.interactiveSpots ?? []) {
+			const x = Number(raw.x ?? 0);
+			const y = Number(raw.y ?? 0);
+			byCoord.set(`${x},${y}`, {
+				x,
+				y,
+				terrainId: raw.terrainId as number | undefined,
+				spotCode: raw.spotCode as number | undefined,
+				kind: String(raw.kind ?? 'Spot'),
+				eventType: raw.eventType as number | undefined,
+				itemId: raw.itemId as number | undefined,
+				eventSceneId: raw.eventSceneId as number | undefined,
+				shopId: (raw.shopId as number | null | undefined) ?? null,
+				dialogueFileId: (raw.dialogueFileId as string | null | undefined) ?? null,
+				verifiedSceneId: (raw.verifiedSceneId as number | null | undefined) ?? null,
+				itemName: (raw.itemName as LocalizedText | null | undefined) ?? null,
+				source: 'spot'
+			});
+		}
+		for (const raw of activeMap.spotEvents ?? []) {
+			const x = Number(raw.x ?? 0);
+			const y = Number(raw.y ?? 0);
+			const key = `${x},${y}`;
+			const existing = byCoord.get(key);
+			byCoord.set(key, {
+				...existing,
+				x,
+				y,
+				spotCode: (raw.spotCode as number | undefined) ?? existing?.spotCode,
+				kind: String(raw.kind ?? existing?.kind ?? 'Event'),
+				eventType: (raw.eventType as number | undefined) ?? existing?.eventType,
+				itemId: (raw.itemId as number | undefined) || existing?.itemId,
+				sceneId: raw.sceneId as number | undefined,
+				eventSceneId: existing?.eventSceneId ?? (raw.sceneId as number | undefined),
+				shopId: (raw.shopId as number | null | undefined) ?? existing?.shopId ?? null,
+				dialogueFileId:
+					(raw.dialogueFileId as string | null | undefined) ?? existing?.dialogueFileId ?? null,
+				verifiedSceneId:
+					(raw.verifiedSceneId as number | null | undefined) ??
+					existing?.verifiedSceneId ??
+					null,
+				itemName: (raw.itemName as LocalizedText | null | undefined) ?? existing?.itemName ?? null,
+				source: 'event'
+			});
+		}
+		return [...byCoord.values()];
+	});
+
+	function isShopSpot(sp: MapSpotMarker): boolean {
+		if (sp.shopId !== null && sp.shopId !== undefined) return true;
+		const k = (sp.kind ?? '').toLowerCase();
+		return k.includes('shop') || k.includes('armory') || k.includes('vendor');
+	}
+
+	function shopKindBadge(kind: number): string {
+		if (kind === 0) return loc({ en: 'Armory', ja: '武器屋', vi: 'Tiệm vũ khí' });
+		if (kind === 3) return loc({ en: 'Secret Shop', ja: '秘密の店', vi: 'Cửa hàng bí mật' });
+		return loc({ en: 'Item Shop', ja: '道具屋', vi: 'Tiệm đạo cụ' });
+	}
+
+	function openSpotDialogue(sp: MapSpotMarker) {
+		const fileId = sp.dialogueFileId ?? activeMap?.dialogueFileId ?? matchingDialogueEntry?.id;
+		if (!fileId) return;
+		const dlgEntry = dialoguesById.get(fileId);
+		const baseTitle = dlgEntry?.title ? loc(dlgEntry.title) : fileId;
+		dialogueModalState = {
+			fileId,
+			highlightRecordId: sp.verifiedSceneId ?? null,
+			title: `${baseTitle} — ${sp.kind ?? 'Event'} (${sp.x}, ${sp.y})`
+		};
+	}
 
 	function isStoryMap(id: string): boolean {
 		const m = /^BM(\d+)$/.exec(id);
@@ -145,12 +252,14 @@
 		let cancelled = false;
 		(async () => {
 			try {
-				const [idx, terr, chars, cls, itms, wt, dlgIdx] = await Promise.all([
+				const [idx, terr, chars, cls, itms, sks, shps, wt, dlgIdx] = await Promise.all([
 					fetchData<MapIndexEntry[]>('maps/index.json'),
 					fetchData<TrsTerrain[]>('terrains.json'),
 					fetchData<Character[]>('characters.json'),
 					fetchData<TrsClass[]>('classes.json'),
 					fetchData<TrsItem[]>('items.json'),
+					fetchData<TrsSkill[]>('skills.json'),
+					fetchData<ShopsPayload>('shops.json'),
 					fetchData<WalkthroughData>('walkthrough.json'),
 					fetchData<DialogueIndexEntry[]>('dialogues/index.json')
 				]);
@@ -160,6 +269,8 @@
 				characters = chars;
 				classes = cls;
 				items = itms;
+				skills = sks;
+				shops = shps;
 				walkthrough = wt;
 				dialogueIndex = dlgIdx;
 			} catch (e) {
@@ -519,36 +630,133 @@
 					{:else if selected.type === 'spot'}
 						{@const sp = selected.data}
 						{@const item = sp.itemId ? itemsById.get(sp.itemId) : undefined}
-						<dl class="space-y-2 text-xs">
-							<div class="flex justify-between border-b border-trs-border/60 pb-1">
-								<dt class="text-trs-muted">Kind</dt>
-								<dd class="font-bold text-trs-heading">{sp.kind ?? 'Interactive Spot'}</dd>
-							</div>
-							<div class="flex justify-between border-b border-trs-border/60 pb-1">
-								<dt class="text-trs-muted">Tile</dt>
-								<dd class="font-mono text-trs-ink">({sp.x}, {sp.y})</dd>
-							</div>
-							{#if sp.spotCode !== undefined}
+						{@const shopEntry = sp.shopId !== null && sp.shopId !== undefined ? shopsById.get(sp.shopId) : undefined}
+						{@const dlgId = sp.dialogueFileId ?? activeMap?.dialogueFileId ?? matchingDialogueEntry?.id ?? null}
+						<div class="space-y-3 text-xs">
+							<dl class="space-y-2">
 								<div class="flex justify-between border-b border-trs-border/60 pb-1">
-									<dt class="text-trs-muted">Spot Code</dt>
-									<dd class="font-mono text-trs-ink">{sp.spotCode}</dd>
+									<dt class="text-trs-muted">Kind</dt>
+									<dd class="font-bold text-trs-heading">{sp.kind ?? 'Interactive Spot'}</dd>
 								</div>
-							{/if}
-							{#if item}
 								<div class="flex justify-between border-b border-trs-border/60 pb-1">
-									<dt class="text-trs-muted">Reward / Item</dt>
-									<dd class="font-semibold text-[#1d754e]">
-										{loc(item.name)} (#{item.id})
-									</dd>
+									<dt class="text-trs-muted">Tile</dt>
+									<dd class="font-mono text-trs-ink">({sp.x}, {sp.y})</dd>
+								</div>
+								{#if sp.spotCode !== undefined}
+									<div class="flex justify-between border-b border-trs-border/60 pb-1">
+										<dt class="text-trs-muted">Spot Code</dt>
+										<dd class="font-mono text-trs-ink">{sp.spotCode}</dd>
+									</div>
+								{/if}
+							</dl>
+
+							{#if shopEntry}
+								<div class="rounded-lg border border-trs-border bg-trs-surface-alt/70 p-2.5">
+									<div class="mb-2 flex items-center justify-between gap-2 border-b border-trs-border/60 pb-1.5">
+										<span class="inline-flex items-center gap-1.5 font-display text-xs font-bold text-trs-heading">
+											<ShoppingBag class="size-3.5 text-[#9e2a2b]" />
+											<span>{t('maps.shopInventory')} #{shopEntry.index}</span>
+										</span>
+										<span class="rounded-full border border-trs-border bg-trs-surface px-2 py-0.5 text-[10px] font-semibold text-trs-ink">
+											{shopKindBadge(shopEntry.kind)}
+										</span>
+									</div>
+									<ul class="max-h-56 space-y-1.5 overflow-y-auto pr-0.5">
+										{#each shopEntry.items as itemId}
+											{@const shopIt = itemsById.get(itemId)}
+											<li class="flex items-center justify-between gap-2 rounded-md border border-trs-border/60 bg-trs-surface px-2 py-1.5">
+												<div class="flex min-w-0 items-center gap-2">
+													{#if shopIt?.artworkPath}
+														<img
+															src={assetUrl(shopIt.artworkPath)}
+															alt={loc(shopIt.name)}
+															class="pixelated size-7 shrink-0 rounded border border-trs-border/60 bg-[#efe4c2]/80 object-contain p-0.5"
+														/>
+													{:else if shopIt}
+														<span
+															class="pixelated inline-block shrink-0 rounded-xs border border-trs-border/60 bg-[#efe4c2]/80"
+															style={spriteIconStyle(itemIconIndex(shopIt), 1)}
+															aria-hidden="true"
+														></span>
+													{/if}
+													<div class="min-w-0">
+														<div class="truncate font-semibold text-trs-ink">
+															{shopIt ? loc(shopIt.name) : `Item #${itemId}`}
+														</div>
+														{#if shopIt && shopIt.uses > 0}
+															<div class="font-mono text-[10px] text-trs-muted">
+																{shopIt.uses} {t('stats.uses')}
+															</div>
+														{/if}
+													</div>
+												</div>
+												<span class="shrink-0 font-mono text-[11px] font-bold text-trs-heading">
+													{shopIt && shopIt.shopPrice > 0 ? `${shopIt.shopPrice}G` : '—'}
+												</span>
+											</li>
+										{/each}
+									</ul>
+								</div>
+							{:else if !isShopSpot(sp)}
+								<div class="space-y-2 rounded-lg border border-trs-border bg-trs-surface-alt/70 p-2.5">
+									<div class="flex items-center justify-between gap-2 border-b border-trs-border/60 pb-1.5">
+										<span class="inline-flex items-center gap-1.5 font-display text-xs font-bold text-trs-heading">
+											<Home class="size-3.5 text-[#1d754e]" />
+											<span>{t('maps.houseVisit')}</span>
+										</span>
+										{#if sp.verifiedSceneId != null}
+											<span class="rounded-full bg-[#eff8f3] px-2 py-0.5 font-mono text-[10px] font-bold text-[#1d754e]">
+												Scene #{sp.verifiedSceneId}
+											</span>
+										{:else if sp.sceneId || sp.eventSceneId}
+											<span class="font-mono text-[10px] text-trs-muted">
+												Event #{sp.sceneId ?? sp.eventSceneId}
+											</span>
+										{/if}
+									</div>
+
+									{#if sp.itemId && (item || sp.itemName)}
+										<div class="flex items-center gap-2 rounded-md border border-[#1d754e]/35 bg-[#eff8f3]/70 p-2">
+											{#if item?.artworkPath}
+												<img
+													src={assetUrl(item.artworkPath)}
+													alt={loc(item.name)}
+													class="pixelated size-9 shrink-0 rounded border border-trs-border bg-[#efe4c2]/80 object-contain p-0.5"
+												/>
+											{:else if item}
+												<span
+													class="pixelated inline-block shrink-0 rounded border border-trs-border bg-[#efe4c2]/80"
+													style={spriteIconStyle(itemIconIndex(item), 1.5)}
+													aria-hidden="true"
+												></span>
+											{:else}
+												<Gift class="size-4 shrink-0 text-[#1d754e]" />
+											{/if}
+											<div class="min-w-0">
+												<div class="text-[10px] font-bold tracking-wide text-[#1d754e] uppercase">
+													{t('maps.rewardItem')}
+												</div>
+												<div class="truncate font-semibold text-trs-ink">
+													{item ? loc(item.name) : sp.itemName ? loc(sp.itemName) : `Item #${sp.itemId}`}
+													<span class="ml-1 font-mono text-[10px] text-trs-muted">#{sp.itemId}</span>
+												</div>
+											</div>
+										</div>
+									{/if}
+
+									{#if dlgId}
+										<button
+											type="button"
+											onclick={() => openSpotDialogue(sp)}
+											class="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#2c2010] bg-[#c89a3c] px-3 py-1.5 text-xs font-bold text-[#2b1e10] transition hover:opacity-90"
+										>
+											<MessageSquareText class="size-3.5" />
+											<span>{t('maps.openDialogue')} ({dlgId})</span>
+										</button>
+									{/if}
 								</div>
 							{/if}
-							{#if sp.eventSceneId || sp.sceneId}
-								<div class="flex justify-between">
-									<dt class="text-trs-muted">Scene ID</dt>
-									<dd class="font-mono text-trs-heading">#{sp.sceneId ?? sp.eventSceneId}</dd>
-								</div>
-							{/if}
-						</dl>
+						</div>
 					{:else if selected.type === 'slot'}
 						{@const sl = selected.data}
 						<dl class="space-y-2 text-xs">
@@ -594,6 +802,58 @@
 					{/if}
 				</div>
 
+				<!-- Interactive Spots List -->
+				<div class="trs-card p-4">
+					<h2 class="mb-2 flex items-center gap-1.5 font-display text-sm font-bold text-trs-heading">
+						<MapPin class="size-4 text-[#1d754e]" />
+						<span>Interactive Spots ({mergedMapSpots.length})</span>
+					</h2>
+					{#if mergedMapSpots.length === 0}
+						<p class="text-xs text-trs-muted">No interactive spots recorded for {activeMapId}.</p>
+					{:else}
+						<ul class="max-h-60 space-y-1.5 overflow-y-auto pr-1 text-xs">
+							{#each mergedMapSpots as sp}
+								{@const isSel = selected?.type === 'spot' && selected.data.x === sp.x && selected.data.y === sp.y}
+								{@const rewardIt = sp.itemId ? itemsById.get(sp.itemId) : undefined}
+								<li>
+									<button
+										type="button"
+										onclick={() => (selected = { type: 'spot', data: sp })}
+										class="flex w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-left transition-colors {isSel
+											? 'border-[#2c2010] bg-trs-gold-soft font-semibold'
+											: 'border-trs-border/70 bg-trs-surface-alt/60 hover:border-trs-gold'}"
+									>
+										<div class="min-w-0">
+											<div class="flex items-center gap-1.5">
+												<span class="font-semibold text-trs-heading">{sp.kind ?? 'Spot'}</span>
+												<span class="font-mono text-[10px] text-trs-muted">({sp.x}, {sp.y})</span>
+											</div>
+											{#if sp.shopId !== null && sp.shopId !== undefined}
+												<div class="mt-0.5 text-[11px] text-[#9e2a2b]">
+													{t('maps.shopInventory')} #{sp.shopId}
+												</div>
+											{:else if rewardIt}
+												<div class="mt-0.5 truncate text-[11px] text-[#1d754e]">
+													{loc(rewardIt.name)}
+												</div>
+											{:else if sp.itemName}
+												<div class="mt-0.5 truncate text-[11px] text-[#1d754e]">
+													{loc(sp.itemName)}
+												</div>
+											{:else if sp.verifiedSceneId != null}
+												<div class="mt-0.5 font-mono text-[10px] text-trs-muted">
+													Scene #{sp.verifiedSceneId}
+												</div>
+											{/if}
+										</div>
+										<ChevronRight class="size-3.5 shrink-0 text-trs-muted" />
+									</button>
+								</li>
+							{/each}
+						</ul>
+					{/if}
+				</div>
+
 				<!-- Turn Events -->
 				<div class="trs-card p-4">
 					<h2 class="mb-2 flex items-center gap-1.5 font-display text-sm font-bold text-trs-heading">
@@ -631,7 +891,7 @@
 				<div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 					<div>
 						<h2 class="font-display text-lg font-bold text-trs-heading">
-							UDATA Unit Spawns ({filteredRosters.length})
+							{t('maps.unitSpawns')} ({filteredRosters.length})
 						</h2>
 						<p class="text-xs text-trs-muted">
 							{#if uniqueUdataFiles.length > 0}
@@ -757,6 +1017,7 @@
 				character={inspectedChar}
 				{classesById}
 				{itemsById}
+				{skillsById}
 				charactersById={charsById}
 				onSelectCharacter={(id) => {
 					const next = charsById.get(id);
@@ -772,6 +1033,7 @@
 {#if dialogueModalState}
 	<DialogueModal
 		fileId={dialogueModalState.fileId}
+		highlightRecordId={dialogueModalState.highlightRecordId ?? null}
 		title={dialogueModalState.title}
 		onClose={() => (dialogueModalState = null)}
 	/>

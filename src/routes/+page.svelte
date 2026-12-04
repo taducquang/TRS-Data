@@ -45,10 +45,10 @@
 			anchor: 'map-1-bm01-arrival-at-wellt',
 			army: 'presplit',
 			stage: { en: 'Prologue & Map 1', ja: '序章・第1章', vi: 'Mở đầu & Chương 1' },
-			subtitle: { en: 'Arrival at Wellt', ja: 'ウェルトへ', vi: 'Đặt chân tới Welt' },
+			subtitle: { en: 'Arrival at Welt', ja: 'ウェルトへ', vi: 'Đặt chân tới Welt' },
 			maps: 'BM00 → BM01',
 			highlights: {
-				en: 'Unified vanguard escapes Granada to Wellt. Runan, Kreiss, Arkis, Garo, Sasha, and Kate form the initial party.',
+				en: 'Unified vanguard escapes Granada to Welt. Runan, Kreiss, Arkis, Garo, Sasha, and Kate form the initial party.',
 				ja: 'グラナダ陥落後、ウェルトへ逃れたリュナン軍の初陣。リュナン、クライス、アーキス、ガロ、サーシャ、ケイトが参戦。',
 				vi: 'Đội tiên phong rút khỏi Granada tới Welt. Runan, Kreiss, Arkis, Garo, Sasha và Kate gia nhập đội hình đầu tiên.'
 			}
@@ -57,7 +57,7 @@
 			id: 'pick-1',
 			anchor: 'interlude-wellt-palace-first-pick-post-map-1-pre-map-2',
 			army: 'split',
-			stage: { en: 'Wellt 1st Pick', ja: 'ウェルト第1選択', vi: 'Chọn tướng lần 1' },
+			stage: { en: 'Welt 1st Pick', ja: 'ウェルト第1選択', vi: 'Chọn tướng lần 1' },
 			subtitle: { en: '1 of 4 Recruits', ja: '4人から1人選択', vi: 'Chọn 1 trong 4' },
 			maps: 'First Pick',
 			highlights: {
@@ -218,7 +218,7 @@
 	let supportPairsCount = $state(127);
 	let supportRecordsCount = $state(59);
 	let dialoguesCount = $state(227);
-	let unusedCount = $state(627);
+	let unusedCount = $state(602);
 	let selectedFlowId = $state('pre-1');
 
 	let selectedFlow = $derived(flowNodes.find((n) => n.id === selectedFlowId) ?? flowNodes[0]);
@@ -858,6 +858,81 @@
 					})}
 				</li>
 			</ul>
+		</div>
+	</section>
+
+	<!-- Translation Credits -->
+	<section class="trs-scroll-frame p-5 sm:p-6">
+		<div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-trs-border pb-3">
+			<div class="flex items-center gap-2">
+				<Globe class="size-5 text-trs-gold-strong" aria-hidden="true" />
+				<h2 class="font-display text-lg font-bold text-trs-heading">
+					{t('home.creditsTitle')}
+				</h2>
+			</div>
+			<span class="rounded-full border border-trs-gold/40 bg-trs-gold-soft px-2.5 py-0.5 font-mono text-[11px] font-semibold text-trs-heading">
+				SLPS_031.77 • EN / JA / VI
+			</span>
+		</div>
+
+		<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+			<a
+				href="https://forums.serenesforest.net/topic/53111-tearring-saga-new-translation-finished-v104/"
+				target="_blank"
+				rel="noopener noreferrer"
+				class="group flex flex-col justify-between rounded-xl border border-trs-border bg-trs-surface p-4 transition hover:border-[#c89a3c]"
+			>
+				<div>
+					<div class="flex items-center justify-between gap-2">
+						<span class="rounded-full border border-sky-700/35 bg-sky-100 px-2.5 py-0.5 text-[11px] font-bold text-sky-900">
+							{t('home.creditsEn')}
+						</span>
+						<ArrowRight class="size-4 text-trs-muted transition-transform group-hover:translate-x-0.5 group-hover:text-trs-heading" aria-hidden="true" />
+					</div>
+					<h3 class="mt-2 font-display text-base font-bold text-trs-heading">
+						Aethin — Serenes Forest
+					</h3>
+					<p class="mt-1 text-xs leading-relaxed text-trs-muted">
+						{loc({
+							en: 'Complete English script, menus, items, classes, and character dialogue translation for TearRing Saga (v1.04).',
+							ja: 'ティアリングサーガ英語版（v1.04）のストーリー・メニュー・アイテム・会話テキスト一式の翻訳を担当。',
+							vi: 'Bản dịch tiếng Anh hoàn chỉnh (v1.04) cho toàn bộ cốt truyện, giao diện, vật phẩm và hội thoại TearRing Saga.'
+						})}
+					</p>
+				</div>
+				<div class="mt-3 font-mono text-[11px] text-trs-heading underline decoration-trs-border underline-offset-2 group-hover:decoration-[#c89a3c]">
+					forums.serenesforest.net/topic/53111
+				</div>
+			</a>
+
+			<a
+				href="https://www.facebook.com/SuperFamicom65816/posts/tear-ring-saga-t%C3%AAn-ban-%C4%91%E1%BA%A7u-l%C3%A0-emblem-saga-%C4%91%C6%B0%E1%BB%A3c-r%E1%BA%A5t-nhi%E1%BB%81u-tay-ch%C6%A1i-game-vi%E1%BB%87t-nam/407995081814809/"
+				target="_blank"
+				rel="noopener noreferrer"
+				class="group flex flex-col justify-between rounded-xl border border-trs-border bg-trs-surface p-4 transition hover:border-[#c89a3c]"
+			>
+				<div>
+					<div class="flex items-center justify-between gap-2">
+						<span class="rounded-full border border-emerald-700/35 bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-900">
+							{t('home.creditsVi')}
+						</span>
+						<ArrowRight class="size-4 text-trs-muted transition-transform group-hover:translate-x-0.5 group-hover:text-trs-heading" aria-hidden="true" />
+					</div>
+					<h3 class="mt-2 font-display text-base font-bold text-trs-heading">
+						Sufami (SuperFamicom65816)
+					</h3>
+					<p class="mt-1 text-xs leading-relaxed text-trs-muted">
+						{loc({
+							en: 'Vietnamese localization patch covering dialogue scripts, UI terminology, and campaign storytelling.',
+							ja: 'ティアリングサーガのベトナム語化パッチ（会話スクリプト・UI用語）の翻訳を担当。',
+							vi: 'Nhóm thực hiện bản Việt hóa hoàn chỉnh hội thoại, thuật ngữ và cốt truyện TearRing Saga (Mộc Đế PS1).'
+						})}
+					</p>
+				</div>
+				<div class="mt-3 font-mono text-[11px] text-trs-heading underline decoration-trs-border underline-offset-2 group-hover:decoration-[#c89a3c]">
+					facebook.com/SuperFamicom65816
+				</div>
+			</a>
 		</div>
 	</section>
 </div>

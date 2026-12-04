@@ -82,7 +82,7 @@
 		size
 	]} {transparentBg
 		? 'border-0 bg-transparent'
-		: `border-2 bg-[#efe4c4] ${toneClasses[tone]}`} {rounded ? 'rounded-lg' : 'rounded-none'} {extraClass}"
+		: `border-2 bg-[#efe4c2] ${toneClasses[tone]}`} {rounded ? 'rounded-lg' : 'rounded-none'} {extraClass}"
 >
 	{#if src && !imgFailed}
 		<img

@@ -11,7 +11,7 @@
 		portraitPath?: string | null;
 		nameOverride?: LocalizedInput;
 		roleLabel?: string;
-		levelOverride?: number;
+		levelOverride?: number | null;
 		classNameOverride?: LocalizedInput;
 		size?: 'sm' | 'md';
 		tone?: 'gold' | 'boss' | 'ally' | 'neutral';
@@ -130,7 +130,9 @@
 		portraitPath ?? resolvedChar?.portraitPath ?? resolvedChar?.portraits?.[0]?.path ?? null
 	);
 
-	let displayLevel = $derived(levelOverride ?? resolvedChar?.baseLevel ?? null);
+	let displayLevel = $derived(
+		levelOverride === null ? null : (levelOverride ?? resolvedChar?.baseLevel ?? null)
+	);
 	let displayClass = $derived(
 		classNameOverride ? loc(classNameOverride) : loadedClass ? loc(loadedClass.name) : ''
 	);

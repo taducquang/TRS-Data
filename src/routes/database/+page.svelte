@@ -7,6 +7,7 @@
 		LayoutGrid,
 		List,
 		Mountain,
+		Package,
 		Shield,
 		ShoppingBag,
 		Sparkles,
@@ -49,7 +50,7 @@
 		pairs: Array<{ first: number; second: number }>;
 	}
 
-	type TabId = 'items' | 'classes' | 'skills' | 'terrains' | 'shops';
+	type TabId = 'weapons' | 'items' | 'classes' | 'skills' | 'terrains' | 'shops';
 
 	const CLASS_TYPE_NAMES: Record<number, string> = {
 		0: 'Foot',
@@ -67,10 +68,12 @@
 	let shops = $state<ShopsPayload | null>(null);
 	let characters = $state<Character[]>([]);
 
-	let activeTab = $state<TabId>('items');
+	let activeTab = $state<TabId>('weapons');
+	let weaponSearch = $state('');
+	let weaponTypeFilter = $state<number | 'all'>('all');
+	let includeWeaponStubs = $state(false);
 	let itemSearch = $state('');
-	let itemTypeFilter = $state<number | 'all'>('all');
-	let includeStubs = $state(false);
+	let includeItemStubs = $state(false);
 	let selectedItem = $state<TrsItem | null>(null);
 	let inspectedChar = $state<Character | null>(null);
 
@@ -125,6 +128,7 @@
 		const qTab = page.url.searchParams.get('tab');
 		const qQuery = page.url.searchParams.get('q') ?? '';
 		if (
+			qTab === 'weapons' ||
 			qTab === 'items' ||
 			qTab === 'classes' ||
 			qTab === 'skills' ||
@@ -133,6 +137,7 @@
 		) {
 			activeTab = qTab;
 			if (qQuery) {
+				if (qTab === 'weapons') weaponSearch = qQuery;
 				if (qTab === 'items') itemSearch = qQuery;
 				if (qTab === 'classes') classSearch = qQuery;
 				if (qTab === 'skills') skillSearch = qQuery;
@@ -144,11 +149,16 @@
 
 	function switchTab(tab: TabId) {
 		activeTab = tab;
+		selectedItem = null;
 		goto(`${base}/database/?tab=${tab}`, {
 			replaceState: true,
 			noScroll: true,
 			keepFocus: true
 		});
+	}
+
+	function isWeaponItem(it: TrsItem): boolean {
+		return it.itemGroup ? it.itemGroup === 'weapon' : it.type <= 9;
 	}
 
 	function weaponTypeLabel(typeIdx: number): string {
@@ -158,15 +168,29 @@
 		return 'Item';
 	}
 
-	let filteredItems = $derived.by(() => {
+	let weaponsActiveCount = $derived(items.filter((i) => !i.isStub && isWeaponItem(i)).length);
+	let itemsActiveCount = $derived(items.filter((i) => !i.isStub && !isWeaponItem(i)).length);
+	let weaponStubCount = $derived(items.filter((i) => i.isStub && isWeaponItem(i)).length);
+	let itemStubCount = $derived(items.filter((i) => i.isStub && !isWeaponItem(i)).length);
+
+	let filteredWeapons = $derived.by(() => {
 		return items.filter((it) => {
-			if (!includeStubs && it.isStub) return false;
-			if (itemTypeFilter !== 'all' && it.type !== itemTypeFilter) return false;
+			if (!isWeaponItem(it)) return false;
+			if (!includeWeaponStubs && it.isStub) return false;
+			if (weaponTypeFilter !== 'all' && it.type !== weaponTypeFilter) return false;
 			return true;
 		});
 	});
 
-	let itemColumns = $derived<DataTableColumn<TrsItem>[]>([
+	let filteredItems = $derived.by(() => {
+		return items.filter((it) => {
+			if (isWeaponItem(it)) return false;
+			if (!includeItemStubs && it.isStub) return false;
+			return true;
+		});
+	});
+
+	let weaponColumns = $derived<DataTableColumn<TrsItem>[]>([
 		{ key: 'id', label: 'ID', align: 'center', sortable: true },
 		{ key: 'name', label: 'Name & Artwork', sortable: true, sortValue: (r) => loc(r.name) },
 		{ key: 'type', label: 'Type', sortable: true },
@@ -176,6 +200,15 @@
 		{ key: 'weight', label: t('stats.wt'), align: 'right', sortable: true },
 		{ key: 'uses', label: t('stats.uses'), align: 'right', sortable: true },
 		{ key: 'range', label: t('stats.range'), align: 'center', sortable: false },
+		{ key: 'shopPrice', label: t('stats.price'), align: 'right', sortable: true }
+	]);
+
+	let consumableColumns = $derived<DataTableColumn<TrsItem>[]>([
+		{ key: 'id', label: 'ID', align: 'center', sortable: true },
+		{ key: 'name', label: 'Name & Artwork', sortable: true, sortValue: (r) => loc(r.name) },
+		{ key: 'type', label: 'Category', sortable: false },
+		{ key: 'uses', label: t('stats.uses'), align: 'right', sortable: true },
+		{ key: 'effectId', label: 'Effect', align: 'center', sortable: true },
 		{ key: 'shopPrice', label: t('stats.price'), align: 'right', sortable: true }
 	]);
 
@@ -298,14 +331,26 @@
 			<button
 				type="button"
 				role="tab"
+				aria-selected={activeTab === 'weapons'}
+				onclick={() => switchTab('weapons')}
+				class="inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 font-bold transition-colors {activeTab === 'weapons'
+					? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
+					: 'border-trs-border bg-trs-surface text-trs-muted hover:text-trs-ink'}"
+			>
+				<Swords class="size-4" />
+				<span>{t('db.weaponsMagic')} ({weaponsActiveCount})</span>
+			</button>
+			<button
+				type="button"
+				role="tab"
 				aria-selected={activeTab === 'items'}
 				onclick={() => switchTab('items')}
 				class="inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 font-bold transition-colors {activeTab === 'items'
 					? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
 					: 'border-trs-border bg-trs-surface text-trs-muted hover:text-trs-ink'}"
 			>
-				<Swords class="size-4" />
-				<span>{t('db.weapons')} ({items.filter((i) => !i.isStub).length})</span>
+				<Package class="size-4" />
+				<span>{t('db.itemsConsumables')} ({itemsActiveCount})</span>
 			</button>
 			<button
 				type="button"
@@ -357,8 +402,8 @@
 			</button>
 		</div>
 
-		<!-- TAB 1: Weapons & Items -->
-		{#if activeTab === 'items'}
+		<!-- TAB 1 & 2: Weapons & Magic / Items & Consumables -->
+		{#if activeTab === 'weapons' || activeTab === 'items'}
 			{#if selectedItem}
 				{@const owner = selectedItem.exclusiveCharId ? charsById.get(selectedItem.exclusiveCharId) : undefined}
 				<div class="trs-scroll-frame p-4">
@@ -368,15 +413,19 @@
 								<img
 									src={assetUrl(selectedItem.artworkPath)}
 									alt={loc(selectedItem.name)}
-									class="pixelated size-16 shrink-0 rounded border border-trs-border bg-[#efe4c4] object-contain p-1"
+									class="pixelated size-20 shrink-0 rounded-lg border border-trs-border bg-[#efe4c2]/60 object-contain p-1.5"
 								/>
 							{/if}
 							<div class="flex items-center gap-3">
 								<span
-									class="pixelated inline-block shrink-0 rounded border border-trs-border bg-[#161c2e]"
-									style={spriteIconStyle(itemIconIndex(selectedItem), 2)}
-									aria-hidden="true"
-								></span>
+									class="inline-flex shrink-0 items-center justify-center rounded-md border border-trs-border/80 bg-[#efe4c2]/80 p-1"
+								>
+									<span
+										class="pixelated inline-block shrink-0"
+										style={spriteIconStyle(itemIconIndex(selectedItem), 2)}
+										aria-hidden="true"
+									></span>
+								</span>
 								<div>
 									<h2 class="font-display text-lg font-bold text-trs-heading">
 										{loc(selectedItem.name)}
@@ -424,83 +473,176 @@
 				</div>
 			{/if}
 
-			<DataTable
-				rows={filteredItems}
-				columns={itemColumns}
-				bind:searchQuery={itemSearch}
-				searchKeys={(r) =>
-					`${r.id} ${r.name.en} ${r.name.ja} ${r.name.vi} ${r.description.en} ${r.description.ja} ${r.description.vi}`
-				}
-				title={t('db.weapons')}
-				subtitle="Click any row to view 64×64 PS1 artwork and tri-lingual EN / JP / VN descriptions"
-				pageSize={40}
-				initialSortKey="id"
-				onRowClick={(row) => (selectedItem = row)}
-			>
-				{#snippet filters()}
-					<select
-						bind:value={itemTypeFilter}
-						class="rounded-lg border border-trs-border bg-trs-bg/60 py-1.5 pr-8 pl-2.5 text-xs font-semibold text-trs-ink"
-					>
-						<option value="all">{t('app.all')} Types</option>
-						{#each WEAPON_TYPE_LABELS as lbl, tid}
-							<option value={tid}>{loc(lbl)}</option>
-						{/each}
-						<option value={10}>Item / Misc</option>
-					</select>
-					<label class="inline-flex items-center gap-1.5 rounded-lg border border-trs-border bg-trs-bg/60 px-2.5 py-1.5 text-xs font-semibold text-trs-ink">
-						<input type="checkbox" bind:checked={includeStubs} class="rounded text-[#a47418]" />
-						<span>Include stubs ({items.filter((i) => i.isStub).length})</span>
-					</label>
-				{/snippet}
+			{#if activeTab === 'weapons'}
+				<DataTable
+					rows={filteredWeapons}
+					columns={weaponColumns}
+					bind:searchQuery={weaponSearch}
+					searchKeys={(r) =>
+						`${r.id} ${r.name.en} ${r.name.ja} ${r.name.vi} ${r.description.en} ${r.description.ja} ${r.description.vi}`
+					}
+					title={t('db.weaponsMagic')}
+					subtitle="Click any row to inspect 80×80 transparent PS1 weapon artwork and tri-lingual EN / JP / VN descriptions"
+					pageSize={40}
+					initialSortKey="id"
+					onRowClick={(row) => (selectedItem = row)}
+				>
+					{#snippet filters()}
+						<select
+							bind:value={weaponTypeFilter}
+							class="rounded-lg border border-trs-border bg-trs-bg/60 py-1.5 pr-8 pl-2.5 text-xs font-semibold text-trs-ink"
+						>
+							<option value="all">{t('app.all')} Weapon Types</option>
+							{#each WEAPON_TYPE_LABELS as lbl, tid}
+								<option value={tid}>{loc(lbl)}</option>
+							{/each}
+						</select>
+						{#if weaponStubCount > 0}
+							<label class="inline-flex items-center gap-1.5 rounded-lg border border-trs-border bg-trs-bg/60 px-2.5 py-1.5 text-xs font-semibold text-trs-ink">
+								<input type="checkbox" bind:checked={includeWeaponStubs} class="rounded text-[#a47418]" />
+								<span>Include stubs ({weaponStubCount})</span>
+							</label>
+						{/if}
+					{/snippet}
 
-				{#snippet cell(row, col)}
-					{#if col.key === 'id'}
-						<span class="font-mono text-xs text-trs-muted">#{row.id}</span>
-					{:else if col.key === 'name'}
-						<div class="flex items-center gap-2.5">
-							{#if row.artworkPath}
-								<img
-									src={assetUrl(row.artworkPath)}
-									alt={loc(row.name)}
-									loading="lazy"
-									class="pixelated size-9 shrink-0 rounded border border-trs-border/70 bg-transparent object-contain"
-								/>
-							{/if}
-							<span
-								class="pixelated inline-block shrink-0 rounded-xs bg-[#161c2e]"
-								style={spriteIconStyle(itemIconIndex(row), 1.5)}
-								aria-hidden="true"
-							></span>
-							<div class="min-w-0">
-								<div class="font-semibold text-trs-ink">
-									{loc(row.name)}
-									{#if row.isStub}
-										<span class="ml-1 rounded bg-trs-surface-alt px-1 text-[10px] text-trs-muted">stub</span>
-									{/if}
-								</div>
-								<div class="max-w-xs truncate text-[11px] text-trs-muted">
-									{loc(row.description)}
+					{#snippet cell(row, col)}
+						{#if col.key === 'id'}
+							<span class="font-mono text-xs text-trs-muted">#{row.id}</span>
+						{:else if col.key === 'name'}
+							<div class="flex items-center gap-3">
+								{#if row.artworkPath}
+									<img
+										src={assetUrl(row.artworkPath)}
+										alt={loc(row.name)}
+										loading="lazy"
+										class="pixelated size-14 shrink-0 rounded-lg border border-trs-border/70 bg-[#efe4c2]/60 object-contain p-1"
+									/>
+								{:else}
+									<span
+										class="inline-flex size-14 shrink-0 items-center justify-center rounded-lg border border-trs-border/70 bg-[#efe4c2]/60"
+									>
+										<span
+											class="pixelated inline-block"
+											style={spriteIconStyle(itemIconIndex(row), 2)}
+											aria-hidden="true"
+										></span>
+									</span>
+								{/if}
+								<div class="min-w-0">
+									<div class="flex items-center gap-1.5 font-semibold text-trs-ink">
+										<span
+											class="pixelated inline-block shrink-0 rounded-xs border border-trs-border/50 bg-[#efe4c2]/80"
+											style={spriteIconStyle(itemIconIndex(row), 1)}
+											aria-hidden="true"
+										></span>
+										<span>{loc(row.name)}</span>
+										{#if row.isStub}
+											<span class="rounded bg-trs-surface-alt px-1 text-[10px] text-trs-muted">stub</span>
+										{/if}
+									</div>
+									<div class="mt-0.5 max-w-xs truncate text-[11px] text-trs-muted">
+										{loc(row.description)}
+									</div>
 								</div>
 							</div>
-						</div>
-					{:else if col.key === 'type'}
-						<span class="rounded-full border border-trs-border bg-trs-surface-alt px-2 py-0.5 text-xs font-semibold text-trs-ink">
-							{weaponTypeLabel(row.type)}
-						</span>
-					{:else if col.key === 'range'}
-						<span class="font-mono text-xs text-trs-ink">
-							{row.minRange === row.maxRange ? row.minRange : `${row.minRange}–${row.maxRange}`}
-						</span>
-					{:else if col.key === 'shopPrice'}
-						<span class="font-mono text-xs font-semibold text-trs-heading">
-							{row.shopPrice > 0 ? `${row.shopPrice}G` : '—'}
-						</span>
-					{:else}
-						<span class="font-mono text-xs text-trs-ink">{row[col.key as keyof TrsItem]}</span>
-					{/if}
-				{/snippet}
-			</DataTable>
+						{:else if col.key === 'type'}
+							<span class="rounded-full border border-trs-border bg-trs-surface-alt px-2 py-0.5 text-xs font-semibold text-trs-ink">
+								{weaponTypeLabel(row.type)}
+							</span>
+						{:else if col.key === 'range'}
+							<span class="font-mono text-xs text-trs-ink">
+								{row.minRange === row.maxRange ? row.minRange : `${row.minRange}–${row.maxRange}`}
+							</span>
+						{:else if col.key === 'shopPrice'}
+							<span class="font-mono text-xs font-semibold text-trs-heading">
+								{row.shopPrice > 0 ? `${row.shopPrice}G` : '—'}
+							</span>
+						{:else}
+							<span class="font-mono text-xs text-trs-ink">{row[col.key as keyof TrsItem]}</span>
+						{/if}
+					{/snippet}
+				</DataTable>
+			{:else}
+				<DataTable
+					rows={filteredItems}
+					columns={consumableColumns}
+					bind:searchQuery={itemSearch}
+					searchKeys={(r) =>
+						`${r.id} ${r.name.en} ${r.name.ja} ${r.name.vi} ${r.description.en} ${r.description.ja} ${r.description.vi}`
+					}
+					title={t('db.itemsConsumables')}
+					subtitle="Click any row to inspect 80×80 transparent PS1 item artwork and tri-lingual EN / JP / VN descriptions"
+					pageSize={40}
+					initialSortKey="id"
+					onRowClick={(row) => (selectedItem = row)}
+				>
+					{#snippet filters()}
+						{#if itemStubCount > 0}
+							<label class="inline-flex items-center gap-1.5 rounded-lg border border-trs-border bg-trs-bg/60 px-2.5 py-1.5 text-xs font-semibold text-trs-ink">
+								<input type="checkbox" bind:checked={includeItemStubs} class="rounded text-[#a47418]" />
+								<span>Include stubs ({itemStubCount})</span>
+							</label>
+						{/if}
+					{/snippet}
+
+					{#snippet cell(row, col)}
+						{#if col.key === 'id'}
+							<span class="font-mono text-xs text-trs-muted">#{row.id}</span>
+						{:else if col.key === 'name'}
+							<div class="flex items-center gap-3">
+								{#if row.artworkPath}
+									<img
+										src={assetUrl(row.artworkPath)}
+										alt={loc(row.name)}
+										loading="lazy"
+										class="pixelated size-14 shrink-0 rounded-lg border border-trs-border/70 bg-[#efe4c2]/60 object-contain p-1"
+									/>
+								{:else}
+									<span
+										class="inline-flex size-14 shrink-0 items-center justify-center rounded-lg border border-trs-border/70 bg-[#efe4c2]/60"
+									>
+										<span
+											class="pixelated inline-block"
+											style={spriteIconStyle(itemIconIndex(row), 2)}
+											aria-hidden="true"
+										></span>
+									</span>
+								{/if}
+								<div class="min-w-0">
+									<div class="flex items-center gap-1.5 font-semibold text-trs-ink">
+										<span
+											class="pixelated inline-block shrink-0 rounded-xs border border-trs-border/50 bg-[#efe4c2]/80"
+											style={spriteIconStyle(itemIconIndex(row), 1)}
+											aria-hidden="true"
+										></span>
+										<span>{loc(row.name)}</span>
+										{#if row.isStub}
+											<span class="rounded bg-trs-surface-alt px-1 text-[10px] text-trs-muted">stub</span>
+										{/if}
+									</div>
+									<div class="mt-0.5 max-w-md truncate text-[11px] text-trs-muted">
+										{loc(row.description)}
+									</div>
+								</div>
+							</div>
+						{:else if col.key === 'type'}
+							<span class="rounded-full border border-trs-border bg-trs-surface-alt px-2 py-0.5 text-xs font-semibold text-trs-ink">
+								{weaponTypeLabel(row.type)}
+							</span>
+						{:else if col.key === 'effectId'}
+							<span class="font-mono text-xs text-trs-muted">
+								{row.effectId > 0 ? `#${row.effectId}` : '—'}
+							</span>
+						{:else if col.key === 'shopPrice'}
+							<span class="font-mono text-xs font-semibold text-trs-heading">
+								{row.shopPrice > 0 ? `${row.shopPrice}G` : '—'}
+							</span>
+						{:else}
+							<span class="font-mono text-xs text-trs-ink">{row[col.key as keyof TrsItem]}</span>
+						{/if}
+					{/snippet}
+				</DataTable>
+			{/if}
 
 		<!-- TAB 2: Classes -->
 		{:else if activeTab === 'classes'}
@@ -923,7 +1065,7 @@
 										<div class="flex min-w-0 items-center gap-2">
 											{#if it}
 												<span
-													class="pixelated inline-block shrink-0 rounded-xs bg-[#161c2e]"
+													class="pixelated inline-block shrink-0 rounded-xs border border-trs-border/60 bg-[#efe4c2]/80"
 													style={spriteIconStyle(itemIconIndex(it), 1)}
 													aria-hidden="true"
 												></span>

@@ -83,6 +83,23 @@ const en: Record<string, string> = {
 	'home.openMaps': 'Open Map Inspector',
 	'home.campaignFlow': 'Campaign Route Flow',
 	'home.modules': 'Archive Modules',
+	'home.creditsTitle': 'Translation Credits',
+	'home.creditsEn': 'English Patch (v1.04)',
+	'home.creditsVi': 'Vietnamese Patch',
+
+	'wt.newRecruits': 'New Recruits',
+
+	'maps.shopInventory': 'Shop Inventory',
+	'maps.houseVisit': 'House / Visit Event',
+	'maps.openDialogue': 'Open Dialogue',
+	'maps.rewardItem': 'Reward Item',
+	'maps.unitSpawns': 'Unit Spawns',
+
+	'anim.classes': 'Classes',
+	'anim.monsters': 'Monsters',
+	'anim.heroes': 'Heroes',
+	'anim.variants': 'Variants / Weapons',
+	'anim.portraitExpr': 'Portrait Expressions',
 
 	'chars.playable': 'Playable Heroes',
 	'chars.npcs': 'Bosses & NPCs',
@@ -92,6 +109,8 @@ const en: Record<string, string> = {
 	'chars.startingItems': 'Starting Inventory',
 
 	'db.weapons': 'Weapons & Items',
+	'db.weaponsMagic': 'Weapons & Magic',
+	'db.itemsConsumables': 'Items & Consumables',
 	'db.classes': 'Classes',
 	'db.skills': 'Skills',
 	'db.terrains': 'Terrains',

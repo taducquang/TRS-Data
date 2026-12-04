@@ -171,6 +171,7 @@ export interface TrsClass {
 export interface TrsItem {
 	id: number;
 	isStub: boolean;
+	itemGroup?: 'weapon' | 'item';
 	name: LocalizedText;
 	description: LocalizedText;
 	type: number;
@@ -323,10 +324,13 @@ export interface ChapterUnitEntry {
 	classId: number;
 	className: LocalizedText | null;
 	level: number;
+	isNewRecruit?: boolean;
+	recruitLevel?: number | null;
 	skills: Array<{ id: number; name: LocalizedText }>;
 	items: Array<{ id: number; name: LocalizedText; uses?: number; drop?: boolean }>;
 	drops: Array<{ id: number; name: LocalizedText }>;
 	note: string;
+	notes?: LocalizedText;
 }
 
 export interface WalkthroughChapter {
@@ -338,6 +342,10 @@ export interface WalkthroughChapter {
 	title: LocalizedText | string;
 	objective: LocalizedText | string;
 	summary?: LocalizedText | string;
+	tactics?: LocalizedText;
+	prose?: LocalizedText;
+	treasures?: unknown[];
+	shops?: unknown[];
 	badges: string[];
 	portraits: string[];
 	recruits?: ChapterUnitEntry[];
@@ -382,6 +390,22 @@ export interface MapRosterSpawn {
 	items: number[];
 }
 
+export interface MapInteractiveSpot {
+	x: number;
+	y: number;
+	terrainId?: number;
+	spotCode?: number;
+	kind?: string;
+	eventType?: number;
+	itemId?: number;
+	eventSceneId?: number;
+	shopId?: number | null;
+	dialogueFileId?: string | null;
+	verifiedSceneId?: number | null;
+	itemName?: LocalizedText | null;
+	[key: string]: unknown;
+}
+
 export interface MapDetail {
 	mapId: string;
 	image: string;
@@ -389,8 +413,9 @@ export interface MapDetail {
 	pixelHeight: number;
 	tilesX: number;
 	tilesY: number;
+	dialogueFileId?: string | null;
 	placementGroups: Array<Record<string, unknown>>;
-	interactiveSpots: Array<Record<string, unknown>>;
+	interactiveSpots: MapInteractiveSpot[];
 	objects: Array<Record<string, unknown>>;
 	turnEvents: Array<Record<string, unknown>>;
 	spotEvents: Array<Record<string, unknown>>;
@@ -437,6 +462,8 @@ export interface DialogueFile {
 
 export interface BattleAnimationManifestItem {
 	id: string;
+	groupId?: string;
+	ownerName?: LocalizedText;
 	frameCount: number;
 	frameWidth: number;
 	frameHeight: number;
@@ -448,6 +475,23 @@ export interface BattleAnimationManifestItem {
 	data: string;
 }
 
+export interface BattleSpriteGroup {
+	id: string;
+	category: 'hero' | 'class' | 'monster';
+	charId?: number | null;
+	classId?: number | null;
+	name: LocalizedText;
+	portraitPath?: string | null;
+	variants: string[];
+}
+
+export interface PortraitAnimEntry {
+	id: string;
+	charId?: number | null;
+	characterName: LocalizedText;
+	portraitPath: string;
+}
+
 export interface UnitSpriteManifestItem {
 	id: string;
 	animations: string[];
@@ -455,10 +499,14 @@ export interface UnitSpriteManifestItem {
 
 export interface AnimationsManifest {
 	battle: BattleAnimationManifestItem[];
+	battleGroups?: BattleSpriteGroup[];
 	units: UnitSpriteManifestItem[];
 	portraits: string[];
+	portraitAnims?: PortraitAnimEntry[];
 	battleBackgrounds: string[];
 }
+
+export type AnimationsData = AnimationsManifest;
 
 export interface UnusedItem {
 	id?: string;

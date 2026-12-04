@@ -131,16 +131,38 @@ def main() -> int:
     bf_files = list((static_dir / "assets/sprites/portraits_bf").glob("BF*.webp"))
     if len(bf_files) < 641:
         errors.append(f"portraits_bf: expected 641 BF*.webp files, got {len(bf_files)}")
-    # Transparency checks on unframed vs framed TIM portraits
-    for bf_name, want_transparent in (("BF001.webp", True), ("BF029.webp", True), ("BF501.webp", False)):
+    # Transparency checks on unframed vs framed TIM portraits + ABGR1555 Lionheart / Item / EF checks
+    for bf_name, want_transparent in (("BF001.webp", True), ("BF029.webp", True), ("BF231.webp", True), ("BF801.webp", True), ("BF501.webp", False)):
         bf_p = static_dir / "assets/sprites/portraits_bf" / bf_name
         if bf_p.exists():
             with Image.open(bf_p) as im_bf:
-                alpha0 = im_bf.convert("RGBA").getpixel((0, 0))[3]
+                im_rgba = im_bf.convert("RGBA")
+                alpha0 = im_rgba.getpixel((0, 0))[3]
                 if want_transparent and alpha0 != 0:
                     errors.append(f"portraits_bf/{bf_name}: expected corner alpha=0 (transparent), got {alpha0}")
                 if not want_transparent and alpha0 != 255:
                     errors.append(f"portraits_bf/{bf_name}: expected corner alpha=255 (opaque), got {alpha0}")
+                if bf_name == "BF231.webp":
+                    # Side hair locks in 64x64 Lionheart portrait must be 100% opaque (no alpha=0 holes from clut[0]!=0)
+                    w_b, h_b = im_rgba.size
+                    hair_crop = im_rgba.crop((int(w_b * 0.16), int(h_b * 0.55), int(w_b * 0.32), int(h_b * 0.75)))
+                    hair_px = list(hair_crop.get_flattened_data())
+                    opaque_hair = sum(1 for px in hair_px if px[3] == 255)
+                    if opaque_hair < len(hair_px) * 0.9:
+                        errors.append(f"portraits_bf/BF231.webp: Lionheart hair region has white/transparent holes ({opaque_hair}/{len(hair_px)} opaque)")
+    for ef_check in ("EF001/portrait.webp", "EF002/portrait.webp"):
+        ef_p = static_dir / "assets/sprites/portraits" / ef_check
+        if ef_p.exists():
+            with Image.open(ef_p) as im_ef:
+                alpha_ef = im_ef.convert("RGBA").getpixel((0, 0))[3]
+                if alpha_ef != 0:
+                    errors.append(f"portraits/{ef_check}: expected corner alpha=0 (transparent), got {alpha_ef}")
+
+    # Alternate outfit checks (#33 San -> BF058, #152 Russ -> BF100, #21 Mel -> BF006, #49 Tia -> BF417)
+    for alt_cid, alt_bf in ((33, "BF058"), (152, "BF100"), (21, "BF006"), (49, "BF417")):
+        ch_a = char_by_id.get(alt_cid, {})
+        if alt_bf not in [p.get("id") for p in ch_a.get("portraits") or []]:
+            errors.append(f"characters.json: char#{alt_cid} missing alternate portrait {alt_bf}")
 
     # 2. Classes
     classes = json.loads((data_dir / "classes.json").read_text("utf-8"))
@@ -152,21 +174,22 @@ def main() -> int:
     cls_with_card = sum(1 for cl in classes if cl.get("classPortraitPath"))
     if cls_with_card < 105:
         errors.append(f"classes.json: expected >=105 valid (non-placeholder) classPortraitPath entries, got {cls_with_card}")
-    xbox_p = static_dir / "assets/sprites/portraits_bf/BF533.webp"
-    xbox_md5 = None
-    if xbox_p.exists():
-        import hashlib
-        with Image.open(xbox_p) as im_xb:
-            xbox_md5 = hashlib.md5(im_xb.convert("RGBA").tobytes()).hexdigest()
+    xbox_md5s: set[str] = set()
+    import hashlib
+    for xb_name in ("BF533.webp", "BF505.webp"):
+        xb_p = static_dir / "assets/sprites/portraits_bf" / xb_name
+        if xb_p.exists():
+            with Image.open(xb_p) as im_xb:
+                xbox_md5s.add(hashlib.md5(im_xb.convert("RGBA").tobytes()).hexdigest())
     for cl in classes:
         assert_trilingual_field(cl.get("name"), f"class#{cl.get('id')}.name", errors)
         if cl.get("classBaseHp") is None or cl.get("maxHpCap") != 60 or cl.get("luckCap") != 30 or cl.get("movCap") != 12:
             errors.append(f"classes.json: class#{cl.get('id')} missing classBaseHp or caps (60/30/12)")
             break
         cp = cl.get("classPortraitPath")
-        if cp and xbox_md5:
+        if cp and xbox_md5s:
             with Image.open(static_dir / cp) as im_c:
-                if hashlib.md5(im_c.convert("RGBA").tobytes()).hexdigest() == xbox_md5:
+                if hashlib.md5(im_c.convert("RGBA").tobytes()).hexdigest() in xbox_md5s:
                     errors.append(f"classes.json: class#{cl.get('id')} references X-box placeholder {cp}")
                     break
 
@@ -178,6 +201,15 @@ def main() -> int:
     items_with_art = sum(1 for it in active_items if it.get("artworkPath"))
     if items_with_art < 170:
         errors.append(f"items.json: expected >=170 active items with artworkPath, got {items_with_art}")
+    weapon_grp_cnt = sum(1 for it in items if it.get("itemGroup") == "weapon")
+    item_grp_cnt = sum(1 for it in items if it.get("itemGroup") == "item")
+    if weapon_grp_cnt != 128 or item_grp_cnt != 104:
+        errors.append(f"items.json: expected 128 weapon + 104 item itemGroup split, got {weapon_grp_cnt} / {item_grp_cnt}")
+    item_by_id_chk = {it["id"]: it for it in items}
+    for chk_id, exp_art in ((1, "assets/sprites/portraits_bf/BF801.webp"), (129, "assets/sprites/portraits_bf/BF925.webp"), (133, "assets/sprites/portraits_bf/BF929.webp"), (188, "assets/sprites/portraits_bf/BF971.webp"), (202, "assets/sprites/portraits_bf/BF974.webp"), (204, "assets/sprites/portraits_bf/BF976.webp"), (47, None), (175, None)):
+        got_art = item_by_id_chk.get(chk_id, {}).get("artworkPath")
+        if got_art != exp_art:
+            errors.append(f"items.json: item#{chk_id} expected artworkPath={exp_art!r}, got {got_art!r}")
     for it in active_items:
         assert_trilingual_field(it.get("name"), f"item#{it.get('id')}.name", errors)
         assert_trilingual_field(it.get("description"), f"item#{it.get('id')}.description", errors)
@@ -253,19 +285,40 @@ def main() -> int:
         errors.append(f"walkthrough.json: expected 46 chapters, got {len(chapters)}")
     if len(wt.get("roster", [])) != 62:
         errors.append(f"walkthrough.json: expected 62 roster entries, got {len(wt.get('roster', []))}")
-    jargon_pat = re.compile(r"sk=\[|team=|OP_2D|MasterCatalog\.cs|dropFlag=|blk-rom")
+    jargon_pat = re.compile(r"sk=\[|team=|OP_2D|MasterCatalog\.cs|dropFlag=|blk-rom|terrainId=|eventSceneId=|Skills:\s*\[\]|\(\(\d+\s+uses\)\)|Baal\s*\(Baal\)|event\s*&amp;\)")
+    stale_en_pat = re.compile(r"\bWellt\b|\bKodda\b|\bRoose\b|\(Codha\)")
     for ch in chapters:
         cid = ch.get("id", "?")
         assert_trilingual_field(ch.get("title"), f"walkthrough.{cid}.title", errors)
         assert_trilingual_field(ch.get("objective"), f"walkthrough.{cid}.objective", errors)
         assert_trilingual_field(ch.get("summary"), f"walkthrough.{cid}.summary", errors)
+        assert_trilingual_field(ch.get("tactics"), f"walkthrough.{cid}.tactics", errors)
+        assert_trilingual_field(ch.get("prose"), f"walkthrough.{cid}.prose", errors)
+        prose_obj = ch.get("prose") or {}
+        if prose_obj.get("ja") == prose_obj.get("en") or prose_obj.get("vi") == prose_obj.get("en"):
+            errors.append(f"walkthrough.{cid}: prose ja/vi identical to en")
         ph = ch.get("proseHtml") or ""
         if not ph.strip():
             errors.append(f"walkthrough.{cid}: empty proseHtml")
         if jargon_pat.search(ph):
             errors.append(f"walkthrough.{cid}: raw developer jargon found in proseHtml")
+        if stale_en_pat.search(ph):
+            errors.append(f"walkthrough.{cid}: stale EN naming (Wellt/Kodda/Roose) in proseHtml")
+        for r_idx, rec in enumerate(ch.get("recruits") or []):
+            if not rec.get("isNewRecruit") or rec.get("recruitLevel") is None:
+                errors.append(f"walkthrough.{cid}.recruits[{r_idx}]: missing isNewRecruit/recruitLevel")
+                break
+            assert_trilingual_field(rec.get("notes"), f"walkthrough.{cid}.recruits[{r_idx}].notes", errors)
+        for b_idx, bss in enumerate(ch.get("bosses") or []):
+            assert_trilingual_field(bss.get("notes"), f"walkthrough.{cid}.bosses[{b_idx}].notes", errors)
+    wt_by_cid = {c.get("id"): c for c in chapters}
+    for empty_rec_cid in ("map-3-bm03-the-encounter", "map-14-holmes-the-hero-town-of-oaks", "map-33-sacred-sword-salia", "map-38-fading-life", "map-39-within-the-darkness"):
+        if wt_by_cid.get(empty_rec_cid, {}).get("recruits"):
+            errors.append(f"walkthrough.{empty_rec_cid}: expected recruits == [], got {[r.get('charId') for r in wt_by_cid[empty_rec_cid]['recruits']]}")
     for idx_s, sl in enumerate(wt.get("endingSlides", [])):
         assert_trilingual_field(sl.get("caption"), f"walkthrough.endingSlides[{idx_s}].caption", errors)
+        if "Ending Slide #" in (sl.get("caption") or {}).get("en", ""):
+            errors.append(f"walkthrough.endingSlides[{idx_s}]: generic placeholder caption")
 
     # 7. Dialogues >90% alignment (file-level & record-level for EN and VI)
     dlg_idx = json.loads((data_dir / "dialogues/index.json").read_text("utf-8"))
@@ -286,6 +339,11 @@ def main() -> int:
                 ja_box_leaks += 1
             if "[G:" in prev_s:
                 ja_g_leaks += 1
+    # Verify natural numeric sort in dialogues/index.json (MB2 precedes MB10, MB9 precedes MB10)
+    mb_files = [d["file"].upper() for d in dlg_idx if d.get("category") == "MB1"]
+    if "MB2.MES" in mb_files and "MB10.MES" in mb_files and mb_files.index("MB2.MES") > mb_files.index("MB10.MES"):
+        errors.append("dialogues/index.json: MB2.MES does not precede MB10.MES (natural sort broken)")
+    # Verify canonical EN names across dialogues & data (zero Wellt/Kodda/Roose)
     for item in dlg_idx:
         assert_trilingual_field(item.get("title"), f"dialogues.{item.get('id')}.title", errors)
         fpath = data_dir / "dialogues/files" / f"{item['id']}.json"
@@ -294,6 +352,10 @@ def main() -> int:
             continue
         fjson = json.loads(fpath.read_text("utf-8"))
         for ent in fjson.get("entries", []):
+            en_s_chk = (ent.get("text") or {}).get("en") or ""
+            if stale_en_pat.search(en_s_chk):
+                errors.append(f"dialogues: stale EN spelling in {item['id']} record {ent.get('recordId')}")
+                break
             ja_s = (ent.get("text") or {}).get("ja") or ""
             if "□" in ja_s:
                 ja_box_leaks += ja_s.count("□")
@@ -346,34 +408,79 @@ def main() -> int:
         if etype not in VALID_REL_TYPES:
             errors.append(f"relationships.json: edge[{idx_e}] invalid type {etype!r}")
 
-    # 9. Animations (all battle >= 90 frames)
+    # 9. Animations (all battle >= 90 frames, battleGroups cover 100%, mapped portraitAnims)
     anims = json.loads((data_dir / "animations.json").read_text("utf-8"))
     battle = anims.get("battle", [])
+    battle_groups = anims.get("battleGroups", [])
+    portrait_anims = anims.get("portraitAnims", [])
     if not battle:
         errors.append("animations.json: empty battle list")
     bad_battle = [b["id"] for b in battle if b.get("frameCount", 0) < 90]
     if bad_battle:
         errors.append(f"animations.json: battle entries with frameCount < 90: {bad_battle[:10]}")
+    if not battle_groups:
+        errors.append("animations.json: missing battleGroups")
+    grouped_vars = {v for g in battle_groups for v in g.get("variants") or []}
+    if grouped_vars != {b["id"] for b in battle}:
+        errors.append(f"animations.json: battleGroups variants ({len(grouped_vars)}) != battle ({len(battle)})")
+    if len(portrait_anims) != len(anims.get("portraits", [])) or not portrait_anims:
+        errors.append(f"animations.json: portraitAnims ({len(portrait_anims)}) mismatch portraits ({len(anims.get('portraits', []))})")
+    pa_by_id = {pa["id"]: pa for pa in portrait_anims}
+    raw_ef_names = [pa["id"] for pa in portrait_anims if re.match(r"^EF\d+$", (pa.get("characterName") or {}).get("en", ""))]
+    if raw_ef_names:
+        errors.append(f"animations.json: portraitAnims with bare EFxxx fallback names: {raw_ef_names[:10]}")
+    for exp_eid, exp_cname in (("EF006", "Mel"), ("EF058", "San"), ("EF417", "Tia"), ("EF499", "Runan"), ("EF513", "Holmes")):
+        got_cname = (pa_by_id.get(exp_eid, {}).get("characterName") or {}).get("en")
+        if got_cname != exp_cname:
+            errors.append(f"animations.json: {exp_eid} expected characterName={exp_cname!r}, got {got_cname!r}")
+    for grp in battle_groups:
+        gp = grp.get("portraitPath")
+        if gp and xbox_md5s:
+            with Image.open(static_dir / gp) as im_g:
+                if hashlib.md5(im_g.convert("RGBA").tobytes()).hexdigest() in xbox_md5s:
+                    errors.append(f"animations.json: battleGroup {grp.get('id')} references X-box placeholder {gp}")
+                    break
 
-    # 10. Maps index & payloads
+    # 10. Maps index, per-map UDATA rosters & shop/dialogue/item spot links
     maps_idx = json.loads((data_dir / "maps/index.json").read_text("utf-8"))
     if len(maps_idx) < 40:
         errors.append(f"maps/index.json: expected >=40 maps, got {len(maps_idx)}")
+    maps_with_rosters = 0
     for m in maps_idx:
-        if not (data_dir / "maps" / f"{m['mapId']}.json").exists():
+        mp_f = data_dir / "maps" / f"{m['mapId']}.json"
+        if not mp_f.exists():
             errors.append(f"maps: missing {m['mapId']}.json")
+            continue
+        if (m.get("rosterCount") or 0) > 0:
+            maps_with_rosters += 1
+    if maps_with_rosters < 45:
+        errors.append(f"maps: expected >=45 maps with UDATA rosters, got {maps_with_rosters}")
+    bm01 = json.loads((data_dir / "maps/BM01.json").read_text("utf-8"))
+    if not (5 <= len(bm01.get("rosters", [])) <= 25):
+        errors.append(f"maps/BM01.json: expected 5..25 rosters (UDATA01+UDATAE01), got {len(bm01.get('rosters', []))}")
+    bm01_shops = [sp.get("shopId") for sp in bm01.get("interactiveSpots", []) if sp.get("kind") == "WeaponShop"]
+    if not bm01_shops or bm01_shops[0] is None:
+        errors.append(f"maps/BM01.json: WeaponShop spot missing shopId ({bm01_shops})")
+    bm04 = json.loads((data_dir / "maps/BM04.json").read_text("utf-8"))
+    bm04_houses = [sp for sp in bm04.get("interactiveSpots", []) if sp.get("x") == 2 and sp.get("y") == 2]
+    if not bm04_houses or bm04_houses[0].get("dialogueFileId") != "MB1_MB4":
+        errors.append(f"maps/BM04.json: (2,2) House missing dialogueFileId=MB1_MB4 ({bm04_houses})")
 
-    # 10b. Unused.json truthfulness (0 Standard/System/Special/Duplicate, and 0 active portraits BF501..652/BF801..976/BF214/BF499)
+    # 10b. Unused.json truthfulness (0 Standard/System/Special/Duplicate, and 0 active portraits BF501..652/BF801..976/BF214/BF499/alts/NPCs)
     unused_json = json.loads((data_dir / "unused.json").read_text("utf-8"))
     unused_items = unused_json.get("items", [])
     bad_unused = [x.get("status") for x in unused_items if x.get("status") not in ("Suspect", "Stub")]
     if bad_unused:
         errors.append(f"unused.json: found {len(bad_unused)} non-(Suspect|Stub) items")
-    forbidden_unused_portraits = set(range(501, 653)) | set(range(801, 977)) | {214, 499}
+    forbidden_unused_portraits = (
+        set(range(501, 653))
+        | set(range(801, 977))
+        | {214, 499, 6, 8, 28, 48, 56, 58, 100, 170, 331, 414, 417, 425, 426, 432, 498}
+    )
     leaked_active_bf: list[str] = []
     for x in unused_items:
         if x.get("category") == "Portraits":
-            m_bf = re.search(r"BF(\d+)", str(x.get("name") or x.get("id") or ""))
+            m_bf = re.search(r"(?:BF|EF)(\d+)", str(x.get("name") or x.get("id") or ""))
             if m_bf and int(m_bf.group(1)) in forbidden_unused_portraits:
                 leaked_active_bf.append(str(x.get("name")))
     if leaked_active_bf:

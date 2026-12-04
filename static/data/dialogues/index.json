@@ -67,21 +67,133 @@
     "entryCount": 9,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Eugen, do you believe that the Kingdom\nof Wellt will be sympathetic to our cause?\n\nIt's hard to say, milord.\nThe last ti"
+    "preview": "Eugen, do you believe that the Kingdom\nof Welt will be sympathetic to our cause?\n\nIt's hard to say, milord.\nThe last tim"
   },
   {
     "id": "MB1_MB1",
     "file": "MB1.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 1 (MB1) — Plum",
-      "ja": "ストーリー会話 1 (MB1) — プラム",
-      "vi": "Hội thoại Cốt truyện 1 (MB1) — PLUM"
+      "en": "Story Event 1 (MB1) — Welt Townsman, Naval Instructor, Welt Woman",
+      "ja": "ストーリー会話 1 (MB1) — ウェルトの市民・海軍教官・ウェルトの女性",
+      "vi": "Hội thoại Cốt truyện 1 (MB1) — Dân thành Welt, Giáo quan hải quân, Phụ nữ Welt"
     },
     "entryCount": 15,
     "hasEn": true,
     "hasVi": true,
     "preview": "Oh!\nSo you're one of those heroes\nof Granada, are you?\n\nI'd been wondering what kind\nof fearsome men had managed\nto hold"
+  },
+  {
+    "id": "MB1_MB2",
+    "file": "MB2.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Story Event 2 (MB2) — Welt Elder, Verje Cleric, Julia",
+      "ja": "ストーリー会話 2 (MB2) — ウェルトの老人・ヴェルジェのシスター・ジュリア",
+      "vi": "Hội thoại Cốt truyện 2 (MB2) — Trưởng bối Welt, Nữ tu Verje, JULIA"
+    },
+    "entryCount": 7,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Bandits have recently moved\ninto the old fort to the west.\n\nThey wouldn't be able to\ndo much harm if they didn't\nhave th"
+  },
+  {
+    "id": "MB1_MB3",
+    "file": "MB3.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Story Event 3 (MB3) — Welt Woman, Welt Townsman, Welt Villager",
+      "ja": "ストーリー会話 3 (MB3) — ウェルトの女性・ウェルトの市民・ウェルトの町人",
+      "vi": "Hội thoại Cốt truyện 3 (MB3) — Phụ nữ Welt, Dân thành Welt, Người dân Welt"
+    },
+    "entryCount": 10,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "I heard that Count Marlon of\nVerje has begun dispatching\nhis troops.\n\nBut not as the Verje Army--\nthe Welt Liberation Ar"
+  },
+  {
+    "id": "MB1_MB4",
+    "file": "MB4.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Story Event 4 (MB4) — Eugen, Runan, Marlon",
+      "ja": "ストーリー会話 4 (MB4) — オイゲン・リュナン・マーロン",
+      "vi": "Hội thoại Cốt truyện 4 (MB4) — Oigen, RUNAN, MARLON"
+    },
+    "entryCount": 11,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Lord Runan, it appears we have \nadditional company.\n\nRuffians on horses...\nMarauding bandits, no doubt.\n\nThey appear to "
+  },
+  {
+    "id": "MB1_MB5",
+    "file": "MB5.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Story Event 5 (MB5) — Town Girl, Runan, Maruj",
+      "ja": "ストーリー会話 5 (MB5) — 町の娘・リュナン・マルジュ",
+      "vi": "Hội thoại Cốt truyện 5 (MB5) — Cô gái, RUNAN, MARUJU"
+    },
+    "entryCount": 12,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "T-This feeling...\n\nNo... Master Eisenbach!\n\nEnteh? What's wrong?\n\n...Wait!\nDon't rush off on your own!"
+  },
+  {
+    "id": "MB1_MB6",
+    "file": "MB6.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Story Event 6 (MB6) — Mel, Sasha, Norton",
+      "ja": "ストーリー会話 6 (MB6) — メル・サーシャ・ノートン",
+      "vi": "Hội thoại Cốt truyện 6 (MB6) — MEL, SASHA, NORTON"
+    },
+    "entryCount": 10,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Princess Sasha, I've been looking for you.\nPlease take this.\n\nThis is my mother's pegasus flute!\n\nBut where did you get "
+  },
+  {
+    "id": "MB1_MB7",
+    "file": "MB7.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Story Event 7 (MB7) — Roger, Codha, Berom",
+      "ja": "ストーリー会話 7 (MB7) — ロジャー・コッダ・ベロム",
+      "vi": "Hội thoại Cốt truyện 7 (MB7) — ROGER, CODDA, BEROM"
+    },
+    "entryCount": 7,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "The battle has begun...\nTroops! After me!\nDon't let the enemy approach the palace!\n\nMel...\nPlease be safe..."
+  },
+  {
+    "id": "MB1_MB8",
+    "file": "MB8.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Story Event 8 (MB8) — Runan, Holmes, Katri",
+      "ja": "ストーリー会話 8 (MB8) — リュナン・ホームズ・カトリ",
+      "vi": "Hội thoại Cốt truyện 8 (MB8) — RUNAN, HOLMES, KATORI"
+    },
+    "entryCount": 10,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Holmes!\n\nHey there, Runan.\nYou sure picked the perfect time to\ncome and visit.\n\nWhat's going on, Holmes?\nThat red dragon"
+  },
+  {
+    "id": "MB1_MB9",
+    "file": "MB9.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Story Event 9 (MB9) — Runan, Welt Elder, Eugen",
+      "ja": "ストーリー会話 9 (MB9) — リュナン・ウェルトの老人・オイゲン",
+      "vi": "Hội thoại Cốt truyện 9 (MB9) — RUNAN, Trưởng bối Welt, Oigen"
+    },
+    "entryCount": 11,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Sir Mayor, is there really no way we may\nrefurnish our supplies in your city?\n\nAs I have said multiple times, the Empire"
   },
   {
     "id": "MB1_MB10",
@@ -98,146 +210,6 @@
     "preview": "Welcome home, Sis!\nYou haven't been home for a while,\nso I was worried something had happened.\nWhere've you been?\n\nUm..."
   },
   {
-    "id": "MB1_MB100",
-    "file": "MB100.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 100 (MB100) — Samson, Alicia, Yazam",
-      "ja": "拠点・ダンジョン会話 100 (MB100) — サムソン・エリシャ・ヤーザム",
-      "vi": "Hội thoại Đảo & Địa điểm 100 (MB100) — SAMSON, ELICIA, YAZAM"
-    },
-    "entryCount": 8,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Hey, aren't we going the wrong way?\nThis is just the corridor to the cell.\n\nThe cell is where we're goin', idiot!\nBoss s"
-  },
-  {
-    "id": "MB1_MB101",
-    "file": "MB101.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 101 (MB101) — Holmes, Katri, Shigen",
-      "ja": "拠点・ダンジョン会話 101 (MB101) — ホームズ・カトリ・シゲン",
-      "vi": "Hội thoại Đảo & Địa điểm 101 (MB101) — HOLMES, KATORI, SHIGEN"
-    },
-    "entryCount": 3,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Ugh, what a terrible smell!\nMy nose is killing me!\n\nIt's so awful...\nIs this really where the mogall queen is?\n\nYeah, th"
-  },
-  {
-    "id": "MB1_MB102",
-    "file": "MB102.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 102 (MB102) — Attrom, Maerchen, Renee",
-      "ja": "拠点・ダンジョン会話 102 (MB102) — アトロム・メルヘン・レネ",
-      "vi": "Hội thoại Đảo & Địa điểm 102 (MB102) — ATROM, MELHEN, LENE"
-    },
-    "entryCount": 6,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Release my sister, Maerchen!\nI know you're the ones who took her!\n\nYour sister?\nOh, you must mean that girl.\n\nHey, Renee"
-  },
-  {
-    "id": "MB1_MB103",
-    "file": "MB103.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 103 (MB103) — Mayor of Ocus, Holmes",
-      "ja": "拠点・ダンジョン会話 103 (MB103) — オークス市長・ホームズ",
-      "vi": "Hội thoại Đảo & Địa điểm 103 (MB103) — Thị trưởng Orcus, HOLMES"
-    },
-    "entryCount": 10,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "This is the renowned treasury of Ocus!\nWell, not exactly renowned, but we're\nrather proud of it nonetheless.\nYou may tak"
-  },
-  {
-    "id": "MB1_MB104",
-    "file": "MB104.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 104 (MB104) — Holmes, Tia, Runan",
-      "ja": "拠点・ダンジョン会話 104 (MB104) — ホームズ・ティーエ・リュナン",
-      "vi": "Hội thoại Đảo & Địa điểm 104 (MB104) — HOLMES, TIA, RUNAN"
-    },
-    "entryCount": 7,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "GRRAAAHHHH...\nI KNOW THIS POWER...\nCARLUON...!\nEVEN IN DEATH, YOU RESIST ME?!\n\nNO...\nTHIS TIME, IT'S DIFFERENT...\n\nTHIS "
-  },
-  {
-    "id": "MB1_MB105",
-    "file": "MB105.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 105 (MB105) — Runan, Kreiss, Arkis",
-      "ja": "拠点・ダンジョン会話 105 (MB105) — リュナン・クライス・アーキス",
-      "vi": "Hội thoại Đảo & Địa điểm 105 (MB105) — RUNAN, CLAISS, ARKIS"
-    },
-    "entryCount": 5,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Our first course of action should be\nto get a grasp of what exactly the\nsituation is here in Wellt.\n\nI want all troops t"
-  },
-  {
-    "id": "MB1_MB106",
-    "file": "MB106.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 106 (MB106) — Maerchen, Renee, Krishna",
-      "ja": "拠点・ダンジョン会話 106 (MB106) — メルヘン・レネ・クリシーヌ",
-      "vi": "Hội thoại Đảo & Địa điểm 106 (MB106) — MELHEN, LENE, CRISEENU"
-    },
-    "entryCount": 7,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "You... You idiots!\nAfter her!\nDon't let her escape!"
-  },
-  {
-    "id": "MB1_MB107",
-    "file": "MB107.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 107 (MB107) — Sierra, Zachariah, Roger",
-      "ja": "拠点・ダンジョン会話 107 (MB107) — シエラ・ザカリア・ロジャー",
-      "vi": "Hội thoại Đảo & Địa điểm 107 (MB107) — SHERRA, ZACARIA, ROGER"
-    },
-    "entryCount": 9,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Thank goodness...\nIt's finally over..."
-  },
-  {
-    "id": "MB1_MB108",
-    "file": "MB108.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Arena & Basic Combat Training",
-      "ja": "訓練場 — 基本戦闘指南",
-      "vi": "Thao trường — Huấn luyện Cơ bản"
-    },
-    "entryCount": 8,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "These are training grounds for those\nwho want to learn to fight in open fields.\n\nI'm happy you came, but you look like\ny"
-  },
-  {
-    "id": "MB1_MB109",
-    "file": "MB109.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 109 (MB109) — Richard, Alfred, Holmes",
-      "ja": "拠点・ダンジョン会話 109 (MB109) — リチャード・アフリード・ホームズ",
-      "vi": "Hội thoại Đảo & Địa điểm 109 (MB109) — RICHARD, AFREED, HOLMES"
-    },
-    "entryCount": 15,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Is this all the legions of Gerxel can do?\nHow in the world did anyone ever get\nconquered by these imbeciles?"
-  },
-  {
     "id": "MB1_MB11",
     "file": "MB11.MES",
     "category": "MB1",
@@ -250,146 +222,6 @@
     "hasEn": true,
     "hasVi": true,
     "preview": "Don't get separated from us, Lady Sasha.\nI wouldn't want a stray arrow to hit you.\n\nI wish I could ride a pegasus like y"
-  },
-  {
-    "id": "MB1_MB110",
-    "file": "MB110.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 110 (MB110) — Katri, Queen of Salia, Guenchaos",
-      "ja": "拠点・ダンジョン会話 110 (MB110) — カトリ・サリア王妃・グエンカオス",
-      "vi": "Hội thoại Đảo & Địa điểm 110 (MB110) — KATORI, Vương phi Saria, GUEN CHAOS"
-    },
-    "entryCount": 9,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Mother? Are you out here?"
-  },
-  {
-    "id": "MB1_MB111",
-    "file": "MB111.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 111 (MB111) — Holmes, Katri, Armory Keeper",
-      "ja": "拠点・ダンジョン会話 111 (MB111) — ホームズ・カトリ・武器屋",
-      "vi": "Hội thoại Đảo & Địa điểm 111 (MB111) — HOLMES, KATORI, Chủ tiệm vũ khí"
-    },
-    "entryCount": 22,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Monsters, huh?\nWhat a pain in the neck...\nAll right, everyone! Protect the fort!"
-  },
-  {
-    "id": "MB1_MB112",
-    "file": "MB112.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 112 (MB112) — Katri, Holmes",
-      "ja": "拠点・ダンジョン会話 112 (MB112) — カトリ・ホームズ",
-      "vi": "Hội thoại Đảo & Địa điểm 112 (MB112) — KATORI, HOLMES"
-    },
-    "entryCount": 10,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Holmes...\n\nIt's all right, don't worry.\nJust don't leave my side, got it?"
-  },
-  {
-    "id": "MB1_MB113",
-    "file": "MB113.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 113 (MB113) — Holmes, Katri, Guenchaos",
-      "ja": "拠点・ダンジョン会話 113 (MB113) — ホームズ・カトリ・グエンカオス",
-      "vi": "Hội thoại Đảo & Địa điểm 113 (MB113) — HOLMES, KATORI, GUEN CHAOS"
-    },
-    "entryCount": 7,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Damn...\nToday is not our lucky day.\n\nHolmes, what is that...?\n\nThat is the Guardian Dragon of Earth\nand the former defen"
-  },
-  {
-    "id": "MB1_MB114",
-    "file": "MB114.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 114 (MB114) — Richard, Temujin, Alfred",
-      "ja": "拠点・ダンジョン会話 114 (MB114) — リチャード・テムジン・アフリード",
-      "vi": "Hội thoại Đảo & Địa điểm 114 (MB114) — RICHARD, TEMJIN, AFREED"
-    },
-    "entryCount": 10,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Kuh...\nI'm going to have to\nwithdraw for the time being."
-  },
-  {
-    "id": "MB1_MB115",
-    "file": "MB115.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 115 (MB115) — Holmes, Katri, Maerchen",
-      "ja": "拠点・ダンジョン会話 115 (MB115) — ホームズ・カトリ・メルヘン",
-      "vi": "Hội thoại Đảo & Địa điểm 115 (MB115) — HOLMES, KATORI, MELHEN"
-    },
-    "entryCount": 10,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Listen up, everyone!\nWe're going for a pincer attack here,\nso we're splitting into two groups:\none for the fore end, and"
-  },
-  {
-    "id": "MB1_MB116",
-    "file": "MB116.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 116 (MB116) — Lyria, Raquel, Attrom",
-      "ja": "拠点・ダンジョン会話 116 (MB116) — リーリエ・ラケル・アトロム",
-      "vi": "Hội thoại Đảo & Địa điểm 116 (MB116) — RIRIE, LAQUEL, ATROM"
-    },
-    "entryCount": 10,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "This region used to be a part of the\nKingdom of Salia.\nNominally, it still is, but the kingdom's\nauthority in its furthe"
-  },
-  {
-    "id": "MB1_MB117",
-    "file": "MB117.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Tavern Coin-Toss Gamble",
-      "ja": "酒場 — コイントス賭博",
-      "vi": "Quán rượu — Đánh cược Tung xu"
-    },
-    "entryCount": 12,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Hey, you! Yes, I mean you!\nLet's have a little bet.\nWe'll flip a coin, and you\nguess heads or tails.\nWinner has to pay t"
-  },
-  {
-    "id": "MB1_MB118",
-    "file": "MB118.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Plains Mastery Dojo (7000G)",
-      "ja": "平原の道場（7000G）",
-      "vi": "Võ đường Thảo nguyên (7000G)"
-    },
-    "entryCount": 10,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "This is a grasslands training ground.\nFor 7000G, I will teach you how to fight\neffectively in grasslands."
-  },
-  {
-    "id": "MB1_MB119",
-    "file": "MB119.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Marine Mastery Dojo (7000G)",
-      "ja": "水兵の道場（7000G）",
-      "vi": "Võ đường Hải chiến (7000G)"
-    },
-    "entryCount": 9,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "This is a training center for marines.\nWe charge 7000G.\nPay it, and I'll teach you how to fight at sea."
   },
   {
     "id": "MB1_MB12",
@@ -406,153 +238,13 @@
     "preview": "Theo!!\n\nHow dare you...!\nI'll never forgive you!"
   },
   {
-    "id": "MB1_MB120",
-    "file": "MB120.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Gladiator Mastery Dojo (7000G)",
-      "ja": "剣闘士の道場（7000G）",
-      "vi": "Võ đường Đấu sĩ (7000G)"
-    },
-    "entryCount": 15,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "These are gladiator training grounds.\nFor a small fee of 7000 gold,\nI'll teach you the tricks of the trade."
-  },
-  {
-    "id": "MB1_MB121",
-    "file": "MB121.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 121 (MB121) — Zachariah, Holmes, Katri",
-      "ja": "拠点・ダンジョン会話 121 (MB121) — ザカリア・ホームズ・カトリ",
-      "vi": "Hội thoại Đảo & Địa điểm 121 (MB121) — ZACARIA, HOLMES, KATORI"
-    },
-    "entryCount": 13,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "General Zachariah, an unrecognized group\nof soldiers is approaching the city.\n\nI see.\nHave we determined their intention"
-  },
-  {
-    "id": "MB1_MB122",
-    "file": "MB122.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 122 (MB122) — Ahab, Holmes, Katri",
-      "ja": "拠点・ダンジョン会話 122 (MB122) — アハブ・ホームズ・カトリ",
-      "vi": "Hội thoại Đảo & Địa điểm 122 (MB122) — AHABU, HOLMES, KATORI"
-    },
-    "entryCount": 14,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Zachariah... has fallen?!\nThat blasted old man..."
-  },
-  {
-    "id": "MB1_MB123",
-    "file": "MB123.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 123 (MB123) — Shigen, Holmes, Bismarck",
-      "ja": "拠点・ダンジョン会話 123 (MB123) — シゲン・ホームズ・ビスマルク",
-      "vi": "Hội thoại Đảo & Địa điểm 123 (MB123) — SHIGEN, HOLMES, BISMARK"
-    },
-    "entryCount": 9,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Holmes, we've engaged the Imperial ship.\n\nI see that, you idiot.\nPrepare to board the enemy vessel!\n\nLet's show them the"
-  },
-  {
-    "id": "MB1_MB124",
-    "file": "MB124.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Tower of Morse — Approach & Guardians",
-      "ja": "モースの塔 — 入口・ガーディアン",
-      "vi": "Tháp Morse — Tiếp cận & Hộ vệ"
-    },
-    "entryCount": 9,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "What's the matter, Shigen?\nYou look worried.\n\nIt's the Guardians...\nThey've broken out of the tower!\n\nWhat kind of Guard"
-  },
-  {
-    "id": "MB1_MB125",
-    "file": "MB125.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Tower of Morse — Upper Floors",
-      "ja": "モースの塔 — 上層階イベント",
-      "vi": "Tháp Morse — Các tầng trên"
-    },
-    "entryCount": 7,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "So this is the Tower of Morse, huh?\n\nPretty impressive, isn't it?\nThis is the first time I've ever\nbeen inside, myself.\n"
-  },
-  {
-    "id": "MB1_MB126",
-    "file": "MB126.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Tower of Morse — Floor Cleared",
-      "ja": "モースの塔 — 階層制覇",
-      "vi": "Tháp Morse — Vượt tầng"
-    },
-    "entryCount": 10,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "That takes care of this floor.\nLet's keep going up!"
-  },
-  {
-    "id": "MB1_MB127",
-    "file": "MB127.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 127 (MB127) — Xyon, Renee, Attrom",
-      "ja": "拠点・ダンジョン会話 127 (MB127) — シオン・レネ・アトロム",
-      "vi": "Hội thoại Đảo & Địa điểm 127 (MB127) — SION, LENE, ATROM"
-    },
-    "entryCount": 10,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Resfinne, the pirates are landing.\nYou must leave at once.\n\nI can't do that.\nI want to stay at your side, Sir Xyon.\n\nDon"
-  },
-  {
-    "id": "MB1_MB128",
-    "file": "MB128.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 128 (MB128) — Holmes, Shigen, Claris",
-      "ja": "拠点・ダンジョン会話 128 (MB128) — ホームズ・シゲン・クラリス",
-      "vi": "Hội thoại Đảo & Địa điểm 128 (MB128) — HOLMES, SHIGEN, CLARIS"
-    },
-    "entryCount": 10,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "All right, now that the bridge is back,\nwe can go on to the Fire Shrine!\n\nAfter we take care of these\ngargoyles, of cour"
-  },
-  {
-    "id": "MB1_MB129",
-    "file": "MB129.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Master Martial Dojo",
-      "ja": "秘伝の道場",
-      "vi": "Võ đường Bí truyền"
-    },
-    "entryCount": 30,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "This is my dojo, a place for those who seek\ntrue mastery of the art of war.\nFor years, I have searched for students\ncapa"
-  },
-  {
     "id": "MB1_MB13",
     "file": "MB13.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 13 (MB13) — Sasha, Dagon, Frau",
-      "ja": "ストーリー会話 13 (MB13) — サーシャ・ダゴン・フラウ",
-      "vi": "Hội thoại Cốt truyện 13 (MB13) — SASHA, DAGON, FRAU"
+      "en": "Story Event 13 (MB13) — Imperial Captain, Merchant Sailor, Sasha",
+      "ja": "ストーリー会話 13 (MB13) — 帝国軍隊長・船乗り・サーシャ",
+      "vi": "Hội thoại Cốt truyện 13 (MB13) — Đội trưởng Đế quốc, Thủy thủ thương thuyền, SASHA"
     },
     "entryCount": 13,
     "hasEn": true,
@@ -560,153 +252,13 @@
     "preview": "Hmph, how cowardly.\nLuring you over the bridge,\nthen raising it to trap you...\nSounds just like something that\nCodha wou"
   },
   {
-    "id": "MB1_MB130",
-    "file": "MB130.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 130 (MB130) — Nevkha, Ezrael, Holmes",
-      "ja": "拠点・ダンジョン会話 130 (MB130) — ネブカ・エズレル・ホームズ",
-      "vi": "Hội thoại Đảo & Địa điểm 130 (MB130) — NEBUKA, ESREL, HOLMES"
-    },
-    "entryCount": 10,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Bah...\nI tire of waiting.\nZieg, take care of the rest of this."
-  },
-  {
-    "id": "MB1_MB131",
-    "file": "MB131.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 131 (MB131) — Holmes, Claris, Shigen",
-      "ja": "拠点・ダンジョン会話 131 (MB131) — ホームズ・クラリス・シゲン",
-      "vi": "Hội thoại Đảo & Địa điểm 131 (MB131) — HOLMES, CLARIS, SHIGEN"
-    },
-    "entryCount": 7,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "What's a nice cloak like this doing\nin such an awful-looking place?\nWell, I won't question it."
-  },
-  {
-    "id": "MB1_MB132",
-    "file": "MB132.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 132 (MB132) — Holmes, Claris, Shigen",
-      "ja": "拠点・ダンジョン会話 132 (MB132) — ホームズ・クラリス・シゲン",
-      "vi": "Hội thoại Đảo & Địa điểm 132 (MB132) — HOLMES, CLARIS, SHIGEN"
-    },
-    "entryCount": 9,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Lady Claris, is the Sword of Carluon\nreally here in this shrine?\n\nA piece of it, yes.\nIt is called Agneyastra.\nWe cleric"
-  },
-  {
-    "id": "MB1_MB133",
-    "file": "MB133.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 133 (MB133) — Holmes, Shigen, Ezrael",
-      "ja": "拠点・ダンジョン会話 133 (MB133) — ホームズ・シゲン・エズレル",
-      "vi": "Hội thoại Đảo & Địa điểm 133 (MB133) — HOLMES, SHIGEN, ESREL"
-    },
-    "entryCount": 10,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "It's too damn dark in here...\nMake sure you don't get separated!\n\nYou sure we're going the right way?\nWe haven't run int"
-  },
-  {
-    "id": "MB1_MB134",
-    "file": "MB134.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 134 (MB134) — Alchemist",
-      "ja": "拠点・ダンジョン会話 134 (MB134) — 錬金術師",
-      "vi": "Hội thoại Đảo & Địa điểm 134 (MB134) — Nhà giả kim"
-    },
-    "entryCount": 6,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "I'm an alchemist of sorts.\nIf you bring me a potion of mastery\nand a shield made of animal hide,\nI can make you a protec"
-  },
-  {
-    "id": "MB1_MB135",
-    "file": "MB135.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 135 (MB135) — Marlon, Holmes, Katri",
-      "ja": "拠点・ダンジョン会話 135 (MB135) — マーロン・ホームズ・カトリ",
-      "vi": "Hội thoại Đảo & Địa điểm 135 (MB135) — MARLON, HOLMES, KATORI"
-    },
-    "entryCount": 8,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Is that the man you've chosen?"
-  },
-  {
-    "id": "MB1_MB136",
-    "file": "MB136.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 136 (MB136) — Holmes, Bartz, Shigen",
-      "ja": "拠点・ダンジョン会話 136 (MB136) — ホームズ・バーツ・シゲン",
-      "vi": "Hội thoại Đảo & Địa điểm 136 (MB136) — HOLMES, BART, SHIGEN"
-    },
-    "entryCount": 10,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Sorry, pal, but you'll need some proof\nof membership to come in here."
-  },
-  {
-    "id": "MB1_MB137",
-    "file": "MB137.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 137 (MB137) — Holmes, Katri, Attrom",
-      "ja": "拠点・ダンジョン会話 137 (MB137) — ホームズ・カトリ・アトロム",
-      "vi": "Hội thoại Đảo & Địa điểm 137 (MB137) — HOLMES, KATORI, ATROM"
-    },
-    "entryCount": 7,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "So this is Blaad, the famous\n\"city in the plains\"...\n\nThe breeze is so nice...\n\nWe should go talk to whoever's in charge"
-  },
-  {
-    "id": "MB1_MB138",
-    "file": "MB138.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 138 (MB138) — Shirou, Lionheart, Holmes",
-      "ja": "拠点・ダンジョン会話 138 (MB138) — シロウ・レオンハート・ホームズ",
-      "vi": "Hội thoại Đảo & Địa điểm 138 (MB138) — SHIROU, LEONHART, HOLMES"
-    },
-    "entryCount": 4,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "I have brought the guests, Lord Lionheart.\n\nThank you, Shirou. That will be all.\n\nAre you the commander of this group?\nP"
-  },
-  {
-    "id": "MB1_MB139",
-    "file": "MB139.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 139 (MB139) — Katri, Holmes, Plum",
-      "ja": "拠点・ダンジョン会話 139 (MB139) — カトリ・ホームズ・プラム",
-      "vi": "Hội thoại Đảo & Địa điểm 139 (MB139) — KATORI, HOLMES, PLUM"
-    },
-    "entryCount": 7,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Noble Yutona, please forgive me...\nI am...\nAah..."
-  },
-  {
     "id": "MB1_MB14",
     "file": "MB14.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 14 (MB14) — Shigen, Holmes, Runan",
-      "ja": "ストーリー会話 14 (MB14) — シゲン・ホームズ・リュナン",
-      "vi": "Hội thoại Cốt truyện 14 (MB14) — SHIGEN, HOLMES, RUNAN"
+      "en": "Story Event 14 (MB14) — Shigen, Holmes, Dojo Disciple",
+      "ja": "ストーリー会話 14 (MB14) — シゲン・ホームズ・道場の門下生",
+      "vi": "Hội thoại Cốt truyện 14 (MB14) — SHIGEN, HOLMES, Môn đồ võ đường"
     },
     "entryCount": 9,
     "hasEn": true,
@@ -714,172 +266,18 @@
     "preview": "Say, Holmes... We captured Isura, but don't\nyou think that guy will come back and try\nto take it back from us?\n\nWhat, yo"
   },
   {
-    "id": "MB1_MB140",
-    "file": "MB140.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 140 (MB140) — Holmes, Tia, Richard",
-      "ja": "拠点・ダンジョン会話 140 (MB140) — ホームズ・ティーエ・リチャード",
-      "vi": "Hội thoại Đảo & Địa điểm 140 (MB140) — HOLMES, TIA, RICHARD"
-    },
-    "entryCount": 7,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Hey, you! Have we met before?\nYour face looks kind of familiar...\n\nSorry, but I'm kind of busy.\nI can't talk right now!\n"
-  },
-  {
-    "id": "MB1_MB141",
-    "file": "MB141.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 141 (MB141) — Zachariah, Holmes, Katri",
-      "ja": "拠点・ダンジョン会話 141 (MB141) — ザカリア・ホームズ・カトリ",
-      "vi": "Hội thoại Đảo & Địa điểm 141 (MB141) — ZACARIA, HOLMES, KATORI"
-    },
-    "entryCount": 6,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Push on, men!\nLionheart may be powerful, but it's only\nhim and his men guarding the castle!\nWe have numbers on our side!"
-  },
-  {
-    "id": "MB1_MB142",
-    "file": "MB142.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 142 (MB142) — Andrew, Simon, Philip",
-      "ja": "拠点・ダンジョン会話 142 (MB142) — アンデレ・シモン・ピリポ",
-      "vi": "Hội thoại Đảo & Địa điểm 142 (MB142) — ANDELA, SIMON, PIRIPO"
-    },
-    "entryCount": 6,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Welcome back, Captain Simon.\nWhat were Sir Zepp's orders?\n\nRidiculous, that's what.\nHe's been itching to see combat agai"
-  },
-  {
-    "id": "MB1_MB143",
-    "file": "MB143.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 143 (MB143) — Holmes, Lionheart, Julia",
-      "ja": "拠点・ダンジョン会話 143 (MB143) — ホームズ・レオンハート・ジュリア",
-      "vi": "Hội thoại Đảo & Địa điểm 143 (MB143) — HOLMES, LEONHART, JULIA"
-    },
-    "entryCount": 12,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Welcome back, Sir Holmes!\nAll of Blaad's citizens are celebrating the\nrestoration of our beloved kingdom, and the\nreturn"
-  },
-  {
-    "id": "MB1_MB144",
-    "file": "MB144.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 144 (MB144) — Bartz, Lyria, Garo",
-      "ja": "拠点・ダンジョン会話 144 (MB144) — バーツ・リーリエ・ガロ",
-      "vi": "Hội thoại Đảo & Địa điểm 144 (MB144) — BART, RIRIE, GARO"
-    },
-    "entryCount": 16,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Can you at least make this quick, Plum?\nThis is uncomfortable enough as it is..."
-  },
-  {
-    "id": "MB1_MB145",
-    "file": "MB145.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 145 (MB145) — Xyon, Morton, Renee",
-      "ja": "拠点・ダンジョン会話 145 (MB145) — シオン・モートン・レネ",
-      "vi": "Hội thoại Đảo & Địa điểm 145 (MB145) — SION, MORTON, LENE"
-    },
-    "entryCount": 10,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "General Xyon, the pirates have landed.\n\nSo it begins...\nAll right, return to your post, soldier.\n\nTell your men to stay "
-  },
-  {
-    "id": "MB1_MB146",
-    "file": "MB146.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 146 (MB146) — Holmes, Shigen, Attrom",
-      "ja": "拠点・ダンジョン会話 146 (MB146) — ホームズ・シゲン・アトロム",
-      "vi": "Hội thoại Đảo & Địa điểm 146 (MB146) — HOLMES, SHIGEN, ATROM"
-    },
-    "entryCount": 7,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "......\n\nYou look like you're in a bad mood.\n\nI just don't get it, Shigen.\nAll those soldiers we killed today...\nWhat the"
-  },
-  {
-    "id": "MB1_MB147",
-    "file": "MB147.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 147 (MB147) — Holmes, Shigen, Garo",
-      "ja": "拠点・ダンジョン会話 147 (MB147) — ホームズ・シゲン・ガロ",
-      "vi": "Hội thoại Đảo & Địa điểm 147 (MB147) — HOLMES, SHIGEN, GARO"
-    },
-    "entryCount": 3,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "I'm not used to talking so much...\nIt's so exhausting...\n\nThat was the worst speech I'd ever heard.\nBut I guess it made "
-  },
-  {
-    "id": "MB1_MB148",
-    "file": "MB148.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 148 (MB148) — Holmes, Kate, Carla",
-      "ja": "拠点・ダンジョン会話 148 (MB148) — ホームズ・ケイト・カルラ",
-      "vi": "Hội thoại Đảo & Địa điểm 148 (MB148) — HOLMES, KATE, Ca Lâu La"
-    },
-    "entryCount": 8,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Don't kill that guy!\nThat's that deserter, Zieg!\nHe must've been a spy...\nTie him up, and I'll deal with him later.\n\nZie"
-  },
-  {
-    "id": "MB1_MB149",
-    "file": "MB149.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 149 (MB149) — Samson, Temujin, Katrina",
-      "ja": "拠点・ダンジョン会話 149 (MB149) — サムソン・テムジン・カティナ",
-      "vi": "Hội thoại Đảo & Địa điểm 149 (MB149) — SAMSON, TEMJIN, CATINA"
-    },
-    "entryCount": 6,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Captain Samson, are you rejoining us?\n\nNo, I'm just saying hello.\nKeep up the good work, and don't get\ndone in by some m"
-  },
-  {
     "id": "MB1_MB15",
     "file": "MB15.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 15 (MB15) — Runan, Eugen, Dagon",
-      "ja": "ストーリー会話 15 (MB15) — リュナン・オイゲン・ダゴン",
-      "vi": "Hội thoại Cốt truyện 15 (MB15) — RUNAN, Oigen, DAGON"
+      "en": "Story Event 15 (MB15) — Town Elder, Imperial Captain, Welt Elder",
+      "ja": "ストーリー会話 15 (MB15) — 長老・帝国軍隊長・ウェルトの老人",
+      "vi": "Hội thoại Cốt truyện 15 (MB15) — Trưởng lão, Đội trưởng Đế quốc, Trưởng bối Welt"
     },
     "entryCount": 15,
     "hasEn": true,
     "hasVi": true,
     "preview": "I received this brooch from the\nprevious king of Mahl back when\nI was still young.\n\nBut look at me now...\nI'm just a wea"
-  },
-  {
-    "id": "MB1_MB150",
-    "file": "MB150.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 150 (MB150) — Rishel, Renee, Frau",
-      "ja": "拠点・ダンジョン会話 150 (MB150) — リシュエル・レネ・フラウ",
-      "vi": "Hội thoại Đảo & Địa điểm 150 (MB150) — RISHUEL, LENE, FRAU"
-    },
-    "entryCount": 4,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Using magic for this purpose...\nForgive me, Grandfather..."
   },
   {
     "id": "MB1_MB16",
@@ -900,9 +298,9 @@
     "file": "MB17.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 17 (MB17) — Ernst, Walker, Billford",
-      "ja": "ストーリー会話 17 (MB17) — エルンスト・ウォッカ・ビルフォード",
-      "vi": "Hội thoại Cốt truyện 17 (MB17) — ERUNSTH, WACKA, BILLFORD"
+      "en": "Story Event 17 (MB17) — Ernst, Walker, Innkeeper",
+      "ja": "ストーリー会話 17 (MB17) — エルンスト・ウォッカ・宿屋の女将",
+      "vi": "Hội thoại Cốt truyện 17 (MB17) — ERUNSTH, WACKA, Chủ quán trọ"
     },
     "entryCount": 15,
     "hasEn": true,
@@ -914,9 +312,9 @@
     "file": "MB18.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 18 (MB18) — Julius, Zepp, Runan",
-      "ja": "ストーリー会話 18 (MB18) — ジュリアス・ゼップ・リュナン",
-      "vi": "Hội thoại Cốt truyện 18 (MB18) — JULIUS, ZEPP, RUNAN"
+      "en": "Story Event 18 (MB18) — Imperial Officer, Julius, Zepp",
+      "ja": "ストーリー会話 18 (MB18) — 帝国将校・ジュリアス・ゼップ",
+      "vi": "Hội thoại Cốt truyện 18 (MB18) — Sĩ quan Đế quốc, JULIUS, ZEPP"
     },
     "entryCount": 10,
     "hasEn": true,
@@ -928,42 +326,14 @@
     "file": "MB19.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 19 (MB19) — Roger, Julius",
-      "ja": "ストーリー会話 19 (MB19) — ロジャー・ジュリアス",
-      "vi": "Hội thoại Cốt truyện 19 (MB19) — ROGER, JULIUS"
+      "en": "Story Event 19 (MB19) — Roger, Julius, Noble Lady",
+      "ja": "ストーリー会話 19 (MB19) — ロジャー・ジュリアス・貴族の娘",
+      "vi": "Hội thoại Cốt truyện 19 (MB19) — ROGER, JULIUS, Tiểu thư quý tộc"
     },
     "entryCount": 9,
     "hasEn": true,
     "hasVi": true,
     "preview": "Zemsellia, House 2."
-  },
-  {
-    "id": "MB1_MB199",
-    "file": "MB199.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Island & Location Event 199 (MB199)",
-      "ja": "拠点・ダンジョン会話 199 (MB199)",
-      "vi": "Hội thoại Đảo & Địa điểm 199 (MB199)"
-    },
-    "entryCount": 1,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Finish."
-  },
-  {
-    "id": "MB1_MB2",
-    "file": "MB2.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Story Event 2 (MB2) — Julia, Bartz, Raffin",
-      "ja": "ストーリー会話 2 (MB2) — ジュリア・バーツ・ラフィン",
-      "vi": "Hội thoại Cốt truyện 2 (MB2) — JULIA, BART, LAFIN"
-    },
-    "entryCount": 7,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Bandits have recently moved\ninto the old fort to the west.\n\nThey wouldn't be able to\ndo much harm if they didn't\nhave th"
   },
   {
     "id": "MB1_MB20",
@@ -980,146 +350,6 @@
     "preview": "Opening: Erwin."
   },
   {
-    "id": "MB1_MB200",
-    "file": "MB200.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Epilogue & Bonus Event 200 (MB200)",
-      "ja": "終盤・特別会話 200 (MB200)",
-      "vi": "Hội thoại Hậu truyện 200 (MB200)"
-    },
-    "entryCount": 5,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a nice, flat map.\nPeople used to fighting on flat\nland may have "
-  },
-  {
-    "id": "MB1_MB201",
-    "file": "MB201.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Epilogue & Bonus Event 201 (MB201)",
-      "ja": "終盤・特別会話 201 (MB201)",
-      "vi": "Hội thoại Hậu truyện 201 (MB201)"
-    },
-    "entryCount": 4,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "I'll explain the specifics\nof this map to you.\n\nThis map is on the frontier.\nPeople used to fighting in\nswamps and stuff"
-  },
-  {
-    "id": "MB1_MB202",
-    "file": "MB202.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Epilogue & Bonus Event 202 (MB202)",
-      "ja": "終盤・特別会話 202 (MB202)",
-      "vi": "Hội thoại Hậu truyện 202 (MB202)"
-    },
-    "entryCount": 5,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "I'll explain the specifics\nof this map to you.\n\nThis map is on the frontier.\nPeople used to fighting out\nin the wild sho"
-  },
-  {
-    "id": "MB1_MB203",
-    "file": "MB203.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Epilogue & Bonus Event 203 (MB203)",
-      "ja": "終盤・特別会話 203 (MB203)",
-      "vi": "Hội thoại Hậu truyện 203 (MB203)"
-    },
-    "entryCount": 5,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "I'll explain the specifics\nof this map to you.\n\nThis map is a castle.\nPeople used to fighting in\ncastles will have the a"
-  },
-  {
-    "id": "MB1_MB204",
-    "file": "MB204.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Epilogue & Bonus Event 204 (MB204)",
-      "ja": "終盤・特別会話 204 (MB204)",
-      "vi": "Hội thoại Hậu truyện 204 (MB204)"
-    },
-    "entryCount": 5,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a water-based map.\nPeople used to fighting on\nwater will have an"
-  },
-  {
-    "id": "MB1_MB205",
-    "file": "MB205.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Epilogue & Bonus Event 205 (MB205)",
-      "ja": "終盤・特別会話 205 (MB205)",
-      "vi": "Hội thoại Hậu truyện 205 (MB205)"
-    },
-    "entryCount": 5,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "I'll explain the specifics\nof this map to you.\n\nThis map is in the plains.\nPeople used to fighting in\nplains will have t"
-  },
-  {
-    "id": "MB1_MB206",
-    "file": "MB206.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Epilogue & Bonus Event 206 (MB206)",
-      "ja": "終盤・特別会話 206 (MB206)",
-      "vi": "Hội thoại Hậu truyện 206 (MB206)"
-    },
-    "entryCount": 5,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a mountainous region.\nPeople used to fighting in hills\nand peaks"
-  },
-  {
-    "id": "MB1_MB207",
-    "file": "MB207.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Epilogue & Bonus Event 207 (MB207)",
-      "ja": "終盤・特別会話 207 (MB207)",
-      "vi": "Hội thoại Hậu truyện 207 (MB207)"
-    },
-    "entryCount": 5,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a wooded map.\nPeople used to fighting in the\nforest will have th"
-  },
-  {
-    "id": "MB1_MB208",
-    "file": "MB208.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Epilogue & Bonus Event 208 (MB208)",
-      "ja": "終盤・特別会話 208 (MB208)",
-      "vi": "Hội thoại Hậu truyện 208 (MB208)"
-    },
-    "entryCount": 5,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a nice, flat map.\nPeople used to fighting on flat\nland may have "
-  },
-  {
-    "id": "MB1_MB209",
-    "file": "MB209.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Epilogue & Bonus Event 209 (MB209)",
-      "ja": "終盤・特別会話 209 (MB209)",
-      "vi": "Hội thoại Hậu truyện 209 (MB209)"
-    },
-    "entryCount": 5,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a fortress map.\nPeople who are good at fighting\non paved streets"
-  },
-  {
     "id": "MB1_MB21",
     "file": "MB21.MES",
     "category": "MB1",
@@ -1132,132 +362,6 @@
     "hasEn": true,
     "hasVi": true,
     "preview": "No... Not yet...\nI cannot... let you... pass...\nFor Prince Barker... For Prince... Julius...\nFor the myriad souls of... "
-  },
-  {
-    "id": "MB1_MB210",
-    "file": "MB210.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Epilogue & Bonus Event 210 (MB210)",
-      "ja": "終盤・特別会話 210 (MB210)",
-      "vi": "Hội thoại Hậu truyện 210 (MB210)"
-    },
-    "entryCount": 5,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a mountainous region.\nPeople used to fighting in hills\nand peaks"
-  },
-  {
-    "id": "MB1_MB211",
-    "file": "MB211.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Epilogue & Bonus Event 211 (MB211)",
-      "ja": "終盤・特別会話 211 (MB211)",
-      "vi": "Hội thoại Hậu truyện 211 (MB211)"
-    },
-    "entryCount": 5,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a wooded map.\nPeople used to fighting in the\nforest will have th"
-  },
-  {
-    "id": "MB1_MB212",
-    "file": "MB212.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Epilogue & Bonus Event 212 (MB212)",
-      "ja": "終盤・特別会話 212 (MB212)",
-      "vi": "Hội thoại Hậu truyện 212 (MB212)"
-    },
-    "entryCount": 5,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a castle interior map.\nIf you're good at fighting\nindoors, then "
-  },
-  {
-    "id": "MB1_MB213",
-    "file": "MB213.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Epilogue & Bonus Event 213 (MB213)",
-      "ja": "終盤・特別会話 213 (MB213)",
-      "vi": "Hội thoại Hậu truyện 213 (MB213)"
-    },
-    "entryCount": 5,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "I'll explain the specifics\nof this map to you.\n\nThis map is in the plains.\nPeople used to fighting in\nplains will have t"
-  },
-  {
-    "id": "MB1_MB214",
-    "file": "MB214.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Epilogue & Bonus Event 214 (MB214)",
-      "ja": "終盤・特別会話 214 (MB214)",
-      "vi": "Hội thoại Hậu truyện 214 (MB214)"
-    },
-    "entryCount": 5,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a water-based map.\nPeople used to fighting on\nwater will have an"
-  },
-  {
-    "id": "MB1_MB215",
-    "file": "MB215.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Epilogue & Bonus Event 215 (MB215)",
-      "ja": "終盤・特別会話 215 (MB215)",
-      "vi": "Hội thoại Hậu truyện 215 (MB215)"
-    },
-    "entryCount": 5,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a castle interior map.\nIf you're good at fighting\nindoors, then "
-  },
-  {
-    "id": "MB1_MB216",
-    "file": "MB216.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Epilogue & Bonus Event 216 (MB216)",
-      "ja": "終盤・特別会話 216 (MB216)",
-      "vi": "Hội thoại Hậu truyện 216 (MB216)"
-    },
-    "entryCount": 1,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Oh hey, you're here.\nThis is an arena.\nLet me explain the rules.\n\nFirst, each side is gonna\nchoose five representatives."
-  },
-  {
-    "id": "MB1_MB217",
-    "file": "MB217.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Epilogue & Bonus Event 217 (MB217)",
-      "ja": "終盤・特別会話 217 (MB217)",
-      "vi": "Hội thoại Hậu truyện 217 (MB217)"
-    },
-    "entryCount": 1,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a water-based map.\nPeople used to fighting on\nwater will have an"
-  },
-  {
-    "id": "MB1_MB218",
-    "file": "MB218.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Epilogue & Bonus Event 218 (MB218)",
-      "ja": "終盤・特別会話 218 (MB218)",
-      "vi": "Hội thoại Hậu truyện 218 (MB218)"
-    },
-    "entryCount": 1,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "I will explain fighting information\nin this map.\n\nThis is a nice, flat map.\nPeople used to fighting on flat\nland may hav"
   },
   {
     "id": "MB1_MB22",
@@ -1292,9 +396,9 @@
     "file": "MB24.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 24 (MB24) — Eisenbach, Maruj, Sylphis",
-      "ja": "ストーリー会話 24 (MB24) — エーゼンバッハ・マルジュ・シルフィーゼ",
-      "vi": "Hội thoại Cốt truyện 24 (MB24) — EISENBACH, MARUJU, SYLPHIZE"
+      "en": "Story Event 24 (MB24) — Town Girl, Eisenbach, Maruj",
+      "ja": "ストーリー会話 24 (MB24) — 町の娘・エーゼンバッハ・マルジュ",
+      "vi": "Hội thoại Cốt truyện 24 (MB24) — Cô gái, EISENBACH, MARUJU"
     },
     "entryCount": 6,
     "hasEn": true,
@@ -1334,9 +438,9 @@
     "file": "MB27.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 27 (MB27) — Neyfa, Runan, Eugen",
-      "ja": "ストーリー会話 27 (MB27) — ネイファ・リュナン・オイゲン",
-      "vi": "Hội thoại Cốt truyện 27 (MB27) — NEEFA, RUNAN, Oigen"
+      "en": "Story Event 27 (MB27) — Guard, Neyfa, Runan",
+      "ja": "ストーリー会話 27 (MB27) — 警備兵・ネイファ・リュナン",
+      "vi": "Hội thoại Cốt truyện 27 (MB27) — Lính gác, NEEFA, RUNAN"
     },
     "entryCount": 8,
     "hasEn": true,
@@ -1372,20 +476,6 @@
     "preview": "No more excuses... No more lies...\nI shall fight to the death on my\nhonor as a knight!"
   },
   {
-    "id": "MB1_MB3",
-    "file": "MB3.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Story Event 3 (MB3) — Raffin, Runan, Eritz",
-      "ja": "ストーリー会話 3 (MB3) — ラフィン・リュナン・エリッツ",
-      "vi": "Hội thoại Cốt truyện 3 (MB3) — LAFIN, RUNAN, ELITH"
-    },
-    "entryCount": 10,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "I heard that Count Marlon of\nVerje has begun dispatching\nhis troops.\n\nBut not as the Verje Army--\nthe Wellt Liberation A"
-  },
-  {
     "id": "MB1_MB30",
     "file": "MB30.MES",
     "category": "MB1",
@@ -1400,27 +490,13 @@
     "preview": "Something...\nSomething has happened in the village!\n\nWhat is it, Lady Claris?\n\nI can feel something...\nIt's the village."
   },
   {
-    "id": "MB1_MB300",
-    "file": "MB300.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Epilogue & Bonus Event 300 (MB300) — Runan",
-      "ja": "終盤・特別会話 300 (MB300) — リュナン",
-      "vi": "Hội thoại Hậu truyện 300 (MB300) — RUNAN"
-    },
-    "entryCount": 4,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Specific partner event.\n\nSee above."
-  },
-  {
     "id": "MB1_MB31",
     "file": "MB31.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 31 (MB31) — Sierra, Guenchaos, Raphael",
-      "ja": "ストーリー会話 31 (MB31) — シエラ・グエンカオス・ロファール",
-      "vi": "Hội thoại Cốt truyện 31 (MB31) — SHERRA, GUEN CHAOS, LOFAL"
+      "en": "Story Event 31 (MB31) — Guenchaos, Sierra, Meriel",
+      "ja": "ストーリー会話 31 (MB31) — グエンカオス・シエラ・メリエル",
+      "vi": "Hội thoại Cốt truyện 31 (MB31) — GUEN CHAOS, SHERRA, MERIEL"
     },
     "entryCount": 10,
     "hasEn": true,
@@ -1432,9 +508,9 @@
     "file": "MB32.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 32 (MB32)",
-      "ja": "ストーリー会話 32 (MB32)",
-      "vi": "Hội thoại Cốt truyện 32 (MB32)"
+      "en": "Story Event 32 (MB32) — Town Elder, Mayor, Torus Guard",
+      "ja": "ストーリー会話 32 (MB32) — 長老・町長・トーラス兵",
+      "vi": "Hội thoại Cốt truyện 32 (MB32) — Trưởng lão, Thị trưởng, Lính gác Torus"
     },
     "entryCount": 8,
     "hasEn": true,
@@ -1474,9 +550,9 @@
     "file": "MB35.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 35 (MB35) — Dholm, Eugen, Runan",
-      "ja": "ストーリー会話 35 (MB35) — ドルム・オイゲン・リュナン",
-      "vi": "Hội thoại Cốt truyện 35 (MB35) — DLOOM, Oigen, RUNAN"
+      "en": "Story Event 35 (MB35) — Welt Woman, Townsfolk, Dholm",
+      "ja": "ストーリー会話 35 (MB35) — ウェルトの女性・町民・ドルム",
+      "vi": "Hội thoại Cốt truyện 35 (MB35) — Phụ nữ Welt, Dân thị trấn, DLOOM"
     },
     "entryCount": 5,
     "hasEn": true,
@@ -1502,9 +578,9 @@
     "file": "MB37.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 37 (MB37) — Plum, Zepp, Simon",
-      "ja": "ストーリー会話 37 (MB37) — プラム・ゼップ・シモン",
-      "vi": "Hội thoại Cốt truyện 37 (MB37) — PLUM, ZEPP, SIMON"
+      "en": "Story Event 37 (MB37) — Plum, Naval Instructor, Zepp",
+      "ja": "ストーリー会話 37 (MB37) — プラム・海軍教官・ゼップ",
+      "vi": "Hội thoại Cốt truyện 37 (MB37) — PLUM, Giáo quan hải quân, ZEPP"
     },
     "entryCount": 16,
     "hasEn": true,
@@ -1516,9 +592,9 @@
     "file": "MB38.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 38 (MB38) — Mintz, Carnell, Lenin",
-      "ja": "ストーリー会話 38 (MB38) — ミンツ・カーネル・レーニン",
-      "vi": "Hội thoại Cốt truyện 38 (MB38) — MINTZ, CARNEL, LERNIN"
+      "en": "Story Event 38 (MB38) — Mintz, Guard, Carnell",
+      "ja": "ストーリー会話 38 (MB38) — ミンツ・警備兵・カーネル",
+      "vi": "Hội thoại Cốt truyện 38 (MB38) — MINTZ, Lính gác, CARNEL"
     },
     "entryCount": 10,
     "hasEn": true,
@@ -1540,27 +616,13 @@
     "preview": "What in the...\nThe Zemsellian army--they're not here!\n\nNo, that can't be possible...\nLentzenheimer may be a devious litt"
   },
   {
-    "id": "MB1_MB4",
-    "file": "MB4.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Story Event 4 (MB4) — Eugen, Runan, Marlon",
-      "ja": "ストーリー会話 4 (MB4) — オイゲン・リュナン・マーロン",
-      "vi": "Hội thoại Cốt truyện 4 (MB4) — Oigen, RUNAN, MARLON"
-    },
-    "entryCount": 11,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Lord Runan, it appears we have \nadditional company.\n\nRuffians on horses...\nMarauding bandits, no doubt.\n\nThey appear to "
-  },
-  {
     "id": "MB1_MB40",
     "file": "MB40.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 40 (MB40) — Lina, Kreiss, Arkis",
-      "ja": "ストーリー会話 40 (MB40) — リィナ・クライス・アーキス",
-      "vi": "Hội thoại Cốt truyện 40 (MB40) — REENA, CLAISS, ARKIS"
+      "en": "Story Event 40 (MB40) — Town Elder, Lina, Kreiss",
+      "ja": "ストーリー会話 40 (MB40) — 長老・リィナ・クライス",
+      "vi": "Hội thoại Cốt truyện 40 (MB40) — Trưởng lão, REENA, CLAISS"
     },
     "entryCount": 7,
     "hasEn": true,
@@ -1572,9 +634,9 @@
     "file": "MB41.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 41 (MB41)",
-      "ja": "ストーリー会話 41 (MB41)",
-      "vi": "Hội thoại Cốt truyện 41 (MB41)"
+      "en": "Story Event 41 (MB41) — Townsfolk, Welt Woman, Town Elder",
+      "ja": "ストーリー会話 41 (MB41) — 町民・ウェルトの女性・長老",
+      "vi": "Hội thoại Cốt truyện 41 (MB41) — Dân thị trấn, Phụ nữ Welt, Trưởng lão"
     },
     "entryCount": 9,
     "hasEn": true,
@@ -1586,9 +648,9 @@
     "file": "MB42.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 42 (MB42) — Lentzenheimer, Arkis, Eugen",
-      "ja": "ストーリー会話 42 (MB42) — レンツェン・アーキス・オイゲン",
-      "vi": "Hội thoại Cốt truyện 42 (MB42) — LENTCHEN, ARKIS, Oigen"
+      "en": "Story Event 42 (MB42) — Imperial Scout, Lentzenheimer, Arkis",
+      "ja": "ストーリー会話 42 (MB42) — 帝国密使・レンツェン・アーキス",
+      "vi": "Hội thoại Cốt truyện 42 (MB42) — Trinh sát Đế quốc, LENTCHEN, ARKIS"
     },
     "entryCount": 10,
     "hasEn": true,
@@ -1656,9 +718,9 @@
     "file": "MB47.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 47 (MB47) — Julius, Runan",
-      "ja": "ストーリー会話 47 (MB47) — ジュリアス・リュナン",
-      "vi": "Hội thoại Cốt truyện 47 (MB47) — JULIUS, RUNAN"
+      "en": "Story Event 47 (MB47) — Church Sister, Imperial Captain, Merchant Sailor",
+      "ja": "ストーリー会話 47 (MB47) — 修道女・帝国軍隊長・船乗り",
+      "vi": "Hội thoại Cốt truyện 47 (MB47) — Nữ tu viện, Đội trưởng Đế quốc, Thủy thủ thương thuyền"
     },
     "entryCount": 10,
     "hasEn": true,
@@ -1692,20 +754,6 @@
     "hasEn": true,
     "hasVi": true,
     "preview": "Gwaaah...\nBarker... you..."
-  },
-  {
-    "id": "MB1_MB5",
-    "file": "MB5.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Story Event 5 (MB5) — Runan, Maruj, Eugen",
-      "ja": "ストーリー会話 5 (MB5) — リュナン・マルジュ・オイゲン",
-      "vi": "Hội thoại Cốt truyện 5 (MB5) — RUNAN, MARUJU, Oigen"
-    },
-    "entryCount": 12,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "T-This feeling...\n\nNo... Master Eisenbach!\n\nEnteh? What's wrong?\n\n...Wait!\nDon't rush off on your own!"
   },
   {
     "id": "MB1_MB50",
@@ -1810,9 +858,9 @@
     "file": "MB57.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 57 (MB57) — Katri, Resshea, Holmes",
-      "ja": "ストーリー会話 57 (MB57) — カトリ・レシエ・ホームズ",
-      "vi": "Hội thoại Cốt truyện 57 (MB57) — KATORI, LESHE, HOLMES"
+      "en": "Story Event 57 (MB57) — Katri, Guenchaos, Resshea",
+      "ja": "ストーリー会話 57 (MB57) — カトリ・グエンカオス・レシエ",
+      "vi": "Hội thoại Cốt truyện 57 (MB57) — KATORI, GUEN CHAOS, LESHE"
     },
     "entryCount": 10,
     "hasEn": true,
@@ -1848,27 +896,13 @@
     "preview": "Such... power...\nBut how...?\n\nPfah... It matters not.\nThe scratches you've received will suffice.\nThe dark god and I, to"
   },
   {
-    "id": "MB1_MB6",
-    "file": "MB6.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Story Event 6 (MB6) — Mel, Sasha, Norton",
-      "ja": "ストーリー会話 6 (MB6) — メル・サーシャ・ノートン",
-      "vi": "Hội thoại Cốt truyện 6 (MB6) — MEL, SASHA, NORTON"
-    },
-    "entryCount": 10,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Princess Sasha, I've been looking for you.\nPlease take this.\n\nThis is my mother's pegasus flute!\n\nBut where did you get "
-  },
-  {
     "id": "MB1_MB60",
     "file": "MB60.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 60 (MB60) — Plum, Ash, Ladyhawk",
-      "ja": "ストーリー会話 60 (MB60) — プラム・アッシュ・レディホーク",
-      "vi": "Hội thoại Cốt truyện 60 (MB60) — PLUM, ASSH, LADYHAWK"
+      "en": "Story Event 60 (MB60) — Dojo Fighter, Village Mother, Nolzeria Soldier",
+      "ja": "ストーリー会話 60 (MB60) — 道場の戦士・村の母親・ノルゼリア兵",
+      "vi": "Hội thoại Cốt truyện 60 (MB60) — Võ sĩ, Người mẹ, Binh sĩ Nolzeria"
     },
     "entryCount": 10,
     "hasEn": true,
@@ -1894,9 +928,9 @@
     "file": "MB62.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 62 (MB62) — Tia, Richard, Guenchaos",
-      "ja": "ストーリー会話 62 (MB62) — ティーエ・リチャード・グエンカオス",
-      "vi": "Hội thoại Cốt truyện 62 (MB62) — TIA, RICHARD, GUEN CHAOS"
+      "en": "Story Event 62 (MB62) — Guenchaos, Tia, Richard",
+      "ja": "ストーリー会話 62 (MB62) — グエンカオス・ティーエ・リチャード",
+      "vi": "Hội thoại Cốt truyện 62 (MB62) — GUEN CHAOS, TIA, RICHARD"
     },
     "entryCount": 9,
     "hasEn": true,
@@ -1908,9 +942,9 @@
     "file": "MB63.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 63 (MB63) — Narcus, Eugen, Runan",
-      "ja": "ストーリー会話 63 (MB63) — ナルサス・オイゲン・リュナン",
-      "vi": "Hội thoại Cốt truyện 63 (MB63) — NARSUS, Oigen, RUNAN"
+      "en": "Story Event 63 (MB63) — Narcus, Welt Townsman, Eugen",
+      "ja": "ストーリー会話 63 (MB63) — ナルサス・ウェルトの市民・オイゲン",
+      "vi": "Hội thoại Cốt truyện 63 (MB63) — NARSUS, Dân thành Welt, Oigen"
     },
     "entryCount": 7,
     "hasEn": true,
@@ -1964,9 +998,9 @@
     "file": "MB67.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 67 (MB67) — Eugen, Runan, Meriel",
-      "ja": "ストーリー会話 67 (MB67) — オイゲン・リュナン・メリエル",
-      "vi": "Hội thoại Cốt truyện 67 (MB67) — Oigen, RUNAN, MERIEL"
+      "en": "Story Event 67 (MB67) — Eugen, Runan, Town Elder",
+      "ja": "ストーリー会話 67 (MB67) — オイゲン・リュナン・長老",
+      "vi": "Hội thoại Cốt truyện 67 (MB67) — Oigen, RUNAN, Trưởng lão"
     },
     "entryCount": 3,
     "hasEn": true,
@@ -1978,9 +1012,9 @@
     "file": "MB68.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 68 (MB68) — Plum, Runan, Eugen",
-      "ja": "ストーリー会話 68 (MB68) — プラム・リュナン・オイゲン",
-      "vi": "Hội thoại Cốt truyện 68 (MB68) — PLUM, RUNAN, Oigen"
+      "en": "Story Event 68 (MB68) — Verje Cleric, Plum, Runan",
+      "ja": "ストーリー会話 68 (MB68) — ヴェルジェのシスター・プラム・リュナン",
+      "vi": "Hội thoại Cốt truyện 68 (MB68) — Nữ tu Verje, PLUM, RUNAN"
     },
     "entryCount": 7,
     "hasEn": true,
@@ -1992,9 +1026,9 @@
     "file": "MB69.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 69 (MB69) — Felip, Eugen, Runan",
-      "ja": "ストーリー会話 69 (MB69) — フィリップ・オイゲン・リュナン",
-      "vi": "Hội thoại Cốt truyện 69 (MB69) — PHILIP, Oigen, RUNAN"
+      "en": "Story Event 69 (MB69) — Felip, Noble Lady, Eugen",
+      "ja": "ストーリー会話 69 (MB69) — フィリップ・貴族の娘・オイゲン",
+      "vi": "Hội thoại Cốt truyện 69 (MB69) — PHILIP, Tiểu thư quý tộc, Oigen"
     },
     "entryCount": 1,
     "hasEn": true,
@@ -2002,27 +1036,13 @@
     "preview": "Carina...\nI'm glad... you are safe...\n\nFlit...\nI heard the story.\nThe Liberation Army saved you\nfrom Pyron's executioner"
   },
   {
-    "id": "MB1_MB7",
-    "file": "MB7.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Story Event 7 (MB7) — Roger, Codha, Berom",
-      "ja": "ストーリー会話 7 (MB7) — ロジャー・コッダ・ベロム",
-      "vi": "Hội thoại Cốt truyện 7 (MB7) — ROGER, CODDA, BEROM"
-    },
-    "entryCount": 7,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "The battle has begun...\nTroops! After me!\nDon't let the enemy approach the palace!\n\nMel...\nPlease be safe..."
-  },
-  {
     "id": "MB1_MB70",
     "file": "MB70.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 70 (MB70) — Raquel, Eugen, Luca",
-      "ja": "ストーリー会話 70 (MB70) — ラケル・オイゲン・ルカ",
-      "vi": "Hội thoại Cốt truyện 70 (MB70) — LAQUEL, Oigen, LUCA"
+      "en": "Story Event 70 (MB70) — Leda Soldier, Raquel, Eugen",
+      "ja": "ストーリー会話 70 (MB70) — レダ兵・ラケル・オイゲン",
+      "vi": "Hội thoại Cốt truyện 70 (MB70) — Binh sĩ Leda, LAQUEL, Oigen"
     },
     "entryCount": 9,
     "hasEn": true,
@@ -2055,16 +1075,16 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Lord Runan, in celebration of your valiant\ndeparture on the morrow, we of the nobility\nof Wellt have prepared a banquet "
+    "preview": "Lord Runan, in celebration of your valiant\ndeparture on the morrow, we of the nobility\nof Welt have prepared a banquet f"
   },
   {
     "id": "MB1_MB73",
     "file": "MB73.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 73 (MB73) — Theodora",
-      "ja": "ストーリー会話 73 (MB73) — テオドラ",
-      "vi": "Hội thoại Cốt truyện 73 (MB73) — Theodora"
+      "en": "Story Event 73 (MB73) — Theodora, Praeva, Guenchaos",
+      "ja": "ストーリー会話 73 (MB73) — テオドラ・プラエバ・グエンカオス",
+      "vi": "Hội thoại Cốt truyện 73 (MB73) — Theodora, PLAEVA, GUEN CHAOS"
     },
     "entryCount": 3,
     "hasEn": true,
@@ -2076,9 +1096,9 @@
     "file": "MB74.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 74 (MB74)",
-      "ja": "ストーリー会話 74 (MB74)",
-      "vi": "Hội thoại Cốt truyện 74 (MB74)"
+      "en": "Story Event 74 (MB74) — Bishop",
+      "ja": "ストーリー会話 74 (MB74) — 司祭",
+      "vi": "Hội thoại Cốt truyện 74 (MB74) — Giám mục"
     },
     "entryCount": 1,
     "hasEn": true,
@@ -2128,27 +1148,13 @@
     "preview": "Hey, Kreiss! I finally found a place here\nin Senay that sells some good liquor!\nDon't drink it all at once, got it?\n\nThe"
   },
   {
-    "id": "MB1_MB8",
-    "file": "MB8.MES",
-    "category": "MB1",
-    "title": {
-      "en": "Story Event 8 (MB8) — Runan, Holmes, Katri",
-      "ja": "ストーリー会話 8 (MB8) — リュナン・ホームズ・カトリ",
-      "vi": "Hội thoại Cốt truyện 8 (MB8) — RUNAN, HOLMES, KATORI"
-    },
-    "entryCount": 10,
-    "hasEn": true,
-    "hasVi": true,
-    "preview": "Holmes!\n\nHey there, Runan.\nYou sure picked the perfect time to\ncome and visit.\n\nWhat's going on, Holmes?\nThat red dragon"
-  },
-  {
     "id": "MB1_MB80",
     "file": "MB80.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 80 (MB80) — Barbarossa",
-      "ja": "ストーリー会話 80 (MB80) — バルバロッサ",
-      "vi": "Hội thoại Cốt truyện 80 (MB80) — BALBAROSSA"
+      "en": "Story Event 80 (MB80) — Barbarossa, Imperial Adjutant",
+      "ja": "ストーリー会話 80 (MB80) — バルバロッサ・副官",
+      "vi": "Hội thoại Cốt truyện 80 (MB80) — BALBAROSSA, Phó tướng"
     },
     "entryCount": 2,
     "hasEn": true,
@@ -2156,18 +1162,1012 @@
     "preview": "Ergh... I'm not finished...\nNot by a long shot...\nI've still got one last fight left in me...\n\nLook well, soldiers of Ra"
   },
   {
-    "id": "MB1_MB9",
-    "file": "MB9.MES",
+    "id": "MB1_MB100",
+    "file": "MB100.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 9 (MB9) — Runan, Eugen, Ernst",
-      "ja": "ストーリー会話 9 (MB9) — リュナン・オイゲン・エルンスト",
-      "vi": "Hội thoại Cốt truyện 9 (MB9) — RUNAN, Oigen, ERUNSTH"
+      "en": "Island & Location Event 100 (MB100) — Samson, Mercenary, Alicia",
+      "ja": "拠点・ダンジョン会話 100 (MB100) — サムソン・傭兵・エリシャ",
+      "vi": "Hội thoại Đảo & Địa điểm 100 (MB100) — SAMSON, Lính đánh thuê, ELICIA"
     },
-    "entryCount": 11,
+    "entryCount": 8,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Sir Mayor, is there really no way we may\nrefurnish our supplies in your city?\n\nAs I have said multiple times, the Empire"
+    "preview": "Hey, aren't we going the wrong way?\nThis is just the corridor to the cell.\n\nThe cell is where we're goin', idiot!\nBoss s"
+  },
+  {
+    "id": "MB1_MB101",
+    "file": "MB101.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 101 (MB101) — Holmes, Katri, Shigen",
+      "ja": "拠点・ダンジョン会話 101 (MB101) — ホームズ・カトリ・シゲン",
+      "vi": "Hội thoại Đảo & Địa điểm 101 (MB101) — HOLMES, KATORI, SHIGEN"
+    },
+    "entryCount": 3,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Ugh, what a terrible smell!\nMy nose is killing me!\n\nIt's so awful...\nIs this really where the mogall queen is?\n\nYeah, th"
+  },
+  {
+    "id": "MB1_MB102",
+    "file": "MB102.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 102 (MB102) — Attrom, Maerchen, Renee",
+      "ja": "拠点・ダンジョン会話 102 (MB102) — アトロム・メルヘン・レネ",
+      "vi": "Hội thoại Đảo & Địa điểm 102 (MB102) — ATROM, MELHEN, LENE"
+    },
+    "entryCount": 6,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Release my sister, Maerchen!\nI know you're the ones who took her!\n\nYour sister?\nOh, you must mean that girl.\n\nHey, Renee"
+  },
+  {
+    "id": "MB1_MB103",
+    "file": "MB103.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 103 (MB103) — Mayor of Ocus, Holmes, Town Elder",
+      "ja": "拠点・ダンジョン会話 103 (MB103) — オークス市長・ホームズ・長老",
+      "vi": "Hội thoại Đảo & Địa điểm 103 (MB103) — Thị trưởng Orcus, HOLMES, Trưởng lão"
+    },
+    "entryCount": 10,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "This is the renowned treasury of Ocus!\nWell, not exactly renowned, but we're\nrather proud of it nonetheless.\nYou may tak"
+  },
+  {
+    "id": "MB1_MB104",
+    "file": "MB104.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 104 (MB104) — Holmes, Tia, Runan",
+      "ja": "拠点・ダンジョン会話 104 (MB104) — ホームズ・ティーエ・リュナン",
+      "vi": "Hội thoại Đảo & Địa điểm 104 (MB104) — HOLMES, TIA, RUNAN"
+    },
+    "entryCount": 7,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "GRRAAAHHHH...\nI KNOW THIS POWER...\nCARLUON...!\nEVEN IN DEATH, YOU RESIST ME?!\n\nNO...\nTHIS TIME, IT'S DIFFERENT...\n\nTHIS "
+  },
+  {
+    "id": "MB1_MB105",
+    "file": "MB105.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 105 (MB105) — Runan, Kreiss, Arkis",
+      "ja": "拠点・ダンジョン会話 105 (MB105) — リュナン・クライス・アーキス",
+      "vi": "Hội thoại Đảo & Địa điểm 105 (MB105) — RUNAN, CLAISS, ARKIS"
+    },
+    "entryCount": 5,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Our first course of action should be\nto get a grasp of what exactly the\nsituation is here in Welt.\n\nI want all troops to"
+  },
+  {
+    "id": "MB1_MB106",
+    "file": "MB106.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 106 (MB106) — Maerchen, Renee, Krishna",
+      "ja": "拠点・ダンジョン会話 106 (MB106) — メルヘン・レネ・クリシーヌ",
+      "vi": "Hội thoại Đảo & Địa điểm 106 (MB106) — MELHEN, LENE, CRISEENU"
+    },
+    "entryCount": 7,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "You... You idiots!\nAfter her!\nDon't let her escape!"
+  },
+  {
+    "id": "MB1_MB107",
+    "file": "MB107.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 107 (MB107) — Sierra, Zachariah, Roger",
+      "ja": "拠点・ダンジョン会話 107 (MB107) — シエラ・ザカリア・ロジャー",
+      "vi": "Hội thoại Đảo & Địa điểm 107 (MB107) — SHERRA, ZACARIA, ROGER"
+    },
+    "entryCount": 9,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Thank goodness...\nIt's finally over..."
+  },
+  {
+    "id": "MB1_MB108",
+    "file": "MB108.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Arena & Basic Combat Training",
+      "ja": "訓練場 — 基本戦闘指南",
+      "vi": "Thao trường — Huấn luyện Cơ bản"
+    },
+    "entryCount": 8,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "These are training grounds for those\nwho want to learn to fight in open fields.\n\nI'm happy you came, but you look like\ny"
+  },
+  {
+    "id": "MB1_MB109",
+    "file": "MB109.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 109 (MB109) — Richard, Alfred, Holmes",
+      "ja": "拠点・ダンジョン会話 109 (MB109) — リチャード・アフリード・ホームズ",
+      "vi": "Hội thoại Đảo & Địa điểm 109 (MB109) — RICHARD, AFREED, HOLMES"
+    },
+    "entryCount": 15,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Is this all the legions of Gerxel can do?\nHow in the world did anyone ever get\nconquered by these imbeciles?"
+  },
+  {
+    "id": "MB1_MB110",
+    "file": "MB110.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 110 (MB110) — Katri, Queen of Salia, Guenchaos",
+      "ja": "拠点・ダンジョン会話 110 (MB110) — カトリ・サリア王妃・グエンカオス",
+      "vi": "Hội thoại Đảo & Địa điểm 110 (MB110) — KATORI, Vương phi Saria, GUEN CHAOS"
+    },
+    "entryCount": 9,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Mother? Are you out here?"
+  },
+  {
+    "id": "MB1_MB111",
+    "file": "MB111.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 111 (MB111) — Holmes, Katri, Town Guard",
+      "ja": "拠点・ダンジョン会話 111 (MB111) — ホームズ・カトリ・衛兵",
+      "vi": "Hội thoại Đảo & Địa điểm 111 (MB111) — HOLMES, KATORI, Vệ binh"
+    },
+    "entryCount": 22,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Monsters, huh?\nWhat a pain in the neck...\nAll right, everyone! Protect the fort!"
+  },
+  {
+    "id": "MB1_MB112",
+    "file": "MB112.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 112 (MB112) — Katri, Holmes, Torus Guard",
+      "ja": "拠点・ダンジョン会話 112 (MB112) — カトリ・ホームズ・トーラス兵",
+      "vi": "Hội thoại Đảo & Địa điểm 112 (MB112) — KATORI, HOLMES, Lính gác Torus"
+    },
+    "entryCount": 10,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Holmes...\n\nIt's all right, don't worry.\nJust don't leave my side, got it?"
+  },
+  {
+    "id": "MB1_MB113",
+    "file": "MB113.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 113 (MB113) — Holmes, Katri, Guenchaos",
+      "ja": "拠点・ダンジョン会話 113 (MB113) — ホームズ・カトリ・グエンカオス",
+      "vi": "Hội thoại Đảo & Địa điểm 113 (MB113) — HOLMES, KATORI, GUEN CHAOS"
+    },
+    "entryCount": 7,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Damn...\nToday is not our lucky day.\n\nHolmes, what is that...?\n\nThat is the Guardian Dragon of Earth\nand the former defen"
+  },
+  {
+    "id": "MB1_MB114",
+    "file": "MB114.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 114 (MB114) — Richard, Temujin, Alfred",
+      "ja": "拠点・ダンジョン会話 114 (MB114) — リチャード・テムジン・アフリード",
+      "vi": "Hội thoại Đảo & Địa điểm 114 (MB114) — RICHARD, TEMJIN, AFREED"
+    },
+    "entryCount": 10,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Kuh...\nI'm going to have to\nwithdraw for the time being."
+  },
+  {
+    "id": "MB1_MB115",
+    "file": "MB115.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 115 (MB115) — Holmes, Katri, Maerchen",
+      "ja": "拠点・ダンジョン会話 115 (MB115) — ホームズ・カトリ・メルヘン",
+      "vi": "Hội thoại Đảo & Địa điểm 115 (MB115) — HOLMES, KATORI, MELHEN"
+    },
+    "entryCount": 10,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Listen up, everyone!\nWe're going for a pincer attack here,\nso we're splitting into two groups:\none for the fore end, and"
+  },
+  {
+    "id": "MB1_MB116",
+    "file": "MB116.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 116 (MB116) — Salia Elder, Lyria, Temple Sister",
+      "ja": "拠点・ダンジョン会話 116 (MB116) — サリアの古老・リーリエ・シスター",
+      "vi": "Hội thoại Đảo & Địa điểm 116 (MB116) — Trưởng lão Salia, RIRIE, Nữ tu"
+    },
+    "entryCount": 10,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "This region used to be a part of the\nKingdom of Salia.\nNominally, it still is, but the kingdom's\nauthority in its furthe"
+  },
+  {
+    "id": "MB1_MB117",
+    "file": "MB117.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Tavern Coin-Toss Gamble",
+      "ja": "酒場 — コイントス賭博",
+      "vi": "Quán rượu — Đánh cược Tung xu"
+    },
+    "entryCount": 12,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Hey, you! Yes, I mean you!\nLet's have a little bet.\nWe'll flip a coin, and you\nguess heads or tails.\nWinner has to pay t"
+  },
+  {
+    "id": "MB1_MB118",
+    "file": "MB118.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Plains Mastery Dojo (7000G)",
+      "ja": "平原の道場（7000G）",
+      "vi": "Võ đường Thảo nguyên (7000G)"
+    },
+    "entryCount": 10,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "This is a grasslands training ground.\nFor 7000G, I will teach you how to fight\neffectively in grasslands."
+  },
+  {
+    "id": "MB1_MB119",
+    "file": "MB119.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Marine Mastery Dojo (7000G)",
+      "ja": "水兵の道場（7000G）",
+      "vi": "Võ đường Hải chiến (7000G)"
+    },
+    "entryCount": 9,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "This is a training center for marines.\nWe charge 7000G.\nPay it, and I'll teach you how to fight at sea."
+  },
+  {
+    "id": "MB1_MB120",
+    "file": "MB120.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Gladiator Mastery Dojo (7000G)",
+      "ja": "剣闘士の道場（7000G）",
+      "vi": "Võ đường Đấu sĩ (7000G)"
+    },
+    "entryCount": 15,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "These are gladiator training grounds.\nFor a small fee of 7000 gold,\nI'll teach you the tricks of the trade."
+  },
+  {
+    "id": "MB1_MB121",
+    "file": "MB121.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 121 (MB121) — Canaan Lookout, Zachariah, Holmes",
+      "ja": "拠点・ダンジョン会話 121 (MB121) — 見張り兵・ザカリア・ホームズ",
+      "vi": "Hội thoại Đảo & Địa điểm 121 (MB121) — Lính canh, ZACARIA, HOLMES"
+    },
+    "entryCount": 13,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "General Zachariah, an unrecognized group\nof soldiers is approaching the city.\n\nI see.\nHave we determined their intention"
+  },
+  {
+    "id": "MB1_MB122",
+    "file": "MB122.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 122 (MB122) — Ahab, Holmes, Katri",
+      "ja": "拠点・ダンジョン会話 122 (MB122) — アハブ・ホームズ・カトリ",
+      "vi": "Hội thoại Đảo & Địa điểm 122 (MB122) — AHABU, HOLMES, KATORI"
+    },
+    "entryCount": 14,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Zachariah... has fallen?!\nThat blasted old man..."
+  },
+  {
+    "id": "MB1_MB123",
+    "file": "MB123.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 123 (MB123) — Shigen, Holmes, Bismarck",
+      "ja": "拠点・ダンジョン会話 123 (MB123) — シゲン・ホームズ・ビスマルク",
+      "vi": "Hội thoại Đảo & Địa điểm 123 (MB123) — SHIGEN, HOLMES, BISMARK"
+    },
+    "entryCount": 9,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Holmes, we've engaged the Imperial ship.\n\nI see that, you idiot.\nPrepare to board the enemy vessel!\n\nLet's show them the"
+  },
+  {
+    "id": "MB1_MB124",
+    "file": "MB124.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Tower of Morse — Approach & Guardians",
+      "ja": "モースの塔 — 入口・ガーディアン",
+      "vi": "Tháp Morse — Tiếp cận & Hộ vệ"
+    },
+    "entryCount": 9,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "What's the matter, Shigen?\nYou look worried.\n\nIt's the Guardians...\nThey've broken out of the tower!\n\nWhat kind of Guard"
+  },
+  {
+    "id": "MB1_MB125",
+    "file": "MB125.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Tower of Morse — Upper Floors",
+      "ja": "モースの塔 — 上層階イベント",
+      "vi": "Tháp Morse — Các tầng trên"
+    },
+    "entryCount": 7,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "So this is the Tower of Morse, huh?\n\nPretty impressive, isn't it?\nThis is the first time I've ever\nbeen inside, myself.\n"
+  },
+  {
+    "id": "MB1_MB126",
+    "file": "MB126.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Tower of Morse — Floor Cleared",
+      "ja": "モースの塔 — 階層制覇",
+      "vi": "Tháp Morse — Vượt tầng"
+    },
+    "entryCount": 10,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "That takes care of this floor.\nLet's keep going up!"
+  },
+  {
+    "id": "MB1_MB127",
+    "file": "MB127.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 127 (MB127) — Xyon, Renee, Port Lookout",
+      "ja": "拠点・ダンジョン会話 127 (MB127) — シオン・レネ・港の見張り",
+      "vi": "Hội thoại Đảo & Địa điểm 127 (MB127) — SION, LENE, Lính gác cảng"
+    },
+    "entryCount": 10,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Resfinne, the pirates are landing.\nYou must leave at once.\n\nI can't do that.\nI want to stay at your side, Sir Xyon.\n\nDon"
+  },
+  {
+    "id": "MB1_MB128",
+    "file": "MB128.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 128 (MB128) — Holmes, Shigen, Claris",
+      "ja": "拠点・ダンジョン会話 128 (MB128) — ホームズ・シゲン・クラリス",
+      "vi": "Hội thoại Đảo & Địa điểm 128 (MB128) — HOLMES, SHIGEN, CLARIS"
+    },
+    "entryCount": 10,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "All right, now that the bridge is back,\nwe can go on to the Fire Shrine!\n\nAfter we take care of these\ngargoyles, of cour"
+  },
+  {
+    "id": "MB1_MB129",
+    "file": "MB129.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Master Martial Dojo",
+      "ja": "秘伝の道場",
+      "vi": "Võ đường Bí truyền"
+    },
+    "entryCount": 30,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "This is my dojo, a place for those who seek\ntrue mastery of the art of war.\nFor years, I have searched for students\ncapa"
+  },
+  {
+    "id": "MB1_MB130",
+    "file": "MB130.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 130 (MB130) — Nevkha, Ezrael, Imperial Officer",
+      "ja": "拠点・ダンジョン会話 130 (MB130) — ネブカ・エズレル・帝国将校",
+      "vi": "Hội thoại Đảo & Địa điểm 130 (MB130) — NEBUKA, ESREL, Sĩ quan Đế quốc"
+    },
+    "entryCount": 10,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Bah...\nI tire of waiting.\nZieg, take care of the rest of this."
+  },
+  {
+    "id": "MB1_MB131",
+    "file": "MB131.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 131 (MB131) — Holmes, Claris, Shigen",
+      "ja": "拠点・ダンジョン会話 131 (MB131) — ホームズ・クラリス・シゲン",
+      "vi": "Hội thoại Đảo & Địa điểm 131 (MB131) — HOLMES, CLARIS, SHIGEN"
+    },
+    "entryCount": 7,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "What's a nice cloak like this doing\nin such an awful-looking place?\nWell, I won't question it."
+  },
+  {
+    "id": "MB1_MB132",
+    "file": "MB132.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 132 (MB132) — Holmes, Claris, Shigen",
+      "ja": "拠点・ダンジョン会話 132 (MB132) — ホームズ・クラリス・シゲン",
+      "vi": "Hội thoại Đảo & Địa điểm 132 (MB132) — HOLMES, CLARIS, SHIGEN"
+    },
+    "entryCount": 9,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Lady Claris, is the Sword of Carluon\nreally here in this shrine?\n\nA piece of it, yes.\nIt is called Agneyastra.\nWe cleric"
+  },
+  {
+    "id": "MB1_MB133",
+    "file": "MB133.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 133 (MB133) — Holmes, Shigen, Ezrael",
+      "ja": "拠点・ダンジョン会話 133 (MB133) — ホームズ・シゲン・エズレル",
+      "vi": "Hội thoại Đảo & Địa điểm 133 (MB133) — HOLMES, SHIGEN, ESREL"
+    },
+    "entryCount": 10,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "It's too damn dark in here...\nMake sure you don't get separated!\n\nYou sure we're going the right way?\nWe haven't run int"
+  },
+  {
+    "id": "MB1_MB134",
+    "file": "MB134.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 134 (MB134) — Alchemist",
+      "ja": "拠点・ダンジョン会話 134 (MB134) — 錬金術師",
+      "vi": "Hội thoại Đảo & Địa điểm 134 (MB134) — Nhà giả kim"
+    },
+    "entryCount": 6,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "I'm an alchemist of sorts.\nIf you bring me a potion of mastery\nand a shield made of animal hide,\nI can make you a protec"
+  },
+  {
+    "id": "MB1_MB135",
+    "file": "MB135.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 135 (MB135) — Marlon, Holmes, Katri",
+      "ja": "拠点・ダンジョン会話 135 (MB135) — マーロン・ホームズ・カトリ",
+      "vi": "Hội thoại Đảo & Địa điểm 135 (MB135) — MARLON, HOLMES, KATORI"
+    },
+    "entryCount": 8,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Is that the man you've chosen?"
+  },
+  {
+    "id": "MB1_MB136",
+    "file": "MB136.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 136 (MB136) — Dance Master, Holmes, Plum",
+      "ja": "拠点・ダンジョン会話 136 (MB136) — 踊りの師匠・ホームズ・プラム",
+      "vi": "Hội thoại Đảo & Địa điểm 136 (MB136) — Bậc thầy vũ đạo, HOLMES, PLUM"
+    },
+    "entryCount": 10,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Sorry, pal, but you'll need some proof\nof membership to come in here."
+  },
+  {
+    "id": "MB1_MB137",
+    "file": "MB137.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 137 (MB137) — Holmes, Katri, Attrom",
+      "ja": "拠点・ダンジョン会話 137 (MB137) — ホームズ・カトリ・アトロム",
+      "vi": "Hội thoại Đảo & Địa điểm 137 (MB137) — HOLMES, KATORI, ATROM"
+    },
+    "entryCount": 7,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "So this is Blaad, the famous\n\"city in the plains\"...\n\nThe breeze is so nice...\n\nWe should go talk to whoever's in charge"
+  },
+  {
+    "id": "MB1_MB138",
+    "file": "MB138.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 138 (MB138) — Shirou, Lionheart, Holmes",
+      "ja": "拠点・ダンジョン会話 138 (MB138) — シロウ・レオンハート・ホームズ",
+      "vi": "Hội thoại Đảo & Địa điểm 138 (MB138) — SHIROU, LEONHART, HOLMES"
+    },
+    "entryCount": 4,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "I have brought the guests, Lord Lionheart.\n\nThank you, Shirou. That will be all.\n\nAre you the commander of this group?\nP"
+  },
+  {
+    "id": "MB1_MB139",
+    "file": "MB139.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 139 (MB139) — Katri, Sierra, Holmes",
+      "ja": "拠点・ダンジョン会話 139 (MB139) — カトリ・シエラ・ホームズ",
+      "vi": "Hội thoại Đảo & Địa điểm 139 (MB139) — KATORI, SHERRA, HOLMES"
+    },
+    "entryCount": 7,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Noble Yutona, please forgive me...\nI am...\nAah..."
+  },
+  {
+    "id": "MB1_MB140",
+    "file": "MB140.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 140 (MB140) — Holmes, Tia, Richard",
+      "ja": "拠点・ダンジョン会話 140 (MB140) — ホームズ・ティーエ・リチャード",
+      "vi": "Hội thoại Đảo & Địa điểm 140 (MB140) — HOLMES, TIA, RICHARD"
+    },
+    "entryCount": 7,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Hey, you! Have we met before?\nYour face looks kind of familiar...\n\nSorry, but I'm kind of busy.\nI can't talk right now!\n"
+  },
+  {
+    "id": "MB1_MB141",
+    "file": "MB141.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 141 (MB141) — Zachariah, Canaan Lookout, Holmes",
+      "ja": "拠点・ダンジョン会話 141 (MB141) — ザカリア・見張り兵・ホームズ",
+      "vi": "Hội thoại Đảo & Địa điểm 141 (MB141) — ZACARIA, Lính canh, HOLMES"
+    },
+    "entryCount": 6,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Push on, men!\nLionheart may be powerful, but it's only\nhim and his men guarding the castle!\nWe have numbers on our side!"
+  },
+  {
+    "id": "MB1_MB142",
+    "file": "MB142.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 142 (MB142) — Andrew, Simon, Philip",
+      "ja": "拠点・ダンジョン会話 142 (MB142) — アンデレ・シモン・ピリポ",
+      "vi": "Hội thoại Đảo & Địa điểm 142 (MB142) — ANDELA, SIMON, PIRIPO"
+    },
+    "entryCount": 6,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Welcome back, Captain Simon.\nWhat were Sir Zepp's orders?\n\nRidiculous, that's what.\nHe's been itching to see combat agai"
+  },
+  {
+    "id": "MB1_MB143",
+    "file": "MB143.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 143 (MB143) — Town Elder, Holmes, Lionheart",
+      "ja": "拠点・ダンジョン会話 143 (MB143) — 長老・ホームズ・レオンハート",
+      "vi": "Hội thoại Đảo & Địa điểm 143 (MB143) — Trưởng lão, HOLMES, LEONHART"
+    },
+    "entryCount": 12,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Welcome back, Sir Holmes!\nAll of Blaad's citizens are celebrating the\nrestoration of our beloved kingdom, and the\nreturn"
+  },
+  {
+    "id": "MB1_MB144",
+    "file": "MB144.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 144 (MB144) — Bartz, Lyria, Garo",
+      "ja": "拠点・ダンジョン会話 144 (MB144) — バーツ・リーリエ・ガロ",
+      "vi": "Hội thoại Đảo & Địa điểm 144 (MB144) — BART, RIRIE, GARO"
+    },
+    "entryCount": 16,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Can you at least make this quick, Plum?\nThis is uncomfortable enough as it is..."
+  },
+  {
+    "id": "MB1_MB145",
+    "file": "MB145.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 145 (MB145) — Lookout, Xyon, Granada Watchman",
+      "ja": "拠点・ダンジョン会話 145 (MB145) — 見張り・シオン・グラナダ兵",
+      "vi": "Hội thoại Đảo & Địa điểm 145 (MB145) — Lính canh, SION, Lính gác Granada"
+    },
+    "entryCount": 10,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "General Xyon, the pirates have landed.\n\nSo it begins...\nAll right, return to your post, soldier.\n\nTell your men to stay "
+  },
+  {
+    "id": "MB1_MB146",
+    "file": "MB146.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 146 (MB146) — Holmes, Shigen, Galley Cook",
+      "ja": "拠点・ダンジョン会話 146 (MB146) — ホームズ・シゲン・船の料理番",
+      "vi": "Hội thoại Đảo & Địa điểm 146 (MB146) — HOLMES, SHIGEN, Đầu bếp tàu"
+    },
+    "entryCount": 7,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "......\n\nYou look like you're in a bad mood.\n\nI just don't get it, Shigen.\nAll those soldiers we killed today...\nWhat the"
+  },
+  {
+    "id": "MB1_MB147",
+    "file": "MB147.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 147 (MB147) — Holmes, Shigen, Galley Cook",
+      "ja": "拠点・ダンジョン会話 147 (MB147) — ホームズ・シゲン・船の料理番",
+      "vi": "Hội thoại Đảo & Địa điểm 147 (MB147) — HOLMES, SHIGEN, Đầu bếp tàu"
+    },
+    "entryCount": 3,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "I'm not used to talking so much...\nIt's so exhausting...\n\nThat was the worst speech I'd ever heard.\nBut I guess it made "
+  },
+  {
+    "id": "MB1_MB148",
+    "file": "MB148.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 148 (MB148) — Holmes, Kate, Carla",
+      "ja": "拠点・ダンジョン会話 148 (MB148) — ホームズ・ケイト・カルラ",
+      "vi": "Hội thoại Đảo & Địa điểm 148 (MB148) — HOLMES, KATE, Ca Lâu La"
+    },
+    "entryCount": 8,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Don't kill that guy!\nThat's that deserter, Zieg!\nHe must've been a spy...\nTie him up, and I'll deal with him later.\n\nZie"
+  },
+  {
+    "id": "MB1_MB149",
+    "file": "MB149.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 149 (MB149) — Town Guard, Samson, Dojo Fighter",
+      "ja": "拠点・ダンジョン会話 149 (MB149) — 衛兵・サムソン・道場の戦士",
+      "vi": "Hội thoại Đảo & Địa điểm 149 (MB149) — Vệ binh, SAMSON, Võ sĩ"
+    },
+    "entryCount": 6,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Captain Samson, are you rejoining us?\n\nNo, I'm just saying hello.\nKeep up the good work, and don't get\ndone in by some m"
+  },
+  {
+    "id": "MB1_MB150",
+    "file": "MB150.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 150 (MB150) — Rishel, Renee, Frau",
+      "ja": "拠点・ダンジョン会話 150 (MB150) — リシュエル・レネ・フラウ",
+      "vi": "Hội thoại Đảo & Địa điểm 150 (MB150) — RISHUEL, LENE, FRAU"
+    },
+    "entryCount": 4,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Using magic for this purpose...\nForgive me, Grandfather..."
+  },
+  {
+    "id": "MB1_MB199",
+    "file": "MB199.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Island & Location Event 199 (MB199) — Arena Master",
+      "ja": "拠点・ダンジョン会話 199 (MB199) — 闘技場の番人",
+      "vi": "Hội thoại Đảo & Địa điểm 199 (MB199) — Chủ võ đài"
+    },
+    "entryCount": 1,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Finish."
+  },
+  {
+    "id": "MB1_MB200",
+    "file": "MB200.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Epilogue & Bonus Event 200 (MB200) — Arena Master",
+      "ja": "終盤・特別会話 200 (MB200) — 闘技場の番人",
+      "vi": "Hội thoại Hậu truyện 200 (MB200) — Chủ võ đài"
+    },
+    "entryCount": 5,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a nice, flat map.\nPeople used to fighting on flat\nland may have "
+  },
+  {
+    "id": "MB1_MB201",
+    "file": "MB201.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Epilogue & Bonus Event 201 (MB201) — Arena Master",
+      "ja": "終盤・特別会話 201 (MB201) — 闘技場の番人",
+      "vi": "Hội thoại Hậu truyện 201 (MB201) — Chủ võ đài"
+    },
+    "entryCount": 4,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "I'll explain the specifics\nof this map to you.\n\nThis map is on the frontier.\nPeople used to fighting in\nswamps and stuff"
+  },
+  {
+    "id": "MB1_MB202",
+    "file": "MB202.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Epilogue & Bonus Event 202 (MB202) — Arena Master",
+      "ja": "終盤・特別会話 202 (MB202) — 闘技場の番人",
+      "vi": "Hội thoại Hậu truyện 202 (MB202) — Chủ võ đài"
+    },
+    "entryCount": 5,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "I'll explain the specifics\nof this map to you.\n\nThis map is on the frontier.\nPeople used to fighting out\nin the wild sho"
+  },
+  {
+    "id": "MB1_MB203",
+    "file": "MB203.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Epilogue & Bonus Event 203 (MB203) — Arena Master",
+      "ja": "終盤・特別会話 203 (MB203) — 闘技場の番人",
+      "vi": "Hội thoại Hậu truyện 203 (MB203) — Chủ võ đài"
+    },
+    "entryCount": 5,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "I'll explain the specifics\nof this map to you.\n\nThis map is a castle.\nPeople used to fighting in\ncastles will have the a"
+  },
+  {
+    "id": "MB1_MB204",
+    "file": "MB204.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Epilogue & Bonus Event 204 (MB204) — Arena Master",
+      "ja": "終盤・特別会話 204 (MB204) — 闘技場の番人",
+      "vi": "Hội thoại Hậu truyện 204 (MB204) — Chủ võ đài"
+    },
+    "entryCount": 5,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a water-based map.\nPeople used to fighting on\nwater will have an"
+  },
+  {
+    "id": "MB1_MB205",
+    "file": "MB205.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Epilogue & Bonus Event 205 (MB205) — Arena Master",
+      "ja": "終盤・特別会話 205 (MB205) — 闘技場の番人",
+      "vi": "Hội thoại Hậu truyện 205 (MB205) — Chủ võ đài"
+    },
+    "entryCount": 5,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "I'll explain the specifics\nof this map to you.\n\nThis map is in the plains.\nPeople used to fighting in\nplains will have t"
+  },
+  {
+    "id": "MB1_MB206",
+    "file": "MB206.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Epilogue & Bonus Event 206 (MB206) — Arena Master",
+      "ja": "終盤・特別会話 206 (MB206) — 闘技場の番人",
+      "vi": "Hội thoại Hậu truyện 206 (MB206) — Chủ võ đài"
+    },
+    "entryCount": 5,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a mountainous region.\nPeople used to fighting in hills\nand peaks"
+  },
+  {
+    "id": "MB1_MB207",
+    "file": "MB207.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Epilogue & Bonus Event 207 (MB207) — Arena Master",
+      "ja": "終盤・特別会話 207 (MB207) — 闘技場の番人",
+      "vi": "Hội thoại Hậu truyện 207 (MB207) — Chủ võ đài"
+    },
+    "entryCount": 5,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a wooded map.\nPeople used to fighting in the\nforest will have th"
+  },
+  {
+    "id": "MB1_MB208",
+    "file": "MB208.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Epilogue & Bonus Event 208 (MB208) — Arena Master",
+      "ja": "終盤・特別会話 208 (MB208) — 闘技場の番人",
+      "vi": "Hội thoại Hậu truyện 208 (MB208) — Chủ võ đài"
+    },
+    "entryCount": 5,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a nice, flat map.\nPeople used to fighting on flat\nland may have "
+  },
+  {
+    "id": "MB1_MB209",
+    "file": "MB209.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Epilogue & Bonus Event 209 (MB209) — Arena Master",
+      "ja": "終盤・特別会話 209 (MB209) — 闘技場の番人",
+      "vi": "Hội thoại Hậu truyện 209 (MB209) — Chủ võ đài"
+    },
+    "entryCount": 5,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a fortress map.\nPeople who are good at fighting\non paved streets"
+  },
+  {
+    "id": "MB1_MB210",
+    "file": "MB210.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Epilogue & Bonus Event 210 (MB210) — Arena Master",
+      "ja": "終盤・特別会話 210 (MB210) — 闘技場の番人",
+      "vi": "Hội thoại Hậu truyện 210 (MB210) — Chủ võ đài"
+    },
+    "entryCount": 5,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a mountainous region.\nPeople used to fighting in hills\nand peaks"
+  },
+  {
+    "id": "MB1_MB211",
+    "file": "MB211.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Epilogue & Bonus Event 211 (MB211) — Arena Master",
+      "ja": "終盤・特別会話 211 (MB211) — 闘技場の番人",
+      "vi": "Hội thoại Hậu truyện 211 (MB211) — Chủ võ đài"
+    },
+    "entryCount": 5,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a wooded map.\nPeople used to fighting in the\nforest will have th"
+  },
+  {
+    "id": "MB1_MB212",
+    "file": "MB212.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Epilogue & Bonus Event 212 (MB212) — Arena Master",
+      "ja": "終盤・特別会話 212 (MB212) — 闘技場の番人",
+      "vi": "Hội thoại Hậu truyện 212 (MB212) — Chủ võ đài"
+    },
+    "entryCount": 5,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a castle interior map.\nIf you're good at fighting\nindoors, then "
+  },
+  {
+    "id": "MB1_MB213",
+    "file": "MB213.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Epilogue & Bonus Event 213 (MB213) — Arena Master",
+      "ja": "終盤・特別会話 213 (MB213) — 闘技場の番人",
+      "vi": "Hội thoại Hậu truyện 213 (MB213) — Chủ võ đài"
+    },
+    "entryCount": 5,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "I'll explain the specifics\nof this map to you.\n\nThis map is in the plains.\nPeople used to fighting in\nplains will have t"
+  },
+  {
+    "id": "MB1_MB214",
+    "file": "MB214.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Epilogue & Bonus Event 214 (MB214) — Arena Master",
+      "ja": "終盤・特別会話 214 (MB214) — 闘技場の番人",
+      "vi": "Hội thoại Hậu truyện 214 (MB214) — Chủ võ đài"
+    },
+    "entryCount": 5,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a water-based map.\nPeople used to fighting on\nwater will have an"
+  },
+  {
+    "id": "MB1_MB215",
+    "file": "MB215.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Epilogue & Bonus Event 215 (MB215) — Arena Master",
+      "ja": "終盤・特別会話 215 (MB215) — 闘技場の番人",
+      "vi": "Hội thoại Hậu truyện 215 (MB215) — Chủ võ đài"
+    },
+    "entryCount": 5,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a castle interior map.\nIf you're good at fighting\nindoors, then "
+  },
+  {
+    "id": "MB1_MB216",
+    "file": "MB216.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Epilogue & Bonus Event 216 (MB216) — Tavern Gambler",
+      "ja": "終盤・特別会話 216 (MB216) — 酒場の賭博師",
+      "vi": "Hội thoại Hậu truyện 216 (MB216) — Con bạc quán rượu"
+    },
+    "entryCount": 1,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Oh hey, you're here.\nThis is an arena.\nLet me explain the rules.\n\nFirst, each side is gonna\nchoose five representatives."
+  },
+  {
+    "id": "MB1_MB217",
+    "file": "MB217.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Epilogue & Bonus Event 217 (MB217) — Arena Master",
+      "ja": "終盤・特別会話 217 (MB217) — 闘技場の番人",
+      "vi": "Hội thoại Hậu truyện 217 (MB217) — Chủ võ đài"
+    },
+    "entryCount": 1,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a water-based map.\nPeople used to fighting on\nwater will have an"
+  },
+  {
+    "id": "MB1_MB218",
+    "file": "MB218.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Epilogue & Bonus Event 218 (MB218) — Arena Master",
+      "ja": "終盤・特別会話 218 (MB218) — 闘技場の番人",
+      "vi": "Hội thoại Hậu truyện 218 (MB218) — Chủ võ đài"
+    },
+    "entryCount": 1,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "I will explain fighting information\nin this map.\n\nThis is a nice, flat map.\nPeople used to fighting on flat\nland may hav"
+  },
+  {
+    "id": "MB1_MB300",
+    "file": "MB300.MES",
+    "category": "MB1",
+    "title": {
+      "en": "Epilogue & Bonus Event 300 (MB300) — Runan, Town Girl",
+      "ja": "終盤・特別会話 300 (MB300) — リュナン・町の娘",
+      "vi": "Hội thoại Hậu truyện 300 (MB300) — RUNAN, Cô gái"
+    },
+    "entryCount": 4,
+    "hasEn": true,
+    "hasVi": true,
+    "preview": "Specific partner event.\n\nSee above."
   },
   {
     "id": "MB1_MBSHOP00",
@@ -2244,9 +2244,9 @@
     "file": "GEVMSG05.MES",
     "category": "MG1",
     "title": {
-      "en": "Runan Route Interlude 5 — Felip, Barker, Seamus",
-      "ja": "リュナン編 幕間イベント 5 — フィリップ・バルカ・ケイモス",
-      "vi": "Sự kiện Chuyển tiếp Tuyến Runan 5 — PHILIP, BALCA, KEIMOSS"
+      "en": "Runan Route Interlude 5 — Felip, Townsman, Canaan Scout",
+      "ja": "リュナン編 幕間イベント 5 — フィリップ・町の男・カナン斥候",
+      "vi": "Sự kiện Chuyển tiếp Tuyến Runan 5 — PHILIP, Người dân, Trinh sát Canaan"
     },
     "entryCount": 2,
     "hasEn": true,
@@ -2272,9 +2272,9 @@
     "file": "GEVMSG07.MES",
     "category": "MG1",
     "title": {
-      "en": "Runan Route Interlude 7 — Codha, Eritz, Lionel",
-      "ja": "リュナン編 幕間イベント 7 — コッダ・エリッツ・ライネル",
-      "vi": "Sự kiện Chuyển tiếp Tuyến Runan 7 — CODDA, ELITH, LIONEL"
+      "en": "Runan Route Interlude 7 — Codha, Zoa Strategist, Eritz",
+      "ja": "リュナン編 幕間イベント 7 — コッダ・ゾーア軍師・エリッツ",
+      "vi": "Sự kiện Chuyển tiếp Tuyến Runan 7 — CODDA, Quân sư Zoa, ELITH"
     },
     "entryCount": 1,
     "hasEn": true,
@@ -2286,9 +2286,9 @@
     "file": "GEVMSG08.MES",
     "category": "MG1",
     "title": {
-      "en": "Runan Route Interlude 8 — Guenchaos, Cunedd, Holmes",
-      "ja": "リュナン編 幕間イベント 8 — グエンカオス・クヌード・ホームズ",
-      "vi": "Sự kiện Chuyển tiếp Tuyến Runan 8 — GUEN CHAOS, KUNUDO, HOLMES"
+      "en": "Runan Route Interlude 8 — Guenchaos, Townsfolk, Cunedd",
+      "ja": "リュナン編 幕間イベント 8 — グエンカオス・町民・クヌード",
+      "vi": "Sự kiện Chuyển tiếp Tuyến Runan 8 — GUEN CHAOS, Dân thị trấn, KUNUDO"
     },
     "entryCount": 3,
     "hasEn": true,
@@ -2307,7 +2307,7 @@
     "entryCount": 2,
     "hasEn": true,
     "hasVi": true,
-    "preview": "This is Port Saura?\nFor the doorway to a large kingdom\nlike Wellt, it's very quiet.\n\nWell, milord, we cannot blame them "
+    "preview": "This is Port Saura?\nFor the doorway to a large kingdom\nlike Welt, it's very quiet.\n\nWell, milord, we cannot blame them f"
   },
   {
     "id": "MG1_GEVMSG10",
@@ -2342,9 +2342,9 @@
     "file": "GEVMSG12.MES",
     "category": "MG1",
     "title": {
-      "en": "Runan Route Interlude 12 — Pavlov, Carnell, Leonie",
-      "ja": "リュナン編 幕間イベント 12 — パブロフ・カーネル・レニー",
-      "vi": "Sự kiện Chuyển tiếp Tuyến Runan 12 — PABLOF, CARNEL, LENY"
+      "en": "Runan Route Interlude 12 — Welt Elder, Pavlov, Carnell",
+      "ja": "リュナン編 幕間イベント 12 — ウェルトの老人・パブロフ・カーネル",
+      "vi": "Sự kiện Chuyển tiếp Tuyến Runan 12 — Trưởng bối Welt, PABLOF, CARNEL"
     },
     "entryCount": 2,
     "hasEn": true,
@@ -2384,9 +2384,9 @@
     "file": "GEVMSG15.MES",
     "category": "MG1",
     "title": {
-      "en": "Runan Route Interlude 15 — Lentzenheimer, Runan, Eugen",
-      "ja": "リュナン編 幕間イベント 15 — レンツェン・リュナン・オイゲン",
-      "vi": "Sự kiện Chuyển tiếp Tuyến Runan 15 — LENTCHEN, RUNAN, Oigen"
+      "en": "Runan Route Interlude 15 — Imperial Scout, Lentzenheimer, Runan",
+      "ja": "リュナン編 幕間イベント 15 — 帝国密使・レンツェン・リュナン",
+      "vi": "Sự kiện Chuyển tiếp Tuyến Runan 15 — Trinh sát Đế quốc, LENTCHEN, RUNAN"
     },
     "entryCount": 2,
     "hasEn": true,
@@ -2454,9 +2454,9 @@
     "file": "GEVMSG20.MES",
     "category": "MG1",
     "title": {
-      "en": "Runan Route Interlude 20 — Runan, Eugen, Richard",
-      "ja": "リュナン編 幕間イベント 20 — リュナン・オイゲン・リチャード",
-      "vi": "Sự kiện Chuyển tiếp Tuyến Runan 20 — RUNAN, Oigen, RICHARD"
+      "en": "Runan Route Interlude 20 — Runan, Eugen, King Albert",
+      "ja": "リュナン編 幕間イベント 20 — リュナン・オイゲン・アルバート王",
+      "vi": "Sự kiện Chuyển tiếp Tuyến Runan 20 — RUNAN, Oigen, Vua Albert"
     },
     "entryCount": 4,
     "hasEn": true,
@@ -2468,9 +2468,9 @@
     "file": "GEVMSG21.MES",
     "category": "MG1",
     "title": {
-      "en": "Runan Route Interlude 21 — Meriel, Maruj, Runan",
-      "ja": "リュナン編 幕間イベント 21 — メリエル・マルジュ・リュナン",
-      "vi": "Sự kiện Chuyển tiếp Tuyến Runan 21 — MERIEL, MARUJU, RUNAN"
+      "en": "Runan Route Interlude 21 — Meriel, Townswoman, Town Girl",
+      "ja": "リュナン編 幕間イベント 21 — メリエル・町の女性・町の娘",
+      "vi": "Sự kiện Chuyển tiếp Tuyến Runan 21 — MERIEL, Phụ nữ thị trấn, Cô gái"
     },
     "entryCount": 5,
     "hasEn": true,
@@ -2496,9 +2496,9 @@
     "file": "GEVMSG23.MES",
     "category": "MG1",
     "title": {
-      "en": "Runan Route Interlude 23 — Arkis, Lentzenheimer, Marlon",
-      "ja": "リュナン編 幕間イベント 23 — アーキス・レンツェン・マーロン",
-      "vi": "Sự kiện Chuyển tiếp Tuyến Runan 23 — ARKIS, LENTCHEN, MARLON"
+      "en": "Runan Route Interlude 23 — Arkis, Lina, Lentzenheimer",
+      "ja": "リュナン編 幕間イベント 23 — アーキス・リィナ・レンツェン",
+      "vi": "Sự kiện Chuyển tiếp Tuyến Runan 23 — ARKIS, REENA, LENTCHEN"
     },
     "entryCount": 5,
     "hasEn": true,
@@ -2510,9 +2510,9 @@
     "file": "GEVMSG24.MES",
     "category": "MG1",
     "title": {
-      "en": "Runan Route Interlude 24 — Eugen, Runan, Meriel",
-      "ja": "リュナン編 幕間イベント 24 — オイゲン・リュナン・メリエル",
-      "vi": "Sự kiện Chuyển tiếp Tuyến Runan 24 — Oigen, RUNAN, MERIEL"
+      "en": "Runan Route Interlude 24 — Eugen, Royal Advisor, Runan",
+      "ja": "リュナン編 幕間イベント 24 — オイゲン・王室参謀・リュナン",
+      "vi": "Sự kiện Chuyển tiếp Tuyến Runan 24 — Oigen, Cố vấn hoàng gia, RUNAN"
     },
     "entryCount": 12,
     "hasEn": true,
@@ -2524,9 +2524,9 @@
     "file": "GEVMSG25.MES",
     "category": "MG1",
     "title": {
-      "en": "Runan Route Interlude 25 — Holmes",
-      "ja": "リュナン編 幕間イベント 25 — ホームズ",
-      "vi": "Sự kiện Chuyển tiếp Tuyến Runan 25 — HOLMES"
+      "en": "Runan Route Interlude 25 — Fleet Captain, Holmes",
+      "ja": "リュナン編 幕間イベント 25 — 船長・ホームズ",
+      "vi": "Sự kiện Chuyển tiếp Tuyến Runan 25 — Thuyền trưởng, HOLMES"
     },
     "entryCount": 1,
     "hasEn": true,
@@ -2580,9 +2580,9 @@
     "file": "GEVMSG33.MES",
     "category": "MG1",
     "title": {
-      "en": "World Map Interlude 33 — Runan, Enteh, Eugen",
-      "ja": "ワールドマップ幕間 33 — リュナン・エンテ・オイゲン",
-      "vi": "Sự kiện Bản đồ Thế giới 33 — RUNAN, ENTEH, Oigen"
+      "en": "World Map Interlude 33 — Royal Envoy, Runan, Enteh",
+      "ja": "ワールドマップ幕間 33 — 王室使者・リュナン・エンテ",
+      "vi": "Sự kiện Bản đồ Thế giới 33 — Sứ giả hoàng gia, RUNAN, ENTEH"
     },
     "entryCount": 7,
     "hasEn": true,
@@ -2727,7 +2727,7 @@
     "entryCount": 14,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Finally, Fort Wellt is in sight!\nWhat a trek to get here, though...\nThis is why port towns are better;\nyou don't have to"
+    "preview": "Finally, Fort Welt is in sight!\nWhat a trek to get here, though...\nThis is why port towns are better;\nyou don't have to "
   },
   {
     "id": "MG1_GEVMSG44",
@@ -2888,9 +2888,9 @@
     "file": "GEVMSG59.MES",
     "category": "MG1",
     "title": {
-      "en": "Holmes Route Interlude 59 — Holmes, Lionheart, Queen of Salia",
-      "ja": "ホームズ編 幕間イベント 59 — ホームズ・レオンハート・サリア王妃",
-      "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 59 — HOLMES, LEONHART, Vương phi Saria"
+      "en": "Holmes Route Interlude 59 — Holmes, Isla Mercenary, Lionheart",
+      "ja": "ホームズ編 幕間イベント 59 — ホームズ・イスラの傭兵・レオンハート",
+      "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 59 — HOLMES, Lính đánh thuê Isla, LEONHART"
     },
     "entryCount": 6,
     "hasEn": true,
@@ -2902,9 +2902,9 @@
     "file": "GEVMSG60.MES",
     "category": "MG1",
     "title": {
-      "en": "Holmes Route Interlude 60 — Claris, Queen of Salia, Holmes",
-      "ja": "ホームズ編 幕間イベント 60 — クラリス・サリア王妃・ホームズ",
-      "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 60 — CLARIS, Vương phi Saria, HOLMES"
+      "en": "Holmes Route Interlude 60 — Claris, Town Elder, Isla Mercenary",
+      "ja": "ホームズ編 幕間イベント 60 — クラリス・長老・イスラの傭兵",
+      "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 60 — CLARIS, Trưởng lão, Lính đánh thuê Isla"
     },
     "entryCount": 6,
     "hasEn": true,
@@ -2916,9 +2916,9 @@
     "file": "GEVMSG61.MES",
     "category": "MG1",
     "title": {
-      "en": "Holmes Route Interlude 61 — Holmes",
-      "ja": "ホームズ編 幕間イベント 61 — ホームズ",
-      "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 61 — HOLMES"
+      "en": "Holmes Route Interlude 61 — Holmes, Fleet Captain",
+      "ja": "ホームズ編 幕間イベント 61 — ホームズ・船長",
+      "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 61 — HOLMES, Thuyền trưởng"
     },
     "entryCount": 1,
     "hasEn": true,
@@ -2930,9 +2930,9 @@
     "file": "GEVMSG62.MES",
     "category": "MG1",
     "title": {
-      "en": "Holmes Route Interlude 62 — Holmes",
-      "ja": "ホームズ編 幕間イベント 62 — ホームズ",
-      "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 62 — HOLMES"
+      "en": "Holmes Route Interlude 62 — Holmes, Fleet Captain",
+      "ja": "ホームズ編 幕間イベント 62 — ホームズ・船長",
+      "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 62 — HOLMES, Thuyền trưởng"
     },
     "entryCount": 1,
     "hasEn": true,
@@ -2944,9 +2944,9 @@
     "file": "GEVMSG63.MES",
     "category": "MG1",
     "title": {
-      "en": "Holmes Route Interlude 63 — Holmes",
-      "ja": "ホームズ編 幕間イベント 63 — ホームズ",
-      "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 63 — HOLMES"
+      "en": "Holmes Route Interlude 63 — Holmes, Fleet Captain",
+      "ja": "ホームズ編 幕間イベント 63 — ホームズ・船長",
+      "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 63 — HOLMES, Thuyền trưởng"
     },
     "entryCount": 1,
     "hasEn": true,
@@ -2958,9 +2958,9 @@
     "file": "GEVMSG64.MES",
     "category": "MG1",
     "title": {
-      "en": "Holmes Route Interlude 64 — Juni, Xeno, Holmes",
-      "ja": "ホームズ編 幕間イベント 64 — ユニ・ゼノ・ホームズ",
-      "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 64 — YUNI, XENO, HOLMES"
+      "en": "Holmes Route Interlude 64 — Juni, Dance Master, Xeno",
+      "ja": "ホームズ編 幕間イベント 64 — ユニ・踊りの師匠・ゼノ",
+      "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 64 — YUNI, Bậc thầy vũ đạo, XENO"
     },
     "entryCount": 6,
     "hasEn": true,
@@ -2986,9 +2986,9 @@
     "file": "GEVMSG66.MES",
     "category": "MG1",
     "title": {
-      "en": "Holmes Route Interlude 66 — Runan, Eugen, Holmes",
-      "ja": "ホームズ編 幕間イベント 66 — リュナン・オイゲン・ホームズ",
-      "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 66 — RUNAN, Oigen, HOLMES"
+      "en": "Holmes Route Interlude 66 — Runan, Town Girl, Eugen",
+      "ja": "ホームズ編 幕間イベント 66 — リュナン・町の娘・オイゲン",
+      "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 66 — RUNAN, Cô gái, Oigen"
     },
     "entryCount": 5,
     "hasEn": true,
@@ -3014,9 +3014,9 @@
     "file": "GEVMSG68.MES",
     "category": "MG1",
     "title": {
-      "en": "Holmes Route Interlude 68 — Holmes, Juni, Bud",
-      "ja": "ホームズ編 幕間イベント 68 — ホームズ・ユニ・バド",
-      "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 68 — HOLMES, YUNI, BADO"
+      "en": "Holmes Route Interlude 68 — Fleet Captain, Holmes, Juni",
+      "ja": "ホームズ編 幕間イベント 68 — 船長・ホームズ・ユニ",
+      "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 68 — Thuyền trưởng, HOLMES, YUNI"
     },
     "entryCount": 5,
     "hasEn": true,

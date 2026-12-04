@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { base } from '$app/paths';
 	import {
-		ArrowRight,
+		ArrowDown,
 		BookOpen,
 		HeartHandshake,
 		MapPin,
@@ -157,15 +157,23 @@
 
 	let activePortrait = $derived(portraits[activePortraitIdx] ?? portraits[0] ?? null);
 	let activePortraitPath = $derived(activePortrait?.path ?? character.portraitPath ?? '');
-	let isUnframedBf = $derived(
-		activePortraitPath.includes('portraits_bf/BF') &&
-			(() => {
-				const m = activePortraitPath.match(/BF(\d+)/);
-				if (!m) return false;
-				const n = Number(m[1]);
-				return n < 501 || n > 652;
-			})()
+	let isTransparentPortrait = $derived(
+		activePortraitPath.includes('portraits/EF') ||
+			(activePortraitPath.includes('portraits_bf/BF') &&
+				(() => {
+					const m = activePortraitPath.match(/BF(\d+)/);
+					if (!m) return false;
+					const n = Number(m[1]);
+					return n < 501 || n > 652;
+				})())
 	);
+
+	function weaponIndicesFor(c: TrsClass | null): number[] {
+		if (!c?.weaponFlags) return [];
+		return c.weaponFlags
+			.map((flag, idx) => (flag ? idx : -1))
+			.filter((idx) => idx >= 0 && idx < WEAPON_TYPE_LABELS.length);
+	}
 
 	let cls = $derived(character.defaultClassId ? clsMap.get(character.defaultClassId) ?? null : null);
 
@@ -384,7 +392,7 @@
 					size="ps1"
 					{tone}
 					rounded={false}
-					transparentBg={isUnframedBf}
+					transparentBg={isTransparentPortrait}
 				/>
 				{#if portraits.length > 1}
 					<div class="flex flex-wrap items-center justify-center gap-1" aria-label={t('status.portraits')}>
@@ -723,31 +731,44 @@
 				<div class="min-h-40 text-xs">
 					{#if activeTab === 'promotion' && isPlayableHero}
 						<div class="space-y-3">
-							<!-- Class Progression Flow -->
-							<div class="rounded border border-[#b8a567] bg-[#f6efd9] p-2.5">
-								<div class="flex flex-wrap items-center gap-2">
-									<!-- Base Class Card -->
-									<div class="flex items-center gap-2 rounded border border-[#b8a567] bg-[#faf4e2] px-2.5 py-1.5">
-										{#if cls?.classPortraitPath}
-											<img
-												src={assetUrl(cls.classPortraitPath)}
-												alt={loc(cls.name)}
-												class="pixelated size-9 shrink-0 rounded border border-[#b8a567] object-cover"
-											/>
-										{:else}
-											<span
-												class="flex size-9 shrink-0 items-center justify-center rounded border border-[#b8a567] bg-[#eee4c4] text-[#6e440c]"
-											>
-												<Shield class="size-4" aria-hidden="true" />
-											</span>
-										{/if}
-										<div>
-											<div class="font-display text-xs font-bold text-[#2b1e10]">
-												{cls ? loc(cls.name) : '—'}
+							<!-- Vertical Class Progression Timeline -->
+							<div class="rounded-lg border border-[#b8a567] bg-[#f6efd9] p-3">
+								<div class="flex flex-col items-stretch">
+									<!-- Step 0: Base Class Card -->
+									<div class="flex items-center gap-3 rounded-md border border-[#b8a567] bg-[#faf4e2] p-2.5 shadow-2xs">
+										<div class="flex size-12 shrink-0 items-center justify-center rounded border border-[#b8a567] bg-[#efe4c2]">
+											{#if cls?.classPortraitPath}
+												<img
+													src={assetUrl(cls.classPortraitPath)}
+													alt={loc(cls.name)}
+													class="pixelated size-11 object-contain"
+												/>
+											{:else}
+												<Shield class="size-5 text-[#6e440c]" aria-hidden="true" />
+											{/if}
+										</div>
+										<div class="min-w-0 flex-1">
+											<div class="flex flex-wrap items-center justify-between gap-2">
+												<span class="font-display text-sm font-bold text-[#2b1e10]">
+													{cls ? loc(cls.name) : '—'}
+												</span>
+												<span class="rounded border border-[#b8a567] bg-[#eee4c4] px-2 py-0.5 font-mono text-[10px] font-bold text-[#6e440c]">
+													{t('status.lv')} {character.baseLevel ?? 1}
+												</span>
 											</div>
-											<div class="font-mono text-[10px] text-trs-muted">
-												Lv {character.baseLevel ?? 1}
-											</div>
+											{#if weaponCapsIndices.length > 0}
+												<div class="mt-1 flex flex-wrap gap-1">
+													{#each weaponCapsIndices as widx}
+														<span class="inline-flex items-center gap-1 rounded border border-[#d6c797] bg-[#f6efd9] px-1.5 py-0.5 text-[10px] font-semibold text-[#5f4b32]">
+															<span
+																class="pixelated inline-block shrink-0"
+																style={spriteIconStyle(WEAPON_FLAG_ICONS[widx] ?? 0, 1)}
+															></span>
+															<span>{loc(WEAPON_TYPE_LABELS[widx])}</span>
+														</span>
+													{/each}
+												</div>
+											{/if}
 										</div>
 									</div>
 
@@ -755,91 +776,115 @@
 										{#each character.promotion.steps as step, sidx (sidx)}
 											{@const promoItem = step.itemId ? itemMap.get(step.itemId) ?? null : null}
 											{@const targetCls = step.targetClassId ? clsMap.get(step.targetClassId) ?? null : null}
+											{@const targetWeapons = weaponIndicesFor(targetCls)}
 
-											<div class="flex flex-col items-center gap-0.5 px-1 text-center">
-												<ArrowRight class="size-4 text-[#9c721f]" />
-												{#if step.method === 'item' && promoItem}
-													<div class="flex items-center gap-1 rounded border border-[#c89a3c]/70 bg-[#fdf8e7] px-1.5 py-0.5">
+											<!-- Vertical Connector with Inline Promotion Requirement -->
+											<div class="flex flex-col items-center">
+												<div class="h-2.5 w-0.5 bg-[#b8a567]"></div>
+												<div class="flex flex-wrap items-center justify-center gap-2 rounded-full border border-[#c89a3c] bg-[#fdf8e7] px-3 py-1 shadow-2xs">
+													<ArrowDown class="size-3.5 shrink-0 text-[#9c721f]" aria-hidden="true" />
+													{#if step.method === 'item' && promoItem}
 														{#if promoItem.artworkPath}
 															<img
 																src={assetUrl(promoItem.artworkPath)}
 																alt={loc(promoItem.name)}
-																class="pixelated size-5 rounded-2xs object-contain"
+																class="pixelated size-8 shrink-0 object-contain"
 															/>
 														{:else}
 															<span
 																class="pixelated inline-block shrink-0"
-																style={spriteIconStyle(itemIconIndex(promoItem), 1)}
+																style={spriteIconStyle(itemIconIndex(promoItem), 1.5)}
 															></span>
 														{/if}
-														<span class="text-[10px] font-bold text-[#6e440c]">
+														<span class="text-xs font-bold text-[#6e440c]">
 															{loc(promoItem.name)}
 														</span>
-													</div>
-												{:else}
-													<span class="rounded border border-[#b8a567] bg-[#eee4c4] px-1.5 py-0.5 text-[10px] font-bold text-[#6e440c]">
-														{t('status.storyPromotion')}
-													</span>
-												{/if}
-												{#if step.minLevel}
-													<span class="font-mono text-[9px] text-trs-muted">Lv {step.minLevel}+</span>
-												{/if}
+													{:else}
+														<span class="text-xs font-bold text-[#6e440c]">
+															{t('status.storyPromotion')}
+														</span>
+													{/if}
+													{#if step.minLevel}
+														<span class="rounded border border-[#b8a567] bg-[#eee4c4] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#2b1e10]">
+															Lv {step.minLevel}+
+														</span>
+													{/if}
+												</div>
+												<div class="h-2.5 w-0.5 bg-[#b8a567]"></div>
 											</div>
 
-											<div class="flex items-center gap-2 rounded border border-[#c89a3c] bg-[#fdf8e7] px-2.5 py-1.5">
-												{#if targetCls?.classPortraitPath}
-													<img
-														src={assetUrl(targetCls.classPortraitPath)}
-														alt={loc(step.targetClassName)}
-														class="pixelated size-9 shrink-0 rounded border border-[#c89a3c] object-cover"
-													/>
-												{:else}
-													<span
-														class="flex size-9 shrink-0 items-center justify-center rounded border border-[#c89a3c] bg-[#eee4c4] text-[#6e440c]"
-													>
-														<Shield class="size-4" aria-hidden="true" />
-													</span>
-												{/if}
-												<div>
-													<div class="font-display text-xs font-bold text-[#6e440c]">
+											<!-- Promoted Class Card -->
+											<div class="flex items-center gap-3 rounded-md border border-[#c89a3c] bg-[#fdf8e7] p-2.5 shadow-2xs">
+												<div class="flex size-12 shrink-0 items-center justify-center rounded border border-[#c89a3c] bg-[#efe4c2]">
+													{#if targetCls?.classPortraitPath}
+														<img
+															src={assetUrl(targetCls.classPortraitPath)}
+															alt={loc(step.targetClassName)}
+															class="pixelated size-11 object-contain"
+														/>
+													{:else}
+														<Shield class="size-5 text-[#6e440c]" aria-hidden="true" />
+													{/if}
+												</div>
+												<div class="min-w-0 flex-1">
+													<div class="font-display text-sm font-bold text-[#6e440c]">
 														{loc(step.targetClassName)}
 													</div>
 													{#if loc(step.note)}
-														<div class="max-w-36 text-[10px] leading-tight text-trs-muted">
+														<p class="mt-0.5 text-[11px] leading-snug text-[#5f4b32]">
 															{loc(step.note)}
+														</p>
+													{/if}
+													{#if targetWeapons.length > 0}
+														<div class="mt-1 flex flex-wrap gap-1">
+															{#each targetWeapons as widx}
+																<span class="inline-flex items-center gap-1 rounded border border-[#d6c797] bg-[#f6efd9] px-1.5 py-0.5 text-[10px] font-semibold text-[#5f4b32]">
+																	<span
+																		class="pixelated inline-block shrink-0"
+																		style={spriteIconStyle(WEAPON_FLAG_ICONS[widx] ?? 0, 1)}
+																	></span>
+																	<span>{loc(WEAPON_TYPE_LABELS[widx])}</span>
+																</span>
+															{/each}
 														</div>
 													{/if}
 												</div>
 											</div>
 										{/each}
 									{:else}
-										<div class="flex items-center gap-2">
-											<ArrowRight class="size-4 text-trs-muted" />
-											<span class="rounded border border-[#b8a567] bg-[#eee4c4] px-2.5 py-1 font-semibold text-[#5f4b32]">
-												{character.promotion ? loc(character.promotion.summary) : t('status.prepromoted')}
-											</span>
+										<div class="mt-2 rounded border border-[#d6c797] bg-[#eee4c4]/75 px-3 py-1.5 text-center text-[11px] font-semibold text-[#5f4b32]">
+											{character.promotion ? loc(character.promotion.summary) : t('status.prepromoted')}
 										</div>
 									{/if}
 								</div>
-
-								{#if character.promotion?.superProofEligible}
-									<div class="mt-2 inline-flex items-center gap-1.5 rounded border border-[#c89a3c] bg-[#fdf8e7] px-2 py-0.5 text-[11px] font-bold text-[#6e440c]">
-										{#if superProofItem}
-											<span
-												class="pixelated inline-block shrink-0"
-												style={spriteIconStyle(itemIconIndex(superProofItem), 1)}
-											></span>
-										{:else}
-											<Sparkles class="size-3 text-[#c89a3c]" />
-										{/if}
-										<span>{t('status.superProof')} (#201)</span>
-									</div>
-								{/if}
 							</div>
 
-							<!-- Join Chapter Link -->
+							<!-- Super Proof Eligibility Card -->
+							{#if character.promotion?.superProofEligible}
+								<div class="flex items-center gap-2.5 rounded-md border border-[#c89a3c] bg-[#fdf8e7] px-3 py-2">
+									{#if superProofItem?.artworkPath}
+										<img
+											src={assetUrl(superProofItem.artworkPath)}
+											alt={loc(superProofItem.name)}
+											class="pixelated size-7 shrink-0 object-contain"
+										/>
+									{:else if superProofItem}
+										<span
+											class="pixelated inline-block shrink-0"
+											style={spriteIconStyle(itemIconIndex(superProofItem), 1.5)}
+										></span>
+									{:else}
+										<Sparkles class="size-4 shrink-0 text-[#c89a3c]" />
+									{/if}
+									<div class="text-xs font-bold text-[#6e440c]">
+										{t('status.superProof')} (#201)
+									</div>
+								</div>
+							{/if}
+
+							<!-- Join Chapter Card -->
 							{#if character.joinInfo}
-								<div class="flex flex-wrap items-center justify-between gap-2 rounded border border-[#b8a567] bg-[#f6efd9] px-2.5 py-2">
+								<div class="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#b8a567] bg-[#f6efd9] px-3 py-2">
 									<div class="min-w-0 flex-1">
 										<span class="font-bold text-trs-heading">{t('status.joinChapter')}:</span>
 										<span class="ml-1 text-[#2b1e10]">{loc(character.joinInfo.text)}</span>
@@ -867,19 +912,47 @@
 								</div>
 							{/if}
 
+							<!-- Class Stat Caps 4-col Stat Pill Grid -->
 							{#if cls}
-								<div class="rounded border border-[#d5c59b] bg-[#faf4e2] px-2.5 py-2">
-									<div class="mb-1 font-bold text-trs-heading">{t('status.statCaps')}</div>
-									<div class="flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] text-[#2b1e10]">
-										<span>HP {hpMax}</span>
-										<span>Str {cls.caps.str}</span>
-										<span>Mag {cls.caps.mag}</span>
-										<span>Skl {cls.caps.skl}</span>
-										<span>Agi {cls.caps.agi}</span>
-										<span>Def {cls.caps.def}</span>
-										<span>Wlv {cls.caps.wlv}</span>
-										<span>Luk {luckCap}</span>
-										<span>Mov {movCap}</span>
+								<div class="rounded-md border border-[#d5c59b] bg-[#faf4e2] p-2.5">
+									<div class="mb-2 font-bold text-trs-heading">{t('status.statCaps')}</div>
+									<div class="grid grid-cols-3 gap-1.5 sm:grid-cols-5">
+										<div class="flex items-center justify-between rounded border border-[#d6c797] bg-[#f6efd9] px-2 py-1">
+											<span class="text-[10px] font-bold text-trs-muted">{t('stats.hp')}</span>
+											<span class="font-mono text-xs font-bold text-[#2b1e10]">{hpMax}</span>
+										</div>
+										<div class="flex items-center justify-between rounded border border-[#d6c797] bg-[#f6efd9] px-2 py-1">
+											<span class="text-[10px] font-bold text-trs-muted">{t('stats.str')}</span>
+											<span class="font-mono text-xs font-bold text-[#2b1e10]">{cls.caps.str}</span>
+										</div>
+										<div class="flex items-center justify-between rounded border border-[#d6c797] bg-[#f6efd9] px-2 py-1">
+											<span class="text-[10px] font-bold text-trs-muted">{t('stats.mag')}</span>
+											<span class="font-mono text-xs font-bold text-[#2b1e10]">{cls.caps.mag}</span>
+										</div>
+										<div class="flex items-center justify-between rounded border border-[#d6c797] bg-[#f6efd9] px-2 py-1">
+											<span class="text-[10px] font-bold text-trs-muted">{t('stats.skl')}</span>
+											<span class="font-mono text-xs font-bold text-[#2b1e10]">{cls.caps.skl}</span>
+										</div>
+										<div class="flex items-center justify-between rounded border border-[#d6c797] bg-[#f6efd9] px-2 py-1">
+											<span class="text-[10px] font-bold text-trs-muted">{t('stats.agi')}</span>
+											<span class="font-mono text-xs font-bold text-[#2b1e10]">{cls.caps.agi}</span>
+										</div>
+										<div class="flex items-center justify-between rounded border border-[#d6c797] bg-[#f6efd9] px-2 py-1">
+											<span class="text-[10px] font-bold text-trs-muted">{t('stats.def')}</span>
+											<span class="font-mono text-xs font-bold text-[#2b1e10]">{cls.caps.def}</span>
+										</div>
+										<div class="flex items-center justify-between rounded border border-[#d6c797] bg-[#f6efd9] px-2 py-1">
+											<span class="text-[10px] font-bold text-trs-muted">{t('stats.wlv')}</span>
+											<span class="font-mono text-xs font-bold text-[#2b1e10]">{cls.caps.wlv}</span>
+										</div>
+										<div class="flex items-center justify-between rounded border border-[#d6c797] bg-[#f6efd9] px-2 py-1">
+											<span class="text-[10px] font-bold text-trs-muted">{t('stats.luk')}</span>
+											<span class="font-mono text-xs font-bold text-[#2b1e10]">{luckCap}</span>
+										</div>
+										<div class="flex items-center justify-between rounded border border-[#d6c797] bg-[#f6efd9] px-2 py-1">
+											<span class="text-[10px] font-bold text-trs-muted">{t('stats.mov')}</span>
+											<span class="font-mono text-xs font-bold text-[#2b1e10]">{movCap}</span>
+										</div>
 									</div>
 								</div>
 							{/if}

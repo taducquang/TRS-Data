@@ -7,7 +7,7 @@
       "y": 58,
       "chapters": "Maps 1–8",
       "name": {
-        "en": "Kingdom of Wellt",
+        "en": "Kingdom of Welt",
         "ja": "ウェルト王国",
         "vi": "Vương quốc Welt"
       },
@@ -31,7 +31,7 @@
       },
       "factionId": "runan",
       "summary": {
-        "en": "Southern maritime stronghold where Runan held off the Zoa Empire for a year before retreating by sea to Wellt and later launching the mainland liberation.",
+        "en": "Southern maritime stronghold where Runan held off the Zoa Empire for a year before retreating by sea to Welt and later launching the mainland liberation.",
         "ja": "リュナンがゾーア帝国を1年間防ぎ切った南方の港湾拠点。のちにウェルトへ渡り、大陸解放の足掛かりとなる。",
         "vi": "Pháo đài cảng phương Nam nơi Runan cầm chân Đế quốc Zoa suốt một năm trước khi rút sang Welt và mở đường trở lại đại lục."
       }
@@ -49,7 +49,7 @@
       },
       "factionId": "salia",
       "summary": {
-        "en": "Western frontier realm bordering Wellt and the Mermel/Taurus regions. Torn between imperial collaborators and resistance knights loyal to the old alliance.",
+        "en": "Western frontier realm bordering Welt and the Mermel/Taurus regions. Torn between imperial collaborators and resistance knights loyal to the old alliance.",
         "ja": "ウェルトと大陸西岸を結ぶサリア公国。帝国派と解放派の対立が激化し、最初の分岐後すぐの主戦場となる。",
         "vi": "Công quốc biên viễn phía Tây nối liền Welt với đại lục, chia rẽ giữa phe thân Đế quốc và lực lượng kháng chiến."
       }
@@ -174,7 +174,7 @@
         "vi": "Quân Giải phóng Runan"
       },
       "summary": {
-        "en": "Led by Prince Runan of Razelia/Reeve and strategist Eugen. Forms the primary liberation vanguard across Wellt, Salia, Reeve, and Canaan.",
+        "en": "Led by Prince Runan of Razelia/Reeve and strategist Eugen. Forms the primary liberation vanguard across Welt, Salia, Reeve, and Canaan.",
         "ja": "リュナンと軍師オイゲンが率いる解放軍本隊。ウェルトから大陸各地を転戦し、帝国支配からの解放を目指す。",
         "vi": "Do Vương tử Runan và quân sư Eugen dẫn dắt, là lực lượng chủ lực tiến quân giải phóng từ Welt qua Salia, Reeve đến Canaan."
       }
@@ -199,12 +199,12 @@
       "color": "#2f855a",
       "leader": "Sasha / Liza",
       "name": {
-        "en": "Royal House of Wellt",
+        "en": "Royal House of Welt",
         "ja": "ウェルト王家",
         "vi": "Hoàng gia Welt"
       },
       "summary": {
-        "en": "Allied island monarchy granting Runan shelter and Princess Sasha's knights (Kate, Raffin, Lee, Estelle) to repel bandit and imperial threats.",
+        "en": "Allied island monarchy granting Runan shelter and Princess Sasha's knights (Kate, Raffin, Lee, Esther) to repel bandit and imperial threats.",
         "ja": "サーシャ王女やリーザ王妃を擁する同盟国。ラフィンやケイトら騎士団を派遣しリュナン軍を支援する。",
         "vi": "Vương triều đồng minh che chở Runan và phái Công chúa Sasha cùng các kỵ sĩ (Kate, Raffin, Lee, Estelle) tham chiến."
       }

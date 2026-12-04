@@ -162,7 +162,8 @@
 					typeof ch.objective === 'string'
 						? ch.objective
 						: `${ch.objective.en} ${ch.objective.ja} ${ch.objective.vi}`,
-					ch.badges.join(' ')
+					ch.badges.join(' '),
+					ch.tactics ? `${ch.tactics.en} ${ch.tactics.ja} ${ch.tactics.vi}` : ''
 				]
 					.join(' ')
 					.toLowerCase();
@@ -185,7 +186,11 @@
 	}
 
 	function rewriteAssetUrlsInHtml(htmlStr: string): string {
-		return htmlStr.replace(/src="assets\/([^"]+)"/g, (_, p1) => `src="${assetUrl(`assets/${p1}`)}"`);
+		return htmlStr
+			.replace(/\bWellt\b/g, 'Welt')
+			.replace(/\bKodda\s*\(Codha\)/gi, 'Codha')
+			.replace(/\bCodha\s*\(Kodda\)/gi, 'Codha')
+			.replace(/src="assets\/([^"]+)"/g, (_, p1) => `src="${assetUrl(`assets/${p1}`)}"`);
 	}
 
 	let endingsCardsHtml = $derived.by(() => {
@@ -459,6 +464,9 @@
 					{@const dlgEntry = resolveDialogueEntry(ch.mapId)}
 					{@const recruits = ch.recruits ?? []}
 					{@const bosses = ch.bosses ?? []}
+					{@const resolvedStoryChars = ch.portraits
+						.map((pid) => charByPortrait.get(pid))
+						.filter((c): c is Character => Boolean(c))}
 					<article
 						id={ch.id}
 						class="trs-card scroll-mt-20 overflow-hidden transition {isActive
@@ -476,7 +484,7 @@
 							<div class="min-w-0 space-y-1.5">
 								<div class="flex flex-wrap items-center gap-2">
 									<span class="rounded-full border px-2.5 py-0.5 text-[11px] font-semibold {routeBadgeStyle(ch.route)}">
-										{ch.route}
+										{routeLabels[ch.route as RouteFilter] ? loc(routeLabels[ch.route as RouteFilter]) : ch.route}
 									</span>
 									{#if ch.mapId}
 										<span class="rounded-md border border-trs-border bg-trs-surface-alt px-2 py-0.5 font-mono text-[11px] font-bold text-trs-heading">
@@ -562,25 +570,28 @@
 												<div class="mb-2.5 flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#1d754e] uppercase">
 													<Users class="size-3.5" aria-hidden="true" />
 													<span>
-														{loc({
-															en: `Featured Allies & Recruits (${recruits.length})`,
-															ja: `味方・加入ユニット (${recruits.length})`,
-															vi: `Đồng minh & Thu phục (${recruits.length})`
-														})}
+														{t('wt.newRecruits')} ({recruits.length})
 													</span>
 												</div>
 												<div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
 													{#each recruits as rec, ridx (`rec-${rec.charId}-${ridx}`)}
+														{@const isNewRecruit = rec.isNewRecruit !== false}
+														{@const effectiveLevel = isNewRecruit ? (rec.recruitLevel ?? rec.level) : null}
+														{@const lvlNum = typeof effectiveLevel === 'number' && effectiveLevel > 0 ? effectiveLevel : null}
 														<CharacterHoverCard
 															character={charById.get(rec.charId) ?? null}
 															charId={rec.charId || undefined}
 															portraitPath={rec.portraitPath}
 															nameOverride={rec.name}
-															levelOverride={rec.level}
+															levelOverride={lvlNum}
 															classNameOverride={rec.className}
 															roleLabel={rec.className
-																? `${loc(rec.className)} • Lv ${rec.level}`
-																: `Lv ${rec.level}`}
+																? lvlNum !== null
+																	? `${loc(rec.className)} • Lv ${lvlNum}`
+																	: loc(rec.className)
+																: lvlNum !== null
+																	? `Lv ${lvlNum}`
+																	: undefined}
 															size="md"
 															tone="ally"
 															block={true}
@@ -625,7 +636,7 @@
 											</div>
 										{/if}
 									</div>
-								{:else if ch.portraits.length > 0}
+								{:else if resolvedStoryChars.length > 0}
 									<div class="trs-scroll-inset p-3.5">
 										<div class="mb-2.5 flex items-center gap-1.5 text-xs font-bold tracking-wider text-trs-heading uppercase">
 											<Shield class="size-3.5" aria-hidden="true" />
@@ -638,17 +649,19 @@
 											</span>
 										</div>
 										<div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
-											{#each ch.portraits as pid (pid)}
-												{@const linkedChar = charByPortrait.get(pid)}
-												{#if linkedChar}
-													<CharacterHoverCard
-														character={linkedChar}
-														size="md"
-														tone={linkedChar.isPlayable ? 'ally' : 'gold'}
-														block={true}
-														onclick={(c) => (inspectedChar = c)}
-													/>
-												{/if}
+											{#each resolvedStoryChars as linkedChar, sidx (`story-${linkedChar.id}-${sidx}`)}
+												{@const linkedClass = linkedChar.defaultClassId
+													? classById.get(linkedChar.defaultClassId)
+													: undefined}
+												<CharacterHoverCard
+													character={linkedChar}
+													levelOverride={null}
+													roleLabel={linkedClass ? loc(linkedClass.name) : undefined}
+													size="md"
+													tone={linkedChar.isPlayable ? 'ally' : 'gold'}
+													block={true}
+													onclick={(c) => (inspectedChar = c)}
+												/>
 											{/each}
 										</div>
 									</div>
@@ -684,7 +697,7 @@
 
 									<div class="{ch.mapId ? 'xl:col-span-8' : ''} min-w-0">
 										<div class="prose-trs overflow-x-auto">
-											{@html rewriteAssetUrlsInHtml(ch.proseHtml)}
+											{@html rewriteAssetUrlsInHtml(ch.prose ? loc(ch.prose) : ch.proseHtml)}
 										</div>
 									</div>
 								</div>

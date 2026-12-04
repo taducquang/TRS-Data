@@ -81,3 +81,9 @@ dotnet run --project src/TRS.Extractor.Cli -- unused-report --rom "Tearing Saga 
 - `docs/DISC_FORMAT.md` — PS1 ISO9660 `MODE2/2352` layout, `.AR` archives, `.TIM`, `/BM1/`, `/U1/`, `/BU/`, `.MES`, and `.XA`/`.STR`/`.SEQ` specs.
 - `docs/UNUSED_CONTENT.md` — Unused-content scanner methodology and findings.
 - `docs/analytics/` — Reverse-engineering notes and format indexes.
+
+## Credits
+
+- **Original Game:** *TearRing Saga: Yutona Heroes War Chronicles* (`SLPS_031.77`, PS1) by Tirnanog / Enterbrain.
+- **English Translation Patch (v1.04):** **Aethin** (`serenesforest.net`) — [TearRing Saga New Translation Finished (v1.04)](https://forums.serenesforest.net/topic/53111-tearring-saga-new-translation-finished-v104/)
+- **Vietnamese Translation Patch:** **Sufami** — [Vietnamese Localization Post (SuperFamicom65816)](https://www.facebook.com/SuperFamicom65816/posts/tear-ring-saga-t%C3%AAn-ban-%C4%91%E1%BA%A7u-l%C3%A0-emblem-saga-%C4%91%C6%B0%E1%BB%A3c-r%E1%BA%A5t-nhi%E1%BB%81u-tay-ch%C6%A1i-game-vi%E1%BB%87t-nam/407995081814809/)

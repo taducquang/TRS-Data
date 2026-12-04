@@ -83,6 +83,23 @@ const ja: Record<string, string> = {
 	'home.openMaps': 'マップビューアを開く',
 	'home.campaignFlow': 'ルート分岐フロー',
 	'home.modules': 'アーカイブ一覧',
+	'home.creditsTitle': '翻訳パッチクレジット',
+	'home.creditsEn': '英語版パッチ (v1.04)',
+	'home.creditsVi': 'ベトナム語版パッチ',
+
+	'wt.newRecruits': '新加入ユニット',
+
+	'maps.shopInventory': '店の品揃え',
+	'maps.houseVisit': '民家・訪問イベント',
+	'maps.openDialogue': '会話を開く',
+	'maps.rewardItem': '入手アイテム',
+	'maps.unitSpawns': '配置ユニット',
+
+	'anim.classes': '兵種',
+	'anim.monsters': '魔物',
+	'anim.heroes': '英雄',
+	'anim.variants': '武器・派生',
+	'anim.portraitExpr': '表情パターン',
 
 	'chars.playable': '仲間ユニット',
 	'chars.npcs': 'ボス・NPC',
@@ -92,6 +109,8 @@ const ja: Record<string, string> = {
 	'chars.startingItems': '初期装備',
 
 	'db.weapons': '武器・アイテム',
+	'db.weaponsMagic': '武器・魔法',
+	'db.itemsConsumables': '道具・消耗品',
 	'db.classes': '兵種クラス',
 	'db.skills': 'スキル',
 	'db.terrains': '地形効果',

@@ -2,7 +2,7 @@
 	import { ZoomIn, ZoomOut, RotateCcw, Maximize2 } from 'lucide-svelte';
 	import { assetUrl } from '$lib/utils/assets';
 	import { loc } from '$lib/stores/i18n.svelte';
-	import type { TrsTerrain, TrsItem } from '$lib/types';
+	import type { LocalizedText, TrsTerrain, TrsItem } from '$lib/types';
 
 	export interface MapSlotMarker {
 		groupIndex: number;
@@ -23,6 +23,10 @@
 		itemId?: number;
 		eventSceneId?: number;
 		sceneId?: number;
+		shopId?: number | null;
+		dialogueFileId?: string | null;
+		verifiedSceneId?: number | null;
+		itemName?: LocalizedText | null;
 		source: 'spot' | 'event';
 	}
 
@@ -44,6 +48,7 @@
 		pixelHeight: number;
 		tilesX: number;
 		tilesY: number;
+		dialogueFileId?: string | null;
 		placementGroups: Array<{
 			groupIndex: number;
 			role: string;
@@ -244,6 +249,10 @@
 				eventType: raw.eventType as number | undefined,
 				itemId: raw.itemId as number | undefined,
 				eventSceneId: raw.eventSceneId as number | undefined,
+				shopId: (raw.shopId as number | null | undefined) ?? null,
+				dialogueFileId: (raw.dialogueFileId as string | null | undefined) ?? null,
+				verifiedSceneId: (raw.verifiedSceneId as number | null | undefined) ?? null,
+				itemName: (raw.itemName as LocalizedText | null | undefined) ?? null,
 				source: 'spot'
 			});
 		}
@@ -262,6 +271,14 @@
 				itemId: (raw.itemId as number | undefined) || existing?.itemId,
 				sceneId: raw.sceneId as number | undefined,
 				eventSceneId: existing?.eventSceneId ?? (raw.sceneId as number | undefined),
+				shopId: (raw.shopId as number | null | undefined) ?? existing?.shopId ?? null,
+				dialogueFileId:
+					(raw.dialogueFileId as string | null | undefined) ?? existing?.dialogueFileId ?? null,
+				verifiedSceneId:
+					(raw.verifiedSceneId as number | null | undefined) ??
+					existing?.verifiedSceneId ??
+					null,
+				itemName: (raw.itemName as LocalizedText | null | undefined) ?? existing?.itemName ?? null,
 				source: 'event'
 			});
 		}

@@ -48,7 +48,7 @@
 			id: 'pick1-narron-or-lee',
 			group: 'picks',
 			label: {
-				en: 'Wellt 1st Pick (Post-Map 1): Choose Narron (Elite), Lee (Defense Staff), Ezekiel (Leteena), or Ruka',
+				en: 'Welt 1st Pick (Post-Map 1): Choose Narron (Elite), Lee (Defense Staff), Ezekiel (Leteena), or Ruka',
 				ja: 'ウェルト第1選択（1章後）: ナロン・リー（守りの杖）・エゼキエル（レティーナ）・ルカから選択',
 				vi: 'Chọn tướng lần 1 (Sau C1): Narron, Lee (Trượng phòng thủ), Ezekiel (Leteena) hoặc Ruka'
 			}
@@ -57,7 +57,7 @@
 			id: 'pick2-brahd',
 			group: 'picks',
 			label: {
-				en: 'Wellt/Brahd 2nd Pick (Pre-Split 1): Pick Ezekiel (if needed for Leteena) or Lionel (Spear Knight)',
+				en: 'Welt/Brahd 2nd Pick (Pre-Split 1): Pick Ezekiel (if needed for Leteena) or Lionel (Spear Knight)',
 				ja: '第2選択（第1分岐前）: レティーナ目的ならエゼキエル、戦力重視ならライオネルを選択',
 				vi: 'Chọn tướng lần 2 (Trước chia quân 1): Chọn Ezekiel (nếu lấy Leteena) hoặc Lionel'
 			}
@@ -210,7 +210,7 @@
 	];
 
 	const arenaLocations = [
-		{ mapId: 'BM07', chapter: 'Map 7', coords: '(13, 17)', note: { en: 'Wellt Liberation Arena', ja: 'ウェルト解放戦 闘技場', vi: 'Đấu trường Giải phóng Welt' } },
+		{ mapId: 'BM07', chapter: 'Map 7', coords: '(13, 17)', note: { en: 'Welt Liberation Arena', ja: 'ウェルト解放戦 闘技場', vi: 'Đấu trường Giải phóng Welt' } },
 		{ mapId: 'BM55', chapter: 'Map 14', coords: '(5, 6)', note: { en: 'Brahd / Oaks Arena', ja: 'オークス/ブラード 闘技場', vi: 'Đấu trường Thị trấn Oaks' } },
 		{ mapId: 'BM72', chapter: 'Verge Hub', coords: '(7, 8)', note: { en: 'Verge / Senay Hub Arena (also BM96)', ja: 'ヴェルジェ/セネ 闘技場 (BM96共通)', vi: 'Đấu trường Verje / Senay' } },
 		{ mapId: 'BM105', chapter: 'Map 29', coords: '(11, 7)', note: { en: 'Granada Endgame Arena', ja: 'グラナダ奪還戦 闘技場', vi: 'Đấu trường Granada C29' } },
@@ -293,6 +293,13 @@
 	function rewriteAssetUrlsInHtml(htmlStr: string): string {
 		return htmlStr
 			.replace(/<div class="section-head">[\s\S]*?<\/div>/, '')
+			.replace(
+				/<div class="vis-box">\s*<h3>Morse Tower 1F[\s\S]*?<\/h3>[\s\S]*?<\/figure>\s*<\/div>\s*<\/div>/,
+				''
+			)
+			.replace(/\bWellt\b/g, 'Welt')
+			.replace(/\bKodda\s*\(Codha\)/gi, 'Codha')
+			.replace(/\bCodha\s*\(Kodda\)/gi, 'Codha')
 			.replace(/src="assets\/([^"]+)"/g, (_, p1) => `src="${assetUrl(`assets/${p1}`)}"`);
 	}
 
