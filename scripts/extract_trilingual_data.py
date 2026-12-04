@@ -2200,7 +2200,22 @@ def main():
                     f_tim = ar_entries.get("F.TIM")
                     if f_tim:
                         ie1_ef_raw[int(m_ef.group(1))] = f_tim
+        u1_s_archives: dict[int, dict[str, bytes]] = {}
+        for fn in sorted(jp_iso.list_dir("U1")):
+            m_u1 = re.match(r"^U(\d+)S\.AR$", fn, re.I)
+            if m_u1:
+                raw_u1 = jp_iso.read_file(f"U1/{fn}")
+                if raw_u1:
+                    u1_s_archives[int(m_u1.group(1))] = parse_ar_archive(raw_u1)
         wintim_raw = jp_iso.read_file("I1/WINTIM.AR")
+
+    # Parse SLPS_031.77 0xAF38C (228 x 8-byte personal unit sprite/palette entries: charId, classId, uOverride, palIdx)
+    slps_af38c_map: dict[tuple[int, int], tuple[int, int]] = {}
+    for _i_af in range(228):
+        _cid_af, _cls_af, _uovr_af, _pal_af = struct.unpack_from("<4h", slps_jp_bin, 0xAF38C + _i_af * 8)
+        if _cid_af == 0 and _cls_af == 0 and _uovr_af == 0 and _pal_af == 0:
+            break
+        slps_af38c_map[(_cid_af, _cls_af)] = (_uovr_af, _pal_af)
 
     if wintim_raw:
         skill_sheet_im = decode_skill_sheet(wintim_raw)
@@ -2981,22 +2996,55 @@ def main():
             else []
         )
 
-        # SLPS_031.77 0x80051f24..0x80052090 + 0xaf38c map unit chibi sprite sheets (/U1/Uxxx/s_d.webp)
+        # SLPS_031.77 0x80051f24..0x80052090 + 0xAF38C personal map unit chibi sprites (/U1/UxxxS.AR S_D.TIM + S_D_{pal}.CLT)
         char_is_female = bool(canon_u.get("isFemale")) if canon_u else False
         def_cls_id = canon_u["classId"] if canon_u else None
-        if cid == 5 and 54 in available_u_ids:
-            u_char_id = 54  # SLPS 0xaf38c Sasha Princess override
-        elif def_cls_id is not None:
-            if char_is_female and (200 + def_cls_id) in available_u_ids:
-                u_char_id = 200 + def_cls_id
-            elif def_cls_id in available_u_ids:
-                u_char_id = def_cls_id
-            elif (def_cls_id - 1) in available_u_ids:
-                u_char_id = def_cls_id - 1
+        units_chars_dir = out_assets / "sprites/units_chars"
+        units_chars_dir.mkdir(parents=True, exist_ok=True)
+
+        def _resolve_u_and_pal(target_cid: int, target_cls_id: int | None, is_fem: bool) -> tuple[int, int]:
+            u_ovr, p_idx = slps_af38c_map.get((target_cid, target_cls_id or 0), (0, 0))
+            if u_ovr > 0 and u_ovr in available_u_ids:
+                u_resolved = u_ovr
+            elif target_cid == 5 and target_cls_id in (34, 36, 54) and 54 in available_u_ids:
+                u_resolved = 54
+            elif target_cls_id is not None:
+                if is_fem and (200 + target_cls_id) in available_u_ids:
+                    u_resolved = 200 + target_cls_id
+                elif target_cls_id in available_u_ids:
+                    u_resolved = target_cls_id
+                elif (target_cls_id - 1) in available_u_ids:
+                    u_resolved = target_cls_id - 1
+                else:
+                    u_resolved = 140 if 140 in available_u_ids else 0
             else:
-                u_char_id = 140 if 140 in available_u_ids else 0
-        else:
-            u_char_id = 140 if 140 in available_u_ids else 0
+                u_resolved = 140 if 140 in available_u_ids else 0
+            return u_resolved, p_idx
+
+        def _write_char_unit_sprite(target_cid: int, u_num: int, pal_num: int) -> str | None:
+            ar_ent = u1_s_archives.get(u_num)
+            if not ar_ent or "S_D.TIM" not in ar_ent:
+                return None
+            tim_buf = bytearray(ar_ent["S_D.TIM"])
+            clt_key = f"S_D_{pal_num}.CLT"
+            if pal_num > 0 and clt_key in ar_ent:
+                cd = ar_ent[clt_key]
+                cmagic = struct.unpack_from("<I", cd, 0)[0]
+                coff = 20 if cmagic == 0x10 else 0
+                cbytes = cd[coff : coff + min(512, len(cd) - coff)]
+                tim_buf[20 : 20 + len(cbytes)] = cbytes
+            im_u = decode_tim_rgba(bytes(tim_buf), force_opaque=False)
+            if im_u is None:
+                return None
+            fname_u = f"C{target_cid:03d}_U{u_num:03d}_s_d.webp"
+            im_u.save(units_chars_dir / fname_u, "WEBP", lossless=True, method=4)
+            return f"assets/sprites/units_chars/{fname_u}"
+
+        u_char_id, base_pal_idx = _resolve_u_and_pal(cid, def_cls_id, char_is_female)
+        has_personal_unit = (wt_row is not None) or ((cid, def_cls_id or 0) in slps_af38c_map)
+        personal_sprite_path = _write_char_unit_sprite(cid, u_char_id, base_pal_idx) if has_personal_unit else None
+        char_map_sprite_path = personal_sprite_path or f"assets/sprites/units/U{u_char_id:03d}/s_d.webp"
+        char_map_sprite_meta = f"assets/sprites/units/U{u_char_id:03d}/s_d.json"
 
         innate_ids = list(canon_u.get("skillIds", [])) if canon_u else []
         innate_set = set(innate_ids)
@@ -3031,23 +3079,27 @@ def main():
                                 "source": "class_level",
                                 "level": int(cs["level"]),
                             })
+            promo_steps_built: list[dict[str, Any]] = []
+            for (st_cid, st_meth, st_iid, st_lv, st_note) in promo_steps_meta:
+                st_u_id, st_pal = _resolve_u_and_pal(cid, st_cid, char_is_female)
+                st_personal_path = _write_char_unit_sprite(cid, st_u_id, st_pal) if st_cid else None
+                promo_steps_built.append({
+                    "targetClassId": st_cid,
+                    "targetClassName": (
+                        class_by_id[st_cid]["name"]
+                        if st_cid and st_cid in class_by_id
+                        else {"en": "Unknown", "ja": "不明", "vi": "Không rõ"}
+                    ),
+                    "method": st_meth,
+                    "itemId": st_iid,
+                    "minLevel": st_lv,
+                    "note": st_note,
+                    "mapSpritePath": st_personal_path or (f"assets/sprites/units/U{st_u_id:03d}/s_d.webp" if st_cid else None),
+                    "mapSpriteMetaPath": f"assets/sprites/units/U{st_u_id:03d}/s_d.json" if st_cid else None,
+                })
             promo_block = {
                 "status": promo_status,
-                "steps": [
-                    {
-                        "targetClassId": st_cid,
-                        "targetClassName": (
-                            class_by_id[st_cid]["name"]
-                            if st_cid and st_cid in class_by_id
-                            else {"en": "Unknown", "ja": "不明", "vi": "Không rõ"}
-                        ),
-                        "method": st_meth,
-                        "itemId": st_iid,
-                        "minLevel": st_lv,
-                        "note": st_note,
-                    }
-                    for (st_cid, st_meth, st_iid, st_lv, st_note) in promo_steps_meta
-                ],
+                "steps": promo_steps_built,
                 "superProofEligible": bool(raw_super_ok) if promo_status != "none" else False,
                 "summary": promo_summary,
             }
@@ -3067,7 +3119,8 @@ def main():
                 "talkPortraitPath": talk_portrait_path,
                 "portraits": portraits_variants,
                 "mapSpriteId": f"U{u_char_id:03d}",
-                "mapSpritePath": f"assets/sprites/units/U{u_char_id:03d}/s_d.webp",
+                "mapSpritePath": char_map_sprite_path,
+                "mapSpriteMetaPath": char_map_sprite_meta,
                 "titles": [t["name"] for t in title_by_char.get(cid, [])],
                 "defaultClassId": def_cls_id,
                 "baseLevel": canon_u["lv"] if canon_u else None,

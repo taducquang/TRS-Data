@@ -76,7 +76,8 @@
       }
     ],
     "mapSpriteId": "U067",
-    "mapSpritePath": "assets/sprites/units/U067/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C001_U067_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U067/s_d.json",
     "titles": [
       {
         "en": "Heir to Razelia",
@@ -3291,7 +3292,9 @@
             "en": "Automatic story promotion after clearing Map 26A or Map 26B.",
             "ja": "26A章または26B章クリア後のイベントで自動クラスチェンジ。",
             "vi": "Tự động thăng cấp theo cốt truyện sau khi qua Chương 26A hoặc 26B."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C001_U068_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U068/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -3415,7 +3418,8 @@
       }
     ],
     "mapSpriteId": "U102",
-    "mapSpritePath": "assets/sprites/units/U102/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C002_U102_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U102/s_d.json",
     "titles": [
       {
         "en": "Granadan Pirate",
@@ -3909,7 +3913,8 @@
       }
     ],
     "mapSpriteId": "U009",
-    "mapSpritePath": "assets/sprites/units/U009/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C003_U009_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U009/s_d.json",
     "titles": [
       {
         "en": "Razelian Knight",
@@ -4450,7 +4455,9 @@
             "en": "Use Knight Crest at Lv 10+.",
             "ja": "Lv10以上で「ナイトのあかし」を使用。",
             "vi": "Dùng Knight Crest khi đạt Lv 10+."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C003_U007_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U007/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -4594,7 +4601,8 @@
       }
     ],
     "mapSpriteId": "U009",
-    "mapSpritePath": "assets/sprites/units/U009/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C004_U009_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U009/s_d.json",
     "titles": [
       {
         "en": "Razelian Knight",
@@ -5170,7 +5178,9 @@
             "en": "Use Knight Crest at Lv 10+.",
             "ja": "Lv10以上で「ナイトのあかし」を使用。",
             "vi": "Dùng Knight Crest khi đạt Lv 10+."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C004_U007_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U007/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -5324,7 +5334,8 @@
       }
     ],
     "mapSpriteId": "U054",
-    "mapSpritePath": "assets/sprites/units/U054/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C005_U054_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U054/s_d.json",
     "titles": [
       {
         "en": "Young Princess",
@@ -6012,7 +6023,9 @@
             "en": "Step 1: Use *Pegasus Flute (wait until Lv 10 in Princess to learn all skills first).",
             "ja": "第1段階：「☆天馬の笛」で昇格（プリンセスLv10の全スキル習得後推奨）。",
             "vi": "Bước 1: Dùng *Pegasus Flute (nên đợi Lv 10 ở lớp Princess để học hết kỹ năng)."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C005_U033_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U033/s_d.json"
         },
         {
           "targetClassId": 29,
@@ -6028,7 +6041,9 @@
             "en": "Step 2: Use Wyvern Flute at Lv 10+ as Pegasus Knight.",
             "ja": "第2段階：ペガサスナイトLv10以上で「神竜の笛」を使用。",
             "vi": "Bước 2: Dùng Wyvern Flute khi đạt Lv 10+ ở lớp Pegasus Knight."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C005_U029_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U029/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -6152,7 +6167,8 @@
       }
     ],
     "mapSpriteId": "U049",
-    "mapSpritePath": "assets/sprites/units/U049/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C006_U049_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U049/s_d.json",
     "titles": [
       {
         "en": "Weltese Knight",
@@ -6730,7 +6746,9 @@
             "en": "Use Knight Crest at Lv 10+.",
             "ja": "Lv10以上で「ナイトのあかし」を使用。",
             "vi": "Dùng Knight Crest khi đạt Lv 10+."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C006_U219_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U219/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -6854,7 +6872,8 @@
       }
     ],
     "mapSpriteId": "U109",
-    "mapSpritePath": "assets/sprites/units/U109/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C007_U109_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U109/s_d.json",
     "titles": [
       {
         "en": "Eisenbach's Heir",
@@ -7345,7 +7364,9 @@
             "en": "Use Sage's Cloak at Lv 10+.",
             "ja": "Lv10以上で「せいじゃのあかし」を使用。",
             "vi": "Dùng Sage's Cloak khi đạt Lv 10+."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C007_U107_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U107/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -7469,7 +7490,8 @@
       }
     ],
     "mapSpriteId": "U094",
-    "mapSpritePath": "assets/sprites/units/U094/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C008_U094_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U094/s_d.json",
     "titles": [
       {
         "en": "Local Woodcutter",
@@ -7865,7 +7887,9 @@
             "en": "Use Hero Crest at Lv 10+.",
             "ja": "Lv10以上で「ゆうしゃのあかし」を使用。",
             "vi": "Dùng Hero Crest khi đạt Lv 10+."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C008_U087_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U087/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -7989,7 +8013,8 @@
       }
     ],
     "mapSpriteId": "U292",
-    "mapSpritePath": "assets/sprites/units/U292/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C009_U292_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U292/s_d.json",
     "titles": [
       {
         "en": "Red-Haired Girl",
@@ -8504,7 +8529,9 @@
             "en": "Use Hero Crest at Lv 10+.",
             "ja": "Lv10以上で「ゆうしゃのあかし」を使用。",
             "vi": "Dùng Hero Crest khi đạt Lv 10+."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C009_U285_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U285/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -8638,7 +8665,8 @@
       }
     ],
     "mapSpriteId": "U148",
-    "mapSpritePath": "assets/sprites/units/U148/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C010_U148_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U148/s_d.json",
     "titles": [
       {
         "en": "Shaman of Water",
@@ -9540,7 +9568,8 @@
       }
     ],
     "mapSpriteId": "U048",
-    "mapSpritePath": "assets/sprites/units/U048/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C011_U048_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U048/s_d.json",
     "titles": [
       {
         "en": "Weltese Lancer",
@@ -9947,7 +9976,9 @@
             "en": "Use Knight Crest at Lv 10+.",
             "ja": "Lv10以上で「ナイトのあかし」を使用。",
             "vi": "Dùng Knight Crest khi đạt Lv 10+."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C011_U051_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U051/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -10111,7 +10142,8 @@
       }
     ],
     "mapSpriteId": "U031",
-    "mapSpritePath": "assets/sprites/units/U031/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C012_U031_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U031/s_d.json",
     "titles": [
       {
         "en": "Sorrowful Knight",
@@ -10734,7 +10766,8 @@
       }
     ],
     "mapSpriteId": "U096",
-    "mapSpritePath": "assets/sprites/units/U096/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C013_U096_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U096/s_d.json",
     "titles": [
       {
         "en": "Suspicious Guy",
@@ -11335,7 +11368,8 @@
       }
     ],
     "mapSpriteId": "U092",
-    "mapSpritePath": "assets/sprites/units/U092/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C014_U092_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U092/s_d.json",
     "titles": [
       {
         "en": "Reaper of Schram",
@@ -11715,7 +11749,9 @@
             "en": "Use Hero Crest at Lv 10+.",
             "ja": "Lv10以上で「ゆうしゃのあかし」を使用。",
             "vi": "Dùng Hero Crest khi đạt Lv 10+."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C014_U085_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U085/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -11839,7 +11875,8 @@
       }
     ],
     "mapSpriteId": "U033",
-    "mapSpritePath": "assets/sprites/units/U033/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C015_U033_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U033/s_d.json",
     "titles": [
       {
         "en": "Knight on Wings",
@@ -12224,7 +12261,9 @@
             "en": "Use Wyvern Flute at Lv 10+.",
             "ja": "Lv10以上で「神竜の笛」を使用。",
             "vi": "Dùng Wyvern Flute khi đạt Lv 10+."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C015_U029_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U029/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -12348,7 +12387,8 @@
       }
     ],
     "mapSpriteId": "U009",
-    "mapSpritePath": "assets/sprites/units/U009/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C016_U009_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U009/s_d.json",
     "titles": [
       {
         "en": "Aspiring Knight",
@@ -12585,7 +12625,9 @@
             "en": "Use Knight Crest at Lv 10+.",
             "ja": "Lv10以上で「ナイトのあかし」を使用。",
             "vi": "Dùng Knight Crest khi đạt Lv 10+."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C016_U015_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U015/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -12709,7 +12751,8 @@
       }
     ],
     "mapSpriteId": "U060",
-    "mapSpritePath": "assets/sprites/units/U060/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C017_U060_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U060/s_d.json",
     "titles": [
       {
         "en": "Hunter from Lot",
@@ -13062,7 +13105,8 @@
       }
     ],
     "mapSpriteId": "U007",
-    "mapSpritePath": "assets/sprites/units/U007/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C018_U007_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U007/s_d.json",
     "titles": [
       {
         "en": "Paladin of Welt",
@@ -13783,7 +13827,8 @@
       }
     ],
     "mapSpriteId": "U055",
-    "mapSpritePath": "assets/sprites/units/U055/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C019_U055_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U055/s_d.json",
     "titles": [
       {
         "en": "Weltese Knight",
@@ -14109,7 +14154,9 @@
             "en": "Use Knight Crest at Lv 10+.",
             "ja": "Lv10以上で「ナイトのあかし」を使用。",
             "vi": "Dùng Knight Crest khi đạt Lv 10+."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C019_U027_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U027/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -14253,7 +14300,8 @@
       }
     ],
     "mapSpriteId": "U110",
-    "mapSpritePath": "assets/sprites/units/U110/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C020_U110_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U110/s_d.json",
     "titles": [
       {
         "en": "Shaman of Fire",
@@ -15759,7 +15807,8 @@
       }
     ],
     "mapSpriteId": "U005",
-    "mapSpritePath": "assets/sprites/units/U005/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C021_U005_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U005/s_d.json",
     "titles": [
       {
         "en": "Lady of Mars",
@@ -16505,7 +16554,8 @@
       }
     ],
     "mapSpriteId": "U311",
-    "mapSpritePath": "assets/sprites/units/U311/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C022_U311_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U311/s_d.json",
     "titles": [
       {
         "en": "Mage of Light",
@@ -16940,7 +16990,9 @@
             "en": "Use Sage's Cloak at Lv 10+.",
             "ja": "Lv10以上で「せいじゃのあかし」を使用。",
             "vi": "Dùng Sage's Cloak khi đạt Lv 10+."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C022_U307_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U307/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -17074,7 +17126,8 @@
       }
     ],
     "mapSpriteId": "U295",
-    "mapSpritePath": "assets/sprites/units/U295/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C023_U295_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U295/s_d.json",
     "titles": [
       {
         "en": "Archer of Selba",
@@ -17390,7 +17443,9 @@
             "en": "Use Hero Crest at Lv 10+.",
             "ja": "Lv10以上で「ゆうしゃのあかし」を使用。",
             "vi": "Dùng Hero Crest khi đạt Lv 10+."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C023_U252_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U252/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -17514,7 +17569,8 @@
       }
     ],
     "mapSpriteId": "U055",
-    "mapSpritePath": "assets/sprites/units/U055/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C024_U055_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U055/s_d.json",
     "titles": [
       {
         "en": "Wild Ox of Barge",
@@ -17822,7 +17878,9 @@
             "en": "Use Knight Crest at Lv 10+.",
             "ja": "Lv10以上で「ナイトのあかし」を使用。",
             "vi": "Dùng Knight Crest khi đạt Lv 10+."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C024_U056_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U056/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -17946,7 +18004,8 @@
       }
     ],
     "mapSpriteId": "U023",
-    "mapSpritePath": "assets/sprites/units/U023/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C025_U023_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U023/s_d.json",
     "titles": [
       {
         "en": "Lord of Selba",
@@ -18623,6 +18682,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -18714,7 +18774,8 @@
       }
     ],
     "mapSpriteId": "U021",
-    "mapSpritePath": "assets/sprites/units/U021/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C027_U021_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U021/s_d.json",
     "titles": [
       {
         "en": "Selban Nomad",
@@ -19028,7 +19089,9 @@
             "en": "Use Knight Crest at Lv 10+.",
             "ja": "Lv10以上で「ナイトのあかし」を使用。",
             "vi": "Dùng Knight Crest khi đạt Lv 10+."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C027_U023_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U023/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -19152,7 +19215,8 @@
       }
     ],
     "mapSpriteId": "U017",
-    "mapSpritePath": "assets/sprites/units/U017/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C028_U017_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U017/s_d.json",
     "titles": [
       {
         "en": "Knight of Arless",
@@ -19645,7 +19709,8 @@
       }
     ],
     "mapSpriteId": "U093",
-    "mapSpritePath": "assets/sprites/units/U093/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C029_U093_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U093/s_d.json",
     "titles": [
       {
         "en": "Granadan Soldier",
@@ -20003,7 +20068,9 @@
             "en": "Use Hero Crest at Lv 10+.",
             "ja": "Lv10以上で「ゆうしゃのあかし」を使用。",
             "vi": "Dùng Hero Crest khi đạt Lv 10+."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C029_U084_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U084/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -20127,7 +20194,8 @@
       }
     ],
     "mapSpriteId": "U306",
-    "mapSpritePath": "assets/sprites/units/U306/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C030_U306_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U306/s_d.json",
     "titles": [
       {
         "en": "Beacon of Hope",
@@ -20674,7 +20742,8 @@
       }
     ],
     "mapSpriteId": "U308",
-    "mapSpritePath": "assets/sprites/units/U308/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C031_U308_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U308/s_d.json",
     "titles": [
       {
         "en": "Pure Light",
@@ -21125,7 +21194,8 @@
       }
     ],
     "mapSpriteId": "U296",
-    "mapSpritePath": "assets/sprites/units/U296/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C032_U296_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U296/s_d.json",
     "titles": [
       {
         "en": "Cat Burglar",
@@ -21513,7 +21583,8 @@
       }
     ],
     "mapSpriteId": "U209",
-    "mapSpritePath": "assets/sprites/units/U209/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C033_U209_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U209/s_d.json",
     "titles": [
       {
         "en": "Silva's Daughter",
@@ -21818,7 +21889,9 @@
             "en": "Use Knight Crest at Lv 10+.",
             "ja": "Lv10以上で「ナイトのあかし」を使用。",
             "vi": "Dùng Knight Crest khi đạt Lv 10+."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C033_U217_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U217/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -21942,7 +22015,8 @@
       }
     ],
     "mapSpriteId": "U033",
-    "mapSpritePath": "assets/sprites/units/U033/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C034_U033_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U033/s_d.json",
     "titles": [
       {
         "en": "Knight on Wings",
@@ -22400,7 +22474,9 @@
             "en": "Use Wyvern Flute at Lv 10+.",
             "ja": "Lv10以上で「神竜の笛」を使用。",
             "vi": "Dùng Wyvern Flute khi đạt Lv 10+."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C034_U029_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U029/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -22524,7 +22600,8 @@
       }
     ],
     "mapSpriteId": "U004",
-    "mapSpritePath": "assets/sprites/units/U004/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C035_U004_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U004/s_d.json",
     "titles": [
       {
         "en": "Fire Mage",
@@ -22932,7 +23009,9 @@
             "en": "Use Sage's Cloak at Lv 10+.",
             "ja": "Lv10以上で「せいじゃのあかし」を使用。",
             "vi": "Dùng Sage's Cloak khi đạt Lv 10+."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C035_U107_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U107/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -23066,7 +23145,8 @@
       }
     ],
     "mapSpriteId": "U209",
-    "mapSpritePath": "assets/sprites/units/U209/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C036_U209_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U209/s_d.json",
     "titles": [
       {
         "en": "Razelian Girl",
@@ -23377,7 +23457,9 @@
             "en": "Use Knight Crest at Lv 10+.",
             "ja": "Lv10以上で「ナイトのあかし」を使用。",
             "vi": "Dùng Knight Crest khi đạt Lv 10+."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C036_U207_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U207/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -23561,7 +23643,8 @@
       }
     ],
     "mapSpriteId": "U089",
-    "mapSpritePath": "assets/sprites/units/U089/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C037_U089_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U089/s_d.json",
     "titles": [
       {
         "en": "The Sea Lion",
@@ -27000,7 +27083,9 @@
             "en": "Automatic story promotion after liberating Brahd/Granada in Map 29.",
             "ja": "29章クリア後のイベントでハイドハンターへ自動クラスチェンジ。",
             "vi": "Tự động thăng cấp lên Stealth Hunter theo cốt truyện sau Chương 29."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C037_U069_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U069/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -27124,7 +27209,8 @@
       }
     ],
     "mapSpriteId": "U092",
-    "mapSpritePath": "assets/sprites/units/U092/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C038_U092_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U092/s_d.json",
     "titles": [
       {
         "en": "Swordsman of Yr",
@@ -28386,7 +28472,9 @@
             "en": "Use Hero Crest at Lv 10+.",
             "ja": "Lv10以上で「ゆうしゃのあかし」を使用。",
             "vi": "Dùng Hero Crest khi đạt Lv 10+."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C038_U085_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U085/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -28510,7 +28598,8 @@
       }
     ],
     "mapSpriteId": "U045",
-    "mapSpritePath": "assets/sprites/units/U045/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C039_U045_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U045/s_d.json",
     "titles": [
       {
         "en": "Bishop of Verje",
@@ -28823,7 +28912,8 @@
       }
     ],
     "mapSpriteId": "U209",
-    "mapSpritePath": "assets/sprites/units/U209/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C040_U209_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U209/s_d.json",
     "titles": [
       {
         "en": "Lady of Verje",
@@ -29165,7 +29255,9 @@
             "en": "Use Knight Crest at Lv 10+.",
             "ja": "Lv10以上で「ナイトのあかし」を使用。",
             "vi": "Dùng Knight Crest khi đạt Lv 10+."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C040_U207_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U207/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -29289,7 +29381,8 @@
       }
     ],
     "mapSpriteId": "U049",
-    "mapSpritePath": "assets/sprites/units/U049/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C041_U049_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U049/s_d.json",
     "titles": [
       {
         "en": "Bargese Knight",
@@ -29713,7 +29806,9 @@
             "en": "Use Knight Crest at Lv 10+.",
             "ja": "Lv10以上で「ナイトのあかし」を使用。",
             "vi": "Dùng Knight Crest khi đạt Lv 10+."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C041_U219_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U219/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -29827,6 +29922,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -29918,7 +30014,8 @@
       }
     ],
     "mapSpriteId": "U050",
-    "mapSpritePath": "assets/sprites/units/U050/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C043_U050_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U050/s_d.json",
     "titles": [
       {
         "en": "Knight of Verje",
@@ -30150,7 +30247,9 @@
             "en": "Use Knight Crest at Lv 10+.",
             "ja": "Lv10以上で「ナイトのあかし」を使用。",
             "vi": "Dùng Knight Crest khi đạt Lv 10+."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C043_U051_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U051/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -30274,7 +30373,8 @@
       }
     ],
     "mapSpriteId": "U095",
-    "mapSpritePath": "assets/sprites/units/U095/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C044_U095_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U095/s_d.json",
     "titles": [
       {
         "en": "Archer of Gram",
@@ -30607,7 +30707,9 @@
             "en": "Use Hero Crest at Lv 10+.",
             "ja": "Lv10以上で「ゆうしゃのあかし」を使用。",
             "vi": "Dùng Hero Crest khi đạt Lv 10+."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C044_U052_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U052/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -30731,7 +30833,8 @@
       }
     ],
     "mapSpriteId": "U013",
-    "mapSpritePath": "assets/sprites/units/U013/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C045_U013_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U013/s_d.json",
     "titles": [
       {
         "en": "Bargese Knight",
@@ -31188,7 +31291,9 @@
             "en": "Accept at end of Map 10 while Sharon is recruited & alive to promote directly from Bronze Paladin to Wyvern Knight.",
             "ja": "10章クリア時、シャロン生存・仲間状態で選択肢「はい」を選ぶとドラゴンナイトへ昇格。",
             "vi": "Đồng ý ở cuối Chương 10 (khi Sharon còn sống và đã gia nhập) để thăng cấp trực tiếp lên Wyvern Knight."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C045_U029_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U029/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -31313,6 +31418,7 @@
     ],
     "mapSpriteId": "U048",
     "mapSpritePath": "assets/sprites/units/U048/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U048/s_d.json",
     "titles": [],
     "defaultClassId": 48,
     "baseLevel": 3,
@@ -31476,7 +31582,8 @@
       }
     ],
     "mapSpriteId": "U070",
-    "mapSpritePath": "assets/sprites/units/U070/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C047_U070_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U070/s_d.json",
     "titles": [
       {
         "en": "Lost Prince",
@@ -32350,7 +32457,8 @@
       }
     ],
     "mapSpriteId": "U148",
-    "mapSpritePath": "assets/sprites/units/U148/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C048_U148_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U148/s_d.json",
     "titles": [
       {
         "en": "Shaman of Wind",
@@ -32839,7 +32947,8 @@
       }
     ],
     "mapSpriteId": "U081",
-    "mapSpritePath": "assets/sprites/units/U081/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C049_U081_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U081/s_d.json",
     "titles": [
       {
         "en": "Shaman of Earth",
@@ -33519,7 +33628,8 @@
       }
     ],
     "mapSpriteId": "U045",
-    "mapSpritePath": "assets/sprites/units/U045/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C050_U045_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U045/s_d.json",
     "titles": [],
     "defaultClassId": 45,
     "baseLevel": 24,
@@ -33778,6 +33888,7 @@
     ],
     "mapSpriteId": "U009",
     "mapSpritePath": "assets/sprites/units/U009/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U009/s_d.json",
     "titles": [],
     "defaultClassId": 9,
     "baseLevel": 10,
@@ -33936,6 +34047,7 @@
     ],
     "mapSpriteId": "U009",
     "mapSpritePath": "assets/sprites/units/U009/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U009/s_d.json",
     "titles": [],
     "defaultClassId": 9,
     "baseLevel": 10,
@@ -34085,7 +34197,8 @@
       }
     ],
     "mapSpriteId": "U296",
-    "mapSpritePath": "assets/sprites/units/U296/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C053_U296_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U296/s_d.json",
     "titles": [
       {
         "en": "Plucky Thief",
@@ -34570,6 +34683,7 @@
     ],
     "mapSpriteId": "U090",
     "mapSpritePath": "assets/sprites/units/U090/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U090/s_d.json",
     "titles": [],
     "defaultClassId": 90,
     "baseLevel": 7,
@@ -34741,6 +34855,7 @@
     ],
     "mapSpriteId": "U055",
     "mapSpritePath": "assets/sprites/units/U055/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U055/s_d.json",
     "titles": [],
     "defaultClassId": 55,
     "baseLevel": 6,
@@ -34859,6 +34974,7 @@
     ],
     "mapSpriteId": "U049",
     "mapSpritePath": "assets/sprites/units/U049/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U049/s_d.json",
     "titles": [],
     "defaultClassId": 49,
     "baseLevel": 5,
@@ -35002,6 +35118,7 @@
     ],
     "mapSpriteId": "U013",
     "mapSpritePath": "assets/sprites/units/U013/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U013/s_d.json",
     "titles": [],
     "defaultClassId": 13,
     "baseLevel": 12,
@@ -35160,6 +35277,7 @@
     ],
     "mapSpriteId": "U048",
     "mapSpritePath": "assets/sprites/units/U048/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U048/s_d.json",
     "titles": [],
     "defaultClassId": 48,
     "baseLevel": 7,
@@ -35372,6 +35490,7 @@
     ],
     "mapSpriteId": "U052",
     "mapSpritePath": "assets/sprites/units/U052/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U052/s_d.json",
     "titles": [],
     "defaultClassId": 52,
     "baseLevel": 5,
@@ -35503,6 +35622,7 @@
     ],
     "mapSpriteId": "U292",
     "mapSpritePath": "assets/sprites/units/U292/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U292/s_d.json",
     "titles": [],
     "defaultClassId": 92,
     "baseLevel": 8,
@@ -35726,6 +35846,7 @@
     ],
     "mapSpriteId": "U118",
     "mapSpritePath": "assets/sprites/units/U118/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U118/s_d.json",
     "titles": [],
     "defaultClassId": 118,
     "baseLevel": 10,
@@ -35865,6 +35986,7 @@
     ],
     "mapSpriteId": "U087",
     "mapSpritePath": "assets/sprites/units/U087/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U087/s_d.json",
     "titles": [],
     "defaultClassId": 87,
     "baseLevel": 25,
@@ -35994,7 +36116,8 @@
       }
     ],
     "mapSpriteId": "U037",
-    "mapSpritePath": "assets/sprites/units/U037/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C063_U037_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U037/s_d.json",
     "titles": [],
     "defaultClassId": 37,
     "baseLevel": 40,
@@ -36538,6 +36661,7 @@
     ],
     "mapSpriteId": "U047",
     "mapSpritePath": "assets/sprites/units/U047/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U047/s_d.json",
     "titles": [],
     "defaultClassId": 47,
     "baseLevel": 10,
@@ -36697,7 +36821,8 @@
       }
     ],
     "mapSpriteId": "U308",
-    "mapSpritePath": "assets/sprites/units/U308/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C065_U308_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U308/s_d.json",
     "titles": [
       {
         "en": "Girl from Taurus",
@@ -37242,7 +37367,9 @@
             "en": "Visit House 4 in Map 14 (Town of Oaks) with Bartz or Holmes to promote into Dancer.",
             "ja": "14章の民家4をバーツかホームズで訪問すると踊り子へクラスチェンジ。",
             "vi": "Cho Bartz hoặc Holmes vào Nhà 4 ở Chương 14 để thăng cấp thành Dancer (Múa)."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C065_U098_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U098/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -37367,6 +37494,7 @@
     ],
     "mapSpriteId": "U103",
     "mapSpritePath": "assets/sprites/units/U103/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U103/s_d.json",
     "titles": [
       {
         "en": "Savage of Leda",
@@ -37491,6 +37619,7 @@
     ],
     "mapSpriteId": "U110",
     "mapSpritePath": "assets/sprites/units/U110/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U110/s_d.json",
     "titles": [],
     "defaultClassId": 110,
     "baseLevel": 7,
@@ -37623,7 +37752,8 @@
       }
     ],
     "mapSpriteId": "U011",
-    "mapSpritePath": "assets/sprites/units/U011/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C068_U011_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U011/s_d.json",
     "titles": [
       {
         "en": "King of Welt",
@@ -38094,7 +38224,8 @@
       }
     ],
     "mapSpriteId": "U085",
-    "mapSpritePath": "assets/sprites/units/U085/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C069_U085_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U085/s_d.json",
     "titles": [
       {
         "en": "Runeblade of Zoa",
@@ -38507,7 +38638,8 @@
       }
     ],
     "mapSpriteId": "U308",
-    "mapSpritePath": "assets/sprites/units/U308/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C070_U308_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U308/s_d.json",
     "titles": [
       {
         "en": "Girl from Arcana",
@@ -38808,6 +38940,7 @@
     ],
     "mapSpriteId": "U100",
     "mapSpritePath": "assets/sprites/units/U100/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U100/s_d.json",
     "titles": [],
     "defaultClassId": 100,
     "baseLevel": 20,
@@ -38967,7 +39100,8 @@
       }
     ],
     "mapSpriteId": "U309",
-    "mapSpritePath": "assets/sprites/units/U309/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C072_U309_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U309/s_d.json",
     "titles": [
       {
         "en": "Thunder Mage",
@@ -39270,7 +39404,9 @@
             "en": "Use Sage's Cloak at Lv 10+.",
             "ja": "Lv10以上で「せいじゃのあかし」を使用。",
             "vi": "Dùng Sage's Cloak khi đạt Lv 10+."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C072_U307_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U307/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -39394,7 +39530,8 @@
       }
     ],
     "mapSpriteId": "U033",
-    "mapSpritePath": "assets/sprites/units/U033/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C073_U033_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U033/s_d.json",
     "titles": [
       {
         "en": "Knight on Wings",
@@ -39759,7 +39896,9 @@
             "en": "Use Wyvern Flute at Lv 10+.",
             "ja": "Lv10以上で「神竜の笛」を使用。",
             "vi": "Dùng Wyvern Flute khi đạt Lv 10+."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C073_U029_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U029/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -39893,7 +40032,8 @@
       }
     ],
     "mapSpriteId": "U252",
-    "mapSpritePath": "assets/sprites/units/U252/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C074_U252_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U252/s_d.json",
     "titles": [
       {
         "en": "Child of Brigid",
@@ -40433,7 +40573,8 @@
       }
     ],
     "mapSpriteId": "U308",
-    "mapSpritePath": "assets/sprites/units/U308/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C075_U308_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U308/s_d.json",
     "titles": [
       {
         "en": "Singing Cleric",
@@ -40869,7 +41010,8 @@
       }
     ],
     "mapSpriteId": "U054",
-    "mapSpritePath": "assets/sprites/units/U054/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C076_U054_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U054/s_d.json",
     "titles": [],
     "defaultClassId": 54,
     "baseLevel": 1,
@@ -41256,7 +41398,8 @@
       }
     ],
     "mapSpriteId": "U060",
-    "mapSpritePath": "assets/sprites/units/U060/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C077_U060_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U060/s_d.json",
     "titles": [
       {
         "en": "The Panther",
@@ -41589,7 +41732,8 @@
       }
     ],
     "mapSpriteId": "U235",
-    "mapSpritePath": "assets/sprites/units/U235/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C078_U235_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U235/s_d.json",
     "titles": [],
     "defaultClassId": 35,
     "baseLevel": 25,
@@ -41913,7 +42057,8 @@
       }
     ],
     "mapSpriteId": "U012",
-    "mapSpritePath": "assets/sprites/units/U012/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C079_U012_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U012/s_d.json",
     "titles": [],
     "defaultClassId": 12,
     "baseLevel": 30,
@@ -42346,7 +42491,8 @@
       }
     ],
     "mapSpriteId": "U236",
-    "mapSpritePath": "assets/sprites/units/U236/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C080_U236_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U236/s_d.json",
     "titles": [],
     "defaultClassId": 36,
     "baseLevel": 27,
@@ -42771,7 +42917,8 @@
       }
     ],
     "mapSpriteId": "U085",
-    "mapSpritePath": "assets/sprites/units/U085/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C081_U085_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U085/s_d.json",
     "titles": [
       {
         "en": "Warlord of Erial",
@@ -43136,6 +43283,7 @@
     ],
     "mapSpriteId": "U092",
     "mapSpritePath": "assets/sprites/units/U092/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U092/s_d.json",
     "titles": [],
     "defaultClassId": 92,
     "baseLevel": 5,
@@ -43256,7 +43404,8 @@
       }
     ],
     "mapSpriteId": "U107",
-    "mapSpritePath": "assets/sprites/units/U107/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C083_U107_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U107/s_d.json",
     "titles": [
       {
         "en": "Repentant Sage",
@@ -43728,7 +43877,8 @@
       }
     ],
     "mapSpriteId": "U094",
-    "mapSpritePath": "assets/sprites/units/U094/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C084_U094_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U094/s_d.json",
     "titles": [
       {
         "en": "Warrior of Erial",
@@ -44127,7 +44277,9 @@
             "en": "Use Hero Crest at Lv 10+.",
             "ja": "Lv10以上で「ゆうしゃのあかし」を使用。",
             "vi": "Dùng Hero Crest khi đạt Lv 10+."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C084_U087_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U087/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -44251,7 +44403,8 @@
       }
     ],
     "mapSpriteId": "U093",
-    "mapSpritePath": "assets/sprites/units/U093/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C085_U093_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U093/s_d.json",
     "titles": [
       {
         "en": "Youth of Blaad",
@@ -44692,7 +44845,9 @@
             "en": "Use Hero Crest at Lv 10+.",
             "ja": "Lv10以上で「ゆうしゃのあかし」を使用。",
             "vi": "Dùng Hero Crest khi đạt Lv 10+."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C085_U084_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U084/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -44806,6 +44961,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -44886,7 +45042,8 @@
       }
     ],
     "mapSpriteId": "U292",
-    "mapSpritePath": "assets/sprites/units/U292/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C087_U292_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U292/s_d.json",
     "titles": [
       {
         "en": "Warrior Thief",
@@ -45410,7 +45567,9 @@
             "en": "Use Hero Crest at Lv 10+.",
             "ja": "Lv10以上で「ゆうしゃのあかし」を使用。",
             "vi": "Dùng Hero Crest khi đạt Lv 10+."
-          }
+          },
+          "mapSpritePath": "assets/sprites/units_chars/C087_U285_s_d.webp",
+          "mapSpriteMetaPath": "assets/sprites/units/U285/s_d.json"
         }
       ],
       "superProofEligible": true,
@@ -45534,7 +45693,8 @@
       }
     ],
     "mapSpriteId": "U056",
-    "mapSpritePath": "assets/sprites/units/U056/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C088_U056_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U056/s_d.json",
     "titles": [
       {
         "en": "Salia's Defender",
@@ -45957,6 +46117,7 @@
     ],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -46167,6 +46328,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -46248,6 +46410,7 @@
     ],
     "mapSpriteId": "U044",
     "mapSpritePath": "assets/sprites/units/U044/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U044/s_d.json",
     "titles": [],
     "defaultClassId": 44,
     "baseLevel": 18,
@@ -46369,6 +46532,7 @@
     ],
     "mapSpriteId": "U092",
     "mapSpritePath": "assets/sprites/units/U092/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U092/s_d.json",
     "titles": [],
     "defaultClassId": 92,
     "baseLevel": 7,
@@ -46487,6 +46651,7 @@
     ],
     "mapSpriteId": "U094",
     "mapSpritePath": "assets/sprites/units/U094/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U094/s_d.json",
     "titles": [],
     "defaultClassId": 94,
     "baseLevel": 12,
@@ -46641,6 +46806,7 @@
     ],
     "mapSpriteId": "U005",
     "mapSpritePath": "assets/sprites/units/U005/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U005/s_d.json",
     "titles": [],
     "defaultClassId": 5,
     "baseLevel": 6,
@@ -46769,6 +46935,7 @@
     ],
     "mapSpriteId": "U013",
     "mapSpritePath": "assets/sprites/units/U013/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U013/s_d.json",
     "titles": [],
     "defaultClassId": 13,
     "baseLevel": 12,
@@ -46899,6 +47066,7 @@
     ],
     "mapSpriteId": "U109",
     "mapSpritePath": "assets/sprites/units/U109/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U109/s_d.json",
     "titles": [],
     "defaultClassId": 109,
     "baseLevel": 7,
@@ -47017,6 +47185,7 @@
     ],
     "mapSpriteId": "U055",
     "mapSpritePath": "assets/sprites/units/U055/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U055/s_d.json",
     "titles": [],
     "defaultClassId": 55,
     "baseLevel": 7,
@@ -47165,6 +47334,7 @@
     ],
     "mapSpriteId": "U126",
     "mapSpritePath": "assets/sprites/units/U126/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U126/s_d.json",
     "titles": [],
     "defaultClassId": 126,
     "baseLevel": 30,
@@ -47356,6 +47526,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -47436,7 +47607,8 @@
       }
     ],
     "mapSpriteId": "U113",
-    "mapSpritePath": "assets/sprites/units/U113/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C100_U113_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U113/s_d.json",
     "titles": [],
     "defaultClassId": 113,
     "baseLevel": 25,
@@ -47740,7 +47912,8 @@
       }
     ],
     "mapSpriteId": "U113",
-    "mapSpritePath": "assets/sprites/units/U113/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C101_U113_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U113/s_d.json",
     "titles": [],
     "defaultClassId": 113,
     "baseLevel": 21,
@@ -47923,6 +48096,7 @@
     ],
     "mapSpriteId": "U044",
     "mapSpritePath": "assets/sprites/units/U044/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U044/s_d.json",
     "titles": [],
     "defaultClassId": 44,
     "baseLevel": 10,
@@ -48174,6 +48348,7 @@
     ],
     "mapSpriteId": "U103",
     "mapSpritePath": "assets/sprites/units/U103/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U103/s_d.json",
     "titles": [],
     "defaultClassId": 103,
     "baseLevel": 15,
@@ -48406,6 +48581,7 @@
     ],
     "mapSpriteId": "U052",
     "mapSpritePath": "assets/sprites/units/U052/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U052/s_d.json",
     "titles": [],
     "defaultClassId": 52,
     "baseLevel": 20,
@@ -48581,6 +48757,7 @@
     ],
     "mapSpriteId": "U126",
     "mapSpritePath": "assets/sprites/units/U126/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U126/s_d.json",
     "titles": [],
     "defaultClassId": 126,
     "baseLevel": 10,
@@ -48740,6 +48917,7 @@
     ],
     "mapSpriteId": "U114",
     "mapSpritePath": "assets/sprites/units/U114/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U114/s_d.json",
     "titles": [],
     "defaultClassId": 114,
     "baseLevel": 3,
@@ -50207,6 +50385,7 @@
     ],
     "mapSpriteId": "U053",
     "mapSpritePath": "assets/sprites/units/U053/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U053/s_d.json",
     "titles": [],
     "defaultClassId": 53,
     "baseLevel": 5,
@@ -50327,6 +50506,7 @@
     ],
     "mapSpriteId": "U060",
     "mapSpritePath": "assets/sprites/units/U060/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U060/s_d.json",
     "titles": [],
     "defaultClassId": 60,
     "baseLevel": 7,
@@ -50455,6 +50635,7 @@
     ],
     "mapSpriteId": "U053",
     "mapSpritePath": "assets/sprites/units/U053/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U053/s_d.json",
     "titles": [],
     "defaultClassId": 53,
     "baseLevel": 1,
@@ -50586,6 +50767,7 @@
     ],
     "mapSpriteId": "U053",
     "mapSpritePath": "assets/sprites/units/U053/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U053/s_d.json",
     "titles": [],
     "defaultClassId": 53,
     "baseLevel": 1,
@@ -50716,7 +50898,8 @@
       }
     ],
     "mapSpriteId": "U065",
-    "mapSpritePath": "assets/sprites/units/U065/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C111_U065_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U065/s_d.json",
     "titles": [],
     "defaultClassId": 65,
     "baseLevel": 30,
@@ -50888,7 +51071,8 @@
       }
     ],
     "mapSpriteId": "U066",
-    "mapSpritePath": "assets/sprites/units/U066/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C112_U066_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U066/s_d.json",
     "titles": [],
     "defaultClassId": 66,
     "baseLevel": 30,
@@ -51006,7 +51190,8 @@
       }
     ],
     "mapSpriteId": "U065",
-    "mapSpritePath": "assets/sprites/units/U065/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C113_U065_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U065/s_d.json",
     "titles": [],
     "defaultClassId": 65,
     "baseLevel": 30,
@@ -51124,7 +51309,8 @@
       }
     ],
     "mapSpriteId": "U066",
-    "mapSpritePath": "assets/sprites/units/U066/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C114_U066_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U066/s_d.json",
     "titles": [],
     "defaultClassId": 66,
     "baseLevel": 30,
@@ -51232,6 +51418,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -51312,7 +51499,8 @@
       }
     ],
     "mapSpriteId": "U085",
-    "mapSpritePath": "assets/sprites/units/U085/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C116_U085_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U085/s_d.json",
     "titles": [],
     "defaultClassId": 85,
     "baseLevel": 30,
@@ -51517,6 +51705,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -51587,6 +51776,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -51657,6 +51847,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -51727,6 +51918,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -51797,6 +51989,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -51877,7 +52070,8 @@
       }
     ],
     "mapSpriteId": "U056",
-    "mapSpritePath": "assets/sprites/units/U056/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C122_U056_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U056/s_d.json",
     "titles": [],
     "defaultClassId": 56,
     "baseLevel": 20,
@@ -52401,6 +52595,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -52482,6 +52677,7 @@
     ],
     "mapSpriteId": "U116",
     "mapSpritePath": "assets/sprites/units/U116/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U116/s_d.json",
     "titles": [],
     "defaultClassId": 116,
     "baseLevel": 10,
@@ -52619,6 +52815,7 @@
     ],
     "mapSpriteId": "U117",
     "mapSpritePath": "assets/sprites/units/U117/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U117/s_d.json",
     "titles": [],
     "defaultClassId": 117,
     "baseLevel": 10,
@@ -52756,6 +52953,7 @@
     ],
     "mapSpriteId": "U118",
     "mapSpritePath": "assets/sprites/units/U118/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U118/s_d.json",
     "titles": [],
     "defaultClassId": 118,
     "baseLevel": 10,
@@ -52892,7 +53090,8 @@
       }
     ],
     "mapSpriteId": "U285",
-    "mapSpritePath": "assets/sprites/units/U285/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C127_U285_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U285/s_d.json",
     "titles": [],
     "defaultClassId": 85,
     "baseLevel": 30,
@@ -53235,6 +53434,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -53335,7 +53535,8 @@
       }
     ],
     "mapSpriteId": "U012",
-    "mapSpritePath": "assets/sprites/units/U012/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C129_U012_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U012/s_d.json",
     "titles": [
       {
         "en": "Lion Prince",
@@ -53834,7 +54035,8 @@
       }
     ],
     "mapSpriteId": "U306",
-    "mapSpritePath": "assets/sprites/units/U306/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C130_U306_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U306/s_d.json",
     "titles": [],
     "defaultClassId": 106,
     "baseLevel": 17,
@@ -54442,7 +54644,8 @@
       }
     ],
     "mapSpriteId": "U217",
-    "mapSpritePath": "assets/sprites/units/U217/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C131_U217_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U217/s_d.json",
     "titles": [],
     "defaultClassId": 17,
     "baseLevel": 32,
@@ -54782,6 +54985,7 @@
     ],
     "mapSpriteId": "U144",
     "mapSpritePath": "assets/sprites/units/U144/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U144/s_d.json",
     "titles": [],
     "defaultClassId": 144,
     "baseLevel": 30,
@@ -55003,7 +55207,8 @@
       }
     ],
     "mapSpriteId": "U029",
-    "mapSpritePath": "assets/sprites/units/U029/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C133_U029_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U029/s_d.json",
     "titles": [],
     "defaultClassId": 29,
     "baseLevel": 25,
@@ -55358,7 +55563,8 @@
       }
     ],
     "mapSpriteId": "U029",
-    "mapSpritePath": "assets/sprites/units/U029/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C134_U029_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U029/s_d.json",
     "titles": [],
     "defaultClassId": 29,
     "baseLevel": 10,
@@ -55639,7 +55845,8 @@
       }
     ],
     "mapSpriteId": "U056",
-    "mapSpritePath": "assets/sprites/units/U056/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C135_U056_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U056/s_d.json",
     "titles": [],
     "defaultClassId": 56,
     "baseLevel": 23,
@@ -55870,7 +56077,8 @@
       }
     ],
     "mapSpriteId": "U051",
-    "mapSpritePath": "assets/sprites/units/U051/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C136_U051_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U051/s_d.json",
     "titles": [],
     "defaultClassId": 51,
     "baseLevel": 17,
@@ -56109,7 +56317,8 @@
       }
     ],
     "mapSpriteId": "U100",
-    "mapSpritePath": "assets/sprites/units/U100/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C137_U100_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U100/s_d.json",
     "titles": [],
     "defaultClassId": 100,
     "baseLevel": 3,
@@ -56419,7 +56628,8 @@
       }
     ],
     "mapSpriteId": "U113",
-    "mapSpritePath": "assets/sprites/units/U113/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C138_U113_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U113/s_d.json",
     "titles": [],
     "defaultClassId": 113,
     "baseLevel": 12,
@@ -56800,7 +57010,8 @@
       }
     ],
     "mapSpriteId": "U112",
-    "mapSpritePath": "assets/sprites/units/U112/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C139_U112_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U112/s_d.json",
     "titles": [
       {
         "en": "Pontiff of Gerxel",
@@ -57521,7 +57732,8 @@
       }
     ],
     "mapSpriteId": "U056",
-    "mapSpritePath": "assets/sprites/units/U056/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C140_U056_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U056/s_d.json",
     "titles": [],
     "defaultClassId": 56,
     "baseLevel": 7,
@@ -57817,7 +58029,8 @@
       }
     ],
     "mapSpriteId": "U058",
-    "mapSpritePath": "assets/sprites/units/U058/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C141_U058_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U058/s_d.json",
     "titles": [],
     "defaultClassId": 58,
     "baseLevel": 1,
@@ -58155,6 +58368,7 @@
     ],
     "mapSpriteId": "U045",
     "mapSpritePath": "assets/sprites/units/U045/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U045/s_d.json",
     "titles": [],
     "defaultClassId": 45,
     "baseLevel": 7,
@@ -58336,7 +58550,8 @@
       }
     ],
     "mapSpriteId": "U015",
-    "mapSpritePath": "assets/sprites/units/U015/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C143_U015_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U015/s_d.json",
     "titles": [
       {
         "en": "Sword of Canaan",
@@ -58768,7 +58983,8 @@
       }
     ],
     "mapSpriteId": "U058",
-    "mapSpritePath": "assets/sprites/units/U058/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C144_U058_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U058/s_d.json",
     "titles": [],
     "defaultClassId": 58,
     "baseLevel": 3,
@@ -59069,7 +59285,8 @@
       }
     ],
     "mapSpriteId": "U058",
-    "mapSpritePath": "assets/sprites/units/U058/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C145_U058_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U058/s_d.json",
     "titles": [],
     "defaultClassId": 58,
     "baseLevel": 12,
@@ -59361,7 +59578,8 @@
       }
     ],
     "mapSpriteId": "U100",
-    "mapSpritePath": "assets/sprites/units/U100/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C146_U100_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U100/s_d.json",
     "titles": [
       {
         "en": "The Sea Serpent",
@@ -59913,7 +60131,8 @@
       }
     ],
     "mapSpriteId": "U056",
-    "mapSpritePath": "assets/sprites/units/U056/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C147_U056_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U056/s_d.json",
     "titles": [
       {
         "en": "Shield of Canaan",
@@ -60193,7 +60412,8 @@
       }
     ],
     "mapSpriteId": "U051",
-    "mapSpritePath": "assets/sprites/units/U051/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C148_U051_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U051/s_d.json",
     "titles": [],
     "defaultClassId": 51,
     "baseLevel": 22,
@@ -60386,6 +60606,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -60466,7 +60687,8 @@
       }
     ],
     "mapSpriteId": "U013",
-    "mapSpritePath": "assets/sprites/units/U013/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C150_U013_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U013/s_d.json",
     "titles": [],
     "defaultClassId": 13,
     "baseLevel": 5,
@@ -60699,7 +60921,8 @@
       }
     ],
     "mapSpriteId": "U045",
-    "mapSpritePath": "assets/sprites/units/U045/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C151_U045_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U045/s_d.json",
     "titles": [],
     "defaultClassId": 45,
     "baseLevel": 18,
@@ -60928,7 +61151,8 @@
       }
     ],
     "mapSpriteId": "U055",
-    "mapSpritePath": "assets/sprites/units/U055/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C152_U055_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U055/s_d.json",
     "titles": [],
     "defaultClassId": 55,
     "baseLevel": 3,
@@ -61178,6 +61402,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -61248,6 +61473,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -61328,7 +61554,8 @@
       }
     ],
     "mapSpriteId": "U058",
-    "mapSpritePath": "assets/sprites/units/U058/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C155_U058_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U058/s_d.json",
     "titles": [],
     "defaultClassId": 58,
     "baseLevel": 18,
@@ -61639,7 +61866,8 @@
       }
     ],
     "mapSpriteId": "U118",
-    "mapSpritePath": "assets/sprites/units/U118/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C156_U118_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U118/s_d.json",
     "titles": [
       {
         "en": "Zoan Witch",
@@ -62166,6 +62394,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -62246,7 +62475,8 @@
       }
     ],
     "mapSpriteId": "U056",
-    "mapSpritePath": "assets/sprites/units/U056/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C158_U056_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U056/s_d.json",
     "titles": [],
     "defaultClassId": 56,
     "baseLevel": 18,
@@ -62500,6 +62730,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -62580,7 +62811,8 @@
       }
     ],
     "mapSpriteId": "U056",
-    "mapSpritePath": "assets/sprites/units/U056/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C160_U056_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U056/s_d.json",
     "titles": [],
     "defaultClassId": 56,
     "baseLevel": 5,
@@ -62892,7 +63124,8 @@
       }
     ],
     "mapSpriteId": "U113",
-    "mapSpritePath": "assets/sprites/units/U113/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C161_U113_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U113/s_d.json",
     "titles": [],
     "defaultClassId": 113,
     "baseLevel": 20,
@@ -63159,7 +63392,8 @@
       }
     ],
     "mapSpriteId": "U118",
-    "mapSpritePath": "assets/sprites/units/U118/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C162_U118_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U118/s_d.json",
     "titles": [
       {
         "en": "Dark Witch",
@@ -63707,7 +63941,8 @@
       }
     ],
     "mapSpriteId": "U116",
-    "mapSpritePath": "assets/sprites/units/U116/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C163_U116_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U116/s_d.json",
     "titles": [],
     "defaultClassId": 116,
     "baseLevel": 10,
@@ -63944,7 +64179,8 @@
       }
     ],
     "mapSpriteId": "U058",
-    "mapSpritePath": "assets/sprites/units/U058/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C164_U058_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U058/s_d.json",
     "titles": [],
     "defaultClassId": 58,
     "baseLevel": 17,
@@ -64178,6 +64414,7 @@
     ],
     "mapSpriteId": "U116",
     "mapSpritePath": "assets/sprites/units/U116/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U116/s_d.json",
     "titles": [],
     "defaultClassId": 116,
     "baseLevel": 7,
@@ -64296,6 +64533,7 @@
     ],
     "mapSpriteId": "U292",
     "mapSpritePath": "assets/sprites/units/U292/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U292/s_d.json",
     "titles": [],
     "defaultClassId": 92,
     "baseLevel": 7,
@@ -64469,7 +64707,8 @@
       }
     ],
     "mapSpriteId": "U116",
-    "mapSpritePath": "assets/sprites/units/U116/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C167_U116_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U116/s_d.json",
     "titles": [],
     "defaultClassId": 116,
     "baseLevel": 3,
@@ -64678,7 +64917,8 @@
       }
     ],
     "mapSpriteId": "U100",
-    "mapSpritePath": "assets/sprites/units/U100/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C168_U100_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U100/s_d.json",
     "titles": [],
     "defaultClassId": 100,
     "baseLevel": 15,
@@ -64884,7 +65124,8 @@
       }
     ],
     "mapSpriteId": "U056",
-    "mapSpritePath": "assets/sprites/units/U056/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C169_U056_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U056/s_d.json",
     "titles": [],
     "defaultClassId": 56,
     "baseLevel": 23,
@@ -65173,7 +65414,8 @@
       }
     ],
     "mapSpriteId": "U029",
-    "mapSpritePath": "assets/sprites/units/U029/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C170_U029_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U029/s_d.json",
     "titles": [],
     "defaultClassId": 29,
     "baseLevel": 21,
@@ -65452,7 +65694,8 @@
       }
     ],
     "mapSpriteId": "U029",
-    "mapSpritePath": "assets/sprites/units/U029/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C171_U029_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U029/s_d.json",
     "titles": [],
     "defaultClassId": 29,
     "baseLevel": 18,
@@ -65714,7 +65957,8 @@
       }
     ],
     "mapSpriteId": "U029",
-    "mapSpritePath": "assets/sprites/units/U029/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C172_U029_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U029/s_d.json",
     "titles": [],
     "defaultClassId": 29,
     "baseLevel": 17,
@@ -65976,7 +66220,8 @@
       }
     ],
     "mapSpriteId": "U029",
-    "mapSpritePath": "assets/sprites/units/U029/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C173_U029_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U029/s_d.json",
     "titles": [],
     "defaultClassId": 29,
     "baseLevel": 16,
@@ -66238,7 +66483,8 @@
       }
     ],
     "mapSpriteId": "U029",
-    "mapSpritePath": "assets/sprites/units/U029/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C174_U029_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U029/s_d.json",
     "titles": [],
     "defaultClassId": 29,
     "baseLevel": 15,
@@ -66524,7 +66770,8 @@
       }
     ],
     "mapSpriteId": "U053",
-    "mapSpritePath": "assets/sprites/units/U053/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C175_U053_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U053/s_d.json",
     "titles": [],
     "defaultClassId": 53,
     "baseLevel": 18,
@@ -66937,6 +67184,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -67007,6 +67255,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -67077,6 +67326,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -67157,7 +67407,8 @@
       }
     ],
     "mapSpriteId": "U059",
-    "mapSpritePath": "assets/sprites/units/U059/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C179_U059_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U059/s_d.json",
     "titles": [],
     "defaultClassId": 59,
     "baseLevel": 30,
@@ -67326,6 +67577,7 @@
     ],
     "mapSpriteId": "U061",
     "mapSpritePath": "assets/sprites/units/U061/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U061/s_d.json",
     "titles": [],
     "defaultClassId": 61,
     "baseLevel": 5,
@@ -67559,6 +67811,7 @@
     ],
     "mapSpriteId": "U101",
     "mapSpritePath": "assets/sprites/units/U101/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U101/s_d.json",
     "titles": [],
     "defaultClassId": 101,
     "baseLevel": 1,
@@ -68820,6 +69073,7 @@
     ],
     "mapSpriteId": "U061",
     "mapSpritePath": "assets/sprites/units/U061/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U061/s_d.json",
     "titles": [],
     "defaultClassId": 61,
     "baseLevel": 3,
@@ -69522,6 +69776,7 @@
     ],
     "mapSpriteId": "U104",
     "mapSpritePath": "assets/sprites/units/U104/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U104/s_d.json",
     "titles": [],
     "defaultClassId": 104,
     "baseLevel": 7,
@@ -69889,6 +70144,7 @@
     ],
     "mapSpriteId": "U060",
     "mapSpritePath": "assets/sprites/units/U060/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U060/s_d.json",
     "titles": [],
     "defaultClassId": 60,
     "baseLevel": 16,
@@ -71840,6 +72096,7 @@
     ],
     "mapSpriteId": "U061",
     "mapSpritePath": "assets/sprites/units/U061/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U061/s_d.json",
     "titles": [],
     "defaultClassId": 61,
     "baseLevel": 5,
@@ -72153,6 +72410,7 @@
     ],
     "mapSpriteId": "U062",
     "mapSpritePath": "assets/sprites/units/U062/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U062/s_d.json",
     "titles": [],
     "defaultClassId": 62,
     "baseLevel": 12,
@@ -72887,6 +73145,7 @@
     ],
     "mapSpriteId": "U064",
     "mapSpritePath": "assets/sprites/units/U064/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U064/s_d.json",
     "titles": [],
     "defaultClassId": 64,
     "baseLevel": 2,
@@ -74536,6 +74795,7 @@
     ],
     "mapSpriteId": "U109",
     "mapSpritePath": "assets/sprites/units/U109/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U109/s_d.json",
     "titles": [],
     "defaultClassId": 109,
     "baseLevel": 5,
@@ -74711,6 +74971,7 @@
     ],
     "mapSpriteId": "U092",
     "mapSpritePath": "assets/sprites/units/U092/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U092/s_d.json",
     "titles": [],
     "defaultClassId": 92,
     "baseLevel": 20,
@@ -75075,6 +75336,7 @@
     ],
     "mapSpriteId": "U128",
     "mapSpritePath": "assets/sprites/units/U128/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U128/s_d.json",
     "titles": [],
     "defaultClassId": 128,
     "baseLevel": 1,
@@ -83008,6 +83270,7 @@
     ],
     "mapSpriteId": "U061",
     "mapSpritePath": "assets/sprites/units/U061/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U061/s_d.json",
     "titles": [],
     "defaultClassId": 61,
     "baseLevel": 6,
@@ -83291,6 +83554,7 @@
     ],
     "mapSpriteId": "U041",
     "mapSpritePath": "assets/sprites/units/U041/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U041/s_d.json",
     "titles": [],
     "defaultClassId": 41,
     "baseLevel": 6,
@@ -83690,6 +83954,7 @@
     ],
     "mapSpriteId": "U061",
     "mapSpritePath": "assets/sprites/units/U061/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U061/s_d.json",
     "titles": [],
     "defaultClassId": 61,
     "baseLevel": 2,
@@ -83943,6 +84208,7 @@
     ],
     "mapSpriteId": "U090",
     "mapSpritePath": "assets/sprites/units/U090/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U090/s_d.json",
     "titles": [],
     "defaultClassId": 90,
     "baseLevel": 8,
@@ -84130,6 +84396,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -84211,6 +84478,7 @@
     ],
     "mapSpriteId": "U021",
     "mapSpritePath": "assets/sprites/units/U021/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U021/s_d.json",
     "titles": [],
     "defaultClassId": 21,
     "baseLevel": 5,
@@ -84458,6 +84726,7 @@
     ],
     "mapSpriteId": "U105",
     "mapSpritePath": "assets/sprites/units/U105/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U105/s_d.json",
     "titles": [],
     "defaultClassId": 105,
     "baseLevel": 7,
@@ -84736,6 +85005,7 @@
     ],
     "mapSpriteId": "U047",
     "mapSpritePath": "assets/sprites/units/U047/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U047/s_d.json",
     "titles": [],
     "defaultClassId": 47,
     "baseLevel": 15,
@@ -85132,6 +85402,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -85202,6 +85473,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -85283,6 +85555,7 @@
     ],
     "mapSpriteId": "U040",
     "mapSpritePath": "assets/sprites/units/U040/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U040/s_d.json",
     "titles": [],
     "defaultClassId": 40,
     "baseLevel": 7,
@@ -85685,6 +85958,7 @@
     ],
     "mapSpriteId": "U046",
     "mapSpritePath": "assets/sprites/units/U046/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U046/s_d.json",
     "titles": [],
     "defaultClassId": 46,
     "baseLevel": 18,
@@ -85967,6 +86241,7 @@
     ],
     "mapSpriteId": "U060",
     "mapSpritePath": "assets/sprites/units/U060/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U060/s_d.json",
     "titles": [],
     "defaultClassId": 60,
     "baseLevel": 25,
@@ -86490,6 +86765,7 @@
     ],
     "mapSpriteId": "U102",
     "mapSpritePath": "assets/sprites/units/U102/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U102/s_d.json",
     "titles": [],
     "defaultClassId": 102,
     "baseLevel": 1,
@@ -87317,6 +87593,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -87408,6 +87685,7 @@
     ],
     "mapSpriteId": "U118",
     "mapSpritePath": "assets/sprites/units/U118/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U118/s_d.json",
     "titles": [],
     "defaultClassId": 118,
     "baseLevel": 1,
@@ -88078,6 +88356,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -88259,6 +88538,7 @@
     ],
     "mapSpriteId": "U055",
     "mapSpritePath": "assets/sprites/units/U055/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U055/s_d.json",
     "titles": [],
     "defaultClassId": 55,
     "baseLevel": 6,
@@ -88746,6 +89026,7 @@
     ],
     "mapSpriteId": "U104",
     "mapSpritePath": "assets/sprites/units/U104/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U104/s_d.json",
     "titles": [],
     "defaultClassId": 104,
     "baseLevel": 10,
@@ -89026,6 +89307,7 @@
     ],
     "mapSpriteId": "U041",
     "mapSpritePath": "assets/sprites/units/U041/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U041/s_d.json",
     "titles": [],
     "defaultClassId": 41,
     "baseLevel": 5,
@@ -89463,6 +89745,7 @@
     ],
     "mapSpriteId": "U062",
     "mapSpritePath": "assets/sprites/units/U062/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U062/s_d.json",
     "titles": [],
     "defaultClassId": 62,
     "baseLevel": 1,
@@ -91335,6 +91618,7 @@
     ],
     "mapSpriteId": "U092",
     "mapSpritePath": "assets/sprites/units/U092/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U092/s_d.json",
     "titles": [],
     "defaultClassId": 92,
     "baseLevel": 20,
@@ -92613,6 +92897,7 @@
     ],
     "mapSpriteId": "U116",
     "mapSpritePath": "assets/sprites/units/U116/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U116/s_d.json",
     "titles": [],
     "defaultClassId": 116,
     "baseLevel": 3,
@@ -92876,6 +93161,7 @@
     ],
     "mapSpriteId": "U090",
     "mapSpritePath": "assets/sprites/units/U090/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U090/s_d.json",
     "titles": [],
     "defaultClassId": 90,
     "baseLevel": 3,
@@ -93319,6 +93605,7 @@
     ],
     "mapSpriteId": "U115",
     "mapSpritePath": "assets/sprites/units/U115/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U115/s_d.json",
     "titles": [],
     "defaultClassId": 115,
     "baseLevel": 3,
@@ -93536,6 +93823,7 @@
     ],
     "mapSpriteId": "U102",
     "mapSpritePath": "assets/sprites/units/U102/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U102/s_d.json",
     "titles": [],
     "defaultClassId": 102,
     "baseLevel": 1,
@@ -93998,6 +94286,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -94068,6 +94357,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -94149,6 +94439,7 @@
     ],
     "mapSpriteId": "U101",
     "mapSpritePath": "assets/sprites/units/U101/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U101/s_d.json",
     "titles": [],
     "defaultClassId": 101,
     "baseLevel": 20,
@@ -94372,6 +94663,7 @@
     ],
     "mapSpriteId": "U104",
     "mapSpritePath": "assets/sprites/units/U104/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U104/s_d.json",
     "titles": [],
     "defaultClassId": 104,
     "baseLevel": 1,
@@ -94549,6 +94841,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -94670,6 +94963,7 @@
     ],
     "mapSpriteId": "U047",
     "mapSpritePath": "assets/sprites/units/U047/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U047/s_d.json",
     "titles": [],
     "defaultClassId": 47,
     "baseLevel": 15,
@@ -95227,6 +95521,7 @@
     ],
     "mapSpriteId": "U090",
     "mapSpritePath": "assets/sprites/units/U090/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U090/s_d.json",
     "titles": [],
     "defaultClassId": 90,
     "baseLevel": 1,
@@ -96013,6 +96308,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -96224,6 +96520,7 @@
     ],
     "mapSpriteId": "U131",
     "mapSpritePath": "assets/sprites/units/U131/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U131/s_d.json",
     "titles": [],
     "defaultClassId": 131,
     "baseLevel": 1,
@@ -99167,6 +99464,7 @@
     ],
     "mapSpriteId": "U066",
     "mapSpritePath": "assets/sprites/units/U066/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U066/s_d.json",
     "titles": [],
     "defaultClassId": 66,
     "baseLevel": 7,
@@ -99938,6 +100236,7 @@
     ],
     "mapSpriteId": "U039",
     "mapSpritePath": "assets/sprites/units/U039/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U039/s_d.json",
     "titles": [],
     "defaultClassId": 39,
     "baseLevel": 12,
@@ -101209,6 +101508,7 @@
     ],
     "mapSpriteId": "U340",
     "mapSpritePath": "assets/sprites/units/U340/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U340/s_d.json",
     "titles": [],
     "defaultClassId": 140,
     "baseLevel": 1,
@@ -101402,6 +101702,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -101603,6 +101904,7 @@
     ],
     "mapSpriteId": "U061",
     "mapSpritePath": "assets/sprites/units/U061/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U061/s_d.json",
     "titles": [],
     "defaultClassId": 61,
     "baseLevel": 3,
@@ -102131,6 +102433,7 @@
     ],
     "mapSpriteId": "U099",
     "mapSpritePath": "assets/sprites/units/U099/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U099/s_d.json",
     "titles": [],
     "defaultClassId": 99,
     "baseLevel": 12,
@@ -102330,6 +102633,7 @@
     ],
     "mapSpriteId": "U061",
     "mapSpritePath": "assets/sprites/units/U061/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U061/s_d.json",
     "titles": [],
     "defaultClassId": 61,
     "baseLevel": 5,
@@ -102532,6 +102836,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -102602,6 +102907,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -102672,6 +102978,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -102742,6 +103049,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -102823,6 +103131,7 @@
     ],
     "mapSpriteId": "U116",
     "mapSpritePath": "assets/sprites/units/U116/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U116/s_d.json",
     "titles": [],
     "defaultClassId": 116,
     "baseLevel": 4,
@@ -102950,7 +103259,8 @@
       }
     ],
     "mapSpriteId": "U113",
-    "mapSpritePath": "assets/sprites/units/U113/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C238_U113_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U113/s_d.json",
     "titles": [],
     "defaultClassId": 113,
     "baseLevel": 30,
@@ -103143,7 +103453,8 @@
       }
     ],
     "mapSpriteId": "U117",
-    "mapSpritePath": "assets/sprites/units/U117/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C239_U117_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U117/s_d.json",
     "titles": [],
     "defaultClassId": 117,
     "baseLevel": 21,
@@ -103559,6 +103870,7 @@
     ],
     "mapSpriteId": "U102",
     "mapSpritePath": "assets/sprites/units/U102/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U102/s_d.json",
     "titles": [],
     "defaultClassId": 102,
     "baseLevel": 5,
@@ -103772,6 +104084,7 @@
     ],
     "mapSpriteId": "U094",
     "mapSpritePath": "assets/sprites/units/U094/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U094/s_d.json",
     "titles": [],
     "defaultClassId": 94,
     "baseLevel": 7,
@@ -103892,6 +104205,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -103962,6 +104276,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -104032,6 +104347,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -104102,6 +104418,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -104313,6 +104630,7 @@
     ],
     "mapSpriteId": "U045",
     "mapSpritePath": "assets/sprites/units/U045/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U045/s_d.json",
     "titles": [],
     "defaultClassId": 45,
     "baseLevel": 5,
@@ -104722,6 +105040,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -104792,6 +105111,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -104862,6 +105182,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -104932,6 +105253,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -105013,6 +105335,7 @@
     ],
     "mapSpriteId": "U134",
     "mapSpritePath": "assets/sprites/units/U134/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U134/s_d.json",
     "titles": [
       {
         "en": "Wind Incarnate",
@@ -105241,6 +105564,7 @@
     ],
     "mapSpriteId": "U135",
     "mapSpritePath": "assets/sprites/units/U135/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U135/s_d.json",
     "titles": [
       {
         "en": "Water Incarnate",
@@ -105442,6 +105766,7 @@
     ],
     "mapSpriteId": "U137",
     "mapSpritePath": "assets/sprites/units/U137/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U137/s_d.json",
     "titles": [
       {
         "en": "Fire Incarnate",
@@ -105616,6 +105941,7 @@
     ],
     "mapSpriteId": "U136",
     "mapSpritePath": "assets/sprites/units/U136/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U136/s_d.json",
     "titles": [
       {
         "en": "Earth Incarnate",
@@ -105817,6 +106143,7 @@
     ],
     "mapSpriteId": "U133",
     "mapSpritePath": "assets/sprites/units/U133/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U133/s_d.json",
     "titles": [
       {
         "en": "Dark God",
@@ -105963,6 +106290,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -106174,6 +106502,7 @@
     ],
     "mapSpriteId": "U045",
     "mapSpritePath": "assets/sprites/units/U045/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U045/s_d.json",
     "titles": [],
     "defaultClassId": 45,
     "baseLevel": 5,
@@ -106604,6 +106933,7 @@
     ],
     "mapSpriteId": "U090",
     "mapSpritePath": "assets/sprites/units/U090/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U090/s_d.json",
     "titles": [],
     "defaultClassId": 90,
     "baseLevel": 5,
@@ -106806,6 +107136,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -106887,6 +107218,7 @@
     ],
     "mapSpriteId": "U132",
     "mapSpritePath": "assets/sprites/units/U132/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U132/s_d.json",
     "titles": [],
     "defaultClassId": 132,
     "baseLevel": 1,
@@ -107017,7 +107349,8 @@
       }
     ],
     "mapSpriteId": "U110",
-    "mapSpritePath": "assets/sprites/units/U110/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C261_U110_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U110/s_d.json",
     "titles": [],
     "defaultClassId": 110,
     "baseLevel": 30,
@@ -107113,6 +107446,7 @@
     "portraits": [],
     "mapSpriteId": "U140",
     "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U140/s_d.json",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -107193,7 +107527,8 @@
       }
     ],
     "mapSpriteId": "U306",
-    "mapSpritePath": "assets/sprites/units/U306/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C263_U306_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U306/s_d.json",
     "titles": [],
     "defaultClassId": 106,
     "baseLevel": 17,
@@ -107486,7 +107821,8 @@
       }
     ],
     "mapSpriteId": "U138",
-    "mapSpritePath": "assets/sprites/units/U138/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C264_U138_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U138/s_d.json",
     "titles": [],
     "defaultClassId": 138,
     "baseLevel": 1,
@@ -107695,6 +108031,7 @@
     ],
     "mapSpriteId": "U061",
     "mapSpritePath": "assets/sprites/units/U061/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U061/s_d.json",
     "titles": [],
     "defaultClassId": 61,
     "baseLevel": 5,
@@ -107907,7 +108244,8 @@
       }
     ],
     "mapSpriteId": "U142",
-    "mapSpritePath": "assets/sprites/units/U142/s_d.webp",
+    "mapSpritePath": "assets/sprites/units_chars/C266_U142_s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U142/s_d.json",
     "titles": [],
     "defaultClassId": 142,
     "baseLevel": 1,
@@ -108154,6 +108492,7 @@
     ],
     "mapSpriteId": "U009",
     "mapSpritePath": "assets/sprites/units/U009/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U009/s_d.json",
     "titles": [],
     "defaultClassId": 9,
     "baseLevel": 1,
@@ -108249,6 +108588,7 @@
     "portraits": [],
     "mapSpriteId": "U145",
     "mapSpritePath": "assets/sprites/units/U145/s_d.webp",
+    "mapSpriteMetaPath": "assets/sprites/units/U145/s_d.json",
     "titles": [],
     "defaultClassId": 145,
     "baseLevel": 1,

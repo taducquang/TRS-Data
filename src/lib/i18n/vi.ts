@@ -240,6 +240,7 @@ const vi: Record<string, string> = {
 	'status.tab.lore': 'Tiểu sử',
 	'status.tab.promotion': 'Nghề & Thăng cấp',
 	'status.tab.growthsSkills': 'Tăng trưởng & Kỹ năng',
+	'status.tab.quotes': 'Câu thoại',
 	'status.tab.dialogues': 'Hội thoại',
 	'status.loreOrigin': 'Xuất thân & Phe phái',
 	'status.loreBiography': 'Tiểu sử nhân vật',

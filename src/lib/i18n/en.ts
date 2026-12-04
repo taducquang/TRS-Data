@@ -240,6 +240,7 @@ const en: Record<string, string> = {
 	'status.tab.lore': 'Lore',
 	'status.tab.promotion': 'Class & Promotion',
 	'status.tab.growthsSkills': 'Growths & Skills',
+	'status.tab.quotes': 'Quotes',
 	'status.tab.dialogues': 'Dialogues',
 	'status.loreOrigin': 'Origin & Allegiance',
 	'status.loreBiography': 'Biography',

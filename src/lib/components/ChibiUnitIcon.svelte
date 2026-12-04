@@ -1,10 +1,17 @@
 <script module lang="ts">
+	interface UnitAnimStep {
+		FrameIndex: number;
+		OffsetX?: number;
+		OffsetY?: number;
+		DurationTicks?: number;
+	}
+
 	interface UnitAnimMeta {
 		frameWidth: number;
 		frameHeight: number;
 		cols: number;
 		rows: number;
-		steps?: Array<{ FrameIndex: number }>;
+		steps?: UnitAnimStep[];
 	}
 
 	const metaCache = new Map<string, Promise<UnitAnimMeta | null>>();
@@ -26,15 +33,19 @@
 
 	interface Props {
 		path?: string | null;
+		metaPath?: string | null;
 		alt?: string;
 		size?: number;
+		animate?: boolean;
 		class?: string;
 	}
 
 	let {
 		path = null,
+		metaPath = null,
 		alt = 'Map unit sprite',
 		size = 36,
+		animate = true,
 		class: extraClass = ''
 	}: Props = $props();
 
@@ -42,9 +53,16 @@
 	let loadedImg = $state<HTMLImageElement | null>(null);
 	let loadedMeta = $state<UnitAnimMeta | null>(null);
 	let imgFailed = $state(false);
+	let stepIdx = $state(0);
 
 	let src = $derived(path ? assetUrl(path) : '');
-	let metaSrc = $derived(path && path.endsWith('.webp') ? assetUrl(`${path.slice(0, -5)}.json`) : '');
+	let metaSrc = $derived(
+		metaPath
+			? assetUrl(metaPath)
+			: path && /\.webp$/i.test(path)
+				? assetUrl(path.replace(/\.webp$/i, '.json'))
+				: ''
+	);
 	let iconPx = $derived(Math.max(14, Math.round(size * 0.5)));
 
 	$effect(() => {
@@ -53,6 +71,7 @@
 		loadedImg = null;
 		loadedMeta = null;
 		imgFailed = false;
+		stepIdx = 0;
 
 		if (!imgUrl) return;
 		let cancelled = false;
@@ -78,10 +97,49 @@
 	});
 
 	$effect(() => {
+		const steps = loadedMeta?.steps;
+		const shouldAnimate = animate && steps && steps.length > 1;
+		if (!shouldAnimate || typeof window === 'undefined') {
+			stepIdx = 0;
+			return;
+		}
+		if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+			stepIdx = 0;
+			return;
+		}
+
+		let rafId = 0;
+		let currentIdx = 0;
+		let lastTs = performance.now();
+		let accMs = 0;
+		stepIdx = 0;
+
+		const tick = (now: number) => {
+			const dt = Math.min(100, Math.max(0, now - lastTs));
+			lastTs = now;
+			accMs += dt;
+			const curTicks = Math.max(1, steps[currentIdx % steps.length]?.DurationTicks ?? 12);
+			const stepDurationMs = (curTicks / 60) * 1000;
+			if (accMs >= stepDurationMs) {
+				accMs %= stepDurationMs;
+				currentIdx = (currentIdx + 1) % steps.length;
+				stepIdx = currentIdx;
+			}
+			rafId = window.requestAnimationFrame(tick);
+		};
+
+		rafId = window.requestAnimationFrame(tick);
+		return () => {
+			window.cancelAnimationFrame(rafId);
+		};
+	});
+
+	$effect(() => {
 		const canvas = canvasEl;
 		const img = loadedImg;
 		const meta = loadedMeta;
 		const box = size;
+		const curStepIdx = stepIdx;
 		if (!canvas || !img) return;
 		const ctx = canvas.getContext('2d');
 		if (!ctx) return;
@@ -104,7 +162,9 @@
 			fh = nh;
 		}
 
-		const frameIdx = meta?.steps?.[0]?.FrameIndex ?? 0;
+		const steps = meta?.steps;
+		const step = steps && steps.length > 0 ? steps[curStepIdx % steps.length] : null;
+		const frameIdx = step?.FrameIndex ?? 0;
 		const col = frameIdx % Math.max(1, cols);
 		const row = Math.floor(frameIdx / Math.max(1, cols));
 		const sx = col * fw;
@@ -113,14 +173,17 @@
 		const pad = 2;
 		const avail = Math.max(8, box - pad * 2);
 		const intScale = Math.floor(avail / Math.max(1, fw, fh));
-		const scale = intScale >= 1 && Math.max(fw, fh) * intScale >= avail * 0.65
-			? intScale
-			: Math.min(avail / Math.max(1, fw), avail / Math.max(1, fh));
+		const scale =
+			intScale >= 1 && Math.max(fw, fh) * intScale >= avail * 0.65
+				? intScale
+				: Math.min(avail / Math.max(1, fw), avail / Math.max(1, fh));
 
 		const dw = Math.max(1, Math.round(fw * scale));
 		const dh = Math.max(1, Math.round(fh * scale));
-		const dx = Math.round((box - dw) / 2);
-		const dy = Math.round((box - dh) / 2);
+		const ox = Math.round((step?.OffsetX ?? 0) * Math.min(2, scale));
+		const oy = Math.round((step?.OffsetY ?? 0) * Math.min(2, scale));
+		const dx = Math.round((box - dw) / 2) + ox;
+		const dy = Math.round((box - dh) / 2) + oy;
 
 		ctx.drawImage(img, sx, sy, fw, fh, dx, dy, dw, dh);
 	});

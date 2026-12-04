@@ -65,7 +65,7 @@
 
 	let activePortraitIdx = $state(0);
 	let selectedWeaponSlotIdx = $state(0);
-	let activeTab = $state<'lore' | 'promotion' | 'growths' | 'supports' | 'appearances' | 'dialogues'>('lore');
+	let activeTab = $state<'lore' | 'promotion' | 'growths' | 'supports' | 'appearances' | 'quotes' | 'dialogues'>('lore');
 	let activeDialogue = $state<{
 		fileId: string;
 		recordId?: number | null;
@@ -288,6 +288,7 @@
 	}
 
 	let dialogueRefs = $derived(character.dialogueRefs ?? []);
+	let notableQuotes = $derived(character.lore?.notableQuotes ?? []);
 
 	let roleBadge = $derived.by(() => {
 		const r = character.role ?? (character.isPlayable ? 'playable' : 'npc');
@@ -592,11 +593,13 @@
 
 					<div class="flex flex-wrap items-center gap-2">
 						<span class="font-display w-24 shrink-0 font-bold text-trs-heading">{t('status.classUnit')}</span>
-						<div class="flex min-w-0 items-center gap-2">
+						<div class="flex min-w-0 items-center gap-2.5">
 							<ChibiUnitIcon
 								path={baseMapSpritePath}
+								metaPath={character.mapSpriteMetaPath ?? null}
 								alt={cls ? loc(cls.name) : loc(character.name)}
-								size={36}
+								size={56}
+								animate={true}
 							/>
 							<span class="font-display text-xs font-bold text-[#6e440c]">
 								{cls ? loc(cls.name) : '—'}
@@ -785,6 +788,17 @@
 					>
 						{t('status.tab.supports')} ({incomingSupports.length + outgoingSupports.length})
 					</button>
+					{#if notableQuotes.length > 0}
+						<button
+							type="button"
+							onclick={() => (activeTab = 'quotes')}
+							class="rounded border px-2 py-1 text-xs font-bold transition {activeTab === 'quotes'
+								? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
+								: 'border-transparent text-trs-muted hover:bg-[#eee4c4] hover:text-trs-ink'}"
+						>
+							{t('status.tab.quotes')} ({notableQuotes.length})
+						</button>
+					{/if}
 					<button
 						type="button"
 						onclick={() => (activeTab = 'dialogues')}
@@ -822,31 +836,6 @@
 								{/if}
 							</div>
 
-							<!-- Biography Card -->
-							{#if lore?.biography}
-								<div class="rounded-md border border-[#d5c59b] bg-[#faf4e2] p-2.5">
-									<div class="mb-1 flex items-center gap-1.5 font-display text-[11px] font-bold tracking-wide text-trs-heading uppercase">
-										<ScrollText class="size-3.5 text-[#6e440c]" aria-hidden="true" />
-										<span>{t('status.loreBiography')}</span>
-									</div>
-									<p class="text-xs leading-relaxed text-[#2b1e10]">
-										{loc(lore.biography)}
-									</p>
-								</div>
-							{/if}
-
-							<!-- Campaign Role Card -->
-							{#if lore?.storyArc}
-								<div class="rounded-md border border-[#d5c59b] bg-[#f6efd9] p-2.5">
-									<div class="mb-1 font-display text-[11px] font-bold tracking-wide text-trs-heading uppercase">
-										{t('status.loreStoryArc')}
-									</div>
-									<p class="text-xs leading-relaxed text-[#2b1e10]">
-										{loc(lore.storyArc)}
-									</p>
-								</div>
-							{/if}
-
 							<!-- Join Chapter Card -->
 							{#if character.joinInfo}
 								<div class="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#b8a567] bg-[#f6efd9] px-3 py-2">
@@ -877,6 +866,31 @@
 								</div>
 							{/if}
 
+							<!-- Biography Card -->
+							{#if lore?.biography}
+								<div class="rounded-md border border-[#d5c59b] bg-[#faf4e2] p-2.5">
+									<div class="mb-1 flex items-center gap-1.5 font-display text-[11px] font-bold tracking-wide text-trs-heading uppercase">
+										<ScrollText class="size-3.5 text-[#6e440c]" aria-hidden="true" />
+										<span>{t('status.loreBiography')}</span>
+									</div>
+									<p class="text-xs leading-relaxed text-[#2b1e10]">
+										{loc(lore.biography)}
+									</p>
+								</div>
+							{/if}
+
+							<!-- Campaign Role Card -->
+							{#if lore?.storyArc}
+								<div class="rounded-md border border-[#d5c59b] bg-[#f6efd9] p-2.5">
+									<div class="mb-1 font-display text-[11px] font-bold tracking-wide text-trs-heading uppercase">
+										{t('status.loreStoryArc')}
+									</div>
+									<p class="text-xs leading-relaxed text-[#2b1e10]">
+										{loc(lore.storyArc)}
+									</p>
+								</div>
+							{/if}
+
 							<!-- Epilogue & Fate Card -->
 							{#if lore?.endingNote}
 								<div class="rounded-md border border-[#c89a3c]/70 bg-[#fdf8e7] p-2.5">
@@ -886,42 +900,6 @@
 									<p class="text-xs leading-relaxed text-[#2b1e10]">
 										{loc(lore.endingNote)}
 									</p>
-								</div>
-							{/if}
-
-							<!-- Notable ROM Quotes -->
-							{#if lore?.notableQuotes && lore.notableQuotes.length > 0}
-								<div class="space-y-1.5">
-									<div class="flex items-center gap-1.5 font-display text-[11px] font-bold tracking-wide text-trs-heading uppercase">
-										<Quote class="size-3.5 text-[#6e440c]" aria-hidden="true" />
-										<span>{t('status.loreQuotes')}</span>
-									</div>
-									{#each lore.notableQuotes.slice(0, 3) as q, qidx (q.fileId + '-' + q.sceneId + '-' + qidx)}
-										<blockquote class="rounded-md border border-[#b8a567] border-l-4 border-l-[#c89a3c] bg-[#faf4e2] p-2.5">
-											<p class="whitespace-pre-line text-xs italic leading-relaxed text-[#2b1e10]">
-												"{loc(q.text)}"
-											</p>
-											<div class="mt-1.5 flex flex-wrap items-center justify-between gap-2">
-												<span class="text-[10px] font-semibold text-trs-muted">
-													— {loc(q.context)}
-												</span>
-												<button
-													type="button"
-													onclick={() =>
-														(activeDialogue = {
-															fileId: q.fileId,
-															recordId: q.sceneId,
-															title: q.context,
-															singleSceneOnly: true
-														})}
-													class="inline-flex items-center gap-1 rounded border border-[#b8a567] bg-[#eee4c4] px-2 py-0.5 text-[10px] font-bold text-[#6e440c] transition hover:border-[#2c2010] hover:bg-[#c89a3c] hover:text-[#2b1e10]"
-												>
-													<MessageSquareText class="size-3" />
-													<span>{t('status.loreReadScene')}</span>
-												</button>
-											</div>
-										</blockquote>
-									{/each}
 								</div>
 							{/if}
 						</div>
@@ -934,8 +912,10 @@
 									<div class="flex items-center gap-3 rounded-md border border-[#b8a567] bg-[#faf4e2] p-2.5 shadow-2xs">
 										<ChibiUnitIcon
 											path={baseMapSpritePath}
+											metaPath={character.mapSpriteMetaPath ?? null}
 											alt={cls ? loc(cls.name) : loc(character.name)}
-											size={48}
+											size={52}
+											animate={true}
 										/>
 										<div class="min-w-0 flex-1">
 											<div class="flex flex-wrap items-center justify-between gap-2">
@@ -1006,9 +986,11 @@
 											<!-- Promoted Class Card -->
 											<div class="flex items-center gap-3 rounded-md border border-[#c89a3c] bg-[#fdf8e7] p-2.5 shadow-2xs">
 												<ChibiUnitIcon
-													path={classMapSpriteFor(targetCls)}
+													path={step.mapSpritePath ?? classMapSpriteFor(targetCls)}
+													metaPath={step.mapSpriteMetaPath ?? null}
 													alt={loc(step.targetClassName)}
-													size={48}
+													size={52}
+													animate={true}
 													class="border-[#c89a3c]"
 												/>
 												<div class="min-w-0 flex-1">
@@ -1264,6 +1246,42 @@
 							</div>
 						{:else}
 							<p class="text-trs-muted">No map encounters recorded.</p>
+						{/if}
+					{:else if activeTab === 'quotes'}
+						<!-- Notable ROM Quotes Tab -->
+						{#if notableQuotes.length > 0}
+							<div class="space-y-2">
+								<div class="flex items-center gap-1.5 font-display text-[11px] font-bold tracking-wide text-trs-heading uppercase">
+									<Quote class="size-3.5 text-[#6e440c]" aria-hidden="true" />
+									<span>{t('status.loreQuotes')}</span>
+								</div>
+								{#each notableQuotes as q, qidx (q.fileId + '-' + q.sceneId + '-' + qidx)}
+									<blockquote class="rounded-md border border-[#b8a567] border-l-4 border-l-[#c89a3c] bg-[#faf4e2] p-2.5">
+										<p class="whitespace-pre-line text-xs italic leading-relaxed text-[#2b1e10]">
+											"{loc(q.text)}"
+										</p>
+										<div class="mt-1.5 flex flex-wrap items-center justify-between gap-2">
+											<span class="text-[10px] font-semibold text-trs-muted">
+												— {loc(q.context)}
+											</span>
+											<button
+												type="button"
+												onclick={() =>
+													(activeDialogue = {
+														fileId: q.fileId,
+														recordId: q.sceneId,
+														title: q.context,
+														singleSceneOnly: true
+													})}
+												class="inline-flex items-center gap-1 rounded border border-[#b8a567] bg-[#eee4c4] px-2 py-0.5 text-[10px] font-bold text-[#6e440c] transition hover:border-[#2c2010] hover:bg-[#c89a3c] hover:text-[#2b1e10]"
+											>
+												<MessageSquareText class="size-3" />
+												<span>{t('status.loreReadScene')}</span>
+											</button>
+										</div>
+									</blockquote>
+								{/each}
+							</div>
 						{/if}
 					{:else}
 						<!-- Dialogues Tab -->

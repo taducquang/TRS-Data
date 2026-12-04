@@ -234,9 +234,19 @@ def main() -> int:
         errors.append("characters.json: Zieg (#12) missing talkPortraitPath (expected EF533)")
     for ch_u in chars:
         msp = ch_u.get("mapSpritePath")
+        msmp = ch_u.get("mapSpriteMetaPath")
         if not ch_u.get("mapSpriteId") or not msp or not (static_dir / msp).exists():
             errors.append(f"characters.json: char#{ch_u['id']} invalid/missing mapSpritePath {msp!r}")
             break
+        if not msmp or not (static_dir / msmp).exists():
+            errors.append(f"characters.json: char#{ch_u['id']} invalid/missing mapSpriteMetaPath {msmp!r}")
+            break
+        if ch_u.get("isPlayable") and "units_chars/" not in str(msp):
+            errors.append(f"characters.json: playable #{ch_u['id']} expected units_chars/ personal sprite, got {msp!r}")
+            break
+    units_chars_cnt = len(list((static_dir / "assets/sprites/units_chars").glob("*.webp")))
+    if units_chars_cnt < 100:
+        errors.append(f"units_chars: expected >=100 personal character sprites, got {units_chars_cnt}")
     if char_by_id.get(5, {}).get("mapSpriteId") != "U054":
         errors.append(f"characters.json: Sasha (#5) expected mapSpriteId='U054', got {char_by_id.get(5, {}).get('mapSpriteId')!r}")
     if char_by_id.get(33, {}).get("mapSpriteId") != "U209":
@@ -416,6 +426,13 @@ def main() -> int:
                     errors.append(f"characters.json: playable #{pcid} unknown targetClassId {st['targetClassId']}")
                 if st.get("itemId") is not None and st["itemId"] not in item_ids_set:
                     errors.append(f"characters.json: playable #{pcid} unknown promotion itemId {st['itemId']}")
+                st_msp = st.get("mapSpritePath")
+                st_msmp = st.get("mapSpriteMetaPath")
+                if st.get("targetClassId") is not None:
+                    if not st_msp or not (static_dir / st_msp).exists() or "units_chars/" not in str(st_msp):
+                        errors.append(f"characters.json: playable #{pcid} promo step[{s_i}] invalid/missing mapSpritePath {st_msp!r}")
+                    if not st_msmp or not (static_dir / st_msmp).exists():
+                        errors.append(f"characters.json: playable #{pcid} promo step[{s_i}] invalid/missing mapSpriteMetaPath {st_msmp!r}")
         ji = pc.get("joinInfo")
         if not isinstance(ji, dict) or ji.get("chapterId") not in wt_chapter_ids:
             errors.append(f"characters.json: playable #{pcid} invalid joinInfo {ji!r}")

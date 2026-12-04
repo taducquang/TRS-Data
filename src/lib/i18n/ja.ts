@@ -240,6 +240,7 @@ const ja: Record<string, string> = {
 	'status.tab.lore': '伝承・人物',
 	'status.tab.promotion': '兵種・CC',
 	'status.tab.growthsSkills': '成長・スキル',
+	'status.tab.quotes': '名台詞',
 	'status.tab.dialogues': '会話シーン',
 	'status.loreOrigin': '出身・所属',
 	'status.loreBiography': '人物伝',

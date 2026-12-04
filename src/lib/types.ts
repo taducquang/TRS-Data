@@ -71,6 +71,8 @@ export interface PromotionStep {
 	itemId: number | null;
 	minLevel: number | null;
 	note: LocalizedText;
+	mapSpritePath?: string | null;
+	mapSpriteMetaPath?: string | null;
 }
 
 export interface PromotionSkillEntry {
@@ -150,6 +152,7 @@ export interface Character {
 	defaultClassId: number | null;
 	mapSpriteId?: string | null;
 	mapSpritePath?: string | null;
+	mapSpriteMetaPath?: string | null;
 	baseLevel: number | null;
 	baseStats?: CharacterBaseStats | null;
 	maxHpCap?: number;
