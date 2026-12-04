@@ -19,7 +19,9 @@ unused-report/
 *.wav
 *.mp3
 
-# OS & Editor
+# OS, Python cache & Editor
+__pycache__/
+*.pyc
 .DS_Store
 Thumbs.db
 *.local

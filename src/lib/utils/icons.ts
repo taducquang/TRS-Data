@@ -69,7 +69,7 @@ export function itemIconIndex(item: Pick<TrsItem, 'id' | 'type' | 'name'>): numb
 }
 
 /**
- * Build inline CSS background-image/position for a 16x16 icon at `scale` (1 = 16px, 1.5 = 24px, 2 = 32px).
+ * Build inline CSS background-image/position for a 16x16 item icon at `scale` (1 = 16px, 1.5 = 24px, 2 = 32px).
  */
 export function spriteIconStyle(idx: number, scale = 1): string {
 	const tile = 16 * scale;
@@ -77,4 +77,16 @@ export function spriteIconStyle(idx: number, scale = 1): string {
 	const col = idx % 16;
 	const row = Math.floor(idx / 16);
 	return `width:${tile}px;height:${tile}px;background-image:url('${assetUrl('ui/icons/items_sheet.webp')}');background-position:-${col * tile}px -${row * tile}px;background-size:${sheet}px ${sheet}px;`;
+}
+
+/**
+ * Build inline CSS background-image/position for a 16x16 PS1 skill icon from `assets/ui/icons/skills_sheet.webp`.
+ */
+export function skillIconStyle(iconIndex: number, scale = 1): string {
+	const idx = Number.isFinite(iconIndex) && iconIndex >= 0 ? iconIndex : 208;
+	const tile = 16 * scale;
+	const sheet = 256 * scale;
+	const col = idx % 16;
+	const row = Math.floor(idx / 16);
+	return `width:${tile}px;height:${tile}px;background-image:url('${assetUrl('ui/icons/skills_sheet.webp')}');background-position:-${col * tile}px -${row * tile}px;background-size:${sheet}px ${sheet}px;`;
 }

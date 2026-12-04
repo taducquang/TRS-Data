@@ -363,7 +363,7 @@
     "maxHpCap": 60,
     "luckCap": 30,
     "movCap": 12,
-    "classPortraitPath": "assets/sprites/portraits_bf/BF508.webp",
+    "classPortraitPath": null,
     "caps": {
       "mhp": 23,
       "str": 20,
@@ -463,7 +463,7 @@
     "maxHpCap": 60,
     "luckCap": 30,
     "movCap": 12,
-    "classPortraitPath": "assets/sprites/portraits_bf/BF510.webp",
+    "classPortraitPath": null,
     "caps": {
       "mhp": 20,
       "str": 18,
@@ -565,7 +565,7 @@
     "maxHpCap": 60,
     "luckCap": 30,
     "movCap": 12,
-    "classPortraitPath": "assets/sprites/portraits_bf/BF512.webp",
+    "classPortraitPath": null,
     "caps": {
       "mhp": 25,
       "str": 21,
@@ -667,7 +667,7 @@
     "maxHpCap": 60,
     "luckCap": 30,
     "movCap": 12,
-    "classPortraitPath": "assets/sprites/portraits_bf/BF514.webp",
+    "classPortraitPath": null,
     "caps": {
       "mhp": 23,
       "str": 21,
@@ -770,7 +770,7 @@
     "maxHpCap": 60,
     "luckCap": 30,
     "movCap": 12,
-    "classPortraitPath": "assets/sprites/portraits_bf/BF516.webp",
+    "classPortraitPath": null,
     "caps": {
       "mhp": 28,
       "str": 22,
@@ -875,7 +875,7 @@
     "maxHpCap": 60,
     "luckCap": 30,
     "movCap": 12,
-    "classPortraitPath": "assets/sprites/portraits_bf/BF518.webp",
+    "classPortraitPath": null,
     "caps": {
       "mhp": 24,
       "str": 20,
@@ -975,7 +975,7 @@
     "maxHpCap": 60,
     "luckCap": 30,
     "movCap": 12,
-    "classPortraitPath": "assets/sprites/portraits_bf/BF520.webp",
+    "classPortraitPath": null,
     "caps": {
       "mhp": 22,
       "str": 19,
@@ -1077,7 +1077,7 @@
     "maxHpCap": 60,
     "luckCap": 30,
     "movCap": 12,
-    "classPortraitPath": "assets/sprites/portraits_bf/BF522.webp",
+    "classPortraitPath": null,
     "caps": {
       "mhp": 20,
       "str": 20,
@@ -1181,7 +1181,7 @@
     "maxHpCap": 60,
     "luckCap": 30,
     "movCap": 12,
-    "classPortraitPath": "assets/sprites/portraits_bf/BF524.webp",
+    "classPortraitPath": null,
     "caps": {
       "mhp": 23,
       "str": 20,
@@ -1283,7 +1283,7 @@
     "maxHpCap": 60,
     "luckCap": 30,
     "movCap": 12,
-    "classPortraitPath": "assets/sprites/portraits_bf/BF526.webp",
+    "classPortraitPath": null,
     "caps": {
       "mhp": 22,
       "str": 19,
@@ -1483,7 +1483,7 @@
     "maxHpCap": 60,
     "luckCap": 30,
     "movCap": 12,
-    "classPortraitPath": "assets/sprites/portraits_bf/BF530.webp",
+    "classPortraitPath": null,
     "caps": {
       "mhp": 25,
       "str": 20,
@@ -1637,7 +1637,7 @@
     "maxHpCap": 60,
     "luckCap": 30,
     "movCap": 12,
-    "classPortraitPath": "assets/sprites/portraits_bf/BF533.webp",
+    "classPortraitPath": "assets/sprites/portraits_bf/BF539.webp",
     "caps": {
       "mhp": 20,
       "str": 20,
@@ -1687,7 +1687,7 @@
     "maxHpCap": 60,
     "luckCap": 30,
     "movCap": 12,
-    "classPortraitPath": "assets/sprites/portraits_bf/BF534.webp",
+    "classPortraitPath": "assets/sprites/portraits_bf/BF539.webp",
     "caps": {
       "mhp": 20,
       "str": 18,
@@ -1787,7 +1787,7 @@
     "maxHpCap": 60,
     "luckCap": 30,
     "movCap": 12,
-    "classPortraitPath": "assets/sprites/portraits_bf/BF536.webp",
+    "classPortraitPath": null,
     "caps": {
       "mhp": 25,
       "str": 20,
@@ -4162,7 +4162,7 @@
     "maxHpCap": 60,
     "luckCap": 30,
     "movCap": 12,
-    "classPortraitPath": "assets/sprites/portraits_bf/BF583.webp",
+    "classPortraitPath": null,
     "caps": {
       "mhp": 23,
       "str": 21,
@@ -7133,7 +7133,7 @@
     "maxHpCap": 60,
     "luckCap": 30,
     "movCap": 12,
-    "classPortraitPath": "assets/sprites/portraits_bf/BF642.webp",
+    "classPortraitPath": null,
     "caps": {
       "mhp": 10,
       "str": 15,

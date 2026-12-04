@@ -1177,11 +1177,216 @@ SKILLS_META = [
      "+20 Hit/Avoid/Crit against Monsters.",
      "魔物系ユニットに対して命中・回避・必殺+20%。",
      "+20% Chính xác/Né tránh/Chí mạng khi đối đầu Quái vật."),
-    (42, "arena_fighter", "Arena Fighter", "闘技の戦士", "Đấu Sĩ Võ Đài", "0x00000400_00000000", "BiomeMastery", "Arena",
+     (42, "arena_fighter", "Arena Fighter", "闘技の戦士", "Đấu Sĩ Võ Đài", "0x00000400_00000000", "BiomeMastery", "Arena",
      "+20 Hit/Avoid in the Arena.",
      "闘技場で命中・回避+20%。",
      "+20% Chính xác/Né tránh khi chiến đấu trong Đấu trường."),
 ]
+
+# PS1 16x16 olive-green skill icon indices inside skills_sheet.webp (packed from /I1/WINTIM.AR c1..c3, n1..n6, s1..s3)
+SKILL_ICON_INDEX: dict[int, int] = {
+    0: 33,   # Earth Saint (s3[3])
+    1: 36,   # Dragon Saint (s3[6] 5-slash)
+    2: 32,   # Heaven Saint (s3[2] life orb + sword)
+    3: 31,   # Geomancy (s3[1] split shield)
+    4: 10,   # Blazing Wind (n1[5] crimson blade)
+    5: 29,   # Gale (s2[0] green wind gust)
+    6: 22,   # Big Shield (n5[2] steel tower shield)
+    7: 28,   # Awareness (s1[1] all-seeing eye)
+    8: 30,   # Life or Death (s3[0] crimson heart)
+    9: 35,   # Continue (s3[5] twin swords)
+    10: 37,  # Rising Dragon (s3[7] dragon wing)
+    11: 38,  # Steal (s3[8] loot pouch)
+    12: 1,   # Warp (c1[1] magic star wand)
+    13: 2,   # Dance (c2[0] ribbon + note)
+    14: 3,   # Sing (c2[1] double notes)
+    15: 1,   # Summon (c1[1] magic star wand)
+    16: 4,   # Transform (c3[0] unit swap)
+    17: 5,   # Re-move (n1[0] boot)
+    18: 11,  # Mug (n2[0] helmet + coin bag)
+    19: 12,  # Picklock (n2[1] magnifying glass)
+    20: 9,   # Charge (n1[4] crossed swords)
+    21: 7,   # Spy (n1[2] shadow arch)
+    22: 13,  # Elite (n2[2] twin gold stars)
+    23: 26,  # Charisma (n6[0] gold 3-pointed crown on olive-green badge)
+    32: 14,  # Forest Fighter (n3[0])
+    33: 15,  # Plain Fighter (n3[1])
+    34: 19,  # Mountain Fighter (n4[0])
+    35: 16,  # Sea Fighter (n3[2])
+    36: 17,  # Frontier Fighter (n3[3])
+    38: 21,  # City Fighter (n5[1])
+    41: 27,  # Anti-Evil (s1[0] sacred light seal)
+    42: 25,  # Arena Fighter (n5[5] sword + up arrow)
+}
+
+# Playable character promotion paths: charId -> (status, [(targetClassId, method, itemId, minLevel, note_dict)], superProof, summary_dict)
+PLAYABLE_PROMO_META: dict[int, tuple[str, list[tuple[int | None, str, int | None, int | None, dict[str, str]]], bool, dict[str, str]]] = {
+    1: ("story", [(68, "story", None, None, {"en": "Automatic story promotion after clearing Map 26A or Map 26B.", "ja": "26A章または26B章クリア後のイベントで自動クラスチェンジ。", "vi": "Tự động thăng cấp theo cốt truyện sau khi qua Chương 26A hoặc 26B."})], True,
+        {"en": "Promotes automatically to Great Lord after Map 26A/26B.", "ja": "26A/26B章クリア後にロードへ自動昇格。", "vi": "Thăng cấp tự động lên Great Lord sau Chương 26A/26B."}),
+    2: ("none", [], True, {"en": "No class promotion (eligible for Occult Book +10 level cap).", "ja": "クラスチェンジ不可（スーパープルフでLv上限+10可）。", "vi": "Không thăng cấp lớp (có thể dùng Occult Book tăng giới hạn cấp +10)."}),
+    3: ("item", [(7, "item", 133, 10, {"en": "Use Knight Crest at Lv 10+.", "ja": "Lv10以上で「ナイトのあかし」を使用。", "vi": "Dùng Knight Crest khi đạt Lv 10+."})], True,
+        {"en": "Promotes to Silver Paladin with Knight Crest (Lv 10+).", "ja": "Lv10以上で「ナイトのあかし」によりパラディンへ昇格。", "vi": "Thăng cấp lên Silver Paladin bằng Knight Crest (Lv 10+)."}),
+    4: ("item", [(7, "item", 133, 10, {"en": "Use Knight Crest at Lv 10+.", "ja": "Lv10以上で「ナイトのあかし」を使用。", "vi": "Dùng Knight Crest khi đạt Lv 10+."})], True,
+        {"en": "Promotes to Silver Paladin with Knight Crest (Lv 10+).", "ja": "Lv10以上で「ナイトのあかし」によりパラディンへ昇格。", "vi": "Thăng cấp lên Silver Paladin bằng Knight Crest (Lv 10+)."}),
+    5: ("item", [
+        (33, "item", 174, None, {"en": "Step 1: Use *Pegasus Flute (wait until Lv 10 in Princess to learn all skills first).", "ja": "第1段階：「☆天馬の笛」で昇格（プリンセスLv10の全スキル習得後推奨）。", "vi": "Bước 1: Dùng *Pegasus Flute (nên đợi Lv 10 ở lớp Princess để học hết kỹ năng)."}),
+        (29, "item", 204, 10, {"en": "Step 2: Use Wyvern Flute at Lv 10+ as Pegasus Knight.", "ja": "第2段階：ペガサスナイトLv10以上で「神竜の笛」を使用。", "vi": "Bước 2: Dùng Wyvern Flute khi đạt Lv 10+ ở lớp Pegasus Knight."}),
+    ], True, {"en": "Two-tier promotion: Princess -> Pegasus Knight (*Pegasus Flute) -> Wyvern Knight (Wyvern Flute, Lv 10+).", "ja": "2段階昇格：プリンセス → ペガサスナイト（☆天馬の笛）→ ドラゴンナイト（神竜の笛）。", "vi": "Thăng cấp 2 bậc: Princess -> Pegasus Knight (*Pegasus Flute) -> Wyvern Knight (Wyvern Flute)."}),
+    6: ("item", [(19, "item", 133, 10, {"en": "Use Knight Crest at Lv 10+.", "ja": "Lv10以上で「ナイトのあかし」を使用。", "vi": "Dùng Knight Crest khi đạt Lv 10+."})], True,
+        {"en": "Promotes to Bow Knight with Knight Crest (Lv 10+).", "ja": "Lv10以上で「ナイトのあかし」によりアローナイトへ昇格。", "vi": "Thăng cấp lên Bow Knight bằng Knight Crest (Lv 10+)."}),
+    7: ("item", [(107, "item", 135, 10, {"en": "Use Sage's Cloak at Lv 10+.", "ja": "Lv10以上で「せいじゃのあかし」を使用。", "vi": "Dùng Sage's Cloak khi đạt Lv 10+."})], True,
+        {"en": "Promotes to Sage with Sage's Cloak (Lv 10+).", "ja": "Lv10以上で「せいじゃのあかし」により賢者へ昇格。", "vi": "Thăng cấp lên Sage bằng Sage's Cloak (Lv 10+)."}),
+    8: ("item", [(87, "item", 134, 10, {"en": "Use Hero Crest at Lv 10+.", "ja": "Lv10以上で「ゆうしゃのあかし」を使用。", "vi": "Dùng Hero Crest khi đạt Lv 10+."})], True,
+        {"en": "Promotes to Warrior with Hero Crest (Lv 10+).", "ja": "Lv10以上で「ゆうしゃのあかし」によりウォーリアへ昇格。", "vi": "Thăng cấp lên Warrior bằng Hero Crest (Lv 10+)."}),
+    9: ("item", [(85, "item", 134, 10, {"en": "Use Hero Crest at Lv 10+.", "ja": "Lv10以上で「ゆうしゃのあかし」を使用。", "vi": "Dùng Hero Crest khi đạt Lv 10+."})], True,
+        {"en": "Promotes to Swordmaster with Hero Crest (Lv 10+).", "ja": "Lv10以上で「ゆうしゃのあかし」によりソードマスターへ昇格。", "vi": "Thăng cấp lên Swordmaster bằng Hero Crest (Lv 10+)."}),
+    10: ("none", [], True, {"en": "No class promotion (story dragon transformation cutscene; eligible for Occult Book).", "ja": "クラスチェンジ不可（スーパープルフでLv上限+10可）。", "vi": "Không thăng cấp lớp (chuyển dạng rồng trong cốt truyện; dùng được Occult Book)."}),
+    11: ("item", [(51, "item", 133, 10, {"en": "Use Knight Crest at Lv 10+.", "ja": "Lv10以上で「ナイトのあかし」を使用。", "vi": "Dùng Knight Crest khi đạt Lv 10+."})], True,
+        {"en": "Promotes to Sergeant with Knight Crest (Lv 10+).", "ja": "Lv10以上で「ナイトのあかし」によりサージェントへ昇格。", "vi": "Thăng cấp lên Sergeant bằng Knight Crest (Lv 10+)."}),
+    12: ("none", [], True, {"en": "Prepromoted Shadow Knight (defects permanently in Map 26B / Map 32).", "ja": "上級職（26B章・32章のイベントで敵対・離脱）。", "vi": "Đã thăng cấp sẵn Shadow Knight (rời đội vĩnh viễn ở Chương 26B / 32)."}),
+    13: ("none", [], True, {"en": "No class promotion (can copy allies with Transform; eligible for Occult Book).", "ja": "クラスチェンジ不可（スーパープルフ可）。", "vi": "Không thăng cấp lớp (có thể sao chép đồng minh; dùng được Occult Book)."}),
+    14: ("item", [(85, "item", 134, 10, {"en": "Use Hero Crest at Lv 10+.", "ja": "Lv10以上で「ゆうしゃのあかし」を使用。", "vi": "Dùng Hero Crest khi đạt Lv 10+."})], True,
+        {"en": "Promotes to Swordmaster with Hero Crest (Lv 10+).", "ja": "Lv10以上で「ゆうしゃのあかし」によりソードマスターへ昇格。", "vi": "Thăng cấp lên Swordmaster bằng Hero Crest (Lv 10+)."}),
+    15: ("item", [(29, "item", 204, 10, {"en": "Use Wyvern Flute at Lv 10+.", "ja": "Lv10以上で「神竜の笛」を使用。", "vi": "Dùng Wyvern Flute khi đạt Lv 10+."})], True,
+        {"en": "Promotes to Wyvern Knight with Wyvern Flute (Lv 10+).", "ja": "Lv10以上で「神竜の笛」によりドラゴンナイトへ昇格。", "vi": "Thăng cấp lên Wyvern Knight bằng Wyvern Flute (Lv 10+)."}),
+    16: ("item", [(15, "item", 133, 10, {"en": "Use Knight Crest at Lv 10+.", "ja": "Lv10以上で「ナイトのあかし」を使用。", "vi": "Dùng Knight Crest khi đạt Lv 10+."})], True,
+        {"en": "Promotes to Gold Paladin with Knight Crest (Lv 10+).", "ja": "Lv10以上で「ナイトのあかし」によりゴールドナイトへ昇格。", "vi": "Thăng cấp lên Gold Paladin bằng Knight Crest (Lv 10+)."}),
+    17: ("none", [], True, {"en": "No class promotion (eligible for Occult Book +10 level cap).", "ja": "クラスチェンジ不可（スーパープルフ可）。", "vi": "Không thăng cấp lớp (dùng được Occult Book tăng giới hạn cấp)."}),
+    18: ("none", [], True, {"en": "Prepromoted Silver Paladin (locked to Mel during party splits).", "ja": "上級職（部隊編成ではメルと連動）。", "vi": "Đã thăng cấp sẵn Silver Paladin (luôn đi cùng Mel khi chia đội)."}),
+    19: ("item", [(27, "item", 133, 10, {"en": "Use Knight Crest at Lv 10+.", "ja": "Lv10以上で「ナイトのあかし」を使用。", "vi": "Dùng Knight Crest khi đạt Lv 10+."})], True,
+        {"en": "Promotes to Great Knight (Iron Knight) with Knight Crest (Lv 10+).", "ja": "Lv10以上で「ナイトのあかし」によりアイアンナイトへ昇格。", "vi": "Thăng cấp lên Great Knight bằng Knight Crest (Lv 10+)."}),
+    20: ("none", [], False, {"en": "No class promotion (story dragon events; unavailable mid-to-late game).", "ja": "クラスチェンジ不可（ストーリー離脱イベントあり）。", "vi": "Không thăng cấp lớp (rời đội giữa-cuối game theo cốt truyện)."}),
+    21: ("none", [], True, {"en": "No class promotion (eligible for Occult Book +10 level cap).", "ja": "クラスチェンジ不可（スーパープルフ可）。", "vi": "Không thăng cấp lớp (dùng được Occult Book tăng giới hạn cấp)."}),
+    22: ("item", [(107, "item", 135, 10, {"en": "Use Sage's Cloak at Lv 10+.", "ja": "Lv10以上で「せいじゃのあかし」を使用。", "vi": "Dùng Sage's Cloak khi đạt Lv 10+."})], True,
+        {"en": "Promotes to Sage with Sage's Cloak (Lv 10+).", "ja": "Lv10以上で「せいじゃのあかし」により賢者へ昇格。", "vi": "Thăng cấp lên Sage bằng Sage's Cloak (Lv 10+)."}),
+    23: ("item", [(52, "item", 134, 10, {"en": "Use Hero Crest at Lv 10+.", "ja": "Lv10以上で「ゆうしゃのあかし」を使用。", "vi": "Dùng Hero Crest khi đạt Lv 10+."})], True,
+        {"en": "Promotes to Sniper (Bow Master) with Hero Crest (Lv 10+).", "ja": "Lv10以上で「ゆうしゃのあかし」によりボウマスターへ昇格。", "vi": "Thăng cấp lên Sniper (Bow Master) bằng Hero Crest (Lv 10+)."}),
+    24: ("item", [(56, "item", 133, 10, {"en": "Use Knight Crest at Lv 10+.", "ja": "Lv10以上で「ナイトのあかし」を使用。", "vi": "Dùng Knight Crest khi đạt Lv 10+."})], True,
+        {"en": "Promotes to General with Knight Crest (Lv 10+).", "ja": "Lv10以上で「ナイトのあかし」によりジェネラルへ昇格。", "vi": "Thăng cấp lên General bằng Knight Crest (Lv 10+)."}),
+    25: ("none", [], True, {"en": "Prepromoted Nmd. Trooper (Mamluke).", "ja": "上級職マムルークとして加入。", "vi": "Đã thăng cấp sẵn Nmd. Trooper (Mamluke)."}),
+    27: ("item", [(23, "item", 133, 10, {"en": "Use Knight Crest at Lv 10+.", "ja": "Lv10以上で「ナイトのあかし」を使用。", "vi": "Dùng Knight Crest khi đạt Lv 10+."})], True,
+        {"en": "Promotes to Nmd. Trooper (Mamluke) with Knight Crest (Lv 10+).", "ja": "Lv10以上で「ナイトのあかし」によりマムルークへ昇格。", "vi": "Thăng cấp lên Nmd. Trooper (Mamluke) bằng Knight Crest (Lv 10+)."}),
+    28: ("none", [], True, {"en": "Prepromoted Black Paladin (needed alive to recruit Hagar in Map 34).", "ja": "上級職ブラックナイト（34章のハガル仲間に必須）。", "vi": "Đã thăng cấp sẵn Black Paladin (cần sống để thu phục Hagar ở Chương 34)."}),
+    29: ("item", [(84, "item", 134, 10, {"en": "Use Hero Crest at Lv 10+.", "ja": "Lv10以上で「ゆうしゃのあかし」を使用。", "vi": "Dùng Hero Crest khi đạt Lv 10+."})], True,
+        {"en": "Promotes to Hero with Hero Crest (Lv 10+).", "ja": "Lv10以上で「ゆうしゃのあかし」により勇者へ昇格。", "vi": "Thăng cấp lên Hero bằng Hero Crest (Lv 10+)."}),
+    30: ("none", [], True, {"en": "Prepromoted Saint (high-tier staff specialist).", "ja": "上級職（聖女）として加入。", "vi": "Đã thăng cấp sẵn Saint (Thánh nữ)."}),
+    31: ("none", [], True, {"en": "No class promotion (eligible for Occult Book +10 level cap).", "ja": "クラスチェンジ不可（スーパープルフ可）。", "vi": "Không thăng cấp lớp (dùng được Occult Book tăng giới hạn cấp)."}),
+    32: ("none", [], True, {"en": "No class promotion (eligible for Occult Book +10 level cap).", "ja": "クラスチェンジ不可（スーパープルフ可）。", "vi": "Không thăng cấp lớp (dùng được Occult Book tăng giới hạn cấp)."}),
+    33: ("item", [(17, "item", 133, 10, {"en": "Use Knight Crest at Lv 10+.", "ja": "Lv10以上で「ナイトのあかし」を使用。", "vi": "Dùng Knight Crest khi đạt Lv 10+."})], True,
+        {"en": "Promotes to Black Paladin with Knight Crest (Lv 10+).", "ja": "Lv10以上で「ナイトのあかし」によりブラックナイトへ昇格。", "vi": "Thăng cấp lên Black Paladin bằng Knight Crest (Lv 10+)."}),
+    34: ("item", [(29, "item", 204, 10, {"en": "Use Wyvern Flute at Lv 10+.", "ja": "Lv10以上で「神竜の笛」を使用。", "vi": "Dùng Wyvern Flute khi đạt Lv 10+."})], True,
+        {"en": "Promotes to Wyvern Knight with Wyvern Flute (Lv 10+).", "ja": "Lv10以上で「神竜の笛」によりドラゴンナイトへ昇格。", "vi": "Thăng cấp lên Wyvern Knight bằng Wyvern Flute (Lv 10+)."}),
+    35: ("item", [(107, "item", 135, 10, {"en": "Use Sage's Cloak at Lv 10+.", "ja": "Lv10以上で「せいじゃのあかし」を使用。", "vi": "Dùng Sage's Cloak khi đạt Lv 10+."})], True,
+        {"en": "Promotes to Sage with Sage's Cloak (Lv 10+).", "ja": "Lv10以上で「せいじゃのあかし」により賢者へ昇格。", "vi": "Thăng cấp lên Sage bằng Sage's Cloak (Lv 10+)."}),
+    36: ("item", [(7, "item", 133, 10, {"en": "Use Knight Crest at Lv 10+.", "ja": "Lv10以上で「ナイトのあかし」を使用。", "vi": "Dùng Knight Crest khi đạt Lv 10+."})], True,
+        {"en": "Promotes to Silver Paladin with Knight Crest (Lv 10+).", "ja": "Lv10以上で「ナイトのあかし」によりパラディンへ昇格。", "vi": "Thăng cấp lên Silver Paladin bằng Knight Crest (Lv 10+)."}),
+    37: ("story", [(69, "story", None, None, {"en": "Automatic story promotion after liberating Brahd/Granada in Map 29.", "ja": "29章クリア後のイベントでハイドハンターへ自動クラスチェンジ。", "vi": "Tự động thăng cấp lên Stealth Hunter theo cốt truyện sau Chương 29."})], True,
+        {"en": "Promotes automatically to Stealth Hunter after Map 29.", "ja": "29章クリア後にハイドハンターへ自動昇格。", "vi": "Thăng cấp tự động lên Stealth Hunter sau Chương 29."}),
+    38: ("item", [(85, "item", 134, 10, {"en": "Use Hero Crest at Lv 10+.", "ja": "Lv10以上で「ゆうしゃのあかし」を使用。", "vi": "Dùng Hero Crest khi đạt Lv 10+."})], True,
+        {"en": "Promotes to Swordmaster with Hero Crest (Lv 10+).", "ja": "Lv10以上で「ゆうしゃのあかし」によりソードマスターへ昇格。", "vi": "Thăng cấp lên Swordmaster bằng Hero Crest (Lv 10+)."}),
+    39: ("none", [], True, {"en": "Prepromoted Bishop (granting Plum Defense Staff if chosen at Wellt First Pick).", "ja": "上級職（司祭）として加入。", "vi": "Đã thăng cấp sẵn Bishop (tặng gậy Phòng thủ cho Plum nếu chọn ở Lựa chọn Đầu)."}),
+    40: ("item", [(7, "item", 133, 10, {"en": "Use Knight Crest at Lv 10+.", "ja": "Lv10以上で「ナイトのあかし」を使用。", "vi": "Dùng Knight Crest khi đạt Lv 10+."})], True,
+        {"en": "Promotes to Silver Paladin with Knight Crest (Lv 10+).", "ja": "Lv10以上で「ナイトのあかし」によりパラディンへ昇格。", "vi": "Thăng cấp lên Silver Paladin bằng Knight Crest (Lv 10+)."}),
+    41: ("item", [(19, "item", 133, 10, {"en": "Use Knight Crest at Lv 10+.", "ja": "Lv10以上で「ナイトのあかし」を使用。", "vi": "Dùng Knight Crest khi đạt Lv 10+."})], True,
+        {"en": "Promotes to Bow Knight with Knight Crest (Lv 10+).", "ja": "Lv10以上で「ナイトのあかし」によりアローナイトへ昇格。", "vi": "Thăng cấp lên Bow Knight bằng Knight Crest (Lv 10+)."}),
+    43: ("item", [(51, "item", 133, 10, {"en": "Use Knight Crest at Lv 10+.", "ja": "Lv10以上で「ナイトのあかし」を使用。", "vi": "Dùng Knight Crest khi đạt Lv 10+."})], True,
+        {"en": "Promotes to Sergeant with Knight Crest (Lv 10+).", "ja": "Lv10以上で「ナイトのあかし」によりサージェントへ昇格。", "vi": "Thăng cấp lên Sergeant bằng Knight Crest (Lv 10+)."}),
+    44: ("item", [(52, "item", 134, 10, {"en": "Use Hero Crest at Lv 10+.", "ja": "Lv10以上で「ゆうしゃのあかし」を使用。", "vi": "Dùng Hero Crest khi đạt Lv 10+."})], True,
+        {"en": "Promotes to Sniper (Bow Master) with Hero Crest (Lv 10+).", "ja": "Lv10以上で「ゆうしゃのあかし」によりボウマスターへ昇格。", "vi": "Thăng cấp lên Sniper (Bow Master) bằng Hero Crest (Lv 10+)."}),
+    45: ("story", [(29, "story", None, None, {"en": "Accept at end of Map 10 while Sharon is recruited & alive to promote directly from Bronze Paladin to Wyvern Knight.", "ja": "10章クリア時、シャロン生存・仲間状態で選択肢「はい」を選ぶとドラゴンナイトへ昇格。", "vi": "Đồng ý ở cuối Chương 10 (khi Sharon còn sống và đã gia nhập) để thăng cấp trực tiếp lên Wyvern Knight."})], True,
+        {"en": "Story-promotes from Bronze Paladin to Wyvern Knight at end of Map 10 (requires Sharon).", "ja": "10章終了時イベントでドラゴンナイトへ特別昇格（要シャロン生存）。", "vi": "Thăng cấp theo sự kiện lên Wyvern Knight cuối Chương 10 (cần Sharon)."}),
+    47: ("none", [], False, {"en": "Prepromoted Endgame Lord (Prince).", "ja": "最終章限定の特殊上級職（プリンス）。", "vi": "Đã thăng cấp sẵn (Hoàng tử, chỉ tham chiến Trận cuối)."}),
+    49: ("special", [], False, {"en": "Unique Endgame Princess class (joins with Dragon/Earth/Heaven Saint in Map 40).", "ja": "最終章限定の固有クラス（レダプリンセス）。", "vi": "Lớp đặc biệt duy nhất Trận cuối (Leda Princess, Chương 40)."}),
+    53: ("none", [], True, {"en": "No class promotion (eligible for Occult Book +10 level cap).", "ja": "クラスチェンジ不可（スーパープルフ可）。", "vi": "Không thăng cấp lớp (dùng được Occult Book tăng giới hạn cấp)."}),
+    65: ("story", [(98, "story", None, None, {"en": "Visit House 4 in Map 14 (Town of Oaks) with Bartz or Holmes to promote into Dancer.", "ja": "14章の民家4をバーツかホームズで訪問すると踊り子へクラスチェンジ。", "vi": "Cho Bartz hoặc Holmes vào Nhà 4 ở Chương 14 để thăng cấp thành Dancer (Múa)."})], True,
+        {"en": "Story-promotes to Dancer via Map 14 House 4 event (Bartz or Holmes).", "ja": "14章民家イベントで踊り子へクラスチェンジ。", "vi": "Thăng cấp thành Dancer qua sự kiện Nhà 4 tại Chương 14."}),
+    68: ("none", [], True, {"en": "Prepromoted Royal Knight.", "ja": "上級職キングスナイトとして加入。", "vi": "Đã thăng cấp sẵn Royal Knight."}),
+    69: ("none", [], True, {"en": "Prepromoted Swordmaster.", "ja": "上級職ソードマスターとして加入。", "vi": "Đã thăng cấp sẵn Swordmaster."}),
+    70: ("none", [], True, {"en": "No class promotion (eligible for Occult Book +10 level cap).", "ja": "クラスチェンジ不可（スーパープルフ可）。", "vi": "Không thăng cấp lớp (dùng được Occult Book tăng giới hạn cấp)."}),
+    72: ("item", [(107, "item", 135, 10, {"en": "Use Sage's Cloak at Lv 10+.", "ja": "Lv10以上で「せいじゃのあかし」を使用。", "vi": "Dùng Sage's Cloak khi đạt Lv 10+."})], True,
+        {"en": "Promotes to Sage with Sage's Cloak (Lv 10+).", "ja": "Lv10以上で「せいじゃのあかし」により賢者へ昇格。", "vi": "Thăng cấp lên Sage bằng Sage's Cloak (Lv 10+)."}),
+    73: ("item", [(29, "item", 204, 10, {"en": "Use Wyvern Flute at Lv 10+.", "ja": "Lv10以上で「神竜の笛」を使用。", "vi": "Dùng Wyvern Flute khi đạt Lv 10+."})], True,
+        {"en": "Promotes to Wyvern Knight with Wyvern Flute (Lv 10+).", "ja": "Lv10以上で「神竜の笛」によりドラゴンナイトへ昇格。", "vi": "Thăng cấp lên Wyvern Knight bằng Wyvern Flute (Lv 10+)."}),
+    74: ("none", [], True, {"en": "Prepromoted Sniper (Bow Master; joins with innate non-lethal restriction against humans).", "ja": "上級職ボウマスターとして加入。", "vi": "Đã thăng cấp sẵn Sniper (Bow Master)."}),
+    75: ("none", [], True, {"en": "No class promotion (can use Sing staff/command; eligible for Occult Book).", "ja": "クラスチェンジ不可（スーパープルフ可）。", "vi": "Không thăng cấp lớp (có kỹ năng Hát; dùng được Occult Book)."}),
+    77: ("none", [], True, {"en": "No class promotion (eligible for Occult Book +10 level cap).", "ja": "クラスチェンジ不可（スーパープルフ可）。", "vi": "Không thăng cấp lớp (dùng được Occult Book tăng giới hạn cấp)."}),
+    83: ("none", [], False, {"en": "Prepromoted Endgame Sage.", "ja": "最終章限定の上級職（賢者）。", "vi": "Đã thăng cấp sẵn Sage (chỉ tham chiến Trận cuối)."}),
+    84: ("item", [(87, "item", 134, 10, {"en": "Use Hero Crest at Lv 10+.", "ja": "Lv10以上で「ゆうしゃのあかし」を使用。", "vi": "Dùng Hero Crest khi đạt Lv 10+."})], True,
+        {"en": "Promotes to Warrior with Hero Crest (Lv 10+).", "ja": "Lv10以上で「ゆうしゃのあかし」によりウォーリアへ昇格。", "vi": "Thăng cấp lên Warrior bằng Hero Crest (Lv 10+)."}),
+    85: ("item", [(84, "item", 134, 10, {"en": "Use Hero Crest at Lv 10+.", "ja": "Lv10以上で「ゆうしゃのあかし」を使用。", "vi": "Dùng Hero Crest khi đạt Lv 10+."})], True,
+        {"en": "Promotes to Hero with Hero Crest (Lv 10+).", "ja": "Lv10以上で「ゆうしゃのあかし」により勇者へ昇格。", "vi": "Thăng cấp lên Hero bằng Hero Crest (Lv 10+)."}),
+    87: ("item", [(85, "item", 134, 10, {"en": "Use Hero Crest at Lv 10+.", "ja": "Lv10以上で「ゆうしゃのあかし」を使用。", "vi": "Dùng Hero Crest khi đạt Lv 10+."})], True,
+        {"en": "Promotes to Swordmaster with Hero Crest (Lv 10+).", "ja": "Lv10以上で「ゆうしゃのあかし」によりソードマスターへ昇格。", "vi": "Thăng cấp lên Swordmaster bằng Hero Crest (Lv 10+)."}),
+    88: ("none", [], True, {"en": "Prepromoted General.", "ja": "上級職ジェネラルとして加入。", "vi": "Đã thăng cấp sẵn General."}),
+    146: ("none", [], True, {"en": "No class promotion (eligible for Occult Book +10 level cap).", "ja": "クラスチェンジ不可（スーパープルフ可）。", "vi": "Không thăng cấp lớp (dùng được Occult Book tăng giới hạn cấp)."}),
+    156: ("none", [], True, {"en": "No class promotion (exclusive Warp-using Witch; eligible for Occult Book).", "ja": "クラスチェンジ不可（固有職ウィッチ・スーパープルフ可）。", "vi": "Không thăng cấp lớp (Phù thủy có Warp; dùng được Occult Book)."}),
+}
+
+# Playable character recruitment metadata: charId -> (mapId, chapterId, en, ja, vi)
+PLAYABLE_JOIN_META: dict[int, tuple[str | None, str, str, str, str]] = {
+    1: ("BM01", "map-1-bm01-arrival-at-wellt", "Map 1 — Starting protagonist of the Liberation Army.", "第1章 — 解放軍の主人公として初期配置から参戦。", "Chương 1 — Nhân vật chính khởi đầu cùng Quân Giải phóng."),
+    2: ("BM01", "map-1-bm01-arrival-at-wellt", "Map 1 — Auto-starts alongside Runan at Port Saura.", "第1章 — リュナンと共に初期配置から参戦。", "Chương 1 — Xuất trận ngay đầu màn cùng Runan."),
+    3: ("BM01", "map-1-bm01-arrival-at-wellt", "Map 1 — Auto-starts alongside Runan.", "第1章 — リュナンと共に初期配置から参戦。", "Chương 1 — Xuất trận ngay đầu màn cùng Runan."),
+    4: ("BM01", "map-1-bm01-arrival-at-wellt", "Map 1 — Auto-starts alongside Runan.", "第1章 — リュナンと共に初期配置から参戦。", "Chương 1 — Xuất trận ngay đầu màn cùng Runan."),
+    5: ("BM01", "map-1-bm01-arrival-at-wellt", "Map 1 — Auto-joins on Turn 1 with Kate.", "第1章 — 1ターン目にケイトと共に自動加入。", "Chương 1 — Tự động gia nhập ở Lượt 1 cùng Kate."),
+    6: ("BM01", "map-1-bm01-arrival-at-wellt", "Map 1 — Auto-joins on Turn 1 alongside Sasha.", "第1章 — 1ターン目にサーシャと共に加入。", "Chương 1 — Gia nhập ở Lượt 1 cùng Công chúa Sasha."),
+    7: ("BM02", "map-2-bm02-subduing-the-bandits", "Map 2 — Visit the top-left village with Runan (or after Enteh event).", "第2章 — リュナンで北西の村を訪問すると加入。", "Chương 2 — Cho Runan ghé ngôi làng góc trên bên trái."),
+    8: ("BM02", "map-2-bm02-subduing-the-bandits", "Map 2 — Joins from village event alongside Plum.", "第2章 — 民家イベントでプラムと共に加入。", "Chương 2 — Gia nhập từ sự kiện làng cùng Plum."),
+    9: ("BM02", "map-2-bm02-subduing-the-bandits", "Map 2 — Auto-joins at chapter start/clearing with Runan.", "第2章 — リュナン軍合流イベントで加入。", "Chương 2 — Tự động gia nhập đội Runan."),
+    10: ("BM01", "map-1-bm01-arrival-at-wellt", "Map 1 / Map 3 — Joins Runan's army at Wellt.", "第1〜3章 — ウェルト編序盤でリュナン軍に加入。", "Chương 1–3 — Gia nhập quân Runan tại Welt."),
+    11: (None, "interlude-port-torus-first-party-split-post-map-8-pre-map-9", "Wellt Second Pick — Choose 1 of 4 at Verje/Brahd.", "ウェルト第2回選択 — 4人の中から1人を選んで加入。", "Lựa chọn Thứ 2 tại Welt — Chọn 1 trong 4 nhân vật."),
+    12: ("BM05", "map-5-bm05-beyond-the-legend", "Map 5 — Talk with Runan or Kate (after Map 4 rescue).", "第5章 — リュナンまたはケイトで話しかけると加入。", "Chương 5 — Cho Runan hoặc Kate nói chuyện để thu phục."),
+    13: ("BM90", "map-9-bm90-not-bm09-two-paths", "Map 9 — Auto-joins / Guild event via Runan.", "第9章 — ギルド・リュナンとの会話イベントで加入。", "Chương 9 — Gia nhập qua sự kiện Hội cùng Runan."),
+    14: ("BM06", "map-6-bm06-across-the-river", "Map 6 — Enemy unit; talk with Julia (or joins if spared).", "第6章 — ジュリアで話しかける（または生存クリア）で加入。", "Chương 6 — Cho Julia nói chuyện (hoặc tha chết tới cuối màn)."),
+    15: ("BM05", "map-5-bm05-beyond-the-legend", "Map 5 — Appears on Turn 2 and joins Runan automatically.", "第5章 — 2ターン目に増援として自動加入。", "Chương 5 — Xuất hiện ở Lượt 2 và tự động gia nhập."),
+    16: (None, "interlude-wellt-palace-first-pick-post-map-1-pre-map-2", "Wellt First Pick (or Second Pick) — Choose 1 of 4 at Wellt Palace.", "ウェルト第1回選択（または第2回選択）で加入。", "Lựa chọn Đầu tiên tại Hoàng cung Welt (hoặc lần 2)."),
+    17: ("BM07", "map-7-bm07-liberation-of-wellt", "Map 7 — Talk with Bartz (Bartz must be alive and deployed).", "第7章 — バーツで話しかけると加入。", "Chương 7 — Cho Bartz nói chuyện để thu phục."),
+    18: ("BM07", "map-7-bm07-liberation-of-wellt", "Map 7 — Mel talks to Roger in battle (spare him if untalked).", "第7章 — メルで話しかけると加入（未会話なら生存必要）。", "Chương 7 — Cho Mel nói chuyện với Roger trong trận."),
+    19: ("BM04", "map-4-bm04-tragic-soldiers", "Map 4 — Talk with Sasha or Runan (joins after map if spared).", "第4章 — サーシャまたはリュナンで会話（生存クリアでも加入）。", "Chương 4 — Cho Sasha hoặc Runan nói chuyện (hoặc tha chết)."),
+    20: ("BM61", "map-11-the-mage-of-leda-taurus-caves", "Map 11 (Holmes Route) — Joins Holmes's brigade via event.", "第11章（ホームズ編）— イベントでホームズ隊に自動加入。", "Chương 11 (Tuyến Holmes) — Tự động gia nhập đội Holmes."),
+    21: ("BM04", "map-4-bm04-tragic-soldiers", "Map 4 — Visit village / talk with Runan or Enteh (joins Map 4–6).", "第4章 — 村訪問またはリュナン・エンテで会話して加入。", "Chương 4 — Ghé làng hoặc cho Runan/Enteh nói chuyện."),
+    22: ("BM06", "map-6-bm06-across-the-river", "Map 6 — Auto/Turn event or Maruj talks to Meriel.", "第6章 — マリュウの会話やイベントで加入。", "Chương 6 — Gia nhập qua sự kiện lượt hoặc Maruj nói chuyện."),
+    23: ("BM10", "map-10-bm10-freedom-and-justice", "Map 10 — Visit house or spare her until chapter clear (linked to Mintz).", "第10章 — 民家訪問または生存クリアで加入。", "Chương 10 — Ghé nhà hoặc tha chết tới cuối màn."),
+    24: ("BM10", "map-10-bm10-freedom-and-justice", "Map 10 — Talk to Billford or spare him until chapter clear.", "第10章 — 会話または生存状態でクリアすると加入。", "Chương 10 — Nói chuyện hoặc giữ sống sót đến cuối Chương 10."),
+    25: ("BM69", "map-16-monsters-from-the-darkness-mermel-caves", "Map 16 (Holmes Route) — Joins after clearing Selba / Mermel.", "第16章（ホームズ編）— セルバ・メルメル攻略イベントで加入。", "Chương 16 (Tuyến Holmes) — Gia nhập sau sự kiện Selba."),
+    27: ("BM69", "map-16-monsters-from-the-darkness-mermel-caves", "Map 16 (Holmes Route) — Joins alongside Lionheart.", "第16章（ホームズ編）— ライオンハートと共に加入。", "Chương 16 (Tuyến Holmes) — Gia nhập cùng lúc với Lionheart."),
+    28: ("BM10", "map-10-bm10-freedom-and-justice", "Map 10 — Trigger Leonie/castle event and spare Mintz until Seize.", "第10章 — レニー関連イベント後に生存のまま制圧すると加入。", "Chương 10 — Kích hoạt sự kiện Leonie và tha Mintz tới khi chiếm thành."),
+    29: ("BM61", "map-11-the-mage-of-leda-taurus-caves", "Map 11 (Holmes Route) — Auto-joins Holmes during prison escape.", "第11章（ホームズ編）— 牢獄脱出イベントで自動加入。", "Chương 11 (Tuyến Holmes) — Tự động gia nhập khi thoát ngục."),
+    30: ("BM13", "map-24-the-river-of-leeve-leeve-river", "Map 24 — Attrom talks to Renee (if rescued and kept alive).", "第24章 — アトロムで話しかけると加入。", "Chương 24 — Cho Attrom nói chuyện để thu phục."),
+    31: ("BM28", "map-25-desert-storm", "Map 25 — Full Letena chain + Kreiss defeats boss & visits House (7,22) (replaces Rebecca).", "第25章 — レティーナイベント達成＋クライスがボス撃破後に(7,22)訪問。", "Chương 25 — Hoàn thành chuỗi Letena + Kreiss hạ boss & vào nhà (7,22)."),
+    32: ("BM104", "map-15-the-oasis-brahd", "Map 15 (Holmes Route) — Narcus / Rishel event at Brahd Oasis.", "第15章（ホームズ編）— ブラード砂漠のイベントで加入。", "Chương 15 (Tuyến Holmes) — Gia nhập qua sự kiện tại Ốc đảo Brahd."),
+    33: ("BM104", "map-15-the-oasis-brahd", "Map 15 (Holmes Route) — Frau talks to San in Brahd Oasis.", "第15章（ホームズ編）— フラウでサンに話しかけると加入。", "Chương 15 (Tuyến Holmes) — Cho Frau nói chuyện với San."),
+    34: ("BM104", "map-15-the-oasis-brahd", "Map 15 (Holmes Route) — Martel talks to Frau.", "第15章（ホームズ編）— マーテルでフラウに話しかけると加入。", "Chương 15 (Tuyến Holmes) — Cho Martel nói chuyện với Frau."),
+    35: ("BM92", "map-19-a-chance-encounter", "Map 19 (Holmes Route) — Meriel talks to Rishel.", "第19章（ホームズ編）— メリエルで話しかけると加入。", "Chương 19 (Tuyến Holmes) — Cho Meriel nói chuyện với Rishel."),
+    36: ("BM19", "map-26b-the-black-scion", "Map 26B — Arkis rescues/talks to Lina inside the prison cell.", "第26B章 — アーキスで牢内のリナに話しかけると加入。", "Chương 26B — Cho Arkis cứu và nói chuyện với Lina trong ngục."),
+    37: ("BM90", "map-9-bm90-not-bm09-two-paths", "Map 9 — Co-protagonist leading Holmes's brigade at First Party Split.", "第9章 — もう一人の主人公（ホームズ隊リーダー）として参戦。", "Chương 9 — Đồng nhân vật chính dẫn dắt Quân Holmes."),
+    38: ("BM90", "map-9-bm90-not-bm09-two-paths", "Map 9 — Joins automatically with Holmes's brigade.", "第9章 — ホームズ隊の初期メンバーとして加入。", "Chương 9 — Gia nhập ngay cùng đội Holmes."),
+    39: (None, "interlude-wellt-palace-first-pick-post-map-1-pre-map-2", "Wellt First Pick (or Second Pick) — Choose 1 of 4 at Wellt Palace.", "ウェルト第1回選択（または第2回選択）で加入。", "Lựa chọn Đầu tiên tại Hoàng cung Welt (hoặc lần 2)."),
+    40: ("BM02", "map-2-bm02-subduing-the-bandits", "Map 2 — Auto-joins Runan's army alongside Raffin.", "第2章 — ラフィンと共にリュナン軍へ自動加入。", "Chương 2 — Tự động gia nhập cùng Raffin."),
+    41: ("BM10", "map-10-bm10-freedom-and-justice", "Map 10 — Spare Sharon until seizing the castle at (21,21).", "第10章 — 生存させた状態で城を制圧すると加入。", "Chương 10 — Giữ sống sót tới khi chiếm thành (21,21)."),
+    43: (None, "interlude-wellt-palace-first-pick-post-map-1-pre-map-2", "Wellt First Pick (or Second Pick) — Choose 1 of 4 at Wellt Palace.", "ウェルト第1回選択（または第2回選択）で加入。", "Lựa chọn Đầu tiên tại Hoàng cung Welt (hoặc lần 2)."),
+    44: (None, "interlude-wellt-palace-first-pick-post-map-1-pre-map-2", "Wellt First Pick (or Second Pick) — Choose 1 of 4 at Wellt Palace.", "ウェルト第1回選択（または第2回選択）で加入。", "Lựa chọn Đầu tiên tại Hoàng cung Welt (hoặc lần 2)."),
+    45: ("BM02", "map-2-bm02-subduing-the-bandits", "Map 2 — Auto-joins Runan's army alongside Esther.", "第2章 — エステルと共にリュナン軍へ自動加入。", "Chương 2 — Tự động gia nhập cùng Esther."),
+    47: ("BM27", "map-40-evil-god-and-goddess", "Map 40 — Joins for the Endgame finale alongside Tia.", "第40章 — 最終決戦にてティアと共に参戦。", "Chương 40 — Gia nhập trong Trận cuối cùng Tia."),
+    49: ("BM27", "map-40-evil-god-and-goddess", "Map 40 — Joins for the Endgame finale alongside Sennet.", "第40章 — 最終決戦にてセネトと共に参戦。", "Chương 40 — Gia nhập trong Trận cuối cùng Sennet."),
+    53: ("BM61", "map-11-the-mage-of-leda-taurus-caves", "Map 11 (Holmes Route) — Auto-joins Holmes alongside Xeno.", "第11章（ホームズ編）— ゼノと共に自動加入。", "Chương 11 (Tuyến Holmes) — Tự động gia nhập cùng Xeno."),
+    65: ("BM02", "map-2-bm02-subduing-the-bandits", "Map 2 — Visit house with Bartz/Runan.", "第2章 — 民家訪問でバーツと共に加入。", "Chương 2 — Ghé nhà cùng Bartz."),
+    68: ("BM103", "map-23-tears-of-the-maiden", "Map 23 / Map 36 — Joins temporarily in Map 23; permanently rejoins in Map 36.", "第23章／36章 — 23章で一時加入後、36章で正式合流。", "Chương 23 / 36 — Tạm gia nhập Chương 23; chính thức quay lại Chương 36."),
+    69: ("BM29", "map-36-city-of-love-sorrow", "Map 36 — Joins after Sasha/Julia dialogue in battle.", "第36章 — サーシャ・ジュリア関連のイベントで加入。", "Chương 36 — Gia nhập qua sự kiện đối thoại với Sasha/Julia."),
+    70: ("BM28", "map-25-desert-storm", "Map 25 — Visit House (7,22) if the Letena chain was not completed.", "第25章 — レティーナ条件未達成時に民家(7,22)で加入。", "Chương 25 — Ghé Nhà (7,22) nếu không làm chuỗi sự kiện Letena."),
+    72: ("BM106", "map-13-the-sea-serpent-of-senay", "Map 13 (Holmes Route) — Holmes talks / joins at Map 13.", "第13章（ホームズ編）— マップ攻略イベントで加入。", "Chương 13 (Tuyến Holmes) — Gia nhập tại Chương 13."),
+    73: ("BM78", "map-32-temple-of-salia", "Map 32 — Talk with Martel or Frau.", "第32章 — マーテルまたはフラウで話しかけると加入。", "Chương 32 — Cho Martel hoặc Frau nói chuyện."),
+    74: ("BM12", "map-18-the-black-forest", "Map 18 — Visit house with Luca (or joins at Map 18 clear).", "第18章 — ルカで民家を訪問すると加入。", "Chương 18 — Cho Luca ghé nhà tại Chương 18."),
+    75: ("BM105", "map-29-flag-of-the-sea-lion", "Map 29 — Automatically joins Holmes after Map 29 liberation.", "第29章 — マップ解放後にホームズ隊へ自動加入。", "Chương 29 — Tự động gia nhập đội Holmes sau khi giải phóng Chương 29."),
+    77: ("BM17", "map-34-total-war", "Map 34 — Mintz talks to Hagar (Mintz must be in party).", "第34章 — ミンツでハガルに話しかけると加入。", "Chương 34 — Cho Mintz nói chuyện với Hagar."),
+    83: ("BM27", "map-40-evil-god-and-goddess", "Map 40 — Joins for the Endgame finale alongside Tia & Sennet.", "第40章 — 最終決戦にてセネト・ティアと共に参戦。", "Chương 40 — Gia nhập trong Trận cuối cùng Sennet & Tia."),
+    84: ("BM55", "map-14-holmes-the-hero-town-of-oaks", "Map 13 / Map 14 — Joins Holmes after Map 14 Brahd / Town of Oaks event.", "第13〜14章（ホームズ編）— オークスの町イベント後に加入。", "Chương 13–14 (Tuyến Holmes) — Gia nhập sau sự kiện Thị trấn Oaks."),
+    85: ("BM92", "map-19-a-chance-encounter", "Map 19 — Auto-joins / talks to Holmes.", "第19章 — ホームズとの会話イベントで加入。", "Chương 19 — Tự động gia nhập qua đối thoại với Holmes."),
+    87: ("BM69", "map-16-monsters-from-the-darkness-mermel-caves", "Map 12 / Map 16 — Joins Holmes via Mermel prison / Morse Tower event.", "第12〜16章（ホームズ編）— メルメル洞窟・救出イベントで加入。", "Chương 12 / 16 (Tuyến Holmes) — Gia nhập tại Hang Mermel."),
+    88: ("BM102", "map-21-the-demon-dragon-kranion", "Map 21 — Joins Runan automatically after chapter clear.", "第21章 — マップクリア後にリュナン軍へ自動加入。", "Chương 21 — Tự động gia nhập đội Runan sau Chương 21."),
+    146: ("BM25", "map-20-frontier-battle", "Map 11–20 (Holmes Route) — Spare and talk to Maerchen to recruit.", "第11〜20章 — 倒さずに会話イベントを進めると加入。", "Chương 11–20 — Tha chết và nói chuyện với Maerchen để thu phục."),
+    156: ("BM79", "map-31-traitor", "Map 31 House (or joins early if Shigen died on Holmes Route).", "第31章の民家（またはホームズ編でシゲン死亡時に早期加入）。", "Nhà ở Chương 31 (hoặc gia nhập sớm nếu Shigen tử trận ở Tuyến Holmes)."),
+}
 
 
 # ---------------------------------------------------------------------------
@@ -1435,6 +1640,105 @@ def decode_tim_rgba(raw: bytes, transparent_idx0: bool = True) -> Image.Image | 
     return None
 
 
+def decode_tim_sprite_rgba(raw: bytes) -> Image.Image | None:
+    """Decode 4-bpp/8-bpp PS1 TIM UI icon strip making color 0x0000 transparent (alpha=0)."""
+    if len(raw) < 20 or struct.unpack_from("<I", raw, 0)[0] != 0x10:
+        return None
+    flags = struct.unpack_from("<I", raw, 4)[0]
+    bpp_mode = flags & 7
+    has_clut = bool(flags & 8)
+    offset = 8
+    palette: list[tuple[int, int, int, int]] = []
+    if has_clut:
+        clut_bnum = struct.unpack_from("<I", raw, offset)[0]
+        cw, ch = struct.unpack_from("<HH", raw, offset + 8)
+        n_colors = cw * ch
+        pal_raw = struct.unpack_from(f"<{n_colors}H", raw, offset + 12)
+        for c in pal_raw:
+            r = (c & 0x1F) * 255 // 31
+            g = ((c >> 5) & 0x1F) * 255 // 31
+            b = ((c >> 10) & 0x1F) * 255 // 31
+            a = 0 if c == 0 else 255
+            palette.append((r, g, b, a))
+        offset += clut_bnum
+    if offset + 12 > len(raw):
+        return None
+    img_w_words, img_h = struct.unpack_from("<HH", raw, offset + 8)
+    pix_data = raw[offset + 12 :]
+    if bpp_mode == 0:  # 4-bpp
+        width = img_w_words * 4
+        rgba = bytearray(width * img_h * 4)
+        p_out = 0
+        limit = width * img_h
+        for byte in pix_data:
+            for nib in (byte & 0x0F, (byte >> 4) & 0x0F):
+                if p_out >= limit:
+                    break
+                r, g, b, a = palette[nib] if nib < len(palette) else (0, 0, 0, 0)
+                o = p_out * 4
+                rgba[o] = r
+                rgba[o + 1] = g
+                rgba[o + 2] = b
+                rgba[o + 3] = a
+                p_out += 1
+            if p_out >= limit:
+                break
+        return Image.frombytes("RGBA", (width, img_h), bytes(rgba))
+    if bpp_mode == 1:  # 8-bpp
+        width = img_w_words * 2
+        rgba = bytearray(width * img_h * 4)
+        for i in range(min(len(pix_data), width * img_h)):
+            ci = pix_data[i]
+            r, g, b, a = palette[ci] if ci < len(palette) else (0, 0, 0, 0)
+            o = i * 4
+            rgba[o] = r
+            rgba[o + 1] = g
+            rgba[o + 2] = b
+            rgba[o + 3] = a
+        return Image.frombytes("RGBA", (width, img_h), bytes(rgba))
+    return None
+
+
+def decode_skill_sheet(wintim_bytes: bytes) -> Image.Image | None:
+    """Pack authentic 16x16 olive-green PS1 skill (and weapon/magic) TIM strips from /I1/WINTIM.AR into a 256x256 sheet."""
+    if len(wintim_bytes) < 28:
+        return None
+    cnt = struct.unpack_from("<I", wintim_bytes, 0)[0]
+    entries: dict[str, bytes] = {}
+    for i in range(cnt):
+        base = 4 + i * 24
+        if base + 24 > len(wintim_bytes):
+            break
+        off, sz = struct.unpack_from("<II", wintim_bytes, base)
+        nm = wintim_bytes[base + 8 : base + 24].split(b"\x00", 1)[0].decode("ascii", "ignore").lower()
+        entries[nm] = wintim_bytes[off : off + sz]
+
+    ordered_strips = [
+        "c1.tim", "c2.tim", "c3.tim",
+        "n1.tim", "n2.tim", "n3.tim", "n4.tim", "n5.tim", "n6.tim",
+        "s1.tim", "s2.tim", "s3.tim",
+        "b.tim", "m1.tim", "m2.tim", "m3.tim",
+    ]
+    sheet = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+    slot = 0
+    for sname in ordered_strips:
+        raw_t = entries.get(sname)
+        if not raw_t:
+            continue
+        im_strip = decode_tim_sprite_rgba(raw_t)
+        if im_strip is None:
+            continue
+        n_tiles = im_strip.width // 16
+        for ti in range(n_tiles):
+            if slot >= 256:
+                break
+            tile = im_strip.crop((ti * 16, 0, (ti + 1) * 16, 16))
+            col, row = slot % 16, slot // 16
+            sheet.paste(tile, (col * 16, row * 16), tile)
+            slot += 1
+    return sheet if slot > 0 else None
+
+
 def convert_image_to_webp(src: pathlib.Path, dst: pathlib.Path, lossless: bool = True, quality: int = 90):
     dst.parent.mkdir(parents=True, exist_ok=True)
     if dst.exists() and dst.stat().st_mtime >= src.stat().st_mtime:
@@ -1543,8 +1847,9 @@ def main():
     names_ja = json.loads((extracted / "locales/ja/slps_names.json").read_text("utf-8"))
     items_ja_loc = json.loads((extracted / "locales/ja/items.json").read_text("utf-8"))
 
-    print("[2/7] Reading JP, EN, and VN SLPS_031.77 binaries & /EM1/BF*.TIM...")
+    print("[2/7] Reading JP, EN, and VN SLPS_031.77 binaries, /EM1/BF*.TIM & /I1/WINTIM.AR...")
     em1_bf_raw: dict[int, bytes] = {}
+    wintim_raw: bytes | None = None
     with PsxIsoReader.open(pathlib.Path(args.jp_rom)) as jp_iso:
         slps_jp_bin = jp_iso.read_file("SLPS_031.77")
         assert slps_jp_bin is not None, "Failed to read JP SLPS_031.77"
@@ -1554,6 +1859,15 @@ def main():
                 raw_tim = jp_iso.read_file(f"EM1/{fn}")
                 if raw_tim:
                     em1_bf_raw[int(m_bf.group(1))] = raw_tim
+        wintim_raw = jp_iso.read_file("I1/WINTIM.AR")
+
+    if wintim_raw:
+        skill_sheet_im = decode_skill_sheet(wintim_raw)
+        if skill_sheet_im is not None:
+            skill_sheet_dst = out_assets / "ui/icons/skills_sheet.webp"
+            skill_sheet_dst.parent.mkdir(parents=True, exist_ok=True)
+            skill_sheet_im.save(skill_sheet_dst, "WEBP", lossless=True, method=4)
+            print(f"    Decoded /I1/WINTIM.AR olive-green skill icons -> {skill_sheet_dst}")
 
     bf_ids: set[int] = set(em1_bf_raw.keys())
     if not args.skip_assets and em1_bf_raw:
@@ -1674,6 +1988,14 @@ def main():
     # -----------------------------------------------------------------------
     print("[3/7] Building classes, items, characters (UDATA + BF portraits), skills, and clean walkthrough...")
 
+    # Detect pink X-box placeholder BF5xx cards (matching BF533 raw TIM bytes) so UI never shows X placeholders
+    xbox_bf_ids: set[int] = set()
+    ref_xbox = em1_bf_raw.get(533)
+    if ref_xbox:
+        for bf_num, raw_tim in em1_bf_raw.items():
+            if 501 <= bf_num <= 652 and raw_tim == ref_xbox:
+                xbox_bf_ids.add(bf_num)
+
     # Classes array (build first so baseStats & walkthrough cleaner can look up caps/names)
     classes: list[dict[str, Any]] = []
     for cls in slps_jp["classes"]:
@@ -1683,6 +2005,13 @@ def main():
         vi = class_names_vn.get(cid, "")
         if not ja and not en:
             continue
+        card_id = 500 + cid
+        if cid in (33, 34) and 539 in bf_ids and 539 not in xbox_bf_ids:
+            cls_portrait = "assets/sprites/portraits_bf/BF539.webp"
+        elif card_id in bf_ids and card_id not in xbox_bf_ids:
+            cls_portrait = f"assets/sprites/portraits_bf/BF{card_id:03d}.webp"
+        else:
+            cls_portrait = None
         classes.append(
             {
                 "id": cid,
@@ -1694,11 +2023,7 @@ def main():
                 "maxHpCap": 60,
                 "luckCap": 30,
                 "movCap": 12,
-                "classPortraitPath": (
-                    f"assets/sprites/portraits_bf/BF{500 + cid:03d}.webp"
-                    if (500 + cid) in bf_ids
-                    else None
-                ),
+                "classPortraitPath": cls_portrait,
                 "caps": {
                     "mhp": cls["mhpCap"], "str": cls["strCap"], "skl": cls["sklCap"],
                     "agi": cls["agiCap"], "def": cls["defCap"], "mag": cls["magCap"], "wlv": cls["wlvCap"],
@@ -2077,7 +2402,7 @@ def main():
                     cls_freq[cl_id] = cls_freq.get(cl_id, 0) + 1
             for cl_id, _cnt in sorted(cls_freq.items(), key=lambda kv: (-kv[1], kv[0])):
                 card_pid = 500 + cl_id
-                if card_pid in bf_ids:
+                if card_pid in bf_ids and card_pid not in xbox_bf_ids:
                     cls_obj = class_by_id.get(cl_id)
                     portraits_variants.append(
                         {
@@ -2188,6 +2513,43 @@ def main():
                     "luk": g["luk"], "def": g["def"], "wlv": g["wlv"], "mag": g["mag"], "mov": g["mov"],
                 } if g else None,
                 "conditionalSkills": g["conditionalSkills"] if g else [],
+                "promotion": (
+                    {
+                        "status": PLAYABLE_PROMO_META[cid][0],
+                        "steps": [
+                            {
+                                "targetClassId": st_cid,
+                                "targetClassName": (
+                                    class_by_id[st_cid]["name"]
+                                    if st_cid and st_cid in class_by_id
+                                    else {"en": "Unknown", "ja": "不明", "vi": "Không rõ"}
+                                ),
+                                "method": st_meth,
+                                "itemId": st_iid,
+                                "minLevel": st_lv,
+                                "note": st_note,
+                            }
+                            for (st_cid, st_meth, st_iid, st_lv, st_note) in PLAYABLE_PROMO_META[cid][1]
+                        ],
+                        "superProofEligible": PLAYABLE_PROMO_META[cid][2],
+                        "summary": PLAYABLE_PROMO_META[cid][3],
+                    }
+                    if wt_row and cid in PLAYABLE_PROMO_META
+                    else None
+                ),
+                "joinInfo": (
+                    {
+                        "mapId": PLAYABLE_JOIN_META[cid][0],
+                        "chapterId": PLAYABLE_JOIN_META[cid][1],
+                        "text": {
+                            "en": PLAYABLE_JOIN_META[cid][2],
+                            "ja": PLAYABLE_JOIN_META[cid][3],
+                            "vi": PLAYABLE_JOIN_META[cid][4],
+                        },
+                    }
+                    if wt_row and cid in PLAYABLE_JOIN_META
+                    else None
+                ),
                 "walkthrough": {
                     "baseClassHtml": clean_roster_wt_html(wt_row["baseClassHtml"]),
                     "joinHtml": clean_roster_wt_html(wt_row["joinHtml"]),
@@ -2217,6 +2579,7 @@ def main():
         {
             "id": sid,
             "key": key,
+            "iconIndex": SKILL_ICON_INDEX[sid],
             "name": {"en": n_en, "ja": n_ja, "vi": n_vi},
             "maskHex": mask,
             "category": cat,

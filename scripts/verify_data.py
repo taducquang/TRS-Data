@@ -150,13 +150,25 @@ def main() -> int:
     if cls_by_id.get(4, {}).get("name", {}).get("en") != "Mage":
         errors.append(f"classes.json: id=4 expected 'Mage', got {cls_by_id.get(4, {}).get('name')}")
     cls_with_card = sum(1 for cl in classes if cl.get("classPortraitPath"))
-    if cls_with_card < 120:
-        errors.append(f"classes.json: expected >=120 classPortraitPath entries, got {cls_with_card}")
+    if cls_with_card < 105:
+        errors.append(f"classes.json: expected >=105 valid (non-placeholder) classPortraitPath entries, got {cls_with_card}")
+    xbox_p = static_dir / "assets/sprites/portraits_bf/BF533.webp"
+    xbox_md5 = None
+    if xbox_p.exists():
+        import hashlib
+        with Image.open(xbox_p) as im_xb:
+            xbox_md5 = hashlib.md5(im_xb.convert("RGBA").tobytes()).hexdigest()
     for cl in classes:
         assert_trilingual_field(cl.get("name"), f"class#{cl.get('id')}.name", errors)
         if cl.get("classBaseHp") is None or cl.get("maxHpCap") != 60 or cl.get("luckCap") != 30 or cl.get("movCap") != 12:
             errors.append(f"classes.json: class#{cl.get('id')} missing classBaseHp or caps (60/30/12)")
             break
+        cp = cl.get("classPortraitPath")
+        if cp and xbox_md5:
+            with Image.open(static_dir / cp) as im_c:
+                if hashlib.md5(im_c.convert("RGBA").tobytes()).hexdigest() == xbox_md5:
+                    errors.append(f"classes.json: class#{cl.get('id')} references X-box placeholder {cp}")
+                    break
 
     # 3. Items & item descriptions
     items = json.loads((data_dir / "items.json").read_text("utf-8"))
@@ -182,17 +194,61 @@ def main() -> int:
     for tr in terrains:
         assert_trilingual_field(tr.get("name"), f"terrain#{tr.get('id')}.name", errors)
 
-    # 5. Skills
+    # 5. Skills & PS1 skills_sheet.webp
     skills = json.loads((data_dir / "skills.json").read_text("utf-8"))
     if len(skills) != 32:
         errors.append(f"skills.json: expected 32 skills, got {len(skills)}")
+    skill_sheet_p = static_dir / "assets/ui/icons/skills_sheet.webp"
+    if not skill_sheet_p.exists():
+        errors.append(f"skills_sheet: missing {skill_sheet_p}")
+    else:
+        with Image.open(skill_sheet_p) as im_sk:
+            if im_sk.size != (256, 256):
+                errors.append(f"skills_sheet: expected 256x256, got {im_sk.size}")
+            else:
+                # Verify Charisma tile #26 (col 10, row 1) uses authentic olive-green + gold palette (not blue)
+                tile_charisma = im_sk.convert("RGBA").crop((10 * 16, 1 * 16, 11 * 16, 2 * 16))
+                opaque_px = [px for px in tile_charisma.get_flattened_data() if px[3] > 0]
+                blue_px = sum(1 for r, g, b, _ in opaque_px if b > g + 40 and b > r + 40)
+                if not opaque_px or blue_px > len(opaque_px) // 4:
+                    errors.append(f"skills_sheet: Charisma tile#26 looks blue instead of olive-green/gold (blue_px={blue_px}/{len(opaque_px)})")
     for sk in skills:
         assert_trilingual_field(sk.get("name"), f"skill#{sk.get('id')}.name", errors)
         assert_trilingual_field(sk.get("description"), f"skill#{sk.get('id')}.description", errors)
+        ic_idx = sk.get("iconIndex")
+        if not isinstance(ic_idx, int) or not (0 <= ic_idx <= 255):
+            errors.append(f"skills.json: skill#{sk.get('id')} invalid iconIndex {ic_idx!r}")
 
     # 6. Walkthrough tri-lingual chapters & ending slides
     wt = json.loads((data_dir / "walkthrough.json").read_text("utf-8"))
     chapters = wt.get("chapters", [])
+    wt_chapter_ids = {ch.get("id") for ch in chapters if ch.get("id")}
+    item_ids_set = {it["id"] for it in items}
+    for pc in playable:
+        pcid = pc["id"]
+        pr = pc.get("promotion")
+        if not isinstance(pr, dict) or pr.get("status") not in ("none", "item", "story", "special"):
+            errors.append(f"characters.json: playable #{pcid} invalid promotion {pr!r}")
+        else:
+            if not isinstance(pr.get("superProofEligible"), bool):
+                errors.append(f"characters.json: playable #{pcid} missing superProofEligible bool")
+            assert_trilingual_field(pr.get("summary"), f"character#{pcid}.promotion.summary", errors)
+            for s_i, st in enumerate(pr.get("steps") or []):
+                assert_trilingual_field(st.get("targetClassName"), f"character#{pcid}.promotion.steps[{s_i}].targetClassName", errors)
+                assert_trilingual_field(st.get("note"), f"character#{pcid}.promotion.steps[{s_i}].note", errors)
+                if st.get("targetClassId") is not None and st["targetClassId"] not in cls_by_id:
+                    errors.append(f"characters.json: playable #{pcid} unknown targetClassId {st['targetClassId']}")
+                if st.get("itemId") is not None and st["itemId"] not in item_ids_set:
+                    errors.append(f"characters.json: playable #{pcid} unknown promotion itemId {st['itemId']}")
+        ji = pc.get("joinInfo")
+        if not isinstance(ji, dict) or ji.get("chapterId") not in wt_chapter_ids:
+            errors.append(f"characters.json: playable #{pcid} invalid joinInfo {ji!r}")
+        else:
+            assert_trilingual_field(ji.get("text"), f"character#{pcid}.joinInfo.text", errors)
+    # Sasha (id=5) dual-step promotion check
+    sasha_steps = (char_by_id.get(5, {}).get("promotion") or {}).get("steps") or []
+    if len(sasha_steps) != 2 or sasha_steps[0].get("itemId") != 174 or sasha_steps[1].get("itemId") != 204:
+        errors.append(f"characters.json: Sasha (5) expected 2-step promotion (item 174 -> 204), got {sasha_steps}")
     if len(chapters) != 46:
         errors.append(f"walkthrough.json: expected 46 chapters, got {len(chapters)}")
     if len(wt.get("roster", [])) != 62:

@@ -3196,6 +3196,42 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "story",
+      "steps": [
+        {
+          "targetClassId": 68,
+          "targetClassName": {
+            "en": "Great Lord",
+            "ja": "ロード",
+            "vi": "Lord"
+          },
+          "method": "story",
+          "itemId": null,
+          "minLevel": null,
+          "note": {
+            "en": "Automatic story promotion after clearing Map 26A or Map 26B.",
+            "ja": "26A章または26B章クリア後のイベントで自動クラスチェンジ。",
+            "vi": "Tự động thăng cấp theo cốt truyện sau khi qua Chương 26A hoặc 26B."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Promotes automatically to Great Lord after Map 26A/26B.",
+        "ja": "26A/26B章クリア後にロードへ自動昇格。",
+        "vi": "Thăng cấp tự động lên Great Lord sau Chương 26A/26B."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM01",
+      "chapterId": "map-1-bm01-arrival-at-wellt",
+      "text": {
+        "en": "Map 1 — Starting protagonist of the Liberation Army.",
+        "ja": "第1章 — 解放軍の主人公として初期配置から参戦。",
+        "vi": "Chương 1 — Nhân vật chính khởi đầu cùng Quân Giải phóng."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Knight Lord (Lv 2)",
       "joinHtml": "<strong>Map 1 ()</strong> Auto-start",
@@ -3573,6 +3609,25 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "none",
+      "steps": [],
+      "superProofEligible": true,
+      "summary": {
+        "en": "No class promotion (eligible for Occult Book +10 level cap).",
+        "ja": "クラスチェンジ不可（スーパープルフでLv上限+10可）。",
+        "vi": "Không thăng cấp lớp (có thể dùng Occult Book tăng giới hạn cấp +10)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM01",
+      "chapterId": "map-1-bm01-arrival-at-wellt",
+      "text": {
+        "en": "Map 1 — Auto-starts alongside Runan at Port Saura.",
+        "ja": "第1章 — リュナンと共に初期配置から参戦。",
+        "vi": "Chương 1 — Xuất trận ngay đầu màn cùng Runan."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Pirate (Lv 7)",
       "joinHtml": "<strong>Map 1 ()</strong> Auto-start",
@@ -4104,6 +4159,42 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "item",
+      "steps": [
+        {
+          "targetClassId": 7,
+          "targetClassName": {
+            "en": "Silver Paladin",
+            "ja": "パラディン",
+            "vi": "Paladin"
+          },
+          "method": "item",
+          "itemId": 133,
+          "minLevel": 10,
+          "note": {
+            "en": "Use Knight Crest at Lv 10+.",
+            "ja": "Lv10以上で「ナイトのあかし」を使用。",
+            "vi": "Dùng Knight Crest khi đạt Lv 10+."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Promotes to Silver Paladin with Knight Crest (Lv 10+).",
+        "ja": "Lv10以上で「ナイトのあかし」によりパラディンへ昇格。",
+        "vi": "Thăng cấp lên Silver Paladin bằng Knight Crest (Lv 10+)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM01",
+      "chapterId": "map-1-bm01-arrival-at-wellt",
+      "text": {
+        "en": "Map 1 — Auto-starts alongside Runan.",
+        "ja": "第1章 — リュナンと共に初期配置から参戦。",
+        "vi": "Chương 1 — Xuất trận ngay đầu màn cùng Runan."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Rook Knight (Lv 2)",
       "joinHtml": "<strong>Map 1 ()</strong> Auto-start",
@@ -4670,6 +4761,42 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "item",
+      "steps": [
+        {
+          "targetClassId": 7,
+          "targetClassName": {
+            "en": "Silver Paladin",
+            "ja": "パラディン",
+            "vi": "Paladin"
+          },
+          "method": "item",
+          "itemId": 133,
+          "minLevel": 10,
+          "note": {
+            "en": "Use Knight Crest at Lv 10+.",
+            "ja": "Lv10以上で「ナイトのあかし」を使用。",
+            "vi": "Dùng Knight Crest khi đạt Lv 10+."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Promotes to Silver Paladin with Knight Crest (Lv 10+).",
+        "ja": "Lv10以上で「ナイトのあかし」によりパラディンへ昇格。",
+        "vi": "Thăng cấp lên Silver Paladin bằng Knight Crest (Lv 10+)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM01",
+      "chapterId": "map-1-bm01-arrival-at-wellt",
+      "text": {
+        "en": "Map 1 — Auto-starts alongside Runan.",
+        "ja": "第1章 — リュナンと共に初期配置から参戦。",
+        "vi": "Chương 1 — Xuất trận ngay đầu màn cùng Runan."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Rook Knight (Lv 2)",
       "joinHtml": "<strong>Map 1 ()</strong> Auto-start",
@@ -5324,6 +5451,58 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "item",
+      "steps": [
+        {
+          "targetClassId": 33,
+          "targetClassName": {
+            "en": "Pegasus Knight",
+            "ja": "ペガサスナイト",
+            "vi": "Pegasus Knight"
+          },
+          "method": "item",
+          "itemId": 174,
+          "minLevel": null,
+          "note": {
+            "en": "Step 1: Use *Pegasus Flute (wait until Lv 10 in Princess to learn all skills first).",
+            "ja": "第1段階：「☆天馬の笛」で昇格（プリンセスLv10の全スキル習得後推奨）。",
+            "vi": "Bước 1: Dùng *Pegasus Flute (nên đợi Lv 10 ở lớp Princess để học hết kỹ năng)."
+          }
+        },
+        {
+          "targetClassId": 29,
+          "targetClassName": {
+            "en": "Wyvern Knight",
+            "ja": "ドラゴンナイト",
+            "vi": "Dragon Knight"
+          },
+          "method": "item",
+          "itemId": 204,
+          "minLevel": 10,
+          "note": {
+            "en": "Step 2: Use Wyvern Flute at Lv 10+ as Pegasus Knight.",
+            "ja": "第2段階：ペガサスナイトLv10以上で「神竜の笛」を使用。",
+            "vi": "Bước 2: Dùng Wyvern Flute khi đạt Lv 10+ ở lớp Pegasus Knight."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Two-tier promotion: Princess -> Pegasus Knight (*Pegasus Flute) -> Wyvern Knight (Wyvern Flute, Lv 10+).",
+        "ja": "2段階昇格：プリンセス → ペガサスナイト（☆天馬の笛）→ ドラゴンナイト（神竜の笛）。",
+        "vi": "Thăng cấp 2 bậc: Princess -> Pegasus Knight (*Pegasus Flute) -> Wyvern Knight (Wyvern Flute)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM01",
+      "chapterId": "map-1-bm01-arrival-at-wellt",
+      "text": {
+        "en": "Map 1 — Auto-joins on Turn 1 with Kate.",
+        "ja": "第1章 — 1ターン目にケイトと共に自動加入。",
+        "vi": "Chương 1 — Tự động gia nhập ở Lượt 1 cùng Kate."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Princess (Lv 1)",
       "joinHtml": "<strong>Map 1 ()</strong> Turn 1/Auto-join (w/ Kate)",
@@ -5892,6 +6071,42 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "item",
+      "steps": [
+        {
+          "targetClassId": 19,
+          "targetClassName": {
+            "en": "Bow Knight",
+            "ja": "アローナイト",
+            "vi": "Arrow Knight"
+          },
+          "method": "item",
+          "itemId": 133,
+          "minLevel": 10,
+          "note": {
+            "en": "Use Knight Crest at Lv 10+.",
+            "ja": "Lv10以上で「ナイトのあかし」を使用。",
+            "vi": "Dùng Knight Crest khi đạt Lv 10+."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Promotes to Bow Knight with Knight Crest (Lv 10+).",
+        "ja": "Lv10以上で「ナイトのあかし」によりアローナイトへ昇格。",
+        "vi": "Thăng cấp lên Bow Knight bằng Knight Crest (Lv 10+)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM01",
+      "chapterId": "map-1-bm01-arrival-at-wellt",
+      "text": {
+        "en": "Map 1 — Auto-joins on Turn 1 alongside Sasha.",
+        "ja": "第1章 — 1ターン目にサーシャと共に加入。",
+        "vi": "Chương 1 — Gia nhập ở Lượt 1 cùng Công chúa Sasha."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Lady Knight (Lv 2)",
       "joinHtml": "<strong>Map 1 ()</strong> Auto-join w/ Sasha",
@@ -6361,6 +6576,42 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "item",
+      "steps": [
+        {
+          "targetClassId": 107,
+          "targetClassName": {
+            "en": "Sage",
+            "ja": "けんじゃ",
+            "vi": "Hiền giả"
+          },
+          "method": "item",
+          "itemId": 135,
+          "minLevel": 10,
+          "note": {
+            "en": "Use Sage's Cloak at Lv 10+.",
+            "ja": "Lv10以上で「せいじゃのあかし」を使用。",
+            "vi": "Dùng Sage's Cloak khi đạt Lv 10+."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Promotes to Sage with Sage's Cloak (Lv 10+).",
+        "ja": "Lv10以上で「せいじゃのあかし」により賢者へ昇格。",
+        "vi": "Thăng cấp lên Sage bằng Sage's Cloak (Lv 10+)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM02",
+      "chapterId": "map-2-bm02-subduing-the-bandits",
+      "text": {
+        "en": "Map 2 — Visit the top-left village with Runan (or after Enteh event).",
+        "ja": "第2章 — リュナンで北西の村を訪問すると加入。",
+        "vi": "Chương 2 — Cho Runan ghé ngôi làng góc trên bên trái."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Mage (Lv 1)",
       "joinHtml": "<strong>Map 2 ()</strong> Visit top-left village w/ Runan (Enteh relation)",
@@ -6747,6 +6998,42 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "item",
+      "steps": [
+        {
+          "targetClassId": 87,
+          "targetClassName": {
+            "en": "Warrior",
+            "ja": "ウォーリア",
+            "vi": "Warrior"
+          },
+          "method": "item",
+          "itemId": 134,
+          "minLevel": 10,
+          "note": {
+            "en": "Use Hero Crest at Lv 10+.",
+            "ja": "Lv10以上で「ゆうしゃのあかし」を使用。",
+            "vi": "Dùng Hero Crest khi đạt Lv 10+."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Promotes to Warrior with Hero Crest (Lv 10+).",
+        "ja": "Lv10以上で「ゆうしゃのあかし」によりウォーリアへ昇格。",
+        "vi": "Thăng cấp lên Warrior bằng Hero Crest (Lv 10+)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM02",
+      "chapterId": "map-2-bm02-subduing-the-bandits",
+      "text": {
+        "en": "Map 2 — Joins from village event alongside Plum.",
+        "ja": "第2章 — 民家イベントでプラムと共に加入。",
+        "vi": "Chương 2 — Gia nhập từ sự kiện làng cùng Plum."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Axe Fighter (Lv 3)",
       "joinHtml": "<strong>Map 2 ()</strong> Auto/Village join (w/ Plum)",
@@ -7252,6 +7539,42 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "item",
+      "steps": [
+        {
+          "targetClassId": 85,
+          "targetClassName": {
+            "en": "Swordmaster",
+            "ja": "ソードマスター",
+            "vi": "Kiếm sư"
+          },
+          "method": "item",
+          "itemId": 134,
+          "minLevel": 10,
+          "note": {
+            "en": "Use Hero Crest at Lv 10+.",
+            "ja": "Lv10以上で「ゆうしゃのあかし」を使用。",
+            "vi": "Dùng Hero Crest khi đạt Lv 10+."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Promotes to Swordmaster with Hero Crest (Lv 10+).",
+        "ja": "Lv10以上で「ゆうしゃのあかし」によりソードマスターへ昇格。",
+        "vi": "Thăng cấp lên Swordmaster bằng Hero Crest (Lv 10+)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM02",
+      "chapterId": "map-2-bm02-subduing-the-bandits",
+      "text": {
+        "en": "Map 2 — Auto-joins at chapter start/clearing with Runan.",
+        "ja": "第2章 — リュナン軍合流イベントで加入。",
+        "vi": "Chương 2 — Tự động gia nhập đội Runan."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Swordfighter (Lv 1)",
       "joinHtml": "<strong>Map 2 ()</strong> Auto-join (with Runan/Plum)",
@@ -7737,6 +8060,25 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "none",
+      "steps": [],
+      "superProofEligible": true,
+      "summary": {
+        "en": "No class promotion (story dragon transformation cutscene; eligible for Occult Book).",
+        "ja": "クラスチェンジ不可（スーパープルフでLv上限+10可）。",
+        "vi": "Không thăng cấp lớp (chuyển dạng rồng trong cốt truyện; dùng được Occult Book)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM01",
+      "chapterId": "map-1-bm01-arrival-at-wellt",
+      "text": {
+        "en": "Map 1 / Map 3 — Joins Runan's army at Wellt.",
+        "ja": "第1〜3章 — ウェルト編序盤でリュナン軍に加入。",
+        "vi": "Chương 1–3 — Gia nhập quân Runan tại Welt."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Sister (Lv 2)",
       "joinHtml": "<strong>Map 1/3 ()</strong> Joins Runan's army at Wellt",
@@ -8122,6 +8464,42 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "item",
+      "steps": [
+        {
+          "targetClassId": 51,
+          "targetClassName": {
+            "en": "Sergeant",
+            "ja": "サージェント",
+            "vi": "Sergeant"
+          },
+          "method": "item",
+          "itemId": 133,
+          "minLevel": 10,
+          "note": {
+            "en": "Use Knight Crest at Lv 10+.",
+            "ja": "Lv10以上で「ナイトのあかし」を使用。",
+            "vi": "Dùng Knight Crest khi đạt Lv 10+."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Promotes to Sergeant with Knight Crest (Lv 10+).",
+        "ja": "Lv10以上で「ナイトのあかし」によりサージェントへ昇格。",
+        "vi": "Thăng cấp lên Sergeant bằng Knight Crest (Lv 10+)."
+      }
+    },
+    "joinInfo": {
+      "mapId": null,
+      "chapterId": "interlude-port-torus-first-party-split-post-map-8-pre-map-9",
+      "text": {
+        "en": "Wellt Second Pick — Choose 1 of 4 at Verje/Brahd.",
+        "ja": "ウェルト第2回選択 — 4人の中から1人を選んで加入。",
+        "vi": "Lựa chọn Thứ 2 tại Welt — Chọn 1 trong 4 nhân vật."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Spear Knight (Lv 5)",
       "joinHtml": "<strong>Second Pick only</strong> (after Map 8/9 Verje/Brahd, choose 1 of 4)",
@@ -8385,6 +8763,25 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "none",
+      "steps": [],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Prepromoted Shadow Knight (defects permanently in Map 26B / Map 32).",
+        "ja": "上級職（26B章・32章のイベントで敵対・離脱）。",
+        "vi": "Đã thăng cấp sẵn Shadow Knight (rời đội vĩnh viễn ở Chương 26B / 32)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM05",
+      "chapterId": "map-5-bm05-beyond-the-legend",
+      "text": {
+        "en": "Map 5 — Talk with Runan or Kate (after Map 4 rescue).",
+        "ja": "第5章 — リュナンまたはケイトで話しかけると加入。",
+        "vi": "Chương 5 — Cho Runan hoặc Kate nói chuyện để thu phục."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Dark Knight (Lv 13)",
       "joinHtml": "<strong>Map 5 ()</strong> Talk w/ Runan or Kate (after Map 4 rescue/talk)",
@@ -8869,6 +9266,25 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "none",
+      "steps": [],
+      "superProofEligible": true,
+      "summary": {
+        "en": "No class promotion (can copy allies with Transform; eligible for Occult Book).",
+        "ja": "クラスチェンジ不可（スーパープルフ可）。",
+        "vi": "Không thăng cấp lớp (có thể sao chép đồng minh; dùng được Occult Book)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM90",
+      "chapterId": "map-9-bm90-not-bm09-two-paths",
+      "text": {
+        "en": "Map 9 — Auto-joins / Guild event via Runan.",
+        "ja": "第9章 — ギルド・リュナンとの会話イベントで加入。",
+        "vi": "Chương 9 — Gia nhập qua sự kiện Hội cùng Runan."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Thief (Lv 10)",
       "joinHtml": "<strong>Map 9 ()</strong> Visits Guild/Auto-join or Runan talk (SC 62/64)",
@@ -9239,6 +9655,42 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "item",
+      "steps": [
+        {
+          "targetClassId": 85,
+          "targetClassName": {
+            "en": "Swordmaster",
+            "ja": "ソードマスター",
+            "vi": "Kiếm sư"
+          },
+          "method": "item",
+          "itemId": 134,
+          "minLevel": 10,
+          "note": {
+            "en": "Use Hero Crest at Lv 10+.",
+            "ja": "Lv10以上で「ゆうしゃのあかし」を使用。",
+            "vi": "Dùng Hero Crest khi đạt Lv 10+."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Promotes to Swordmaster with Hero Crest (Lv 10+).",
+        "ja": "Lv10以上で「ゆうしゃのあかし」によりソードマスターへ昇格。",
+        "vi": "Thăng cấp lên Swordmaster bằng Hero Crest (Lv 10+)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM06",
+      "chapterId": "map-6-bm06-across-the-river",
+      "text": {
+        "en": "Map 6 — Enemy unit; talk with Julia (or joins if spared).",
+        "ja": "第6章 — ジュリアで話しかける（または生存クリア）で加入。",
+        "vi": "Chương 6 — Cho Julia nói chuyện (hoặc tha chết tới cuối màn)."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Swordfighter (Lv 4)",
       "joinHtml": "<strong>Map 6 ()</strong> Enemy; Julia talks to Vega (or auto after clear)",
@@ -9614,6 +10066,42 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "item",
+      "steps": [
+        {
+          "targetClassId": 29,
+          "targetClassName": {
+            "en": "Wyvern Knight",
+            "ja": "ドラゴンナイト",
+            "vi": "Dragon Knight"
+          },
+          "method": "item",
+          "itemId": 204,
+          "minLevel": 10,
+          "note": {
+            "en": "Use Wyvern Flute at Lv 10+.",
+            "ja": "Lv10以上で「神竜の笛」を使用。",
+            "vi": "Dùng Wyvern Flute khi đạt Lv 10+."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Promotes to Wyvern Knight with Wyvern Flute (Lv 10+).",
+        "ja": "Lv10以上で「神竜の笛」によりドラゴンナイトへ昇格。",
+        "vi": "Thăng cấp lên Wyvern Knight bằng Wyvern Flute (Lv 10+)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM05",
+      "chapterId": "map-5-bm05-beyond-the-legend",
+      "text": {
+        "en": "Map 5 — Appears on Turn 2 and joins Runan automatically.",
+        "ja": "第5章 — 2ターン目に増援として自動加入。",
+        "vi": "Chương 5 — Xuất hiện ở Lượt 2 và tự động gia nhập."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Pegasus Knight (Lv 3)",
       "joinHtml": "<strong>Map 5 ()</strong> Appears turn 2 / Auto-join Runan",
@@ -9807,6 +10295,42 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "item",
+      "steps": [
+        {
+          "targetClassId": 15,
+          "targetClassName": {
+            "en": "Gold Paladin",
+            "ja": "ゴールドナイト",
+            "vi": "Gold Knight"
+          },
+          "method": "item",
+          "itemId": 133,
+          "minLevel": 10,
+          "note": {
+            "en": "Use Knight Crest at Lv 10+.",
+            "ja": "Lv10以上で「ナイトのあかし」を使用。",
+            "vi": "Dùng Knight Crest khi đạt Lv 10+."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Promotes to Gold Paladin with Knight Crest (Lv 10+).",
+        "ja": "Lv10以上で「ナイトのあかし」によりゴールドナイトへ昇格。",
+        "vi": "Thăng cấp lên Gold Paladin bằng Knight Crest (Lv 10+)."
+      }
+    },
+    "joinInfo": {
+      "mapId": null,
+      "chapterId": "interlude-wellt-palace-first-pick-post-map-1-pre-map-2",
+      "text": {
+        "en": "Wellt First Pick (or Second Pick) — Choose 1 of 4 at Wellt Palace.",
+        "ja": "ウェルト第1回選択（または第2回選択）で加入。",
+        "vi": "Lựa chọn Đầu tiên tại Hoàng cung Welt (hoặc lần 2)."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Rook Knight (Lv 1)",
       "joinHtml": "<strong>Wellt First Pick</strong> or <strong>Second Pick</strong>",
@@ -10043,6 +10567,25 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "none",
+      "steps": [],
+      "superProofEligible": true,
+      "summary": {
+        "en": "No class promotion (eligible for Occult Book +10 level cap).",
+        "ja": "クラスチェンジ不可（スーパープルフ可）。",
+        "vi": "Không thăng cấp lớp (dùng được Occult Book tăng giới hạn cấp)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM07",
+      "chapterId": "map-7-bm07-liberation-of-wellt",
+      "text": {
+        "en": "Map 7 — Talk with Bartz (Bartz must be alive and deployed).",
+        "ja": "第7章 — バーツで話しかけると加入。",
+        "vi": "Chương 7 — Cho Bartz nói chuyện để thu phục."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Wood Shooter (Lv 3)",
       "joinHtml": "<strong>Map 7 ()</strong> Barts talks to Thomas (if Barts alive &amp; in Map 7)",
@@ -10647,6 +11190,25 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "none",
+      "steps": [],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Prepromoted Silver Paladin (locked to Mel during party splits).",
+        "ja": "上級職（部隊編成ではメルと連動）。",
+        "vi": "Đã thăng cấp sẵn Silver Paladin (luôn đi cùng Mel khi chia đội)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM07",
+      "chapterId": "map-7-bm07-liberation-of-wellt",
+      "text": {
+        "en": "Map 7 — Mel talks to Roger in battle (spare him if untalked).",
+        "ja": "第7章 — メルで話しかけると加入（未会話なら生存必要）。",
+        "vi": "Chương 7 — Cho Mel nói chuyện với Roger trong trận."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Paladin (Lv 5)",
       "joinHtml": "<strong>Map 7 ()</strong> Mel talks to Roger (must leave alive if not talked; joins if talked!)",
@@ -10951,6 +11513,42 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "item",
+      "steps": [
+        {
+          "targetClassId": 27,
+          "targetClassName": {
+            "en": "Great Knight",
+            "ja": "アイアンナイト",
+            "vi": "Iron Knight"
+          },
+          "method": "item",
+          "itemId": 133,
+          "minLevel": 10,
+          "note": {
+            "en": "Use Knight Crest at Lv 10+.",
+            "ja": "Lv10以上で「ナイトのあかし」を使用。",
+            "vi": "Dùng Knight Crest khi đạt Lv 10+."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Promotes to Great Knight (Iron Knight) with Knight Crest (Lv 10+).",
+        "ja": "Lv10以上で「ナイトのあかし」によりアイアンナイトへ昇格。",
+        "vi": "Thăng cấp lên Great Knight bằng Knight Crest (Lv 10+)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM04",
+      "chapterId": "map-4-bm04-tragic-soldiers",
+      "text": {
+        "en": "Map 4 — Talk with Sasha or Runan (joins after map if spared).",
+        "ja": "第4章 — サーシャまたはリュナンで会話（生存クリアでも加入）。",
+        "vi": "Chương 4 — Cho Sasha hoặc Runan nói chuyện (hoặc tha chết)."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Armor Knight (Lv 4)",
       "joinHtml": "<strong>Map 4 ()</strong> Sasha or Runan talks / Auto after Map 4 if spared",
@@ -12330,6 +12928,25 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": {
+      "status": "none",
+      "steps": [],
+      "superProofEligible": false,
+      "summary": {
+        "en": "No class promotion (story dragon events; unavailable mid-to-late game).",
+        "ja": "クラスチェンジ不可（ストーリー離脱イベントあり）。",
+        "vi": "Không thăng cấp lớp (rời đội giữa-cuối game theo cốt truyện)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM61",
+      "chapterId": "map-11-the-mage-of-leda-taurus-caves",
+      "text": {
+        "en": "Map 11 (Holmes Route) — Joins Holmes's brigade via event.",
+        "ja": "第11章（ホームズ編）— イベントでホームズ隊に自動加入。",
+        "vi": "Chương 11 (Tuyến Holmes) — Tự động gia nhập đội Holmes."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Sister (Lv 1)",
       "joinHtml": "<strong>Map 11 ()</strong> Auto-joins Holmes's army (Event/Intro)",
@@ -12939,6 +13556,25 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "none",
+      "steps": [],
+      "superProofEligible": true,
+      "summary": {
+        "en": "No class promotion (eligible for Occult Book +10 level cap).",
+        "ja": "クラスチェンジ不可（スーパープルフ可）。",
+        "vi": "Không thăng cấp lớp (dùng được Occult Book tăng giới hạn cấp)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM04",
+      "chapterId": "map-4-bm04-tragic-soldiers",
+      "text": {
+        "en": "Map 4 — Visit village / talk with Runan or Enteh (joins Map 4–6).",
+        "ja": "第4章 — 村訪問またはリュナン・エンテで会話して加入。",
+        "vi": "Chương 4 — Ghé làng hoặc cho Runan/Enteh nói chuyện."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Troubadour (Lv 3)",
       "joinHtml": "<strong>Map 4 ()</strong> Visit Village / Runan or Enteh talk -&gt; joins Map 4/6",
@@ -13316,6 +13952,42 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "item",
+      "steps": [
+        {
+          "targetClassId": 107,
+          "targetClassName": {
+            "en": "Sage",
+            "ja": "けんじゃ",
+            "vi": "Hiền giả"
+          },
+          "method": "item",
+          "itemId": 135,
+          "minLevel": 10,
+          "note": {
+            "en": "Use Sage's Cloak at Lv 10+.",
+            "ja": "Lv10以上で「せいじゃのあかし」を使用。",
+            "vi": "Dùng Sage's Cloak khi đạt Lv 10+."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Promotes to Sage with Sage's Cloak (Lv 10+).",
+        "ja": "Lv10以上で「せいじゃのあかし」により賢者へ昇格。",
+        "vi": "Thăng cấp lên Sage bằng Sage's Cloak (Lv 10+)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM06",
+      "chapterId": "map-6-bm06-across-the-river",
+      "text": {
+        "en": "Map 6 — Auto/Turn event or Maruj talks to Meriel.",
+        "ja": "第6章 — マリュウの会話やイベントで加入。",
+        "vi": "Chương 6 — Gia nhập qua sự kiện lượt hoặc Maruj nói chuyện."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Mage (Lv 1)",
       "joinHtml": "<strong>Map 6 ()</strong> Turn/Visit (or Maruju talks to Meriah)",
@@ -13610,6 +14282,42 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "item",
+      "steps": [
+        {
+          "targetClassId": 52,
+          "targetClassName": {
+            "en": "Sniper",
+            "ja": "ボウマスター",
+            "vi": "Bow Master"
+          },
+          "method": "item",
+          "itemId": 134,
+          "minLevel": 10,
+          "note": {
+            "en": "Use Hero Crest at Lv 10+.",
+            "ja": "Lv10以上で「ゆうしゃのあかし」を使用。",
+            "vi": "Dùng Hero Crest khi đạt Lv 10+."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Promotes to Sniper (Bow Master) with Hero Crest (Lv 10+).",
+        "ja": "Lv10以上で「ゆうしゃのあかし」によりボウマスターへ昇格。",
+        "vi": "Thăng cấp lên Sniper (Bow Master) bằng Hero Crest (Lv 10+)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM10",
+      "chapterId": "map-10-bm10-freedom-and-justice",
+      "text": {
+        "en": "Map 10 — Visit house or spare her until chapter clear (linked to Mintz).",
+        "ja": "第10章 — 民家訪問または生存クリアで加入。",
+        "vi": "Chương 10 — Ghé nhà hoặc tha chết tới cuối màn."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Bow Fighter (Lv 3)",
       "joinHtml": "<strong>Map 10 ()</strong> Visit House / Auto end of Map 10 if spared (Mintz relation)",
@@ -13908,6 +14616,42 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "item",
+      "steps": [
+        {
+          "targetClassId": 56,
+          "targetClassName": {
+            "en": "General",
+            "ja": "ジェネラル",
+            "vi": "General"
+          },
+          "method": "item",
+          "itemId": 133,
+          "minLevel": 10,
+          "note": {
+            "en": "Use Knight Crest at Lv 10+.",
+            "ja": "Lv10以上で「ナイトのあかし」を使用。",
+            "vi": "Dùng Knight Crest khi đạt Lv 10+."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Promotes to General with Knight Crest (Lv 10+).",
+        "ja": "Lv10以上で「ナイトのあかし」によりジェネラルへ昇格。",
+        "vi": "Thăng cấp lên General bằng Knight Crest (Lv 10+)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM10",
+      "chapterId": "map-10-bm10-freedom-and-justice",
+      "text": {
+        "en": "Map 10 — Talk to Billford or spare him until chapter clear.",
+        "ja": "第10章 — 会話または生存状態でクリアすると加入。",
+        "vi": "Chương 10 — Nói chuyện hoặc giữ sống sót đến cuối Chương 10."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Armor Knight (Lv 8)",
       "joinHtml": "<strong>Map 10 ()</strong> talks to Billford OR spared at end of Map 10",
@@ -14478,6 +15222,25 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "none",
+      "steps": [],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Prepromoted Nmd. Trooper (Mamluke).",
+        "ja": "上級職マムルークとして加入。",
+        "vi": "Đã thăng cấp sẵn Nmd. Trooper (Mamluke)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM69",
+      "chapterId": "map-16-monsters-from-the-darkness-mermel-caves",
+      "text": {
+        "en": "Map 16 (Holmes Route) — Joins after clearing Selba / Mermel.",
+        "ja": "第16章（ホームズ編）— セルバ・メルメル攻略イベントで加入。",
+        "vi": "Chương 16 (Tuyến Holmes) — Gia nhập sau sự kiện Selba."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Mamluke (Lv 12)",
       "joinHtml": "<strong>Map 16 ()</strong> Joins after clearing/talking in Selba (Holmes)",
@@ -14535,6 +15298,8 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -14822,6 +15587,42 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "item",
+      "steps": [
+        {
+          "targetClassId": 23,
+          "targetClassName": {
+            "en": "Nmd. Trooper",
+            "ja": "マムルーク",
+            "vi": "Mamuluke"
+          },
+          "method": "item",
+          "itemId": 133,
+          "minLevel": 10,
+          "note": {
+            "en": "Use Knight Crest at Lv 10+.",
+            "ja": "Lv10以上で「ナイトのあかし」を使用。",
+            "vi": "Dùng Knight Crest khi đạt Lv 10+."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Promotes to Nmd. Trooper (Mamluke) with Knight Crest (Lv 10+).",
+        "ja": "Lv10以上で「ナイトのあかし」によりマムルークへ昇格。",
+        "vi": "Thăng cấp lên Nmd. Trooper (Mamluke) bằng Knight Crest (Lv 10+)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM69",
+      "chapterId": "map-16-monsters-from-the-darkness-mermel-caves",
+      "text": {
+        "en": "Map 16 (Holmes Route) — Joins alongside Lionheart.",
+        "ja": "第16章（ホームズ編）— ライオンハートと共に加入。",
+        "vi": "Chương 16 (Tuyến Holmes) — Gia nhập cùng lúc với Lionheart."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Horseman (Lv 5)",
       "joinHtml": "<strong>Map 16 ()</strong> Joins alongside Lionheart",
@@ -15198,6 +15999,25 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "none",
+      "steps": [],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Prepromoted Black Paladin (needed alive to recruit Hagar in Map 34).",
+        "ja": "上級職ブラックナイト（34章のハガル仲間に必須）。",
+        "vi": "Đã thăng cấp sẵn Black Paladin (cần sống để thu phục Hagar ở Chương 34)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM10",
+      "chapterId": "map-10-bm10-freedom-and-justice",
+      "text": {
+        "en": "Map 10 — Trigger Leonie/castle event and spare Mintz until Seize.",
+        "ja": "第10章 — レニー関連イベント後に生存のまま制圧すると加入。",
+        "vi": "Chương 10 — Kích hoạt sự kiện Leonie và tha Mintz tới khi chiếm thành."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Black Knight (Lv 9)",
       "joinHtml": "<strong>Map 10 ()</strong> Rennie/castle event met + spare Mintz until Seize",
@@ -15546,6 +16366,42 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "item",
+      "steps": [
+        {
+          "targetClassId": 84,
+          "targetClassName": {
+            "en": "Hero",
+            "ja": "ゆうしゃ",
+            "vi": "Dũng sĩ"
+          },
+          "method": "item",
+          "itemId": 134,
+          "minLevel": 10,
+          "note": {
+            "en": "Use Hero Crest at Lv 10+.",
+            "ja": "Lv10以上で「ゆうしゃのあかし」を使用。",
+            "vi": "Dùng Hero Crest khi đạt Lv 10+."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Promotes to Hero with Hero Crest (Lv 10+).",
+        "ja": "Lv10以上で「ゆうしゃのあかし」により勇者へ昇格。",
+        "vi": "Thăng cấp lên Hero bằng Hero Crest (Lv 10+)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM61",
+      "chapterId": "map-11-the-mage-of-leda-taurus-caves",
+      "text": {
+        "en": "Map 11 (Holmes Route) — Auto-joins Holmes during prison escape.",
+        "ja": "第11章（ホームズ編）— 牢獄脱出イベントで自動加入。",
+        "vi": "Chương 11 (Tuyến Holmes) — Tự động gia nhập khi thoát ngục."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Fighter (Lv 1)",
       "joinHtml": "<strong>Map 11 ()</strong> Auto-joins Holmes in prison/escape map",
@@ -15976,6 +16832,25 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": {
+      "status": "none",
+      "steps": [],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Prepromoted Saint (high-tier staff specialist).",
+        "ja": "上級職（聖女）として加入。",
+        "vi": "Đã thăng cấp sẵn Saint (Thánh nữ)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM13",
+      "chapterId": "map-24-the-river-of-leeve-leeve-river",
+      "text": {
+        "en": "Map 24 — Attrom talks to Renee (if rescued and kept alive).",
+        "ja": "第24章 — アトロムで話しかけると加入。",
+        "vi": "Chương 24 — Cho Attrom nói chuyện để thu phục."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Saint (Lv 15)",
       "joinHtml": "<strong>Map 24 ()</strong> Attrom talks to Renee (if rescued/not killed)",
@@ -16310,6 +17185,25 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "none",
+      "steps": [],
+      "superProofEligible": true,
+      "summary": {
+        "en": "No class promotion (eligible for Occult Book +10 level cap).",
+        "ja": "クラスチェンジ不可（スーパープルフ可）。",
+        "vi": "Không thăng cấp lớp (dùng được Occult Book tăng giới hạn cấp)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM28",
+      "chapterId": "map-25-desert-storm",
+      "text": {
+        "en": "Map 25 — Full Letena chain + Kreiss defeats boss & visits House (7,22) (replaces Rebecca).",
+        "ja": "第25章 — レティーナイベント達成＋クライスがボス撃破後に(7,22)訪問。",
+        "vi": "Chương 25 — Hoàn thành chuỗi Letena + Kreiss hạ boss & vào nhà (7,22)."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Cleric/Priest (Lv 3)",
       "joinHtml": "<strong>Map 25 ( House 7,22)</strong> Full Leteena chain + Kreiss defeats boss &amp; visits (7,22) (replaces Rebecca)",
@@ -16571,6 +17465,25 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "none",
+      "steps": [],
+      "superProofEligible": true,
+      "summary": {
+        "en": "No class promotion (eligible for Occult Book +10 level cap).",
+        "ja": "クラスチェンジ不可（スーパープルフ可）。",
+        "vi": "Không thăng cấp lớp (dùng được Occult Book tăng giới hạn cấp)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM104",
+      "chapterId": "map-15-the-oasis-brahd",
+      "text": {
+        "en": "Map 15 (Holmes Route) — Narcus / Rishel event at Brahd Oasis.",
+        "ja": "第15章（ホームズ編）— ブラード砂漠のイベントで加入。",
+        "vi": "Chương 15 (Tuyến Holmes) — Gia nhập qua sự kiện tại Ốc đảo Brahd."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Thief (Lv 2)",
       "joinHtml": "<strong>Map 15 ()</strong> Narcus (or Rishel event at Brahd/Map 16) joins",
@@ -16854,6 +17767,42 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "item",
+      "steps": [
+        {
+          "targetClassId": 17,
+          "targetClassName": {
+            "en": "Black Paladin",
+            "ja": "ブラックナイト",
+            "vi": "Black Knight"
+          },
+          "method": "item",
+          "itemId": 133,
+          "minLevel": 10,
+          "note": {
+            "en": "Use Knight Crest at Lv 10+.",
+            "ja": "Lv10以上で「ナイトのあかし」を使用。",
+            "vi": "Dùng Knight Crest khi đạt Lv 10+."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Promotes to Black Paladin with Knight Crest (Lv 10+).",
+        "ja": "Lv10以上で「ナイトのあかし」によりブラックナイトへ昇格。",
+        "vi": "Thăng cấp lên Black Paladin bằng Knight Crest (Lv 10+)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM104",
+      "chapterId": "map-15-the-oasis-brahd",
+      "text": {
+        "en": "Map 15 (Holmes Route) — Frau talks to San in Brahd Oasis.",
+        "ja": "第15章（ホームズ編）— フラウでサンに話しかけると加入。",
+        "vi": "Chương 15 (Tuyến Holmes) — Cho Frau nói chuyện với San."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Rook Knight (Lv 2)",
       "joinHtml": "<strong>Map 15 ()</strong> Frau talks to Sun (or Silva/Frau event in Brahd)",
@@ -17302,6 +18251,42 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "item",
+      "steps": [
+        {
+          "targetClassId": 29,
+          "targetClassName": {
+            "en": "Wyvern Knight",
+            "ja": "ドラゴンナイト",
+            "vi": "Dragon Knight"
+          },
+          "method": "item",
+          "itemId": 204,
+          "minLevel": 10,
+          "note": {
+            "en": "Use Wyvern Flute at Lv 10+.",
+            "ja": "Lv10以上で「神竜の笛」を使用。",
+            "vi": "Dùng Wyvern Flute khi đạt Lv 10+."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Promotes to Wyvern Knight with Wyvern Flute (Lv 10+).",
+        "ja": "Lv10以上で「神竜の笛」によりドラゴンナイトへ昇格。",
+        "vi": "Thăng cấp lên Wyvern Knight bằng Wyvern Flute (Lv 10+)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM104",
+      "chapterId": "map-15-the-oasis-brahd",
+      "text": {
+        "en": "Map 15 (Holmes Route) — Martel talks to Frau.",
+        "ja": "第15章（ホームズ編）— マーテルでフラウに話しかけると加入。",
+        "vi": "Chương 15 (Tuyến Holmes) — Cho Martel nói chuyện với Frau."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Pegasus Knight (Lv 1)",
       "joinHtml": "<strong>Map 15 ()</strong> Mahter talks to Frau (or starts green/joins in Brahd Oasis)",
@@ -17700,6 +18685,42 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "item",
+      "steps": [
+        {
+          "targetClassId": 107,
+          "targetClassName": {
+            "en": "Sage",
+            "ja": "けんじゃ",
+            "vi": "Hiền giả"
+          },
+          "method": "item",
+          "itemId": 135,
+          "minLevel": 10,
+          "note": {
+            "en": "Use Sage's Cloak at Lv 10+.",
+            "ja": "Lv10以上で「せいじゃのあかし」を使用。",
+            "vi": "Dùng Sage's Cloak khi đạt Lv 10+."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Promotes to Sage with Sage's Cloak (Lv 10+).",
+        "ja": "Lv10以上で「せいじゃのあかし」により賢者へ昇格。",
+        "vi": "Thăng cấp lên Sage bằng Sage's Cloak (Lv 10+)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM92",
+      "chapterId": "map-19-a-chance-encounter",
+      "text": {
+        "en": "Map 19 (Holmes Route) — Meriel talks to Rishel.",
+        "ja": "第19章（ホームズ編）— メリエルで話しかけると加入。",
+        "vi": "Chương 19 (Tuyến Holmes) — Cho Meriel nói chuyện với Rishel."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Mage [Fire] (Lv 8)",
       "joinHtml": "<strong>Map 19 ()</strong> Meriah talks to Rishel (joins post-chapter/on map!)",
@@ -17977,6 +18998,42 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "item",
+      "steps": [
+        {
+          "targetClassId": 7,
+          "targetClassName": {
+            "en": "Silver Paladin",
+            "ja": "パラディン",
+            "vi": "Paladin"
+          },
+          "method": "item",
+          "itemId": 133,
+          "minLevel": 10,
+          "note": {
+            "en": "Use Knight Crest at Lv 10+.",
+            "ja": "Lv10以上で「ナイトのあかし」を使用。",
+            "vi": "Dùng Knight Crest khi đạt Lv 10+."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Promotes to Silver Paladin with Knight Crest (Lv 10+).",
+        "ja": "Lv10以上で「ナイトのあかし」によりパラディンへ昇格。",
+        "vi": "Thăng cấp lên Silver Paladin bằng Knight Crest (Lv 10+)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM19",
+      "chapterId": "map-26b-the-black-scion",
+      "text": {
+        "en": "Map 26B — Arkis rescues/talks to Lina inside the prison cell.",
+        "ja": "第26B章 — アーキスで牢内のリナに話しかけると加入。",
+        "vi": "Chương 26B — Cho Arkis cứu và nói chuyện với Lina trong ngục."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Rook Knight (Lv 1)",
       "joinHtml": "<strong>Map 26B ()</strong> Arkis rescues/talks to Rina inside cell (Arkis must be in party!)",
@@ -21524,6 +22581,42 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "story",
+      "steps": [
+        {
+          "targetClassId": 69,
+          "targetClassName": {
+            "en": "Stealth Hunter",
+            "ja": "ハイドハンター",
+            "vi": "Dõng giả"
+          },
+          "method": "story",
+          "itemId": null,
+          "minLevel": null,
+          "note": {
+            "en": "Automatic story promotion after liberating Brahd/Granada in Map 29.",
+            "ja": "29章クリア後のイベントでハイドハンターへ自動クラスチェンジ。",
+            "vi": "Tự động thăng cấp lên Stealth Hunter theo cốt truyện sau Chương 29."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Promotes automatically to Stealth Hunter after Map 29.",
+        "ja": "29章クリア後にハイドハンターへ自動昇格。",
+        "vi": "Thăng cấp tự động lên Stealth Hunter sau Chương 29."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM90",
+      "chapterId": "map-9-bm90-not-bm09-two-paths",
+      "text": {
+        "en": "Map 9 — Co-protagonist leading Holmes's brigade at First Party Split.",
+        "ja": "第9章 — もう一人の主人公（ホームズ隊リーダー）として参戦。",
+        "vi": "Chương 9 — Đồng nhân vật chính dẫn dắt Quân Holmes."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Bow Hero (Lv 6)",
       "joinHtml": "<strong>Map 9 ()</strong> Split Co-Protagonist (Auto)",
@@ -22776,6 +23869,42 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "item",
+      "steps": [
+        {
+          "targetClassId": 85,
+          "targetClassName": {
+            "en": "Swordmaster",
+            "ja": "ソードマスター",
+            "vi": "Kiếm sư"
+          },
+          "method": "item",
+          "itemId": 134,
+          "minLevel": 10,
+          "note": {
+            "en": "Use Hero Crest at Lv 10+.",
+            "ja": "Lv10以上で「ゆうしゃのあかし」を使用。",
+            "vi": "Dùng Hero Crest khi đạt Lv 10+."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Promotes to Swordmaster with Hero Crest (Lv 10+).",
+        "ja": "Lv10以上で「ゆうしゃのあかし」によりソードマスターへ昇格。",
+        "vi": "Thăng cấp lên Swordmaster bằng Hero Crest (Lv 10+)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM90",
+      "chapterId": "map-9-bm90-not-bm09-two-paths",
+      "text": {
+        "en": "Map 9 — Joins automatically with Holmes's brigade.",
+        "ja": "第9章 — ホームズ隊の初期メンバーとして加入。",
+        "vi": "Chương 9 — Gia nhập ngay cùng đội Holmes."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Swordfighter (Lv 7)",
       "joinHtml": "<strong>Map 9 ()</strong> Joins with Holmes",
@@ -22972,6 +24101,25 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": {
+      "status": "none",
+      "steps": [],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Prepromoted Bishop (granting Plum Defense Staff if chosen at Wellt First Pick).",
+        "ja": "上級職（司祭）として加入。",
+        "vi": "Đã thăng cấp sẵn Bishop (tặng gậy Phòng thủ cho Plum nếu chọn ở Lựa chọn Đầu)."
+      }
+    },
+    "joinInfo": {
+      "mapId": null,
+      "chapterId": "interlude-wellt-palace-first-pick-post-map-1-pre-map-2",
+      "text": {
+        "en": "Wellt First Pick (or Second Pick) — Choose 1 of 4 at Wellt Palace.",
+        "ja": "ウェルト第1回選択（または第2回選択）で加入。",
+        "vi": "Lựa chọn Đầu tiên tại Hoàng cung Welt (hoặc lần 2)."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Bishop (Lv 15)",
       "joinHtml": "<strong>Wellt First Pick</strong> or <strong>Second Pick</strong>",
@@ -23304,6 +24452,42 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "item",
+      "steps": [
+        {
+          "targetClassId": 7,
+          "targetClassName": {
+            "en": "Silver Paladin",
+            "ja": "パラディン",
+            "vi": "Paladin"
+          },
+          "method": "item",
+          "itemId": 133,
+          "minLevel": 10,
+          "note": {
+            "en": "Use Knight Crest at Lv 10+.",
+            "ja": "Lv10以上で「ナイトのあかし」を使用。",
+            "vi": "Dùng Knight Crest khi đạt Lv 10+."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Promotes to Silver Paladin with Knight Crest (Lv 10+).",
+        "ja": "Lv10以上で「ナイトのあかし」によりパラディンへ昇格。",
+        "vi": "Thăng cấp lên Silver Paladin bằng Knight Crest (Lv 10+)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM02",
+      "chapterId": "map-2-bm02-subduing-the-bandits",
+      "text": {
+        "en": "Map 2 — Auto-joins Runan's army alongside Raffin.",
+        "ja": "第2章 — ラフィンと共にリュナン軍へ自動加入。",
+        "vi": "Chương 2 — Tự động gia nhập cùng Raffin."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Rook Knight (Lv 2)",
       "joinHtml": "<strong>Map 2 ()</strong> Auto-joins with Raffin (after Ch.1?)",
@@ -23778,6 +24962,42 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "item",
+      "steps": [
+        {
+          "targetClassId": 19,
+          "targetClassName": {
+            "en": "Bow Knight",
+            "ja": "アローナイト",
+            "vi": "Arrow Knight"
+          },
+          "method": "item",
+          "itemId": 133,
+          "minLevel": 10,
+          "note": {
+            "en": "Use Knight Crest at Lv 10+.",
+            "ja": "Lv10以上で「ナイトのあかし」を使用。",
+            "vi": "Dùng Knight Crest khi đạt Lv 10+."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Promotes to Bow Knight with Knight Crest (Lv 10+).",
+        "ja": "Lv10以上で「ナイトのあかし」によりアローナイトへ昇格。",
+        "vi": "Thăng cấp lên Bow Knight bằng Knight Crest (Lv 10+)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM10",
+      "chapterId": "map-10-bm10-freedom-and-justice",
+      "text": {
+        "en": "Map 10 — Spare Sharon until seizing the castle at (21,21).",
+        "ja": "第10章 — 生存させた状態で城を制圧すると加入。",
+        "vi": "Chương 10 — Giữ sống sót tới khi chiếm thành (21,21)."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Lady Knight (Lv 6)",
       "joinHtml": "<strong>Map 10 ()</strong> Spared when seizing castle (21,21); enables Raffin Dragon Knight",
@@ -23835,6 +25055,8 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -24040,6 +25262,42 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "item",
+      "steps": [
+        {
+          "targetClassId": 51,
+          "targetClassName": {
+            "en": "Sergeant",
+            "ja": "サージェント",
+            "vi": "Sergeant"
+          },
+          "method": "item",
+          "itemId": 133,
+          "minLevel": 10,
+          "note": {
+            "en": "Use Knight Crest at Lv 10+.",
+            "ja": "Lv10以上で「ナイトのあかし」を使用。",
+            "vi": "Dùng Knight Crest khi đạt Lv 10+."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Promotes to Sergeant with Knight Crest (Lv 10+).",
+        "ja": "Lv10以上で「ナイトのあかし」によりサージェントへ昇格。",
+        "vi": "Thăng cấp lên Sergeant bằng Knight Crest (Lv 10+)."
+      }
+    },
+    "joinInfo": {
+      "mapId": null,
+      "chapterId": "interlude-wellt-palace-first-pick-post-map-1-pre-map-2",
+      "text": {
+        "en": "Wellt First Pick (or Second Pick) — Choose 1 of 4 at Wellt Palace.",
+        "ja": "ウェルト第1回選択（または第2回選択）で加入。",
+        "vi": "Lựa chọn Đầu tiên tại Hoàng cung Welt (hoặc lần 2)."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Axe Knight (Lv 4)",
       "joinHtml": "<strong>Wellt First Pick</strong> or <strong>Second Pick</strong>",
@@ -24351,6 +25609,42 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "item",
+      "steps": [
+        {
+          "targetClassId": 52,
+          "targetClassName": {
+            "en": "Sniper",
+            "ja": "ボウマスター",
+            "vi": "Bow Master"
+          },
+          "method": "item",
+          "itemId": 134,
+          "minLevel": 10,
+          "note": {
+            "en": "Use Hero Crest at Lv 10+.",
+            "ja": "Lv10以上で「ゆうしゃのあかし」を使用。",
+            "vi": "Dùng Hero Crest khi đạt Lv 10+."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Promotes to Sniper (Bow Master) with Hero Crest (Lv 10+).",
+        "ja": "Lv10以上で「ゆうしゃのあかし」によりボウマスターへ昇格。",
+        "vi": "Thăng cấp lên Sniper (Bow Master) bằng Hero Crest (Lv 10+)."
+      }
+    },
+    "joinInfo": {
+      "mapId": null,
+      "chapterId": "interlude-wellt-palace-first-pick-post-map-1-pre-map-2",
+      "text": {
+        "en": "Wellt First Pick (or Second Pick) — Choose 1 of 4 at Wellt Palace.",
+        "ja": "ウェルト第1回選択（または第2回選択）で加入。",
+        "vi": "Lựa chọn Đầu tiên tại Hoàng cung Welt (hoặc lần 2)."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Bow Fighter (Lv 2)",
       "joinHtml": "<strong>Wellt First Pick</strong> or <strong>Second Pick</strong>",
@@ -24798,6 +26092,42 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "story",
+      "steps": [
+        {
+          "targetClassId": 29,
+          "targetClassName": {
+            "en": "Wyvern Knight",
+            "ja": "ドラゴンナイト",
+            "vi": "Dragon Knight"
+          },
+          "method": "story",
+          "itemId": null,
+          "minLevel": null,
+          "note": {
+            "en": "Accept at end of Map 10 while Sharon is recruited & alive to promote directly from Bronze Paladin to Wyvern Knight.",
+            "ja": "10章クリア時、シャロン生存・仲間状態で選択肢「はい」を選ぶとドラゴンナイトへ昇格。",
+            "vi": "Đồng ý ở cuối Chương 10 (khi Sharon còn sống và đã gia nhập) để thăng cấp trực tiếp lên Wyvern Knight."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Story-promotes from Bronze Paladin to Wyvern Knight at end of Map 10 (requires Sharon).",
+        "ja": "10章終了時イベントでドラゴンナイトへ特別昇格（要シャロン生存）。",
+        "vi": "Thăng cấp theo sự kiện lên Wyvern Knight cuối Chương 10 (cần Sharon)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM02",
+      "chapterId": "map-2-bm02-subduing-the-bandits",
+      "text": {
+        "en": "Map 2 — Auto-joins Runan's army alongside Esther.",
+        "ja": "第2章 — エステルと共にリュナン軍へ自動加入。",
+        "vi": "Chương 2 — Tự động gia nhập cùng Esther."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Command Knight (Lv 6)",
       "joinHtml": "<strong>Map 2 ()</strong> Auto-joins Runan (w/ Estelle)",
@@ -24913,6 +26243,8 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -25521,6 +26853,25 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": {
+      "status": "none",
+      "steps": [],
+      "superProofEligible": false,
+      "summary": {
+        "en": "Prepromoted Endgame Lord (Prince).",
+        "ja": "最終章限定の特殊上級職（プリンス）。",
+        "vi": "Đã thăng cấp sẵn (Hoàng tử, chỉ tham chiến Trận cuối)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM27",
+      "chapterId": "map-40-evil-god-and-goddess",
+      "text": {
+        "en": "Map 40 — Joins for the Endgame finale alongside Tia.",
+        "ja": "第40章 — 最終決戦にてティアと共に参戦。",
+        "vi": "Chương 40 — Gia nhập trong Trận cuối cùng Tia."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Prince (Lv 22)",
       "joinHtml": "<strong>Map 40 ()</strong> Story join for Endgame only",
@@ -25909,6 +27260,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -26477,6 +27830,25 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": {
+      "status": "special",
+      "steps": [],
+      "superProofEligible": false,
+      "summary": {
+        "en": "Unique Endgame Princess class (joins with Dragon/Earth/Heaven Saint in Map 40).",
+        "ja": "最終章限定の固有クラス（レダプリンセス）。",
+        "vi": "Lớp đặc biệt duy nhất Trận cuối (Leda Princess, Chương 40)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM27",
+      "chapterId": "map-40-evil-god-and-goddess",
+      "text": {
+        "en": "Map 40 — Joins for the Endgame finale alongside Sennet.",
+        "ja": "第40章 — 最終決戦にてセネトと共に参戦。",
+        "vi": "Chương 40 — Gia nhập trong Trận cuối cùng Sennet."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Leda Princess (Lv 22)",
       "joinHtml": "<strong>Map 40 ()</strong> Story join for Endgame (SUB_VM(04323100d0))",
@@ -26668,6 +28040,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -26782,6 +28156,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -26883,6 +28259,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -27245,6 +28623,25 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "none",
+      "steps": [],
+      "superProofEligible": true,
+      "summary": {
+        "en": "No class promotion (eligible for Occult Book +10 level cap).",
+        "ja": "クラスチェンジ不可（スーパープルフ可）。",
+        "vi": "Không thăng cấp lớp (dùng được Occult Book tăng giới hạn cấp)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM61",
+      "chapterId": "map-11-the-mage-of-leda-taurus-caves",
+      "text": {
+        "en": "Map 11 (Holmes Route) — Auto-joins Holmes alongside Xeno.",
+        "ja": "第11章（ホームズ編）— ゼノと共に自動加入。",
+        "vi": "Chương 11 (Tuyến Holmes) — Tự động gia nhập cùng Xeno."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Thief (Lv 1)",
       "joinHtml": "<strong>Map 11 ()</strong> Auto-joins Holmes in prison/escape map (w/ Xeno)",
@@ -27377,6 +28774,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -27466,6 +28865,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -27580,6 +28981,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -27694,6 +29097,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -27834,6 +29239,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -27936,6 +29343,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -28087,6 +29496,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -28197,6 +29608,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -28288,6 +29701,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -28735,6 +30150,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -28826,6 +30243,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -29296,6 +30715,42 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": {
+      "status": "story",
+      "steps": [
+        {
+          "targetClassId": 98,
+          "targetClassName": {
+            "en": "Dancer",
+            "ja": "おどりこ",
+            "vi": "Con hát"
+          },
+          "method": "story",
+          "itemId": null,
+          "minLevel": null,
+          "note": {
+            "en": "Visit House 4 in Map 14 (Town of Oaks) with Bartz or Holmes to promote into Dancer.",
+            "ja": "14章の民家4をバーツかホームズで訪問すると踊り子へクラスチェンジ。",
+            "vi": "Cho Bartz hoặc Holmes vào Nhà 4 ở Chương 14 để thăng cấp thành Dancer (Múa)."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Story-promotes to Dancer via Map 14 House 4 event (Bartz or Holmes).",
+        "ja": "14章民家イベントで踊り子へクラスチェンジ。",
+        "vi": "Thăng cấp thành Dancer qua sự kiện Nhà 4 tại Chương 14."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM02",
+      "chapterId": "map-2-bm02-subduing-the-bandits",
+      "text": {
+        "en": "Map 2 — Visit house with Bartz/Runan.",
+        "ja": "第2章 — 民家訪問でバーツと共に加入。",
+        "vi": "Chương 2 — Ghé nhà cùng Bartz."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Cleric/Priest (Lv 1)",
       "joinHtml": "<strong>Map 2 ( /)</strong> House join w/ Barts",
@@ -29396,6 +30851,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -29500,6 +30957,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -29849,6 +31308,25 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "none",
+      "steps": [],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Prepromoted Royal Knight.",
+        "ja": "上級職キングスナイトとして加入。",
+        "vi": "Đã thăng cấp sẵn Royal Knight."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM103",
+      "chapterId": "map-23-tears-of-the-maiden",
+      "text": {
+        "en": "Map 23 / Map 36 — Joins temporarily in Map 23; permanently rejoins in Map 36.",
+        "ja": "第23章／36章 — 23章で一時加入後、36章で正式合流。",
+        "vi": "Chương 23 / 36 — Tạm gia nhập Chương 23; chính thức quay lại Chương 36."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "King's Knight (Lv 25)",
       "joinHtml": "<strong>Map 23 ()</strong> Joins Runan temporarily/leaves; returns <strong>Map 36 ()</strong> via Sasha/Runan",
@@ -30145,6 +31623,25 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": {
+      "status": "none",
+      "steps": [],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Prepromoted Swordmaster.",
+        "ja": "上級職ソードマスターとして加入。",
+        "vi": "Đã thăng cấp sẵn Swordmaster."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM29",
+      "chapterId": "map-36-city-of-love-sorrow",
+      "text": {
+        "en": "Map 36 — Joins after Sasha/Julia dialogue in battle.",
+        "ja": "第36章 — サーシャ・ジュリア関連のイベントで加入。",
+        "vi": "Chương 36 — Gia nhập qua sự kiện đối thoại với Sasha/Julia."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Swordmaster (Lv 30)",
       "joinHtml": "<strong>Map 36 ()</strong> Joins in battle/post-Sasha/Julia dialogue",
@@ -30328,6 +31825,25 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "none",
+      "steps": [],
+      "superProofEligible": true,
+      "summary": {
+        "en": "No class promotion (eligible for Occult Book +10 level cap).",
+        "ja": "クラスチェンジ不可（スーパープルフ可）。",
+        "vi": "Không thăng cấp lớp (dùng được Occult Book tăng giới hạn cấp)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM28",
+      "chapterId": "map-25-desert-storm",
+      "text": {
+        "en": "Map 25 — Visit House (7,22) if the Letena chain was not completed.",
+        "ja": "第25章 — レティーナ条件未達成時に民家(7,22)で加入。",
+        "vi": "Chương 25 — Ghé Nhà (7,22) nếu không làm chuỗi sự kiện Letena."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Cleric/Priest (Lv 3)",
       "joinHtml": "<strong>Map 25 ( House 7,22)</strong> Joins if Leteena chain NOT fulfilled",
@@ -30436,6 +31952,8 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -30724,6 +32242,42 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "item",
+      "steps": [
+        {
+          "targetClassId": 107,
+          "targetClassName": {
+            "en": "Sage",
+            "ja": "けんじゃ",
+            "vi": "Hiền giả"
+          },
+          "method": "item",
+          "itemId": 135,
+          "minLevel": 10,
+          "note": {
+            "en": "Use Sage's Cloak at Lv 10+.",
+            "ja": "Lv10以上で「せいじゃのあかし」を使用。",
+            "vi": "Dùng Sage's Cloak khi đạt Lv 10+."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Promotes to Sage with Sage's Cloak (Lv 10+).",
+        "ja": "Lv10以上で「せいじゃのあかし」により賢者へ昇格。",
+        "vi": "Thăng cấp lên Sage bằng Sage's Cloak (Lv 10+)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM106",
+      "chapterId": "map-13-the-sea-serpent-of-senay",
+      "text": {
+        "en": "Map 13 (Holmes Route) — Holmes talks / joins at Map 13.",
+        "ja": "第13章（ホームズ編）— マップ攻略イベントで加入。",
+        "vi": "Chương 13 (Tuyến Holmes) — Gia nhập tại Chương 13."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Mage (Lv 3)",
       "joinHtml": "<strong>Map 13 ()</strong> Holmes talks or joins at start/clear of Map 13",
@@ -31079,6 +32633,42 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": {
+      "status": "item",
+      "steps": [
+        {
+          "targetClassId": 29,
+          "targetClassName": {
+            "en": "Wyvern Knight",
+            "ja": "ドラゴンナイト",
+            "vi": "Dragon Knight"
+          },
+          "method": "item",
+          "itemId": 204,
+          "minLevel": 10,
+          "note": {
+            "en": "Use Wyvern Flute at Lv 10+.",
+            "ja": "Lv10以上で「神竜の笛」を使用。",
+            "vi": "Dùng Wyvern Flute khi đạt Lv 10+."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Promotes to Wyvern Knight with Wyvern Flute (Lv 10+).",
+        "ja": "Lv10以上で「神竜の笛」によりドラゴンナイトへ昇格。",
+        "vi": "Thăng cấp lên Wyvern Knight bằng Wyvern Flute (Lv 10+)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM78",
+      "chapterId": "map-32-temple-of-salia",
+      "text": {
+        "en": "Map 32 — Talk with Martel or Frau.",
+        "ja": "第32章 — マーテルまたはフラウで話しかけると加入。",
+        "vi": "Chương 32 — Cho Martel hoặc Frau nói chuyện."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Pegasus Knight (Lv 17)",
       "joinHtml": "<strong>Map 32 ()</strong> Mahter or Frau talks / Joins late (Verje/ town/Map 32)",
@@ -31492,6 +33082,25 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "none",
+      "steps": [],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Prepromoted Sniper (Bow Master; joins with innate non-lethal restriction against humans).",
+        "ja": "上級職ボウマスターとして加入。",
+        "vi": "Đã thăng cấp sẵn Sniper (Bow Master)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM12",
+      "chapterId": "map-18-the-black-forest",
+      "text": {
+        "en": "Map 18 — Visit house with Luca (or joins at Map 18 clear).",
+        "ja": "第18章 — ルカで民家を訪問すると加入。",
+        "vi": "Chương 18 — Cho Luca ghé nhà tại Chương 18."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Bow Master (Lv 11)",
       "joinHtml": "<strong>Map 18 ()</strong> House visited by Ruka or",
@@ -31801,6 +33410,25 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": {
+      "status": "none",
+      "steps": [],
+      "superProofEligible": true,
+      "summary": {
+        "en": "No class promotion (can use Sing staff/command; eligible for Occult Book).",
+        "ja": "クラスチェンジ不可（スーパープルフ可）。",
+        "vi": "Không thăng cấp lớp (có kỹ năng Hát; dùng được Occult Book)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM105",
+      "chapterId": "map-29-flag-of-the-sea-lion",
+      "text": {
+        "en": "Map 29 — Automatically joins Holmes after Map 29 liberation.",
+        "ja": "第29章 — マップ解放後にホームズ隊へ自動加入。",
+        "vi": "Chương 29 — Tự động gia nhập đội Holmes sau khi giải phóng Chương 29."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Cleric/Priest (Lv 1)",
       "joinHtml": "<strong>Map 29 ()</strong> Automatically joins Holmes after Map 29 liberation",
@@ -32049,6 +33677,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -32250,6 +33880,25 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "none",
+      "steps": [],
+      "superProofEligible": true,
+      "summary": {
+        "en": "No class promotion (eligible for Occult Book +10 level cap).",
+        "ja": "クラスチェンジ不可（スーパープルフ可）。",
+        "vi": "Không thăng cấp lớp (dùng được Occult Book tăng giới hạn cấp)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM17",
+      "chapterId": "map-34-total-war",
+      "text": {
+        "en": "Map 34 — Mintz talks to Hagar (Mintz must be in party).",
+        "ja": "第34章 — ミンツでハガルに話しかけると加入。",
+        "vi": "Chương 34 — Cho Mintz nói chuyện với Hagar."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Wood Shooter (Lv 16)",
       "joinHtml": "<strong>Map 34 ()</strong> Mintz talks to Hagaru",
@@ -32459,6 +34108,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -32820,6 +34471,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -33173,6 +34826,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -33465,6 +35120,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -33557,6 +35214,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -33907,6 +35566,25 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": {
+      "status": "none",
+      "steps": [],
+      "superProofEligible": false,
+      "summary": {
+        "en": "Prepromoted Endgame Sage.",
+        "ja": "最終章限定の上級職（賢者）。",
+        "vi": "Đã thăng cấp sẵn Sage (chỉ tham chiến Trận cuối)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM27",
+      "chapterId": "map-40-evil-god-and-goddess",
+      "text": {
+        "en": "Map 40 — Joins for the Endgame finale alongside Tia & Sennet.",
+        "ja": "第40章 — 最終決戦にてセネト・ティアと共に参戦。",
+        "vi": "Chương 40 — Gia nhập trong Trận cuối cùng Sennet & Tia."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Sage (Lv 35)",
       "joinHtml": "<strong>Map 40 ()</strong> Joins alongside Tia/Richard for Endgame ()",
@@ -34296,6 +35974,42 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "item",
+      "steps": [
+        {
+          "targetClassId": 87,
+          "targetClassName": {
+            "en": "Warrior",
+            "ja": "ウォーリア",
+            "vi": "Warrior"
+          },
+          "method": "item",
+          "itemId": 134,
+          "minLevel": 10,
+          "note": {
+            "en": "Use Hero Crest at Lv 10+.",
+            "ja": "Lv10以上で「ゆうしゃのあかし」を使用。",
+            "vi": "Dùng Hero Crest khi đạt Lv 10+."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Promotes to Warrior with Hero Crest (Lv 10+).",
+        "ja": "Lv10以上で「ゆうしゃのあかし」によりウォーリアへ昇格。",
+        "vi": "Thăng cấp lên Warrior bằng Hero Crest (Lv 10+)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM55",
+      "chapterId": "map-14-holmes-the-hero-town-of-oaks",
+      "text": {
+        "en": "Map 13 / Map 14 — Joins Holmes after Map 14 Brahd / Town of Oaks event.",
+        "ja": "第13〜14章（ホームズ編）— オークスの町イベント後に加入。",
+        "vi": "Chương 13–14 (Tuyến Holmes) — Gia nhập sau sự kiện Thị trấn Oaks."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Axe Fighter (Lv 6)",
       "joinHtml": "<strong>Map 13/14 (/)</strong> Recruited at Map 13/14 (Holmes talks after Map 14 Brahd or w/ Alicia)",
@@ -34727,6 +36441,42 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "item",
+      "steps": [
+        {
+          "targetClassId": 84,
+          "targetClassName": {
+            "en": "Hero",
+            "ja": "ゆうしゃ",
+            "vi": "Dũng sĩ"
+          },
+          "method": "item",
+          "itemId": 134,
+          "minLevel": 10,
+          "note": {
+            "en": "Use Hero Crest at Lv 10+.",
+            "ja": "Lv10以上で「ゆうしゃのあかし」を使用。",
+            "vi": "Dùng Hero Crest khi đạt Lv 10+."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Promotes to Hero with Hero Crest (Lv 10+).",
+        "ja": "Lv10以上で「ゆうしゃのあかし」により勇者へ昇格。",
+        "vi": "Thăng cấp lên Hero bằng Hero Crest (Lv 10+)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM92",
+      "chapterId": "map-19-a-chance-encounter",
+      "text": {
+        "en": "Map 19 — Auto-joins / talks to Holmes.",
+        "ja": "第19章 — ホームズとの会話イベントで加入。",
+        "vi": "Chương 19 — Tự động gia nhập qua đối thoại với Holmes."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Fighter (Lv 3)",
       "joinHtml": "<strong>Map 19 ()</strong> Auto-joins / talks to Holmes before/on Map 19–20 (seeks Renee)",
@@ -34773,6 +36523,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -35282,6 +37034,42 @@
         "requiredClassId": 0
       }
     ],
+    "promotion": {
+      "status": "item",
+      "steps": [
+        {
+          "targetClassId": 85,
+          "targetClassName": {
+            "en": "Swordmaster",
+            "ja": "ソードマスター",
+            "vi": "Kiếm sư"
+          },
+          "method": "item",
+          "itemId": 134,
+          "minLevel": 10,
+          "note": {
+            "en": "Use Hero Crest at Lv 10+.",
+            "ja": "Lv10以上で「ゆうしゃのあかし」を使用。",
+            "vi": "Dùng Hero Crest khi đạt Lv 10+."
+          }
+        }
+      ],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Promotes to Swordmaster with Hero Crest (Lv 10+).",
+        "ja": "Lv10以上で「ゆうしゃのあかし」によりソードマスターへ昇格。",
+        "vi": "Thăng cấp lên Swordmaster bằng Hero Crest (Lv 10+)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM69",
+      "chapterId": "map-16-monsters-from-the-darkness-mermel-caves",
+      "text": {
+        "en": "Map 12 / Map 16 — Joins Holmes via Mermel prison / Morse Tower event.",
+        "ja": "第12〜16章（ホームズ編）— メルメル洞窟・救出イベントで加入。",
+        "vi": "Chương 12 / 16 (Tuyến Holmes) — Gia nhập tại Hang Mermel."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Swordfighter (Lv 1)",
       "joinHtml": "<strong>Map 12 () / Map 16/Morse Tower</strong> Joins Holmes (Map 16 prison / talks!)",
@@ -35587,6 +37375,25 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": {
+      "status": "none",
+      "steps": [],
+      "superProofEligible": true,
+      "summary": {
+        "en": "Prepromoted General.",
+        "ja": "上級職ジェネラルとして加入。",
+        "vi": "Đã thăng cấp sẵn General."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM102",
+      "chapterId": "map-21-the-demon-dragon-kranion",
+      "text": {
+        "en": "Map 21 — Joins Runan automatically after chapter clear.",
+        "ja": "第21章 — マップクリア後にリュナン軍へ自動加入。",
+        "vi": "Chương 21 — Tự động gia nhập đội Runan sau Chương 21."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "General (Lv 23)",
       "joinHtml": "<strong>Map 21 ()</strong> Auto-joins Runan after/during battle",
@@ -35633,6 +37440,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -35674,6 +37483,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -35766,6 +37577,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -35855,6 +37668,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -35980,6 +37795,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -36079,6 +37896,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -36180,6 +37999,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -36269,6 +38090,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -36373,6 +38196,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -36546,6 +38371,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -36587,6 +38414,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -36795,6 +38624,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -36894,6 +38725,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -37116,6 +38949,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -37319,6 +39154,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -37465,6 +39302,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -37565,6 +39404,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -39033,6 +40874,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -39124,6 +40967,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -39223,6 +41068,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -39325,6 +41172,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -39427,6 +41276,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -39541,6 +41392,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -39630,6 +41483,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -39719,6 +41574,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -39808,6 +41665,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -39849,6 +41708,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -39996,6 +41857,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -40037,6 +41900,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -40078,6 +41943,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -40119,6 +41986,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -40160,6 +42029,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -40201,6 +42072,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -40663,6 +42536,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -40704,6 +42579,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -40812,6 +42689,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -40920,6 +42799,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -41028,6 +42909,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -41309,6 +43192,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -41350,6 +43235,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -41777,6 +43664,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -42313,6 +44202,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -42570,6 +44461,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -42708,6 +44601,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -42967,6 +44862,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -43152,6 +45049,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -43287,6 +45186,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -43430,6 +45331,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -43644,6 +45547,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -43929,6 +45834,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -44530,6 +46437,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -44730,6 +46639,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -44995,6 +46906,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -45119,6 +47032,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -45479,6 +47394,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -45684,6 +47601,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -45870,6 +47789,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -46300,6 +48221,25 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": {
+      "status": "none",
+      "steps": [],
+      "superProofEligible": true,
+      "summary": {
+        "en": "No class promotion (eligible for Occult Book +10 level cap).",
+        "ja": "クラスチェンジ不可（スーパープルフ可）。",
+        "vi": "Không thăng cấp lớp (dùng được Occult Book tăng giới hạn cấp)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM25",
+      "chapterId": "map-20-frontier-battle",
+      "text": {
+        "en": "Map 11–20 (Holmes Route) — Spare and talk to Maerchen to recruit.",
+        "ja": "第11〜20章 — 倒さずに会話イベントを進めると加入。",
+        "vi": "Chương 11–20 — Tha chết và nói chuyện với Maerchen để thu phục."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Chief (Lv 15)",
       "joinHtml": "<strong>Map 11/12/20 ()</strong> Joins Holmes if spared/talked after Isla/Map 20",
@@ -46513,6 +48453,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -46633,6 +48575,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -46674,6 +48618,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -46811,6 +48757,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -46947,6 +48895,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -47111,6 +49061,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -47152,6 +49104,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -47193,6 +49147,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -47398,6 +49354,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -47789,6 +49747,25 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": {
+      "status": "none",
+      "steps": [],
+      "superProofEligible": true,
+      "summary": {
+        "en": "No class promotion (exclusive Warp-using Witch; eligible for Occult Book).",
+        "ja": "クラスチェンジ不可（固有職ウィッチ・スーパープルフ可）。",
+        "vi": "Không thăng cấp lớp (Phù thủy có Warp; dùng được Occult Book)."
+      }
+    },
+    "joinInfo": {
+      "mapId": "BM79",
+      "chapterId": "map-31-traitor",
+      "text": {
+        "en": "Map 31 House (or joins early if Shigen died on Holmes Route).",
+        "ja": "第31章の民家（またはホームズ編でシゲン死亡時に早期加入）。",
+        "vi": "Nhà ở Chương 31 (hoặc gia nhập sớm nếu Shigen tử trận ở Tuyến Holmes)."
+      }
+    },
     "walkthrough": {
       "baseClassHtml": "Witch (Lv 8)",
       "joinHtml": "<strong>Early</strong> if Shigen died w/ Holmes; else <strong>Map 31 ( House,)</strong>",
@@ -47835,6 +49812,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -48027,6 +50006,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -48068,6 +50049,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -48284,6 +50267,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -48435,6 +50420,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -48849,6 +50836,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -48990,6 +50979,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -49127,6 +51118,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -49216,6 +51209,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -49332,6 +51327,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -49458,6 +51455,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -49581,6 +51580,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -49774,6 +51775,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -49957,6 +51960,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -50123,6 +52128,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -50289,6 +52296,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -50455,6 +52464,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -50645,6 +52656,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -50996,6 +53009,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -51037,6 +53052,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -51078,6 +53095,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -51119,6 +53138,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -51233,6 +53254,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -51427,6 +53450,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -52609,6 +54634,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -53342,6 +55369,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -53620,6 +55649,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -55602,6 +57633,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -55796,6 +57829,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -56591,6 +58626,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -58211,6 +60248,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -58367,6 +60406,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -58582,6 +60623,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -66566,6 +68609,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -66790,6 +68835,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -67200,6 +69247,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -67414,6 +69463,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -67623,6 +69674,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -67664,6 +69717,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -67882,6 +69937,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -68051,6 +70108,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -68509,6 +70568,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -68550,6 +70611,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -68591,6 +70654,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -68944,6 +71009,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -69147,6 +71214,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -69671,6 +71740,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -70520,6 +72591,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -70561,6 +72634,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -71213,6 +73288,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -71254,6 +73331,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -71812,6 +73891,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -72053,6 +74134,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -72361,6 +74444,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -74164,6 +76249,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -75563,6 +77650,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -75747,6 +77836,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -76211,6 +78302,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -76379,6 +78472,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -76843,6 +78938,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -76884,6 +78981,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -76925,6 +79024,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -77109,6 +79210,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -77278,6 +79381,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -77319,6 +79424,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -77737,6 +79844,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -78655,6 +80764,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -78696,6 +80807,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -81640,6 +83753,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -82412,6 +84527,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -83724,6 +85841,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -83899,6 +86018,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -83940,6 +86061,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -84529,6 +86652,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -84719,6 +86844,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -84913,6 +87040,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -84954,6 +87083,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -84995,6 +87126,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -85036,6 +87169,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -85077,6 +87212,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -85176,6 +87313,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -85286,6 +87425,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -85595,6 +87736,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -85789,6 +87932,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -85891,6 +88036,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -85932,6 +88079,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -85973,6 +88122,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -86014,6 +88165,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -86055,6 +88208,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -86119,16 +88274,6 @@
           "en": "Wyvern Knight",
           "ja": "ドラゴンナイト",
           "vi": "Dragon Knight"
-        },
-        "source": "EM1"
-      },
-      {
-        "id": "BF533",
-        "path": "assets/sprites/portraits_bf/BF533.webp",
-        "label": {
-          "en": "Pegasus Knight",
-          "ja": "ペガサスナイト",
-          "vi": "Pegasus Knight"
         },
         "source": "EM1"
       },
@@ -86576,6 +88721,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -86617,6 +88764,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -86658,6 +88807,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -86699,6 +88850,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -86740,6 +88893,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -86939,6 +89094,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -87111,6 +89268,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -87256,6 +89415,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -87428,6 +89589,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -87556,6 +89719,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -87597,6 +89762,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -87661,16 +89828,6 @@
           "en": "Wyvern Knight",
           "ja": "ドラゴンナイト",
           "vi": "Dragon Knight"
-        },
-        "source": "EM1"
-      },
-      {
-        "id": "BF533",
-        "path": "assets/sprites/portraits_bf/BF533.webp",
-        "label": {
-          "en": "Pegasus Knight",
-          "ja": "ペガサスナイト",
-          "vi": "Pegasus Knight"
         },
         "source": "EM1"
       },
@@ -88118,6 +90275,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -88312,6 +90471,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -88353,6 +90514,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -88455,6 +90618,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -88532,6 +90697,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -88573,6 +90740,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -88770,6 +90939,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -88896,6 +91067,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -89090,6 +91263,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -89264,6 +91439,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -89341,6 +91518,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   },
   {
@@ -89463,6 +91642,8 @@
       "mov": 0
     },
     "conditionalSkills": [],
+    "promotion": null,
+    "joinInfo": null,
     "walkthrough": null
   }
 ]

@@ -2,7 +2,7 @@
 	import PortraitBox from './PortraitBox.svelte';
 	import { i18n, loc, t } from '$lib/stores/i18n.svelte';
 	import { fetchData } from '$lib/utils/assets';
-	import { itemIconIndex, spriteIconStyle } from '$lib/utils/icons';
+	import { itemIconIndex, skillIconStyle, spriteIconStyle } from '$lib/utils/icons';
 	import type { Character, LocalizedInput, TrsClass, TrsItem, TrsSkill } from '$lib/types';
 
 	interface Props {
@@ -289,9 +289,13 @@
 					{/if}
 					{#each skillNames as sk}
 						<span
-							class="rounded border border-[#c89a3c]/60 bg-[#fdf8e7] px-1.5 py-0.5 text-[10px] font-semibold text-[#6e440c]"
+							class="inline-flex items-center gap-1 rounded border border-[#c89a3c]/60 bg-[#fdf8e7] px-1.5 py-0.5 text-[10px] font-semibold text-[#6e440c]"
 						>
-							{loc(sk.name)}
+							<span
+								class="pixelated inline-block shrink-0"
+								style={skillIconStyle(sk.iconIndex ?? 208, 1)}
+							></span>
+							<span>{loc(sk.name)}</span>
 						</span>
 					{/each}
 				</div>

@@ -64,6 +64,28 @@ export interface CharacterDialogueRef {
 	preview: string;
 }
 
+export interface PromotionStep {
+	targetClassId: number | null;
+	targetClassName: LocalizedText;
+	method: 'item' | 'story';
+	itemId: number | null;
+	minLevel: number | null;
+	note: LocalizedText;
+}
+
+export interface CharacterPromotion {
+	status: 'none' | 'item' | 'story' | 'special';
+	steps: PromotionStep[];
+	superProofEligible: boolean;
+	summary: LocalizedText;
+}
+
+export interface CharacterJoinInfo {
+	mapId: string | null;
+	chapterId: string | null;
+	text: LocalizedText;
+}
+
 export interface CharacterGrowths {
 	hp: number;
 	str: number;
@@ -112,6 +134,8 @@ export interface Character {
 	startingItems: Array<number | CharacterItemSlot>;
 	appearances: CharacterAppearance[];
 	dialogueRefs?: CharacterDialogueRef[];
+	promotion?: CharacterPromotion | null;
+	joinInfo?: CharacterJoinInfo | null;
 	growths: CharacterGrowths | null;
 	conditionalSkills: ConditionalSkill[];
 	walkthrough: CharacterWalkthroughInfo | null;
@@ -179,6 +203,7 @@ export interface TrsSkill {
 	id: number;
 	key: string;
 	name: LocalizedText;
+	iconIndex?: number;
 	maskHex: string;
 	category: string;
 	formula: string;

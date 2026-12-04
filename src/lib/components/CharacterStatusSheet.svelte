@@ -1,10 +1,21 @@
 <script lang="ts">
 	import { base } from '$app/paths';
-	import { HeartHandshake, MapPin, MessageSquareText, Shield, Sparkles, Swords, X } from 'lucide-svelte';
+	import {
+		ArrowRight,
+		BookOpen,
+		HeartHandshake,
+		MapPin,
+		MessageSquareText,
+		Shield,
+		Sparkles,
+		Swords,
+		X
+	} from 'lucide-svelte';
 	import DialogueModal from './DialogueModal.svelte';
 	import PortraitBox from './PortraitBox.svelte';
+	import SkillBadge from './SkillBadge.svelte';
 	import { i18n, loc, t } from '$lib/stores/i18n.svelte';
-	import { fetchData } from '$lib/utils/assets';
+	import { assetUrl, fetchData } from '$lib/utils/assets';
 	import {
 		UNIT_TYPE_LABELS,
 		WEAPON_FLAG_ICONS,
@@ -52,18 +63,22 @@
 
 	let activePortraitIdx = $state(0);
 	let selectedWeaponSlotIdx = $state(0);
-	let activeTab = $state<'growths' | 'supports' | 'recruit' | 'appearances' | 'dialogues'>('growths');
+	let activeTab = $state<'promotion' | 'growths' | 'supports' | 'appearances' | 'dialogues'>('promotion');
 	let activeDialogue = $state<CharacterDialogueRef | null>(null);
+
+	let isPlayableHero = $derived(character.role === 'playable' || character.isPlayable);
 
 	$effect(() => {
 		void character.id;
 		activePortraitIdx = 0;
 		selectedWeaponSlotIdx = 0;
 		activeDialogue = null;
-		if (character.growths) {
-			activeTab = 'growths';
+		if (character.role === 'playable' || character.isPlayable) {
+			activeTab = 'promotion';
 		} else if (character.appearances.length > 0) {
 			activeTab = 'appearances';
+		} else if (character.growths) {
+			activeTab = 'growths';
 		} else {
 			activeTab = 'dialogues';
 		}
@@ -203,6 +218,10 @@
 		return [...seen];
 	});
 
+	let sortedConditionalSkills = $derived(
+		[...(character.conditionalSkills ?? [])].sort((a, b) => a.level - b.level)
+	);
+
 	let weaponCapsIndices = $derived.by(() => {
 		if (!cls?.weaponFlags) return [];
 		return cls.weaponFlags
@@ -251,7 +270,8 @@
 	let hpMax = $derived(character.maxHpCap ?? cls?.maxHpCap ?? 60);
 	let luckCap = $derived(character.luckCap ?? cls?.luckCap ?? 30);
 	let movCap = $derived(character.movCap ?? cls?.movCap ?? 12);
-	let hpPercent = $derived(bs ? Math.min(100, Math.max(8, Math.round((bs.hp / Math.max(1, hpMax)) * 100))) : 0);
+
+	let superProofItem = $derived(itemMap.get(201) ?? null);
 
 	const growthRows = $derived(
 		character.growths
@@ -297,7 +317,7 @@
 	<!-- TOP PS1 SCROLL FRAME -->
 	<div class="trs-scroll-frame relative p-3 sm:p-4">
 		<div class="grid grid-cols-1 items-center gap-3 md:grid-cols-12">
-			<!-- Left: Title, Gender + Name, HP Bar, Class, Lv & Mv -->
+			<!-- Left: Title, Gender + Name, Healthy 100% HP Bar + Max Cap Badge, Class, Lv & Mv -->
 			<div class="trs-scroll-inset flex flex-col justify-between gap-2 p-3 md:col-span-5">
 				<div class="space-y-1">
 					<div class="flex flex-wrap items-center justify-between gap-2">
@@ -324,17 +344,22 @@
 					</div>
 				</div>
 
-				<!-- PS1 HP Bar -->
+				<!-- Full Healthy Green PS1 HP Bar + Separate Max Cap Badge -->
 				<div class="space-y-1">
-					<div class="flex items-center gap-2.5">
+					<div class="flex items-center gap-2">
 						<span class="font-display text-xs font-bold tracking-wider text-trs-heading">
 							{t('status.hp')}
 						</span>
 						<div class="trs-hp-track flex-1">
-							<div class="trs-hp-fill" style="width: {hpPercent}%"></div>
+							<div class="trs-hp-fill" style="width: {bs ? '100%' : '0%'}"></div>
 						</div>
 						<span class="font-mono text-sm font-bold text-[#2b1e10]">
-							{bs ? `${bs.hp}/${hpMax}` : '—'}
+							{bs ? bs.hp : '—'}
+						</span>
+						<span
+							class="rounded border border-[#b8a567] bg-[#eee4c4] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-trs-muted"
+						>
+							{t('status.maxCap')} {hpMax}
 						</span>
 					</div>
 				</div>
@@ -442,7 +467,7 @@
 	<!-- BOTTOM PS1 SCROLL FRAME -->
 	<div class="trs-scroll-frame p-3 sm:p-4">
 		<div class="grid grid-cols-1 gap-3 lg:grid-cols-12">
-			<!-- Left Column: 2x4 Core Stats + Type / Weapons / Skills -->
+			<!-- Left Column: 2x4 Core Stats + Type / Weapons / Innate & Level-Up Skills -->
 			<div class="trs-scroll-inset flex flex-col gap-3 p-3.5 lg:col-span-6">
 				{#if bs}
 					<div class="space-y-1.5">
@@ -505,16 +530,16 @@
 					</div>
 				{:else}
 					<p class="py-4 text-center text-xs text-trs-muted">
-						No active UDATA deployment record; see Growths or Appearances.
+						No active UDATA deployment record; see Growths or Dialogues.
 					</p>
 				{/if}
 
 				<div class="trs-ornament-divider" aria-hidden="true">❖ ✦ ❖</div>
 
-				<!-- Type, Weapons, Skills -->
-				<div class="space-y-2 text-xs">
+				<!-- Type, Weapons, Innate Skills & Level-Up Learnable Skills -->
+				<div class="space-y-2.5 text-xs">
 					<div class="flex flex-wrap items-center gap-2">
-						<span class="font-display w-18 shrink-0 font-bold text-trs-heading">{t('status.type')}</span>
+						<span class="font-display w-24 shrink-0 font-bold text-trs-heading">{t('status.type')}</span>
 						{#if unitTypeIndices.length > 0}
 							<div class="flex flex-wrap gap-1">
 								{#each unitTypeIndices as uidx}
@@ -532,7 +557,7 @@
 					</div>
 
 					<div class="flex flex-wrap items-center gap-2">
-						<span class="font-display w-18 shrink-0 font-bold text-trs-heading">{t('status.weapons')}</span>
+						<span class="font-display w-24 shrink-0 font-bold text-trs-heading">{t('status.weapons')}</span>
 						{#if weaponCapsIndices.length > 0}
 							<div class="flex flex-wrap gap-1.5">
 								{#each weaponCapsIndices as widx}
@@ -554,28 +579,42 @@
 					</div>
 
 					<div class="flex flex-wrap items-start gap-2">
-						<span class="font-display w-18 shrink-0 pt-0.5 font-bold text-trs-heading">{t('status.skills')}</span>
+						<span class="font-display w-24 shrink-0 pt-0.5 font-bold text-trs-heading">
+							{t('status.innateSkills')}
+						</span>
 						{#if mergedSkillIds.length > 0}
 							<div class="flex flex-1 flex-wrap gap-1.5">
 								{#each mergedSkillIds as sid (sid)}
-									{@const sk = skillMap.get(sid)}
-									<span
-										title={sk ? `${loc(sk.description)} (${sk.formula})` : `Skill #${sid}`}
-										class="inline-flex items-center gap-1 rounded border border-[#c89a3c] bg-[#fdf8e7] px-2 py-0.5 font-semibold text-[#6e440c] shadow-2xs"
-									>
-										<Sparkles class="size-3 text-[#c89a3c]" />
-										<span>{sk ? loc(sk.name) : `Skill #${sid}`}</span>
-									</span>
+									<SkillBadge skill={skillMap.get(sid) ?? null} skillId={sid} />
 								{/each}
 							</div>
 						{:else}
-							<span class="text-trs-muted">{t('status.noSkills')}</span>
+							<span class="pt-0.5 text-trs-muted">{t('status.noSkills')}</span>
 						{/if}
 					</div>
+
+					{#if sortedConditionalSkills.length > 0}
+						<div class="flex flex-wrap items-start gap-2">
+							<span class="font-display w-24 shrink-0 pt-0.5 font-bold text-trs-heading">
+								{t('status.learnableSkills')}
+							</span>
+							<div class="flex flex-1 flex-wrap gap-1.5">
+								{#each sortedConditionalSkills as cs (cs.skillId + '-' + cs.level + '-' + cs.requiredClassId)}
+									<SkillBadge
+										skill={skillMap.get(cs.skillId) ?? null}
+										skillId={cs.skillId}
+										learnLevel={cs.level}
+										requiredClass={cs.requiredClassId ? clsMap.get(cs.requiredClassId) ?? null : null}
+										requiredClassId={cs.requiredClassId || null}
+									/>
+								{/each}
+							</div>
+						</div>
+					{/if}
 				</div>
 			</div>
 
-			<!-- Right Column: Starting Gear + Ornamental Divider + Detail Tabs -->
+			<!-- Right Column: Starting Gear + Ornamental Divider + Purposeful Detail Tabs -->
 			<div class="trs-scroll-inset flex flex-col gap-3 p-3.5 lg:col-span-6">
 				<div>
 					<div class="font-display mb-1.5 text-xs font-bold tracking-wide text-trs-heading uppercase">
@@ -628,8 +667,30 @@
 
 				<div class="trs-ornament-divider" aria-hidden="true">❖ ✦ ❖</div>
 
-				<!-- Detail Sub-tabs -->
+				<!-- Purposeful Detail Sub-tabs -->
 				<div class="flex flex-wrap gap-1 border-b border-[#b8a567] pb-1.5">
+					{#if isPlayableHero}
+						<button
+							type="button"
+							onclick={() => (activeTab = 'promotion')}
+							class="rounded border px-2 py-1 text-xs font-bold transition {activeTab === 'promotion'
+								? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
+								: 'border-transparent text-trs-muted hover:bg-[#eee4c4] hover:text-trs-ink'}"
+						>
+							{t('status.tab.promotion')}
+						</button>
+					{:else}
+						<button
+							type="button"
+							onclick={() => (activeTab = 'appearances')}
+							class="rounded border px-2 py-1 text-xs font-bold transition {activeTab === 'appearances'
+								? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
+								: 'border-transparent text-trs-muted hover:bg-[#eee4c4] hover:text-trs-ink'}"
+						>
+							{t('status.tab.encounters')} ({character.appearances.length})
+						</button>
+					{/if}
+
 					<button
 						type="button"
 						onclick={() => (activeTab = 'growths')}
@@ -637,7 +698,7 @@
 							? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
 							: 'border-transparent text-trs-muted hover:bg-[#eee4c4] hover:text-trs-ink'}"
 					>
-						{t('status.tab.growths')}
+						{t('status.tab.growthsSkills')}
 					</button>
 					<button
 						type="button"
@@ -650,24 +711,6 @@
 					</button>
 					<button
 						type="button"
-						onclick={() => (activeTab = 'recruit')}
-						class="rounded border px-2 py-1 text-xs font-bold transition {activeTab === 'recruit'
-							? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
-							: 'border-transparent text-trs-muted hover:bg-[#eee4c4] hover:text-trs-ink'}"
-					>
-						{t('status.tab.recruit')}
-					</button>
-					<button
-						type="button"
-						onclick={() => (activeTab = 'appearances')}
-						class="rounded border px-2 py-1 text-xs font-bold transition {activeTab === 'appearances'
-							? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
-							: 'border-transparent text-trs-muted hover:bg-[#eee4c4] hover:text-trs-ink'}"
-					>
-						{t('status.tab.appearances')} ({character.appearances.length})
-					</button>
-					<button
-						type="button"
 						onclick={() => (activeTab = 'dialogues')}
 						class="rounded border px-2 py-1 text-xs font-bold transition {activeTab === 'dialogues'
 							? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
@@ -677,26 +720,208 @@
 					</button>
 				</div>
 
-				<div class="min-h-36 text-xs">
-					{#if activeTab === 'growths'}
-						{#if growthRows.length > 0}
-							<div class="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-								{#each growthRows as gr (gr.key)}
-									<div class="flex items-center gap-2">
-										<span class="w-10 font-mono font-bold text-trs-heading">{gr.label}</span>
-										<div class="h-2 flex-1 overflow-hidden rounded-full bg-[#e3d6ba]">
-											<div
-												class="h-full rounded-full bg-[#c89a3c]"
-												style="width: {Math.min(100, gr.val)}%"
-											></div>
+				<div class="min-h-40 text-xs">
+					{#if activeTab === 'promotion' && isPlayableHero}
+						<div class="space-y-3">
+							<!-- Class Progression Flow -->
+							<div class="rounded border border-[#b8a567] bg-[#f6efd9] p-2.5">
+								<div class="flex flex-wrap items-center gap-2">
+									<!-- Base Class Card -->
+									<div class="flex items-center gap-2 rounded border border-[#b8a567] bg-[#faf4e2] px-2.5 py-1.5">
+										{#if cls?.classPortraitPath}
+											<img
+												src={assetUrl(cls.classPortraitPath)}
+												alt={loc(cls.name)}
+												class="pixelated size-9 shrink-0 rounded border border-[#b8a567] object-cover"
+											/>
+										{:else}
+											<span
+												class="flex size-9 shrink-0 items-center justify-center rounded border border-[#b8a567] bg-[#eee4c4] text-[#6e440c]"
+											>
+												<Shield class="size-4" aria-hidden="true" />
+											</span>
+										{/if}
+										<div>
+											<div class="font-display text-xs font-bold text-[#2b1e10]">
+												{cls ? loc(cls.name) : '—'}
+											</div>
+											<div class="font-mono text-[10px] text-trs-muted">
+												Lv {character.baseLevel ?? 1}
+											</div>
 										</div>
-										<span class="w-9 text-right font-mono font-bold text-[#2b1e10]">{gr.val}%</span>
 									</div>
-								{/each}
+
+									{#if character.promotion && character.promotion.steps.length > 0}
+										{#each character.promotion.steps as step, sidx (sidx)}
+											{@const promoItem = step.itemId ? itemMap.get(step.itemId) ?? null : null}
+											{@const targetCls = step.targetClassId ? clsMap.get(step.targetClassId) ?? null : null}
+
+											<div class="flex flex-col items-center gap-0.5 px-1 text-center">
+												<ArrowRight class="size-4 text-[#9c721f]" />
+												{#if step.method === 'item' && promoItem}
+													<div class="flex items-center gap-1 rounded border border-[#c89a3c]/70 bg-[#fdf8e7] px-1.5 py-0.5">
+														{#if promoItem.artworkPath}
+															<img
+																src={assetUrl(promoItem.artworkPath)}
+																alt={loc(promoItem.name)}
+																class="pixelated size-5 rounded-2xs object-contain"
+															/>
+														{:else}
+															<span
+																class="pixelated inline-block shrink-0"
+																style={spriteIconStyle(itemIconIndex(promoItem), 1)}
+															></span>
+														{/if}
+														<span class="text-[10px] font-bold text-[#6e440c]">
+															{loc(promoItem.name)}
+														</span>
+													</div>
+												{:else}
+													<span class="rounded border border-[#b8a567] bg-[#eee4c4] px-1.5 py-0.5 text-[10px] font-bold text-[#6e440c]">
+														{t('status.storyPromotion')}
+													</span>
+												{/if}
+												{#if step.minLevel}
+													<span class="font-mono text-[9px] text-trs-muted">Lv {step.minLevel}+</span>
+												{/if}
+											</div>
+
+											<div class="flex items-center gap-2 rounded border border-[#c89a3c] bg-[#fdf8e7] px-2.5 py-1.5">
+												{#if targetCls?.classPortraitPath}
+													<img
+														src={assetUrl(targetCls.classPortraitPath)}
+														alt={loc(step.targetClassName)}
+														class="pixelated size-9 shrink-0 rounded border border-[#c89a3c] object-cover"
+													/>
+												{:else}
+													<span
+														class="flex size-9 shrink-0 items-center justify-center rounded border border-[#c89a3c] bg-[#eee4c4] text-[#6e440c]"
+													>
+														<Shield class="size-4" aria-hidden="true" />
+													</span>
+												{/if}
+												<div>
+													<div class="font-display text-xs font-bold text-[#6e440c]">
+														{loc(step.targetClassName)}
+													</div>
+													{#if loc(step.note)}
+														<div class="max-w-36 text-[10px] leading-tight text-trs-muted">
+															{loc(step.note)}
+														</div>
+													{/if}
+												</div>
+											</div>
+										{/each}
+									{:else}
+										<div class="flex items-center gap-2">
+											<ArrowRight class="size-4 text-trs-muted" />
+											<span class="rounded border border-[#b8a567] bg-[#eee4c4] px-2.5 py-1 font-semibold text-[#5f4b32]">
+												{character.promotion ? loc(character.promotion.summary) : t('status.prepromoted')}
+											</span>
+										</div>
+									{/if}
+								</div>
+
+								{#if character.promotion?.superProofEligible}
+									<div class="mt-2 inline-flex items-center gap-1.5 rounded border border-[#c89a3c] bg-[#fdf8e7] px-2 py-0.5 text-[11px] font-bold text-[#6e440c]">
+										{#if superProofItem}
+											<span
+												class="pixelated inline-block shrink-0"
+												style={spriteIconStyle(itemIconIndex(superProofItem), 1)}
+											></span>
+										{:else}
+											<Sparkles class="size-3 text-[#c89a3c]" />
+										{/if}
+										<span>{t('status.superProof')} (#201)</span>
+									</div>
+								{/if}
 							</div>
-						{:else}
-							<p class="py-3 text-trs-muted">No growth rate table for this unit.</p>
-						{/if}
+
+							<!-- Join Chapter Link -->
+							{#if character.joinInfo}
+								<div class="flex flex-wrap items-center justify-between gap-2 rounded border border-[#b8a567] bg-[#f6efd9] px-2.5 py-2">
+									<div class="min-w-0 flex-1">
+										<span class="font-bold text-trs-heading">{t('status.joinChapter')}:</span>
+										<span class="ml-1 text-[#2b1e10]">{loc(character.joinInfo.text)}</span>
+									</div>
+									<div class="flex shrink-0 items-center gap-1.5">
+										{#if character.joinInfo.chapterId}
+											<a
+												href="{base}/walkthrough/?chapter={encodeURIComponent(character.joinInfo.chapterId)}"
+												class="inline-flex items-center gap-1 rounded border border-[#8f7a3e] bg-[#eee4c4] px-2 py-0.5 text-[11px] font-bold text-[#6e440c] transition hover:border-[#2c2010] hover:bg-[#c89a3c] hover:text-[#2b1e10]"
+											>
+												<BookOpen class="size-3" />
+												<span>{t('nav.walkthrough')}</span>
+											</a>
+										{/if}
+										{#if character.joinInfo.mapId}
+											<a
+												href="{base}/maps/?id={encodeURIComponent(character.joinInfo.mapId)}"
+												class="inline-flex items-center gap-1 rounded border border-[#8f7a3e] bg-[#eee4c4] px-2 py-0.5 text-[11px] font-bold text-[#6e440c] transition hover:border-[#2c2010] hover:bg-[#c89a3c] hover:text-[#2b1e10]"
+											>
+												<MapPin class="size-3" />
+												<span>{character.joinInfo.mapId}</span>
+											</a>
+										{/if}
+									</div>
+								</div>
+							{/if}
+
+							{#if cls}
+								<div class="rounded border border-[#d5c59b] bg-[#faf4e2] px-2.5 py-2">
+									<div class="mb-1 font-bold text-trs-heading">{t('status.statCaps')}</div>
+									<div class="flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] text-[#2b1e10]">
+										<span>HP {hpMax}</span>
+										<span>Str {cls.caps.str}</span>
+										<span>Mag {cls.caps.mag}</span>
+										<span>Skl {cls.caps.skl}</span>
+										<span>Agi {cls.caps.agi}</span>
+										<span>Def {cls.caps.def}</span>
+										<span>Wlv {cls.caps.wlv}</span>
+										<span>Luk {luckCap}</span>
+										<span>Mov {movCap}</span>
+									</div>
+								</div>
+							{/if}
+						</div>
+					{:else if activeTab === 'growths'}
+						<div class="space-y-3">
+							{#if growthRows.length > 0}
+								<div class="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+									{#each growthRows as gr (gr.key)}
+										<div class="flex items-center gap-2">
+											<span class="w-10 font-mono font-bold text-trs-heading">{gr.label}</span>
+											<div class="h-2 flex-1 overflow-hidden rounded-full bg-[#e3d6ba]">
+												<div
+													class="h-full rounded-full bg-[#c89a3c]"
+													style="width: {Math.min(100, gr.val)}%"
+												></div>
+											</div>
+											<span class="w-9 text-right font-mono font-bold text-[#2b1e10]">{gr.val}%</span>
+										</div>
+									{/each}
+								</div>
+							{:else}
+								<p class="py-2 text-trs-muted">No growth rate table for this unit.</p>
+							{/if}
+
+							{#if sortedConditionalSkills.length > 0}
+								<div class="border-t border-[#d5c59b] pt-2">
+									<div class="mb-1.5 font-bold text-trs-heading">{t('status.learnableSkills')}</div>
+									<div class="flex flex-wrap gap-1.5">
+										{#each sortedConditionalSkills as cs (cs.skillId + '-' + cs.level + '-' + cs.requiredClassId)}
+											<SkillBadge
+												skill={skillMap.get(cs.skillId) ?? null}
+												skillId={cs.skillId}
+												learnLevel={cs.level}
+												requiredClass={cs.requiredClassId ? clsMap.get(cs.requiredClassId) ?? null : null}
+												requiredClassId={cs.requiredClassId || null}
+											/>
+										{/each}
+									</div>
+								</div>
+							{/if}
+						</div>
 					{:else if activeTab === 'supports'}
 						<div class="space-y-2.5">
 							<div class="flex items-center justify-between">
@@ -755,42 +980,7 @@
 								</div>
 							{/if}
 						</div>
-					{:else if activeTab === 'recruit'}
-						<div class="space-y-2">
-							{#if character.walkthrough}
-								<div class="space-y-1.5 rounded border border-[#b8a567] bg-[#f6efd9] p-2.5">
-									<div>
-										<span class="font-bold text-trs-heading">{t('status.join')}:</span>
-										<span class="ml-1">{@html character.walkthrough.joinHtml}</span>
-									</div>
-									<div>
-										<span class="font-bold text-trs-heading">{t('status.promotion')}:</span>
-										<span class="ml-1">{@html character.walkthrough.promotionHtml}</span>
-									</div>
-									{#if character.walkthrough.notesHtml}
-										<div>
-											<span class="font-bold text-trs-heading">{t('status.notes')}:</span>
-											<span class="ml-1">{@html character.walkthrough.notesHtml}</span>
-										</div>
-									{/if}
-								</div>
-							{/if}
-
-							{#if character.conditionalSkills.length > 0}
-								<div>
-									<div class="mb-1 font-bold text-trs-heading">{t('chars.skills')}</div>
-									<div class="flex flex-wrap gap-1.5">
-										{#each character.conditionalSkills as cs}
-											{@const sk = skillMap.get(cs.skillId)}
-											<span class="rounded border border-[#c89a3c]/60 bg-[#fdf8e7] px-2 py-0.5 font-semibold text-[#6e440c]">
-												Lv {cs.level} → {sk ? loc(sk.name) : `#${cs.skillId}`}
-											</span>
-										{/each}
-									</div>
-								</div>
-							{/if}
-						</div>
-					{:else if activeTab === 'appearances'}
+					{:else if activeTab === 'appearances' && !isPlayableHero}
 						{#if character.appearances.length > 0}
 							<div class="max-h-48 space-y-1.5 overflow-y-auto pr-1">
 								{#each character.appearances as app, idx (app.file + '-' + idx)}
@@ -817,7 +1007,7 @@
 								{/each}
 							</div>
 						{:else}
-							<p class="text-trs-muted">No map appearances recorded.</p>
+							<p class="text-trs-muted">No map encounters recorded.</p>
 						{/if}
 					{:else}
 						<!-- Dialogues Tab -->

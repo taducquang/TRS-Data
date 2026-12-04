@@ -4,6 +4,8 @@
 	import { page } from '$app/state';
 	import {
 		ChevronRight,
+		LayoutGrid,
+		List,
 		Mountain,
 		Shield,
 		ShoppingBag,
@@ -14,12 +16,14 @@
 	import CharacterStatusSheet from '$lib/components/CharacterStatusSheet.svelte';
 	import DataTable, { type DataTableColumn } from '$lib/components/DataTable.svelte';
 	import PortraitBox from '$lib/components/PortraitBox.svelte';
+	import SkillBadge from '$lib/components/SkillBadge.svelte';
 	import { i18n, loc, t } from '$lib/stores/i18n.svelte';
 	import { assetUrl, fetchData } from '$lib/utils/assets';
 	import {
 		UNIT_TYPE_LABELS,
 		WEAPON_TYPE_LABELS,
 		itemIconIndex,
+		skillIconStyle,
 		spriteIconStyle
 	} from '$lib/utils/icons';
 	import type {
@@ -75,6 +79,7 @@
 
 	let skillSearch = $state('');
 	let skillCategoryFilter = $state('all');
+	let skillViewMode = $state<'list' | 'cards'>('list');
 
 	let terrainSearch = $state('');
 
@@ -568,12 +573,14 @@
 							{/each}
 						</div>
 					{:else if col.key === 'skills'}
-						<div class="flex flex-wrap gap-1">
+						<div class="flex flex-wrap items-center gap-1">
 							{#each row.skillIds ?? [] as sid}
 								{@const sk = skillsById.get(sid)}
-								<span class="rounded border border-[#26497a]/40 bg-[#f0f5fc] px-1.5 py-0.5 text-[10px] font-semibold text-[#26497a]">
-									{sk ? loc(sk.name) : `Skill #${sid}`}
-								</span>
+								{#if sk}
+									<SkillBadge skill={sk} compact />
+								{:else}
+									<SkillBadge skillId={sid} compact />
+								{/if}
 							{/each}
 							{#each row.unitTypeFlags ?? [] as flag, i}
 								{#if flag && UNIT_TYPE_LABELS[i]}
@@ -606,93 +613,233 @@
 							<option value={cat}>{cat}</option>
 						{/each}
 					</select>
+
+					<div class="inline-flex rounded-lg border border-trs-border bg-trs-surface-alt p-0.5">
+						<button
+							type="button"
+							onclick={() => (skillViewMode = 'list')}
+							class="inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-bold transition-colors {skillViewMode === 'list'
+								? 'bg-[#c89a3c] text-[#2b1e10] shadow-2xs'
+								: 'text-trs-muted hover:text-trs-ink'}"
+						>
+							<List class="size-3.5" />
+							<span>{t('status.viewList')}</span>
+						</button>
+						<button
+							type="button"
+							onclick={() => (skillViewMode = 'cards')}
+							class="inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-bold transition-colors {skillViewMode === 'cards'
+								? 'bg-[#c89a3c] text-[#2b1e10] shadow-2xs'
+								: 'text-trs-muted hover:text-trs-ink'}"
+						>
+							<LayoutGrid class="size-3.5" />
+							<span>{t('status.viewCards')}</span>
+						</button>
+					</div>
 				</div>
 
-				<div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
-					{#each filteredSkills as sk}
-						<article class="trs-scroll-frame flex flex-col justify-between p-4">
-							<div>
-								<div class="flex flex-wrap items-start justify-between gap-2 border-b border-trs-border pb-2.5">
-									<div>
-										<h2 class="font-display text-base font-bold text-trs-heading">
-											{loc(sk.name)}
-											<span class="ml-1 font-mono text-xs text-trs-muted">#{sk.id}</span>
-										</h2>
-									</div>
-									<div class="flex items-center gap-1.5 text-[11px]">
-										<span class="rounded-full border border-trs-gold/40 bg-trs-gold-soft px-2 py-0.5 font-semibold text-trs-heading">
-											{sk.category}
-										</span>
-										<code class="rounded border border-trs-border bg-trs-surface-alt px-1.5 py-0.5 font-mono text-[10px] text-trs-muted">
-											{sk.maskHex}
-										</code>
-									</div>
-								</div>
-
-								<p class="mt-2.5 text-xs leading-relaxed text-trs-ink">
-									{loc(sk.description)}
-								</p>
-
-								<div class="mt-2 rounded-lg border border-trs-border/70 bg-trs-surface-alt/70 px-2.5 py-1.5 font-mono text-[11px] text-trs-heading">
-									Formula: {sk.formula}
-								</div>
-							</div>
-
-							<!-- Learner Reverse-Index -->
-							<div class="mt-3 space-y-2 border-t border-trs-border/70 pt-3 text-xs">
+				{#if skillViewMode === 'list'}
+					<div class="trs-card-shell">
+						<div class="trs-card-inner overflow-x-auto p-3 sm:p-4">
+							<table class="min-w-full align-top text-xs">
+								<thead>
+									<tr class="border-b-2 border-trs-border text-left text-trs-heading">
+										<th class="py-2.5 pr-3 font-semibold">{t('db.skills')}</th>
+										<th class="px-3 py-2.5 font-semibold">Effect &amp; Formula</th>
+										<th class="px-3 py-2.5 font-semibold">Learners &amp; Classes</th>
+									</tr>
+								</thead>
+								<tbody class="divide-y divide-trs-border/60">
+									{#each filteredSkills as sk}
+										<tr class="hover:bg-trs-surface-alt/50">
+											<td class="py-3 pr-3 whitespace-nowrap">
+												<div class="flex items-center gap-2.5">
+													<span class="inline-flex shrink-0 items-center justify-center rounded border border-[#b8a567] bg-[#f6efd9] p-1 shadow-2xs">
+														<span
+															class="pixelated inline-block"
+															style={skillIconStyle(sk.iconIndex ?? 208, 2)}
+															aria-hidden="true"
+														></span>
+													</span>
+													<div>
+														<div class="font-display text-sm font-bold text-trs-heading">
+															{loc(sk.name)}
+															<span class="ml-1 font-mono text-[11px] font-normal text-trs-muted">#{sk.id}</span>
+														</div>
+														<div class="mt-0.5 flex items-center gap-1.5">
+															<span class="rounded-full border border-trs-gold/40 bg-trs-gold-soft px-2 py-0.5 text-[10px] font-semibold text-trs-heading">
+																{sk.category}
+															</span>
+															<code class="rounded border border-trs-border bg-trs-surface-alt px-1.5 py-0.5 font-mono text-[10px] text-trs-muted">
+																{sk.maskHex}
+															</code>
+														</div>
+													</div>
+												</div>
+											</td>
+											<td class="max-w-md px-3 py-3">
+												<p class="leading-relaxed text-trs-ink">{loc(sk.description)}</p>
+												<div class="mt-1.5 inline-block rounded border border-trs-border/70 bg-trs-surface-alt/80 px-2 py-0.5 font-mono text-[11px] text-trs-heading">
+													{sk.formula}
+												</div>
+											</td>
+											<td class="px-3 py-3">
+												<div class="space-y-1.5">
+													{#if sk.learners.characters.length > 0}
+														<div class="flex flex-wrap gap-1.5">
+															{#each sk.learners.characters as lr}
+																{@const ch = charsById.get(lr.charId)}
+																{@const reqCl = lr.requiredClassId ? classesById.get(lr.requiredClassId) : undefined}
+																{#if ch}
+																	<button
+																		type="button"
+																		onclick={() => (inspectedChar = ch)}
+																		class="inline-flex items-center gap-1.5 rounded-full border border-trs-border bg-trs-surface px-2 py-0.5 text-[11px] font-semibold text-trs-ink hover:border-trs-gold"
+																	>
+																		<PortraitBox
+																			portraitId={ch.portraitId}
+																			portraitPath={ch.portraitPath}
+																			transparentBg={isBfPath(ch.portraitPath)}
+																			size="xs"
+																		/>
+																		<span>{loc(ch.name)}</span>
+																		<span class="font-mono text-[10px] text-trs-heading">
+																			Lv {lr.level}{reqCl ? ` (${loc(reqCl.name)})` : ''}
+																		</span>
+																	</button>
+																{/if}
+															{/each}
+														</div>
+													{/if}
+													{#if sk.learners.classes.length > 0}
+														<div class="flex flex-wrap gap-1">
+															{#each sk.learners.classes as cid}
+																{@const cl = classesById.get(cid)}
+																<button
+																	type="button"
+																	onclick={() => {
+																		classSearch = cl ? loc(cl.name) : String(cid);
+																		switchTab('classes');
+																	}}
+																	class="rounded border border-trs-border bg-trs-surface-alt px-1.5 py-0.5 text-[11px] font-medium text-trs-ink hover:border-trs-gold"
+																>
+																	{cl ? loc(cl.name) : `Class #${cid}`}
+																</button>
+															{/each}
+														</div>
+													{/if}
+													{#if sk.learners.characters.length === 0 && sk.learners.classes.length === 0}
+														<span class="text-[11px] text-trs-muted">—</span>
+													{/if}
+												</div>
+											</td>
+										</tr>
+									{/each}
+								</tbody>
+							</table>
+						</div>
+					</div>
+				{:else}
+					<div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+						{#each filteredSkills as sk}
+							<article class="trs-scroll-frame flex flex-col justify-between p-4">
 								<div>
-									<span class="text-[11px] font-bold tracking-wide text-trs-muted uppercase">
-										Character Learners ({sk.learners.characters.length})
-									</span>
-									{#if sk.learners.characters.length === 0}
-										<p class="text-[11px] text-trs-muted">None via character level-up.</p>
-									{:else}
-										<div class="mt-1 flex flex-wrap gap-1.5">
-											{#each sk.learners.characters as lr}
-												{@const ch = charsById.get(lr.charId)}
-												{@const reqCl = lr.requiredClassId ? classesById.get(lr.requiredClassId) : undefined}
-												{#if ch}
+									<div class="flex flex-wrap items-start justify-between gap-2 border-b border-trs-border pb-2.5">
+										<div class="flex items-center gap-2.5">
+											<span class="inline-flex shrink-0 items-center justify-center rounded border border-[#b8a567] bg-[#f6efd9] p-1 shadow-2xs">
+												<span
+													class="pixelated inline-block"
+													style={skillIconStyle(sk.iconIndex ?? 208, 2)}
+													aria-hidden="true"
+												></span>
+											</span>
+											<h2 class="font-display text-base font-bold text-trs-heading">
+												{loc(sk.name)}
+												<span class="ml-1 font-mono text-xs text-trs-muted">#{sk.id}</span>
+											</h2>
+										</div>
+										<div class="flex items-center gap-1.5 text-[11px]">
+											<span class="rounded-full border border-trs-gold/40 bg-trs-gold-soft px-2 py-0.5 font-semibold text-trs-heading">
+												{sk.category}
+											</span>
+											<code class="rounded border border-trs-border bg-trs-surface-alt px-1.5 py-0.5 font-mono text-[10px] text-trs-muted">
+												{sk.maskHex}
+											</code>
+										</div>
+									</div>
+
+									<p class="mt-2.5 text-xs leading-relaxed text-trs-ink">
+										{loc(sk.description)}
+									</p>
+
+									<div class="mt-2 rounded-lg border border-trs-border/70 bg-trs-surface-alt/70 px-2.5 py-1.5 font-mono text-[11px] text-trs-heading">
+										Formula: {sk.formula}
+									</div>
+								</div>
+
+								<!-- Learner Reverse-Index -->
+								<div class="mt-3 space-y-2 border-t border-trs-border/70 pt-3 text-xs">
+									<div>
+										<span class="text-[11px] font-bold tracking-wide text-trs-muted uppercase">
+											Character Learners ({sk.learners.characters.length})
+										</span>
+										{#if sk.learners.characters.length === 0}
+											<p class="text-[11px] text-trs-muted">None via character level-up.</p>
+										{:else}
+											<div class="mt-1 flex flex-wrap gap-1.5">
+												{#each sk.learners.characters as lr}
+													{@const ch = charsById.get(lr.charId)}
+													{@const reqCl = lr.requiredClassId ? classesById.get(lr.requiredClassId) : undefined}
+													{#if ch}
+														<button
+															type="button"
+															onclick={() => (inspectedChar = ch)}
+															class="inline-flex items-center gap-1.5 rounded-full border border-trs-border bg-trs-surface px-2 py-0.5 text-[11px] font-semibold text-trs-ink hover:border-trs-gold"
+														>
+															<PortraitBox
+																portraitId={ch.portraitId}
+																portraitPath={ch.portraitPath}
+																transparentBg={isBfPath(ch.portraitPath)}
+																size="xs"
+															/>
+															<span>{loc(ch.name)}</span>
+															<span class="font-mono text-[10px] text-trs-heading">
+																Lv {lr.level}{reqCl ? ` (${loc(reqCl.name)})` : ''}
+															</span>
+														</button>
+													{/if}
+												{/each}
+											</div>
+										{/if}
+									</div>
+
+									{#if sk.learners.classes.length > 0}
+										<div>
+											<span class="text-[11px] font-bold tracking-wide text-trs-muted uppercase">
+												Innate Classes ({sk.learners.classes.length})
+											</span>
+											<div class="mt-1 flex flex-wrap gap-1">
+												{#each sk.learners.classes as cid}
+													{@const cl = classesById.get(cid)}
 													<button
 														type="button"
-														onclick={() => (inspectedChar = ch)}
-														class="inline-flex items-center gap-1.5 rounded-full border border-trs-border bg-trs-surface px-2 py-0.5 text-[11px] font-semibold text-trs-ink hover:border-trs-gold"
+														onclick={() => {
+															classSearch = cl ? loc(cl.name) : String(cid);
+															switchTab('classes');
+														}}
+														class="rounded border border-trs-border bg-trs-surface px-1.5 py-0.5 text-[11px] text-trs-ink hover:border-trs-gold"
 													>
-														<PortraitBox
-															portraitId={ch.portraitId}
-															portraitPath={ch.portraitPath}
-															transparentBg={isBfPath(ch.portraitPath)}
-															size="xs"
-														/>
-														<span>{loc(ch.name)}</span>
-														<span class="font-mono text-[10px] text-trs-heading">
-															Lv{lr.level}{reqCl ? ` (${loc(reqCl.name)})` : ''}
-														</span>
+														{cl ? loc(cl.name) : `Class #${cid}`}
 													</button>
-												{/if}
-											{/each}
+												{/each}
+											</div>
 										</div>
 									{/if}
 								</div>
-
-								{#if sk.learners.classes.length > 0}
-									<div>
-										<span class="text-[11px] font-bold tracking-wide text-trs-muted uppercase">
-											Innate Classes ({sk.learners.classes.length})
-										</span>
-										<div class="mt-1 flex flex-wrap gap-1">
-											{#each sk.learners.classes as cid}
-												{@const cl = classesById.get(cid)}
-												<span class="rounded border border-trs-border bg-trs-surface px-1.5 py-0.5 text-[11px] text-trs-ink">
-													{cl ? loc(cl.name) : `Class #${cid}`}
-												</span>
-											{/each}
-										</div>
-									</div>
-								{/if}
-							</div>
-						</article>
-					{/each}
-				</div>
+							</article>
+						{/each}
+					</div>
+				{/if}
 			</div>
 
 		<!-- TAB 4: Terrains -->

@@ -2,6 +2,7 @@
   {
     "id": 0,
     "key": "earth_saint",
+    "iconIndex": 33,
     "name": {
       "en": "Earth Saint",
       "ja": "地の聖星",
@@ -34,6 +35,7 @@
   {
     "id": 1,
     "key": "dragon_saint",
+    "iconIndex": 36,
     "name": {
       "en": "Dragon Saint",
       "ja": "竜の聖星",
@@ -61,6 +63,7 @@
   {
     "id": 2,
     "key": "heaven_saint",
+    "iconIndex": 32,
     "name": {
       "en": "Heaven Saint",
       "ja": "天の聖星",
@@ -98,6 +101,7 @@
   {
     "id": 3,
     "key": "geomancy",
+    "iconIndex": 31,
     "name": {
       "en": "Geomancy",
       "ja": "風水",
@@ -140,6 +144,7 @@
   {
     "id": 4,
     "key": "blazing_wind",
+    "iconIndex": 10,
     "name": {
       "en": "Blazing Wind",
       "ja": "烈風",
@@ -187,6 +192,7 @@
   {
     "id": 5,
     "key": "gale",
+    "iconIndex": 29,
     "name": {
       "en": "Gale",
       "ja": "疾風",
@@ -254,6 +260,7 @@
   {
     "id": 6,
     "key": "big_shield",
+    "iconIndex": 22,
     "name": {
       "en": "Big Shield",
       "ja": "大盾",
@@ -294,6 +301,7 @@
   {
     "id": 7,
     "key": "awareness",
+    "iconIndex": 28,
     "name": {
       "en": "Awareness",
       "ja": "見切り",
@@ -361,6 +369,7 @@
   {
     "id": 8,
     "key": "life_or_death",
+    "iconIndex": 30,
     "name": {
       "en": "Life or Death",
       "ja": "死生の技",
@@ -413,6 +422,7 @@
   {
     "id": 9,
     "key": "continue",
+    "iconIndex": 35,
     "name": {
       "en": "Continue",
       "ja": "連続",
@@ -539,6 +549,7 @@
   {
     "id": 10,
     "key": "rising_dragon",
+    "iconIndex": 37,
     "name": {
       "en": "Rising Dragon",
       "ja": "昇竜",
@@ -596,6 +607,7 @@
   {
     "id": 11,
     "key": "steal",
+    "iconIndex": 38,
     "name": {
       "en": "Steal",
       "ja": "盗む",
@@ -623,6 +635,7 @@
   {
     "id": 12,
     "key": "warp",
+    "iconIndex": 1,
     "name": {
       "en": "Warp",
       "ja": "ワープ",
@@ -646,6 +659,7 @@
   {
     "id": 13,
     "key": "dance",
+    "iconIndex": 2,
     "name": {
       "en": "Dance",
       "ja": "おどる",
@@ -667,6 +681,7 @@
   {
     "id": 14,
     "key": "sing",
+    "iconIndex": 3,
     "name": {
       "en": "Sing",
       "ja": "うたう",
@@ -688,6 +703,7 @@
   {
     "id": 15,
     "key": "summon",
+    "iconIndex": 1,
     "name": {
       "en": "Summon",
       "ja": "しょうかん",
@@ -722,6 +738,7 @@
   {
     "id": 16,
     "key": "transform",
+    "iconIndex": 4,
     "name": {
       "en": "Transform",
       "ja": "へんしん",
@@ -743,6 +760,7 @@
   {
     "id": 17,
     "key": "re_move",
+    "iconIndex": 5,
     "name": {
       "en": "Re-move",
       "ja": "再移動",
@@ -810,6 +828,7 @@
   {
     "id": 18,
     "key": "mug",
+    "iconIndex": 11,
     "name": {
       "en": "Mug",
       "ja": "すりとる",
@@ -833,6 +852,7 @@
   {
     "id": 19,
     "key": "picklock",
+    "iconIndex": 12,
     "name": {
       "en": "Picklock",
       "ja": "かぎあけ",
@@ -863,6 +883,7 @@
   {
     "id": 20,
     "key": "charge",
+    "iconIndex": 9,
     "name": {
       "en": "Charge",
       "ja": "とつげき",
@@ -932,6 +953,7 @@
   {
     "id": 21,
     "key": "spy",
+    "iconIndex": 7,
     "name": {
       "en": "Spy",
       "ja": "ひそむ",
@@ -953,6 +975,7 @@
   {
     "id": 22,
     "key": "elite",
+    "iconIndex": 13,
     "name": {
       "en": "Elite",
       "ja": "エリート",
@@ -1005,6 +1028,7 @@
   {
     "id": 23,
     "key": "charisma",
+    "iconIndex": 26,
     "name": {
       "en": "Charisma",
       "ja": "カリスマ",
@@ -1041,6 +1065,7 @@
   {
     "id": 32,
     "key": "forest_fighter",
+    "iconIndex": 14,
     "name": {
       "en": "Forest Fighter",
       "ja": "森の戦士",
@@ -1062,6 +1087,7 @@
   {
     "id": 33,
     "key": "plain_fighter",
+    "iconIndex": 15,
     "name": {
       "en": "Plain Fighter",
       "ja": "草原の戦士",
@@ -1095,6 +1121,7 @@
   {
     "id": 34,
     "key": "mountain_fighter",
+    "iconIndex": 19,
     "name": {
       "en": "Mountain Fighter",
       "ja": "山の戦士",
@@ -1124,6 +1151,7 @@
   {
     "id": 35,
     "key": "sea_fighter",
+    "iconIndex": 16,
     "name": {
       "en": "Sea Fighter",
       "ja": "海の戦士",
@@ -1147,6 +1175,7 @@
   {
     "id": 36,
     "key": "frontier_fighter",
+    "iconIndex": 17,
     "name": {
       "en": "Frontier Fighter",
       "ja": "辺境の戦士",
@@ -1184,6 +1213,7 @@
   {
     "id": 38,
     "key": "city_fighter",
+    "iconIndex": 21,
     "name": {
       "en": "City Fighter",
       "ja": "街の戦士",
@@ -1217,6 +1247,7 @@
   {
     "id": 41,
     "key": "anti_evil",
+    "iconIndex": 27,
     "name": {
       "en": "Anti-Evil",
       "ja": "破邪",
@@ -1274,6 +1305,7 @@
   {
     "id": 42,
     "key": "arena_fighter",
+    "iconIndex": 25,
     "name": {
       "en": "Arena Fighter",
       "ja": "闘技の戦士",
