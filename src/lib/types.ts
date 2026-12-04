@@ -73,6 +73,14 @@ export interface PromotionStep {
 	note: LocalizedText;
 }
 
+export interface PromotionSkillEntry {
+	classId: number;
+	className: LocalizedText;
+	skillId: number;
+	source: 'class_innate' | 'class_level';
+	level: number | null;
+}
+
 export interface CharacterPromotion {
 	status: 'none' | 'item' | 'story' | 'special';
 	steps: PromotionStep[];
@@ -140,6 +148,8 @@ export interface Character {
 	portraits?: CharacterPortraitVariant[];
 	titles: LocalizedText[];
 	defaultClassId: number | null;
+	mapSpriteId?: string | null;
+	mapSpritePath?: string | null;
 	baseLevel: number | null;
 	baseStats?: CharacterBaseStats | null;
 	maxHpCap?: number;
@@ -151,6 +161,7 @@ export interface Character {
 	appearances: CharacterAppearance[];
 	dialogueRefs?: CharacterDialogueRef[];
 	promotion?: CharacterPromotion | null;
+	promotionSkills?: PromotionSkillEntry[];
 	joinInfo?: CharacterJoinInfo | null;
 	lore?: CharacterLore | null;
 	growths: CharacterGrowths | null;
@@ -179,6 +190,10 @@ export interface TrsClass {
 	luckCap?: number;
 	movCap?: number;
 	classPortraitPath?: string | null;
+	mapSpriteId?: string | null;
+	mapSpritePath?: string | null;
+	altMapSpriteId?: string | null;
+	altMapSpritePath?: string | null;
 	caps: ClassCaps;
 	weaponFlags: boolean[];
 	skillIds: number[];
@@ -388,14 +403,18 @@ export interface WalkthroughData {
 
 export interface MapIndexEntry {
 	mapId: string;
+	chapterOrder?: number | null;
 	tilesX: number;
 	tilesY: number;
 	pixelWidth: number;
 	pixelHeight: number;
 	spotCount: number;
 	turnEventCount: number;
+	rosterCount?: number;
 	udataFiles: string[];
 }
+
+export type MapSummary = MapIndexEntry;
 
 export interface MapRosterSpawn {
 	udataFile: string;
@@ -404,8 +423,14 @@ export interface MapRosterSpawn {
 	classId: number;
 	level: number;
 	aiByte: number;
-	items: number[];
+	items: Array<number | CharacterItemSlot>;
+	faction?: 'player' | 'npc' | 'enemy';
+	x?: number | null;
+	y?: number | null;
+	spawnNote?: string | null;
 }
+
+export type MapRosterUnit = MapRosterSpawn;
 
 export interface MapInteractiveSpot {
 	x: number;
@@ -425,6 +450,7 @@ export interface MapInteractiveSpot {
 
 export interface MapDetail {
 	mapId: string;
+	chapterOrder?: number | null;
 	image: string;
 	pixelWidth: number;
 	pixelHeight: number;

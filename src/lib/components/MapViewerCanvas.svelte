@@ -2,7 +2,13 @@
 	import { ZoomIn, ZoomOut, RotateCcw, Maximize2 } from 'lucide-svelte';
 	import { assetUrl } from '$lib/utils/assets';
 	import { loc } from '$lib/stores/i18n.svelte';
-	import type { LocalizedText, TrsTerrain, TrsItem } from '$lib/types';
+	import type {
+		Character,
+		LocalizedText,
+		MapRosterSpawn,
+		TrsItem,
+		TrsTerrain
+	} from '$lib/types';
 
 	export interface MapSlotMarker {
 		groupIndex: number;
@@ -43,6 +49,7 @@
 
 	export interface MapDataPayload {
 		mapId: string;
+		chapterOrder?: number | null;
 		image: string;
 		pixelWidth: number;
 		pixelHeight: number;
@@ -59,10 +66,12 @@
 		spotEvents: Array<Record<string, unknown>>;
 		terrainGrid: number[];
 		scriptRegion: number[];
+		rosters?: MapRosterSpawn[];
 	}
 
 	export type SelectedSelection =
 		| { type: 'slot'; data: MapSlotMarker }
+		| { type: 'roster'; data: MapRosterSpawn }
 		| { type: 'spot'; data: MapSpotMarker }
 		| { type: 'object'; data: MapObjectMarker }
 		| { type: 'tile'; x: number; y: number; terrainId: number; scriptVal: number }
@@ -72,6 +81,7 @@
 		map: MapDataPayload;
 		terrainsById: Map<number, TrsTerrain>;
 		itemsById: Map<number, TrsItem>;
+		charsById?: Map<number, Character>;
 		showGrid?: boolean;
 		showPlacements?: boolean;
 		showSpots?: boolean;
@@ -84,6 +94,7 @@
 		map,
 		terrainsById,
 		itemsById,
+		charsById = new Map<number, Character>(),
 		showGrid = true,
 		showPlacements = true,
 		showSpots = true,
@@ -284,6 +295,20 @@
 		}
 		return [...byCoord.values()];
 	});
+
+	let coordRosterSpawns = $derived.by<MapRosterSpawn[]>(() => {
+		return (map.rosters ?? []).filter((r) => r.x != null && r.y != null);
+	});
+
+	function factionMarkerStyle(faction?: 'player' | 'npc' | 'enemy'): {
+		fill: string;
+		stroke: string;
+		tag: string;
+	} {
+		if (faction === 'player') return { fill: '#2563eb', stroke: '#ffffff', tag: 'P' };
+		if (faction === 'npc') return { fill: '#10b981', stroke: '#fde047', tag: 'N' };
+		return { fill: '#dc2626', stroke: '#ffffff', tag: 'E' };
+	}
 
 	let objectMarkers = $derived.by<MapObjectMarker[]>(() =>
 		(map.objects ?? []).map((o) => ({
@@ -600,6 +625,63 @@
 							</text>
 						</g>
 					{/each}
+
+					<!-- Event / NPC / Faction Coordinate Spawns -->
+					{#each coordRosterSpawns as rsp}
+						{@const style = factionMarkerStyle(rsp.faction)}
+						{@const cx = (Number(rsp.x) + 0.5) * tileW}
+						{@const cy = (Number(rsp.y) + 0.5) * tileH}
+						{@const ch = charsById.get(rsp.charId)}
+						{@const isSelected =
+							selected?.type === 'roster' &&
+							selected.data.udataFile === rsp.udataFile &&
+							selected.data.index === rsp.index &&
+							selected.data.charId === rsp.charId}
+						<g
+							class="cursor-pointer"
+							role="button"
+							tabindex="0"
+							aria-label={`${ch ? loc(ch.name) : `Char #${rsp.charId}`} (${rsp.faction ?? 'enemy'}) at ${rsp.x},${rsp.y}`}
+							onclick={(e) => {
+								e.stopPropagation();
+								onSelect?.({ type: 'roster', data: rsp });
+							}}
+							onkeydown={(e) => {
+								if (e.key === 'Enter' || e.key === ' ') {
+									e.stopPropagation();
+									onSelect?.({ type: 'roster', data: rsp });
+								}
+							}}
+						>
+							{#if isSelected}
+								<circle cx={cx} cy={cy} r={tileW * 0.52} fill="none" stroke="#fde047" stroke-width="2.2" />
+							{/if}
+							<circle
+								cx={cx}
+								cy={cy}
+								r={Math.min(tileW, tileH) * 0.38}
+								fill={style.fill}
+								fill-opacity="0.94"
+								stroke={style.stroke}
+								stroke-width="1.6"
+							/>
+							<text
+								x={cx}
+								y={cy + 3}
+								text-anchor="middle"
+								fill="#ffffff"
+								font-size="8"
+								font-weight="800"
+								font-family="monospace"
+								pointer-events="none"
+							>
+								{style.tag}
+							</text>
+							<title>
+								{ch ? loc(ch.name) : `Char #${rsp.charId}`} (Lv {rsp.level} · {(rsp.faction ?? 'enemy').toUpperCase()}) ({rsp.x},{rsp.y}){rsp.spawnNote ? ` — ${rsp.spawnNote}` : ''}
+							</title>
+						</g>
+					{/each}
 				{/if}
 			</svg>
 		</div>
@@ -612,10 +694,13 @@
 				class="flex flex-wrap items-center gap-2 rounded-lg border border-white/15 bg-slate-950/80 px-2.5 py-1.5 text-slate-200 backdrop-blur-xs"
 			>
 				<span class="inline-flex items-center gap-1">
-					<span class="size-2.5 rounded-full bg-blue-600 ring-1 ring-white"></span> Ally Slot
+					<span class="size-2.5 rounded-full bg-blue-600 ring-1 ring-white"></span> Player
 				</span>
 				<span class="inline-flex items-center gap-1">
-					<span class="size-2.5 rounded-full bg-red-700 ring-1 ring-white"></span> Enemy/NPC
+					<span class="size-2.5 rounded-full bg-emerald-500 ring-1 ring-yellow-300"></span> NPC / Neutral
+				</span>
+				<span class="inline-flex items-center gap-1">
+					<span class="size-2.5 rounded-full bg-red-600 ring-1 ring-white"></span> Enemy
 				</span>
 				<span class="inline-flex items-center gap-1">
 					<span class="size-2.5 rounded-xs bg-red-600"></span> Armory (W)

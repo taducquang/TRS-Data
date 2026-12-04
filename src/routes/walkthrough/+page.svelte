@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { base } from '$app/paths';
 	import {
+		ArrowUp,
 		BookOpen,
 		ChevronDown,
 		ChevronRight,
@@ -10,6 +11,7 @@
 		ExternalLink,
 		Image as ImageIcon,
 		Map as MapIcon,
+		MapPin,
 		MessageSquareText,
 		Search,
 		Shield,
@@ -26,6 +28,7 @@
 		Character,
 		DialogueIndexEntry,
 		LocalizedText,
+		MapIndexEntry,
 		RelationshipsData,
 		TrsClass,
 		TrsItem,
@@ -37,6 +40,20 @@
 	type ActId = 'all' | 'act1' | 'act2' | 'act3' | 'act4' | 'endings';
 	type RouteFilter = 'all' | 'Pre-split' | 'Runan' | 'Holmes' | 'Merged' | 'Story';
 
+	interface CoordPoint {
+		x: number;
+		y: number;
+	}
+
+	interface CoordHighlight {
+		chapterId: string;
+		mapId: string;
+		title: string;
+		from: CoordPoint;
+		to: CoordPoint | null;
+		label: string;
+	}
+
 	let wtData = $state<WalkthroughData | null>(null);
 	let characters = $state<Character[]>([]);
 	let classes = $state<TrsClass[]>([]);
@@ -44,6 +61,7 @@
 	let skills = $state<TrsSkill[]>([]);
 	let relationships = $state<RelationshipsData | null>(null);
 	let dialogueMap = $state<Map<string, DialogueIndexEntry>>(new Map());
+	let mapIndexMap = $state<Map<string, MapIndexEntry>>(new Map());
 	let loading = $state(true);
 	let errorMsg = $state('');
 
@@ -58,17 +76,42 @@
 	let activeDialogue = $state<DialogueIndexEntry | null>(null);
 	let lightboxSrc = $state<string | null>(null);
 	let lightboxCaption = $state('');
+	let pinnedHighlight = $state<CoordHighlight | null>(null);
+	let hoveredHighlight = $state<CoordHighlight | null>(null);
+	let activeMapOutOfView = $state(false);
+
+	let activeHighlight = $derived(hoveredHighlight ?? pinnedHighlight);
+
+	function updateActiveMapVisibility() {
+		if (typeof window === 'undefined' || !activeHighlight) {
+			activeMapOutOfView = false;
+			return;
+		}
+		const el = document.getElementById(`map-banner-${activeHighlight.chapterId}`);
+		if (!el) {
+			activeMapOutOfView = false;
+			return;
+		}
+		const rect = el.getBoundingClientRect();
+		activeMapOutOfView = rect.bottom < 72 || rect.top > window.innerHeight - 60;
+	}
+
+	$effect(() => {
+		void activeHighlight;
+		updateActiveMapVisibility();
+	});
 
 	onMount(async () => {
 		try {
-			const [wt, chars, clss, itms, skls, rels, dlgs] = await Promise.all([
+			const [wt, chars, clss, itms, skls, rels, dlgs, mps] = await Promise.all([
 				fetchData<WalkthroughData>('walkthrough.json'),
 				fetchData<Character[]>('characters.json'),
 				fetchData<TrsClass[]>('classes.json'),
 				fetchData<TrsItem[]>('items.json'),
 				fetchData<TrsSkill[]>('skills.json'),
 				fetchData<RelationshipsData>('relationships.json'),
-				fetchData<DialogueIndexEntry[]>('dialogues/index.json')
+				fetchData<DialogueIndexEntry[]>('dialogues/index.json'),
+				fetchData<MapIndexEntry[]>('maps/index.json')
 			]);
 			wtData = wt;
 			characters = chars;
@@ -77,6 +120,7 @@
 			skills = skls;
 			relationships = rels;
 			dialogueMap = new Map(dlgs.map((d) => [d.id, d]));
+			mapIndexMap = new Map(mps.map((m) => [m.mapId.toUpperCase(), m]));
 
 			if (typeof window !== 'undefined') {
 				const qChapter = new URLSearchParams(window.location.search).get('chapter');
@@ -193,6 +237,106 @@
 			.replace(/src="assets\/([^"]+)"/g, (_, p1) => `src="${assetUrl(`assets/${p1}`)}"`);
 	}
 
+	function enhanceProseCoords(htmlStr: string, ch: WalkthroughChapter): string {
+		const cleaned = rewriteAssetUrlsInHtml(htmlStr);
+		if (!ch.mapId) return cleaned;
+		const meta = mapIndexMap.get(ch.mapId.toUpperCase());
+		const maxX = meta?.tilesX ?? 64;
+		const maxY = meta?.tilesY ?? 64;
+		const unwrapped = cleaned.replace(
+			/<code>\s*(\(\s*\d{1,2}\s*,\s*\d{1,2}\s*\)(?:\s*(?:-|&gt;|→)+\s*\(\s*\d{1,2}\s*,\s*\d{1,2}\s*\))?)\s*<\/code>/gi,
+			'$1'
+		);
+		const coordRe =
+			/\(\s*(\d{1,2})\s*,\s*(\d{1,2})\s*\)(?:\s*(?:-|&gt;|→)+\s*\(\s*(\d{1,2})\s*,\s*(\d{1,2})\s*\))?/g;
+		return unwrapped
+			.split(/(<[^>]*>)/g)
+			.map((part, idx) => {
+				if (idx % 2 === 1) return part;
+				return part.replace(coordRe, (full, sx1, sy1, sx2, sy2) => {
+					const x1 = Number(sx1);
+					const y1 = Number(sy1);
+					if (x1 < 0 || y1 < 0 || x1 >= maxX || y1 >= maxY) return full;
+					if (sx2 !== undefined && sy2 !== undefined) {
+						const x2 = Number(sx2);
+						const y2 = Number(sy2);
+						if (x2 < 0 || y2 < 0 || x2 >= maxX || y2 >= maxY) return full;
+						return `<button type="button" class="wt-coord-btn" data-chapter-id="${ch.id}" data-map-id="${ch.mapId}" data-coord="${x1},${y1}" data-from="${x1},${y1}" data-to="${x2},${y2}">📍 (${x1},${y1}) → (${x2},${y2})</button>`;
+					}
+					return `<button type="button" class="wt-coord-btn" data-chapter-id="${ch.id}" data-map-id="${ch.mapId}" data-coord="${x1},${y1}">📍 (${x1},${y1})</button>`;
+				});
+			})
+			.join('');
+	}
+
+	function parseCoordBtn(btn: HTMLElement, ch: WalkthroughChapter): CoordHighlight | null {
+		const mapId = btn.dataset.mapId || ch.mapId;
+		if (!mapId) return null;
+		const rawFrom = btn.dataset.from || btn.dataset.coord || '';
+		const [fx, fy] = rawFrom.split(',').map(Number);
+		if (!Number.isFinite(fx) || !Number.isFinite(fy)) return null;
+		let to: CoordPoint | null = null;
+		if (btn.dataset.to) {
+			const [tx, ty] = btn.dataset.to.split(',').map(Number);
+			if (Number.isFinite(tx) && Number.isFinite(ty)) to = { x: tx, y: ty };
+		}
+		const label = to ? `(${fx},${fy}) → (${to.x},${to.y})` : `(${fx},${fy})`;
+		return {
+			chapterId: ch.id,
+			mapId,
+			title: loc(ch.title),
+			from: { x: fx, y: fy },
+			to,
+			label
+		};
+	}
+
+	function handleProseMouseOver(e: MouseEvent | FocusEvent, ch: WalkthroughChapter) {
+		const btn = (e.target as HTMLElement | null)?.closest('button.wt-coord-btn') as HTMLElement | null;
+		if (!btn) return;
+		const parsed = parseCoordBtn(btn, ch);
+		if (parsed) {
+			hoveredHighlight = parsed;
+		}
+	}
+
+	function handleProseMouseOut(e: MouseEvent | FocusEvent) {
+		const btn = (e.target as HTMLElement | null)?.closest('button.wt-coord-btn');
+		if (!btn) return;
+		const related = (e as MouseEvent).relatedTarget as HTMLElement | null;
+		if (related?.closest('button.wt-coord-btn') === btn) return;
+		hoveredHighlight = null;
+	}
+
+	function handleProseClick(e: MouseEvent, ch: WalkthroughChapter) {
+		const btn = (e.target as HTMLElement | null)?.closest('button.wt-coord-btn') as HTMLElement | null;
+		if (!btn) return;
+		e.preventDefault();
+		e.stopPropagation();
+		const parsed = parseCoordBtn(btn, ch);
+		if (!parsed) return;
+		if (
+			pinnedHighlight &&
+			pinnedHighlight.chapterId === parsed.chapterId &&
+			pinnedHighlight.label === parsed.label
+		) {
+			pinnedHighlight = null;
+		} else {
+			pinnedHighlight = parsed;
+		}
+	}
+
+	function clearCoordPin() {
+		pinnedHighlight = null;
+		hoveredHighlight = null;
+		activeMapOutOfView = false;
+	}
+
+	function scrollToHighlightMap(chapterId: string) {
+		const el = document.getElementById(`map-banner-${chapterId}`);
+		el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+	}
+
 	let endingsCardsHtml = $derived.by(() => {
 		if (!wtData?.endingsHtml) return '';
 		const firstDetails = wtData.endingsHtml.indexOf('<details');
@@ -267,12 +411,102 @@
 	<title>{t('nav.walkthrough')} — {t('app.title')}</title>
 </svelte:head>
 
+{#snippet coordOverlay(hl: CoordHighlight, meta: MapIndexEntry, markerSuffix: string)}
+	<svg
+		viewBox="0 0 {meta.tilesX} {meta.tilesY}"
+		preserveAspectRatio="none"
+		class="pointer-events-none absolute inset-0 size-full"
+	>
+		<defs>
+			<marker
+				id="wt-arrow-{markerSuffix}"
+				viewBox="0 0 10 10"
+				refX="7"
+				refY="5"
+				markerWidth="4.5"
+				markerHeight="4.5"
+				orient="auto-start-reverse"
+			>
+				<path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" stroke="#2b1e10" stroke-width="1" />
+			</marker>
+		</defs>
+		{#if hl.to}
+			<rect
+				x={hl.from.x}
+				y={hl.from.y}
+				width="1"
+				height="1"
+				fill="rgba(245, 158, 11, 0.35)"
+				stroke="#f59e0b"
+				stroke-width="2"
+				vector-effect="non-scaling-stroke"
+			/>
+			<line
+				x1={hl.from.x + 0.5}
+				y1={hl.from.y + 0.5}
+				x2={hl.to.x + 0.5}
+				y2={hl.to.y + 0.5}
+				stroke="#2b1e10"
+				stroke-width="5"
+				stroke-linecap="round"
+				vector-effect="non-scaling-stroke"
+			/>
+			<line
+				x1={hl.from.x + 0.5}
+				y1={hl.from.y + 0.5}
+				x2={hl.to.x + 0.5}
+				y2={hl.to.y + 0.5}
+				stroke="#f59e0b"
+				stroke-width="2.5"
+				stroke-linecap="round"
+				marker-end="url(#wt-arrow-{markerSuffix})"
+				vector-effect="non-scaling-stroke"
+			/>
+			<rect
+				x={hl.to.x}
+				y={hl.to.y}
+				width="1"
+				height="1"
+				fill="rgba(220, 38, 38, 0.4)"
+				stroke="#ef4444"
+				stroke-width="3"
+				vector-effect="non-scaling-stroke"
+			/>
+		{:else}
+			<rect
+				x={hl.from.x - 0.15}
+				y={hl.from.y - 0.15}
+				width="1.3"
+				height="1.3"
+				rx="0.2"
+				fill="none"
+				stroke="#fde047"
+				stroke-width="2.5"
+				vector-effect="non-scaling-stroke"
+			/>
+			<rect
+				x={hl.from.x}
+				y={hl.from.y}
+				width="1"
+				height="1"
+				fill="rgba(220, 38, 38, 0.38)"
+				stroke="#ef4444"
+				stroke-width="2.5"
+				vector-effect="non-scaling-stroke"
+			/>
+		{/if}
+	</svg>
+{/snippet}
+
 <svelte:window
+	onscroll={updateActiveMapVisibility}
+	onresize={updateActiveMapVisibility}
 	onkeydown={(e) => {
 		if (e.key === 'Escape') {
 			if (activeDialogue) activeDialogue = null;
 			else if (inspectedChar) inspectedChar = null;
 			else if (lightboxSrc) lightboxSrc = null;
+			else if (pinnedHighlight || hoveredHighlight) clearCoordPin();
 		}
 	}}
 />
@@ -667,38 +901,114 @@
 									</div>
 								{/if}
 
-								<div class="grid grid-cols-1 gap-5 {ch.mapId ? 'xl:grid-cols-12' : ''}">
+								<!-- Full-Width Stacked Map Banner + Interactive Coordinate Overlays + Full-Width Prose -->
+								<div class="space-y-4">
 									{#if ch.mapId}
-										<div class="xl:col-span-4">
-											<figure class="overflow-hidden rounded-xl border border-trs-border bg-[#dfd3ae]">
-												<button
-													type="button"
-													onclick={() => {
-														lightboxSrc = assetUrl(`maps/${ch.mapId}.webp`);
-														lightboxCaption = `${loc(ch.title)} (${ch.mapId})`;
-													}}
-													class="group relative block w-full cursor-zoom-in"
+										{@const chMapMeta = mapIndexMap.get(ch.mapId.toUpperCase()) ?? null}
+										{@const chHighlight =
+											activeHighlight && activeHighlight.chapterId === ch.id ? activeHighlight : null}
+										{@const pinTarget = chHighlight ? (chHighlight.to ?? chHighlight.from) : null}
+										<figure
+											id="map-banner-{ch.id}"
+											class="scroll-mt-24 overflow-hidden rounded-xl border border-trs-border bg-[#dfd3ae]"
+										>
+											<div
+												class="flex flex-wrap items-center justify-between gap-2 border-b border-trs-border bg-trs-surface-alt/95 px-3.5 py-2 text-xs"
+											>
+												<div class="flex flex-wrap items-center gap-2">
+													<span
+														class="rounded border border-trs-border bg-trs-surface px-2 py-0.5 font-mono text-[11px] font-bold text-trs-heading"
+													>
+														{ch.mapId}
+													</span>
+													{#if chMapMeta}
+														<span class="font-mono text-[11px] text-trs-muted">
+															{chMapMeta.tilesX}×{chMapMeta.tilesY}
+														</span>
+													{/if}
+													<span class="text-[11px] text-trs-muted">
+														{t('wt.clickCoordHint')}
+													</span>
+												</div>
+												<div class="flex flex-wrap items-center gap-1.5">
+													{#if chHighlight}
+														<span
+															class="inline-flex items-center gap-1 rounded-full border border-[#9e2a2b]/45 bg-[#fdf2f0] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#9e2a2b]"
+														>
+															<MapPin class="size-3" aria-hidden="true" />
+															<span>{chHighlight.label}</span>
+														</span>
+														{#if pinnedHighlight && pinnedHighlight.chapterId === ch.id}
+															<button
+																type="button"
+																onclick={clearCoordPin}
+																class="inline-flex items-center gap-1 rounded-md border border-trs-border bg-trs-surface px-2 py-0.5 text-[11px] font-semibold text-trs-ink transition hover:border-[#9e2a2b] hover:text-[#9e2a2b]"
+															>
+																<X class="size-3" aria-hidden="true" />
+																<span>{t('wt.clearPin')}</span>
+															</button>
+														{/if}
+													{/if}
+													<button
+														type="button"
+														onclick={() => {
+															lightboxSrc = assetUrl(`maps/${ch.mapId}.webp`);
+															lightboxCaption = `${loc(ch.title)} (${ch.mapId})`;
+														}}
+														class="inline-flex items-center gap-1 rounded-md border border-[#8f7a3e] bg-[#faf5e8] px-2.5 py-0.5 text-[11px] font-bold text-[#2b1e10] transition hover:bg-[#c89a3c]"
+													>
+														<span>{loc({ en: 'Zoom', ja: '拡大', vi: 'Phóng to' })}</span>
+													</button>
+												</div>
+											</div>
+
+											<div class="flex justify-center bg-[#dfd3ae] p-3">
+												<div
+													class="relative max-h-[420px] max-w-full overflow-hidden rounded-lg border border-[#8f7a3e]/80 shadow-sm"
+													style="aspect-ratio: {chMapMeta
+														? `${chMapMeta.pixelWidth} / ${chMapMeta.pixelHeight}`
+														: '4 / 3'}; height: {chMapMeta && chMapMeta.pixelHeight < 420
+														? `${chMapMeta.pixelHeight}px`
+														: 'min(420px, 58vw)'};"
 												>
 													<img
 														src={assetUrl(`maps/${ch.mapId}.webp`)}
 														alt="{ch.mapId} map"
 														loading="lazy"
-														class="pixelated w-full object-contain"
+														class="pixelated block size-full object-fill"
 													/>
-													<span
-														class="absolute right-2 bottom-2 rounded-md border border-[#8f7a3e] bg-[#faf5e8]/95 px-2 py-0.5 text-[10px] font-bold text-[#2b1e10] shadow-xs transition group-hover:bg-[#c89a3c]"
-													>
-														{loc({ en: 'Zoom', ja: '拡大', vi: 'Phóng to' })}
-													</span>
-												</button>
-											</figure>
-										</div>
+													{#if chHighlight && chMapMeta}
+														{@render coordOverlay(chHighlight, chMapMeta, ch.id)}
+														{#if pinTarget}
+															{@const leftPct = ((pinTarget.x + 0.5) / chMapMeta.tilesX) * 100}
+															{@const topPct = ((pinTarget.y + 0.5) / chMapMeta.tilesY) * 100}
+															<div
+																class="pointer-events-none absolute -translate-x-1/2 {topPct < 18
+																	? 'translate-y-3'
+																	: '-translate-y-7'} rounded border border-[#2b1e10] bg-[#fde047] px-1.5 py-0.5 font-mono text-[10px] font-bold whitespace-nowrap text-[#2b1e10] shadow-md"
+																style="left: {Math.min(90, Math.max(10, leftPct))}%; top: {topPct}%;"
+															>
+																{chHighlight.label}
+															</div>
+														{/if}
+													{/if}
+												</div>
+											</div>
+										</figure>
 									{/if}
 
-									<div class="{ch.mapId ? 'xl:col-span-8' : ''} min-w-0">
-										<div class="prose-trs overflow-x-auto">
-											{@html rewriteAssetUrlsInHtml(ch.prose ? loc(ch.prose) : ch.proseHtml)}
-										</div>
+									<!-- Full-Width Guide Content -->
+									<!-- svelte-ignore a11y_no_static_element_interactions -->
+									<!-- svelte-ignore a11y_click_events_have_key_events -->
+									<div
+										class="prose-trs min-w-0 overflow-x-auto"
+										onmouseover={(e) => handleProseMouseOver(e, ch)}
+										onmouseout={handleProseMouseOut}
+										onfocusin={(e) => handleProseMouseOver(e, ch)}
+										onfocusout={handleProseMouseOut}
+										onclick={(e) => handleProseClick(e, ch)}
+									>
+										{@html enhanceProseCoords(ch.prose ? loc(ch.prose) : ch.proseHtml, ch)}
 									</div>
 								</div>
 							</div>
@@ -835,3 +1145,90 @@
 		</div>
 	</div>
 {/if}
+
+<!-- Floating Corner Mini-Map Pin Card (shown when highlighted chapter map is scrolled out of view) -->
+{#if activeHighlight && activeMapOutOfView}
+	{@const miniMeta = mapIndexMap.get(activeHighlight.mapId.toUpperCase()) ?? null}
+	{@const focusPt = activeHighlight.to
+		? { x: (activeHighlight.from.x + activeHighlight.to.x) / 2, y: (activeHighlight.from.y + activeHighlight.to.y) / 2 }
+		: activeHighlight.from}
+	{@const originX = miniMeta ? ((focusPt.x + 0.5) / miniMeta.tilesX) * 100 : 50}
+	{@const originY = miniMeta ? ((focusPt.y + 0.5) / miniMeta.tilesY) * 100 : 50}
+	<aside
+		class="trs-scroll-frame fixed right-4 bottom-4 z-40 w-72 overflow-hidden shadow-2xl sm:w-80"
+		aria-label="{activeHighlight.mapId} mini-map"
+	>
+		<div class="flex items-center justify-between gap-2 border-b border-trs-border bg-trs-surface-alt px-3 py-2 text-xs">
+			<div class="flex min-w-0 items-center gap-1.5">
+				<span class="rounded border border-trs-border bg-trs-surface px-1.5 py-0.5 font-mono text-[10px] font-bold text-trs-heading">
+					{activeHighlight.mapId}
+				</span>
+				<span class="inline-flex items-center gap-1 truncate font-mono text-[11px] font-bold text-[#9e2a2b]">
+					<MapPin class="size-3 shrink-0" aria-hidden="true" />
+					<span>{activeHighlight.label}</span>
+				</span>
+			</div>
+			<div class="flex shrink-0 items-center gap-1">
+				<button
+					type="button"
+					onclick={() => activeHighlight && scrollToHighlightMap(activeHighlight.chapterId)}
+					class="inline-flex items-center gap-1 rounded border border-[#8f7a3e] bg-[#c89a3c] px-2 py-0.5 text-[10px] font-bold text-[#2b1e10] transition hover:bg-[#d5aa4e]"
+					title={t('wt.jumpToMap')}
+				>
+					<ArrowUp class="size-3" aria-hidden="true" />
+					<span>{t('wt.jumpToMap')}</span>
+				</button>
+				<button
+					type="button"
+					onclick={clearCoordPin}
+					class="rounded p-0.5 text-trs-muted transition hover:bg-trs-surface hover:text-trs-ink"
+					aria-label={t('wt.clearPin')}
+					title={t('wt.clearPin')}
+				>
+					<X class="size-3.5" />
+				</button>
+			</div>
+		</div>
+		<div class="relative aspect-4/3 w-full overflow-hidden bg-[#dfd3ae]">
+			<div
+				class="relative size-full"
+				style="transform: scale(2); transform-origin: {originX}% {originY}%;"
+			>
+				<img
+					src={assetUrl(`maps/${activeHighlight.mapId}.webp`)}
+					alt="{activeHighlight.mapId} mini-map"
+					class="pixelated block size-full object-fill"
+				/>
+				{#if miniMeta}
+					{@render coordOverlay(activeHighlight, miniMeta, 'mini')}
+				{/if}
+			</div>
+		</div>
+	</aside>
+{/if}
+
+<style>
+	:global(.prose-trs .wt-coord-btn) {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.2rem;
+		border-radius: 0.375rem;
+		border: 1px solid #b8a567;
+		background-color: #f6efd9;
+		padding: 0.05rem 0.4rem;
+		font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+		font-size: 0.75rem;
+		font-weight: 700;
+		line-height: 1.35;
+		color: #6e440c;
+		cursor: pointer;
+		transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+	}
+	:global(.prose-trs .wt-coord-btn:hover),
+	:global(.prose-trs .wt-coord-btn:focus-visible) {
+		border-color: #9e2a2b;
+		background-color: #fde68a;
+		color: #2b1e10;
+		outline: none;
+	}
+</style>

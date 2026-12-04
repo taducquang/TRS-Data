@@ -13,6 +13,7 @@
 		Swords,
 		X
 	} from 'lucide-svelte';
+	import ChibiUnitIcon from './ChibiUnitIcon.svelte';
 	import DialogueModal from './DialogueModal.svelte';
 	import PortraitBox from './PortraitBox.svelte';
 	import SkillBadge from './SkillBadge.svelte';
@@ -66,7 +67,12 @@
 	let activePortraitIdx = $state(0);
 	let selectedWeaponSlotIdx = $state(0);
 	let activeTab = $state<'lore' | 'promotion' | 'growths' | 'supports' | 'appearances' | 'dialogues'>('lore');
-	let activeDialogue = $state<{ fileId: string; recordId?: number | null; title?: { en?: string; ja?: string; vi?: string } } | null>(null);
+	let activeDialogue = $state<{
+		fileId: string;
+		recordId?: number | null;
+		title?: { en?: string; ja?: string; vi?: string };
+		singleSceneOnly?: boolean;
+	} | null>(null);
 
 	let isPlayableHero = $derived(character.role === 'playable' || character.isPlayable);
 
@@ -248,27 +254,37 @@
 		return relData.edges.filter((e) => e.supporterId === character.id);
 	});
 
-	let keyBonds = $derived.by(() => {
-		const map = new Map<number, { charId: number; bonus: number; relationType: string }>();
-		for (const e of incomingSupports) {
-			const rel = e.relationType ?? e.type ?? '';
-			const cur = map.get(e.supporterId);
-			if (!cur || e.bonus > cur.bonus) {
-				map.set(e.supporterId, { charId: e.supporterId, bonus: e.bonus, relationType: rel });
+	let promoSkills = $derived(isPlayableHero ? (character.promotionSkills ?? []) : []);
+
+	let promoSkillGroups = $derived.by(() => {
+		const map = new Map<
+			number,
+			{ classId: number; className: { en: string; ja: string; vi: string }; skills: typeof promoSkills }
+		>();
+		for (const ps of promoSkills) {
+			let group = map.get(ps.classId);
+			if (!group) {
+				group = { classId: ps.classId, className: ps.className, skills: [] };
+				map.set(ps.classId, group);
 			}
+			group.skills.push(ps);
 		}
-		for (const e of outgoingSupports) {
-			const rel = e.relationType ?? e.type ?? '';
-			const cur = map.get(e.targetId);
-			if (!cur || e.bonus > cur.bonus) {
-				map.set(e.targetId, { charId: e.targetId, bonus: e.bonus, relationType: rel });
-			}
-		}
-		return [...map.values()].sort((a, b) => b.bonus - a.bonus);
+		return [...map.values()];
 	});
 
-	function formatRelationLabel(rel: string): string {
+	function classMapSpriteFor(c: TrsClass | null | undefined): string | null {
+		if (!c) return null;
+		if (character.isFemale && c.altMapSpritePath) return c.altMapSpritePath;
+		return c.mapSpritePath ?? null;
+	}
+
+	let baseMapSpritePath = $derived(character.mapSpritePath ?? classMapSpriteFor(cls));
+
+	function formatRelationLabel(rel: string | undefined): string {
 		if (!rel) return '';
+		const key = `rel.type.${rel.toLowerCase()}`;
+		const translated = t(key);
+		if (translated !== key) return translated;
 		return rel.charAt(0).toUpperCase() + rel.slice(1);
 	}
 
@@ -370,7 +386,7 @@
 					</div>
 				</div>
 
-				<!-- Full Healthy Green PS1 HP Bar + Separate Max Cap Badge -->
+				<!-- Full Healthy Green PS1 HP Bar -->
 				<div class="space-y-1">
 					<div class="flex items-center gap-2">
 						<span class="font-display text-xs font-bold tracking-wider text-trs-heading">
@@ -381,11 +397,6 @@
 						</div>
 						<span class="font-mono text-sm font-bold text-[#2b1e10]">
 							{bs ? bs.hp : '—'}
-						</span>
-						<span
-							class="rounded border border-[#b8a567] bg-[#eee4c4] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-trs-muted"
-						>
-							{t('status.maxCap')} {hpMax}
 						</span>
 					</div>
 				</div>
@@ -562,7 +573,7 @@
 
 				<div class="trs-ornament-divider" aria-hidden="true">❖ ✦ ❖</div>
 
-				<!-- Type, Weapons, Innate Skills & Level-Up Learnable Skills -->
+				<!-- Type, Class Chibi, Weapons, Skills & Starting Gear -->
 				<div class="space-y-2.5 text-xs">
 					<div class="flex flex-wrap items-center gap-2">
 						<span class="font-display w-24 shrink-0 font-bold text-trs-heading">{t('status.type')}</span>
@@ -580,6 +591,20 @@
 						{:else}
 							<span class="text-trs-muted">—</span>
 						{/if}
+					</div>
+
+					<div class="flex flex-wrap items-center gap-2">
+						<span class="font-display w-24 shrink-0 font-bold text-trs-heading">{t('status.classUnit')}</span>
+						<div class="flex min-w-0 items-center gap-2">
+							<ChibiUnitIcon
+								path={baseMapSpritePath}
+								alt={cls ? loc(cls.name) : loc(character.name)}
+								size={36}
+							/>
+							<span class="font-display text-xs font-bold text-[#6e440c]">
+								{cls ? loc(cls.name) : '—'}
+							</span>
+						</div>
 					</div>
 
 					<div class="flex flex-wrap items-center gap-2">
@@ -637,11 +662,29 @@
 							</div>
 						</div>
 					{/if}
-				</div>
-			</div>
 
-			<!-- Right Column: Starting Gear + Ornamental Divider + Purposeful Detail Tabs -->
-			<div class="trs-scroll-inset flex flex-col gap-3 p-3.5 lg:col-span-6">
+					{#if promoSkills.length > 0}
+						<div class="flex flex-wrap items-start gap-2">
+							<span class="font-display w-24 shrink-0 pt-0.5 font-bold text-trs-heading">
+								{t('status.promotionSkills')}
+							</span>
+							<div class="flex flex-1 flex-wrap gap-1.5">
+								{#each promoSkills as ps (ps.classId + '-' + ps.skillId + '-' + (ps.level ?? 'innate'))}
+									<SkillBadge
+										skill={skillMap.get(ps.skillId) ?? null}
+										skillId={ps.skillId}
+										learnLevel={ps.level}
+										requiredClass={clsMap.get(ps.classId) ?? null}
+										requiredClassId={ps.classId}
+									/>
+								{/each}
+							</div>
+						</div>
+					{/if}
+				</div>
+
+				<div class="trs-ornament-divider" aria-hidden="true">❖ ✦ ❖</div>
+
 				<div>
 					<div class="font-display mb-1.5 text-xs font-bold tracking-wide text-trs-heading uppercase">
 						{t('status.inventory')}
@@ -690,9 +733,10 @@
 						<p class="py-1 text-xs text-trs-muted">{t('status.noItems')}</p>
 					{/if}
 				</div>
+			</div>
 
-				<div class="trs-ornament-divider" aria-hidden="true">❖ ✦ ❖</div>
-
+			<!-- Right Column: Purposeful Detail Tabs -->
+			<div class="trs-scroll-inset flex flex-col gap-3 p-3.5 lg:col-span-6">
 				<!-- Purposeful Detail Sub-tabs -->
 				<div class="flex flex-wrap gap-1 border-b border-[#b8a567] pb-1.5">
 					<button
@@ -803,70 +847,35 @@
 									<p class="text-xs leading-relaxed text-[#2b1e10]">
 										{loc(lore.storyArc)}
 									</p>
-									{#if character.joinInfo && (character.joinInfo.chapterId || character.joinInfo.mapId)}
-										<div class="mt-2 flex flex-wrap items-center gap-1.5">
-											{#if character.joinInfo.chapterId}
-												<a
-													href="{base}/walkthrough/?chapter={encodeURIComponent(character.joinInfo.chapterId)}"
-													class="inline-flex items-center gap-1 rounded border border-[#8f7a3e] bg-[#eee4c4] px-2 py-0.5 text-[11px] font-bold text-[#6e440c] transition hover:border-[#2c2010] hover:bg-[#c89a3c] hover:text-[#2b1e10]"
-												>
-													<BookOpen class="size-3" />
-													<span>{t('nav.walkthrough')}</span>
-												</a>
-											{/if}
-											{#if character.joinInfo.mapId}
-												<a
-													href="{base}/maps/?id={encodeURIComponent(character.joinInfo.mapId)}"
-													class="inline-flex items-center gap-1 rounded border border-[#8f7a3e] bg-[#eee4c4] px-2 py-0.5 text-[11px] font-bold text-[#6e440c] transition hover:border-[#2c2010] hover:bg-[#c89a3c] hover:text-[#2b1e10]"
-												>
-													<MapPin class="size-3" />
-													<span>{character.joinInfo.mapId}</span>
-												</a>
-											{/if}
-										</div>
-									{/if}
 								</div>
 							{/if}
 
-							<!-- Key Bonds Strip -->
-							{#if keyBonds.length > 0}
-								<div class="rounded-md border border-[#d5c59b] bg-[#faf4e2] p-2.5">
-									<div class="mb-1.5 flex items-center justify-between gap-2">
-										<span class="flex items-center gap-1.5 font-display text-[11px] font-bold tracking-wide text-trs-heading uppercase">
-											<HeartHandshake class="size-3.5 text-[#6e440c]" aria-hidden="true" />
-											<span>{t('status.loreKeyBonds')}</span>
-										</span>
-										<button
-											type="button"
-											onclick={() => (activeTab = 'supports')}
-											class="text-[11px] font-semibold text-[#26497a] hover:underline"
-										>
-											{t('status.tab.supports')} ({incomingSupports.length + outgoingSupports.length})
-										</button>
+							<!-- Join Chapter Card -->
+							{#if character.joinInfo}
+								<div class="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#b8a567] bg-[#f6efd9] px-3 py-2">
+									<div class="min-w-0 flex-1">
+										<span class="font-bold text-trs-heading">{t('status.joinChapter')}:</span>
+										<span class="ml-1 text-[#2b1e10]">{loc(character.joinInfo.text)}</span>
 									</div>
-									<div class="flex flex-wrap gap-1.5">
-										{#each keyBonds as bond (bond.charId)}
-											{@const peer = charMap.get(bond.charId)}
-											<button
-												type="button"
-												onclick={() => {
-													if (onSelectCharacter) {
-														onSelectCharacter(bond.charId);
-													} else {
-														activeTab = 'supports';
-													}
-												}}
-												class="inline-flex items-center gap-1.5 rounded border border-[#b8a567] bg-[#f6efd9] px-2 py-0.5 text-[11px] font-semibold text-[#2b1e10] transition hover:border-[#6e440c] hover:bg-[#eee4c4]"
+									<div class="flex shrink-0 items-center gap-1.5">
+										{#if character.joinInfo.chapterId}
+											<a
+												href="{base}/walkthrough/?chapter={encodeURIComponent(character.joinInfo.chapterId)}"
+												class="inline-flex items-center gap-1 rounded border border-[#8f7a3e] bg-[#eee4c4] px-2 py-0.5 text-[11px] font-bold text-[#6e440c] transition hover:border-[#2c2010] hover:bg-[#c89a3c] hover:text-[#2b1e10]"
 											>
-												<span>{peer ? loc(peer.name) : `#${bond.charId}`}</span>
-												{#if bond.relationType}
-													<span class="rounded bg-[#eee4c4] px-1 py-0 text-[10px] font-bold text-[#6e440c]">
-														{formatRelationLabel(bond.relationType)}
-													</span>
-												{/if}
-												<span class="font-mono text-[10px] font-bold text-[#1d754e]">+{bond.bonus}%</span>
-											</button>
-										{/each}
+												<BookOpen class="size-3" />
+												<span>{t('nav.walkthrough')}</span>
+											</a>
+										{/if}
+										{#if character.joinInfo.mapId}
+											<a
+												href="{base}/maps/?id={encodeURIComponent(character.joinInfo.mapId)}"
+												class="inline-flex items-center gap-1 rounded border border-[#8f7a3e] bg-[#eee4c4] px-2 py-0.5 text-[11px] font-bold text-[#6e440c] transition hover:border-[#2c2010] hover:bg-[#c89a3c] hover:text-[#2b1e10]"
+											>
+												<MapPin class="size-3" />
+												<span>{character.joinInfo.mapId}</span>
+											</a>
+										{/if}
 									</div>
 								</div>
 							{/if}
@@ -905,7 +914,8 @@
 														(activeDialogue = {
 															fileId: q.fileId,
 															recordId: q.sceneId,
-															title: q.context
+															title: q.context,
+															singleSceneOnly: true
 														})}
 													class="inline-flex items-center gap-1 rounded border border-[#b8a567] bg-[#eee4c4] px-2 py-0.5 text-[10px] font-bold text-[#6e440c] transition hover:border-[#2c2010] hover:bg-[#c89a3c] hover:text-[#2b1e10]"
 												>
@@ -925,17 +935,11 @@
 								<div class="flex flex-col items-stretch">
 									<!-- Step 0: Base Class Card -->
 									<div class="flex items-center gap-3 rounded-md border border-[#b8a567] bg-[#faf4e2] p-2.5 shadow-2xs">
-										<div class="flex size-12 shrink-0 items-center justify-center rounded border border-[#b8a567] bg-[#efe4c2]">
-											{#if cls?.classPortraitPath}
-												<img
-													src={assetUrl(cls.classPortraitPath)}
-													alt={loc(cls.name)}
-													class="pixelated size-11 object-contain"
-												/>
-											{:else}
-												<Shield class="size-5 text-[#6e440c]" aria-hidden="true" />
-											{/if}
-										</div>
+										<ChibiUnitIcon
+											path={baseMapSpritePath}
+											alt={cls ? loc(cls.name) : loc(character.name)}
+											size={48}
+										/>
 										<div class="min-w-0 flex-1">
 											<div class="flex flex-wrap items-center justify-between gap-2">
 												<span class="font-display text-sm font-bold text-[#2b1e10]">
@@ -1004,17 +1008,12 @@
 
 											<!-- Promoted Class Card -->
 											<div class="flex items-center gap-3 rounded-md border border-[#c89a3c] bg-[#fdf8e7] p-2.5 shadow-2xs">
-												<div class="flex size-12 shrink-0 items-center justify-center rounded border border-[#c89a3c] bg-[#efe4c2]">
-													{#if targetCls?.classPortraitPath}
-														<img
-															src={assetUrl(targetCls.classPortraitPath)}
-															alt={loc(step.targetClassName)}
-															class="pixelated size-11 object-contain"
-														/>
-													{:else}
-														<Shield class="size-5 text-[#6e440c]" aria-hidden="true" />
-													{/if}
-												</div>
+												<ChibiUnitIcon
+													path={classMapSpriteFor(targetCls)}
+													alt={loc(step.targetClassName)}
+													size={48}
+													class="border-[#c89a3c]"
+												/>
 												<div class="min-w-0 flex-1">
 													<div class="font-display text-sm font-bold text-[#6e440c]">
 														{loc(step.targetClassName)}
@@ -1049,7 +1048,7 @@
 							</div>
 
 							<!-- Super Proof Eligibility Card -->
-							{#if character.promotion?.superProofEligible}
+							{#if character.promotion && character.promotion.status !== 'none' && character.promotion.superProofEligible}
 								<div class="flex items-center gap-2.5 rounded-md border border-[#c89a3c] bg-[#fdf8e7] px-3 py-2">
 									{#if superProofItem?.artworkPath}
 										<img
@@ -1067,36 +1066,6 @@
 									{/if}
 									<div class="text-xs font-bold text-[#6e440c]">
 										{t('status.superProof')} (#201)
-									</div>
-								</div>
-							{/if}
-
-							<!-- Join Chapter Card -->
-							{#if character.joinInfo}
-								<div class="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#b8a567] bg-[#f6efd9] px-3 py-2">
-									<div class="min-w-0 flex-1">
-										<span class="font-bold text-trs-heading">{t('status.joinChapter')}:</span>
-										<span class="ml-1 text-[#2b1e10]">{loc(character.joinInfo.text)}</span>
-									</div>
-									<div class="flex shrink-0 items-center gap-1.5">
-										{#if character.joinInfo.chapterId}
-											<a
-												href="{base}/walkthrough/?chapter={encodeURIComponent(character.joinInfo.chapterId)}"
-												class="inline-flex items-center gap-1 rounded border border-[#8f7a3e] bg-[#eee4c4] px-2 py-0.5 text-[11px] font-bold text-[#6e440c] transition hover:border-[#2c2010] hover:bg-[#c89a3c] hover:text-[#2b1e10]"
-											>
-												<BookOpen class="size-3" />
-												<span>{t('nav.walkthrough')}</span>
-											</a>
-										{/if}
-										{#if character.joinInfo.mapId}
-											<a
-												href="{base}/maps/?id={encodeURIComponent(character.joinInfo.mapId)}"
-												class="inline-flex items-center gap-1 rounded border border-[#8f7a3e] bg-[#eee4c4] px-2 py-0.5 text-[11px] font-bold text-[#6e440c] transition hover:border-[#2c2010] hover:bg-[#c89a3c] hover:text-[#2b1e10]"
-											>
-												<MapPin class="size-3" />
-												<span>{character.joinInfo.mapId}</span>
-											</a>
-										{/if}
 									</div>
 								</div>
 							{/if}
@@ -1167,6 +1136,17 @@
 								<p class="py-2 text-trs-muted">No growth rate table for this unit.</p>
 							{/if}
 
+							{#if mergedSkillIds.length > 0}
+								<div class="border-t border-[#d5c59b] pt-2">
+									<div class="mb-1.5 font-bold text-trs-heading">{t('status.innateSkills')}</div>
+									<div class="flex flex-wrap gap-1.5">
+										{#each mergedSkillIds as sid (sid)}
+											<SkillBadge skill={skillMap.get(sid) ?? null} skillId={sid} />
+										{/each}
+									</div>
+								</div>
+							{/if}
+
 							{#if sortedConditionalSkills.length > 0}
 								<div class="border-t border-[#d5c59b] pt-2">
 									<div class="mb-1.5 font-bold text-trs-heading">{t('status.learnableSkills')}</div>
@@ -1181,6 +1161,38 @@
 											/>
 										{/each}
 									</div>
+								</div>
+							{/if}
+
+							{#if promoSkillGroups.length > 0}
+								<div class="border-t border-[#d5c59b] pt-2 space-y-2">
+									<div class="font-bold text-trs-heading">{t('status.promotionSkills')}</div>
+									{#each promoSkillGroups as group (group.classId)}
+										{@const targetCls = clsMap.get(group.classId) ?? null}
+										<div class="rounded border border-[#d5c59b] bg-[#faf4e2] p-2">
+											<div class="mb-1.5 flex items-center gap-2">
+												<ChibiUnitIcon
+													path={classMapSpriteFor(targetCls)}
+													alt={loc(group.className)}
+													size={24}
+												/>
+												<span class="font-display text-xs font-bold text-[#6e440c]">
+													{loc(group.className)}
+												</span>
+											</div>
+											<div class="flex flex-wrap gap-1.5">
+												{#each group.skills as ps (ps.classId + '-' + ps.skillId + '-' + (ps.level ?? 'innate'))}
+													<SkillBadge
+														skill={skillMap.get(ps.skillId) ?? null}
+														skillId={ps.skillId}
+														learnLevel={ps.level}
+														requiredClass={targetCls}
+														requiredClassId={ps.classId}
+													/>
+												{/each}
+											</div>
+										</div>
+									{/each}
 								</div>
 							{/if}
 						</div>
@@ -1207,15 +1219,19 @@
 										<div class="mb-1 font-bold text-[#1d754e]">{t('rel.incoming')}</div>
 										{#each incomingSupports as edge}
 											{@const peer = charMap.get(edge.supporterId)}
+											{@const relLabel = formatRelationLabel(edge.relationType ?? edge.type)}
 											<button
 												type="button"
 												onclick={() => onSelectCharacter?.(edge.supporterId)}
-												class="mb-1 flex w-full items-center justify-between rounded border border-[#b8a567] bg-[#f6efd9] px-2 py-1 text-left hover:border-[#6e440c]"
+												class="mb-1 flex w-full items-center justify-between gap-2 rounded border border-[#b8a567] bg-[#f6efd9] px-2 py-1 text-left hover:border-[#6e440c]"
 											>
 												<span class="truncate font-semibold text-[#2b1e10]">
 													{peer ? loc(peer.name) : `#${edge.supporterId}`}
+													{#if relLabel}
+														<span class="ml-1 font-normal text-[#6e440c]">({relLabel})</span>
+													{/if}
 												</span>
-												<span class="font-mono font-bold text-[#1d754e]">+{edge.bonus}%</span>
+												<span class="shrink-0 font-mono font-bold text-[#1d754e]">+{edge.bonus}%</span>
 											</button>
 										{:else}
 											<span class="text-trs-muted">—</span>
@@ -1225,15 +1241,19 @@
 										<div class="mb-1 font-bold text-[#26497a]">{t('rel.outgoing')}</div>
 										{#each outgoingSupports as edge}
 											{@const peer = charMap.get(edge.targetId)}
+											{@const relLabel = formatRelationLabel(edge.relationType ?? edge.type)}
 											<button
 												type="button"
 												onclick={() => onSelectCharacter?.(edge.targetId)}
-												class="mb-1 flex w-full items-center justify-between rounded border border-[#b8a567] bg-[#f6efd9] px-2 py-1 text-left hover:border-[#6e440c]"
+												class="mb-1 flex w-full items-center justify-between gap-2 rounded border border-[#b8a567] bg-[#f6efd9] px-2 py-1 text-left hover:border-[#6e440c]"
 											>
 												<span class="truncate font-semibold text-[#2b1e10]">
 													{peer ? loc(peer.name) : `#${edge.targetId}`}
+													{#if relLabel}
+														<span class="ml-1 font-normal text-[#6e440c]">({relLabel})</span>
+													{/if}
 												</span>
-												<span class="font-mono font-bold text-[#26497a]">+{edge.bonus}%</span>
+												<span class="shrink-0 font-mono font-bold text-[#26497a]">+{edge.bonus}%</span>
 											</button>
 										{:else}
 											<span class="text-trs-muted">—</span>
@@ -1282,7 +1302,8 @@
 											(activeDialogue = {
 												fileId: dref.fileId,
 												recordId: dref.recordId,
-												title: dref.title
+												title: dref.title,
+												singleSceneOnly: true
 											})}
 										class="flex w-full items-start justify-between gap-2 rounded border border-[#d5c59b] bg-[#f6efd9] px-2.5 py-1.5 text-left transition hover:border-[#c89a3c] hover:bg-[#faf4e2]"
 									>
@@ -1322,6 +1343,7 @@
 		fileId={activeDialogue.fileId}
 		highlightRecordId={activeDialogue.recordId}
 		title={activeDialogue.title}
+		singleSceneOnly={activeDialogue.singleSceneOnly ?? true}
 		onClose={() => (activeDialogue = null)}
 	/>
 {/if}

@@ -1,27 +1,28 @@
 [
   {
     "mapId": "BM00",
+    "chapterOrder": 0,
     "tilesX": 15,
     "tilesY": 24,
     "pixelWidth": 360,
     "pixelHeight": 480,
     "spotCount": 5,
     "turnEventCount": 0,
-    "rosterCount": 18,
+    "rosterCount": 2,
     "udataFiles": [
-      "UDATA00.DAT",
-      "UDATA53.DAT"
+      "UDATA00.DAT"
     ]
   },
   {
     "mapId": "BM01",
+    "chapterOrder": 1,
     "tilesX": 26,
     "tilesY": 24,
     "pixelWidth": 624,
     "pixelHeight": 480,
     "spotCount": 10,
     "turnEventCount": 7,
-    "rosterCount": 11,
+    "rosterCount": 13,
     "udataFiles": [
       "UDATA01.DAT",
       "UDATAE01.DAT"
@@ -29,19 +30,21 @@
   },
   {
     "mapId": "BM02",
+    "chapterOrder": 2,
     "tilesX": 26,
     "tilesY": 24,
     "pixelWidth": 624,
     "pixelHeight": 480,
     "spotCount": 5,
     "turnEventCount": 2,
-    "rosterCount": 12,
+    "rosterCount": 13,
     "udataFiles": [
       "UDATA02.DAT"
     ]
   },
   {
     "mapId": "BM03",
+    "chapterOrder": 3,
     "tilesX": 26,
     "tilesY": 24,
     "pixelWidth": 624,
@@ -55,13 +58,14 @@
   },
   {
     "mapId": "BM04",
+    "chapterOrder": 4,
     "tilesX": 26,
     "tilesY": 24,
     "pixelWidth": 624,
     "pixelHeight": 480,
     "spotCount": 3,
     "turnEventCount": 7,
-    "rosterCount": 15,
+    "rosterCount": 16,
     "udataFiles": [
       "UDATA04.DAT",
       "UDATA19.DAT",
@@ -70,27 +74,28 @@
   },
   {
     "mapId": "BM05",
+    "chapterOrder": 5,
     "tilesX": 17,
     "tilesY": 24,
     "pixelWidth": 408,
     "pixelHeight": 480,
     "spotCount": 0,
     "turnEventCount": 3,
-    "rosterCount": 17,
+    "rosterCount": 10,
     "udataFiles": [
-      "UDATA05.DAT",
-      "UDATA39.DAT"
+      "UDATA05.DAT"
     ]
   },
   {
     "mapId": "BM06",
+    "chapterOrder": 6,
     "tilesX": 26,
     "tilesY": 24,
     "pixelWidth": 624,
     "pixelHeight": 480,
     "spotCount": 0,
     "turnEventCount": 4,
-    "rosterCount": 30,
+    "rosterCount": 32,
     "udataFiles": [
       "UDATA06.DAT",
       "UDATAE37.DAT"
@@ -98,6 +103,7 @@
   },
   {
     "mapId": "BM07",
+    "chapterOrder": 7,
     "tilesX": 26,
     "tilesY": 24,
     "pixelWidth": 624,
@@ -112,63 +118,198 @@
   },
   {
     "mapId": "BM08",
+    "chapterOrder": 8,
     "tilesX": 26,
     "tilesY": 24,
     "pixelWidth": 624,
     "pixelHeight": 480,
     "spotCount": 7,
     "turnEventCount": 8,
-    "rosterCount": 70,
+    "rosterCount": 52,
     "udataFiles": [
       "UDATA08.DAT",
-      "UDATA28.DAT",
-      "UDATAE20.DAT",
-      "UDATAE19.DAT",
-      "UDATAE18.DAT",
-      "UDATAS02.DAT",
-      "UDATAE17.DAT",
-      "UDATAS01.DAT"
+      "UDATA28.DAT"
     ]
   },
   {
-    "mapId": "BM09",
-    "tilesX": 20,
+    "mapId": "BM90",
+    "chapterOrder": 9,
+    "tilesX": 26,
     "tilesY": 24,
-    "pixelWidth": 480,
+    "pixelWidth": 624,
     "pixelHeight": 480,
-    "spotCount": 12,
-    "turnEventCount": 1,
-    "rosterCount": 0,
-    "udataFiles": []
+    "spotCount": 3,
+    "turnEventCount": 6,
+    "rosterCount": 21,
+    "udataFiles": [
+      "UDATA09.DAT",
+      "UDATAE27.DAT"
+    ]
   },
   {
     "mapId": "BM10",
+    "chapterOrder": 10,
     "tilesX": 26,
     "tilesY": 24,
     "pixelWidth": 624,
     "pixelHeight": 480,
     "spotCount": 5,
     "turnEventCount": 8,
-    "rosterCount": 31,
+    "rosterCount": 33,
     "udataFiles": [
       "UDATA10.DAT",
       "UDATA17.DAT",
+      "UDATAE41.DAT"
+    ]
+  },
+  {
+    "mapId": "BM61",
+    "chapterOrder": 11,
+    "tilesX": 26,
+    "tilesY": 12,
+    "pixelWidth": 624,
+    "pixelHeight": 240,
+    "spotCount": 4,
+    "turnEventCount": 2,
+    "rosterCount": 15,
+    "udataFiles": [
+      "UDATA23.DAT"
+    ]
+  },
+  {
+    "mapId": "BM65",
+    "chapterOrder": 12,
+    "tilesX": 14,
+    "tilesY": 20,
+    "pixelWidth": 336,
+    "pixelHeight": 400,
+    "spotCount": 3,
+    "turnEventCount": 3,
+    "rosterCount": 17,
+    "udataFiles": [
+      "UDATA24.DAT",
       "UDATAE97.DAT"
     ]
   },
   {
-    "mapId": "BM101",
-    "tilesX": 14,
-    "tilesY": 13,
-    "pixelWidth": 336,
-    "pixelHeight": 260,
-    "spotCount": 1,
-    "turnEventCount": 0,
-    "rosterCount": 0,
-    "udataFiles": []
+    "mapId": "BM106",
+    "chapterOrder": 13,
+    "tilesX": 26,
+    "tilesY": 16,
+    "pixelWidth": 624,
+    "pixelHeight": 320,
+    "spotCount": 0,
+    "turnEventCount": 4,
+    "rosterCount": 30,
+    "udataFiles": [
+      "UDATA53.DAT",
+      "UDATA25.DAT"
+    ]
+  },
+  {
+    "mapId": "BM55",
+    "chapterOrder": 14,
+    "tilesX": 18,
+    "tilesY": 24,
+    "pixelWidth": 432,
+    "pixelHeight": 480,
+    "spotCount": 16,
+    "turnEventCount": 2,
+    "rosterCount": 24,
+    "udataFiles": [
+      "UDATA83.DAT"
+    ]
+  },
+  {
+    "mapId": "BM104",
+    "chapterOrder": 15,
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 15,
+    "turnEventCount": 2,
+    "rosterCount": 9,
+    "udataFiles": [
+      "UDATA40.DAT"
+    ]
+  },
+  {
+    "mapId": "BM69",
+    "chapterOrder": 16,
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 5,
+    "turnEventCount": 2,
+    "rosterCount": 16,
+    "udataFiles": [
+      "UDATA36.DAT"
+    ]
+  },
+  {
+    "mapId": "BM11",
+    "chapterOrder": 17,
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 6,
+    "turnEventCount": 6,
+    "rosterCount": 23,
+    "udataFiles": [
+      "UDATA11.DAT",
+      "UDATAE12.DAT",
+      "UDATAE39.DAT"
+    ]
+  },
+  {
+    "mapId": "BM12",
+    "chapterOrder": 18,
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 6,
+    "turnEventCount": 4,
+    "rosterCount": 20,
+    "udataFiles": [
+      "UDATA12.DAT",
+      "UDATAE40.DAT"
+    ]
+  },
+  {
+    "mapId": "BM92",
+    "chapterOrder": 19,
+    "tilesX": 15,
+    "tilesY": 24,
+    "pixelWidth": 360,
+    "pixelHeight": 480,
+    "spotCount": 6,
+    "turnEventCount": 3,
+    "rosterCount": 27,
+    "udataFiles": [
+      "UDATA20.DAT"
+    ]
+  },
+  {
+    "mapId": "BM25",
+    "chapterOrder": 20,
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 2,
+    "turnEventCount": 2,
+    "rosterCount": 14,
+    "udataFiles": [
+      "UDATA56.DAT"
+    ]
   },
   {
     "mapId": "BM102",
+    "chapterOrder": 21,
     "tilesX": 26,
     "tilesY": 21,
     "pixelWidth": 624,
@@ -183,323 +324,37 @@
     ]
   },
   {
-    "mapId": "BM103",
-    "tilesX": 21,
-    "tilesY": 20,
-    "pixelWidth": 504,
-    "pixelHeight": 400,
-    "spotCount": 0,
-    "turnEventCount": 3,
-    "rosterCount": 46,
+    "mapId": "BM108",
+    "chapterOrder": 22,
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 14,
+    "turnEventCount": 2,
+    "rosterCount": 21,
     "udataFiles": [
-      "UDATA15.DAT",
-      "UDATA16.DAT",
       "UDATA59.DAT"
     ]
   },
   {
-    "mapId": "BM104",
-    "tilesX": 26,
-    "tilesY": 24,
-    "pixelWidth": 624,
-    "pixelHeight": 480,
-    "spotCount": 15,
-    "turnEventCount": 2,
-    "rosterCount": 7,
-    "udataFiles": [
-      "UDATA40.DAT"
-    ]
-  },
-  {
-    "mapId": "BM105",
-    "tilesX": 25,
-    "tilesY": 24,
-    "pixelWidth": 600,
-    "pixelHeight": 480,
-    "spotCount": 9,
-    "turnEventCount": 2,
-    "rosterCount": 48,
-    "udataFiles": [
-      "UDATA63.DAT",
-      "UDATA67.DAT",
-      "UDATAE04.DAT"
-    ]
-  },
-  {
-    "mapId": "BM106",
-    "tilesX": 26,
-    "tilesY": 16,
-    "pixelWidth": 624,
-    "pixelHeight": 320,
-    "spotCount": 0,
-    "turnEventCount": 4,
-    "rosterCount": 14,
-    "udataFiles": [
-      "UDATA25.DAT"
-    ]
-  },
-  {
-    "mapId": "BM107",
-    "tilesX": 26,
-    "tilesY": 24,
-    "pixelWidth": 624,
-    "pixelHeight": 480,
-    "spotCount": 0,
-    "turnEventCount": 3,
-    "rosterCount": 16,
-    "udataFiles": [
-      "UDATA64.DAT"
-    ]
-  },
-  {
-    "mapId": "BM108",
-    "tilesX": 26,
-    "tilesY": 24,
-    "pixelWidth": 624,
-    "pixelHeight": 480,
-    "spotCount": 14,
-    "turnEventCount": 2,
-    "rosterCount": 0,
-    "udataFiles": []
-  },
-  {
-    "mapId": "BM109",
+    "mapId": "BM103",
+    "chapterOrder": 23,
     "tilesX": 21,
     "tilesY": 20,
     "pixelWidth": 504,
     "pixelHeight": 400,
-    "spotCount": 3,
-    "turnEventCount": 0,
-    "rosterCount": 16,
-    "udataFiles": [
-      "UDATA68.DAT"
-    ]
-  },
-  {
-    "mapId": "BM11",
-    "tilesX": 26,
-    "tilesY": 24,
-    "pixelWidth": 624,
-    "pixelHeight": 480,
-    "spotCount": 6,
-    "turnEventCount": 6,
-    "rosterCount": 38,
-    "udataFiles": [
-      "UDATA11.DAT",
-      "UDATAE12.DAT",
-      "UDATAE39.DAT",
-      "UDATAS01.DAT"
-    ]
-  },
-  {
-    "mapId": "BM110",
-    "tilesX": 20,
-    "tilesY": 19,
-    "pixelWidth": 480,
-    "pixelHeight": 380,
-    "spotCount": 5,
-    "turnEventCount": 2,
-    "rosterCount": 16,
-    "udataFiles": [
-      "UDATA58.DAT"
-    ]
-  },
-  {
-    "mapId": "BM111",
-    "tilesX": 20,
-    "tilesY": 19,
-    "pixelWidth": 480,
-    "pixelHeight": 380,
-    "spotCount": 5,
-    "turnEventCount": 2,
-    "rosterCount": 16,
-    "udataFiles": [
-      "UDATA57.DAT"
-    ]
-  },
-  {
-    "mapId": "BM112",
-    "tilesX": 26,
-    "tilesY": 16,
-    "pixelWidth": 624,
-    "pixelHeight": 320,
-    "spotCount": 4,
-    "turnEventCount": 2,
-    "rosterCount": 0,
-    "udataFiles": []
-  },
-  {
-    "mapId": "BM113",
-    "tilesX": 20,
-    "tilesY": 24,
-    "pixelWidth": 480,
-    "pixelHeight": 480,
-    "spotCount": 4,
-    "turnEventCount": 1,
-    "rosterCount": 0,
-    "udataFiles": []
-  },
-  {
-    "mapId": "BM114",
-    "tilesX": 14,
-    "tilesY": 12,
-    "pixelWidth": 336,
-    "pixelHeight": 240,
     "spotCount": 0,
-    "turnEventCount": 0,
-    "rosterCount": 0,
-    "udataFiles": []
-  },
-  {
-    "mapId": "BM115",
-    "tilesX": 14,
-    "tilesY": 12,
-    "pixelWidth": 336,
-    "pixelHeight": 240,
-    "spotCount": 0,
-    "turnEventCount": 0,
-    "rosterCount": 0,
-    "udataFiles": []
-  },
-  {
-    "mapId": "BM116",
-    "tilesX": 14,
-    "tilesY": 12,
-    "pixelWidth": 336,
-    "pixelHeight": 240,
-    "spotCount": 0,
-    "turnEventCount": 0,
-    "rosterCount": 0,
-    "udataFiles": []
-  },
-  {
-    "mapId": "BM117",
-    "tilesX": 14,
-    "tilesY": 12,
-    "pixelWidth": 336,
-    "pixelHeight": 240,
-    "spotCount": 0,
-    "turnEventCount": 0,
-    "rosterCount": 0,
-    "udataFiles": []
-  },
-  {
-    "mapId": "BM118",
-    "tilesX": 14,
-    "tilesY": 12,
-    "pixelWidth": 336,
-    "pixelHeight": 240,
-    "spotCount": 0,
-    "turnEventCount": 0,
-    "rosterCount": 0,
-    "udataFiles": []
-  },
-  {
-    "mapId": "BM119",
-    "tilesX": 17,
-    "tilesY": 20,
-    "pixelWidth": 408,
-    "pixelHeight": 400,
-    "spotCount": 0,
-    "turnEventCount": 1,
-    "rosterCount": 32,
+    "turnEventCount": 3,
+    "rosterCount": 27,
     "udataFiles": [
-      "UDATA61.DAT",
-      "UDATA73.DAT"
+      "UDATA15.DAT",
+      "UDATA16.DAT"
     ]
-  },
-  {
-    "mapId": "BM12",
-    "tilesX": 26,
-    "tilesY": 24,
-    "pixelWidth": 624,
-    "pixelHeight": 480,
-    "spotCount": 6,
-    "turnEventCount": 4,
-    "rosterCount": 19,
-    "udataFiles": [
-      "UDATA12.DAT",
-      "UDATAE40.DAT"
-    ]
-  },
-  {
-    "mapId": "BM120",
-    "tilesX": 24,
-    "tilesY": 24,
-    "pixelWidth": 576,
-    "pixelHeight": 480,
-    "spotCount": 8,
-    "turnEventCount": 2,
-    "rosterCount": 32,
-    "udataFiles": [
-      "UDATA78.DAT"
-    ]
-  },
-  {
-    "mapId": "BM121",
-    "tilesX": 24,
-    "tilesY": 24,
-    "pixelWidth": 576,
-    "pixelHeight": 480,
-    "spotCount": 5,
-    "turnEventCount": 1,
-    "rosterCount": 32,
-    "udataFiles": [
-      "UDATA79.DAT"
-    ]
-  },
-  {
-    "mapId": "BM122",
-    "tilesX": 24,
-    "tilesY": 24,
-    "pixelWidth": 576,
-    "pixelHeight": 480,
-    "spotCount": 7,
-    "turnEventCount": 1,
-    "rosterCount": 32,
-    "udataFiles": [
-      "UDATA80.DAT"
-    ]
-  },
-  {
-    "mapId": "BM123",
-    "tilesX": 24,
-    "tilesY": 24,
-    "pixelWidth": 576,
-    "pixelHeight": 480,
-    "spotCount": 6,
-    "turnEventCount": 1,
-    "rosterCount": 2,
-    "udataFiles": [
-      "UDATA81.DAT"
-    ]
-  },
-  {
-    "mapId": "BM124",
-    "tilesX": 24,
-    "tilesY": 24,
-    "pixelWidth": 576,
-    "pixelHeight": 480,
-    "spotCount": 14,
-    "turnEventCount": 2,
-    "rosterCount": 32,
-    "udataFiles": [
-      "UDATA82.DAT"
-    ]
-  },
-  {
-    "mapId": "BM125",
-    "tilesX": 15,
-    "tilesY": 12,
-    "pixelWidth": 360,
-    "pixelHeight": 240,
-    "spotCount": 2,
-    "turnEventCount": 0,
-    "rosterCount": 0,
-    "udataFiles": []
   },
   {
     "mapId": "BM13",
+    "chapterOrder": 24,
     "tilesX": 26,
     "tilesY": 24,
     "pixelWidth": 624,
@@ -513,331 +368,8 @@
     ]
   },
   {
-    "mapId": "BM130",
-    "tilesX": 25,
-    "tilesY": 24,
-    "pixelWidth": 600,
-    "pixelHeight": 480,
-    "spotCount": 8,
-    "turnEventCount": 0,
-    "rosterCount": 0,
-    "udataFiles": []
-  },
-  {
-    "mapId": "BM131",
-    "tilesX": 26,
-    "tilesY": 24,
-    "pixelWidth": 624,
-    "pixelHeight": 480,
-    "spotCount": 0,
-    "turnEventCount": 0,
-    "rosterCount": 0,
-    "udataFiles": []
-  },
-  {
-    "mapId": "BM14",
-    "tilesX": 26,
-    "tilesY": 24,
-    "pixelWidth": 624,
-    "pixelHeight": 480,
-    "spotCount": 2,
-    "turnEventCount": 0,
-    "rosterCount": 0,
-    "udataFiles": []
-  },
-  {
-    "mapId": "BM15",
-    "tilesX": 26,
-    "tilesY": 24,
-    "pixelWidth": 624,
-    "pixelHeight": 480,
-    "spotCount": 5,
-    "turnEventCount": 0,
-    "rosterCount": 0,
-    "udataFiles": []
-  },
-  {
-    "mapId": "BM16",
-    "tilesX": 26,
-    "tilesY": 24,
-    "pixelWidth": 624,
-    "pixelHeight": 480,
-    "spotCount": 26,
-    "turnEventCount": 5,
-    "rosterCount": 13,
-    "udataFiles": [
-      "UDATA14.DAT",
-      "UDATAS08.DAT"
-    ]
-  },
-  {
-    "mapId": "BM17",
-    "tilesX": 26,
-    "tilesY": 24,
-    "pixelWidth": 624,
-    "pixelHeight": 480,
-    "spotCount": 1,
-    "turnEventCount": 4,
-    "rosterCount": 21,
-    "udataFiles": [
-      "UDATA44.DAT"
-    ]
-  },
-  {
-    "mapId": "BM18",
-    "tilesX": 26,
-    "tilesY": 24,
-    "pixelWidth": 624,
-    "pixelHeight": 480,
-    "spotCount": 12,
-    "turnEventCount": 8,
-    "rosterCount": 55,
-    "udataFiles": [
-      "UDATA45.DAT",
-      "UDATAE18.DAT",
-      "UDATAS02.DAT",
-      "UDATAE17.DAT",
-      "UDATAE55.DAT",
-      "UDATAE67.DAT",
-      "UDATAE68.DAT"
-    ]
-  },
-  {
-    "mapId": "BM19",
-    "tilesX": 26,
-    "tilesY": 24,
-    "pixelWidth": 624,
-    "pixelHeight": 480,
-    "spotCount": 7,
-    "turnEventCount": 6,
-    "rosterCount": 40,
-    "udataFiles": [
-      "UDATA42.DAT",
-      "UDATA43.DAT"
-    ]
-  },
-  {
-    "mapId": "BM196",
-    "tilesX": 23,
-    "tilesY": 20,
-    "pixelWidth": 552,
-    "pixelHeight": 400,
-    "spotCount": 2,
-    "turnEventCount": 0,
-    "rosterCount": 0,
-    "udataFiles": []
-  },
-  {
-    "mapId": "BM197",
-    "tilesX": 26,
-    "tilesY": 16,
-    "pixelWidth": 624,
-    "pixelHeight": 320,
-    "spotCount": 0,
-    "turnEventCount": 0,
-    "rosterCount": 0,
-    "udataFiles": []
-  },
-  {
-    "mapId": "BM198",
-    "tilesX": 23,
-    "tilesY": 24,
-    "pixelWidth": 552,
-    "pixelHeight": 480,
-    "spotCount": 6,
-    "turnEventCount": 0,
-    "rosterCount": 0,
-    "udataFiles": []
-  },
-  {
-    "mapId": "BM199",
-    "tilesX": 19,
-    "tilesY": 24,
-    "pixelWidth": 456,
-    "pixelHeight": 480,
-    "spotCount": 2,
-    "turnEventCount": 0,
-    "rosterCount": 0,
-    "udataFiles": []
-  },
-  {
-    "mapId": "BM20",
-    "tilesX": 23,
-    "tilesY": 19,
-    "pixelWidth": 552,
-    "pixelHeight": 380,
-    "spotCount": 8,
-    "turnEventCount": 2,
-    "rosterCount": 1,
-    "udataFiles": [
-      "UDATAS08.DAT"
-    ]
-  },
-  {
-    "mapId": "BM200",
-    "tilesX": 26,
-    "tilesY": 16,
-    "pixelWidth": 624,
-    "pixelHeight": 320,
-    "spotCount": 0,
-    "turnEventCount": 0,
-    "rosterCount": 0,
-    "udataFiles": []
-  },
-  {
-    "mapId": "BM201",
-    "tilesX": 18,
-    "tilesY": 24,
-    "pixelWidth": 432,
-    "pixelHeight": 480,
-    "spotCount": 2,
-    "turnEventCount": 0,
-    "rosterCount": 0,
-    "udataFiles": []
-  },
-  {
-    "mapId": "BM202",
-    "tilesX": 23,
-    "tilesY": 24,
-    "pixelWidth": 552,
-    "pixelHeight": 480,
-    "spotCount": 5,
-    "turnEventCount": 0,
-    "rosterCount": 0,
-    "udataFiles": []
-  },
-  {
-    "mapId": "BM203",
-    "tilesX": 23,
-    "tilesY": 20,
-    "pixelWidth": 552,
-    "pixelHeight": 400,
-    "spotCount": 2,
-    "turnEventCount": 0,
-    "rosterCount": 0,
-    "udataFiles": []
-  },
-  {
-    "mapId": "BM204",
-    "tilesX": 23,
-    "tilesY": 24,
-    "pixelWidth": 552,
-    "pixelHeight": 480,
-    "spotCount": 6,
-    "turnEventCount": 0,
-    "rosterCount": 0,
-    "udataFiles": []
-  },
-  {
-    "mapId": "BM205",
-    "tilesX": 26,
-    "tilesY": 16,
-    "pixelWidth": 624,
-    "pixelHeight": 320,
-    "spotCount": 2,
-    "turnEventCount": 0,
-    "rosterCount": 0,
-    "udataFiles": []
-  },
-  {
-    "mapId": "BM206",
-    "tilesX": 26,
-    "tilesY": 24,
-    "pixelWidth": 624,
-    "pixelHeight": 480,
-    "spotCount": 6,
-    "turnEventCount": 0,
-    "rosterCount": 0,
-    "udataFiles": []
-  },
-  {
-    "mapId": "BM21",
-    "tilesX": 26,
-    "tilesY": 24,
-    "pixelWidth": 624,
-    "pixelHeight": 480,
-    "spotCount": 11,
-    "turnEventCount": 3,
-    "rosterCount": 29,
-    "udataFiles": [
-      "UDATA48.DAT"
-    ]
-  },
-  {
-    "mapId": "BM22",
-    "tilesX": 26,
-    "tilesY": 24,
-    "pixelWidth": 624,
-    "pixelHeight": 480,
-    "spotCount": 0,
-    "turnEventCount": 0,
-    "rosterCount": 0,
-    "udataFiles": []
-  },
-  {
-    "mapId": "BM23",
-    "tilesX": 26,
-    "tilesY": 24,
-    "pixelWidth": 624,
-    "pixelHeight": 480,
-    "spotCount": 0,
-    "turnEventCount": 0,
-    "rosterCount": 0,
-    "udataFiles": []
-  },
-  {
-    "mapId": "BM24",
-    "tilesX": 26,
-    "tilesY": 24,
-    "pixelWidth": 624,
-    "pixelHeight": 480,
-    "spotCount": 1,
-    "turnEventCount": 0,
-    "rosterCount": 0,
-    "udataFiles": []
-  },
-  {
-    "mapId": "BM25",
-    "tilesX": 26,
-    "tilesY": 24,
-    "pixelWidth": 624,
-    "pixelHeight": 480,
-    "spotCount": 2,
-    "turnEventCount": 2,
-    "rosterCount": 14,
-    "udataFiles": [
-      "UDATA56.DAT"
-    ]
-  },
-  {
-    "mapId": "BM26",
-    "tilesX": 26,
-    "tilesY": 24,
-    "pixelWidth": 624,
-    "pixelHeight": 480,
-    "spotCount": 0,
-    "turnEventCount": 0,
-    "rosterCount": 0,
-    "udataFiles": []
-  },
-  {
-    "mapId": "BM27",
-    "tilesX": 25,
-    "tilesY": 24,
-    "pixelWidth": 600,
-    "pixelHeight": 480,
-    "spotCount": 8,
-    "turnEventCount": 12,
-    "rosterCount": 44,
-    "udataFiles": [
-      "UDATA50.DAT",
-      "UDATAE83.DAT",
-      "UDATAS06.DAT",
-      "UDATAE72.DAT"
-    ]
-  },
-  {
     "mapId": "BM28",
+    "chapterOrder": 25,
     "tilesX": 26,
     "tilesY": 24,
     "pixelWidth": 624,
@@ -851,7 +383,169 @@
     ]
   },
   {
+    "mapId": "BM16",
+    "chapterOrder": 26,
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 26,
+    "turnEventCount": 5,
+    "rosterCount": 15,
+    "udataFiles": [
+      "UDATA14.DAT",
+      "UDATAS08.DAT"
+    ]
+  },
+  {
+    "mapId": "BM19",
+    "chapterOrder": 26,
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 7,
+    "turnEventCount": 6,
+    "rosterCount": 40,
+    "udataFiles": [
+      "UDATA42.DAT",
+      "UDATA43.DAT"
+    ]
+  },
+  {
+    "mapId": "BM112",
+    "chapterOrder": 27,
+    "tilesX": 26,
+    "tilesY": 16,
+    "pixelWidth": 624,
+    "pixelHeight": 320,
+    "spotCount": 4,
+    "turnEventCount": 2,
+    "rosterCount": 16,
+    "udataFiles": [
+      "UDATA64.DAT"
+    ]
+  },
+  {
+    "mapId": "BM107",
+    "chapterOrder": 28,
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 0,
+    "turnEventCount": 3,
+    "rosterCount": 22,
+    "udataFiles": [
+      "UDATA63.DAT",
+      "UDATAS05.DAT"
+    ]
+  },
+  {
+    "mapId": "BM105",
+    "chapterOrder": 29,
+    "tilesX": 25,
+    "tilesY": 24,
+    "pixelWidth": 600,
+    "pixelHeight": 480,
+    "spotCount": 9,
+    "turnEventCount": 2,
+    "rosterCount": 32,
+    "udataFiles": [
+      "UDATA67.DAT",
+      "UDATAE04.DAT"
+    ]
+  },
+  {
+    "mapId": "BM76",
+    "chapterOrder": 30,
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 12,
+    "turnEventCount": 2,
+    "rosterCount": 19,
+    "udataFiles": [
+      "UDATA65.DAT",
+      "UDATAE68.DAT"
+    ]
+  },
+  {
+    "mapId": "BM79",
+    "chapterOrder": 31,
+    "tilesX": 26,
+    "tilesY": 22,
+    "pixelWidth": 624,
+    "pixelHeight": 440,
+    "spotCount": 2,
+    "turnEventCount": 3,
+    "rosterCount": 17,
+    "udataFiles": [
+      "UDATA69.DAT"
+    ]
+  },
+  {
+    "mapId": "BM78",
+    "chapterOrder": 32,
+    "tilesX": 21,
+    "tilesY": 17,
+    "pixelWidth": 504,
+    "pixelHeight": 340,
+    "spotCount": 1,
+    "turnEventCount": 2,
+    "rosterCount": 24,
+    "udataFiles": [
+      "UDATA71.DAT"
+    ]
+  },
+  {
+    "mapId": "BM30",
+    "chapterOrder": 33,
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 3,
+    "turnEventCount": 2,
+    "rosterCount": 23,
+    "udataFiles": [
+      "UDATA70.DAT"
+    ]
+  },
+  {
+    "mapId": "BM17",
+    "chapterOrder": 34,
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 1,
+    "turnEventCount": 4,
+    "rosterCount": 24,
+    "udataFiles": [
+      "UDATA44.DAT"
+    ]
+  },
+  {
+    "mapId": "BM18",
+    "chapterOrder": 35,
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 12,
+    "turnEventCount": 8,
+    "rosterCount": 38,
+    "udataFiles": [
+      "UDATA45.DAT",
+      "UDATAE55.DAT",
+      "UDATAE67.DAT"
+    ]
+  },
+  {
     "mapId": "BM29",
+    "chapterOrder": 36,
     "tilesX": 20,
     "tilesY": 21,
     "pixelWidth": 480,
@@ -866,33 +560,22 @@
     ]
   },
   {
-    "mapId": "BM30",
+    "mapId": "BM21",
+    "chapterOrder": 37,
     "tilesX": 26,
     "tilesY": 24,
     "pixelWidth": 624,
     "pixelHeight": 480,
-    "spotCount": 3,
-    "turnEventCount": 2,
-    "rosterCount": 23,
+    "spotCount": 11,
+    "turnEventCount": 3,
+    "rosterCount": 29,
     "udataFiles": [
-      "UDATA70.DAT"
-    ]
-  },
-  {
-    "mapId": "BM31",
-    "tilesX": 26,
-    "tilesY": 24,
-    "pixelWidth": 624,
-    "pixelHeight": 480,
-    "spotCount": 14,
-    "turnEventCount": 2,
-    "rosterCount": 21,
-    "udataFiles": [
-      "UDATA49.DAT"
+      "UDATA48.DAT"
     ]
   },
   {
     "mapId": "BM32",
+    "chapterOrder": 38,
     "tilesX": 26,
     "tilesY": 24,
     "pixelWidth": 624,
@@ -906,7 +589,137 @@
     ]
   },
   {
+    "mapId": "BM31",
+    "chapterOrder": 39,
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 14,
+    "turnEventCount": 2,
+    "rosterCount": 21,
+    "udataFiles": [
+      "UDATA49.DAT"
+    ]
+  },
+  {
+    "mapId": "BM27",
+    "chapterOrder": 40,
+    "tilesX": 25,
+    "tilesY": 24,
+    "pixelWidth": 600,
+    "pixelHeight": 480,
+    "spotCount": 8,
+    "turnEventCount": 12,
+    "rosterCount": 45,
+    "udataFiles": [
+      "UDATA50.DAT",
+      "UDATAS06.DAT",
+      "UDATAE83.DAT",
+      "UDATAE72.DAT"
+    ]
+  },
+  {
+    "mapId": "BM09",
+    "chapterOrder": null,
+    "tilesX": 20,
+    "tilesY": 24,
+    "pixelWidth": 480,
+    "pixelHeight": 480,
+    "spotCount": 12,
+    "turnEventCount": 1,
+    "rosterCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM14",
+    "chapterOrder": null,
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 2,
+    "turnEventCount": 0,
+    "rosterCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM15",
+    "chapterOrder": null,
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 5,
+    "turnEventCount": 0,
+    "rosterCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM20",
+    "chapterOrder": null,
+    "tilesX": 23,
+    "tilesY": 19,
+    "pixelWidth": 552,
+    "pixelHeight": 380,
+    "spotCount": 8,
+    "turnEventCount": 2,
+    "rosterCount": 1,
+    "udataFiles": [
+      "UDATAS08.DAT"
+    ]
+  },
+  {
+    "mapId": "BM22",
+    "chapterOrder": null,
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "rosterCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM23",
+    "chapterOrder": null,
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "rosterCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM24",
+    "chapterOrder": null,
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 1,
+    "turnEventCount": 0,
+    "rosterCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM26",
+    "chapterOrder": null,
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "rosterCount": 0,
+    "udataFiles": []
+  },
+  {
     "mapId": "BM40",
+    "chapterOrder": null,
     "tilesX": 26,
     "tilesY": 16,
     "pixelWidth": 624,
@@ -918,6 +731,7 @@
   },
   {
     "mapId": "BM41",
+    "chapterOrder": null,
     "tilesX": 19,
     "tilesY": 24,
     "pixelWidth": 456,
@@ -929,6 +743,7 @@
   },
   {
     "mapId": "BM42",
+    "chapterOrder": null,
     "tilesX": 22,
     "tilesY": 19,
     "pixelWidth": 528,
@@ -940,6 +755,7 @@
   },
   {
     "mapId": "BM43",
+    "chapterOrder": null,
     "tilesX": 26,
     "tilesY": 16,
     "pixelWidth": 624,
@@ -951,6 +767,7 @@
   },
   {
     "mapId": "BM44",
+    "chapterOrder": null,
     "tilesX": 25,
     "tilesY": 24,
     "pixelWidth": 600,
@@ -962,6 +779,7 @@
   },
   {
     "mapId": "BM45",
+    "chapterOrder": null,
     "tilesX": 26,
     "tilesY": 24,
     "pixelWidth": 624,
@@ -973,6 +791,7 @@
   },
   {
     "mapId": "BM46",
+    "chapterOrder": null,
     "tilesX": 18,
     "tilesY": 24,
     "pixelWidth": 432,
@@ -984,6 +803,7 @@
   },
   {
     "mapId": "BM47",
+    "chapterOrder": null,
     "tilesX": 23,
     "tilesY": 24,
     "pixelWidth": 552,
@@ -995,6 +815,7 @@
   },
   {
     "mapId": "BM48",
+    "chapterOrder": null,
     "tilesX": 20,
     "tilesY": 24,
     "pixelWidth": 480,
@@ -1006,6 +827,7 @@
   },
   {
     "mapId": "BM49",
+    "chapterOrder": null,
     "tilesX": 25,
     "tilesY": 17,
     "pixelWidth": 600,
@@ -1017,6 +839,7 @@
   },
   {
     "mapId": "BM50",
+    "chapterOrder": null,
     "tilesX": 15,
     "tilesY": 12,
     "pixelWidth": 360,
@@ -1028,6 +851,7 @@
   },
   {
     "mapId": "BM51",
+    "chapterOrder": null,
     "tilesX": 21,
     "tilesY": 16,
     "pixelWidth": 504,
@@ -1039,6 +863,7 @@
   },
   {
     "mapId": "BM52",
+    "chapterOrder": null,
     "tilesX": 18,
     "tilesY": 12,
     "pixelWidth": 432,
@@ -1050,6 +875,7 @@
   },
   {
     "mapId": "BM53",
+    "chapterOrder": null,
     "tilesX": 13,
     "tilesY": 24,
     "pixelWidth": 312,
@@ -1061,6 +887,7 @@
   },
   {
     "mapId": "BM54",
+    "chapterOrder": null,
     "tilesX": 14,
     "tilesY": 13,
     "pixelWidth": 336,
@@ -1071,20 +898,8 @@
     "udataFiles": []
   },
   {
-    "mapId": "BM55",
-    "tilesX": 18,
-    "tilesY": 24,
-    "pixelWidth": 432,
-    "pixelHeight": 480,
-    "spotCount": 16,
-    "turnEventCount": 2,
-    "rosterCount": 24,
-    "udataFiles": [
-      "UDATA83.DAT"
-    ]
-  },
-  {
     "mapId": "BM56",
+    "chapterOrder": null,
     "tilesX": 14,
     "tilesY": 13,
     "pixelWidth": 336,
@@ -1096,6 +911,7 @@
   },
   {
     "mapId": "BM57",
+    "chapterOrder": null,
     "tilesX": 21,
     "tilesY": 19,
     "pixelWidth": 504,
@@ -1107,6 +923,7 @@
   },
   {
     "mapId": "BM58",
+    "chapterOrder": null,
     "tilesX": 21,
     "tilesY": 17,
     "pixelWidth": 504,
@@ -1118,6 +935,7 @@
   },
   {
     "mapId": "BM59",
+    "chapterOrder": null,
     "tilesX": 14,
     "tilesY": 18,
     "pixelWidth": 336,
@@ -1129,6 +947,7 @@
   },
   {
     "mapId": "BM60",
+    "chapterOrder": null,
     "tilesX": 19,
     "tilesY": 15,
     "pixelWidth": 456,
@@ -1142,18 +961,8 @@
     ]
   },
   {
-    "mapId": "BM61",
-    "tilesX": 26,
-    "tilesY": 12,
-    "pixelWidth": 624,
-    "pixelHeight": 240,
-    "spotCount": 4,
-    "turnEventCount": 2,
-    "rosterCount": 0,
-    "udataFiles": []
-  },
-  {
     "mapId": "BM62",
+    "chapterOrder": null,
     "tilesX": 15,
     "tilesY": 15,
     "pixelWidth": 360,
@@ -1165,6 +974,7 @@
   },
   {
     "mapId": "BM63",
+    "chapterOrder": null,
     "tilesX": 14,
     "tilesY": 12,
     "pixelWidth": 336,
@@ -1176,6 +986,7 @@
   },
   {
     "mapId": "BM64",
+    "chapterOrder": null,
     "tilesX": 16,
     "tilesY": 24,
     "pixelWidth": 384,
@@ -1186,20 +997,8 @@
     "udataFiles": []
   },
   {
-    "mapId": "BM65",
-    "tilesX": 14,
-    "tilesY": 20,
-    "pixelWidth": 336,
-    "pixelHeight": 400,
-    "spotCount": 3,
-    "turnEventCount": 3,
-    "rosterCount": 1,
-    "udataFiles": [
-      "UDATAE97.DAT"
-    ]
-  },
-  {
     "mapId": "BM66",
+    "chapterOrder": null,
     "tilesX": 16,
     "tilesY": 24,
     "pixelWidth": 384,
@@ -1211,6 +1010,7 @@
   },
   {
     "mapId": "BM67",
+    "chapterOrder": null,
     "tilesX": 26,
     "tilesY": 24,
     "pixelWidth": 624,
@@ -1222,6 +1022,7 @@
   },
   {
     "mapId": "BM68",
+    "chapterOrder": null,
     "tilesX": 14,
     "tilesY": 16,
     "pixelWidth": 336,
@@ -1234,18 +1035,8 @@
     ]
   },
   {
-    "mapId": "BM69",
-    "tilesX": 26,
-    "tilesY": 24,
-    "pixelWidth": 624,
-    "pixelHeight": 480,
-    "spotCount": 5,
-    "turnEventCount": 2,
-    "rosterCount": 0,
-    "udataFiles": []
-  },
-  {
     "mapId": "BM70",
+    "chapterOrder": null,
     "tilesX": 15,
     "tilesY": 18,
     "pixelWidth": 360,
@@ -1263,6 +1054,7 @@
   },
   {
     "mapId": "BM71",
+    "chapterOrder": null,
     "tilesX": 14,
     "tilesY": 12,
     "pixelWidth": 336,
@@ -1274,6 +1066,7 @@
   },
   {
     "mapId": "BM72",
+    "chapterOrder": null,
     "tilesX": 14,
     "tilesY": 24,
     "pixelWidth": 336,
@@ -1287,6 +1080,7 @@
   },
   {
     "mapId": "BM73",
+    "chapterOrder": null,
     "tilesX": 14,
     "tilesY": 12,
     "pixelWidth": 336,
@@ -1300,6 +1094,7 @@
   },
   {
     "mapId": "BM74",
+    "chapterOrder": null,
     "tilesX": 14,
     "tilesY": 20,
     "pixelWidth": 336,
@@ -1313,6 +1108,7 @@
   },
   {
     "mapId": "BM75",
+    "chapterOrder": null,
     "tilesX": 26,
     "tilesY": 24,
     "pixelWidth": 624,
@@ -1323,21 +1119,8 @@
     "udataFiles": []
   },
   {
-    "mapId": "BM76",
-    "tilesX": 26,
-    "tilesY": 24,
-    "pixelWidth": 624,
-    "pixelHeight": 480,
-    "spotCount": 12,
-    "turnEventCount": 2,
-    "rosterCount": 18,
-    "udataFiles": [
-      "UDATA65.DAT",
-      "UDATAE68.DAT"
-    ]
-  },
-  {
     "mapId": "BM77",
+    "chapterOrder": null,
     "tilesX": 26,
     "tilesY": 20,
     "pixelWidth": 624,
@@ -1348,33 +1131,8 @@
     "udataFiles": []
   },
   {
-    "mapId": "BM78",
-    "tilesX": 21,
-    "tilesY": 17,
-    "pixelWidth": 504,
-    "pixelHeight": 340,
-    "spotCount": 1,
-    "turnEventCount": 2,
-    "rosterCount": 24,
-    "udataFiles": [
-      "UDATA71.DAT"
-    ]
-  },
-  {
-    "mapId": "BM79",
-    "tilesX": 26,
-    "tilesY": 22,
-    "pixelWidth": 624,
-    "pixelHeight": 440,
-    "spotCount": 2,
-    "turnEventCount": 3,
-    "rosterCount": 16,
-    "udataFiles": [
-      "UDATA69.DAT"
-    ]
-  },
-  {
     "mapId": "BM80",
+    "chapterOrder": null,
     "tilesX": 20,
     "tilesY": 24,
     "pixelWidth": 480,
@@ -1386,6 +1144,7 @@
   },
   {
     "mapId": "BM81",
+    "chapterOrder": null,
     "tilesX": 25,
     "tilesY": 17,
     "pixelWidth": 600,
@@ -1397,6 +1156,7 @@
   },
   {
     "mapId": "BM82",
+    "chapterOrder": null,
     "tilesX": 19,
     "tilesY": 20,
     "pixelWidth": 456,
@@ -1408,6 +1168,7 @@
   },
   {
     "mapId": "BM83",
+    "chapterOrder": null,
     "tilesX": 23,
     "tilesY": 24,
     "pixelWidth": 552,
@@ -1419,6 +1180,7 @@
   },
   {
     "mapId": "BM84",
+    "chapterOrder": null,
     "tilesX": 15,
     "tilesY": 24,
     "pixelWidth": 360,
@@ -1430,6 +1192,7 @@
   },
   {
     "mapId": "BM85",
+    "chapterOrder": null,
     "tilesX": 23,
     "tilesY": 20,
     "pixelWidth": 552,
@@ -1441,6 +1204,7 @@
   },
   {
     "mapId": "BM86",
+    "chapterOrder": null,
     "tilesX": 15,
     "tilesY": 12,
     "pixelWidth": 360,
@@ -1452,6 +1216,7 @@
   },
   {
     "mapId": "BM87",
+    "chapterOrder": null,
     "tilesX": 26,
     "tilesY": 16,
     "pixelWidth": 624,
@@ -1463,6 +1228,7 @@
   },
   {
     "mapId": "BM88",
+    "chapterOrder": null,
     "tilesX": 15,
     "tilesY": 12,
     "pixelWidth": 360,
@@ -1473,21 +1239,8 @@
     "udataFiles": []
   },
   {
-    "mapId": "BM90",
-    "tilesX": 26,
-    "tilesY": 24,
-    "pixelWidth": 624,
-    "pixelHeight": 480,
-    "spotCount": 3,
-    "turnEventCount": 6,
-    "rosterCount": 21,
-    "udataFiles": [
-      "UDATA09.DAT",
-      "UDATAE27.DAT"
-    ]
-  },
-  {
     "mapId": "BM91",
+    "chapterOrder": null,
     "tilesX": 15,
     "tilesY": 12,
     "pixelWidth": 360,
@@ -1498,20 +1251,8 @@
     "udataFiles": []
   },
   {
-    "mapId": "BM92",
-    "tilesX": 15,
-    "tilesY": 24,
-    "pixelWidth": 360,
-    "pixelHeight": 480,
-    "spotCount": 6,
-    "turnEventCount": 3,
-    "rosterCount": 26,
-    "udataFiles": [
-      "UDATA20.DAT"
-    ]
-  },
-  {
     "mapId": "BM93",
+    "chapterOrder": null,
     "tilesX": 15,
     "tilesY": 12,
     "pixelWidth": 360,
@@ -1525,6 +1266,7 @@
   },
   {
     "mapId": "BM94",
+    "chapterOrder": null,
     "tilesX": 17,
     "tilesY": 12,
     "pixelWidth": 408,
@@ -1536,6 +1278,7 @@
   },
   {
     "mapId": "BM95",
+    "chapterOrder": null,
     "tilesX": 15,
     "tilesY": 24,
     "pixelWidth": 360,
@@ -1549,6 +1292,7 @@
   },
   {
     "mapId": "BM96",
+    "chapterOrder": null,
     "tilesX": 14,
     "tilesY": 24,
     "pixelWidth": 336,
@@ -1560,6 +1304,7 @@
   },
   {
     "mapId": "BM97",
+    "chapterOrder": null,
     "tilesX": 26,
     "tilesY": 24,
     "pixelWidth": 624,
@@ -1571,22 +1316,403 @@
   },
   {
     "mapId": "BM98",
+    "chapterOrder": null,
     "tilesX": 4,
     "tilesY": 4,
     "pixelWidth": 96,
     "pixelHeight": 80,
     "spotCount": 0,
     "turnEventCount": 1,
-    "rosterCount": 0,
+    "rosterCount": 1,
     "udataFiles": []
   },
   {
     "mapId": "BM99",
+    "chapterOrder": null,
     "tilesX": 26,
     "tilesY": 24,
     "pixelWidth": 624,
     "pixelHeight": 480,
     "spotCount": 0,
+    "turnEventCount": 0,
+    "rosterCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM101",
+    "chapterOrder": null,
+    "tilesX": 14,
+    "tilesY": 13,
+    "pixelWidth": 336,
+    "pixelHeight": 260,
+    "spotCount": 1,
+    "turnEventCount": 0,
+    "rosterCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM109",
+    "chapterOrder": null,
+    "tilesX": 21,
+    "tilesY": 20,
+    "pixelWidth": 504,
+    "pixelHeight": 400,
+    "spotCount": 3,
+    "turnEventCount": 0,
+    "rosterCount": 16,
+    "udataFiles": [
+      "UDATA68.DAT"
+    ]
+  },
+  {
+    "mapId": "BM110",
+    "chapterOrder": null,
+    "tilesX": 20,
+    "tilesY": 19,
+    "pixelWidth": 480,
+    "pixelHeight": 380,
+    "spotCount": 5,
+    "turnEventCount": 2,
+    "rosterCount": 16,
+    "udataFiles": [
+      "UDATA58.DAT"
+    ]
+  },
+  {
+    "mapId": "BM111",
+    "chapterOrder": null,
+    "tilesX": 20,
+    "tilesY": 19,
+    "pixelWidth": 480,
+    "pixelHeight": 380,
+    "spotCount": 5,
+    "turnEventCount": 2,
+    "rosterCount": 16,
+    "udataFiles": [
+      "UDATA57.DAT"
+    ]
+  },
+  {
+    "mapId": "BM113",
+    "chapterOrder": null,
+    "tilesX": 20,
+    "tilesY": 24,
+    "pixelWidth": 480,
+    "pixelHeight": 480,
+    "spotCount": 4,
+    "turnEventCount": 1,
+    "rosterCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM114",
+    "chapterOrder": null,
+    "tilesX": 14,
+    "tilesY": 12,
+    "pixelWidth": 336,
+    "pixelHeight": 240,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "rosterCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM115",
+    "chapterOrder": null,
+    "tilesX": 14,
+    "tilesY": 12,
+    "pixelWidth": 336,
+    "pixelHeight": 240,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "rosterCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM116",
+    "chapterOrder": null,
+    "tilesX": 14,
+    "tilesY": 12,
+    "pixelWidth": 336,
+    "pixelHeight": 240,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "rosterCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM117",
+    "chapterOrder": null,
+    "tilesX": 14,
+    "tilesY": 12,
+    "pixelWidth": 336,
+    "pixelHeight": 240,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "rosterCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM118",
+    "chapterOrder": null,
+    "tilesX": 14,
+    "tilesY": 12,
+    "pixelWidth": 336,
+    "pixelHeight": 240,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "rosterCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM119",
+    "chapterOrder": null,
+    "tilesX": 17,
+    "tilesY": 20,
+    "pixelWidth": 408,
+    "pixelHeight": 400,
+    "spotCount": 0,
+    "turnEventCount": 1,
+    "rosterCount": 32,
+    "udataFiles": [
+      "UDATA61.DAT",
+      "UDATA73.DAT"
+    ]
+  },
+  {
+    "mapId": "BM120",
+    "chapterOrder": null,
+    "tilesX": 24,
+    "tilesY": 24,
+    "pixelWidth": 576,
+    "pixelHeight": 480,
+    "spotCount": 8,
+    "turnEventCount": 2,
+    "rosterCount": 32,
+    "udataFiles": [
+      "UDATA78.DAT"
+    ]
+  },
+  {
+    "mapId": "BM121",
+    "chapterOrder": null,
+    "tilesX": 24,
+    "tilesY": 24,
+    "pixelWidth": 576,
+    "pixelHeight": 480,
+    "spotCount": 5,
+    "turnEventCount": 1,
+    "rosterCount": 32,
+    "udataFiles": [
+      "UDATA79.DAT"
+    ]
+  },
+  {
+    "mapId": "BM122",
+    "chapterOrder": null,
+    "tilesX": 24,
+    "tilesY": 24,
+    "pixelWidth": 576,
+    "pixelHeight": 480,
+    "spotCount": 7,
+    "turnEventCount": 1,
+    "rosterCount": 32,
+    "udataFiles": [
+      "UDATA80.DAT"
+    ]
+  },
+  {
+    "mapId": "BM123",
+    "chapterOrder": null,
+    "tilesX": 24,
+    "tilesY": 24,
+    "pixelWidth": 576,
+    "pixelHeight": 480,
+    "spotCount": 6,
+    "turnEventCount": 1,
+    "rosterCount": 2,
+    "udataFiles": [
+      "UDATA81.DAT"
+    ]
+  },
+  {
+    "mapId": "BM124",
+    "chapterOrder": null,
+    "tilesX": 24,
+    "tilesY": 24,
+    "pixelWidth": 576,
+    "pixelHeight": 480,
+    "spotCount": 14,
+    "turnEventCount": 2,
+    "rosterCount": 32,
+    "udataFiles": [
+      "UDATA82.DAT"
+    ]
+  },
+  {
+    "mapId": "BM125",
+    "chapterOrder": null,
+    "tilesX": 15,
+    "tilesY": 12,
+    "pixelWidth": 360,
+    "pixelHeight": 240,
+    "spotCount": 2,
+    "turnEventCount": 0,
+    "rosterCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM130",
+    "chapterOrder": null,
+    "tilesX": 25,
+    "tilesY": 24,
+    "pixelWidth": 600,
+    "pixelHeight": 480,
+    "spotCount": 8,
+    "turnEventCount": 0,
+    "rosterCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM131",
+    "chapterOrder": null,
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "rosterCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM196",
+    "chapterOrder": null,
+    "tilesX": 23,
+    "tilesY": 20,
+    "pixelWidth": 552,
+    "pixelHeight": 400,
+    "spotCount": 2,
+    "turnEventCount": 0,
+    "rosterCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM197",
+    "chapterOrder": null,
+    "tilesX": 26,
+    "tilesY": 16,
+    "pixelWidth": 624,
+    "pixelHeight": 320,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "rosterCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM198",
+    "chapterOrder": null,
+    "tilesX": 23,
+    "tilesY": 24,
+    "pixelWidth": 552,
+    "pixelHeight": 480,
+    "spotCount": 6,
+    "turnEventCount": 0,
+    "rosterCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM199",
+    "chapterOrder": null,
+    "tilesX": 19,
+    "tilesY": 24,
+    "pixelWidth": 456,
+    "pixelHeight": 480,
+    "spotCount": 2,
+    "turnEventCount": 0,
+    "rosterCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM200",
+    "chapterOrder": null,
+    "tilesX": 26,
+    "tilesY": 16,
+    "pixelWidth": 624,
+    "pixelHeight": 320,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "rosterCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM201",
+    "chapterOrder": null,
+    "tilesX": 18,
+    "tilesY": 24,
+    "pixelWidth": 432,
+    "pixelHeight": 480,
+    "spotCount": 2,
+    "turnEventCount": 0,
+    "rosterCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM202",
+    "chapterOrder": null,
+    "tilesX": 23,
+    "tilesY": 24,
+    "pixelWidth": 552,
+    "pixelHeight": 480,
+    "spotCount": 5,
+    "turnEventCount": 0,
+    "rosterCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM203",
+    "chapterOrder": null,
+    "tilesX": 23,
+    "tilesY": 20,
+    "pixelWidth": 552,
+    "pixelHeight": 400,
+    "spotCount": 2,
+    "turnEventCount": 0,
+    "rosterCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM204",
+    "chapterOrder": null,
+    "tilesX": 23,
+    "tilesY": 24,
+    "pixelWidth": 552,
+    "pixelHeight": 480,
+    "spotCount": 6,
+    "turnEventCount": 0,
+    "rosterCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM205",
+    "chapterOrder": null,
+    "tilesX": 26,
+    "tilesY": 16,
+    "pixelWidth": 624,
+    "pixelHeight": 320,
+    "spotCount": 2,
+    "turnEventCount": 0,
+    "rosterCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM206",
+    "chapterOrder": null,
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 6,
     "turnEventCount": 0,
     "rosterCount": 0,
     "udataFiles": []

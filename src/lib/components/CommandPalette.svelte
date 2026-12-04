@@ -324,6 +324,8 @@
 
 		if (e.key === 'Escape') {
 			e.preventDefault();
+			e.stopPropagation();
+			e.stopImmediatePropagation();
 			open = false;
 		} else if (e.key === 'ArrowDown') {
 			e.preventDefault();
@@ -352,7 +354,7 @@
 	}
 </script>
 
-<svelte:window onkeydown={handleGlobalKeydown} />
+<svelte:window onkeydowncapture={handleGlobalKeydown} />
 
 {#if open}
 	<!-- Adapted from Tailkit a-c-command-palettes-01 -->

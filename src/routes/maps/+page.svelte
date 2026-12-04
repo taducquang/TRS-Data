@@ -34,6 +34,7 @@
 		DialogueIndexEntry,
 		LocalizedText,
 		MapIndexEntry,
+		MapRosterSpawn,
 		TrsClass,
 		TrsItem,
 		TrsSkill,
@@ -59,17 +60,8 @@
 		uses?: number;
 	}
 
-	interface RosterSpawnRow {
-		udataFile: string;
-		index: number;
-		charId: number;
-		classId: number;
-		level: number;
-		aiByte: number;
-		items: Array<RosterItemEntry | number>;
-	}
-
 	interface FullMapDetail extends MapDataPayload {
+		chapterOrder?: number | null;
 		turnEvents: Array<{
 			eventId?: number;
 			chapterId?: number;
@@ -80,7 +72,7 @@
 			triggerName?: string;
 		}>;
 		udataFiles: string[];
-		rosters: RosterSpawnRow[];
+		rosters: MapRosterSpawn[];
 	}
 
 	let loading = $state(true);
@@ -104,12 +96,14 @@
 	let dialogueModalState = $state<{
 		fileId: string;
 		highlightRecordId?: number | null;
+		singleSceneOnly?: boolean;
 		title?: string;
 	} | null>(null);
 
 	let mapSearch = $state('');
 	let mapCategory = $state<'all' | 'story' | 'other'>('all');
 	let udataFilter = $state<string>('ALL');
+	let factionFilter = $state<'all' | 'player' | 'npc' | 'enemy'>('all');
 	let rosterSearch = $state('');
 
 	let showGrid = $state(true);
@@ -225,22 +219,43 @@
 		dialogueModalState = {
 			fileId,
 			highlightRecordId: sp.verifiedSceneId ?? null,
+			singleSceneOnly: true,
 			title: `${baseTitle} — ${sp.kind ?? 'Event'} (${sp.x}, ${sp.y})`
 		};
 	}
 
-	function isStoryMap(id: string): boolean {
-		const m = /^BM(\d+)$/.exec(id);
+	const bmCollator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
+
+	function isStoryMap(entry: MapIndexEntry): boolean {
+		if (entry.chapterOrder !== undefined) {
+			return entry.chapterOrder !== null;
+		}
+		const m = /^BM(\d+)$/.exec(entry.mapId);
 		if (!m) return false;
 		const num = Number(m[1]);
-		return num >= 1 && num <= 40;
+		return num >= 0 && num <= 40;
 	}
+
+	function compareMapEntries(a: MapIndexEntry, b: MapIndexEntry): number {
+		const ao = a.chapterOrder;
+		const bo = b.chapterOrder;
+		if (ao != null && bo != null) return ao - bo;
+		if (ao != null) return -1;
+		if (bo != null) return 1;
+		return bmCollator.compare(a.mapId, b.mapId);
+	}
+
+	let sortedMapIndex = $derived([...mapIndex].sort(compareMapEntries));
+
+	let storyMapCount = $derived(mapIndex.filter((e) => isStoryMap(e)).length);
+	let extraMapCount = $derived(mapIndex.length - storyMapCount);
 
 	let filteredMapIndex = $derived.by(() => {
 		const q = mapSearch.trim().toLowerCase();
-		return mapIndex.filter((entry) => {
-			if (mapCategory === 'story' && !isStoryMap(entry.mapId)) return false;
-			if (mapCategory === 'other' && isStoryMap(entry.mapId)) return false;
+		return sortedMapIndex.filter((entry) => {
+			const story = isStoryMap(entry);
+			if (mapCategory === 'story' && !story) return false;
+			if (mapCategory === 'other' && story) return false;
 			if (!q) return true;
 			const ch = chapterByMapId.get(entry.mapId);
 			const chTitle = ch ? loc(ch.title).toLowerCase() : '';
@@ -302,6 +317,7 @@
 		mapLoading = true;
 		selected = null;
 		udataFilter = 'ALL';
+		factionFilter = 'all';
 		rosterSearch = '';
 		fetchData<FullMapDetail>(`maps/${id}.json`)
 			.then((data) => {
@@ -332,24 +348,53 @@
 		return [...new Set(activeMap.rosters.map((r) => r.udataFile))];
 	});
 
+	let factionCounts = $derived.by(() => {
+		const rows = activeMap?.rosters ?? [];
+		let player = 0;
+		let npc = 0;
+		let enemy = 0;
+		for (const r of rows) {
+			if (r.faction === 'player') player += 1;
+			else if (r.faction === 'npc') npc += 1;
+			else enemy += 1;
+		}
+		return { all: rows.length, player, npc, enemy };
+	});
+
 	let filteredRosters = $derived.by(() => {
 		const rows = activeMap?.rosters ?? [];
 		const q = rosterSearch.trim().toLowerCase();
 		return rows.filter((r) => {
+			const fac = r.faction ?? 'enemy';
+			if (factionFilter !== 'all' && fac !== factionFilter) return false;
 			if (udataFilter !== 'ALL' && r.udataFile !== udataFilter) return false;
 			if (!q) return true;
 			const ch = charsById.get(r.charId);
 			const cl = classesById.get(r.classId);
 			const cName = ch ? `${ch.name.en} ${ch.name.ja} ${ch.name.vi}`.toLowerCase() : '';
 			const clName = cl ? `${cl.name.en} ${cl.name.ja} ${cl.name.vi}`.toLowerCase() : '';
+			const note = (r.spawnNote ?? '').toLowerCase();
 			return (
 				cName.includes(q) ||
 				clName.includes(q) ||
 				r.udataFile.toLowerCase().includes(q) ||
+				note.includes(q) ||
 				String(r.charId) === q
 			);
 		});
 	});
+
+	function factionLabel(faction?: 'player' | 'npc' | 'enemy'): string {
+		if (faction === 'player') return t('maps.factionPlayer');
+		if (faction === 'npc') return t('maps.factionNpc');
+		return t('maps.factionEnemy');
+	}
+
+	function factionBadgeClass(faction?: 'player' | 'npc' | 'enemy'): string {
+		if (faction === 'player') return 'border-[#26497a]/40 bg-[#f0f5fc] text-[#26497a]';
+		if (faction === 'npc') return 'border-[#1d754e]/45 bg-[#eff8f3] text-[#1d754e]';
+		return 'border-[#9e2a2b]/40 bg-[#fdf2f0] text-[#9e2a2b]';
+	}
 
 	let sortedTurnEvents = $derived.by(() => {
 		return [...(activeMap?.turnEvents ?? [])].sort(
@@ -470,7 +515,7 @@
 									? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
 									: 'border-trs-border bg-trs-surface-alt text-trs-muted hover:text-trs-ink'}"
 							>
-								Ch. 1–40
+								Ch. 1–40 ({storyMapCount})
 							</button>
 							<button
 								type="button"
@@ -479,7 +524,7 @@
 									? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
 									: 'border-trs-border bg-trs-surface-alt text-trs-muted hover:text-trs-ink'}"
 							>
-								Extra
+								Extra ({extraMapCount})
 							</button>
 						</div>
 					</div>
@@ -579,6 +624,7 @@
 						map={activeMap}
 						{terrainsById}
 						{itemsById}
+						{charsById}
 						{showGrid}
 						{showPlacements}
 						{showSpots}
@@ -757,6 +803,45 @@
 								</div>
 							{/if}
 						</div>
+					{:else if selected.type === 'roster'}
+						{@const rsp = selected.data}
+						{@const ch = charsById.get(rsp.charId)}
+						{@const cl = classesById.get(rsp.classId)}
+						<div class="space-y-3 text-xs">
+							{#if ch}
+								<CharacterHoverCard
+									character={ch}
+									levelOverride={rsp.level}
+									classNameOverride={cl?.name}
+									size="sm"
+									onclick={(c) => (inspectedChar = c)}
+								/>
+							{/if}
+							<dl class="space-y-2">
+								<div class="flex justify-between border-b border-trs-border/60 pb-1">
+									<dt class="text-trs-muted">Faction</dt>
+									<dd>
+										<span class="rounded-full border px-2 py-0.5 text-[10px] font-bold {factionBadgeClass(rsp.faction)}">
+											{factionLabel(rsp.faction)}
+										</span>
+									</dd>
+								</div>
+								<div class="flex justify-between border-b border-trs-border/60 pb-1">
+									<dt class="text-trs-muted">Tile</dt>
+									<dd class="font-mono text-trs-ink">({rsp.x}, {rsp.y})</dd>
+								</div>
+								{#if rsp.spawnNote}
+									<div class="flex justify-between border-b border-trs-border/60 pb-1">
+										<dt class="text-trs-muted">Spawn Event</dt>
+										<dd class="font-semibold text-trs-heading">{rsp.spawnNote}</dd>
+									</div>
+								{/if}
+								<div class="flex justify-between">
+									<dt class="text-trs-muted">UDATA</dt>
+									<dd class="font-mono text-trs-ink">{rsp.udataFile} #{rsp.index}</dd>
+								</div>
+							</dl>
+						</div>
 					{:else if selected.type === 'slot'}
 						{@const sl = selected.data}
 						<dl class="space-y-2 text-xs">
@@ -904,6 +989,44 @@
 
 					{#if (activeMap?.rosters?.length ?? 0) > 0}
 						<div class="flex flex-wrap items-center gap-2">
+							<div class="flex flex-wrap items-center gap-1 rounded-lg border border-trs-border bg-trs-surface-alt p-0.5 text-xs font-bold">
+								<button
+									type="button"
+									onclick={() => (factionFilter = 'all')}
+									class="rounded-md px-2.5 py-1 transition-colors {factionFilter === 'all'
+										? 'bg-[#c89a3c] text-[#2b1e10] shadow-2xs'
+										: 'text-trs-muted hover:text-trs-ink'}"
+								>
+									{t('maps.factionAll')} ({factionCounts.all})
+								</button>
+								<button
+									type="button"
+									onclick={() => (factionFilter = 'player')}
+									class="rounded-md px-2.5 py-1 transition-colors {factionFilter === 'player'
+										? 'bg-[#26497a] text-white shadow-2xs'
+										: 'text-trs-muted hover:text-trs-ink'}"
+								>
+									{t('maps.factionPlayer')} ({factionCounts.player})
+								</button>
+								<button
+									type="button"
+									onclick={() => (factionFilter = 'npc')}
+									class="rounded-md px-2.5 py-1 transition-colors {factionFilter === 'npc'
+										? 'bg-[#1d754e] text-white shadow-2xs'
+										: 'text-trs-muted hover:text-trs-ink'}"
+								>
+									{t('maps.factionNpc')} ({factionCounts.npc})
+								</button>
+								<button
+									type="button"
+									onclick={() => (factionFilter = 'enemy')}
+									class="rounded-md px-2.5 py-1 transition-colors {factionFilter === 'enemy'
+										? 'bg-[#9e2a2b] text-white shadow-2xs'
+										: 'text-trs-muted hover:text-trs-ink'}"
+								>
+									{t('maps.factionEnemy')} ({factionCounts.enemy})
+								</button>
+							</div>
 							<select
 								bind:value={udataFilter}
 								class="rounded-lg border border-trs-border bg-trs-bg/60 py-1.5 pr-8 pl-3 text-xs font-semibold text-trs-ink focus:border-trs-gold focus:ring-2 focus:ring-trs-gold/30"
@@ -916,7 +1039,7 @@
 							<input
 								type="text"
 								bind:value={rosterSearch}
-								placeholder="Filter unit or class..."
+								placeholder="Filter unit, class, or event..."
 								class="rounded-lg border border-trs-border bg-trs-bg/60 px-3 py-1.5 text-xs text-trs-ink placeholder:text-trs-muted focus:border-trs-gold focus:ring-2 focus:ring-trs-gold/30"
 							/>
 						</div>
@@ -928,7 +1051,8 @@
 						<table class="min-w-full align-middle text-xs">
 							<thead>
 								<tr class="border-b-2 border-trs-border text-left text-trs-heading">
-									<th class="py-2 pr-3 font-semibold">UDATA</th>
+									<th class="py-2 pr-3 font-semibold">UDATA / Spawn</th>
+									<th class="px-3 py-2 font-semibold">Faction</th>
 									<th class="px-3 py-2 font-semibold">Unit</th>
 									<th class="px-3 py-2 font-semibold">Class</th>
 									<th class="px-3 py-2 text-center font-semibold">Lv</th>
@@ -942,7 +1066,19 @@
 									{@const cl = classesById.get(row.classId)}
 									<tr class="hover:bg-trs-surface-alt/50">
 										<td class="py-2 pr-3 font-mono text-[11px] text-trs-muted">
-											{row.udataFile} #{row.index}
+											<div>{row.udataFile} #{row.index}</div>
+											{#if row.x != null && row.y != null}
+												<div class="text-[10px] text-trs-heading">
+													({row.x}, {row.y}){row.spawnNote ? ` · ${row.spawnNote}` : ''}
+												</div>
+											{:else if row.spawnNote}
+												<div class="text-[10px] text-trs-heading">{row.spawnNote}</div>
+											{/if}
+										</td>
+										<td class="px-3 py-2 whitespace-nowrap">
+											<span class="rounded-full border px-2 py-0.5 text-[10px] font-bold {factionBadgeClass(row.faction)}">
+												{factionLabel(row.faction)}
+											</span>
 										</td>
 										<td class="px-3 py-2">
 											{#if ch}
@@ -1034,6 +1170,7 @@
 	<DialogueModal
 		fileId={dialogueModalState.fileId}
 		highlightRecordId={dialogueModalState.highlightRecordId ?? null}
+		singleSceneOnly={dialogueModalState.singleSceneOnly ?? false}
 		title={dialogueModalState.title}
 		onClose={() => (dialogueModalState = null)}
 	/>

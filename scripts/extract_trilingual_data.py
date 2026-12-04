@@ -291,15 +291,27 @@ def normalize_en_canonical(text: str) -> str:
     s = re.sub(r"\bKrisheena\b", "Krishna", s)
     s = re.sub(r"\bRina\b", "Lina", s)
     s = re.sub(r"\bEstelle\b", "Esther", s)
+    # Normalize alt/misspelled canonical EN names across prose/walkthrough/UI text
+    s = s.replace("Gwenchaos", "Guenchaos").replace("Ruka", "Luca")
+    s = re.sub(r"\bDomes\b", "Dommes", s)
+    s = re.sub(r"\bDolk\b", "Doruk", s)
+    s = re.sub(r"\bDorm\b", "Dholm", s)
+    s = re.sub(r"\bEllis\b", "Eritz", s)
+    s = re.sub(r"\bAndere\b", "Andrew", s)
+    s = re.sub(r"\bKarla\b", "Carla", s)
     # Strip kingdom Verge without touching "to the verge of" / "converge"
     s = re.sub(r"\bVerge(?=\s*(?:/|Army|Kingdom|Knight|Bishop|Lady|Hub|of\s+Canaan|,|;))", "Verje", s)
-    # Strip duplicated parentheticals like "Alfred (Alfred)", "Codha (Codha, ...)", "(Codha)"
-    s = re.sub(r"<strong>([^<]+)</strong>\s*\(\s*(?:<code>)?\1(?:</code>)?\s*,?\s*", r"<strong>\1</strong> (", s)
-    s = re.sub(r"(?:<code>)?([A-Z][A-Za-z'\-]+)(?:</code>)?\s*\(\s*(?:<code>)?\1(?:</code>)?\s*\)", r"\1", s)
-    s = re.sub(r"\b([A-Z][A-Za-z'\-]+)\s*\(\s*\1\s*,?\s*", r"\1 (", s)
-    s = re.sub(r"\b(Duke|Paladin|Bishop|General|Knight|Pirate|Hero|Princess|Bandit|Mage|Priest|Archer|Fighter|Lord|Sniper|Troubadour|Pegasus Knight|Armor Knight|Bow Master|Swordfighter|Dragon Knight)\s+(?:<code>)?\1(?:</code>)?\b", r"\1", s)
-    s = re.sub(r"\s*\(\s*<code>(?:Codha|Russ|Esther|Muse)</code>(?=[,\s\)])", " (", s)
+    # Strip duplicated parentheticals like "Alfred (Alfred)", "Narron (Narron,)", "Shop (shop)", "Dorm (Dholm)"
+    s = re.sub(r"<strong>([^<]+)</strong>\s*\(\s*(?:<code>)?\1(?:</code>)?\s*,?\s*", r"<strong>\1</strong> (", s, flags=re.I)
+    s = re.sub(r"(?:<code>)?([A-Za-z][A-Za-z'\- ]+?)(?:</code>)?\s*\(\s*(?:<code>)?\1(?:</code>)?\s*,?\s*\)", r"\1", s, flags=re.I)
+    s = re.sub(r"\b([A-Za-z][A-Za-z'\-]+)\s*\(\s*\1\s*,?\s*\)", r"\1", s, flags=re.I)
+    s = re.sub(r"\b([A-Z][A-Za-z'\-]+)\s*\(\s*\1\s*,\s*", r"\1 (", s)
+    # Collapse "<code>Word</code> Word" and "Word <code>Word</code>" duplicates inside HTML
+    s = re.sub(r"<code>([^<]+)</code>\s+\1\b", r"\1", s)
+    s = re.sub(r"\b(Duke|Paladin|Bishop|General|Knight|Pirate|Hero|Princess|Bandit|Mage|Priest|Archer|Fighter|Lord|Sniper|Troubadour|Pegasus Knight|Armor Knight|Bow Master|Swordfighter|Dragon Knight|Dark Knight|Silver Paladin|Gold Paladin|Bronze Paladin|Axe Fighter|Bow Knight|Sergeant|Thief|Sister|Shaman|Shadow Knight|Door Key)\s+(?:<code>)?\1(?:</code>)?\b", r"\1", s)
+    s = re.sub(r"\s*\(\s*<code>(?:Codha|Russ|Esther|Muse|Shigen|Plum|Roger|Vega|Enteh|Bartz|Julia|Kreiss|Arkis|Garo|Narron|Luca|Ezekiel|Lee)</code>(?=[,\s\)])", " (", s)
     s = re.sub(r"\(\s*,\s*", "(", s)
+    s = re.sub(r",\s*\)", ")", s)
     s = re.sub(r"\(\s*\)", "", s)
     s = re.sub(r"\bin\s+and\b", "and", s)
     s = re.sub(r"\(\s+", "(", s)
@@ -2326,7 +2338,15 @@ def main():
                 xbox_bf_ids.add(bf_num)
 
     # Classes array (build first so baseStats & walkthrough cleaner can look up caps/names)
-    # SLPS_031.77 0x8008c80c..0x8008c824 maps generic units to BF(500 + classId + 150 * isFemale).
+    # SLPS_031.77 0x8008c80c..0x8008c824 maps generic units to BF(500 + classId + 150 * isFemale),
+    # and 0x80051f24..0x80052090 maps unit chibi sheets to /U1/U(classId + 200 * isFemale).
+    units_asset_dir = out_assets / "sprites/units"
+    available_u_ids: set[int] = set()
+    if units_asset_dir.exists():
+        for u_p in units_asset_dir.iterdir():
+            if u_p.is_dir() and u_p.name.startswith("U") and u_p.name[1:].isdigit() and (u_p / "s_d.webp").exists():
+                available_u_ids.add(int(u_p.name[1:]))
+
     classes: list[dict[str, Any]] = []
     for cls in slps_jp["classes"]:
         cid = cls["id"]
@@ -2354,6 +2374,8 @@ def main():
             cls_portrait = None
         if alt_cls_portrait == cls_portrait:
             alt_cls_portrait = None
+        u_cls_id = cid if cid in available_u_ids else ((cid - 1) if (cid - 1) in available_u_ids else 0)
+        alt_u_cls_id = (200 + cid) if (200 + cid) in available_u_ids else None
         classes.append(
             {
                 "id": cid,
@@ -2367,6 +2389,10 @@ def main():
                 "movCap": 12,
                 "classPortraitPath": cls_portrait,
                 "altClassPortraitPath": alt_cls_portrait,
+                "mapSpriteId": f"U{u_cls_id:03d}",
+                "mapSpritePath": f"assets/sprites/units/U{u_cls_id:03d}/s_d.webp",
+                "altMapSpriteId": f"U{alt_u_cls_id:03d}" if alt_u_cls_id is not None else None,
+                "altMapSpritePath": f"assets/sprites/units/U{alt_u_cls_id:03d}/s_d.webp" if alt_u_cls_id is not None else None,
                 "caps": {
                     "mhp": cls["mhpCap"], "str": cls["strCap"], "skl": cls["sklCap"],
                     "agi": cls["agiCap"], "def": cls["defCap"], "mag": cls["magCap"], "wlv": cls["wlvCap"],
@@ -2891,26 +2917,102 @@ def main():
             else []
         )
 
+        # SLPS_031.77 0x80051f24..0x80052090 + 0xaf38c map unit chibi sprite sheets (/U1/Uxxx/s_d.webp)
+        char_is_female = bool(canon_u.get("isFemale")) if canon_u else False
+        def_cls_id = canon_u["classId"] if canon_u else None
+        if cid == 5 and 54 in available_u_ids:
+            u_char_id = 54  # SLPS 0xaf38c Sasha Princess override
+        elif def_cls_id is not None:
+            if char_is_female and (200 + def_cls_id) in available_u_ids:
+                u_char_id = 200 + def_cls_id
+            elif def_cls_id in available_u_ids:
+                u_char_id = def_cls_id
+            elif (def_cls_id - 1) in available_u_ids:
+                u_char_id = def_cls_id - 1
+            else:
+                u_char_id = 140 if 140 in available_u_ids else 0
+        else:
+            u_char_id = 140 if 140 in available_u_ids else 0
+
+        innate_ids = list(canon_u.get("skillIds", [])) if canon_u else []
+        innate_set = set(innate_ids)
+        promo_skills: list[dict[str, Any]] = []
+        if wt_row and cid in PLAYABLE_PROMO_META:
+            promo_status, promo_steps_meta, raw_super_ok, promo_summary = PLAYABLE_PROMO_META[cid]
+            seen_promo_skill: set[tuple[int, int]] = set()
+            for (st_cid, _meth, _iid, _mlv, _sn) in promo_steps_meta:
+                if not st_cid or st_cid not in class_by_id:
+                    continue
+                t_cls = class_by_id[st_cid]
+                for sk_id in t_cls.get("skillIds", []):
+                    if sk_id not in innate_set and (st_cid, sk_id) not in seen_promo_skill:
+                        seen_promo_skill.add((st_cid, sk_id))
+                        promo_skills.append({
+                            "classId": st_cid,
+                            "className": t_cls["name"],
+                            "skillId": sk_id,
+                            "source": "class_innate",
+                            "level": None,
+                        })
+                if g:
+                    for cs in g.get("conditionalSkills", []):
+                        if cs.get("requiredClassId") == st_cid:
+                            sk_id = int(cs["skillId"])
+                            if (st_cid, sk_id) not in seen_promo_skill:
+                                seen_promo_skill.add((st_cid, sk_id))
+                            promo_skills.append({
+                                "classId": st_cid,
+                                "className": t_cls["name"],
+                                "skillId": sk_id,
+                                "source": "class_level",
+                                "level": int(cs["level"]),
+                            })
+            promo_block = {
+                "status": promo_status,
+                "steps": [
+                    {
+                        "targetClassId": st_cid,
+                        "targetClassName": (
+                            class_by_id[st_cid]["name"]
+                            if st_cid and st_cid in class_by_id
+                            else {"en": "Unknown", "ja": "不明", "vi": "Không rõ"}
+                        ),
+                        "method": st_meth,
+                        "itemId": st_iid,
+                        "minLevel": st_lv,
+                        "note": st_note,
+                    }
+                    for (st_cid, st_meth, st_iid, st_lv, st_note) in promo_steps_meta
+                ],
+                "superProofEligible": bool(raw_super_ok) if promo_status != "none" else False,
+                "summary": promo_summary,
+            }
+        else:
+            promo_block = None
+
         characters.append(
             {
                 "id": cid,
                 "name": {"en": normalize_en_canonical(en or ja), "ja": ja or en, "vi": vi or normalize_en_canonical(en) or ja},
                 "role": role,
                 "isPlayable": wt_row is not None,
-                "isFemale": bool(canon_u.get("isFemale")) if canon_u else False,
+                "isFemale": char_is_female,
                 "rosterOrder": wt_row["order"] if wt_row else None,
                 "portraitId": primary_portrait["id"] if primary_portrait else None,
                 "portraitPath": primary_portrait["path"] if primary_portrait else None,
                 "talkPortraitPath": talk_portrait_path,
                 "portraits": portraits_variants,
+                "mapSpriteId": f"U{u_char_id:03d}",
+                "mapSpritePath": f"assets/sprites/units/U{u_char_id:03d}/s_d.webp",
                 "titles": [t["name"] for t in title_by_char.get(cid, [])],
-                "defaultClassId": canon_u["classId"] if canon_u else None,
+                "defaultClassId": def_cls_id,
                 "baseLevel": canon_u["lv"] if canon_u else None,
                 "baseStats": compute_base_stats(canon_u) if canon_u else None,
                 "maxHpCap": 60,
                 "luckCap": 30,
                 "movCap": 12,
-                "innateSkillIds": list(canon_u.get("skillIds", [])) if canon_u else [],
+                "innateSkillIds": innate_ids,
+                "promotionSkills": promo_skills,
                 "startingWeapons": starting_weapons,
                 "startingItems": starting_items,
                 "appearances": appearances,
@@ -2920,30 +3022,7 @@ def main():
                     "luk": g["luk"], "def": g["def"], "wlv": g["wlv"], "mag": g["mag"], "mov": g["mov"],
                 } if g else None,
                 "conditionalSkills": g["conditionalSkills"] if g else [],
-                "promotion": (
-                    {
-                        "status": PLAYABLE_PROMO_META[cid][0],
-                        "steps": [
-                            {
-                                "targetClassId": st_cid,
-                                "targetClassName": (
-                                    class_by_id[st_cid]["name"]
-                                    if st_cid and st_cid in class_by_id
-                                    else {"en": "Unknown", "ja": "不明", "vi": "Không rõ"}
-                                ),
-                                "method": st_meth,
-                                "itemId": st_iid,
-                                "minLevel": st_lv,
-                                "note": st_note,
-                            }
-                            for (st_cid, st_meth, st_iid, st_lv, st_note) in PLAYABLE_PROMO_META[cid][1]
-                        ],
-                        "superProofEligible": PLAYABLE_PROMO_META[cid][2],
-                        "summary": PLAYABLE_PROMO_META[cid][3],
-                    }
-                    if wt_row and cid in PLAYABLE_PROMO_META
-                    else None
-                ),
+                "promotion": promo_block,
                 "joinInfo": (
                     {
                         "mapId": PLAYABLE_JOIN_META[cid][0],
@@ -3550,6 +3629,7 @@ def main():
 
     dlg_index: list[dict[str, Any]] = []
     dlg_record_ids: dict[str, set[int]] = {}
+    dlg_entries_by_fid: dict[str, list[dict[str, Any]]] = {}
     aligned_en = 0
     aligned_vi = 0
     total_files = 0
@@ -3675,6 +3755,7 @@ def main():
             dlg_title = build_dialogue_title(stem, merged_entries)
             file_id = f"{category}_{stem}"
             dlg_record_ids[file_id] = {int(me["recordId"]) for me in merged_entries if me.get("recordId") is not None}
+            dlg_entries_by_fid[file_id] = merged_entries
             out_file = dlg_files_dir / f"{file_id}.json"
             out_file.write_text(
                 json.dumps(
@@ -3750,29 +3831,84 @@ def main():
         ud = json.loads(ufile.read_text("utf-8"))
         udata_cache[ud["file"].upper()] = [r for r in ud.get("records", []) if not r.get("isZeroStub")]
 
-    # Build authoritative BMxx -> [UDATA*.DAT] map (fixing the slps["udataMapTable"]["primary"] BM01 collision bug)
+    # Build chapterOrder map (0 = Prologue BM00, 1..40 = Maps 1..40, None = Extra maps)
+    bm_chapter_order: dict[str, int] = {"BM00": 0}
+    for ch_o in wt.get("chapters", []):
+        m_id_o = ch_o.get("mapId")
+        if not m_id_o:
+            continue
+        if m_id_o == "BM00":
+            bm_chapter_order[m_id_o] = 0
+        else:
+            m_num_o = re.match(r"^map-(\d+)", str(ch_o.get("id", "")))
+            if m_num_o:
+                bm_chapter_order[m_id_o] = int(m_num_o.group(1))
+
+    # Ground-truth campaign BMxx -> [UDATA*.DAT] map (fixing teams.json / bmDispatch swaps & missing caves/naval maps)
     EXPLICIT_BM_UDATA: dict[str, list[str]] = {
         "BM00": ["UDATA00.DAT"],
         "BM01": ["UDATA01.DAT", "UDATAE01.DAT"],
         "BM02": ["UDATA02.DAT"],
         "BM03": ["UDATA03.DAT"],
-        "BM04": ["UDATA04.DAT", "UDATA19.DAT"],
-        "BM05": ["UDATA05.DAT", "UDATA39.DAT"],
-        "BM06": ["UDATA06.DAT"],
-        "BM07": ["UDATA07.DAT"],
+        "BM04": ["UDATA04.DAT", "UDATA19.DAT", "UDATAE35.DAT"],
+        "BM05": ["UDATA05.DAT"],
+        "BM06": ["UDATA06.DAT", "UDATAE37.DAT"],
+        "BM07": ["UDATA07.DAT", "UDATAE07.DAT"],
         "BM08": ["UDATA08.DAT", "UDATA28.DAT"],
-        "BM10": ["UDATA10.DAT", "UDATA17.DAT"],
+        "BM90": ["UDATA09.DAT", "UDATAE27.DAT"],
+        "BM10": ["UDATA10.DAT", "UDATA17.DAT", "UDATAE41.DAT"],
+        "BM61": ["UDATA23.DAT"],
+        "BM65": ["UDATA24.DAT", "UDATAE97.DAT"],
+        "BM106": ["UDATA53.DAT", "UDATA25.DAT"],
+        "BM55": ["UDATA83.DAT"],
+        "BM104": ["UDATA40.DAT"],
+        "BM69": ["UDATA36.DAT"],
+        "BM11": ["UDATA11.DAT", "UDATAE12.DAT", "UDATAE39.DAT"],
+        "BM12": ["UDATA12.DAT", "UDATAE40.DAT"],
+        "BM92": ["UDATA20.DAT"],
+        "BM25": ["UDATA56.DAT"],
+        "BM102": ["UDATA54.DAT", "UDATAS04.DAT", "UDATAE84.DAT"],
+        "BM108": ["UDATA59.DAT"],
+        "BM103": ["UDATA15.DAT", "UDATA16.DAT"],
+        "BM13": ["UDATA13.DAT", "UDATAE15.DAT"],
+        "BM28": ["UDATA37.DAT", "UDATA38.DAT"],
+        "BM16": ["UDATA14.DAT", "UDATAS08.DAT"],
+        "BM19": ["UDATA42.DAT", "UDATA43.DAT"],
+        "BM112": ["UDATA64.DAT"],
+        "BM107": ["UDATA63.DAT", "UDATAS05.DAT"],
+        "BM105": ["UDATA67.DAT", "UDATAE04.DAT"],
+        "BM76": ["UDATA65.DAT", "UDATAE68.DAT"],
+        "BM79": ["UDATA69.DAT"],
+        "BM78": ["UDATA71.DAT"],
+        "BM30": ["UDATA70.DAT"],
+        "BM17": ["UDATA44.DAT"],
+        "BM18": ["UDATA45.DAT", "UDATAE55.DAT", "UDATAE67.DAT"],
+        "BM29": ["UDATA46.DAT", "UDATAE70.DAT", "UDATAS01.DAT"],
+        "BM21": ["UDATA48.DAT"],
+        "BM32": ["UDATA72.DAT", "UDATAE94.DAT"],
+        "BM31": ["UDATA49.DAT"],
+        "BM27": ["UDATA50.DAT", "UDATAS06.DAT", "UDATAE83.DAT", "UDATAE72.DAT"],
+    }
+    # Scenes whose bytecode ID appears in multiple BM*.events.json files -> pin canonical owner map
+    SHARED_SCENE_OWNER: dict[int, str] = {
+        6: "BM02",    # Julia recruitment
+        28: "BM10",   # Leonie + Pavlov
+        98: "BM08",   # Isura Pirates
+        99: "BM08",   # Pirate NPC + Isura Pirates
+        108: "BM08",  # Holy Dragon Neuron NPC
+        141: "BM16",  # Mercenary reinforcement
+        191: "BM17",  # Verna Ally
+        193: "BM17",  # Hagar Enemy
+        195: "BM18",  # Theodora Enemy
+        198: "BM76",  # Gladiator NPCs
+        214: "BM65",  # Doruk Enemy
     }
     bm_dispatch = bbin_jp.get("bmDispatch", {})
-    bm_to_udata: dict[str, list[str]] = {}
-    for bm_k, ulist in EXPLICIT_BM_UDATA.items():
-        for uf_e in ulist:
-            if udata_cache.get(uf_e):
-                bm_to_udata.setdefault(bm_k, []).append(uf_e)
+    bm_to_udata: dict[str, list[str]] = {k: [uf for uf in v if udata_cache.get(uf)] for k, v in EXPLICIT_BM_UDATA.items()}
     for t_ent in teams_jp.get("teams", []):
         bm_k = bm_dispatch.get(str(t_ent.get("teamId")))
         uf_e = str(t_ent.get("udataFileName") or "").upper()
-        if not bm_k or not uf_e or not udata_cache.get(uf_e):
+        if not bm_k or bm_k in EXPLICIT_BM_UDATA or not uf_e or not udata_cache.get(uf_e):
             continue
         if uf_e in ("UDATA00.DAT", "UDATA01.DAT", "UDATA02.DAT", "UDATA03.DAT", "UDATA06.DAT", "UDATA07.DAT"):
             continue
@@ -3780,12 +3916,12 @@ def main():
             bm_to_udata[bm_k].append(uf_e)
     for ev_p in sorted((extracted / "maps").glob("BM*.events.json")):
         bm_k = ev_p.name.split(".")[0]
+        if bm_k in EXPLICIT_BM_UDATA:
+            continue
         ev_txt = ev_p.read_text("utf-8", errors="ignore")
         for u_ref in re.findall(r"UDATA[A-Z0-9]+", ev_txt):
             uf_e = f"{u_ref.upper()}.DAT"
-            if uf_e in ("UDATAE00.DAT", "UDATAE41.DAT", "UDATAD01.DAT"):
-                continue
-            if uf_e == "UDATA45.DAT" and bm_k != "BM18":
+            if uf_e in ("UDATAE00.DAT", "UDATAE41.DAT", "UDATAD01.DAT", "UDATA45.DAT", "UDATA39.DAT"):
                 continue
             if udata_cache.get(uf_e) and uf_e not in bm_to_udata.setdefault(bm_k, []):
                 bm_to_udata[bm_k].append(uf_e)
@@ -3806,7 +3942,41 @@ def main():
                 return int(sh["index"])
         return None
 
-    def enrich_spot(sp: dict[str, Any], map_id: str, dlg_fid: str | None) -> dict[str, Any]:
+    ITEM_SCENE_KEYWORDS: dict[int, list[str]] = {
+        129: ["herb", "薬草", "cỏ"],
+        132: ["charm", "miracle", "お守り", "ex gave it", "throw it out"],
+        133: ["crest", "knight", "あかし", "huy hiệu"],
+        134: ["crest", "hero", "あかし", "huy hiệu"],
+        135: ["cloak", "sage", "ローブ", "áo choàng"],
+        150: ["potion", "medicine", "薬", "thuốc"],
+        153: ["potion", "medicine", "薬", "thuốc"],
+        167: ["shield", "盾", "khiên"],
+        168: ["shield", "magic", "盾", "khiên"],
+        170: ["hammer", "ハンマー", "búa"],
+        173: ["bridge", "key", "カギ", "chìa"],
+        191: ["scroll", "書", "cuộn"],
+        201: ["book", "secret", "peak", "奥義", "sách"],
+        203: ["potion", "medicine", "薬", "thuốc"],
+        205: ["naval academy", "at sea", "海戦", "hải chiến"],
+    }
+    EXPLICIT_SPOT_SCENES: dict[tuple[str, int, int], int] = {
+        ("BM01", 20, 7): 0,   # Herb
+        ("BM01", 16, 7): 1,   # Naval Academy (Sea Fighter)
+        ("BM01", 19, 7): 2,   # Leather Shield
+        ("BM01", 17, 5): 3,   # Master Potion
+        ("BM01", 17, 7): 5,   # Miracle Charm
+        ("BM01", 19, 5): 6,   # South Drawbridge villager
+        ("BM01", 16, 5): 7,   # Verje knights / Sister Enteh villager
+        ("BM01", 16, 10): 8,  # Drawbridge / Roger & Mel house story
+    }
+
+    def enrich_spot(
+        sp: dict[str, Any],
+        map_id: str,
+        dlg_fid: str | None,
+        sc_by_id: dict[int, dict[str, Any]],
+        used_rids: set[int] | None = None,
+    ) -> dict[str, Any]:
         out_sp = dict(sp)
         k_str = str(out_sp.get("kind") or "")
         if k_str in SHOP_KIND_TO_SLPS:
@@ -3817,11 +3987,71 @@ def main():
         if iid > 0 and iid in item_by_id:
             out_sp["itemName"] = item_by_id[iid]["name"]
         sc_raw = int(out_sp.get("eventSceneId") or out_sp.get("sceneId") or 0)
-        if dlg_fid and sc_raw > 0:
+        sx = int(out_sp.get("x") or 0)
+        sy = int(out_sp.get("y") or 0)
+        if dlg_fid and (sc_raw > 0 or k_str in ("House", "Village", "Event", "Seize")):
             out_sp["dialogueFileId"] = dlg_fid
-            out_sp["verifiedSceneId"] = sc_raw if sc_raw in dlg_record_ids.get(dlg_fid, set()) else None
-        elif dlg_fid and k_str in ("House", "Village", "Event", "Seize"):
-            out_sp["dialogueFileId"] = dlg_fid
+            valid_ids = dlg_record_ids.get(dlg_fid, set())
+            entries_dl = dlg_entries_by_fid.get(dlg_fid, [])
+            ver_id: int | None = None
+            if (map_id, sx, sy) in EXPLICIT_SPOT_SCENES:
+                cand = EXPLICIT_SPOT_SCENES[(map_id, sx, sy)]
+                if cand in valid_ids:
+                    ver_id = cand
+            if ver_id is None and sc_raw > 0 and sc_raw in valid_ids:
+                ver_id = sc_raw
+            if ver_id is None and sc_raw > 0 and sc_raw in sc_by_id:
+                for dl in sc_by_id[sc_raw].get("dialogues") or []:
+                    mid_dl = dl.get("messageId")
+                    if isinstance(mid_dl, int) and mid_dl in valid_ids:
+                        ver_id = mid_dl
+                        break
+            if ver_id is None and iid > 0 and entries_dl:
+                kws = []
+                if iid in item_by_id:
+                    nm_en = (item_by_id[iid]["name"].get("en") or "").lower()
+                    nm_ja = item_by_id[iid]["name"].get("ja") or ""
+                    if nm_en and not nm_en.startswith("item #"):
+                        kws.append(nm_en)
+                    if nm_ja and not nm_ja.startswith("Item #"):
+                        kws.append(nm_ja)
+                kws.extend(ITEM_SCENE_KEYWORDS.get(iid, []))
+                matched_rids = [
+                    int(me["recordId"]) for me in entries_dl
+                    if me.get("recordId") is not None
+                    and any(
+                        kw in ((me.get("text") or {}).get("en") or "").lower()
+                        or kw in ((me.get("text") or {}).get("ja") or "")
+                        for kw in kws
+                    )
+                ]
+                if matched_rids:
+                    if used_rids is not None:
+                        unused_m = [r for r in matched_rids if r not in used_rids]
+                        ver_id = unused_m[0] if unused_m else matched_rids[0]
+                    else:
+                        ver_id = matched_rids[0]
+            if ver_id is None and k_str in ("House", "Village") and entries_dl:
+                villager_rids = [
+                    int(me["recordId"]) for me in entries_dl
+                    if me.get("recordId") is not None
+                    and not me.get("isMetadata")
+                    and int(me["recordId"]) < 100
+                    and any(tr.get("speakerCharId") is None for tr in (me.get("turns") or []))
+                ]
+                if villager_rids:
+                    if used_rids is not None:
+                        unused_v = [r for r in villager_rids if r not in used_rids]
+                        if unused_v:
+                            ver_id = unused_v[0]
+                    else:
+                        ver_id = villager_rids[0]
+            if ver_id is not None:
+                out_sp["verifiedSceneId"] = ver_id
+                if used_rids is not None:
+                    used_rids.add(ver_id)
+            elif sc_raw > 0:
+                out_sp["verifiedSceneId"] = None
         return out_sp
 
     map_index: list[dict[str, Any]] = []
@@ -3849,27 +4079,95 @@ def main():
             if cand_fid in dlg_record_ids:
                 dlg_fid = cand_fid
 
-        linked_udata: list[str] = bm_to_udata.get(map_id, [])
+        sc_by_id: dict[int, dict[str, Any]] = {
+            int(sc["sceneId"]): sc
+            for sc in events.get("scenes", [])
+            if sc.get("sceneId") is not None
+        }
+
+        linked_udata: list[str] = list(bm_to_udata.get(map_id, []))
         spawns: list[dict[str, Any]] = []
         for uf in linked_udata:
+            base_faction = "player" if uf in ("UDATA00.DAT", "UDATA01.DAT") else "enemy"
             for rec in udata_cache.get(uf, []):
+                cid_r = int(rec.get("decodedCharId", 0))
+                if cid_r <= 0:
+                    continue
                 spawns.append(
                     {
                         "udataFile": uf,
                         "index": rec["index"],
-                        "charId": rec.get("decodedCharId", 0),
+                        "charId": cid_r,
                         "classId": rec.get("decodedClassId", 0),
                         "level": rec.get("decodedLevel", 1),
                         "aiByte": rec.get("decodedAiByte", 0),
                         "items": rec.get("decodedItems", []),
+                        "faction": base_faction,
                     }
                 )
 
-        spots_enriched = [enrich_spot(sp, map_id, dlg_fid) for sp in meta.get("interactiveSpots", [])]
-        spot_events_enriched = [enrich_spot(se, map_id, dlg_fid) for se in events.get("spotEvents", [])]
+        # Merge owned BM*.events.json spawns (player / npc / enemy reinforcement coordinates & event-only units)
+        seen_ev_spawns: set[tuple[str, int, str, int | None, int | None]] = set()
+        for sc in events.get("scenes", []):
+            sc_id = int(sc.get("sceneId") or 0)
+            if sc_id in SHARED_SCENE_OWNER and SHARED_SCENE_OWNER[sc_id] != map_id:
+                continue
+            for ev_sp in sc.get("spawns", []):
+                ev_uf = str(ev_sp.get("udataFile") or "").upper()
+                ev_cid = int(ev_sp.get("charId") or 0)
+                if not ev_uf or ev_cid <= 0:
+                    continue
+                f_raw = str(ev_sp.get("factionName") or "Enemy")
+                ev_faction = "player" if f_raw == "Ally" else ("npc" if f_raw == "Npc" else "enemy")
+                ev_x = ev_sp.get("x")
+                ev_y = ev_sp.get("y")
+                dedup_k = (ev_uf, ev_cid, ev_faction, ev_x, ev_y)
+                if dedup_k in seen_ev_spawns:
+                    continue
+                seen_ev_spawns.add(dedup_k)
+
+                matched_slot = next(
+                    (
+                        r for r in spawns
+                        if r["udataFile"] == ev_uf and r["charId"] == ev_cid and "x" not in r
+                    ),
+                    None,
+                )
+                if matched_slot is not None:
+                    matched_slot["faction"] = ev_faction
+                    if ev_x is not None:
+                        matched_slot["x"] = ev_x
+                    if ev_y is not None:
+                        matched_slot["y"] = ev_y
+                    matched_slot["spawnNote"] = f"Scene {sc_id}"
+                else:
+                    pool_recs = udata_cache.get(ev_uf, [])
+                    rec_ev = next((r for r in pool_recs if int(r.get("decodedCharId", 0)) == ev_cid), None)
+                    if rec_ev is not None:
+                        spawns.append(
+                            {
+                                "udataFile": ev_uf,
+                                "index": rec_ev["index"],
+                                "charId": ev_cid,
+                                "classId": rec_ev.get("decodedClassId", 0),
+                                "level": rec_ev.get("decodedLevel", 1),
+                                "aiByte": rec_ev.get("decodedAiByte", 0),
+                                "items": rec_ev.get("decodedItems", []),
+                                "faction": ev_faction,
+                                **({"x": ev_x} if ev_x is not None else {}),
+                                **({"y": ev_y} if ev_y is not None else {}),
+                                "spawnNote": f"Scene {sc_id}",
+                            }
+                        )
+
+        used_spot_rids: set[int] = set()
+        spots_enriched = [enrich_spot(sp, map_id, dlg_fid, sc_by_id, used_spot_rids) for sp in meta.get("interactiveSpots", [])]
+        spot_events_enriched = [enrich_spot(se, map_id, dlg_fid, sc_by_id) for se in events.get("spotEvents", [])]
+        ch_order = bm_chapter_order.get(map_id)
 
         map_payload = {
             "mapId": map_id,
+            "chapterOrder": ch_order,
             "image": f"assets/maps/{map_id}.webp",
             "pixelWidth": meta["pixelWidth"],
             "pixelHeight": meta["pixelHeight"],
@@ -3891,6 +4189,7 @@ def main():
         map_index.append(
             {
                 "mapId": map_id,
+                "chapterOrder": ch_order,
                 "tilesX": meta["tilesX"],
                 "tilesY": meta["tilesY"],
                 "pixelWidth": meta["pixelWidth"],
@@ -3901,6 +4200,7 @@ def main():
                 "udataFiles": linked_udata,
             }
         )
+    map_index.sort(key=lambda m: (0 if m["chapterOrder"] is not None else 1, m["chapterOrder"] if m["chapterOrder"] is not None else 999, natural_sort_key(m["mapId"])))
     (maps_out / "index.json").write_text(json.dumps(map_index, ensure_ascii=False, indent=2), "utf-8")
 
     # Enrich Walkthrough with tri-lingual tactics, treasures, shops, localized prose & endingSlides
@@ -3913,6 +4213,47 @@ def main():
         raw_bytes = base64.b64decode(raw_b64)
         cnt = min(int(sh_ent.get("count", 0)), len(raw_bytes))
         return [int(raw_bytes[i]) for i in range(cnt) if raw_bytes[i] > 0]
+
+    def clean_walkthrough_html_en(raw_html: str, ch_id: str, valid_boss_names: set[str]) -> str:
+        s = re.sub(r'<div class="sblk blk-rom">.*?</div>', "", raw_html, flags=re.S)
+        s = re.sub(r"\bROM\s*/\s*Notes\b", "", s)
+        # Clean bloated class/skill/gear headers inside blk-recruit items -> "<strong>Name</strong> (Class Lv N)"
+        def _clean_rec_blk(m: re.Match) -> str:
+            blk = re.sub(r"<code>([^<]+)</code>", r"\1", m.group(0))
+            blk = re.sub(r"<strong>([^<]+)</strong>\s*\(\s*\1\s*,\s*", r"<strong>\1</strong> (", blk)
+            blk = re.sub(
+                r"\(\s*(?:G\d+\s*\[\d+\]\s*)?([A-Za-z][^<:\n]*?)\s*Lv\s*(\d+)\s*,\s*(?:Skills|Gear|Items|WLV|Weapon)[^<\n]*?\)(?=\s*:)",
+                r"(\1 Lv \2)",
+                blk,
+            )
+            blk = re.sub(r"\(\s*([^<,;\n]+?)\s*,\s*Skills:[^<\n]+\)(?=\s*:)", r"(\1)", blk)
+            return normalize_en_canonical(blk)
+        s = re.sub(r'<div class="sblk blk-recruit">.*?</div>', _clean_rec_blk, s, flags=re.S)
+        # Filter phantom boss <li>/paragraphs inside blk-boss
+        def _clean_boss_blk(m: re.Match) -> str:
+            blk = m.group(0)
+            if not valid_boss_names:
+                return ""
+            if ch_id == "map-11-the-mage-of-leda-taurus-caves":
+                return '<div class="sblk blk-boss"><h4>Boss</h4><ul><li><strong>Yazam</strong> (Bandit Boss Lv 17): Holds <strong>Silver Sword</strong> (drop).</li></ul></div>'
+            if ch_id == "map-12-the-youth-from-brahd-mars-harbor":
+                return '<div class="sblk blk-boss"><h4>Boss</h4><ul><li><strong>Doruk</strong> (Dark Bishop Lv 3): Guards Mars Harbor reinforcement vanguard.</li></ul></div>'
+            def _keep_li(li_m: re.Match) -> str:
+                li_txt = li_m.group(0)
+                if re.search(r"<strong>\s*(?:Chief|Thief|Ruffian|Mage|Cultist)\s*</strong>", li_txt):
+                    return ""
+                if ch_id == "map-5-bm05-beyond-the-legend" and "Eisenbach" in li_txt:
+                    return ""
+                return li_txt
+            blk = re.sub(r"<li>.*?</li>", _keep_li, blk, flags=re.S)
+            blk = re.sub(r"<ul>\s*</ul>", "", blk)
+            return "" if "<li>" not in blk and "<p>" not in blk else blk
+        s = re.sub(r'<div class="sblk blk-boss">.*?</div>', _clean_boss_blk, s, flags=re.S)
+        # Strip inline <code>...</code> wrapper noise inside EN prose and collapse canonical names
+        s = re.sub(r"<code>(<code>[^<]+</code>)</code>", r"\1", s)
+        s = re.sub(r"\(\s*,\s*\)", "", s)
+        s = re.sub(r"\s{2,}", " ", s)
+        return normalize_en_canonical(s).strip()
 
     def build_chapter_localized_html(lang: str, ch: dict[str, Any], mp: dict[str, Any] | None,
                                          treasures: list[dict[str, Any]], ch_shops: list[dict[str, Any]],
@@ -3958,9 +4299,82 @@ def main():
             blocks.append(f'<div class="sblk blk-loot"><h4>{lbl["loot"]}</h4><ul>{"".join(lis)}</ul></div>')
         return "".join(blocks)
 
+    NAMED_MONSTER_BOSS_IDS = {238, 251, 252, 254, 255}
     for ch in wt.get("chapters", []):
+        ch_id = str(ch.get("id", ""))
         mid = ch.get("mapId")
         mp = map_payloads.get(mid) if mid else None
+        roster_list = mp.get("rosters", []) if mp else []
+        roster_cids = {int(r["charId"]) for r in roster_list}
+        roster_max_lv: dict[int, int] = {}
+        for r_m in roster_list:
+            rcid = int(r_m["charId"])
+            rlv = int(r_m.get("level") or 1)
+            if rcid not in roster_max_lv or rlv > roster_max_lv[rcid]:
+                roster_max_lv[rcid] = rlv
+
+        # Normalize top-level chapter fields
+        for fld in ("title", "objective", "summary"):
+            if isinstance(ch.get(fld), dict) and "en" in ch[fld]:
+                ch[fld]["en"] = normalize_en_canonical(ch[fld]["en"])
+
+        # Normalize recruit notes cleanly
+        for r_ch in ch.get("recruits") or []:
+            if isinstance(r_ch.get("name"), dict) and "en" in r_ch["name"]:
+                r_ch["name"]["en"] = normalize_en_canonical(r_ch["name"]["en"])
+            if isinstance(r_ch.get("className"), dict) and "en" in r_ch["className"]:
+                r_ch["className"]["en"] = normalize_en_canonical(r_ch["className"]["en"])
+            if isinstance(r_ch.get("notes"), dict) and "en" in r_ch["notes"]:
+                rn_en = normalize_en_canonical(r_ch["notes"]["en"])
+                rn_en = re.sub(r",\s*Skills:[^.;]+", "", rn_en)
+                r_ch["notes"]["en"] = re.sub(r"\s{2,}", " ", rn_en).strip()
+
+        # Audit & sanitize bosses against actual ROM UDATA map rosters
+        if ch_id == "map-11-the-mage-of-leda-taurus-caves":
+            y_char = next((c for c in characters if c["id"] == 137), None)
+            clean_bosses = [{
+                "charId": 137,
+                "name": y_char["name"] if y_char else {"en": "Yazam", "ja": "ヤザム", "vi": "Yazam"},
+                "level": roster_max_lv.get(137, 17),
+                "portraitPath": y_char["portraitPath"] if y_char else None,
+                "notes": {"en": "Bandit Leader (Lv 17, holds Silver Sword).", "ja": "山賊頭（Lv 17・銀の剣を所持）。", "vi": "Thủ lĩnh Sơn tặc (Lv 17, giữ Silver Sword)."},
+            }]
+        elif ch_id == "map-12-the-youth-from-brahd-mars-harbor":
+            d_char = next((c for c in characters if c["id"] == 167), None)
+            clean_bosses = [{
+                "charId": 167,
+                "name": d_char["name"] if d_char else {"en": "Doruk", "ja": "ドルク", "vi": "Doruk"},
+                "level": roster_max_lv.get(167, 3),
+                "portraitPath": d_char["portraitPath"] if d_char else None,
+                "notes": {"en": "Dark Bishop commanding Mars Harbor vanguard (Lv 3).", "ja": "マーズの港に現れる闇司祭（Lv 3）。", "vi": "Hắc Tư tế chỉ huy tiền quân Cảng Mars (Lv 3)."},
+            }]
+        else:
+            clean_bosses = []
+            for b in ch.get("bosses") or []:
+                bcid = b.get("charId")
+                if not isinstance(bcid, int) or bcid <= 0:
+                    continue
+                if bcid >= 180 and bcid not in NAMED_MONSTER_BOSS_IDS:
+                    continue
+                if roster_cids and bcid not in roster_cids:
+                    continue
+                b_out = dict(b)
+                if isinstance(b_out.get("name"), dict) and "en" in b_out["name"]:
+                    b_out["name"]["en"] = normalize_en_canonical(b_out["name"]["en"])
+                if isinstance(b_out.get("notes"), dict) and "en" in b_out["notes"]:
+                    b_out["notes"]["en"] = normalize_en_canonical(b_out["notes"]["en"])
+                if bcid in roster_max_lv:
+                    b_out["level"] = roster_max_lv[bcid]
+                elif b_out.get("level") is None:
+                    continue
+                clean_bosses.append(b_out)
+        ch["bosses"] = clean_bosses
+        valid_boss_names = {
+            str((b.get("name") or {}).get("en", "")).strip()
+            for b in clean_bosses
+            if (b.get("name") or {}).get("en")
+        }
+
         treasures: list[dict[str, Any]] = []
         ch_shops: list[dict[str, Any]] = []
         if mp:
@@ -3976,8 +4390,10 @@ def main():
                         "x": sp["x"], "y": sp["y"], "kind": sp.get("kind", "Shop"), "shopId": sp["shopId"],
                         "items": [{"id": ii, "name": item_by_id[ii]["name"]} for ii in iids if ii in item_by_id],
                     })
-        # Extract EN tactics snippet from proseHtml strategy list or summary
-        en_ph = ch.get("proseHtml", "")
+        # Extract clean EN tactics snippet & clean EN proseHtml (zero ROM/Notes & zero duplicate/phantom leaks)
+        raw_en_ph = ch.get("proseHtml", "") if isinstance(ch.get("proseHtml"), str) else (ch.get("proseHtml") or {}).get("en", "")
+        en_ph = clean_walkthrough_html_en(raw_en_ph, ch_id, valid_boss_names)
+        ch["proseHtml"] = en_ph
         strat_m = re.search(r'<div class="sblk blk-strat">.*?</div>', en_ph, re.S)
         en_strat = html.unescape(re.sub(r"<[^>]+>", " ", strat_m.group(0))) if strat_m else ""
         en_strat = normalize_en_canonical(re.sub(r"\s+", " ", en_strat).strip())[:320]

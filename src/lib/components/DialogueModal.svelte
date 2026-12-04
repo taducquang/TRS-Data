@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { base } from '$app/paths';
-	import { Columns3, ExternalLink, MessageSquareText, X } from 'lucide-svelte';
+	import { Columns3, ExternalLink, MessageSquareText, ScrollText, X } from 'lucide-svelte';
 	import PortraitBox from './PortraitBox.svelte';
 	import { i18n, loc, t } from '$lib/stores/i18n.svelte';
 	import { fetchData } from '$lib/utils/assets';
@@ -10,16 +10,23 @@
 		fileId: string;
 		highlightRecordId?: number | null;
 		title?: LocalizedInput;
+		singleSceneOnly?: boolean;
 		onClose: () => void;
 	}
 
-	let { fileId, highlightRecordId = null, title, onClose }: Props = $props();
+	let { fileId, highlightRecordId = null, title, singleSceneOnly, onClose }: Props = $props();
 
 	let loading = $state(true);
 	let error = $state('');
 	let data = $state<DialogueFile | null>(null);
 	let compareMode = $state(false);
+	let viewSingleScene = $state(false);
 	let scrollContainer = $state<HTMLDivElement | null>(null);
+
+	$effect(() => {
+		void fileId;
+		viewSingleScene = singleSceneOnly ?? (highlightRecordId != null);
+	});
 
 	$effect(() => {
 		let cancelled = false;
@@ -63,6 +70,16 @@
 		(data?.entries ?? []).filter((e) => !e.isMetadata)
 	);
 
+	let hasMatchingScene = $derived(
+		highlightRecordId != null && visibleEntries.some((e) => e.recordId === highlightRecordId)
+	);
+
+	let displayedEntries = $derived(
+		viewSingleScene && hasMatchingScene
+			? visibleEntries.filter((e) => e.recordId === highlightRecordId)
+			: visibleEntries
+	);
+
 	interface RenderedTurn {
 		key: string;
 		recordId: number;
@@ -75,7 +92,7 @@
 		let lastSpeakerKey = '';
 		let currentSide: 'left' | 'right' = 'left';
 
-		for (const entry of visibleEntries) {
+		for (const entry of displayedEntries) {
 			const turns: DialogueTurn[] =
 				entry.turns && entry.turns.length > 0
 					? entry.turns
@@ -115,13 +132,15 @@
 
 	function handleKeydown(e: KeyboardEvent) {
 		if (e.key === 'Escape') {
+			e.preventDefault();
 			e.stopPropagation();
+			e.stopImmediatePropagation();
 			onClose();
 		}
 	}
 </script>
 
-<svelte:window onkeydown={handleKeydown} />
+<svelte:window onkeydowncapture={handleKeydown} />
 
 <div
 	role="dialog"
@@ -156,6 +175,23 @@
 			</div>
 
 			<div class="flex flex-wrap items-center gap-2">
+				{#if hasMatchingScene && visibleEntries.length > 1}
+					<button
+						type="button"
+						onclick={() => (viewSingleScene = !viewSingleScene)}
+						class="inline-flex items-center gap-1.5 rounded border px-2.5 py-1 text-xs font-bold transition {viewSingleScene
+							? 'border-[#8f7a3e] bg-[#f6efd9] text-[#2b1e10] hover:border-[#2c2010]'
+							: 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'}"
+					>
+						<ScrollText class="size-3.5" />
+						<span>
+							{viewSingleScene
+								? `${t('status.showFullScript')} (${visibleEntries.length})`
+								: t('status.singleScene')}
+						</span>
+					</button>
+				{/if}
+
 				<button
 					type="button"
 					onclick={() => (compareMode = !compareMode)}

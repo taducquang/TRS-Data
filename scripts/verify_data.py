@@ -227,11 +227,37 @@ def main() -> int:
             errors.append(f"characters.json: char#{alt_cid} missing portrait {alt_bf}")
     if not char_by_id.get(12, {}).get("talkPortraitPath"):
         errors.append("characters.json: Zieg (#12) missing talkPortraitPath (expected EF533)")
+    for ch_u in chars:
+        msp = ch_u.get("mapSpritePath")
+        if not ch_u.get("mapSpriteId") or not msp or not (static_dir / msp).exists():
+            errors.append(f"characters.json: char#{ch_u['id']} invalid/missing mapSpritePath {msp!r}")
+            break
+    if char_by_id.get(5, {}).get("mapSpriteId") != "U054":
+        errors.append(f"characters.json: Sasha (#5) expected mapSpriteId='U054', got {char_by_id.get(5, {}).get('mapSpriteId')!r}")
+    if char_by_id.get(33, {}).get("mapSpriteId") != "U209":
+        errors.append(f"characters.json: San (#33) expected mapSpriteId='U209', got {char_by_id.get(33, {}).get('mapSpriteId')!r}")
+    for non_pc in (c for c in chars if not c.get("isPlayable")):
+        if non_pc.get("promotionSkills"):
+            errors.append(f"characters.json: non-playable char#{non_pc['id']} unexpectedly has promotionSkills")
+            break
+    for pc_u in chars:
+        pr_u = pc_u.get("promotion")
+        if pr_u and pr_u.get("status") == "none" and pr_u.get("superProofEligible"):
+            errors.append(f"characters.json: non-promotable char#{pc_u['id']} has superProofEligible=True")
+            break
+    narron_ps = {(ps.get("classId"), ps.get("skillId")) for ps in char_by_id.get(16, {}).get("promotionSkills") or []}
+    if not ({(15, 6), (15, 9)}.issubset(narron_ps)):
+        errors.append(f"characters.json: Narron (#16) missing Gold Paladin Continue/Big Shield promotionSkills, got {narron_ps}")
 
     # 2. Classes
     classes = json.loads((data_dir / "classes.json").read_text("utf-8"))
     if len(classes) != 152:
         errors.append(f"classes.json: expected 152 classes, got {len(classes)}")
+    for cl_u in classes:
+        cmsp = cl_u.get("mapSpritePath")
+        if not cl_u.get("mapSpriteId") or not cmsp or not (static_dir / cmsp).exists():
+            errors.append(f"classes.json: class#{cl_u['id']} invalid/missing mapSpritePath {cmsp!r}")
+            break
     cls_by_id = {c["id"]: c for c in classes}
     if cls_by_id.get(4, {}).get("name", {}).get("en") != "Mage":
         errors.append(f"classes.json: id=4 expected 'Mage', got {cls_by_id.get(4, {}).get('name')}")
@@ -356,8 +382,9 @@ def main() -> int:
         errors.append(f"walkthrough.json: expected 46 chapters, got {len(chapters)}")
     if len(wt.get("roster", [])) != 62:
         errors.append(f"walkthrough.json: expected 62 roster entries, got {len(wt.get('roster', []))}")
-    jargon_pat = re.compile(r"sk=\[|team=|OP_2D|MasterCatalog\.cs|dropFlag=|blk-rom|terrainId=|eventSceneId=|Skills:\s*\[\]|\(\(\d+\s+uses\)\)|Baal\s*\(Baal\)|event\s*&amp;\)")
-    stale_en_pat = re.compile(r"\bWellt\b|\bKodda\b|\bRoose\b|\(Codha\)")
+    jargon_pat = re.compile(r"sk=\[|team=|OP_2D|MasterCatalog\.cs|dropFlag=|blk-rom|ROM\s*/\s*Notes|terrainId=|eventSceneId=|Skills:\s*\[\]|\(\(\d+\s+uses\)\)|Baal\s*\(Baal\)|event\s*&amp;\)")
+    stale_en_pat = re.compile(r"\b(?:Wellt|Kodda|Roose|Ruka|Domes|Dolk|Dorm|Ellis|Andere|Karla|Gwenchaos)\b|\(Codha\)|Pegasus Knight\s+Pegasus Knight")
+    map_rosters_cache: dict[str, set[int]] = {}
     for ch in chapters:
         cid = ch.get("id", "?")
         assert_trilingual_field(ch.get("title"), f"walkthrough.{cid}.title", errors)
@@ -372,17 +399,28 @@ def main() -> int:
         if not ph.strip():
             errors.append(f"walkthrough.{cid}: empty proseHtml")
         if jargon_pat.search(ph):
-            errors.append(f"walkthrough.{cid}: raw developer jargon found in proseHtml")
+            errors.append(f"walkthrough.{cid}: raw developer jargon or blk-rom found in proseHtml")
         if stale_en_pat.search(ph):
-            errors.append(f"walkthrough.{cid}: stale EN naming (Wellt/Kodda/Roose) in proseHtml")
+            errors.append(f"walkthrough.{cid}: stale/duplicate EN naming in proseHtml")
         for r_idx, rec in enumerate(ch.get("recruits") or []):
             if not rec.get("isNewRecruit") or rec.get("recruitLevel") is None:
                 errors.append(f"walkthrough.{cid}.recruits[{r_idx}]: missing isNewRecruit/recruitLevel")
                 break
             assert_trilingual_field(rec.get("notes"), f"walkthrough.{cid}.recruits[{r_idx}].notes", errors)
+        ch_mid = ch.get("mapId")
+        if ch_mid and ch_mid not in map_rosters_cache:
+            ch_mp = data_dir / "maps" / f"{ch_mid}.json"
+            map_rosters_cache[ch_mid] = {int(r["charId"]) for r in json.loads(ch_mp.read_text("utf-8")).get("rosters", [])} if ch_mp.exists() else set()
         for b_idx, bss in enumerate(ch.get("bosses") or []):
             assert_trilingual_field(bss.get("notes"), f"walkthrough.{cid}.bosses[{b_idx}].notes", errors)
+            if bss.get("level") is None:
+                errors.append(f"walkthrough.{cid}.bosses[{b_idx}]: boss {bss.get('name')} has level=None")
+            if ch_mid and bss.get("charId") not in map_rosters_cache.get(ch_mid, set()):
+                errors.append(f"walkthrough.{cid}.bosses[{b_idx}]: {bss.get('name')} missing from {ch_mid} UDATA rosters")
     wt_by_cid = {c.get("id"): c for c in chapters}
+    map2_bosses = [(b.get("name") or {}).get("en") for b in (wt_by_cid.get("map-2-bm02-subduing-the-bandits", {}).get("bosses") or [])]
+    if map2_bosses != ["Yazam"]:
+        errors.append(f"walkthrough: Map 2 bosses expected ['Yazam'], got {map2_bosses}")
     for empty_rec_cid in ("map-3-bm03-the-encounter", "map-14-holmes-the-hero-town-of-oaks", "map-33-sacred-sword-salia", "map-38-fading-life", "map-39-within-the-darkness"):
         if wt_by_cid.get(empty_rec_cid, {}).get("recruits"):
             errors.append(f"walkthrough.{empty_rec_cid}: expected recruits == [], got {[r.get('charId') for r in wt_by_cid[empty_rec_cid]['recruits']]}")
@@ -531,12 +569,24 @@ def main() -> int:
             maps_with_rosters += 1
     if maps_with_rosters < 45:
         errors.append(f"maps: expected >=45 maps with UDATA rosters, got {maps_with_rosters}")
+    ch_orders = {m["mapId"]: m.get("chapterOrder") for m in maps_idx}
+    if ch_orders.get("BM00") != 0 or ch_orders.get("BM01") != 1 or ch_orders.get("BM27") != 40:
+        errors.append(f"maps/index.json: unexpected chapterOrder for BM00/BM01/BM27: {ch_orders.get('BM00')}/{ch_orders.get('BM01')}/{ch_orders.get('BM27')}")
+    for req_bm in ("BM61", "BM65", "BM69", "BM108", "BM112"):
+        if not any(m["mapId"] == req_bm and (m.get("rosterCount") or 0) > 0 for m in maps_idx):
+            errors.append(f"maps/{req_bm}.json: expected non-empty UDATA rosters")
     bm01 = json.loads((data_dir / "maps/BM01.json").read_text("utf-8"))
     if not (5 <= len(bm01.get("rosters", [])) <= 25):
-        errors.append(f"maps/BM01.json: expected 5..25 rosters (UDATA01+UDATAE01), got {len(bm01.get('rosters', []))}")
+        errors.append(f"maps/BM01.json: expected 5..25 rosters (UDATA01+UDATAE01+events), got {len(bm01.get('rosters', []))}")
+    bm01_npcs = {int(r["charId"]) for r in bm01.get("rosters", []) if r.get("faction") == "npc"}
+    if not ({5, 6}.issubset(bm01_npcs)):
+        errors.append(f"maps/BM01.json: expected Sasha (#5) & Kate (#6) with faction=='npc', got {bm01_npcs}")
     bm01_shops = [sp.get("shopId") for sp in bm01.get("interactiveSpots", []) if sp.get("kind") == "WeaponShop"]
     if not bm01_shops or bm01_shops[0] is None:
         errors.append(f"maps/BM01.json: WeaponShop spot missing shopId ({bm01_shops})")
+    bm01_houses = [sp for sp in bm01.get("interactiveSpots", []) if sp.get("kind") == "House"]
+    if not bm01_houses or any(sp.get("verifiedSceneId") is None for sp in bm01_houses):
+        errors.append(f"maps/BM01.json: House spots must have non-null verifiedSceneId ({[(sp.get('x'), sp.get('y'), sp.get('verifiedSceneId')) for sp in bm01_houses]})")
     bm04 = json.loads((data_dir / "maps/BM04.json").read_text("utf-8"))
     bm04_houses = [sp for sp in bm04.get("interactiveSpots", []) if sp.get("x") == 2 and sp.get("y") == 2]
     if not bm04_houses or bm04_houses[0].get("dialogueFileId") != "MB1_MB4":

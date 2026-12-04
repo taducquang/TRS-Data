@@ -55,6 +55,8 @@
         "source": "IE1"
       }
     ],
+    "mapSpriteId": "U067",
+    "mapSpritePath": "assets/sprites/units/U067/s_d.webp",
     "titles": [
       {
         "en": "Heir to Razelia",
@@ -80,6 +82,30 @@
     "movCap": 12,
     "innateSkillIds": [
       38
+    ],
+    "promotionSkills": [
+      {
+        "classId": 68,
+        "className": {
+          "en": "Great Lord",
+          "ja": "ロード",
+          "vi": "Lord"
+        },
+        "skillId": 9,
+        "source": "class_innate",
+        "level": null
+      },
+      {
+        "classId": 68,
+        "className": {
+          "en": "Great Lord",
+          "ja": "ロード",
+          "vi": "Lord"
+        },
+        "skillId": 23,
+        "source": "class_innate",
+        "level": null
+      }
     ],
     "startingWeapons": [
       {
@@ -3356,6 +3382,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U102",
+    "mapSpritePath": "assets/sprites/units/U102/s_d.webp",
     "titles": [
       {
         "en": "Granadan Pirate",
@@ -3382,6 +3410,7 @@
     "innateSkillIds": [
       9
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 52,
@@ -3703,7 +3732,7 @@
     "promotion": {
       "status": "none",
       "steps": [],
-      "superProofEligible": true,
+      "superProofEligible": false,
       "summary": {
         "en": "No class promotion (eligible for Occult Book +10 level cap).",
         "ja": "クラスチェンジ不可（スーパープルフでLv上限+10可）。",
@@ -3823,6 +3852,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U009",
+    "mapSpritePath": "assets/sprites/units/U009/s_d.webp",
     "titles": [
       {
         "en": "Razelian Knight",
@@ -3847,6 +3878,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 37,
@@ -4461,6 +4493,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U009",
+    "mapSpritePath": "assets/sprites/units/U009/s_d.webp",
     "titles": [
       {
         "en": "Razelian Knight",
@@ -4485,6 +4519,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 32,
@@ -5164,6 +5199,8 @@
         "source": "IE1"
       }
     ],
+    "mapSpriteId": "U054",
+    "mapSpritePath": "assets/sprites/units/U054/s_d.webp",
     "titles": [
       {
         "en": "Young Princess",
@@ -5190,6 +5227,7 @@
     "innateSkillIds": [
       23
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 1,
@@ -5965,6 +6003,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U049",
+    "mapSpritePath": "assets/sprites/units/U049/s_d.webp",
     "titles": [
       {
         "en": "Weltese Knight",
@@ -5992,6 +6032,7 @@
       9,
       38
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 6,
@@ -6640,6 +6681,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U109",
+    "mapSpritePath": "assets/sprites/units/U109/s_d.webp",
     "titles": [
       {
         "en": "Eisenbach's Heir",
@@ -6664,6 +6707,19 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [
+      {
+        "classId": 107,
+        "className": {
+          "en": "Sage",
+          "ja": "けんじゃ",
+          "vi": "Hiền giả"
+        },
+        "skillId": 2,
+        "source": "class_level",
+        "level": 20
+      }
+    ],
     "startingWeapons": [
       {
         "itemId": 90,
@@ -7216,6 +7272,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U094",
+    "mapSpritePath": "assets/sprites/units/U094/s_d.webp",
     "titles": [
       {
         "en": "Local Woodcutter",
@@ -7242,6 +7300,7 @@
     "innateSkillIds": [
       34
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 49,
@@ -7709,6 +7768,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U292",
+    "mapSpritePath": "assets/sprites/units/U292/s_d.webp",
     "titles": [
       {
         "en": "Red-Haired Girl",
@@ -7733,6 +7794,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 10,
@@ -8381,6 +8443,8 @@
         "source": "IE1"
       }
     ],
+    "mapSpriteId": "U148",
+    "mapSpritePath": "assets/sprites/units/U148/s_d.webp",
     "titles": [
       {
         "en": "Shaman of Water",
@@ -8405,6 +8469,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 113,
@@ -9232,7 +9297,7 @@
     "promotion": {
       "status": "none",
       "steps": [],
-      "superProofEligible": true,
+      "superProofEligible": false,
       "summary": {
         "en": "No class promotion (story dragon transformation cutscene; eligible for Occult Book).",
         "ja": "クラスチェンジ不可（スーパープルフでLv上限+10可）。",
@@ -9352,6 +9417,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U048",
+    "mapSpritePath": "assets/sprites/units/U048/s_d.webp",
     "titles": [
       {
         "en": "Weltese Lancer",
@@ -9377,6 +9444,19 @@
     "movCap": 12,
     "innateSkillIds": [
       8
+    ],
+    "promotionSkills": [
+      {
+        "classId": 51,
+        "className": {
+          "en": "Sergeant",
+          "ja": "サージェント",
+          "vi": "Sergeant"
+        },
+        "skillId": 38,
+        "source": "class_innate",
+        "level": null
+      }
     ],
     "startingWeapons": [
       {
@@ -9884,6 +9964,8 @@
         "source": "IE1"
       }
     ],
+    "mapSpriteId": "U031",
+    "mapSpritePath": "assets/sprites/units/U031/s_d.webp",
     "titles": [
       {
         "en": "Sorrowful Knight",
@@ -9914,6 +9996,7 @@
       22,
       36
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 43,
@@ -10360,7 +10443,7 @@
     "promotion": {
       "status": "none",
       "steps": [],
-      "superProofEligible": true,
+      "superProofEligible": false,
       "summary": {
         "en": "Prepromoted Shadow Knight (defects permanently in Map 26B / Map 32).",
         "ja": "上級職（26B章・32章のイベントで敵対・離脱）。",
@@ -10480,6 +10563,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U096",
+    "mapSpritePath": "assets/sprites/units/U096/s_d.webp",
     "titles": [
       {
         "en": "Suspicious Guy",
@@ -10506,6 +10591,7 @@
     "innateSkillIds": [
       16
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 1,
@@ -10934,7 +11020,7 @@
     "promotion": {
       "status": "none",
       "steps": [],
-      "superProofEligible": true,
+      "superProofEligible": false,
       "summary": {
         "en": "No class promotion (can copy allies with Transform; eligible for Occult Book).",
         "ja": "クラスチェンジ不可（スーパープルフ可）。",
@@ -11054,6 +11140,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U092",
+    "mapSpritePath": "assets/sprites/units/U092/s_d.webp",
     "titles": [
       {
         "en": "Reaper of Schram",
@@ -11080,6 +11168,7 @@
     "innateSkillIds": [
       2
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 20,
@@ -11531,6 +11620,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U033",
+    "mapSpritePath": "assets/sprites/units/U033/s_d.webp",
     "titles": [
       {
         "en": "Knight on Wings",
@@ -11558,6 +11649,7 @@
       5,
       17
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 6,
@@ -12013,6 +12105,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U009",
+    "mapSpritePath": "assets/sprites/units/U009/s_d.webp",
     "titles": [
       {
         "en": "Aspiring Knight",
@@ -12038,6 +12132,41 @@
     "movCap": 12,
     "innateSkillIds": [
       22
+    ],
+    "promotionSkills": [
+      {
+        "classId": 15,
+        "className": {
+          "en": "Gold Paladin",
+          "ja": "ゴールドナイト",
+          "vi": "Gold Knight"
+        },
+        "skillId": 6,
+        "source": "class_innate",
+        "level": null
+      },
+      {
+        "classId": 15,
+        "className": {
+          "en": "Gold Paladin",
+          "ja": "ゴールドナイト",
+          "vi": "Gold Knight"
+        },
+        "skillId": 9,
+        "source": "class_innate",
+        "level": null
+      },
+      {
+        "classId": 15,
+        "className": {
+          "en": "Gold Paladin",
+          "ja": "ゴールドナイト",
+          "vi": "Gold Knight"
+        },
+        "skillId": 4,
+        "source": "class_level",
+        "level": 12
+      }
     ],
     "startingWeapons": [
       {
@@ -12313,6 +12442,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U060",
+    "mapSpritePath": "assets/sprites/units/U060/s_d.webp",
     "titles": [
       {
         "en": "Hunter from Lot",
@@ -12337,6 +12468,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 72,
@@ -12519,7 +12651,7 @@
     "promotion": {
       "status": "none",
       "steps": [],
-      "superProofEligible": true,
+      "superProofEligible": false,
       "summary": {
         "en": "No class promotion (eligible for Occult Book +10 level cap).",
         "ja": "クラスチェンジ不可（スーパープルフ可）。",
@@ -12530,7 +12662,7 @@
       "mapId": "BM07",
       "chapterId": "map-7-bm07-liberation-of-wellt",
       "text": {
-        "en": "Map 7 — Talk with Bartz (must be alive and deployed).",
+        "en": "Map 7 — Talk with Bartz (Bartz must be alive and deployed).",
         "ja": "第7章 — バーツで話しかけると加入。",
         "vi": "Chương 7 — Cho Bartz nói chuyện để thu phục."
       }
@@ -12639,6 +12771,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U007",
+    "mapSpritePath": "assets/sprites/units/U007/s_d.webp",
     "titles": [
       {
         "en": "Paladin of Welt",
@@ -12667,6 +12801,7 @@
       6,
       38
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 34,
@@ -13213,7 +13348,7 @@
     "promotion": {
       "status": "none",
       "steps": [],
-      "superProofEligible": true,
+      "superProofEligible": false,
       "summary": {
         "en": "Prepromoted Silver Paladin (locked to Mel during party splits).",
         "ja": "上級職（部隊編成ではメルと連動）。",
@@ -13333,6 +13468,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U055",
+    "mapSpritePath": "assets/sprites/units/U055/s_d.webp",
     "titles": [
       {
         "en": "Weltese Knight",
@@ -13359,6 +13496,19 @@
     "innateSkillIds": [
       8,
       38
+    ],
+    "promotionSkills": [
+      {
+        "classId": 27,
+        "className": {
+          "en": "Great Knight",
+          "ja": "アイアンナイト",
+          "vi": "Iron Knight"
+        },
+        "skillId": 6,
+        "source": "class_level",
+        "level": 12
+      }
     ],
     "startingWeapons": [
       {
@@ -13764,6 +13914,8 @@
         "source": "IE1"
       }
     ],
+    "mapSpriteId": "U110",
+    "mapSpritePath": "assets/sprites/units/U110/s_d.webp",
     "titles": [
       {
         "en": "Shaman of Fire",
@@ -13790,6 +13942,7 @@
     "innateSkillIds": [
       15
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 122,
@@ -15243,6 +15396,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U005",
+    "mapSpritePath": "assets/sprites/units/U005/s_d.webp",
     "titles": [
       {
         "en": "Lady of Mars",
@@ -15267,6 +15422,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 6,
@@ -15822,7 +15978,7 @@
     "promotion": {
       "status": "none",
       "steps": [],
-      "superProofEligible": true,
+      "superProofEligible": false,
       "summary": {
         "en": "No class promotion (eligible for Occult Book +10 level cap).",
         "ja": "クラスチェンジ不可（スーパープルフ可）。",
@@ -15962,6 +16118,8 @@
         "source": "IE1"
       }
     ],
+    "mapSpriteId": "U311",
+    "mapSpritePath": "assets/sprites/units/U311/s_d.webp",
     "titles": [
       {
         "en": "Mage of Light",
@@ -15986,6 +16144,19 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [
+      {
+        "classId": 107,
+        "className": {
+          "en": "Sage",
+          "ja": "けんじゃ",
+          "vi": "Hiền giả"
+        },
+        "skillId": 3,
+        "source": "class_level",
+        "level": 15
+      }
+    ],
     "startingWeapons": [
       {
         "itemId": 97,
@@ -16492,6 +16663,8 @@
         "source": "IE1"
       }
     ],
+    "mapSpriteId": "U295",
+    "mapSpritePath": "assets/sprites/units/U295/s_d.webp",
     "titles": [
       {
         "en": "Archer of Selba",
@@ -16517,6 +16690,19 @@
     "movCap": 12,
     "innateSkillIds": [
       20
+    ],
+    "promotionSkills": [
+      {
+        "classId": 52,
+        "className": {
+          "en": "Sniper",
+          "ja": "ボウマスター",
+          "vi": "Bow Master"
+        },
+        "skillId": 38,
+        "source": "class_innate",
+        "level": null
+      }
     ],
     "startingWeapons": [
       {
@@ -16893,6 +17079,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U055",
+    "mapSpritePath": "assets/sprites/units/U055/s_d.webp",
     "titles": [
       {
         "en": "Wild Ox of Barge",
@@ -16920,6 +17108,7 @@
       6,
       8
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 8,
@@ -17298,6 +17487,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U023",
+    "mapSpritePath": "assets/sprites/units/U023/s_d.webp",
     "titles": [
       {
         "en": "Lord of Selba",
@@ -17326,6 +17517,7 @@
       9,
       17
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 18,
@@ -17838,7 +18030,7 @@
     "promotion": {
       "status": "none",
       "steps": [],
-      "superProofEligible": true,
+      "superProofEligible": false,
       "summary": {
         "en": "Prepromoted Nmd. Trooper (Mamluke).",
         "ja": "上級職マムルークとして加入。",
@@ -17947,6 +18139,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -17955,6 +18149,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -18036,6 +18231,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U021",
+    "mapSpritePath": "assets/sprites/units/U021/s_d.webp",
     "titles": [
       {
         "en": "Selban Nomad",
@@ -18060,6 +18257,19 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [
+      {
+        "classId": 23,
+        "className": {
+          "en": "Nmd. Trooper",
+          "ja": "マムルーク",
+          "vi": "Mamuluke"
+        },
+        "skillId": 33,
+        "source": "class_innate",
+        "level": null
+      }
+    ],
     "startingWeapons": [
       {
         "itemId": 64,
@@ -18435,6 +18645,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U017",
+    "mapSpritePath": "assets/sprites/units/U017/s_d.webp",
     "titles": [
       {
         "en": "Knight of Arless",
@@ -18461,6 +18673,7 @@
     "innateSkillIds": [
       8
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 38,
@@ -18781,7 +18994,7 @@
     "promotion": {
       "status": "none",
       "steps": [],
-      "superProofEligible": true,
+      "superProofEligible": false,
       "summary": {
         "en": "Prepromoted Black Paladin (needed alive to recruit Hagar in Map 34).",
         "ja": "上級職ブラックナイト（34章のハガル仲間に必須）。",
@@ -18901,6 +19114,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U093",
+    "mapSpritePath": "assets/sprites/units/U093/s_d.webp",
     "titles": [
       {
         "en": "Granadan Soldier",
@@ -18927,6 +19142,7 @@
     "innateSkillIds": [
       35
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 2,
@@ -19356,6 +19572,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U306",
+    "mapSpritePath": "assets/sprites/units/U306/s_d.webp",
     "titles": [
       {
         "en": "Beacon of Hope",
@@ -19383,6 +19601,7 @@
       15,
       36
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 128,
@@ -19756,7 +19975,7 @@
     "promotion": {
       "status": "none",
       "steps": [],
-      "superProofEligible": true,
+      "superProofEligible": false,
       "summary": {
         "en": "Prepromoted Saint (high-tier staff specialist).",
         "ja": "上級職（聖女）として加入。",
@@ -19876,6 +20095,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U308",
+    "mapSpritePath": "assets/sprites/units/U308/s_d.webp",
     "titles": [
       {
         "en": "Pure Light",
@@ -19902,6 +20123,7 @@
     "innateSkillIds": [
       22
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 119,
@@ -20180,7 +20402,7 @@
     "promotion": {
       "status": "none",
       "steps": [],
-      "superProofEligible": true,
+      "superProofEligible": false,
       "summary": {
         "en": "No class promotion (eligible for Occult Book +10 level cap).",
         "ja": "クラスチェンジ不可（スーパープルフ可）。",
@@ -20300,6 +20522,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U296",
+    "mapSpritePath": "assets/sprites/units/U296/s_d.webp",
     "titles": [
       {
         "en": "Cat Burglar",
@@ -20327,6 +20551,7 @@
       11,
       32
     ],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [
@@ -20531,7 +20756,7 @@
     "promotion": {
       "status": "none",
       "steps": [],
-      "superProofEligible": true,
+      "superProofEligible": false,
       "summary": {
         "en": "No class promotion (eligible for Occult Book +10 level cap).",
         "ja": "クラスチェンジ不可（スーパープルフ可）。",
@@ -20661,6 +20886,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U209",
+    "mapSpritePath": "assets/sprites/units/U209/s_d.webp",
     "titles": [
       {
         "en": "Silva's Daughter",
@@ -20686,6 +20913,19 @@
     "movCap": 12,
     "innateSkillIds": [
       17
+    ],
+    "promotionSkills": [
+      {
+        "classId": 17,
+        "className": {
+          "en": "Black Paladin",
+          "ja": "ブラックナイト",
+          "vi": "Black Knight"
+        },
+        "skillId": 20,
+        "source": "class_innate",
+        "level": null
+      }
     ],
     "startingWeapons": [
       {
@@ -21051,6 +21291,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U033",
+    "mapSpritePath": "assets/sprites/units/U033/s_d.webp",
     "titles": [
       {
         "en": "Knight on Wings",
@@ -21077,6 +21319,7 @@
     "innateSkillIds": [
       17
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 37,
@@ -21606,6 +21849,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U004",
+    "mapSpritePath": "assets/sprites/units/U004/s_d.webp",
     "titles": [
       {
         "en": "Fire Mage",
@@ -21633,6 +21878,7 @@
       0,
       5
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 95,
@@ -22121,6 +22367,8 @@
         "source": "IE1"
       }
     ],
+    "mapSpriteId": "U209",
+    "mapSpritePath": "assets/sprites/units/U209/s_d.webp",
     "titles": [
       {
         "en": "Razelian Girl",
@@ -22147,6 +22395,7 @@
     "innateSkillIds": [
       22
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 1,
@@ -22589,6 +22838,8 @@
         "source": "IE1"
       }
     ],
+    "mapSpriteId": "U089",
+    "mapSpritePath": "assets/sprites/units/U089/s_d.webp",
     "titles": [
       {
         "en": "The Sea Lion",
@@ -22615,6 +22866,19 @@
     "innateSkillIds": [
       19,
       35
+    ],
+    "promotionSkills": [
+      {
+        "classId": 69,
+        "className": {
+          "en": "Stealth Hunter",
+          "ja": "ハイドハンター",
+          "vi": "Dõng giả"
+        },
+        "skillId": 23,
+        "source": "class_innate",
+        "level": null
+      }
     ],
     "startingWeapons": [
       {
@@ -26113,6 +26377,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U092",
+    "mapSpritePath": "assets/sprites/units/U092/s_d.webp",
     "titles": [
       {
         "en": "Swordsman of Yr",
@@ -26140,6 +26406,7 @@
       9,
       35
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 23,
@@ -27472,6 +27739,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U045",
+    "mapSpritePath": "assets/sprites/units/U045/s_d.webp",
     "titles": [
       {
         "en": "Bishop of Verje",
@@ -27496,6 +27765,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 80,
@@ -27638,7 +27908,7 @@
     "promotion": {
       "status": "none",
       "steps": [],
-      "superProofEligible": true,
+      "superProofEligible": false,
       "summary": {
         "en": "Prepromoted Bishop (granting Plum Defense Staff if chosen at Wellt First Pick).",
         "ja": "上級職（司祭）として加入。",
@@ -27758,6 +28028,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U209",
+    "mapSpritePath": "assets/sprites/units/U209/s_d.webp",
     "titles": [
       {
         "en": "Lady of Verje",
@@ -27784,6 +28056,7 @@
     "innateSkillIds": [
       38
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 32,
@@ -28197,6 +28470,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U049",
+    "mapSpritePath": "assets/sprites/units/U049/s_d.webp",
     "titles": [
       {
         "en": "Bargese Knight",
@@ -28223,6 +28498,7 @@
     "innateSkillIds": [
       38
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 6,
@@ -28707,6 +28983,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -28715,6 +28993,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -28796,6 +29075,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U050",
+    "mapSpritePath": "assets/sprites/units/U050/s_d.webp",
     "titles": [
       {
         "en": "Knight of Verje",
@@ -28821,6 +29102,19 @@
     "movCap": 12,
     "innateSkillIds": [
       4
+    ],
+    "promotionSkills": [
+      {
+        "classId": 51,
+        "className": {
+          "en": "Sergeant",
+          "ja": "サージェント",
+          "vi": "Sergeant"
+        },
+        "skillId": 38,
+        "source": "class_innate",
+        "level": null
+      }
     ],
     "startingWeapons": [
       {
@@ -29113,6 +29407,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U095",
+    "mapSpritePath": "assets/sprites/units/U095/s_d.webp",
     "titles": [
       {
         "en": "Archer of Gram",
@@ -29137,6 +29433,19 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [
+      {
+        "classId": 52,
+        "className": {
+          "en": "Sniper",
+          "ja": "ボウマスター",
+          "vi": "Bow Master"
+        },
+        "skillId": 38,
+        "source": "class_innate",
+        "level": null
+      }
+    ],
     "startingWeapons": [
       {
         "itemId": 64,
@@ -29531,6 +29840,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U013",
+    "mapSpritePath": "assets/sprites/units/U013/s_d.webp",
     "titles": [
       {
         "en": "Bargese Knight",
@@ -29557,6 +29868,7 @@
     "innateSkillIds": [
       17
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 38,
@@ -30085,6 +30397,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U048",
+    "mapSpritePath": "assets/sprites/units/U048/s_d.webp",
     "titles": [],
     "defaultClassId": 48,
     "baseLevel": 3,
@@ -30105,6 +30419,7 @@
     "innateSkillIds": [
       6
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 33,
@@ -30246,6 +30561,8 @@
         "source": "IE1"
       }
     ],
+    "mapSpriteId": "U070",
+    "mapSpritePath": "assets/sprites/units/U070/s_d.webp",
     "titles": [
       {
         "en": "Lost Prince",
@@ -30273,6 +30590,7 @@
       0,
       8
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 28,
@@ -31093,6 +31411,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U148",
+    "mapSpritePath": "assets/sprites/units/U148/s_d.webp",
     "titles": [
       {
         "en": "Shaman of Wind",
@@ -31117,6 +31437,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [
@@ -31579,6 +31900,8 @@
         "source": "IE1"
       }
     ],
+    "mapSpriteId": "U081",
+    "mapSpritePath": "assets/sprites/units/U081/s_d.webp",
     "titles": [
       {
         "en": "Shaman of Earth",
@@ -31606,6 +31929,7 @@
       2,
       10
     ],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [
@@ -32232,6 +32556,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U045",
+    "mapSpritePath": "assets/sprites/units/U045/s_d.webp",
     "titles": [],
     "defaultClassId": 45,
     "baseLevel": 24,
@@ -32250,6 +32576,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 92,
@@ -32487,6 +32814,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U009",
+    "mapSpritePath": "assets/sprites/units/U009/s_d.webp",
     "titles": [],
     "defaultClassId": 9,
     "baseLevel": 10,
@@ -32507,6 +32836,7 @@
     "innateSkillIds": [
       38
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 34,
@@ -32642,6 +32972,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U009",
+    "mapSpritePath": "assets/sprites/units/U009/s_d.webp",
     "titles": [],
     "defaultClassId": 9,
     "baseLevel": 10,
@@ -32662,6 +32994,7 @@
     "innateSkillIds": [
       33
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 34,
@@ -32789,6 +33122,8 @@
         "source": "IE1"
       }
     ],
+    "mapSpriteId": "U296",
+    "mapSpritePath": "assets/sprites/units/U296/s_d.webp",
     "titles": [
       {
         "en": "Plucky Thief",
@@ -32815,6 +33150,7 @@
     "innateSkillIds": [
       11
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 1,
@@ -33126,7 +33462,7 @@
     "promotion": {
       "status": "none",
       "steps": [],
-      "superProofEligible": true,
+      "superProofEligible": false,
       "summary": {
         "en": "No class promotion (eligible for Occult Book +10 level cap).",
         "ja": "クラスチェンジ不可（スーパープルフ可）。",
@@ -33246,6 +33582,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U090",
+    "mapSpritePath": "assets/sprites/units/U090/s_d.webp",
     "titles": [],
     "defaultClassId": 90,
     "baseLevel": 7,
@@ -33266,6 +33604,7 @@
     "innateSkillIds": [
       32
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 10,
@@ -33414,6 +33753,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U055",
+    "mapSpritePath": "assets/sprites/units/U055/s_d.webp",
     "titles": [],
     "defaultClassId": 55,
     "baseLevel": 6,
@@ -33432,6 +33773,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 2,
@@ -33529,6 +33871,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U049",
+    "mapSpritePath": "assets/sprites/units/U049/s_d.webp",
     "titles": [],
     "defaultClassId": 49,
     "baseLevel": 5,
@@ -33549,6 +33893,7 @@
     "innateSkillIds": [
       9
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 6,
@@ -33669,6 +34014,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U013",
+    "mapSpritePath": "assets/sprites/units/U013/s_d.webp",
     "titles": [],
     "defaultClassId": 13,
     "baseLevel": 12,
@@ -33689,6 +34036,7 @@
     "innateSkillIds": [
       17
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 4,
@@ -33824,6 +34172,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U048",
+    "mapSpritePath": "assets/sprites/units/U048/s_d.webp",
     "titles": [],
     "defaultClassId": 48,
     "baseLevel": 7,
@@ -33844,6 +34194,7 @@
     "innateSkillIds": [
       4
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 32,
@@ -34033,6 +34384,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U052",
+    "mapSpritePath": "assets/sprites/units/U052/s_d.webp",
     "titles": [],
     "defaultClassId": 52,
     "baseLevel": 5,
@@ -34053,6 +34406,7 @@
     "innateSkillIds": [
       20
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 67,
@@ -34161,6 +34515,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U292",
+    "mapSpritePath": "assets/sprites/units/U292/s_d.webp",
     "titles": [],
     "defaultClassId": 92,
     "baseLevel": 8,
@@ -34181,6 +34537,7 @@
     "innateSkillIds": [
       10
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 9,
@@ -34381,6 +34738,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U118",
+    "mapSpritePath": "assets/sprites/units/U118/s_d.webp",
     "titles": [],
     "defaultClassId": 118,
     "baseLevel": 10,
@@ -34399,6 +34758,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 101,
@@ -34517,6 +34877,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U087",
+    "mapSpritePath": "assets/sprites/units/U087/s_d.webp",
     "titles": [],
     "defaultClassId": 87,
     "baseLevel": 25,
@@ -34537,6 +34899,7 @@
     "innateSkillIds": [
       8
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 54,
@@ -34634,6 +34997,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U037",
+    "mapSpritePath": "assets/sprites/units/U037/s_d.webp",
     "titles": [],
     "defaultClassId": 37,
     "baseLevel": 40,
@@ -34657,6 +35022,7 @@
       9,
       23
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 40,
@@ -35150,6 +35516,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U047",
+    "mapSpritePath": "assets/sprites/units/U047/s_d.webp",
     "titles": [],
     "defaultClassId": 47,
     "baseLevel": 10,
@@ -35170,6 +35538,7 @@
     "innateSkillIds": [
       34
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 76,
@@ -35277,6 +35646,8 @@
         "source": "IE1"
       }
     ],
+    "mapSpriteId": "U308",
+    "mapSpritePath": "assets/sprites/units/U308/s_d.webp",
     "titles": [
       {
         "en": "Girl from Taurus",
@@ -35301,6 +35672,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 113,
@@ -35919,6 +36291,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U103",
+    "mapSpritePath": "assets/sprites/units/U103/s_d.webp",
     "titles": [
       {
         "en": "Savage of Leda",
@@ -35943,6 +36317,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 56,
@@ -36040,6 +36415,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U110",
+    "mapSpritePath": "assets/sprites/units/U110/s_d.webp",
     "titles": [],
     "defaultClassId": 110,
     "baseLevel": 7,
@@ -36060,6 +36437,7 @@
     "innateSkillIds": [
       23
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 113,
@@ -36170,6 +36548,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U011",
+    "mapSpritePath": "assets/sprites/units/U011/s_d.webp",
     "titles": [
       {
         "en": "King of Welt",
@@ -36198,6 +36578,7 @@
       8,
       38
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 1,
@@ -36494,7 +36875,7 @@
     "promotion": {
       "status": "none",
       "steps": [],
-      "superProofEligible": true,
+      "superProofEligible": false,
       "summary": {
         "en": "Prepromoted Royal Knight.",
         "ja": "上級職キングスナイトとして加入。",
@@ -36614,6 +36995,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U085",
+    "mapSpritePath": "assets/sprites/units/U085/s_d.webp",
     "titles": [
       {
         "en": "Runeblade of Zoa",
@@ -36644,6 +37027,7 @@
       36,
       41
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 4,
@@ -36880,7 +37264,7 @@
     "promotion": {
       "status": "none",
       "steps": [],
-      "superProofEligible": true,
+      "superProofEligible": false,
       "summary": {
         "en": "Prepromoted Swordmaster.",
         "ja": "上級職ソードマスターとして加入。",
@@ -37000,6 +37384,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U308",
+    "mapSpritePath": "assets/sprites/units/U308/s_d.webp",
     "titles": [
       {
         "en": "Girl from Arcana",
@@ -37026,6 +37412,7 @@
     "innateSkillIds": [
       15
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 127,
@@ -37153,7 +37540,7 @@
     "promotion": {
       "status": "none",
       "steps": [],
-      "superProofEligible": true,
+      "superProofEligible": false,
       "summary": {
         "en": "No class promotion (eligible for Occult Book +10 level cap).",
         "ja": "クラスチェンジ不可（スーパープルフ可）。",
@@ -37273,6 +37660,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U100",
+    "mapSpritePath": "assets/sprites/units/U100/s_d.webp",
     "titles": [],
     "defaultClassId": 100,
     "baseLevel": 20,
@@ -37294,6 +37683,7 @@
       18,
       36
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 18,
@@ -37402,6 +37792,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U309",
+    "mapSpritePath": "assets/sprites/units/U309/s_d.webp",
     "titles": [
       {
         "en": "Thunder Mage",
@@ -37426,6 +37818,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 87,
@@ -37802,6 +38195,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U033",
+    "mapSpritePath": "assets/sprites/units/U033/s_d.webp",
     "titles": [
       {
         "en": "Knight on Wings",
@@ -37829,6 +38224,7 @@
       17,
       41
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 45,
@@ -38264,6 +38660,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U252",
+    "mapSpritePath": "assets/sprites/units/U252/s_d.webp",
     "titles": [
       {
         "en": "Child of Brigid",
@@ -38292,6 +38690,7 @@
       22,
       32
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 70,
@@ -38647,7 +39046,7 @@
     "promotion": {
       "status": "none",
       "steps": [],
-      "superProofEligible": true,
+      "superProofEligible": false,
       "summary": {
         "en": "Prepromoted Sniper (Bow Master; joins with innate non-lethal restriction against humans).",
         "ja": "上級職ボウマスターとして加入。",
@@ -38665,7 +39064,7 @@
     },
     "walkthrough": {
       "baseClassHtml": "Bow Master (Lv 11)",
-      "joinHtml": "<strong>Map 18 </strong> House visited by Ruka or",
+      "joinHtml": "<strong>Map 18 </strong> House visited by Luca or",
       "promotionHtml": "<strong>Prepromoted</strong>",
       "notesHtml": "<b>Skills:</b> Continue, Elite, Forest Fighter; Anti-Evil, Awareness &bull; <b>Gear:</b> Master Bow(60)"
     },
@@ -38777,6 +39176,8 @@
         "source": "IE1"
       }
     ],
+    "mapSpriteId": "U308",
+    "mapSpritePath": "assets/sprites/units/U308/s_d.webp",
     "titles": [
       {
         "en": "Singing Cleric",
@@ -38803,6 +39204,7 @@
     "innateSkillIds": [
       14
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 113,
@@ -39056,7 +39458,7 @@
     "promotion": {
       "status": "none",
       "steps": [],
-      "superProofEligible": true,
+      "superProofEligible": false,
       "summary": {
         "en": "No class promotion (can use Sing staff/command; eligible for Occult Book).",
         "ja": "クラスチェンジ不可（スーパープルフ可）。",
@@ -39186,6 +39588,8 @@
         "source": "IE1"
       }
     ],
+    "mapSpriteId": "U054",
+    "mapSpritePath": "assets/sprites/units/U054/s_d.webp",
     "titles": [],
     "defaultClassId": 54,
     "baseLevel": 1,
@@ -39204,6 +39608,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 19,
@@ -39546,6 +39951,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U060",
+    "mapSpritePath": "assets/sprites/units/U060/s_d.webp",
     "titles": [
       {
         "en": "The Panther",
@@ -39573,6 +39980,7 @@
       9,
       22
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 72,
@@ -39722,7 +40130,7 @@
     "promotion": {
       "status": "none",
       "steps": [],
-      "superProofEligible": true,
+      "superProofEligible": false,
       "summary": {
         "en": "No class promotion (eligible for Occult Book +10 level cap).",
         "ja": "クラスチェンジ不可（スーパープルフ可）。",
@@ -39852,6 +40260,8 @@
         "source": "IE1"
       }
     ],
+    "mapSpriteId": "U235",
+    "mapSpritePath": "assets/sprites/units/U235/s_d.webp",
     "titles": [],
     "defaultClassId": 35,
     "baseLevel": 25,
@@ -39870,6 +40280,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 44,
@@ -40173,6 +40584,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U012",
+    "mapSpritePath": "assets/sprites/units/U012/s_d.webp",
     "titles": [],
     "defaultClassId": 12,
     "baseLevel": 30,
@@ -40191,6 +40604,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 4,
@@ -40603,6 +41017,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U236",
+    "mapSpritePath": "assets/sprites/units/U236/s_d.webp",
     "titles": [],
     "defaultClassId": 36,
     "baseLevel": 27,
@@ -40623,6 +41039,7 @@
     "innateSkillIds": [
       9
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 6,
@@ -41025,6 +41442,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U085",
+    "mapSpritePath": "assets/sprites/units/U085/s_d.webp",
     "titles": [
       {
         "en": "Warlord of Erial",
@@ -41052,6 +41471,7 @@
       1,
       2
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 9,
@@ -41386,6 +41806,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U092",
+    "mapSpritePath": "assets/sprites/units/U092/s_d.webp",
     "titles": [],
     "defaultClassId": 92,
     "baseLevel": 5,
@@ -41407,6 +41829,7 @@
       1,
       2
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 11,
@@ -41504,6 +41927,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U107",
+    "mapSpritePath": "assets/sprites/units/U107/s_d.webp",
     "titles": [
       {
         "en": "Repentant Sage",
@@ -41530,6 +41955,7 @@
     "innateSkillIds": [
       12
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 90,
@@ -41949,6 +42375,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U094",
+    "mapSpritePath": "assets/sprites/units/U094/s_d.webp",
     "titles": [
       {
         "en": "Warrior of Erial",
@@ -41975,6 +42403,7 @@
     "innateSkillIds": [
       36
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 51,
@@ -42445,6 +42874,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U093",
+    "mapSpritePath": "assets/sprites/units/U093/s_d.webp",
     "titles": [
       {
         "en": "Youth of Blaad",
@@ -42469,6 +42900,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 2,
@@ -42972,6 +43404,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -42980,6 +43414,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -43050,6 +43485,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U292",
+    "mapSpritePath": "assets/sprites/units/U292/s_d.webp",
     "titles": [
       {
         "en": "Warrior Thief",
@@ -43076,6 +43513,7 @@
     "innateSkillIds": [
       11
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 15,
@@ -43671,6 +44109,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U056",
+    "mapSpritePath": "assets/sprites/units/U056/s_d.webp",
     "titles": [
       {
         "en": "Salia's Defender",
@@ -43698,6 +44138,7 @@
       6,
       38
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 4,
@@ -43946,7 +44387,7 @@
     "promotion": {
       "status": "none",
       "steps": [],
-      "superProofEligible": true,
+      "superProofEligible": false,
       "summary": {
         "en": "Prepromoted General.",
         "ja": "上級職ジェネラルとして加入。",
@@ -44066,6 +44507,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -44074,6 +44517,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -44273,6 +44717,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -44281,6 +44727,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -44351,6 +44798,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U044",
+    "mapSpritePath": "assets/sprites/units/U044/s_d.webp",
     "titles": [],
     "defaultClassId": 44,
     "baseLevel": 18,
@@ -44372,6 +44821,7 @@
       6,
       17
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 43,
@@ -44469,6 +44919,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U092",
+    "mapSpritePath": "assets/sprites/units/U092/s_d.webp",
     "titles": [],
     "defaultClassId": 92,
     "baseLevel": 7,
@@ -44487,6 +44939,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 9,
@@ -44584,6 +45037,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U094",
+    "mapSpritePath": "assets/sprites/units/U094/s_d.webp",
     "titles": [],
     "defaultClassId": 94,
     "baseLevel": 12,
@@ -44602,6 +45057,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 48,
@@ -44735,6 +45191,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U005",
+    "mapSpritePath": "assets/sprites/units/U005/s_d.webp",
     "titles": [],
     "defaultClassId": 5,
     "baseLevel": 6,
@@ -44753,6 +45211,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 15,
@@ -44860,6 +45319,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U013",
+    "mapSpritePath": "assets/sprites/units/U013/s_d.webp",
     "titles": [],
     "defaultClassId": 13,
     "baseLevel": 12,
@@ -44880,6 +45341,7 @@
     "innateSkillIds": [
       33
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 2,
@@ -44987,6 +45449,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U109",
+    "mapSpritePath": "assets/sprites/units/U109/s_d.webp",
     "titles": [],
     "defaultClassId": 109,
     "baseLevel": 7,
@@ -45005,6 +45469,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 85,
@@ -45102,6 +45567,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U055",
+    "mapSpritePath": "assets/sprites/units/U055/s_d.webp",
     "titles": [],
     "defaultClassId": 55,
     "baseLevel": 7,
@@ -45122,6 +45589,7 @@
     "innateSkillIds": [
       6
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 3,
@@ -45247,6 +45715,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U126",
+    "mapSpritePath": "assets/sprites/units/U126/s_d.webp",
     "titles": [],
     "defaultClassId": 126,
     "baseLevel": 30,
@@ -45265,6 +45735,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 88,
@@ -45435,6 +45906,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -45443,6 +45916,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -45513,6 +45987,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U113",
+    "mapSpritePath": "assets/sprites/units/U113/s_d.webp",
     "titles": [],
     "defaultClassId": 113,
     "baseLevel": 25,
@@ -45531,6 +46007,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 102,
@@ -45790,6 +46267,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U113",
+    "mapSpritePath": "assets/sprites/units/U113/s_d.webp",
     "titles": [],
     "defaultClassId": 113,
     "baseLevel": 21,
@@ -45808,6 +46287,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 102,
@@ -45915,6 +46395,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U044",
+    "mapSpritePath": "assets/sprites/units/U044/s_d.webp",
     "titles": [],
     "defaultClassId": 44,
     "baseLevel": 10,
@@ -45933,6 +46415,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 43,
@@ -46163,6 +46646,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U103",
+    "mapSpritePath": "assets/sprites/units/U103/s_d.webp",
     "titles": [],
     "defaultClassId": 103,
     "baseLevel": 15,
@@ -46181,6 +46666,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 56,
@@ -46392,6 +46878,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U052",
+    "mapSpritePath": "assets/sprites/units/U052/s_d.webp",
     "titles": [],
     "defaultClassId": 52,
     "baseLevel": 20,
@@ -46410,6 +46898,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 67,
@@ -46564,6 +47053,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U126",
+    "mapSpritePath": "assets/sprites/units/U126/s_d.webp",
     "titles": [],
     "defaultClassId": 126,
     "baseLevel": 10,
@@ -46582,6 +47073,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 88,
@@ -46720,6 +47212,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U114",
+    "mapSpritePath": "assets/sprites/units/U114/s_d.webp",
     "titles": [],
     "defaultClassId": 114,
     "baseLevel": 3,
@@ -46738,6 +47232,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 101,
@@ -48184,6 +48679,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U053",
+    "mapSpritePath": "assets/sprites/units/U053/s_d.webp",
     "titles": [],
     "defaultClassId": 53,
     "baseLevel": 5,
@@ -48204,6 +48701,7 @@
     "innateSkillIds": [
       23
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 6,
@@ -48301,6 +48799,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U060",
+    "mapSpritePath": "assets/sprites/units/U060/s_d.webp",
     "titles": [],
     "defaultClassId": 60,
     "baseLevel": 7,
@@ -48319,6 +48819,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 72,
@@ -48426,6 +48927,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U053",
+    "mapSpritePath": "assets/sprites/units/U053/s_d.webp",
     "titles": [],
     "defaultClassId": 53,
     "baseLevel": 1,
@@ -48446,6 +48949,7 @@
     "innateSkillIds": [
       23
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 6,
@@ -48554,6 +49058,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U053",
+    "mapSpritePath": "assets/sprites/units/U053/s_d.webp",
     "titles": [],
     "defaultClassId": 53,
     "baseLevel": 1,
@@ -48574,6 +49080,7 @@
     "innateSkillIds": [
       23
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 6,
@@ -48682,6 +49189,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U065",
+    "mapSpritePath": "assets/sprites/units/U065/s_d.webp",
     "titles": [],
     "defaultClassId": 65,
     "baseLevel": 30,
@@ -48700,6 +49209,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 77,
@@ -48851,6 +49361,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U066",
+    "mapSpritePath": "assets/sprites/units/U066/s_d.webp",
     "titles": [],
     "defaultClassId": 66,
     "baseLevel": 30,
@@ -48869,6 +49381,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 78,
@@ -48966,6 +49479,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U065",
+    "mapSpritePath": "assets/sprites/units/U065/s_d.webp",
     "titles": [],
     "defaultClassId": 65,
     "baseLevel": 30,
@@ -48984,6 +49499,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 77,
@@ -49081,6 +49597,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U066",
+    "mapSpritePath": "assets/sprites/units/U066/s_d.webp",
     "titles": [],
     "defaultClassId": 66,
     "baseLevel": 30,
@@ -49099,6 +49617,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 78,
@@ -49185,6 +49704,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -49193,6 +49714,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -49263,6 +49785,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U085",
+    "mapSpritePath": "assets/sprites/units/U085/s_d.webp",
     "titles": [],
     "defaultClassId": 85,
     "baseLevel": 30,
@@ -49284,6 +49808,7 @@
       1,
       2
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 11,
@@ -49440,6 +49965,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -49448,6 +49975,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -49507,6 +50035,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -49515,6 +50045,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -49574,6 +50105,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -49582,6 +50115,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -49641,6 +50175,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -49649,6 +50185,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -49708,6 +50245,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -49716,6 +50255,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -49786,6 +50326,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U056",
+    "mapSpritePath": "assets/sprites/units/U056/s_d.webp",
     "titles": [],
     "defaultClassId": 56,
     "baseLevel": 20,
@@ -49804,6 +50346,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [
@@ -50306,6 +50849,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -50314,6 +50859,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -50384,6 +50930,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U116",
+    "mapSpritePath": "assets/sprites/units/U116/s_d.webp",
     "titles": [],
     "defaultClassId": 116,
     "baseLevel": 10,
@@ -50402,6 +50950,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 126,
@@ -50518,6 +51067,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U117",
+    "mapSpritePath": "assets/sprites/units/U117/s_d.webp",
     "titles": [],
     "defaultClassId": 117,
     "baseLevel": 10,
@@ -50536,6 +51087,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 107,
@@ -50652,6 +51204,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U118",
+    "mapSpritePath": "assets/sprites/units/U118/s_d.webp",
     "titles": [],
     "defaultClassId": 118,
     "baseLevel": 10,
@@ -50670,6 +51224,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 102,
@@ -50786,6 +51341,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U285",
+    "mapSpritePath": "assets/sprites/units/U285/s_d.webp",
     "titles": [],
     "defaultClassId": 85,
     "baseLevel": 30,
@@ -50804,6 +51361,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 9,
@@ -51125,6 +51683,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -51133,6 +51693,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -51203,6 +51764,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U012",
+    "mapSpritePath": "assets/sprites/units/U012/s_d.webp",
     "titles": [
       {
         "en": "Lion Prince",
@@ -51229,6 +51792,7 @@
     "innateSkillIds": [
       6
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 4,
@@ -51699,6 +52263,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U306",
+    "mapSpritePath": "assets/sprites/units/U306/s_d.webp",
     "titles": [],
     "defaultClassId": 106,
     "baseLevel": 17,
@@ -51717,6 +52283,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [
@@ -52304,6 +52871,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U217",
+    "mapSpritePath": "assets/sprites/units/U217/s_d.webp",
     "titles": [],
     "defaultClassId": 17,
     "baseLevel": 32,
@@ -52326,6 +52895,7 @@
       8,
       9
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 44,
@@ -52640,6 +53210,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U144",
+    "mapSpritePath": "assets/sprites/units/U144/s_d.webp",
     "titles": [],
     "defaultClassId": 144,
     "baseLevel": 30,
@@ -52658,6 +53230,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [
@@ -52859,6 +53432,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U029",
+    "mapSpritePath": "assets/sprites/units/U029/s_d.webp",
     "titles": [],
     "defaultClassId": 29,
     "baseLevel": 25,
@@ -52882,6 +53457,7 @@
       8,
       23
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 44,
@@ -53187,6 +53763,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U029",
+    "mapSpritePath": "assets/sprites/units/U029/s_d.webp",
     "titles": [],
     "defaultClassId": 29,
     "baseLevel": 10,
@@ -53205,6 +53783,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 42,
@@ -53427,6 +54006,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U056",
+    "mapSpritePath": "assets/sprites/units/U056/s_d.webp",
     "titles": [],
     "defaultClassId": 56,
     "baseLevel": 23,
@@ -53445,6 +54026,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 11,
@@ -53617,6 +54199,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U051",
+    "mapSpritePath": "assets/sprites/units/U051/s_d.webp",
     "titles": [],
     "defaultClassId": 51,
     "baseLevel": 17,
@@ -53635,6 +54219,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 42,
@@ -53815,6 +54400,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U100",
+    "mapSpritePath": "assets/sprites/units/U100/s_d.webp",
     "titles": [],
     "defaultClassId": 100,
     "baseLevel": 3,
@@ -53833,6 +54420,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 10,
@@ -54098,6 +54686,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U113",
+    "mapSpritePath": "assets/sprites/units/U113/s_d.webp",
     "titles": [],
     "defaultClassId": 113,
     "baseLevel": 12,
@@ -54118,6 +54708,7 @@
     "innateSkillIds": [
       12
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 106,
@@ -54452,6 +55043,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U112",
+    "mapSpritePath": "assets/sprites/units/U112/s_d.webp",
     "titles": [
       {
         "en": "Pontiff of Gerxel",
@@ -54479,6 +55072,7 @@
       8,
       12
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 103,
@@ -55170,6 +55764,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U056",
+    "mapSpritePath": "assets/sprites/units/U056/s_d.webp",
     "titles": [],
     "defaultClassId": 56,
     "baseLevel": 7,
@@ -55188,6 +55784,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 7,
@@ -55439,6 +56036,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U058",
+    "mapSpritePath": "assets/sprites/units/U058/s_d.webp",
     "titles": [],
     "defaultClassId": 58,
     "baseLevel": 1,
@@ -55457,6 +56056,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 6,
@@ -55773,6 +56373,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U045",
+    "mapSpritePath": "assets/sprites/units/U045/s_d.webp",
     "titles": [],
     "defaultClassId": 45,
     "baseLevel": 7,
@@ -55791,6 +56393,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 80,
@@ -55952,6 +56555,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U015",
+    "mapSpritePath": "assets/sprites/units/U015/s_d.webp",
     "titles": [
       {
         "en": "Sword of Canaan",
@@ -55981,6 +56586,7 @@
       7,
       23
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 19,
@@ -56381,6 +56987,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U058",
+    "mapSpritePath": "assets/sprites/units/U058/s_d.webp",
     "titles": [],
     "defaultClassId": 58,
     "baseLevel": 3,
@@ -56399,6 +57007,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 8,
@@ -56655,6 +57264,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U058",
+    "mapSpritePath": "assets/sprites/units/U058/s_d.webp",
     "titles": [],
     "defaultClassId": 58,
     "baseLevel": 12,
@@ -56673,6 +57284,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 15,
@@ -56910,6 +57522,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U100",
+    "mapSpritePath": "assets/sprites/units/U100/s_d.webp",
     "titles": [
       {
         "en": "The Sea Serpent",
@@ -56938,6 +57552,7 @@
       18,
       19
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 10,
@@ -57315,7 +57930,7 @@
     "promotion": {
       "status": "none",
       "steps": [],
-      "superProofEligible": true,
+      "superProofEligible": false,
       "summary": {
         "en": "No class promotion (eligible for Occult Book +10 level cap).",
         "ja": "クラスチェンジ不可（スーパープルフ可）。",
@@ -57435,6 +58050,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U056",
+    "mapSpritePath": "assets/sprites/units/U056/s_d.webp",
     "titles": [
       {
         "en": "Shield of Canaan",
@@ -57465,6 +58082,7 @@
       23,
       32
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 24,
@@ -57712,6 +58330,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U051",
+    "mapSpritePath": "assets/sprites/units/U051/s_d.webp",
     "titles": [],
     "defaultClassId": 51,
     "baseLevel": 22,
@@ -57730,6 +58350,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 54,
@@ -57847,6 +58468,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -57855,6 +58478,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -57925,6 +58549,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U013",
+    "mapSpritePath": "assets/sprites/units/U013/s_d.webp",
     "titles": [],
     "defaultClassId": 13,
     "baseLevel": 5,
@@ -57943,6 +58569,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 34,
@@ -58131,6 +58758,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U045",
+    "mapSpritePath": "assets/sprites/units/U045/s_d.webp",
     "titles": [],
     "defaultClassId": 45,
     "baseLevel": 18,
@@ -58149,6 +58778,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 83,
@@ -58303,6 +58933,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U055",
+    "mapSpritePath": "assets/sprites/units/U055/s_d.webp",
     "titles": [],
     "defaultClassId": 55,
     "baseLevel": 3,
@@ -58321,6 +58953,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 2,
@@ -58525,6 +59158,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -58533,6 +59168,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -58592,6 +59228,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -58600,6 +59238,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -58670,6 +59309,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U058",
+    "mapSpritePath": "assets/sprites/units/U058/s_d.webp",
     "titles": [],
     "defaultClassId": 58,
     "baseLevel": 18,
@@ -58688,6 +59329,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 11,
@@ -58954,6 +59596,8 @@
         "source": "IE1"
       }
     ],
+    "mapSpriteId": "U118",
+    "mapSpritePath": "assets/sprites/units/U118/s_d.webp",
     "titles": [
       {
         "en": "Zoan Witch",
@@ -58980,6 +59624,7 @@
     "innateSkillIds": [
       12
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 101,
@@ -59344,7 +59989,7 @@
     "promotion": {
       "status": "none",
       "steps": [],
-      "superProofEligible": true,
+      "superProofEligible": false,
       "summary": {
         "en": "No class promotion (exclusive Warp-using Witch; eligible for Occult Book).",
         "ja": "クラスチェンジ不可（固有職ウィッチ・スーパープルフ可）。",
@@ -59362,7 +60007,7 @@
     },
     "walkthrough": {
       "baseClassHtml": "Witch (Lv 8)",
-      "joinHtml": "<strong>Early</strong> if Shigen died w/ Holmes; else <strong>Map 31 (House,)</strong>",
+      "joinHtml": "<strong>Early</strong> if Shigen died w/ Holmes; else <strong>Map 31 (House)</strong>",
       "promotionHtml": "<strong>None</strong> (Super Proof only)",
       "notesHtml": "<b>Skills:</b> Warp [C:Warp; <b>Gear:</b> Janura(30), Healing Fruit (3), *Elixir(1)"
     },
@@ -59453,6 +60098,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -59461,6 +60108,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -59531,6 +60179,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U056",
+    "mapSpritePath": "assets/sprites/units/U056/s_d.webp",
     "titles": [],
     "defaultClassId": 56,
     "baseLevel": 18,
@@ -59549,6 +60199,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 4,
@@ -59781,6 +60432,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -59789,6 +60442,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -59859,6 +60513,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U056",
+    "mapSpritePath": "assets/sprites/units/U056/s_d.webp",
     "titles": [],
     "defaultClassId": 56,
     "baseLevel": 5,
@@ -59877,6 +60533,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 14,
@@ -60144,6 +60801,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U113",
+    "mapSpritePath": "assets/sprites/units/U113/s_d.webp",
     "titles": [],
     "defaultClassId": 113,
     "baseLevel": 20,
@@ -60162,6 +60821,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 109,
@@ -60370,6 +61030,8 @@
         "source": "IE1"
       }
     ],
+    "mapSpriteId": "U118",
+    "mapSpritePath": "assets/sprites/units/U118/s_d.webp",
     "titles": [
       {
         "en": "Dark Witch",
@@ -60396,6 +61058,7 @@
     "innateSkillIds": [
       7
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 83,
@@ -60915,6 +61578,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U116",
+    "mapSpritePath": "assets/sprites/units/U116/s_d.webp",
     "titles": [],
     "defaultClassId": 116,
     "baseLevel": 10,
@@ -60933,6 +61598,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 126,
@@ -61111,6 +61777,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U058",
+    "mapSpritePath": "assets/sprites/units/U058/s_d.webp",
     "titles": [],
     "defaultClassId": 58,
     "baseLevel": 17,
@@ -61129,6 +61797,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 6,
@@ -61317,6 +61986,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U116",
+    "mapSpritePath": "assets/sprites/units/U116/s_d.webp",
     "titles": [],
     "defaultClassId": 116,
     "baseLevel": 7,
@@ -61335,6 +62006,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 123,
@@ -61432,6 +62104,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U292",
+    "mapSpritePath": "assets/sprites/units/U292/s_d.webp",
     "titles": [],
     "defaultClassId": 92,
     "baseLevel": 7,
@@ -61452,6 +62126,7 @@
     "innateSkillIds": [
       9
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 9,
@@ -61603,6 +62278,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U116",
+    "mapSpritePath": "assets/sprites/units/U116/s_d.webp",
     "titles": [],
     "defaultClassId": 116,
     "baseLevel": 3,
@@ -61621,6 +62298,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 123,
@@ -61755,6 +62433,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U100",
+    "mapSpritePath": "assets/sprites/units/U100/s_d.webp",
     "titles": [],
     "defaultClassId": 100,
     "baseLevel": 15,
@@ -61773,6 +62453,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 10,
@@ -61904,6 +62585,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U056",
+    "mapSpritePath": "assets/sprites/units/U056/s_d.webp",
     "titles": [],
     "defaultClassId": 56,
     "baseLevel": 23,
@@ -61922,6 +62605,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 4,
@@ -62166,6 +62850,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U029",
+    "mapSpritePath": "assets/sprites/units/U029/s_d.webp",
     "titles": [],
     "defaultClassId": 29,
     "baseLevel": 21,
@@ -62184,6 +62870,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 42,
@@ -62418,6 +63105,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U029",
+    "mapSpritePath": "assets/sprites/units/U029/s_d.webp",
     "titles": [],
     "defaultClassId": 29,
     "baseLevel": 18,
@@ -62436,6 +63125,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 42,
@@ -62639,6 +63329,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U029",
+    "mapSpritePath": "assets/sprites/units/U029/s_d.webp",
     "titles": [],
     "defaultClassId": 29,
     "baseLevel": 17,
@@ -62657,6 +63349,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 42,
@@ -62874,6 +63567,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U029",
+    "mapSpritePath": "assets/sprites/units/U029/s_d.webp",
     "titles": [],
     "defaultClassId": 29,
     "baseLevel": 16,
@@ -62892,6 +63587,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 42,
@@ -63095,6 +63791,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U029",
+    "mapSpritePath": "assets/sprites/units/U029/s_d.webp",
     "titles": [],
     "defaultClassId": 29,
     "baseLevel": 15,
@@ -63113,6 +63811,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 42,
@@ -63354,6 +64053,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U053",
+    "mapSpritePath": "assets/sprites/units/U053/s_d.webp",
     "titles": [],
     "defaultClassId": 53,
     "baseLevel": 18,
@@ -63372,6 +64073,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [
@@ -63763,6 +64465,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -63771,6 +64475,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -63830,6 +64535,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -63838,6 +64545,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -63897,6 +64605,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -63905,6 +64615,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -63975,6 +64686,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U059",
+    "mapSpritePath": "assets/sprites/units/U059/s_d.webp",
     "titles": [],
     "defaultClassId": 59,
     "baseLevel": 30,
@@ -63993,6 +64706,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 4,
@@ -64140,6 +64854,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U061",
+    "mapSpritePath": "assets/sprites/units/U061/s_d.webp",
     "titles": [],
     "defaultClassId": 61,
     "baseLevel": 5,
@@ -64158,6 +64874,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 33,
@@ -64370,6 +65087,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U101",
+    "mapSpritePath": "assets/sprites/units/U101/s_d.webp",
     "titles": [],
     "defaultClassId": 101,
     "baseLevel": 1,
@@ -64388,6 +65107,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 49,
@@ -65628,6 +66348,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U061",
+    "mapSpritePath": "assets/sprites/units/U061/s_d.webp",
     "titles": [],
     "defaultClassId": 61,
     "baseLevel": 3,
@@ -65646,6 +66368,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 33,
@@ -66327,6 +67050,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U104",
+    "mapSpritePath": "assets/sprites/units/U104/s_d.webp",
     "titles": [],
     "defaultClassId": 104,
     "baseLevel": 7,
@@ -66345,6 +67070,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 10,
@@ -66691,6 +67417,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U060",
+    "mapSpritePath": "assets/sprites/units/U060/s_d.webp",
     "titles": [],
     "defaultClassId": 60,
     "baseLevel": 16,
@@ -66709,6 +67437,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 72,
@@ -68639,6 +69368,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U061",
+    "mapSpritePath": "assets/sprites/units/U061/s_d.webp",
     "titles": [],
     "defaultClassId": 61,
     "baseLevel": 5,
@@ -68657,6 +69388,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 33,
@@ -68949,6 +69681,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U062",
+    "mapSpritePath": "assets/sprites/units/U062/s_d.webp",
     "titles": [],
     "defaultClassId": 62,
     "baseLevel": 12,
@@ -68967,6 +69701,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 72,
@@ -69680,6 +70415,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U064",
+    "mapSpritePath": "assets/sprites/units/U064/s_d.webp",
     "titles": [],
     "defaultClassId": 64,
     "baseLevel": 2,
@@ -69698,6 +70435,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 43,
@@ -71326,6 +72064,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U109",
+    "mapSpritePath": "assets/sprites/units/U109/s_d.webp",
     "titles": [],
     "defaultClassId": 109,
     "baseLevel": 5,
@@ -71344,6 +72084,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 90,
@@ -71498,6 +72239,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U092",
+    "mapSpritePath": "assets/sprites/units/U092/s_d.webp",
     "titles": [],
     "defaultClassId": 92,
     "baseLevel": 20,
@@ -71516,6 +72259,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 9,
@@ -71859,6 +72603,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U128",
+    "mapSpritePath": "assets/sprites/units/U128/s_d.webp",
     "titles": [],
     "defaultClassId": 128,
     "baseLevel": 1,
@@ -71877,6 +72623,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 55,
@@ -79789,6 +80536,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U061",
+    "mapSpritePath": "assets/sprites/units/U061/s_d.webp",
     "titles": [],
     "defaultClassId": 61,
     "baseLevel": 6,
@@ -79807,6 +80556,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 34,
@@ -80069,6 +80819,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U041",
+    "mapSpritePath": "assets/sprites/units/U041/s_d.webp",
     "titles": [],
     "defaultClassId": 41,
     "baseLevel": 6,
@@ -80087,6 +80839,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 34,
@@ -80465,6 +81218,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U061",
+    "mapSpritePath": "assets/sprites/units/U061/s_d.webp",
     "titles": [],
     "defaultClassId": 61,
     "baseLevel": 2,
@@ -80483,6 +81238,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 33,
@@ -80715,6 +81471,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U090",
+    "mapSpritePath": "assets/sprites/units/U090/s_d.webp",
     "titles": [],
     "defaultClassId": 90,
     "baseLevel": 8,
@@ -80733,6 +81491,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 14,
@@ -80899,6 +81658,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -80907,6 +81668,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -80977,6 +81739,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U021",
+    "mapSpritePath": "assets/sprites/units/U021/s_d.webp",
     "titles": [],
     "defaultClassId": 21,
     "baseLevel": 5,
@@ -80995,6 +81759,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 64,
@@ -81221,6 +81986,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U105",
+    "mapSpritePath": "assets/sprites/units/U105/s_d.webp",
     "titles": [],
     "defaultClassId": 105,
     "baseLevel": 7,
@@ -81239,6 +82006,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 10,
@@ -81496,6 +82264,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U047",
+    "mapSpritePath": "assets/sprites/units/U047/s_d.webp",
     "titles": [],
     "defaultClassId": 47,
     "baseLevel": 15,
@@ -81514,6 +82284,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 71,
@@ -81889,6 +82660,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -81897,6 +82670,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -81956,6 +82730,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -81964,6 +82740,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -82034,6 +82811,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U040",
+    "mapSpritePath": "assets/sprites/units/U040/s_d.webp",
     "titles": [],
     "defaultClassId": 40,
     "baseLevel": 7,
@@ -82052,6 +82831,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 41,
@@ -82433,6 +83213,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U046",
+    "mapSpritePath": "assets/sprites/units/U046/s_d.webp",
     "titles": [],
     "defaultClassId": 46,
     "baseLevel": 18,
@@ -82451,6 +83233,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 3,
@@ -82712,6 +83495,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U060",
+    "mapSpritePath": "assets/sprites/units/U060/s_d.webp",
     "titles": [],
     "defaultClassId": 60,
     "baseLevel": 25,
@@ -82730,6 +83515,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 72,
@@ -83232,6 +84018,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U102",
+    "mapSpritePath": "assets/sprites/units/U102/s_d.webp",
     "titles": [],
     "defaultClassId": 102,
     "baseLevel": 1,
@@ -83250,6 +84038,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 49,
@@ -84056,6 +84845,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -84064,6 +84855,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -84144,6 +84936,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U118",
+    "mapSpritePath": "assets/sprites/units/U118/s_d.webp",
     "titles": [],
     "defaultClassId": 118,
     "baseLevel": 1,
@@ -84162,6 +84956,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 85,
@@ -84811,6 +85606,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -84819,6 +85616,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -84989,6 +85787,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U055",
+    "mapSpritePath": "assets/sprites/units/U055/s_d.webp",
     "titles": [],
     "defaultClassId": 55,
     "baseLevel": 6,
@@ -85007,6 +85807,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 16,
@@ -85473,6 +86274,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U104",
+    "mapSpritePath": "assets/sprites/units/U104/s_d.webp",
     "titles": [],
     "defaultClassId": 104,
     "baseLevel": 10,
@@ -85494,6 +86297,7 @@
       11,
       16
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 18,
@@ -85750,6 +86554,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U041",
+    "mapSpritePath": "assets/sprites/units/U041/s_d.webp",
     "titles": [],
     "defaultClassId": 41,
     "baseLevel": 5,
@@ -85768,6 +86574,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 33,
@@ -86184,6 +86991,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U062",
+    "mapSpritePath": "assets/sprites/units/U062/s_d.webp",
     "titles": [],
     "defaultClassId": 62,
     "baseLevel": 1,
@@ -86202,6 +87011,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 72,
@@ -88053,6 +88863,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U092",
+    "mapSpritePath": "assets/sprites/units/U092/s_d.webp",
     "titles": [],
     "defaultClassId": 92,
     "baseLevel": 20,
@@ -88071,6 +88883,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 17,
@@ -89309,7 +90122,7 @@
       "ja": "きとうし",
       "vi": "Thầy bùa"
     },
-    "role": "boss",
+    "role": "npc",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -89328,6 +90141,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U116",
+    "mapSpritePath": "assets/sprites/units/U116/s_d.webp",
     "titles": [],
     "defaultClassId": 116,
     "baseLevel": 3,
@@ -89346,6 +90161,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 126,
@@ -89494,9 +90310,9 @@
         "vi": "Chương 11 (BM61) — Pháp sư xứ Leda / Hang Taurus"
       },
       "roleSummary": {
-        "en": "Mage — Boss Captain (Summoner)",
-        "ja": "きとうし — 敵将・小隊長（きとうし）",
-        "vi": "Thầy bùa — Chỉ huy địch (Thầy bùa)"
+        "en": "Mage — Field Unit / NPC (Summoner)",
+        "ja": "きとうし — 一般兵・NPC（きとうし）",
+        "vi": "Thầy bùa — Binh chủng / NPC (Thầy bùa)"
       },
       "biography": {
         "en": "Mage deploys across TearRing Saga's battle rosters as a Summoner, fighting in Map 11 (BM61) — The Mage of Leda / Taurus Caves and 3 more deployment(s).",
@@ -89588,6 +90404,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U090",
+    "mapSpritePath": "assets/sprites/units/U090/s_d.webp",
     "titles": [],
     "defaultClassId": 90,
     "baseLevel": 3,
@@ -89606,6 +90424,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 3,
@@ -90028,6 +90847,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U115",
+    "mapSpritePath": "assets/sprites/units/U115/s_d.webp",
     "titles": [],
     "defaultClassId": 115,
     "baseLevel": 3,
@@ -90046,6 +90867,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 85,
@@ -90242,6 +91064,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U102",
+    "mapSpritePath": "assets/sprites/units/U102/s_d.webp",
     "titles": [],
     "defaultClassId": 102,
     "baseLevel": 1,
@@ -90260,6 +91084,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 49,
@@ -90693,7 +91518,7 @@
       "ja": "とうもく",
       "vi": "Đầu mục"
     },
-    "role": "boss",
+    "role": "npc",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -90701,6 +91526,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -90709,6 +91536,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -90735,9 +91563,9 @@
         "vi": "Lục địa Lieberia"
       },
       "roleSummary": {
-        "en": "Chief — Boss Captain",
-        "ja": "とうもく — 敵将・小隊長",
-        "vi": "Đầu mục — Chỉ huy địch"
+        "en": "Chief — Field Unit / NPC",
+        "ja": "とうもく — 一般兵・NPC",
+        "vi": "Đầu mục — Binh chủng / NPC"
       },
       "biography": {
         "en": "Chief (とうもく) is a named character slot in TearRing Saga's ROM table whose presence serves lore, cutscenes, or reserve battle scripting.",
@@ -90768,6 +91596,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -90776,6 +91606,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -90846,6 +91677,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U101",
+    "mapSpritePath": "assets/sprites/units/U101/s_d.webp",
     "titles": [],
     "defaultClassId": 101,
     "baseLevel": 20,
@@ -90864,6 +91697,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 49,
@@ -91037,7 +91871,7 @@
       "ja": "とうぞく",
       "vi": "Đạo tặc"
     },
-    "role": "boss",
+    "role": "npc",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -91066,6 +91900,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U104",
+    "mapSpritePath": "assets/sprites/units/U104/s_d.webp",
     "titles": [],
     "defaultClassId": 104,
     "baseLevel": 1,
@@ -91086,6 +91922,7 @@
     "innateSkillIds": [
       18
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 1,
@@ -91207,9 +92044,9 @@
         "vi": "Vùng biên ải & Hải phận tự do"
       },
       "roleSummary": {
-        "en": "Thief — Boss Captain (Rogue)",
-        "ja": "とうぞく — 敵将・小隊長（とうぞく）",
-        "vi": "Đạo tặc — Chỉ huy địch (Đạo tặc)"
+        "en": "Thief — Field Unit / NPC (Rogue)",
+        "ja": "とうぞく — 一般兵・NPC（とうぞく）",
+        "vi": "Đạo tặc — Binh chủng / NPC (Đạo tặc)"
       },
       "biography": {
         "en": "Thief deploys across TearRing Saga's battle rosters as a Rogue, fighting in Scenario Roster (UDATA19), World Map Skirmish (UDATA26) and 1 more deployment(s).",
@@ -91240,6 +92077,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -91248,6 +92087,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -91358,6 +92198,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U047",
+    "mapSpritePath": "assets/sprites/units/U047/s_d.webp",
     "titles": [],
     "defaultClassId": 47,
     "baseLevel": 15,
@@ -91376,6 +92218,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 74,
@@ -91743,7 +92586,7 @@
       "ja": "ならずもの",
       "vi": "Giang hồ"
     },
-    "role": "boss",
+    "role": "npc",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -91912,6 +92755,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U090",
+    "mapSpritePath": "assets/sprites/units/U090/s_d.webp",
     "titles": [],
     "defaultClassId": 90,
     "baseLevel": 1,
@@ -91930,6 +92775,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 3,
@@ -92662,9 +93508,9 @@
         "vi": "Vùng biên ải & Hải phận tự do"
       },
       "roleSummary": {
-        "en": "Ruffian — Boss Captain (Sellsword)",
-        "ja": "ならずもの — 敵将・小隊長（ようへい）",
-        "vi": "Giang hồ — Chỉ huy địch (Dong binh)"
+        "en": "Ruffian — Field Unit / NPC (Sellsword)",
+        "ja": "ならずもの — 一般兵・NPC（ようへい）",
+        "vi": "Giang hồ — Binh chủng / NPC (Dong binh)"
       },
       "biography": {
         "en": "Ruffian deploys across TearRing Saga's battle rosters as a Sellsword, fighting in Scenario Roster (UDATA83) and 30 more deployment(s).",
@@ -92695,6 +93541,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -92703,6 +93551,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -92903,6 +93752,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U131",
+    "mapSpritePath": "assets/sprites/units/U131/s_d.webp",
     "titles": [],
     "defaultClassId": 131,
     "baseLevel": 1,
@@ -92921,6 +93772,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 112,
@@ -95843,6 +96695,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U066",
+    "mapSpritePath": "assets/sprites/units/U066/s_d.webp",
     "titles": [],
     "defaultClassId": 66,
     "baseLevel": 7,
@@ -95861,6 +96715,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 78,
@@ -96611,6 +97466,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U039",
+    "mapSpritePath": "assets/sprites/units/U039/s_d.webp",
     "titles": [],
     "defaultClassId": 39,
     "baseLevel": 12,
@@ -96629,6 +97486,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 41,
@@ -97879,6 +98737,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U340",
+    "mapSpritePath": "assets/sprites/units/U340/s_d.webp",
     "titles": [],
     "defaultClassId": 140,
     "baseLevel": 1,
@@ -97897,6 +98757,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [
@@ -98069,6 +98930,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -98077,6 +98940,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -98267,6 +99131,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U061",
+    "mapSpritePath": "assets/sprites/units/U061/s_d.webp",
     "titles": [],
     "defaultClassId": 61,
     "baseLevel": 3,
@@ -98285,6 +99151,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 37,
@@ -98792,6 +99659,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U099",
+    "mapSpritePath": "assets/sprites/units/U099/s_d.webp",
     "titles": [],
     "defaultClassId": 99,
     "baseLevel": 12,
@@ -98812,6 +99681,7 @@
     "innateSkillIds": [
       18
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 72,
@@ -98988,6 +99858,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U061",
+    "mapSpritePath": "assets/sprites/units/U061/s_d.webp",
     "titles": [],
     "defaultClassId": 61,
     "baseLevel": 5,
@@ -99006,6 +99878,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 33,
@@ -99187,6 +100060,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -99195,6 +100070,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -99254,6 +100130,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -99262,6 +100140,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -99321,6 +100200,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -99329,6 +100210,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -99388,6 +100270,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -99396,6 +100280,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -99466,6 +100351,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U116",
+    "mapSpritePath": "assets/sprites/units/U116/s_d.webp",
     "titles": [],
     "defaultClassId": 116,
     "baseLevel": 4,
@@ -99484,6 +100371,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 124,
@@ -99591,6 +100479,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U113",
+    "mapSpritePath": "assets/sprites/units/U113/s_d.webp",
     "titles": [],
     "defaultClassId": 113,
     "baseLevel": 30,
@@ -99609,6 +100499,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 104,
@@ -99727,6 +100618,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U117",
+    "mapSpritePath": "assets/sprites/units/U117/s_d.webp",
     "titles": [],
     "defaultClassId": 117,
     "baseLevel": 21,
@@ -99745,6 +100638,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 109,
@@ -100115,6 +101009,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U102",
+    "mapSpritePath": "assets/sprites/units/U102/s_d.webp",
     "titles": [],
     "defaultClassId": 102,
     "baseLevel": 5,
@@ -100133,6 +101029,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 49,
@@ -100325,6 +101222,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U094",
+    "mapSpritePath": "assets/sprites/units/U094/s_d.webp",
     "titles": [],
     "defaultClassId": 94,
     "baseLevel": 7,
@@ -100345,6 +101244,7 @@
     "innateSkillIds": [
       34
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 50,
@@ -100442,6 +101342,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -100450,6 +101352,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -100509,6 +101412,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -100517,6 +101422,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -100576,6 +101482,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -100584,6 +101492,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -100643,6 +101552,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -100651,6 +101562,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -100851,6 +101763,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U045",
+    "mapSpritePath": "assets/sprites/units/U045/s_d.webp",
     "titles": [],
     "defaultClassId": 45,
     "baseLevel": 5,
@@ -100869,6 +101783,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 113,
@@ -101257,6 +102172,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -101265,6 +102182,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -101324,6 +102242,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -101332,6 +102252,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -101391,6 +102312,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -101399,6 +102322,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -101458,6 +102382,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -101466,6 +102392,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -101536,6 +102463,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U134",
+    "mapSpritePath": "assets/sprites/units/U134/s_d.webp",
     "titles": [
       {
         "en": "Wind Incarnate",
@@ -101562,6 +102491,7 @@
     "innateSkillIds": [
       36
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 112,
@@ -101761,6 +102691,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U135",
+    "mapSpritePath": "assets/sprites/units/U135/s_d.webp",
     "titles": [
       {
         "en": "Water Incarnate",
@@ -101787,6 +102719,7 @@
     "innateSkillIds": [
       36
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 112,
@@ -101959,6 +102892,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U137",
+    "mapSpritePath": "assets/sprites/units/U137/s_d.webp",
     "titles": [
       {
         "en": "Fire Incarnate",
@@ -101985,6 +102920,7 @@
     "innateSkillIds": [
       36
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 112,
@@ -102130,6 +103066,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U136",
+    "mapSpritePath": "assets/sprites/units/U136/s_d.webp",
     "titles": [
       {
         "en": "Earth Incarnate",
@@ -102156,6 +103094,7 @@
     "innateSkillIds": [
       36
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 112,
@@ -102328,6 +103267,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U133",
+    "mapSpritePath": "assets/sprites/units/U133/s_d.webp",
     "titles": [
       {
         "en": "Dark God",
@@ -102354,6 +103295,7 @@
     "innateSkillIds": [
       36
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 111,
@@ -102471,6 +103413,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -102479,6 +103423,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -102679,6 +103624,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U045",
+    "mapSpritePath": "assets/sprites/units/U045/s_d.webp",
     "titles": [],
     "defaultClassId": 45,
     "baseLevel": 5,
@@ -102697,6 +103644,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 113,
@@ -103106,6 +104054,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U090",
+    "mapSpritePath": "assets/sprites/units/U090/s_d.webp",
     "titles": [],
     "defaultClassId": 90,
     "baseLevel": 5,
@@ -103124,6 +104074,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 10,
@@ -103305,6 +104256,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -103313,6 +104266,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -103383,6 +104337,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U132",
+    "mapSpritePath": "assets/sprites/units/U132/s_d.webp",
     "titles": [],
     "defaultClassId": 132,
     "baseLevel": 1,
@@ -103403,6 +104359,7 @@
     "innateSkillIds": [
       36
     ],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 112,
@@ -103511,6 +104468,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U110",
+    "mapSpritePath": "assets/sprites/units/U110/s_d.webp",
     "titles": [],
     "defaultClassId": 110,
     "baseLevel": 30,
@@ -103529,6 +104488,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [
@@ -103603,6 +104563,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U140",
+    "mapSpritePath": "assets/sprites/units/U140/s_d.webp",
     "titles": [],
     "defaultClassId": null,
     "baseLevel": null,
@@ -103611,6 +104573,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
@@ -103681,6 +104644,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U306",
+    "mapSpritePath": "assets/sprites/units/U306/s_d.webp",
     "titles": [],
     "defaultClassId": 106,
     "baseLevel": 17,
@@ -103699,6 +104664,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 114,
@@ -103947,6 +104913,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U138",
+    "mapSpritePath": "assets/sprites/units/U138/s_d.webp",
     "titles": [],
     "defaultClassId": 138,
     "baseLevel": 1,
@@ -103965,6 +104933,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [
@@ -104152,6 +105121,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U061",
+    "mapSpritePath": "assets/sprites/units/U061/s_d.webp",
     "titles": [],
     "defaultClassId": 61,
     "baseLevel": 5,
@@ -104170,6 +105141,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [
       {
         "itemId": 33,
@@ -104362,6 +105334,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U142",
+    "mapSpritePath": "assets/sprites/units/U142/s_d.webp",
     "titles": [],
     "defaultClassId": 142,
     "baseLevel": 1,
@@ -104380,6 +105354,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [
@@ -104605,6 +105580,8 @@
         "source": "EM1"
       }
     ],
+    "mapSpriteId": "U009",
+    "mapSpritePath": "assets/sprites/units/U009/s_d.webp",
     "titles": [],
     "defaultClassId": 9,
     "baseLevel": 1,
@@ -104623,6 +105600,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [
@@ -104697,6 +105675,8 @@
     "portraitPath": null,
     "talkPortraitPath": null,
     "portraits": [],
+    "mapSpriteId": "U145",
+    "mapSpritePath": "assets/sprites/units/U145/s_d.webp",
     "titles": [],
     "defaultClassId": 145,
     "baseLevel": 1,
@@ -104715,6 +105695,7 @@
     "luckCap": 30,
     "movCap": 12,
     "innateSkillIds": [],
+    "promotionSkills": [],
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [
