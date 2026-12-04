@@ -46,6 +46,12 @@ function readInitialLang(): Lang {
 class I18nStore {
 	lang = $state<Lang>(readInitialLang());
 
+	constructor() {
+		if (typeof document !== 'undefined') {
+			document.documentElement.lang = this.lang;
+		}
+	}
+
 	setLang(l: Lang): void {
 		this.lang = l;
 		if (typeof document !== 'undefined') {
