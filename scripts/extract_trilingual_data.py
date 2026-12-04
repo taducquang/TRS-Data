@@ -32,6 +32,8 @@ from typing import Any
 
 from PIL import Image
 
+from character_lore_data import attach_character_lore
+
 
 # ---------------------------------------------------------------------------
 # PS1 ISO9660 MODE2/2352 Disc Image Reader
@@ -2196,23 +2198,36 @@ def main():
         item_names_en.append(read_ptr_str_en(slps_en_bin, p_en))
         item_names_vn.append(read_ptr_str_vn(slps_vn_bin, p_vn))
 
-    # Titles (75 pointers @ 0xAB4D4)
+    # Titles: SLPS_031.77 GetCharacterTitle(a0) @ 0x80030700..0x80030754 (75 records @ 0xAD4CC -> 0xAB4D4[titleNum - 1])
+    ja_title_by_num = {int(t["index"]) + 1: t["textJa"] for t in slps_jp["titles"]}
     titles_en: list[dict[str, Any]] = []
-    for t in slps_jp["titles"]:
-        idx = t["index"]
-        p_en = struct.unpack_from("<I", slps_en_bin, 0xAB4D4 + idx * 4)[0]
-        p_vn = struct.unpack_from("<I", slps_vn_bin, 0xAB4D4 + idx * 4)[0]
-        en_title = read_ptr_str_en(slps_en_bin, p_en)
-        vi_title = read_ptr_str_vn(slps_vn_bin, p_vn)
+    for idx in range(75):
+        entry_w = struct.unpack_from("<I", slps_jp_bin, 0xAD4CC + idx * 4)[0]
+        t_cid = entry_w & 0x1FF
+        t_num = (entry_w >> 9) & 0x7F
+        ptr_idx = t_num - 1
+        p_en = struct.unpack_from("<I", slps_en_bin, 0xAB4D4 + ptr_idx * 4)[0]
+        p_vn = struct.unpack_from("<I", slps_vn_bin, 0xAB4D4 + ptr_idx * 4)[0]
+        en_raw = normalize_en_canonical(read_ptr_str_en(slps_en_bin, p_en))
+        ja_str = ja_title_by_num.get(t_num, "")
+        vi_raw = read_ptr_str_vn(slps_vn_bin, p_vn)
+        if not en_raw:
+            en_str = "Dark Witch" if t_num == 74 else ja_str
+        else:
+            en_str = en_raw
+        if not vi_raw:
+            vi_str = "Ma nữ Hắc ám" if t_num == 74 else (en_str or ja_str)
+        else:
+            vi_str = vi_raw
         titles_en.append(
             {
                 "index": idx,
-                "charId": t["charId"],
-                "titleNum": t["titleNum"],
+                "charId": t_cid,
+                "titleNum": t_num,
                 "name": {
-                    "en": normalize_en_canonical(en_title or t["textJa"]),
-                    "ja": t["textJa"],
-                    "vi": vi_title or normalize_en_canonical(en_title) or t["textJa"],
+                    "en": en_str,
+                    "ja": ja_str,
+                    "vi": vi_str,
                 },
             }
         )
@@ -3602,9 +3617,11 @@ def main():
     (dlg_out / "index.json").write_text(json.dumps(dlg_index, ensure_ascii=False, indent=2), "utf-8")
     print(f"    Dialogues aligned: {total_files} files (EN={aligned_en}, VN={aligned_vi})")
 
-    # Attach dialogueRefs and write characters.json now that dialogue cross-index is complete
+    # Attach dialogueRefs, tri-lingual lore & notableQuotes, then write characters.json
     for ch in characters:
         ch["dialogueRefs"] = char_dlg_refs.get(ch["id"], [])
+    quote_chars, total_quotes = attach_character_lore(characters, class_by_id, dlg_files_dir)
+    print(f"    Character lore attached: {len(characters)}/268 ({quote_chars} chars with {total_quotes} notableQuotes)")
     (out_data / "characters.json").write_text(json.dumps(characters, ensure_ascii=False, indent=2), "utf-8")
 
     # -----------------------------------------------------------------------

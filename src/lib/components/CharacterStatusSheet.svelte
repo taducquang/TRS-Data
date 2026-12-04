@@ -6,6 +6,8 @@
 		HeartHandshake,
 		MapPin,
 		MessageSquareText,
+		Quote,
+		ScrollText,
 		Shield,
 		Sparkles,
 		Swords,
@@ -63,8 +65,8 @@
 
 	let activePortraitIdx = $state(0);
 	let selectedWeaponSlotIdx = $state(0);
-	let activeTab = $state<'promotion' | 'growths' | 'supports' | 'appearances' | 'dialogues'>('promotion');
-	let activeDialogue = $state<CharacterDialogueRef | null>(null);
+	let activeTab = $state<'lore' | 'promotion' | 'growths' | 'supports' | 'appearances' | 'dialogues'>('lore');
+	let activeDialogue = $state<{ fileId: string; recordId?: number | null; title?: { en?: string; ja?: string; vi?: string } } | null>(null);
 
 	let isPlayableHero = $derived(character.role === 'playable' || character.isPlayable);
 
@@ -73,15 +75,7 @@
 		activePortraitIdx = 0;
 		selectedWeaponSlotIdx = 0;
 		activeDialogue = null;
-		if (character.role === 'playable' || character.isPlayable) {
-			activeTab = 'promotion';
-		} else if (character.appearances.length > 0) {
-			activeTab = 'appearances';
-		} else if (character.growths) {
-			activeTab = 'growths';
-		} else {
-			activeTab = 'dialogues';
-		}
+		activeTab = 'lore';
 	});
 
 	$effect(() => {
@@ -253,6 +247,30 @@
 		if (!relData) return [];
 		return relData.edges.filter((e) => e.supporterId === character.id);
 	});
+
+	let keyBonds = $derived.by(() => {
+		const map = new Map<number, { charId: number; bonus: number; relationType: string }>();
+		for (const e of incomingSupports) {
+			const rel = e.relationType ?? e.type ?? '';
+			const cur = map.get(e.supporterId);
+			if (!cur || e.bonus > cur.bonus) {
+				map.set(e.supporterId, { charId: e.supporterId, bonus: e.bonus, relationType: rel });
+			}
+		}
+		for (const e of outgoingSupports) {
+			const rel = e.relationType ?? e.type ?? '';
+			const cur = map.get(e.targetId);
+			if (!cur || e.bonus > cur.bonus) {
+				map.set(e.targetId, { charId: e.targetId, bonus: e.bonus, relationType: rel });
+			}
+		}
+		return [...map.values()].sort((a, b) => b.bonus - a.bonus);
+	});
+
+	function formatRelationLabel(rel: string): string {
+		if (!rel) return '';
+		return rel.charAt(0).toUpperCase() + rel.slice(1);
+	}
 
 	let dialogueRefs = $derived(character.dialogueRefs ?? []);
 
@@ -677,6 +695,15 @@
 
 				<!-- Purposeful Detail Sub-tabs -->
 				<div class="flex flex-wrap gap-1 border-b border-[#b8a567] pb-1.5">
+					<button
+						type="button"
+						onclick={() => (activeTab = 'lore')}
+						class="rounded border px-2 py-1 text-xs font-bold transition {activeTab === 'lore'
+							? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
+							: 'border-transparent text-trs-muted hover:bg-[#eee4c4] hover:text-trs-ink'}"
+					>
+						{t('status.tab.lore')}
+					</button>
 					{#if isPlayableHero}
 						<button
 							type="button"
@@ -729,7 +756,169 @@
 				</div>
 
 				<div class="min-h-40 text-xs">
-					{#if activeTab === 'promotion' && isPlayableHero}
+					{#if activeTab === 'lore'}
+						{@const lore = character.lore}
+						<div class="space-y-2.5">
+							<!-- Identity Banner -->
+							<div class="rounded-md border border-[#b8a567] bg-[#f6efd9] p-2.5">
+								<div class="flex flex-wrap items-center gap-1.5">
+									{#if primaryTitle}
+										<span class="rounded border border-[#c89a3c] bg-[#fdf8e7] px-2 py-0.5 font-display text-[11px] font-bold text-[#6e440c]">
+											{primaryTitle}
+										</span>
+									{/if}
+									{#if lore?.origin}
+										<span class="inline-flex items-center gap-1 rounded border border-[#b8a567] bg-[#eee4c4] px-2 py-0.5 text-[11px] font-semibold text-[#2b1e10]">
+											<Shield class="size-3 text-[#6e440c]" aria-hidden="true" />
+											<span>{loc(lore.origin)}</span>
+										</span>
+									{/if}
+								</div>
+								{#if lore?.roleSummary}
+									<p class="mt-1.5 text-xs font-semibold leading-snug text-[#2b1e10]">
+										{loc(lore.roleSummary)}
+									</p>
+								{/if}
+							</div>
+
+							<!-- Biography Card -->
+							{#if lore?.biography}
+								<div class="rounded-md border border-[#d5c59b] bg-[#faf4e2] p-2.5">
+									<div class="mb-1 flex items-center gap-1.5 font-display text-[11px] font-bold tracking-wide text-trs-heading uppercase">
+										<ScrollText class="size-3.5 text-[#6e440c]" aria-hidden="true" />
+										<span>{t('status.loreBiography')}</span>
+									</div>
+									<p class="text-xs leading-relaxed text-[#2b1e10]">
+										{loc(lore.biography)}
+									</p>
+								</div>
+							{/if}
+
+							<!-- Campaign Role Card -->
+							{#if lore?.storyArc}
+								<div class="rounded-md border border-[#d5c59b] bg-[#f6efd9] p-2.5">
+									<div class="mb-1 font-display text-[11px] font-bold tracking-wide text-trs-heading uppercase">
+										{t('status.loreStoryArc')}
+									</div>
+									<p class="text-xs leading-relaxed text-[#2b1e10]">
+										{loc(lore.storyArc)}
+									</p>
+									{#if character.joinInfo && (character.joinInfo.chapterId || character.joinInfo.mapId)}
+										<div class="mt-2 flex flex-wrap items-center gap-1.5">
+											{#if character.joinInfo.chapterId}
+												<a
+													href="{base}/walkthrough/?chapter={encodeURIComponent(character.joinInfo.chapterId)}"
+													class="inline-flex items-center gap-1 rounded border border-[#8f7a3e] bg-[#eee4c4] px-2 py-0.5 text-[11px] font-bold text-[#6e440c] transition hover:border-[#2c2010] hover:bg-[#c89a3c] hover:text-[#2b1e10]"
+												>
+													<BookOpen class="size-3" />
+													<span>{t('nav.walkthrough')}</span>
+												</a>
+											{/if}
+											{#if character.joinInfo.mapId}
+												<a
+													href="{base}/maps/?id={encodeURIComponent(character.joinInfo.mapId)}"
+													class="inline-flex items-center gap-1 rounded border border-[#8f7a3e] bg-[#eee4c4] px-2 py-0.5 text-[11px] font-bold text-[#6e440c] transition hover:border-[#2c2010] hover:bg-[#c89a3c] hover:text-[#2b1e10]"
+												>
+													<MapPin class="size-3" />
+													<span>{character.joinInfo.mapId}</span>
+												</a>
+											{/if}
+										</div>
+									{/if}
+								</div>
+							{/if}
+
+							<!-- Key Bonds Strip -->
+							{#if keyBonds.length > 0}
+								<div class="rounded-md border border-[#d5c59b] bg-[#faf4e2] p-2.5">
+									<div class="mb-1.5 flex items-center justify-between gap-2">
+										<span class="flex items-center gap-1.5 font-display text-[11px] font-bold tracking-wide text-trs-heading uppercase">
+											<HeartHandshake class="size-3.5 text-[#6e440c]" aria-hidden="true" />
+											<span>{t('status.loreKeyBonds')}</span>
+										</span>
+										<button
+											type="button"
+											onclick={() => (activeTab = 'supports')}
+											class="text-[11px] font-semibold text-[#26497a] hover:underline"
+										>
+											{t('status.tab.supports')} ({incomingSupports.length + outgoingSupports.length})
+										</button>
+									</div>
+									<div class="flex flex-wrap gap-1.5">
+										{#each keyBonds as bond (bond.charId)}
+											{@const peer = charMap.get(bond.charId)}
+											<button
+												type="button"
+												onclick={() => {
+													if (onSelectCharacter) {
+														onSelectCharacter(bond.charId);
+													} else {
+														activeTab = 'supports';
+													}
+												}}
+												class="inline-flex items-center gap-1.5 rounded border border-[#b8a567] bg-[#f6efd9] px-2 py-0.5 text-[11px] font-semibold text-[#2b1e10] transition hover:border-[#6e440c] hover:bg-[#eee4c4]"
+											>
+												<span>{peer ? loc(peer.name) : `#${bond.charId}`}</span>
+												{#if bond.relationType}
+													<span class="rounded bg-[#eee4c4] px-1 py-0 text-[10px] font-bold text-[#6e440c]">
+														{formatRelationLabel(bond.relationType)}
+													</span>
+												{/if}
+												<span class="font-mono text-[10px] font-bold text-[#1d754e]">+{bond.bonus}%</span>
+											</button>
+										{/each}
+									</div>
+								</div>
+							{/if}
+
+							<!-- Epilogue & Fate Card -->
+							{#if lore?.endingNote}
+								<div class="rounded-md border border-[#c89a3c]/70 bg-[#fdf8e7] p-2.5">
+									<div class="mb-1 font-display text-[11px] font-bold tracking-wide text-[#6e440c] uppercase">
+										{t('status.loreEnding')}
+									</div>
+									<p class="text-xs leading-relaxed text-[#2b1e10]">
+										{loc(lore.endingNote)}
+									</p>
+								</div>
+							{/if}
+
+							<!-- Notable ROM Quotes -->
+							{#if lore?.notableQuotes && lore.notableQuotes.length > 0}
+								<div class="space-y-1.5">
+									<div class="flex items-center gap-1.5 font-display text-[11px] font-bold tracking-wide text-trs-heading uppercase">
+										<Quote class="size-3.5 text-[#6e440c]" aria-hidden="true" />
+										<span>{t('status.loreQuotes')}</span>
+									</div>
+									{#each lore.notableQuotes.slice(0, 3) as q, qidx (q.fileId + '-' + q.sceneId + '-' + qidx)}
+										<blockquote class="rounded-md border border-[#b8a567] border-l-4 border-l-[#c89a3c] bg-[#faf4e2] p-2.5">
+											<p class="whitespace-pre-line text-xs italic leading-relaxed text-[#2b1e10]">
+												"{loc(q.text)}"
+											</p>
+											<div class="mt-1.5 flex flex-wrap items-center justify-between gap-2">
+												<span class="text-[10px] font-semibold text-trs-muted">
+													— {loc(q.context)}
+												</span>
+												<button
+													type="button"
+													onclick={() =>
+														(activeDialogue = {
+															fileId: q.fileId,
+															recordId: q.sceneId,
+															title: q.context
+														})}
+													class="inline-flex items-center gap-1 rounded border border-[#b8a567] bg-[#eee4c4] px-2 py-0.5 text-[10px] font-bold text-[#6e440c] transition hover:border-[#2c2010] hover:bg-[#c89a3c] hover:text-[#2b1e10]"
+												>
+													<MessageSquareText class="size-3" />
+													<span>{t('status.loreReadScene')}</span>
+												</button>
+											</div>
+										</blockquote>
+									{/each}
+								</div>
+							{/if}
+						</div>
+					{:else if activeTab === 'promotion' && isPlayableHero}
 						<div class="space-y-3">
 							<!-- Vertical Class Progression Timeline -->
 							<div class="rounded-lg border border-[#b8a567] bg-[#f6efd9] p-3">
@@ -1089,7 +1278,12 @@
 								{#each dialogueRefs as dref, idx (dref.fileId + '-' + dref.recordId + '-' + idx)}
 									<button
 										type="button"
-										onclick={() => (activeDialogue = dref)}
+										onclick={() =>
+											(activeDialogue = {
+												fileId: dref.fileId,
+												recordId: dref.recordId,
+												title: dref.title
+											})}
 										class="flex w-full items-start justify-between gap-2 rounded border border-[#d5c59b] bg-[#f6efd9] px-2.5 py-1.5 text-left transition hover:border-[#c89a3c] hover:bg-[#faf4e2]"
 									>
 										<div class="min-w-0 flex-1">

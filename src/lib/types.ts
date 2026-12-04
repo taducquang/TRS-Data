@@ -86,6 +86,22 @@ export interface CharacterJoinInfo {
 	text: LocalizedText;
 }
 
+export interface CharacterLoreQuote {
+	fileId: string;
+	sceneId: number;
+	context: LocalizedText;
+	text: LocalizedText;
+}
+
+export interface CharacterLore {
+	origin: LocalizedText;
+	roleSummary: LocalizedText;
+	biography: LocalizedText;
+	storyArc: LocalizedText;
+	endingNote?: LocalizedText | null;
+	notableQuotes: CharacterLoreQuote[];
+}
+
 export interface CharacterGrowths {
 	hp: number;
 	str: number;
@@ -136,6 +152,7 @@ export interface Character {
 	dialogueRefs?: CharacterDialogueRef[];
 	promotion?: CharacterPromotion | null;
 	joinInfo?: CharacterJoinInfo | null;
+	lore?: CharacterLore | null;
 	growths: CharacterGrowths | null;
 	conditionalSkills: ConditionalSkill[];
 	walkthrough: CharacterWalkthroughInfo | null;

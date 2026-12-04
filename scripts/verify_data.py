@@ -66,15 +66,61 @@ def main() -> int:
     title_count = sum(len(c.get("titles") or []) for c in chars)
     if title_count != 75:
         errors.append(f"characters.json: expected 75 titles across characters, got {title_count}")
+    expected_titles = {
+        1: "Heir to Razelia",
+        2: "Granadan Pirate",
+        5: "Young Princess",
+        14: "Reaper of Schram",
+        25: "Lord of Selba",
+        37: "The Sea Lion",
+        47: "Lost Prince",
+        162: "Dark Witch",
+    }
+    for t_cid, exp_en in expected_titles.items():
+        actual_t = [t.get("en") for t in (char_by_id.get(t_cid, {}).get("titles") or [])]
+        if exp_en not in actual_t:
+            errors.append(f"characters.json: #{t_cid} expected ROM title '{exp_en}', got {actual_t}")
+    if any("Wellt" in (t.get("en") or "") for c in chars for t in (c.get("titles") or [])):
+        errors.append("characters.json: found stale 'Wellt' typo in character titles")
+
+    seen_playable_bios: set[str] = set()
     for c in chars:
         assert_trilingual_field(c.get("name"), f"character#{c.get('id')}.name", errors)
         for idx_t, t in enumerate(c.get("titles") or []):
             assert_trilingual_field(t, f"character#{c.get('id')}.titles[{idx_t}]", errors)
+        lore = c.get("lore")
+        if not isinstance(lore, dict):
+            errors.append(f"characters.json: #{c.get('id')} missing lore object")
+        else:
+            for lf in ("origin", "roleSummary", "biography", "storyArc"):
+                assert_trilingual_field(lore.get(lf), f"character#{c.get('id')}.lore.{lf}", errors)
+            if lore.get("endingNote") is not None:
+                assert_trilingual_field(lore.get("endingNote"), f"character#{c.get('id')}.lore.endingNote", errors)
+            quotes = lore.get("notableQuotes")
+            if not isinstance(quotes, list):
+                errors.append(f"characters.json: #{c.get('id')} lore.notableQuotes must be list")
+            else:
+                for q_i, q in enumerate(quotes):
+                    if not q.get("fileId") or not isinstance(q.get("sceneId"), int):
+                        errors.append(f"characters.json: #{c.get('id')} lore.notableQuotes[{q_i}] invalid fileId/sceneId")
+                    assert_trilingual_field(q.get("context"), f"character#{c.get('id')}.lore.notableQuotes[{q_i}].context", errors)
+                    assert_trilingual_field(q.get("text"), f"character#{c.get('id')}.lore.notableQuotes[{q_i}].text", errors)
+            if "Wellt" in (lore.get("biography") or {}).get("en", ""):
+                errors.append(f"characters.json: #{c.get('id')} lore.biography contains stale 'Wellt'")
         if c.get("isPlayable"):
             if not c.get("portraitPath") or not (static_dir / c["portraitPath"]).exists():
                 errors.append(f"characters.json: playable #{c.get('id')} missing portraitPath {c.get('portraitPath')}")
             if not c.get("baseStats"):
                 errors.append(f"characters.json: playable #{c.get('id')} missing baseStats")
+            if isinstance(lore, dict):
+                bio_en = str((lore.get("biography") or {}).get("en") or "")
+                if len(bio_en) < 100:
+                    errors.append(f"characters.json: playable #{c.get('id')} lore.biography.en < 100 chars ({len(bio_en)})")
+                if bio_en in seen_playable_bios:
+                    errors.append(f"characters.json: duplicate playable biography for #{c.get('id')}")
+                seen_playable_bios.add(bio_en)
+                if not lore.get("endingNote"):
+                    errors.append(f"characters.json: playable #{c.get('id')} missing lore.endingNote")
     # Specific canonical & #46 checks (Runan, Sasha, Maruj, Holmes, Zieg, Bandit, Gram Soldier, caps, transparency)
     if char_by_id.get(1, {}).get("defaultClassId") != 67 or char_by_id.get(1, {}).get("baseLevel") != 2:
         errors.append(f"characters.json: Runan expected classId=67 lv=2, got {char_by_id.get(1, {}).get('defaultClassId')} lv={char_by_id.get(1, {}).get('baseLevel')}")
