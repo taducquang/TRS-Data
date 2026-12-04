@@ -2391,6 +2391,9 @@ def main():
         vi = class_names_vn.get(cid, "")
         if not ja and not en:
             continue
+        if cid == 104:
+            ja = "ローグ"
+            vi = "Kẻ cướp"
         card_id = 500 + cid
         alt_card_id = 650 + cid
         alt_cls_portrait = (
@@ -2749,7 +2752,9 @@ def main():
             if not res:
                 continue
             cls_ctx = class_by_id.get(u_ctx.get("classId", 0)) if u_ctx else None
-            if len(seen_pids) > 1 and u_ctx:
+            if cid == 162 and pid == 37:
+                lbl = {"en": "Story / Casual", "ja": "会話・私服", "vi": "Thường phục / Cốt truyện"}
+            elif len(seen_pids) > 1 and u_ctx:
                 if u_ctx.get("ai", 0) in (13,):
                     lbl = {"en": f"Ally (Lv {u_ctx.get('lv', '?')})", "ja": f"味方 (Lv {u_ctx.get('lv', '?')})", "vi": f"Đồng minh (Lv {u_ctx.get('lv', '?')})"}
                 elif cls_ctx:
@@ -2865,15 +2870,43 @@ def main():
                 if card_pid in bf_ids and card_pid not in xbox_bf_ids and card_pid not in seen_cards:
                     seen_cards.add(card_pid)
                     cls_obj = class_by_id.get(cl_id)
+                    if len(cls_freq) > 1 and card_pid == 609:
+                        card_lbl = {"en": "Mage (Male)", "ja": "まどうし (男)", "vi": "Ma đạo sư (Nam)"}
+                    elif len(cls_freq) > 1 and card_pid == 761:
+                        card_lbl = {"en": "Mage (Female)", "ja": "まどうし (女)", "vi": "Ma đạo sư (Nữ)"}
+                    elif len(cls_freq) > 1 and card_pid == 768:
+                        card_lbl = {"en": "Witch (Female)", "ja": "まじょ (女)", "vi": "Ma nữ (Nữ)"}
+                    elif len(cls_freq) > 1 and card_pid == 618:
+                        card_lbl = {"en": "Witch (Standard)", "ja": "まじょ (通常)", "vi": "Ma nữ (Thường)"}
+                    elif cls_obj:
+                        card_lbl = dict(cls_obj["name"])
+                    else:
+                        card_lbl = {"en": f"Class #{cl_id}", "ja": f"クラス #{cl_id}", "vi": f"Lớp #{cl_id}"}
                     portraits_variants.append(
                         {
                             "id": f"BF{card_pid:03d}",
                             "path": f"assets/sprites/portraits_bf/BF{card_pid:03d}.webp",
-                            "label": cls_obj["name"] if cls_obj else {"en": f"Class #{cl_id}", "ja": f"クラス #{cl_id}", "vi": f"Lớp #{cl_id}"},
+                            "label": card_lbl,
                             "source": "EM1",
                             "_pid": card_pid,
                         }
                     )
+
+        # Ensure every character's portraits[].label values are unique in EN, JA, and VI
+        seen_p_lbls: dict[str, set[str]] = {"en": set(), "ja": set(), "vi": set()}
+        for pv in portraits_variants:
+            pv["label"] = dict(pv["label"])
+            for l_code in ("en", "ja", "vi"):
+                base_l = str(pv["label"].get(l_code) or pv["id"]).strip()
+                cand_l = base_l
+                if cand_l in seen_p_lbls[l_code]:
+                    cand_l = f"{base_l} ({pv['id']})"
+                idx_dup = 2
+                while cand_l in seen_p_lbls[l_code]:
+                    cand_l = f"{base_l} ({pv['id']} #{idx_dup})"
+                    idx_dup += 1
+                pv["label"][l_code] = cand_l
+                seen_p_lbls[l_code].add(cand_l)
 
         primary_pid = portraits_variants[0].get("_pid") if portraits_variants else None
         primary_src = portraits_variants[0].get("source") if portraits_variants else None

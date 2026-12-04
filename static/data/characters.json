@@ -63275,9 +63275,9 @@
         "id": "BF037",
         "path": "assets/sprites/portraits_bf/BF037.webp",
         "label": {
-          "en": "Witch",
-          "ja": "まじょ",
-          "vi": "Ma nữ"
+          "en": "Story / Casual",
+          "ja": "会話・私服",
+          "vi": "Thường phục / Cốt truyện"
         },
         "source": "EM1"
       },
@@ -67675,8 +67675,8 @@
         "path": "assets/sprites/portraits_bf/BF604.webp",
         "label": {
           "en": "Rogue",
-          "ja": "とうぞく",
-          "vi": "Đạo tặc"
+          "ja": "ローグ",
+          "vi": "Kẻ cướp"
         },
         "source": "EM1"
       },
@@ -69638,8 +69638,8 @@
         "path": "assets/sprites/portraits_bf/BF604.webp",
         "label": {
           "en": "Rogue",
-          "ja": "とうぞく",
-          "vi": "Đạo tặc"
+          "ja": "ローグ",
+          "vi": "Kẻ cướp"
         },
         "source": "EM1"
       },
@@ -69908,13 +69908,13 @@
       },
       "roleSummary": {
         "en": "Bandit — Field Unit / NPC (Rogue)",
-        "ja": "盗賊団 — 一般兵・NPC（とうぞく）",
-        "vi": "Đội đạo tặc — Binh chủng / NPC (Đạo tặc)"
+        "ja": "盗賊団 — 一般兵・NPC（ローグ）",
+        "vi": "Đội đạo tặc — Binh chủng / NPC (Kẻ cướp)"
       },
       "biography": {
         "en": "Bandit deploys across TearRing Saga's battle rosters as a Rogue, fighting in Event / Reinforcement Squad (UDATAE03) and 7 more deployment(s).",
-        "ja": "盗賊団は戦場データ上のとうぞくとして登場するキャラクター・部隊で、援軍・イベント枠 (UDATAE03)ほか全10隊に配置されています。",
-        "vi": "Đội đạo tặc là đơn vị chiến đấu thuộc lớp Đạo tặc, tham gia đối đầu tại Quân tăng viện / Sự kiện (UDATAE03) và 7 lần xuất hiện khác."
+        "ja": "盗賊団は戦場データ上のローグとして登場するキャラクター・部隊で、援軍・イベント枠 (UDATAE03)ほか全10隊に配置されています。",
+        "vi": "Đội đạo tặc là đơn vị chiến đấu thuộc lớp Kẻ cướp, tham gia đối đầu tại Quân tăng viện / Sự kiện (UDATAE03) và 7 lần xuất hiện khác."
       },
       "storyArc": {
         "en": "Appears in 10 roster deployment(s), starting at Event / Reinforcement Squad (UDATAE03).",
@@ -74651,9 +74651,9 @@
         "id": "BF609",
         "path": "assets/sprites/portraits_bf/BF609.webp",
         "label": {
-          "en": "Mage",
-          "ja": "まどうし",
-          "vi": "Ma đạo sư"
+          "en": "Mage (Male)",
+          "ja": "まどうし (男)",
+          "vi": "Ma đạo sư (Nam)"
         },
         "source": "EM1"
       },
@@ -74661,9 +74661,9 @@
         "id": "BF761",
         "path": "assets/sprites/portraits_bf/BF761.webp",
         "label": {
-          "en": "Mage",
-          "ja": "まどうし",
-          "vi": "Ma đạo sư"
+          "en": "Mage (Female)",
+          "ja": "まどうし (女)",
+          "vi": "Ma đạo sư (Nữ)"
         },
         "source": "EM1"
       }
@@ -86606,8 +86606,8 @@
         "path": "assets/sprites/portraits_bf/BF604.webp",
         "label": {
           "en": "Rogue",
-          "ja": "とうぞく",
-          "vi": "Đạo tặc"
+          "ja": "ローグ",
+          "vi": "Kẻ cướp"
         },
         "source": "EM1"
       },
@@ -87523,9 +87523,9 @@
         "id": "BF768",
         "path": "assets/sprites/portraits_bf/BF768.webp",
         "label": {
-          "en": "Witch",
-          "ja": "まじょ",
-          "vi": "Ma nữ"
+          "en": "Witch (Female)",
+          "ja": "まじょ (女)",
+          "vi": "Ma nữ (Nữ)"
         },
         "source": "EM1"
       },
@@ -87533,9 +87533,9 @@
         "id": "BF618",
         "path": "assets/sprites/portraits_bf/BF618.webp",
         "label": {
-          "en": "Witch",
-          "ja": "まじょ",
-          "vi": "Ma nữ"
+          "en": "Witch (Standard)",
+          "ja": "まじょ (通常)",
+          "vi": "Ma nữ (Thường)"
         },
         "source": "EM1"
       }
@@ -88872,8 +88872,8 @@
         "path": "assets/sprites/portraits_bf/BF604.webp",
         "label": {
           "en": "Rogue",
-          "ja": "とうぞく",
-          "vi": "Đạo tặc"
+          "ja": "ローグ",
+          "vi": "Kẻ cướp"
         },
         "source": "EM1"
       }
@@ -89105,13 +89105,13 @@
       },
       "roleSummary": {
         "en": "Cross-dresser — Field Unit / NPC (Rogue)",
-        "ja": "じょそうレ兵 — 一般兵・NPC（とうぞく）",
-        "vi": "Đội trợ tẩu — Binh chủng / NPC (Đạo tặc)"
+        "ja": "じょそうレ兵 — 一般兵・NPC（ローグ）",
+        "vi": "Đội trợ tẩu — Binh chủng / NPC (Kẻ cướp)"
       },
       "biography": {
         "en": "Cross-dresser deploys across TearRing Saga's battle rosters as a Rogue, fighting in Map 35 (BM18) — Julius... and 4 more deployment(s).",
-        "ja": "じょそうレ兵は戦場データ上のとうぞくとして登場するキャラクター・部隊で、第35章 (BM18) — ジュリアス…ほか全7隊に配置されています。",
-        "vi": "Đội trợ tẩu là đơn vị chiến đấu thuộc lớp Đạo tặc, tham gia đối đầu tại Chương 35 (BM18) — Julius... và 4 lần xuất hiện khác."
+        "ja": "じょそうレ兵は戦場データ上のローグとして登場するキャラクター・部隊で、第35章 (BM18) — ジュリアス…ほか全7隊に配置されています。",
+        "vi": "Đội trợ tẩu là đơn vị chiến đấu thuộc lớp Kẻ cướp, tham gia đối đầu tại Chương 35 (BM18) — Julius... và 4 lần xuất hiện khác."
       },
       "storyArc": {
         "en": "Appears in 7 roster deployment(s), starting at Map 35 (BM18) — Julius....",
@@ -91391,8 +91391,8 @@
         "path": "assets/sprites/portraits_bf/BF604.webp",
         "label": {
           "en": "Rogue",
-          "ja": "とうぞく",
-          "vi": "Đạo tặc"
+          "ja": "ローグ",
+          "vi": "Kẻ cướp"
         },
         "source": "EM1"
       },
@@ -93662,8 +93662,8 @@
         "path": "assets/sprites/portraits_bf/BF604.webp",
         "label": {
           "en": "Rogue",
-          "ja": "とうぞく",
-          "vi": "Đạo tặc"
+          "ja": "ローグ",
+          "vi": "Kẻ cướp"
         },
         "source": "EM1"
       }
@@ -94488,8 +94488,8 @@
         "path": "assets/sprites/portraits_bf/BF604.webp",
         "label": {
           "en": "Rogue",
-          "ja": "とうぞく",
-          "vi": "Đạo tặc"
+          "ja": "ローグ",
+          "vi": "Kẻ cướp"
         },
         "source": "EM1"
       },
@@ -94649,13 +94649,13 @@
       },
       "roleSummary": {
         "en": "Thief — Field Unit / NPC (Rogue)",
-        "ja": "とうぞく — 一般兵・NPC（とうぞく）",
-        "vi": "Đạo tặc — Binh chủng / NPC (Đạo tặc)"
+        "ja": "とうぞく — 一般兵・NPC（ローグ）",
+        "vi": "Đạo tặc — Binh chủng / NPC (Kẻ cướp)"
       },
       "biography": {
         "en": "Thief deploys across TearRing Saga's battle rosters as a Rogue, fighting in Scenario Roster (UDATA19), World Map Skirmish (UDATA26) and 1 more deployment(s).",
-        "ja": "とうぞくは戦場データ上のとうぞくとして登場するキャラクター・部隊で、シナリオデータ (UDATA19)・ワールドマップ遭遇戦 (UDATA26)ほか全4隊に配置されています。",
-        "vi": "Đạo tặc là đơn vị chiến đấu thuộc lớp Đạo tặc, tham gia đối đầu tại Dữ liệu Màn chơi (UDATA19), Chạm trán Bản đồ (UDATA26) và 1 lần xuất hiện khác."
+        "ja": "とうぞくは戦場データ上のローグとして登場するキャラクター・部隊で、シナリオデータ (UDATA19)・ワールドマップ遭遇戦 (UDATA26)ほか全4隊に配置されています。",
+        "vi": "Đạo tặc là đơn vị chiến đấu thuộc lớp Kẻ cướp, tham gia đối đầu tại Dữ liệu Màn chơi (UDATA19), Chạm trán Bản đồ (UDATA26) và 1 lần xuất hiện khác."
       },
       "storyArc": {
         "en": "Appears in 4 roster deployment(s), starting at Scenario Roster (UDATA19).",
@@ -95243,8 +95243,8 @@
         "path": "assets/sprites/portraits_bf/BF604.webp",
         "label": {
           "en": "Rogue",
-          "ja": "とうぞく",
-          "vi": "Đạo tặc"
+          "ja": "ローグ",
+          "vi": "Kẻ cướp"
         },
         "source": "EM1"
       },
@@ -104438,9 +104438,9 @@
         "id": "BF609",
         "path": "assets/sprites/portraits_bf/BF609.webp",
         "label": {
-          "en": "Mage",
-          "ja": "まどうし",
-          "vi": "Ma đạo sư"
+          "en": "Mage (Male)",
+          "ja": "まどうし (男)",
+          "vi": "Ma đạo sư (Nam)"
         },
         "source": "EM1"
       }
@@ -106299,9 +106299,9 @@
         "id": "BF609",
         "path": "assets/sprites/portraits_bf/BF609.webp",
         "label": {
-          "en": "Mage",
-          "ja": "まどうし",
-          "vi": "Ma đạo sư"
+          "en": "Mage (Male)",
+          "ja": "まどうし (男)",
+          "vi": "Ma đạo sư (Nam)"
         },
         "source": "EM1"
       }

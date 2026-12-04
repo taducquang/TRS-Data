@@ -253,6 +253,16 @@ def main() -> int:
     narron_ps = {(ps.get("classId"), ps.get("skillId")) for ps in char_by_id.get(16, {}).get("promotionSkills") or []}
     if not ({(15, 6), (15, 9)}.issubset(narron_ps)):
         errors.append(f"characters.json: Narron (#16) missing Gold Paladin Continue/Big Shield promotionSkills, got {narron_ps}")
+    for c_pv in chars:
+        pvs = c_pv.get("portraits") or []
+        for l_c in ("en", "ja", "vi"):
+            lbl_vals = [(pv.get("label") or {}).get(l_c) for pv in pvs]
+            if len(lbl_vals) != len(set(lbl_vals)):
+                errors.append(f"characters.json: char#{c_pv['id']} duplicate portraits[].label[{l_c}]: {lbl_vals}")
+                break
+    carla_en_lbls = [(pv.get("label") or {}).get("en") for pv in char_by_id.get(162, {}).get("portraits") or []]
+    if carla_en_lbls != ["Witch", "Story / Casual", "Dark Witch Cloak"]:
+        errors.append(f"characters.json: Carla (#162) expected ['Witch', 'Story / Casual', 'Dark Witch Cloak'], got {carla_en_lbls}")
 
     # 2. Classes
     classes = json.loads((data_dir / "classes.json").read_text("utf-8"))
