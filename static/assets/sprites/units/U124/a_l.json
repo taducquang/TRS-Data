@@ -1,0 +1,36 @@
+{
+  "animation": "a_l",
+  "frameWidth": 34,
+  "frameHeight": 32,
+  "sheetWidth": 34,
+  "sheetHeight": 128,
+  "cols": 1,
+  "rows": 4,
+  "flags": 97,
+  "steps": [
+    {
+      "FrameIndex": 0,
+      "OffsetX": -6,
+      "OffsetY": 1,
+      "DurationTicks": 12
+    },
+    {
+      "FrameIndex": 1,
+      "OffsetX": 2,
+      "OffsetY": -1,
+      "DurationTicks": 6
+    },
+    {
+      "FrameIndex": 2,
+      "OffsetX": 2,
+      "OffsetY": -1,
+      "DurationTicks": 6
+    },
+    {
+      "FrameIndex": 3,
+      "OffsetX": -5,
+      "OffsetY": -9,
+      "DurationTicks": 18
+    }
+  ]
+}

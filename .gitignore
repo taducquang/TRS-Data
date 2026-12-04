@@ -1,0 +1,25 @@
+# Dependencies & SvelteKit build outputs
+node_modules/
+.svelte-kit/
+build/
+.env
+.env.*
+!.env.example
+
+# Raw ROM-extracted dumps, offline reports & disc archives
+extracted/
+unused-report/
+*.bin
+*.cue
+*.iso
+*.img
+*.zip
+*.rar
+*.7z
+*.wav
+*.mp3
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.local

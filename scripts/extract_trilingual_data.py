@@ -1,0 +1,3043 @@
+#!/usr/bin/env python3
+"""
+Tri-lingual ROM Data & WebP Asset Pipeline for the TearRing Saga (PS1, SLPS_031.77) Wiki.
+
+Extracts 100% ROM-verified datasets in English (EN), Japanese (JP), and Vietnamese (VN),
+migrates the verified 40-chapter walkthrough/secrets/audit data, optimizes visual assets to WebP,
+and writes web-ready JSON + assets under static/.
+
+All ROM/patch input paths are passed via CLI flags or environment variables so no local
+filesystem paths are ever embedded in tracked repository files.
+"""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import html
+import io
+import json
+import os
+import pathlib
+import re
+import shutil
+import struct
+import subprocess
+import tempfile
+import zipfile
+from concurrent.futures import ThreadPoolExecutor
+from html.parser import HTMLParser
+from typing import Any
+
+from PIL import Image
+
+
+# ---------------------------------------------------------------------------
+# PS1 ISO9660 MODE2/2352 Disc Image Reader
+# ---------------------------------------------------------------------------
+class PsxIsoReader:
+    """Reads files from a MODE2/2352 PS1 .bin (raw or inside a .zip)."""
+
+    SECTOR_SIZE = 2352
+    USER_OFFSET = 24
+    USER_SIZE = 2048
+
+    def __init__(self, stream):
+        self._stream = stream
+        self._root = self._load_root_dir()
+
+    @classmethod
+    def open(cls, path: pathlib.Path):
+        if path.suffix.lower() == ".zip":
+            with zipfile.ZipFile(path, "r") as zf:
+                bins = [n for n in zf.namelist() if n.lower().endswith(".bin")]
+                if not bins:
+                    raise FileNotFoundError(f"No .bin file found inside zip: {path.name}")
+                # Buffer compressed .bin once in memory; seeking on ZipExtFile re-decompresses from offset 0.
+                raw = zf.read(bins[0])
+            return cls(io.BytesIO(raw))
+        stream = open(path, "rb")
+        return cls(stream)
+
+    def close(self):
+        try:
+            self._stream.close()
+        finally:
+            if hasattr(self, "_zf"):
+                self._zf.close()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        self.close()
+
+    def read_sectors(self, lba: int, count: int = 1) -> bytes:
+        out = bytearray()
+        for i in range(count):
+            self._stream.seek((lba + i) * self.SECTOR_SIZE + self.USER_OFFSET)
+            chunk = self._stream.read(self.USER_SIZE)
+            if not chunk:
+                break
+            out.extend(chunk)
+        return bytes(out)
+
+    def _parse_dir(self, lba: int, size: int) -> dict[str, tuple[int, int, bool]]:
+        data = self.read_sectors(lba, (size + self.USER_SIZE - 1) // self.USER_SIZE)
+        pos = 0
+        entries: dict[str, tuple[int, int, bool]] = {}
+        while pos < len(data):
+            rec_len = data[pos]
+            if rec_len == 0:
+                pos = ((pos // self.USER_SIZE) + 1) * self.USER_SIZE
+                continue
+            flba = struct.unpack_from("<I", data, pos + 2)[0]
+            fsize = struct.unpack_from("<I", data, pos + 10)[0]
+            flags = data[pos + 25]
+            nlen = data[pos + 32]
+            name = data[pos + 33 : pos + 33 + nlen].decode("ascii", "ignore")
+            clean = name.split(";")[0].upper()
+            entries[clean] = (flba, fsize, bool(flags & 0x02))
+            pos += rec_len
+        return entries
+
+    def _load_root_dir(self):
+        pvd = self.read_sectors(16, 1)
+        rlba = struct.unpack_from("<I", pvd, 158)[0]
+        rsz = struct.unpack_from("<I", pvd, 166)[0]
+        return self._parse_dir(rlba, rsz)
+
+    def list_dir(self, dir_name: str) -> dict[str, tuple[int, int, bool]]:
+        key = dir_name.upper().strip("/")
+        if key not in self._root:
+            return {}
+        lba, sz, is_dir = self._root[key]
+        if not is_dir:
+            return {}
+        return self._parse_dir(lba, sz)
+
+    def read_file(self, path: str) -> bytes | None:
+        parts = [p.upper() for p in path.strip("/").split("/") if p]
+        if len(parts) == 1:
+            ent = self._root.get(parts[0])
+            if not ent:
+                return None
+            lba, sz, _ = ent
+            return self.read_sectors(lba, (sz + self.USER_SIZE - 1) // self.USER_SIZE)[:sz]
+        if len(parts) == 2:
+            d = self.list_dir(parts[0])
+            ent = d.get(parts[1])
+            if not ent:
+                return None
+            lba, sz, _ = ent
+            return self.read_sectors(lba, (sz + self.USER_SIZE - 1) // self.USER_SIZE)[:sz]
+        return None
+
+
+# ---------------------------------------------------------------------------
+# Text & Table Decoders (EN / VN / ESMD)
+# ---------------------------------------------------------------------------
+def load_tbl(path: pathlib.Path) -> dict[bytes, str]:
+    mapping: dict[bytes, str] = {}
+    for line in path.read_text("utf-8-sig", errors="ignore").splitlines():
+        if "=" not in line or line.startswith("#"):
+            continue
+        k, v = line.split("=", 1)
+        k = k.strip()
+        if k and all(c in "0123456789abcdefABCDEF" for c in k) and len(k) % 2 == 0:
+            mapping[bytes.fromhex(k)] = v
+    return mapping
+
+
+def decode_with_tbl(raw: bytes, tbl: dict[bytes, str], stop_at_zero: bool = True) -> str:
+    out: list[str] = []
+    i = 0
+    while i < len(raw):
+        if stop_at_zero and raw[i] == 0:
+            break
+        matched = False
+        for length in (3, 2, 1):
+            if i + length <= len(raw):
+                sub = raw[i : i + length]
+                if sub in tbl:
+                    val = tbl[sub]
+                    if val in ("<end>", "<end2>"):
+                        return "".join(out).strip()
+                    if val == "<line>":
+                        out.append("\n")
+                    elif val.startswith("<"):
+                        pass
+                    else:
+                        out.append(val)
+                    i += length
+                    matched = True
+                    break
+        if not matched:
+            b = raw[i]
+            if 0x20 <= b <= 0x7E:
+                out.append(chr(b))
+            i += 1
+    return "".join(out).strip()
+
+
+def decode_ascii_z(raw: bytes) -> str:
+    chunk = raw.split(b"\x00", 1)[0]
+    return chunk.decode("ascii", "replace").strip()
+
+
+def decode_en_itemexp(raw: bytes) -> dict[int, str]:
+    """Parse M/ITEMEXP.AR from the EN patched ROM."""
+    if len(raw) < 4:
+        return {}
+    count = struct.unpack_from("<I", raw, 0)[0]
+    out: dict[int, str] = {}
+    for i in range(count):
+        base = 4 + i * 24
+        if base + 24 > len(raw):
+            break
+        off, sz, _eid = struct.unpack_from("<III", raw, base)
+        if off == 0 or sz == 0 or off + sz > len(raw):
+            out[i + 1] = ""
+            continue
+        payload = raw[off : off + sz]
+        # Replace control bytes (\x00\x10 newline, etc.) with spaces
+        parts: list[str] = []
+        j = 0
+        while j < len(payload):
+            b = payload[j]
+            if b == 0:
+                if j + 1 < len(payload) and payload[j + 1] in (0x10, 0x20, 0x0A):
+                    parts.append(" ")
+                    j += 2
+                    continue
+                if j + 1 < len(payload) and payload[j + 1] == 0:
+                    break
+                j += 1
+                continue
+            if 0x20 <= b <= 0x7E:
+                parts.append(chr(b))
+            elif b in (0x0A, 0x0D):
+                parts.append(" ")
+            j += 1
+        text = re.sub(r"\s+", " ", "".join(parts)).strip()
+        text = re.sub(r"\s*@\s*", " ★ ", text).strip()
+        out[i + 1] = text
+    return out
+
+
+def parse_esmd_en(raw: bytes) -> list[dict[str, Any]]:
+    """Parse an ESMD .MES container from the EN patched ROM."""
+    if len(raw) < 12 or raw[:4] != b"ESMD":
+        return []
+    pos = 4
+    idx = 0
+    entries: list[dict[str, Any]] = []
+    while pos + 8 <= len(raw):
+        bsz, bid = struct.unpack_from("<II", raw, pos)
+        if bsz == 0 and bid == 0:
+            break
+        if pos + 8 + bsz > len(raw):
+            break
+        payload = raw[pos + 8 : pos + 8 + bsz]
+        pos += 8 + bsz
+        turns = decode_en_mes_turns(payload)
+        text = "\n\n".join(t for _, t in turns).strip()
+        speakers: list[int] = []
+        for pid, _ in turns:
+            if pid is not None and pid not in speakers:
+                speakers.append(pid)
+        is_meta = bid == 9999 or (not text.strip() and len(payload) <= 16)
+        entries.append(
+            {
+                "index": idx,
+                "recordId": int(bid),
+                "text": text,
+                "speakers": speakers,
+                "turns": turns,
+                "isMetadata": is_meta,
+            }
+        )
+        idx += 1
+    return entries
+
+
+def decode_en_mes_turns(payload: bytes) -> list[tuple[int | None, str]]:
+    """Decode EN ESMD payload into clean (portrait_id, text) turns with zero opcode leaks."""
+    turns: list[tuple[int | None, str]] = []
+    cur_pid: int | None = None
+    buf: list[str] = []
+
+    def flush() -> None:
+        t = re.sub(r"\n{3,}", "\n\n", "".join(buf)).strip()
+        if t:
+            if turns and turns[-1][0] == cur_pid:
+                turns[-1] = (cur_pid, turns[-1][1] + "\n\n" + t)
+            else:
+                turns.append((cur_pid, t))
+        buf.clear()
+
+    i = 0
+    n = len(payload)
+    while i < n:
+        b = payload[i]
+        if b == 0:
+            if i + 1 >= n:
+                break
+            op = payload[i + 1]
+            # 5-byte commands with 0x02 arglen: P\x02<u16>, Q\x02<u16>, R\x02<u16>, Y\x02<u16>, Z\x02<u16>, ]\x02<u16>
+            if op in (0x50, 0x51, 0x52, 0x59, 0x5A, 0x5D) and i + 4 < n and payload[i + 2] == 0x02:
+                if op == 0x50:
+                    pid = struct.unpack_from("<H", payload, i + 3)[0]
+                    if buf and "".join(buf).strip() and pid != cur_pid:
+                        flush()
+                    cur_pid = pid
+                i += 5
+                continue
+            # 6-byte commands with 0x03 arglen: S\x03<3 bytes>, U\x03<3 bytes>
+            if op in (0x53, 0x55) and i + 5 < n and payload[i + 2] == 0x03:
+                i += 6
+                continue
+            # 6-byte X\x01<u8><u8><u8>
+            if op == 0x58 and i + 5 < n and payload[i + 2] == 0x01:
+                i += 6
+                continue
+            # 4-byte commands with 0x01 arglen: S\x01<u8>, V\x01<u8>, W\x01<u8>, \\x01<u8>, ]\x01<u8>
+            if op in (0x53, 0x56, 0x57, 0x5C, 0x5D) and i + 3 < n and payload[i + 2] == 0x01:
+                i += 4
+                continue
+            # 3-byte T\x00
+            if op == 0x54 and i + 2 < n and payload[i + 2] == 0x00:
+                i += 3
+                continue
+            # 2-byte control & inline style/color opcodes (\x00! through \x00&)
+            if op in (0x10, 0x80, 0x70, 0x60, 0x78, 0x00, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26):
+                if op == 0x10:
+                    buf.append("\n")
+                elif op == 0x80:
+                    buf.append("\n\n")
+                i += 2
+                continue
+            # Bare ASCII character following a null spacer (e.g. \x00Hey, \x00Lady, \x00Ugh)
+            if 0x20 <= op <= 0x7E:
+                buf.append(chr(op))
+            i += 2
+            continue
+        if b == 0x0A:
+            buf.append("\n")
+        elif 0x20 <= b <= 0x7E:
+            buf.append(chr(b))
+        i += 1
+
+    flush()
+    return turns
+
+
+def decode_en_mes_payload(payload: bytes) -> tuple[str, list[int]]:
+    """Decode EN ESMD payload text and extract portrait speaker IDs (\x00P\x02<u16>)."""
+    turns = decode_en_mes_turns(payload)
+    text = "\n\n".join(t for _, t in turns).strip()
+    speakers: list[int] = []
+    for pid, _ in turns:
+        if pid is not None and pid not in speakers:
+            speakers.append(pid)
+    return text, speakers
+
+
+def parse_vn_atlas_script(text: str) -> list[dict[str, Any]]:
+    """Parse an Emblem Saga VN Kaiwa Atlas .txt script into ESMD or #JMP records."""
+    lines_joined = re.sub(r"^#[^\n]*\n", "", text, flags=re.M)
+    lines_joined = re.sub(r"//[^\n]*", "", lines_joined)
+
+    esmd_idx = lines_joined.find("<$45><$53><$4D><$44>")
+    if esmd_idx >= 0:
+        body = lines_joined[esmd_idx + len("<$45><$53><$4D><$44>") :]
+        # Strip leading inline 9999 ESMD metadata block when followed by another header on the same line
+        body = re.sub(
+            r"^(?:<\$[0-9A-Fa-f]{2}>){4}<\$0F><\$27><\$00><\$00>(?:<\$[0-9A-Fa-f]{2}>)*?(?=\n|(?=(?:<\$[0-9A-Fa-f]{2}>){8})|$)",
+            "",
+            body,
+        )
+    else:
+        body = lines_joined
+
+    hdr_pat = re.compile(r"(?:^|\n)\s*((?:<\$[0-9A-Fa-f]{2}>){8})\s*(?=\n|$)")
+    matches: list[tuple[re.Match, int, int]] = []
+    for m in hdr_pat.finditer(body):
+        hdr_bytes = bytes(int(h, 16) for h in re.findall(r"<\$([0-9A-Fa-f]{2})>", m.group(1)))
+        bsz, bid = struct.unpack("<II", hdr_bytes)
+        if bsz <= 65536 and bid <= 100000:
+            matches.append((m, bsz, bid))
+
+    # Handle inline first 8-byte record header (e.g. MB0_a, SHOP)
+    if not matches or matches[0][0].start() > 0:
+        first_m = re.match(r"^\s*((?:<\$[0-9A-Fa-f]{2}>){8})", body)
+        if first_m:
+            hdr_bytes = bytes(int(h, 16) for h in re.findall(r"<\$([0-9A-Fa-f]{2})>", first_m.group(1)))
+            bsz, bid = struct.unpack("<II", hdr_bytes)
+            if bsz <= 65536 and bid <= 100000 and bid != 9999:
+                matches.insert(0, (first_m, bsz, bid))
+
+    def _clean_vn_segment(seg_str: str) -> str:
+        c = seg_str.replace("<line>\r\n", "\n").replace("<line>\n", "\n").replace("<line>", "\n")
+        c = c.replace("<clear>", "\n\n").replace("<pause>", "").replace("<end2>", "").replace("<end>", "")
+        c = re.sub(r"<(?:kaoin|delkao)><\$[0-9A-Fa-f]{2}><\$[0-9A-Fa-f]{2}>", "", c)
+        c = re.sub(r"<[a-zA-Z0-9_]+>", "", c)
+        c = re.sub(r"<\$[0-9A-Fa-f]{2}>", "", c)
+        c = "\n".join(ln.strip() for ln in c.splitlines())
+        return re.sub(r"\n{3,}", "\n\n", c).strip()
+
+    if not matches:
+        # Fallback for #JMP($xx) non-ESMD scripts such as GMSAVE / GMSAVEC
+        parts = re.split(r"(?m)^#JMP\([^\)]+\)\s*\n", re.sub(r"//[^\n]*", "", text))
+        jmp_records: list[dict[str, Any]] = []
+        for p in parts[1:]:
+            clean = _clean_vn_segment(p)
+            if clean:
+                jmp_records.append(
+                    {
+                        "index": len(jmp_records),
+                        "recordId": len(jmp_records),
+                        "text": clean,
+                        "speakers": [],
+                        "turns": [(None, clean)],
+                        "isMetadata": False,
+                    }
+                )
+        return jmp_records
+
+    speaker_tag_pat = re.compile(r"(?:<\$50><\$02>|<kaoin>)<\$([0-9A-Fa-f]{2})><\$([0-9A-Fa-f]{2})>")
+    records: list[dict[str, Any]] = []
+    for idx_m, (m, _bsz, bid) in enumerate(matches):
+        start = m.end()
+        end = matches[idx_m + 1][0].start() if idx_m + 1 < len(matches) else len(body)
+        seg = body[start:end]
+
+        sp_matches = list(speaker_tag_pat.finditer(seg))
+        turns: list[tuple[int | None, str]] = []
+        if not sp_matches:
+            t = _clean_vn_segment(seg)
+            if t:
+                turns.append((None, t))
+        else:
+            pre = _clean_vn_segment(seg[: sp_matches[0].start()])
+            if pre:
+                turns.append((None, pre))
+            for sm_i, sm in enumerate(sp_matches):
+                pid = int(sm.group(1), 16) | (int(sm.group(2), 16) << 8)
+                s_off = sm.end()
+                e_off = sp_matches[sm_i + 1].start() if sm_i + 1 < len(sp_matches) else len(seg)
+                t = _clean_vn_segment(seg[s_off:e_off])
+                if not t:
+                    continue
+                if turns and turns[-1][0] == pid:
+                    turns[-1] = (pid, turns[-1][1] + "\n\n" + t)
+                else:
+                    turns.append((pid, t))
+
+        speakers: list[int] = []
+        for pid, _ in turns:
+            if pid is not None and pid not in speakers:
+                speakers.append(pid)
+        clean = "\n\n".join(t for _, t in turns).strip()
+
+        is_meta = bid == 9999 or not clean
+        records.append(
+            {
+                "index": len(records),
+                "recordId": int(bid),
+                "text": clean,
+                "speakers": speakers,
+                "turns": turns,
+                "isMetadata": is_meta,
+            }
+        )
+    return records
+
+
+def clean_ja_mes_text(text: str) -> tuple[str, list[int]]:
+    """Strip JA mes control tags while preserving readable Japanese dialogue."""
+    clean = text.replace("{newbox}", "\n\n").replace("{wait}", "")
+    clean = re.sub(r"\{[a-zA-Z0-9_:=]+\}", "", clean)
+    clean = re.sub(r"\[G:\d+\]", "□", clean)
+    clean = re.sub(r"\n{3,}", "\n\n", clean).strip()
+    return clean, []
+
+
+def decode_ja_mes_turns(j_rec: dict[str, Any]) -> list[tuple[int | None, str]]:
+    """Split a JA mes record into (speakerPortraitId, text) turns using its events & {newbox}."""
+    raw_text = j_rec.get("text", "")
+    boxes = raw_text.split("{newbox}")
+    box_face: dict[int, int] = {}
+    cur_box = 0
+    for ev in j_rec.get("events") or []:
+        etype = ev.get("type")
+        if etype == "speakerFaceId" and ev.get("args"):
+            box_face[cur_box] = int(ev["args"][0])
+        elif etype == "newbox":
+            cur_box += 1
+    turns: list[tuple[int | None, str]] = []
+    last_face: int | None = None
+    for bi, bx in enumerate(boxes):
+        clean, _ = clean_ja_mes_text(bx)
+        if not clean:
+            continue
+        face = box_face.get(bi, last_face)
+        if turns and face == turns[-1][0]:
+            turns[-1] = (face, turns[-1][1] + "\n\n" + clean)
+        else:
+            turns.append((face, clean))
+        last_face = face
+    return turns
+
+
+# Verified portrait ID -> speaker resolution for story NPCs & expression variants not directly in UDATA
+STORY_PORTRAIT_SPEAKERS: dict[int, dict[str, Any]] = {
+    132: {"charId": None, "name": {"en": "Eugen", "ja": "オイゲン", "vi": "Oigen"}},
+    143: {"charId": None, "name": {"en": "Queen Liza", "ja": "リーザ王妃", "vi": "Vương hậu Liza"}},
+    506: {"charId": None, "name": {"en": "Theodora", "ja": "テオドラ", "vi": "Theodora"}},
+    3: {"charId": None, "name": {"en": "Blacksmith", "ja": "鍛冶屋", "vi": "Thợ rèn"}},
+    21: {"charId": None, "name": {"en": "Alchemist", "ja": "錬金術師", "vi": "Nhà giả kim"}},
+    191: {"charId": None, "name": {"en": "Armory Keeper", "ja": "武器屋", "vi": "Chủ tiệm vũ khí"}},
+    333: {"charId": 5},    # Sasha (expression)
+    504: {"charId": 1},    # Runan (expression)
+    500: {"charId": 37},   # Holmes (expression)
+    501: {"charId": 20},   # Katri (expression)
+    505: {"charId": 41},   # Sharon (expression)
+    19: {"charId": 31},    # Letena (expression)
+    97: {"charId": 65},    # Plum (expression)
+    425: {"charId": 10},   # Enteh (expression)
+    523: {"charId": 75},   # Lyria (expression)
+}
+
+
+def align_dialogue_turns(
+    en_turns: list[tuple[int | None, str]],
+    ja_turns: list[tuple[int | None, str]],
+    vn_turns: list[tuple[int | None, str]],
+    resolve_speaker,
+) -> list[dict[str, Any]]:
+    """Align EN, JA, and VN turns by speaker portrait ID and order without dropping text."""
+    ref = en_turns or ja_turns or vn_turns
+    if not ref:
+        return []
+
+    def align_other(other: list[tuple[int | None, str]]) -> list[str]:
+        n = len(ref)
+        out = [""] * n
+        if not other:
+            return out
+        if len(other) == n:
+            return [t for _, t in other]
+        if len(other) == 1:
+            out[0] = other[0][1]
+            return out
+        j = 0
+        m = len(other)
+        for i in range(n):
+            ref_pid = ref[i][0]
+            next_pid = ref[i + 1][0] if i + 1 < n else None
+            buf: list[str] = []
+            while j < m:
+                o_pid, o_txt = other[j]
+                if buf and next_pid is not None and o_pid == next_pid and o_pid != ref_pid:
+                    break
+                if not buf and i + 1 < n and o_pid == next_pid and o_pid != ref_pid and ref_pid is not None:
+                    break
+                buf.append(o_txt)
+                j += 1
+                if o_pid == ref_pid and (j >= m or other[j][0] != ref_pid):
+                    break
+            out[i] = "\n\n".join(buf)
+        if j < m:
+            tail = "\n\n".join(t for _, t in other[j:])
+            out[-1] = (out[-1] + "\n\n" + tail).strip() if out[-1] else tail
+        return out
+
+    en_texts = align_other(en_turns) if ref is not en_turns else [t for _, t in ref]
+    ja_texts = align_other(ja_turns) if ref is not ja_turns else [t for _, t in ref]
+    vn_texts = align_other(vn_turns) if ref is not vn_turns else [t for _, t in ref]
+
+    aligned: list[dict[str, Any]] = []
+    for i, (pid, _) in enumerate(ref):
+        sp = resolve_speaker(pid)
+        aligned.append(
+            {
+                "speakerPortraitId": pid,
+                "speakerPortraitPath": sp["portraitPath"],
+                "speakerCharId": sp["charId"],
+                "speakerName": sp["name"],
+                "text": {
+                    "en": en_texts[i],
+                    "ja": ja_texts[i],
+                    "vi": vn_texts[i],
+                },
+            }
+        )
+    return aligned
+
+
+# ---------------------------------------------------------------------------
+# Tri-Lingual Chapter Highlights & ROM-Grounded Relationship Types
+# ---------------------------------------------------------------------------
+CHAPTER_TRILINGUAL: dict[str, dict[str, dict[str, str]]] = {
+    "prologue-bm00-opening-narrative": {
+        "title": {"en": "Prologue — Opening Narrative", "ja": "序章 — オープニング", "vi": "Mở đầu — Dẫn truyện"},
+        "objective": {"en": "Cutscene prologue (opening events; Map 1 is the first playable battle).", "ja": "イベントのみの序章（第1章が最初の戦闘マップ）。", "vi": "Chương dẫn truyện cắt cảnh (bản đồ chiến đấu đầu tiên là Chương 1)."},
+        "summary": {"en": "Runan evacuates Port Granada for Wellt with Eugen as the Zoa Empire advances.", "ja": "ゾーア帝国の侵攻を受け、リュナンとオイゲンがグラナダ港からウェルトへ撤退する。", "vi": "Runan cùng quân sư Eugen rút lui từ cảng Granada sang Vương quốc Welt trước sức ép của Đế quốc Zoa."},
+    },
+    "map-1-bm01-arrival-at-wellt": {
+        "title": {"en": "Map 1 (BM01) — Arrival at Wellt", "ja": "第1章 (BM01) — ウェルトへ", "vi": "Chương 1 (BM01) — Đặt chân tới Welt"},
+        "objective": {"en": "Rout all enemies (Loss if Runan or Sasha dies).", "ja": "敵の全滅（リュナンまたはサーシャの死亡で敗北）。", "vi": "Tiêu diệt toàn bộ quân địch (thua nếu Runan hoặc Sasha tử trận)."},
+        "summary": {"en": "Runan, Kreiss, Arkis, and Garo rescue Princess Sasha and Kate from bandits in Wellt.", "ja": "リュナン、クライス、アーキス、ガロがウェルトでサーシャ王女とケイトを救出する。", "vi": "Runan, Kreiss, Arkis và Garo giải cứu Công chúa Sasha cùng Kate khỏi bọn cướp tại Welt."},
+    },
+    "interlude-wellt-palace-first-pick-post-map-1-pre-map-2": {
+        "title": {"en": "Interlude — Wellt Palace First Pick", "ja": "幕間 — ウェルト王宮の選択", "vi": "Chuyển tiếp — Lựa chọn đầu tiên tại Hoàng cung Welt"},
+        "objective": {"en": "Recruit 1 of 4 candidates at Wellt Palace (Lee, Ezekial, Narron, or Luka).", "ja": "ウェルト王宮で4人の候補（リー、エゼキエル、ナロン、ルカ）から1人を仲間にする。", "vi": "Chọn chiêu mộ 1 trong 4 nhân vật tại Hoàng cung Welt (Lee, Ezekiel, Narron hoặc Luca)."},
+        "summary": {"en": "Queen Liza grants Runan one retainer before departing: Narron (Gold Knight) or Lee (5-range/Defense Staff) are top picks.", "ja": "リーザ王妃から1人の仲間を譲り受ける。ナロン（成長率・専用技能）やリー（防御の杖）が人気。", "vi": "Vương hậu Liza cử 1 tùy tùng theo phò tá Runan; Narron và Lee là hai lựa chọn nổi bật nhất."},
+    },
+    "map-2-bm02-subduing-the-bandits": {
+        "title": {"en": "Map 2 (BM02) — Subduing the Bandits", "ja": "第2章 (BM02) — 山賊討伐", "vi": "Chương 2 (BM02) — Dẹp loạn sơn tặc"},
+        "objective": {"en": "Seize (2,5) with Runan (Loss if Runan or Enteh dies).", "ja": "リュナンで拠点(2,5)を制圧（リュナン・エンテ死亡で敗北）。", "vi": "Runan chiếm cứ điểm (2,5) (thua nếu Runan hoặc Enteh tử trận)."},
+        "summary": {"en": "Enteh, Barts, and Julia join; Plum can also join later via village/house triggers. Defeat Yazam on the fort.", "ja": "エンテ、バーツ、ジュリアが加入。砦のヤーザムを倒して制圧する。", "vi": "Enteh, Bartz và Julia gia nhập; đánh bại Yazam tại pháo đài để chiếm cứ điểm."},
+    },
+    "map-3-bm03-the-encounter": {
+        "title": {"en": "Map 3 (BM03) — The Encounter", "ja": "第3章 (BM03) — 出会い", "vi": "Chương 3 (BM03) — Cuộc hội ngộ"},
+        "objective": {"en": "Rout all enemies (Loss if Runan or Enteh dies).", "ja": "敵の全滅（リュナン・エンテ死亡で敗北）。", "vi": "Tiêu diệt toàn bộ quân địch (thua nếu Runan hoặc Enteh tử trận)."},
+        "summary": {"en": "Visit House (20,7) with Runan to unlock Narsus's recruitment chain. Defeat Eritz.", "ja": "リュナンで民家(20,7)を訪ねてナルサス加入フラグを立て、エリッツを撃破する。", "vi": "Runan ghé nhà dân (20,7) để mở chuỗi sự kiện chiêu mộ Narcus, sau đó hạ Eritz."},
+    },
+    "map-4-bm04-tragic-soldiers": {
+        "title": {"en": "Map 4 (BM04) — Tragic Soldiers", "ja": "第4章 (BM04) — 哀しみの戦士たち", "vi": "Chương 4 (BM04) — Những chiến binh bi thương"},
+        "objective": {"en": "Seize (5,18) with Runan (Loss if Runan or Enteh dies).", "ja": "リュナンで拠点(5,18)を制圧（リュナン・エンテ死亡で敗北）。", "vi": "Runan chiếm cứ điểm (5,18) (thua nếu Runan hoặc Enteh tử trận)."},
+        "summary": {"en": "Mahter joins Turn 1, Raffin & Estelle arrive Turn 2, Vega joins by fighting/sparing him, and Enteh recruits Mel.", "ja": "1ターン目にマーテル、2ターン目にラフィンとエステルが加入。ヴェガやメル、ロジャーのイベントが発生。", "vi": "Mahter gia nhập lượt 1, Raffin & Esther tới lượt 2; Vega và Mel có sự kiện chiêu mộ quan trọng."},
+    },
+    "map-5-bm05-beyond-the-legend": {
+        "title": {"en": "Map 5 (BM05) — Beyond the Legend", "ja": "第5章 (BM05) — 伝説の彼方", "vi": "Chương 5 (BM05) — Phía sau huyền thoại"},
+        "objective": {"en": "Rout all enemies / Defeat Boss Dagon.", "ja": "敵の全滅／ボス・ダゴンの撃破。", "vi": "Tiêu diệt toàn bộ quân địch / Hạ thủ lĩnh Dagon."},
+        "summary": {"en": "Zeek and Maruj join Turn 1; save Bishop Eisenbach's temple allies and visit the shrine to obtain Amulet & Warp/Starlight setup.", "ja": "ジークとマルジュが加入。アイゼンバッハ司祭の悲劇の後、敵を掃討する。", "vi": "Zeek và Maruj gia nhập đầu trận; giải cứu các đồng minh quanh thần điện và đánh bại Dagon."},
+    },
+    "map-6-bm06-across-the-river": {
+        "title": {"en": "Map 6 (BM06) — Across the River", "ja": "第6章 (BM06) — 川を越えて", "vi": "Chương 6 (BM06) — Vượt sông"},
+        "objective": {"en": "Defeat Boss Domes.", "ja": "ボス・ドメスの撃破。", "vi": "Đánh bại tướng Domes."},
+        "summary": {"en": "Protect Mel Turn 2, recruit Norton via Sasha talk, and talk to Roger with Mel to recruit Roger.", "ja": "2ターン目にメルを保護し、サーシャでノートン、メルでロジャーを説得して仲間にする。", "vi": "Bảo vệ Mel ở lượt 2, dùng Sasha thu phục Norton và dùng Mel thuyết phục Roger gia nhập."},
+    },
+    "map-7-bm07-liberation-of-wellt": {
+        "title": {"en": "Map 7 (BM07) — Liberation of Wellt", "ja": "第7章 (BM07) — ウェルト解放", "vi": "Chương 7 (BM07) — Giải phóng Welt"},
+        "objective": {"en": "Seize (3,4) with Runan (awards 20,000G).", "ja": "リュナンで拠点(3,4)を制圧（クリア報酬20,000G）。", "vi": "Runan chiếm cứ điểm (3,4) (thưởng 20.000G khi qua màn)."},
+        "summary": {"en": "Deploy Barts to recruit Thomas, unlock the Arena, and defeat General Berger before seizing Wellt Castle.", "ja": "バーツでトムスを説得し、闘技場を活用しつつベルガー将軍を倒して王城を解放する。", "vi": "Đem Bartz theo để chiêu mộ Tom, tận dụng Võ đài và hạ tướng Berger để giải phóng thành Welt."},
+    },
+    "map-8-bm08-holy-dragon-neuron": {
+        "title": {"en": "Map 8 (BM08) — Holy Dragon Neuron", "ja": "第8章 (BM08) — 聖竜ニューロン", "vi": "Chương 8 (BM08) — Thánh Long Neuron"},
+        "objective": {"en": "Seize (17,2) with Runan (Loss if Runan, Enteh, or Katri dies).", "ja": "リュナンで拠点(17,2)を制圧（リュナン・エンテ・カトリ死亡で敗北）。", "vi": "Runan chiếm cứ điểm (17,2) (thua nếu Runan, Enteh hoặc Katri tử trận)."},
+        "summary": {"en": "Katri, Xeno, and Juni join against undead monsters; Holmes's arrival leads into the First Party Split.", "ja": "カトリ、ゼノ、ユニが魔物の群れに参戦。クリア後にホームズと合流し第1回部隊編成へ。", "vi": "Katri, Xeno và Juni gia nhập chiến đấu chống ma thú; kết thúc màn dẫn tới lần chia quân thứ nhất."},
+    },
+    "interlude-port-torus-first-party-split-post-map-8-pre-map-9": {
+        "title": {"en": "Interlude — Port Torus & First Party Split", "ja": "幕間 — 港町トーラス・第1回部隊編成", "vi": "Chuyển tiếp — Cảng Torus & Chia quân lần 1"},
+        "objective": {"en": "Divide forces between Runan (Maps 9–10, 17–19) and Holmes (Maps 11–16).", "ja": "リュナン隊（第9〜10・17〜19章）とホームズ隊（第11〜16章）に部隊を分割する。", "vi": "Chia lực lượng giữa đội Runan (Chương 9–10, 17–19) và đội Holmes (Chương 11–16)."},
+        "summary": {"en": "Keep Enteh, Vega, Raffin, and Mahter with Runan; send Katri, Xeno, Juni, Barts/Plum, and Narsus's contacts to Holmes.", "ja": "リュナン側にはエンテやヴェガら主力、ホームズ側にはカトリ・プラム・育成枠を配分するのが定石。", "vi": "Giữ Enteh, Vega, Raffin cho Runan; chuyển Katri, Plum cùng các đơn vị cần luyện cấp sang đội Holmes."},
+    },
+    "map-9-bm90-not-bm09-two-paths": {
+        "title": {"en": "Map 9 (BM90) — Two Paths", "ja": "第9章 (BM90) — 二つの道", "vi": "Chương 9 (BM90) — Hai ngả đường"},
+        "objective": {"en": "Seize (23,2) with Runan.", "ja": "リュナンで拠点(23,2)を制圧。", "vi": "Runan chiếm cứ điểm (23,2)."},
+        "summary": {"en": "Meriah joins pre-map with Starlight; recruit Narsus at the tavern if Map 3 House (20,7) was visited, and beware bridge drawbridge traps.", "ja": "メリエルがスターライト携行で加入。第3章条件を満たせばナルサスを酒場で仲間にできる。", "vi": "Meriel gia nhập trước trận với phép Starlight; thu phục Narcus ở quán rượu nếu đã ghé nhà ở Chương 3."},
+    },
+    "map-10-bm10-freedom-and-justice": {
+        "title": {"en": "Map 10 (BM10) — Freedom and Justice", "ja": "第10章 (BM10) — 自由と正義", "vi": "Chương 10 (BM10) — Tự do và Công lý"},
+        "objective": {"en": "Seize (21,21) with Runan.", "ja": "リュナンで拠点(21,21)を制圧。", "vi": "Runan chiếm cứ điểm (21,21)."},
+        "summary": {"en": "Sharon and Billford join automatically; avoid killing Mintz (green/enemy) and rescue/talk to Lennie to recruit both Mintz & Lennie later.", "ja": "シャロンとビルフォードが加入。ミンツを倒さずレニーを救出すると後の加入につながる。", "vi": "Sharon và Billford gia nhập; tránh hạ Mintz và giữ an toàn cho Leonie để thu phục cả hai."},
+    },
+    "map-11-the-mage-of-leda-taurus-caves": {
+        "title": {"en": "Map 11 (BM61) — The Mage of Leda / Taurus Caves", "ja": "第11章 (BM61) — レダの魔道士 / トーラス洞窟", "vi": "Chương 11 (BM61) — Pháp sư xứ Leda / Hang Taurus"},
+        "objective": {"en": "Rout all enemies and defeat Yazam.", "ja": "敵の全滅・ヤーザムの撃破。", "vi": "Tiêu diệt toàn bộ quân địch và hạ Yazam."},
+        "summary": {"en": "Holmes's first battle: recruit Samson Turn 1 and protect Alicia while clearing Taurus Caves.", "ja": "ホームズ隊初陣。サムソンが加入し、エリシャを守りながら洞窟のヤーザムを討つ。", "vi": "Trận đầu của Holmes: chiêu mộ Samson ở lượt 1, bảo vệ Alicia và đánh bại Yazam."},
+    },
+    "map-12-the-youth-from-brahd-mars-harbor": {
+        "title": {"en": "Map 12 (BM65) — The Youth from Brahd / Mars Harbor", "ja": "第12章 (BM65) — ブラードの少年 / マルス港", "vi": "Chương 12 (BM65) — Thiếu niên xứ Brahd / Cảng Mars"},
+        "objective": {"en": "Seize (7,7) with Holmes.", "ja": "ホームズで拠点(7,7)を制圧。", "vi": "Holmes chiếm cứ điểm (7,7)."},
+        "summary": {"en": "Protect Attrom near the harbor vanguard and recruit him with Holmes; defeat Bandit Leader Maerhen.", "ja": "港前方のアトロムを守りホームズで話しかけて仲間にし、メルヘンを撃破する。", "vi": "Bảo vệ Attrom ở tiền tuyến cảng biển, dùng Holmes thu phục cậu và đánh bại Maerhen."},
+    },
+    "map-13-the-sea-serpent-of-senay": {
+        "title": {"en": "Map 13 (BM106) — The Sea Serpent of Senay", "ja": "第13章 (BM106) — セネーの海蛇 / セネイの海竜", "vi": "Chương 13 (BM106) — Hải xà vùng Senay"},
+        "objective": {"en": "Rout enemy ships and force Maerhen's withdrawal.", "ja": "敵艦の掃討とメルヘンの撤退。", "vi": "Quét sạch tàu địch và buộc Maerhen rút lui."},
+        "summary": {"en": "Krisheena spawns on the enemy flagship and can be recruited (talk with Shigen/Holmes); steal or buy rare naval gear.", "ja": "クリシーヌが敵船に登場し会話で加入。海戦の狭路で敵艦を制圧する。", "vi": "Krisheena xuất hiện trên tàu địch và có thể được chiêu mộ; giao chiến trên cầu tàu hẹp."},
+    },
+    "map-14-holmes-the-hero-town-of-oaks": {
+        "title": {"en": "Map 14 (BM55) — Holmes the Hero / Town of Oaks", "ja": "第14章 (BM55) — 勇者ホームズ / オークスの街", "vi": "Chương 14 (BM55) — Dũng sĩ Holmes / Thị trấn Oaks"},
+        "objective": {"en": "Seize (2,3) with Holmes.", "ja": "ホームズで拠点(2,3)を制圧。", "vi": "Holmes chiếm cứ điểm (2,3)."},
+        "summary": {"en": "Visit House (8,8) with Holmes or Barts to trigger Plum's Dancer awakening/rescue chain, plus secret shop & arena access.", "ja": "ホームズまたはバーツで民家(8,8)を訪ねるとプラムの踊り子イベントが進行する。", "vi": "Dùng Holmes hoặc Bartz ghé nhà (8,8) để kích hoạt sự kiện Vũ công của Plum cùng cửa hàng bí mật."},
+    },
+    "map-15-the-oasis-brahd": {
+        "title": {"en": "Map 15 (BM104) — The Oasis Brahd", "ja": "第15章 (BM104) — オアシスの街 / オアシスブラード", "vi": "Chương 15 (BM104) — Ốc đảo Brahd"},
+        "objective": {"en": "Complete town events/shopping and Seize (10,9).", "ja": "街でのイベント・買い物後に拠点(10,9)を制圧。", "vi": "Hoàn tất sự kiện, mua sắm trong thị trấn rồi chiếm (10,9)."},
+        "summary": {"en": "Peaceful town chapter: Frau and Sun join, Renee & Lionheart introduce Brahd, and rare Arena/shops/forging are available.", "ja": "フラウとサンが加入。闘技場や貴重なショップが利用できる休息・買い物マップ。", "vi": "Màn thị trấn không giao tranh: Frau và San gia nhập, mở Võ đài và nhiều cửa hàng quý."},
+    },
+    "map-16-monsters-from-the-darkness-mermel-caves": {
+        "title": {"en": "Map 16 (BM69) — Monsters from the Darkness / Mermel Caves", "ja": "第16章 (BM69) — 闇の魔獣 / メーメル洞窟", "vi": "Chương 16 (BM69) — Ma thú trong bóng tối / Hang Mermel"},
+        "objective": {"en": "Rout all monsters and defeat Marmel Lord.", "ja": "魔物の全滅・メーメルのぬし撃破。", "vi": "Tiêu diệt toàn bộ ma thú và hạ Chúa tể hang Mermel."},
+        "summary": {"en": "Battle undead and Gargoyles inside Mermel Caves; Marmel Lord drops the God Hand light tome and Elixir.", "ja": "洞窟内の魔物を殲滅し、メーメルのぬしからゴッドアハンドやエリクサーを入手する。", "vi": "Tiêu diệt ma thú trong hang Mermel và đoạt phép thánh God Hand cùng Elixir từ trùm."},
+    },
+    "map-17-warriors-of-the-plains-selba-plains": {
+        "title": {"en": "Map 17 (BM11) — Warriors of the Plains / Selba Plains", "ja": "第17章 (BM11) — 草原の勇者 / セルバ草原", "vi": "Chương 17 (BM11) — Dũng sĩ thảo nguyên / Thảo nguyên Selba"},
+        "objective": {"en": "Seize (4,3) with Runan.", "ja": "リュナンで拠点(4,3)を制圧。", "vi": "Runan chiếm cứ điểm (4,3)."},
+        "summary": {"en": "Leonheart and Shirou aid Runan; recruit Mintz if Lennie survived Map 10 and visit the Plains villages.", "ja": "レオンハートとシロウが参戦。第10章の条件を満たしていればミンツの加入イベントが発生。", "vi": "Lionheart và Shirou xuất trận; có thể chiêu mộ Mintz nếu đã giữ an toàn cho Leonie ở Chương 10."},
+    },
+    "map-18-the-black-forest": {
+        "title": {"en": "Map 18 (BM12) — The Black Forest", "ja": "第18章 (BM12) — 黒い森 / ルキノの森", "vi": "Chương 18 (BM12) — Rừng Đen / Rừng Lukino"},
+        "objective": {"en": "Seize (14,10) with Runan.", "ja": "リュナンで拠点(14,10)を制圧。", "vi": "Runan chiếm cứ điểm (14,10)."},
+        "summary": {"en": "General Barbarossa guards the castle gate (Solar Sword & Magic Shield); use Mintz/Enteh/Plum house events.", "ja": "バルバロッサ将軍が城門を守る難関マップ。ミンツやプラムのイベント回収も可能。", "vi": "Đại tướng Barbarossa trấn giữ cổng thành cùng thanh Solar Sword; kiểm tra các nhà sự kiện của Mintz và Plum."},
+    },
+    "map-19-a-chance-encounter": {
+        "title": {"en": "Map 19 (BM92) — A Chance Encounter", "ja": "第19章 (BM92) — 巡り会い", "vi": "Chương 19 (BM92) — Cuộc tương phùng"},
+        "objective": {"en": "Seize (6,12) with Runan.", "ja": "リュナンで拠点(6,12)を制圧。", "vi": "Runan chiếm cứ điểm (6,12)."},
+        "summary": {"en": "King Loffaru of Wellt spawns Turn 1 and joins Runan with a Knight Proof.", "ja": "1ターン目にウェルト王ロファールが登場し、ナイトのあかしを携えて仲間になる。", "vi": "Quốc vương Lofal của Welt xuất hiện ở lượt 1 và gia nhập cùng vật phẩm Knight Proof."},
+    },
+    "map-20-frontier-battle": {
+        "title": {"en": "Map 20 (BM25) — Frontier Battle", "ja": "第20章 (BM25) — 辺境の戦い", "vi": "Chương 20 (BM25) — Trận chiến biên thùy"},
+        "objective": {"en": "Seize the western ruins (4,11) with Holmes.", "ja": "ホームズで西の遺跡(4,11)を制圧。", "vi": "Holmes chiếm tàn tích phía Tây (4,11)."},
+        "summary": {"en": "Cross-map rush against dark mages and monsters to seize the western shrine before reinforcements overwhelm Holmes.", "ja": "闇魔道士と魔物の猛攻を突破し、ホームズで西の遺跡を制圧する。", "vi": "Vượt qua hắc pháp sư và ma thú để Holmes chiếm tàn tích phía Tây."},
+    },
+    "second-route-split-after-map-23-clear": {
+        "title": {"en": "Interlude — Second Party Split (Post-Map 23)", "ja": "幕間 — 第2回部隊編成（第23章後）", "vi": "Chuyển tiếp — Chia quân lần 2 (Sau Chương 23)"},
+        "objective": {"en": "Reassign units between Runan (Maps 24–26A/B) and Holmes (Maps 21–23 aftermath / 27–30).", "ja": "第23章クリア後にリュナン隊とホームズ隊を再編成する。", "vi": "Sắp xếp lại đội hình giữa Runan (Chương 24–26A/B) và Holmes (Chương 27–30)."},
+        "summary": {"en": "Send Arkis (and Kreiss) to Runan for Rina's recruitment on Map 26A/B; prepare Holmes for naval & Morse Tower battles.", "ja": "リィナ加入のためアーキス（およびクライス）をリュナン隊へ移し、ホームズ隊は海戦・モースの塔へ備える。", "vi": "Chuyển Arkis (và Kreiss) sang đội Runan để cứu Rina ở Chương 26A/B; chuẩn bị đội Holmes cho hải chiến và Tháp Morse."},
+    },
+    "third-final-route-split-after-map-30-before-map-31-at-lazeri": {
+        "title": {"en": "Interlude — Third (Final) Party Split at Lazeria", "ja": "幕間 — 第3回（最終）部隊編成（ラゼリア）", "vi": "Chuyển tiếp — Chia quân lần 3 (Cuối cùng) tại Lazeria"},
+        "objective": {"en": "Final split before Maps 31–39 prior to the Map 40 convergence.", "ja": "最終決戦（第40章）合流前の最終部隊編成（第31〜39章）。", "vi": "Chia quân lần cuối cho chặng Chương 31–39 trước khi hợp quân tại Chương 40."},
+        "summary": {"en": "Assign Letena's / Kreiss's / Zeek's / Kate's story pairings carefully, as Map 31–39 events check party membership.", "ja": "第31〜39章では所属部隊による専用イベント（ケイト救出、ジーク離脱など）が分岐する。", "vi": "Phân bổ kỹ các nhân vật có sự kiện riêng như Kate, Zeek hay Kreiss vì Chương 31–39 kiểm tra biên chế từng đội."},
+    },
+    "map-21-the-demon-dragon-kranion": {
+        "title": {"en": "Map 21 (BM102) — The Demon Dragon Kranion", "ja": "第21章 (BM102) — 魔竜クラニオン", "vi": "Chương 21 (BM102) — Ma Long Kranion"},
+        "objective": {"en": "Survive 5 turns, then rout all enemies.", "ja": "5ターン耐え抜き、その後敵を全滅させる。", "vi": "Cầm cự 5 lượt, sau đó tiêu diệt toàn bộ quân địch."},
+        "summary": {"en": "Sennet, Tia, and Richard arrive as Turn 6 NPC guests against Kranion; loot all treasure chests before clearing.", "ja": "6ターン目にセネト、ティーエ、リチャードがNPC援軍として参戦。宝箱回収も忘れずに。", "vi": "Sennet, Tia và Richard xuất hiện chi viện ở lượt 6; nhớ mở hết rương báu trước khi diệt sạch địch."},
+    },
+    "map-22-old-general-zachariah": {
+        "title": {"en": "Map 22 (BM108) — Old General Zachariah", "ja": "第22章 (BM108) — 老将ザカリア", "vi": "Chương 22 (BM108) — Lão tướng Zachariah"},
+        "objective": {"en": "Defeat Boss Zachariah / clear all enemies.", "ja": "老将ザカリアの撃破・敵の全滅。", "vi": "Đánh bại Lão tướng Zachariah / quét sạch quân địch."},
+        "summary": {"en": "Lionheart joins Holmes at start; recruit Zachariah by talking with Katri instead of killing him!", "ja": "開始時にレオンハートが加入。ザカリアは倒さずカトリで話しかけると仲間になる。", "vi": "Lionheart gia nhập đầu trận; dùng Katri nói chuyện để chiêu mộ Zachariah thay vì hạ ông."},
+    },
+    "map-23-tears-of-the-maiden": {
+        "title": {"en": "Map 23 (BM103) — Tears of the Maiden", "ja": "第23章 (BM103) — 乙女の涙", "vi": "Chương 23 (BM103) — Giọt nước mắt Thánh nữ"},
+        "objective": {"en": "Defeat Boss Ahab / clear all enemies.", "ja": "ボス・アハブの撃破・敵の全滅。", "vi": "Đánh bại tướng Ahab / quét sạch quân địch."},
+        "summary": {"en": "Recruit Rishel, Narsus & Bud (if Map 3/9 flags met), and obtain the Master Sword drop from Ahab.", "ja": "リシュエル、ナルサス＆バドが加入可能。アハブはマスターソードをドロップする。", "vi": "Chiêu mộ Rishel cùng Narcus & Bud (nếu đạt điều kiện), đoạt kiếm Master Sword từ Ahab."},
+    },
+    "map-24-the-river-of-leeve-leeve-river": {
+        "title": {"en": "Map 24 (BM13) — The River of Reeve", "ja": "第24章 (BM13) — リーヴェの大河", "vi": "Chương 24 (BM13) — Đại hà Reeve"},
+        "objective": {"en": "Seize the gate (23,22) with Runan.", "ja": "リュナンで城門(23,22)を制圧。", "vi": "Runan chiếm cổng thành (23,22)."},
+        "summary": {"en": "Assault across bridges under ballista and mage fire; Dorm spawns Turn 5 dropping a Magic Shield.", "ja": "バリスタと魔道士の砲火を掻い潜り橋を渡る。5ターン目に出現するドルムがまほうのたてを落とす。", "vi": "Vượt cầu dưới hỏa lực máy bắn đá và pháp sư; Dorm xuất hiện lượt 5 rơi Khiên Ma Thuật."},
+    },
+    "map-25-desert-storm": {
+        "title": {"en": "Map 25 (BM28) — Desert Storm", "ja": "第25章 (BM28) — 砂漠の嵐", "vi": "Chương 25 (BM28) — Bão cát sa mạc"},
+        "objective": {"en": "Seize EITHER North Castle (24,2) -> Map 26A OR South Castle (22,21) -> Map 26B.", "ja": "北城(24,2)制圧で第26章Aへ、南城(22,21)制圧で第26章Bへ分岐。", "vi": "Chiếm thành Bắc (24,2) sang Chương 26A hoặc thành Nam (22,21) sang Chương 26B."},
+        "summary": {"en": "Seizing North vs South branches between Map 26A and 26B; Shigen's secret Leteena/Sierra notes apply here.", "ja": "どちらの城を制圧するかで次章が26A/26Bに分岐。砂漠移動に強い飛行・魔道ユニットが活躍。", "vi": "Chọn chiếm thành Bắc hay Nam sẽ quyết định nhánh 26A hay 26B; đơn vị bay và pháp sư rất lợi thế trên cát."},
+    },
+    "map-26a-ghost-operation": {
+        "title": {"en": "Map 26A (BM16) — Ghost Operation", "ja": "第26章A (BM16) — 幽霊作戦", "vi": "Chương 26A (BM16) — Chiến dịch Bóng ma"},
+        "objective": {"en": "Seize Castle Gate (23,13) with Runan.", "ja": "リュナンで城門(23,13)を制圧。", "vi": "Runan chiếm cổng thành (23,13)."},
+        "summary": {"en": "Visit House (7,6) with Arkis or Kreiss to recruit Rina; defeat Rentzen (use Vega for special Shramm clash).", "ja": "アーキスかクライスで民家(7,6)を訪ねてリィナを仲間にし、レンツェンを撃破する。", "vi": "Dùng Arkis hoặc Kreiss ghé nhà (7,6) chiêu mộ Rina; hạ Rentzen (có đối thoại đặc biệt với Vega)."},
+    },
+    "map-26b-the-black-scion": {
+        "title": {"en": "Map 26B (BM19) — The Black Scion", "ja": "第26章B (BM19) — 黒い貴公子", "vi": "Chương 26B (BM19) — Hắc Công tử"},
+        "objective": {"en": "Seize Throne (8,3) with Runan.", "ja": "リュナンで玉座(8,3)を制圧。", "vi": "Runan chiếm ngai vàng (8,3)."},
+        "summary": {"en": "Castle infiltration route: rescue Rina from the eastern prison cell with Arkis and defeat Prince Rentzen.", "ja": "城内突入ルート。東の牢屋にいるリィナをアーキスで救出し、レンツェン王子を撃破する。", "vi": "Nhánh đột kích nội thành: giải cứu Rina ở phòng giam phía Đông bằng Arkis và đánh bại Rentzen."},
+    },
+    "map-27-the-lion-of-the-sea": {
+        "title": {"en": "Map 27 (BM112) — The Lion of the Sea", "ja": "第27章 (BM112) — シーライオン", "vi": "Chương 27 (BM112) — Sư tử Biển cả"},
+        "objective": {"en": "Rout all enemies and open all 4 ship chests.", "ja": "敵の全滅および船内の宝箱4つの回収。", "vi": "Tiêu diệt toàn bộ quân địch và mở cả 4 rương trên tàu."},
+        "summary": {"en": "Mandatory Holmes + Shigen naval boarding battle against Sergeant Bismarck across linked vessels.", "ja": "ホームズとシゲンが強制出撃。連結された敵艦でビスマルク部隊を制圧し宝箱を回収する。", "vi": "Holmes và Shigen bắt buộc xuất trận trên boong tàu liên hoàn đối đầu đội quân của Bismarck."},
+    },
+    "map-28-the-naval-battle-of-granada": {
+        "title": {"en": "Map 28 (BM107) — The Naval Battle of Granada", "ja": "第28章 (BM107) — グラナダ海戦", "vi": "Chương 28 (BM107) — Hải chiến Granada"},
+        "objective": {"en": "Defeat Boss Praeva.", "ja": "ボス・プラエバの撃破。", "vi": "Đánh bại tướng Praeva."},
+        "summary": {"en": "Heavy naval engagement off Granada; General Praeva drops a 70-use Master Sword.", "ja": "グラナダ沖の大海戦。プラエバ将軍がマスターソード(70)をドロップする。", "vi": "Đại hải chiến ngoài khơi Granada; tướng Praeva rơi thanh Master Sword 70 lần dùng."},
+    },
+    "map-29-flag-of-the-sea-lion": {
+        "title": {"en": "Map 29 (BM105) — Flag of the Sea Lion", "ja": "第29章 (BM105) — 海獅子の旗", "vi": "Chương 29 (BM105) — Ngọn cờ Hải Sư"},
+        "objective": {"en": "Seize Castle Gate (5,3) with Holmes.", "ja": "ホームズで城門(5,3)を制圧。", "vi": "Holmes chiếm cổng thành (5,3)."},
+        "summary": {"en": "Renee joins Turn 1 with her Warp Staff; break through Shion's Dragon Knights to reclaim Granada.", "ja": "1ターン目にレネがワープの杖を持って加入。シオンの竜騎士団を突破しグラナダを奪還する。", "vi": "Renee gia nhập ở lượt 1 với gậy Warp; phá vỡ phòng tuyến Kỵ sĩ Rồng của Shion để tái chiếm Granada."},
+    },
+    "map-30-the-legendary-swordsman": {
+        "title": {"en": "Map 30 (BM76) — The Legendary Swordsman", "ja": "第30章 (BM76) — 伝説の剣士", "vi": "Chương 30 (BM76) — Kiếm sĩ huyền thoại"},
+        "objective": {"en": "Seize Castle (23,3) with Holmes.", "ja": "ホームズで拠点(23,3)を制圧。", "vi": "Holmes chiếm thành (23,3)."},
+        "summary": {"en": "Fight past dark mages and Guardian to clear the temple; Master Swordsman Yoda joins on clear.", "ja": "闇魔道士とガーディアンを倒して制圧すると、剣聖ヨーダが仲間になる。", "vi": "Đánh bại các hắc pháp sư và Guardian để chiêu mộ Kiếm thánh Yoda sau khi qua màn."},
+    },
+    "map-31-traitor": {
+        "title": {"en": "Map 31 (BM79) — Traitor...", "ja": "第31章 (BM79) — 裏切り者…", "vi": "Chương 31 (BM79) — Kẻ phản bội..."},
+        "objective": {"en": "Rout all enemies (Zeek departs / retreats).", "ja": "敵の全滅（ジーク離脱イベント）。", "vi": "Tiêu diệt toàn bộ quân địch (sự kiện Zeek phản bội/rút lui)."},
+        "summary": {"en": "Zeek betrays the army if in Holmes's squad; Sierra joins if not yet recruited. Watch Kate's Turn 12 event.", "ja": "ジークの離脱とシエラ加入（未加入時）が発生。12ターン目のケイトの離脱にも注意。", "vi": "Zeek rời đội ngũ nếu theo Holmes; Sierra gia nhập nếu chưa thu phục trước đó. Chú ý sự kiện của Kate."},
+    },
+    "map-32-temple-of-salia": {
+        "title": {"en": "Map 32 (BM78) — Temple of Salia", "ja": "第32章 (BM78) — サリアの神殿", "vi": "Chương 32 (BM78) — Thần điện Salia"},
+        "objective": {"en": "Seize (18,8) with Holmes.", "ja": "ホームズで拠点(18,8)を制圧。", "vi": "Holmes chiếm cứ điểm (18,8)."},
+        "summary": {"en": "Ascend the Temple of Salia against dark bishops and summoners to unlock the inner sanctum.", "ja": "召喚師や闇司祭が待ち受けるサリアの神殿を攻略し、奥殿への道を開く。", "vi": "Tiến công Thần điện Salia chống lại các tư tế hắc ám và triệu hồi sư để mở đường vào nội điện."},
+    },
+    "map-33-sacred-sword-salia": {
+        "title": {"en": "Map 33 (BM30) — Sacred Sword Salia", "ja": "第33章 (BM30) — 聖剣サリア", "vi": "Chương 33 (BM30) — Thánh kiếm Salia"},
+        "objective": {"en": "Defeat Baal and trigger Pedestal (4,3) with Holmes.", "ja": "バールを撃破し、ホームズで祭壇(4,3)に到達する。", "vi": "Hạ Baal và đưa Holmes tới bệ thờ (4,3)."},
+        "summary": {"en": "Defeat Baal and have Holmes examine pedestal (4,3) to awaken the Sacred Sword Salia.", "ja": "バールを倒して祭壇(4,3)を調べ、ホームズが聖剣サリアを覚醒させる。", "vi": "Đánh bại Baal rồi đưa Holmes chạm bệ thờ (4,3) để thức tỉnh Thánh kiếm Salia."},
+    },
+    "map-34-total-war": {
+        "title": {"en": "Map 34 (BM17) — Total War", "ja": "第34章 (BM17) — 総力戦", "vi": "Chương 34 (BM17) — Tổng lực chiến"},
+        "objective": {"en": "Seize (20,7) with Runan.", "ja": "リュナンで拠点(20,7)を制圧。", "vi": "Runan chiếm cứ điểm (20,7)."},
+        "summary": {"en": "Large-scale Canaan assault; Mintz can talk to Hagaru when he spawns on Turn 10.", "ja": "カナン軍との総力戦。10ターン目に出現するハガルにミンツで話しかけて仲間にできる。", "vi": "Đại chiến tổng lực với quân Canaan; dùng Mintz thu phục Hagar khi ông xuất hiện ở lượt 10."},
+    },
+    "map-35-julius": {
+        "title": {"en": "Map 35 (BM18) — Julius...", "ja": "第35章 (BM18) — ジュリアス…", "vi": "Chương 35 (BM18) — Julius..."},
+        "objective": {"en": "Defeat Prince Julius OR survive to Turn 63.", "ja": "ユリウス王子を撃破、または63ターンまで耐え抜く。", "vi": "Đánh bại Hoàng tử Julius hoặc cầm cự tới lượt 63."},
+        "summary": {"en": "Confront Dragon Lord Julius wielding Canaan's Holy Sword and Theodora's reinforcements.", "ja": "聖剣カナンを振るう竜王ユリウスとテオドラの援軍に立ち向かう決戦。", "vi": "Đối đầu Long Vương Julius cầm Thánh kiếm Canaan cùng quân chi viện của Theodora."},
+    },
+    "map-36-city-of-love-sorrow": {
+        "title": {"en": "Map 36 (BM29) — City of Love & Sorrow", "ja": "第36章 (BM29) — 愛と悲しみの街", "vi": "Chương 36 (BM29) — Thành phố của Yêu thương & Bi thương"},
+        "objective": {"en": "Phase 1: Seize shrine (9,8) with Runan; Phase 2: Defeat Ernst.", "ja": "前半：リュナンで神殿(9,8)を制圧／後半：エルンスト撃破。", "vi": "Giai đoạn 1: Runan chiếm đền (9,8); Giai đoạn 2: Hạ Ernst."},
+        "summary": {"en": "Enteh briefly departs Turn 1 and returns transformed upon seizing the shrine; defeat Ernst in Phase 2.", "ja": "1ターン目にエンテが一時離脱し、神殿制圧後に転生して復帰。後半はエルンストとの対決。", "vi": "Enteh tạm rời ở lượt 1 và trở lại sau khi chiếm đền; giai đoạn 2 đối đầu Ernst."},
+    },
+    "map-37-sacred-sword-reeve": {
+        "title": {"en": "Map 37 (BM21) — Sacred Sword Reeve", "ja": "第37章 (BM21) — 聖剣リーヴェ", "vi": "Chương 37 (BM21) — Thánh kiếm Reeve"},
+        "objective": {"en": "Trigger Pedestal (4,3) with Runan to awaken Sacred Sword Reeve.", "ja": "リュナンで祭壇(4,3)に到達し聖剣リーヴェを覚醒させる。", "vi": "Runan chạm bệ thờ (4,3) để thức tỉnh Thánh kiếm Reeve."},
+        "summary": {"en": "Clear the temple defenders and let Runan claim the Sacred Sword Reeve at the northern altar.", "ja": "神殿の守護者を突破し、リュナンが聖剣リーヴェを入手する。", "vi": "Vượt qua quân thủ vệ thần điện để Runan nhận Thánh kiếm Reeve tại bệ thờ."},
+    },
+    "map-38-fading-life": {
+        "title": {"en": "Map 38 (BM32) — Fading Life", "ja": "第38章 (BM32) — 消えゆく命", "vi": "Chương 38 (BM32) — Sinh mệnh tàn phai"},
+        "objective": {"en": "Defeat Ezrel (13,12) and reach exit (15,12) with Holmes.", "ja": "エズレル(13,12)を撃破し、ホームズで出口(15,12)へ到達。", "vi": "Hạ Ezrael (13,12) và đưa Holmes tới lối ra (15,12)."},
+        "summary": {"en": "Rescue Kate if she is in Holmes's group, defeat dark bishop Ezrel, and escape the crumbling chamber.", "ja": "ホームズ隊にケイトがいればここで救出。闇司祭エズレルを倒して脱出する。", "vi": "Giải cứu Kate nếu cô thuộc đội Holmes, đánh bại hắc tư tế Ezrael và thoát khỏi mật thất."},
+    },
+    "map-39-within-the-darkness": {
+        "title": {"en": "Map 39 (BM31) — Within the Darkness...", "ja": "第39章 (BM31) — 闇の中に…", "vi": "Chương 39 (BM31) — Trong màn đêm..."},
+        "objective": {"en": "Defeat Zeek.", "ja": "ジークの撃破。", "vi": "Đánh bại Zeek."},
+        "summary": {"en": "Face fallen knight Zeek and Draco Zombies; rescue Kate if she was assigned to Runan's group.", "ja": "闇に堕ちたジークと竜ゾンビとの戦い。リュナン隊にケイトがいればここで救出する。", "vi": "Chạm trán kỵ sĩ sa ngã Zeek cùng đàn Rồng Xác Sống; giải cứu Kate nếu cô thuộc đội Runan."},
+    },
+    "map-40-evil-god-and-goddess": {
+        "title": {"en": "Map 40 (BM27) — Evil God and Goddess", "ja": "第40章 (BM27) — 邪神と女神", "vi": "Chương 40 (BM27) — Tà thần và Nữ thần"},
+        "objective": {"en": "Defeat Guenchaos and Evil God Gerxel before Turn 20.", "ja": "20ターン以内にグエンカオスおよび邪神ガーゼルを撃破。", "vi": "Đánh bại Guenchaos và Tà thần Gerxel trước lượt 20."},
+        "summary": {"en": "Runan & Holmes unite with Sennet and Tia; use the 4 Holy Swords/Maidens to shatter Gerxel's dark seal.", "ja": "リュナン隊とホームズ隊が合流し、セネトとティーエも参戦。4本の聖剣で邪神ガーゼルを討つ最終決戦。", "vi": "Hai đạo quân Runan và Holmes hợp lực cùng Sennet và Tia; dùng Tứ đại Thánh kiếm tiêu diệt Tà thần Gerxel."},
+    },
+}
+
+# ROM-grounded relationship categories for all 127 directional pairs from SLPS_031.77 FO 0xACF84
+RELATIONSHIP_PAIR_TYPES: dict[frozenset[int], str] = {
+    frozenset({1, 37}): "comrade",    # Runan <-> Holmes
+    frozenset({1, 3}): "retainer",    # Runan <- Kreiss
+    frozenset({1, 4}): "retainer",    # Runan <- Arkis
+    frozenset({1, 5}): "comrade",     # Runan <- Sasha
+    frozenset({37, 2}): "retainer",   # Holmes <- Garo
+    frozenset({37, 29}): "comrade",   # Holmes <- Xeno
+    frozenset({38, 156}): "lover",    # Shigen <-> Sierra
+    frozenset({38, 37}): "comrade",   # Shigen <- Holmes
+    frozenset({38, 69}): "family",    # Shigen <-> Yoda (father/son)
+    frozenset({38, 9}): "rival",      # Shigen <-> Julia (fellow disciples / sword rivals)
+    frozenset({10, 7}): "comrade",    # Enteh <- Maruj
+    frozenset({10, 8}): "retainer",   # Enteh <- Bartz
+    frozenset({10, 15}): "comrade",   # Enteh <- Martel
+    frozenset({10, 22}): "comrade",   # Enteh <-> Meriel
+    frozenset({10, 65}): "comrade",   # Enteh <- Plum
+    frozenset({20, 29}): "comrade",   # Katri <-> Xeno
+    frozenset({20, 146}): "comrade",  # Katri <- Maerchen
+    frozenset({20, 85}): "comrade",   # Katri <- Attrom
+    frozenset({20, 88}): "retainer",  # Katri <- Zachariah (guardian)
+    frozenset({20, 53}): "comrade",   # Katri <-> Juni
+    frozenset({3, 31}): "lover",      # Kreiss <-> Letena
+    frozenset({3, 4}): "comrade",     # Kreiss <-> Arkis
+    frozenset({4, 36}): "lover",      # Arkis <-> Lina
+    frozenset({36, 3}): "comrade",    # Lina <- Kreiss
+    frozenset({43, 31}): "sibling",   # Ezekiel <-> Letena
+    frozenset({68, 5}): "family",     # Raphael/Lofal <-> Sasha (father/daughter)
+    frozenset({68, 6}): "retainer",   # Raphael/Lofal <- Kate
+    frozenset({5, 6}): "retainer",    # Sasha <-> Kate
+    frozenset({5, 45}): "retainer",   # Sasha <-> Raffin
+    frozenset({5, 19}): "retainer",   # Sasha <- Norton
+    frozenset({5, 74}): "comrade",    # Sasha <- Raquel
+    frozenset({45, 40}): "retainer",  # Raffin <-> Esther
+    frozenset({45, 41}): "comrade",   # Raffin <-> Sharon
+    frozenset({65, 8}): "sibling",    # Plum <-> Bartz
+    frozenset({65, 17}): "comrade",   # Plum <- Tom
+    frozenset({8, 17}): "comrade",    # Bartz <- Tom
+    frozenset({69, 9}): "retainer",   # Yoda <-> Julia (master/disciple)
+    frozenset({11, 19}): "rival",     # Lionel <-> Norton
+    frozenset({32, 13}): "comrade",   # Bud <-> Narcus
+    frozenset({32, 35}): "lover",     # Bud <-> Rishel
+    frozenset({34, 15}): "sibling",   # Frau <-> Martel
+    frozenset({34, 73}): "sibling",   # Frau <-> Verna
+    frozenset({15, 73}): "sibling",   # Martel <-> Verna
+    frozenset({34, 33}): "comrade",   # Frau <-> San
+    frozenset({29, 53}): "comrade",   # Xeno <- Juni
+    frozenset({7, 21}): "sibling",    # Maruj <-> Mel
+    frozenset({7, 83}): "comrade",    # Maruj <- Alfred
+    frozenset({35, 22}): "sibling",   # Rishel <-> Meriel
+    frozenset({35, 10}): "comrade",   # Rishel <- Enteh
+    frozenset({30, 22}): "comrade",   # Renee <-> Meriel
+    frozenset({30, 25}): "retainer",  # Renee <-> Lionheart
+    frozenset({30, 85}): "sibling",   # Renee <-> Attrom
+    frozenset({28, 23}): "lover",     # Mintz <-> Leonie
+    frozenset({28, 77}): "comrade",   # Mintz <-> Hagar
+    frozenset({28, 131}): "comrade",  # Silva <- Mintz
+    frozenset({25, 23}): "retainer",  # Lionheart <- Leonie
+    frozenset({25, 27}): "retainer",  # Lionheart <-> Shirou
+    frozenset({41, 24}): "lover",     # Sharon <- Billford
+    frozenset({85, 75}): "comrade",   # Attrom <-> Lyria
+    frozenset({48, 73}): "retainer",  # Neyfa <- Verna
+    frozenset({48, 47}): "sibling",   # Neyfa <- Sennet
+    frozenset({72, 83}): "lover",     # Alicia <-> Alfred
+    frozenset({44, 74}): "sibling",   # Luca <-> Raquel
+    frozenset({129, 49}): "lover",    # Richard <- Tia
+    frozenset({47, 49}): "family",    # Sennet <-> Tia
+    frozenset({47, 73}): "retainer",  # Sennet <- Verna
+    frozenset({127, 84}): "lover",    # Katrina <- Samson
+    frozenset({18, 21}): "lover",     # Roger <-> Mel
+    frozenset({21, 83}): "comrade",   # Mel <- Alfred
+    frozenset({170, 171}): "comrade",
+    frozenset({170, 172}): "comrade",
+    frozenset({170, 173}): "comrade",
+    frozenset({170, 174}): "comrade",
+    frozenset({171, 172}): "comrade",
+    frozenset({171, 173}): "comrade",
+    frozenset({171, 174}): "comrade",
+    frozenset({172, 173}): "comrade",
+    frozenset({172, 174}): "comrade",
+    frozenset({173, 174}): "comrade",
+}
+
+
+# ---------------------------------------------------------------------------
+# Walkthrough HTML Extractor (Migrating verified ROM walkthrough/index.html)
+# ---------------------------------------------------------------------------
+def rewrite_asset_paths(html_str: str) -> str:
+    """Rewrite ../extracted/base/...png references to assets/...webp."""
+    def repl(m: re.Match) -> str:
+        rel = m.group(1)
+        rel = re.sub(r"\.png$", ".webp", rel, flags=re.I)
+        return f'src="assets/{rel}"'
+    return re.sub(r'src="\.\./extracted/base/([^"]+)"', repl, html_str)
+
+
+def parse_walkthrough_html(html_path: pathlib.Path) -> dict[str, Any]:
+    raw = html_path.read_text("utf-8")
+
+    # 1. Extract Overview flow & intro
+    ov_m = re.search(r'id="tab-overview"[^>]*>(.*?)(?=<section class="tabpane")', raw, re.S)
+    overview_html = rewrite_asset_paths(ov_m.group(1).strip()) if ov_m else ""
+
+    # 2. Extract all chapter / interlude / ending cards from tab-chapters
+    ch_m = re.search(r'id="tab-chapters"[^>]*>(.*?)(?=<section class="tabpane")', raw, re.S)
+    chapters: list[dict[str, Any]] = []
+    endings_html = ""
+    if ch_m:
+        tc = ch_m.group(1)
+        end_idx = tc.find('id="act-endings"')
+        if end_idx > 0:
+            endings_chunk = tc[end_idx:]
+            endings_html = rewrite_asset_paths(endings_chunk)
+            tc_main = tc[:end_idx]
+        else:
+            tc_main = tc
+
+        card_pat = re.compile(
+            r'<details class="card([^"]*)" id="([^"]+)"([^>]*)>\s*'
+            r'<summary><div class="sum-main"><span class="ct">(.*?)</span>'
+            r'(?:<span class="cobj">(.*?)</span>)?</div>'
+            r'<div class="sum-badges">(.*?)</div></summary>\s*'
+            r'<div class="cb">(.*?)</div>\s*</details>',
+            re.S,
+        )
+        for cls_extra, cid, attrs, ct_html, cobj_html, badges_html, body_html in card_pat.findall(tc_main):
+            route_m = re.search(r'data-route="([^"]+)"', attrs)
+            map_m = re.search(r'data-map="([^"]+)"', attrs)
+            bm_m = re.search(r'\b(BM\d+[A-Z]?)\b', ct_html + " " + badges_html)
+            title_clean = html.unescape(re.sub(r"<[^>]+>", "", ct_html)).strip()
+            obj_clean = html.unescape(re.sub(r"<[^>]+>", "", cobj_html or "")).strip()
+            badges = [html.unescape(b).strip() for b in re.findall(r">([^<]+)<", badges_html) if b.strip()]
+
+            # Extract clean proseHtml starting from first <div class="sblk"> or <div class="prose">
+            sblk_idx = body_html.find('<div class="sblk')
+            if sblk_idx >= 0:
+                prose_raw = body_html[sblk_idx:]
+                opens = len(re.findall(r"<div\b", prose_raw))
+                closes = len(re.findall(r"</div>", prose_raw))
+                if opens > closes:
+                    prose_raw = prose_raw + ("</div>" * (opens - closes))
+            else:
+                prose_raw = body_html
+            prose_html = rewrite_asset_paths(prose_raw)
+
+            portraits = re.findall(r'extracted/base/sprites/portraits/(EF\d+)/portrait\.png', body_html)
+            map_img_m = re.search(r'extracted/base/maps/([^"]+\.png)', body_html)
+
+            tri = CHAPTER_TRILINGUAL.get(cid, {})
+            title_loc = tri.get("title", {"en": title_clean, "ja": title_clean, "vi": title_clean})
+            obj_loc = tri.get("objective", {"en": obj_clean, "ja": obj_clean, "vi": obj_clean})
+            summary_loc = tri.get("summary", {"en": obj_clean or title_clean, "ja": obj_clean or title_clean, "vi": obj_clean or title_clean})
+
+            chapters.append(
+                {
+                    "id": cid,
+                    "kind": "map" if "mapcard" in cls_extra else "interlude",
+                    "route": route_m.group(1) if route_m else "Story",
+                    "mapNum": int(map_m.group(1)) if map_m and map_m.group(1).isdigit() else None,
+                    "mapId": bm_m.group(1) if bm_m else (map_img_m.group(1).replace(".png", "") if map_img_m else None),
+                    "title": title_loc,
+                    "objective": obj_loc,
+                    "summary": summary_loc,
+                    "badges": badges,
+                    "portraits": sorted(set(portraits)),
+                    "proseHtml": prose_html,
+                }
+            )
+
+    # 3. Extract Ending Slides list from endings_html
+    ending_slides = []
+    for idx_s, (slide_path, cap) in enumerate(
+        re.findall(r'src="assets/(backgrounds/ending_slides/[^"]+)"[^>]*>.*?<figcaption[^>]*>(.*?)</figcaption>', endings_html, re.S)
+    ):
+        cap_en = html.unescape(re.sub(r"<[^>]+>", "", cap)).strip()
+        ending_slides.append(
+            {
+                "image": slide_path,
+                "caption": {
+                    "en": cap_en,
+                    "ja": f"エンディングスライド #{idx_s:02d}",
+                    "vi": f"Ảnh kết thúc #{idx_s:02d}",
+                },
+            }
+        )
+
+    # 4. Extract Playable Roster (62) from <article class="rcard"> in tab-roster
+    ros_m = re.search(r'id="tab-roster"[^>]*>(.*?)(?=<section class="tabpane")', raw, re.S)
+    roster_rows: list[dict[str, Any]] = []
+    if ros_m:
+        for idx_r, rbody in enumerate(re.findall(r'<article class="rcard"[^>]*>(.*?)</article>', ros_m.group(1), re.S), start=1):
+            cid_m = re.search(r"ID #(\d+)", rbody)
+            port_m = re.search(r'portraits/(EF\d+)/', rbody)
+            name_m = re.search(r"<strong>(.*?)</strong>", rbody)
+            ja_m = re.search(r'class="rc-jp">(.*?)</span>', rbody)
+            cls_m = re.search(r'class="chip cls">(.*?)</span>', rbody, re.S)
+            join_m = re.search(r"<div><b>Join:</b>\s*(.*?)</div>", rbody, re.S)
+            prom_m = re.search(r"<div><b>Promote:</b>\s*(.*?)</div>", rbody, re.S)
+            skills_m = re.search(r"<div><b>Skills:</b>\s*(.*?)</div>", rbody, re.S)
+            gear_m = re.search(r"<div><b>Gear:</b>\s*(.*?)</div>", rbody, re.S)
+            notes_parts = [p for p in (
+                f"<b>Skills:</b> {skills_m.group(1).strip()}" if skills_m else "",
+                f"<b>Gear:</b> {gear_m.group(1).strip()}" if gear_m else "",
+            ) if p]
+            roster_rows.append(
+                {
+                    "order": idx_r,
+                    "charId": int(cid_m.group(1)) if cid_m else None,
+                    "portraitId": port_m.group(1) if port_m else None,
+                    "nameEn": html.unescape(name_m.group(1)).strip() if name_m else "",
+                    "nameJa": html.unescape(ja_m.group(1)).strip() if ja_m else "",
+                    "baseClassHtml": cls_m.group(1).strip() if cls_m else "",
+                    "joinHtml": join_m.group(1).strip() if join_m else "",
+                    "promotionHtml": prom_m.group(1).strip() if prom_m else "",
+                    "notesHtml": " &bull; ".join(notes_parts),
+                }
+            )
+
+    # 5. Extract World, Secrets, Audit panes
+    def extract_pane(pane_id: str) -> str:
+        pm = re.search(rf'id="{pane_id}"[^>]*>(.*?)(?=<section class="tabpane"|</main>)', raw, re.S)
+        return rewrite_asset_paths(pm.group(1).strip()) if pm else ""
+
+    return {
+        "overviewHtml": overview_html,
+        "chapters": chapters,
+        "endingSlides": ending_slides,
+        "endingsHtml": endings_html,
+        "roster": roster_rows,
+        "worldHtml": extract_pane("tab-world"),
+        "secretsHtml": extract_pane("tab-secrets"),
+        "auditHtml": extract_pane("tab-audit"),
+    }
+
+
+# ---------------------------------------------------------------------------
+# Skill Registry (1:1 SLPS_031.77 + B.BIN 32 Skills)
+# ---------------------------------------------------------------------------
+SKILLS_META = [
+    (0, "earth_saint", "Earth Saint", "地の聖星", "Địa Thánh Tinh", "0x00000001", "CombatProc", "max(0, Atk.Skl - Def.Skl) + 3%",
+     "Negates terrain avoid and guarantees a critical hit.",
+     "地形回避効果を無視し、必殺の一撃を放つ。",
+     "Bỏ qua né tránh địa hình và chắc chắn đánh chí mạng."),
+    (1, "dragon_saint", "Dragon Saint", "竜の聖星", "Long Thánh Tinh", "0x00000002", "CombatProc", "max(0, Atk.Skl - Def.Skl) + 3%",
+     "Executes 5 consecutive physical strikes.",
+     "5回連続で物理攻撃を行う。",
+     "Thực hiện 5 đòn tấn công vật lý liên tiếp."),
+    (2, "heaven_saint", "Heaven Saint", "天の聖星", "Thiên Thánh Tinh", "0x00000004", "CombatProc", "max(0, Atk.Skl - Def.Skl) + 3%",
+     "Drains HP equal to damage dealt.",
+     "与えたダメージ分だけ自身のHPを回復する。",
+     "Hút HP bằng lượng sát thương gây ra."),
+    (3, "geomancy", "Geomancy", "風水", "Phong Thủy", "0x00000008", "CombatProc", "max(0, Atk.Skl - Def.Skl) + 3%",
+     "Ignores defender's defense.",
+     "相手の防御力を無視して攻撃する。",
+     "Bỏ qua phòng thủ của đối phương."),
+    (4, "blazing_wind", "Blazing Wind", "烈風", "Liệt Phong", "0x00000010", "CombatProc", "max(0, Atk.Skl - Def.Skl) + 3%",
+     "Melee physical attack guarantees a critical hit.",
+     "近接物理攻撃時に必殺の一撃を放つ。",
+     "Đòn cận chiến vật lý chắc chắn gây chí mạng."),
+    (5, "gale", "Gale", "疾風", "Tật Phong", "0x00000020", "CombatPassive", "Defender AS > Attacker AS",
+     "Strikes first when defending if able to counter and faster than attacker.",
+     "反撃可能かつ相手より攻撃速度が高い場合、先制攻撃する。",
+     "Phản công trước nếu có thể đáp trả và tốc độ cao hơn kẻ tấn công."),
+    (6, "big_shield", "Big Shield", "大盾", "Đại Thuẫn", "0x00000040", "CombatProc", "Def.Lv%",
+     "Reduces incoming physical damage by 20.",
+     "受ける物理ダメージを20軽減する。",
+     "Giảm 20 sát thương vật lý nhận vào."),
+    (7, "awareness", "Awareness", "見切り", "Nhìn Thấu", "0x00000080", "CombatPassive", "Always active",
+     "Negates incoming critical hits and suppresses opponent combat proc skills.",
+     "敵の必殺攻撃および戦闘発動スキルを無効化する。",
+     "Vô hiệu hóa đòn chí mạng và khóa kỹ năng kích hoạt của đối thủ."),
+    (8, "life_or_death", "Life or Death", "死生の技", "Tử Sinh", "0x00000100", "CombatPassive", "+floor(100*(MaxHP-HP)/MaxHP)% Crit",
+     "Increases Critical rate proportionally to missing HP.",
+     "減少しているHPの割合に応じて必殺率が上昇する。",
+     "Tăng tỷ lệ chí mạng tỷ lệ thuận với lượng HP đã mất."),
+    (9, "continue", "Continue", "連続", "Liên Tiếp", "0x00000200", "CombatProc", "max(0, AS)%",
+     "Performs 2 strikes in a single attack.",
+     "1回の攻撃で2回連続攻撃を行う。",
+     "Tấn công 2 lần liên tiếp trong một lượt đánh."),
+    (10, "rising_dragon", "Rising Dragon", "昇竜", "Thăng Long", "0x00000400", "CombatProc", "max(0, Atk.Skl - Def.Skl) + 3%",
+     "Own-phase melee physical attack triples attack power.",
+     "自軍フェイズの近接物理攻撃時、攻撃力が3倍になる。",
+     "Đòn cận chiến vật lý ở lượt mình tăng gấp 3 lần sức tấn công."),
+    (11, "steal", "Steal", "盗む", "Ăn Trộm", "0x00000800", "MapAction", "Command",
+     "Steals unequipped items from adjacent targets.",
+     "隣接する敵から装備していないアイテムを盗む。",
+     "Đánh cắp vật phẩm chưa trang bị từ mục tiêu liền kề."),
+    (12, "warp", "Warp", "ワープ", "Dịch Chuyển", "0x00001000", "MapAction", "Command",
+     "Teleports across the map.",
+     "マップ上の別の場所へ瞬間移動する。",
+     "Dịch chuyển tức thời tới ô khác trên bản đồ."),
+    (13, "dance", "Dance", "おどる", "Múa", "0x00002000", "MapAction", "Command",
+     "Refreshes an adjacent ally's turn.",
+     "隣接する味方1人を再行動させる。",
+     "Giúp một đồng minh liền kề hành động thêm lần nữa."),
+    (14, "sing", "Sing", "うたう", "Hát", "0x00004000", "MapAction", "Command",
+     "Refreshes adjacent allies via song.",
+     "歌によって隣接する味方を再行動させる。",
+     "Khôi phục lượt hành động cho đồng minh liền kề bằng tiếng hát."),
+    (15, "summon", "Summon", "しょうかん", "Triệu Hồi", "0x00008000", "MapAction", "Staff",
+     "Enables use of Summon staves.",
+     "召喚の杖を使用できるようになる。",
+     "Cho phép sử dụng các trượng triệu hồi."),
+    (16, "transform", "Transform", "へんしん", "Biến Hình", "0x00010000", "MapAction", "Command",
+     "Transforms into an allied unit for battle.",
+     "味方ユニットの姿と能力に変身する。",
+     "Biến hình thành một đơn vị đồng minh trong trận chiến."),
+    (17, "re_move", "Re-move", "再移動", "Tái Di Chuyển", "0x00020000", "MapAction", "Passive",
+     "Spend remaining movement after acting.",
+     "行動後に残った移動力を使って再び移動できる。",
+     "Di chuyển tiếp bằng số bước còn dư sau khi hành động."),
+    (18, "mug", "Mug", "すりとる", "Cướp Bóc", "0x00040000", "Aura", "Kill + 3-tile Aura",
+     "Steals items on kill; lowers Hit and Avoid of allies within 3 tiles by 50.",
+     "敵を倒すとアイテムを奪う。周囲3マスの味方の命中・回避-50。",
+     "Cướp đồ khi hạ địch; giảm 50 Chính xác & Né tránh của đồng minh trong phạm vi 3 ô."),
+    (19, "picklock", "Picklock", "かぎあけ", "Mở Khóa", "0x00080000", "MapAction", "Command",
+     "Unlocks doors and chests without keys.",
+     "カギを使わずに扉や宝箱を開ける。",
+     "Mở cửa và rương báu mà không cần chìa khóa."),
+    (20, "charge", "Charge", "とつげき", "Đột Kích", "0x00100000", "CombatPassive", "Condition",
+     "Extends melee combat into multiple rounds.",
+     "近接戦闘を複数ラウンドに延長する。",
+     "Kéo dài giao tranh cận chiến thêm nhiều hiệp."),
+    (21, "spy", "Spy", "ひそむ", "Ẩn Thân", "0x00200000", "MapAction", "Command",
+     "Enters stealth until attacking or revealed.",
+     "攻撃するか発見されるまで潜伏状態になる。",
+     "Ẩn thân trên bản đồ cho đến khi tấn công hoặc bị phát hiện."),
+    (22, "elite", "Elite", "エリート", "Tinh Anh", "0x00400000", "Growth", "x2 EXP",
+     "Doubles (x2) all EXP gained.",
+     "獲得する経験値が2倍になる。",
+     "Nhân đôi (x2) toàn bộ EXP nhận được."),
+    (23, "charisma", "Charisma", "カリスマ", "Uy Quyền", "0x00800000", "Aura", "3-tile Aura",
+     "Grants +5 Hit/Avoid/Crit/CritEva to allies within 3 tiles.",
+     "周囲3マスの味方の命中・回避・必殺・必殺回避+5%。",
+     "Tăng +5% Chính xác/Né tránh/Chí mạng/Kháng chí mạng cho đồng minh trong 3 ô."),
+    (32, "forest_fighter", "Forest Fighter", "森の戦士", "Chiến Binh Rừng", "0x00000001_00000000", "BiomeMastery", "Terrain",
+     "+10 Hit/Avoid in Forest and Dense Forest.",
+     "森・深い森地形で命中・回避+10%。",
+     "+10% Chính xác/Né tránh ở địa hình Rừng và Rừng rậm."),
+    (33, "plain_fighter", "Plain Fighter", "草原の戦士", "Chiến Binh Thảo Nguyên", "0x00000002_00000000", "BiomeMastery", "Terrain",
+     "+10 Hit/Avoid in Plains.",
+     "平地・草原地形で命中・回避+10%。",
+     "+10% Chính xác/Né tránh ở địa hình Đồng bằng."),
+    (34, "mountain_fighter", "Mountain Fighter", "山の戦士", "Chiến Binh Núi", "0x00000004_00000000", "BiomeMastery", "Terrain",
+     "+10 Hit/Avoid in Mountain and Hills.",
+     "山・荒地地形で命中・回避+10%。",
+     "+10% Chính xác/Né tránh ở địa hình Núi và Đồi."),
+    (35, "sea_fighter", "Sea Fighter", "海の戦士", "Chiến Binh Biển", "0x00000008_00000000", "BiomeMastery", "Terrain",
+     "+10 Hit/Avoid in Sea, River, and Shallows.",
+     "海・川・浅瀬地形で命中・回避+10%。",
+     "+10% Chính xác/Né tránh ở địa hình Biển, Sông và Bãi cạn."),
+    (36, "frontier_fighter", "Frontier Fighter", "辺境の戦士", "Chiến Binh Biên Cương", "0x00000010_00000000", "BiomeMastery", "Terrain",
+     "+10 Hit/Avoid in Frontier/Sand/Swamp and Swamp hazard immunity.",
+     "砂漠・沼地形で命中・回避+10%、毒沼ダメージ無効。",
+     "+10% Chính xác/Né tránh ở Sa mạc/Đầm lầy và miễn nhiễm sát thương đầm lầy."),
+    (38, "city_fighter", "City Fighter", "街の戦士", "Chiến Binh Thành Thị", "0x00000040_00000000", "BiomeMastery", "Terrain",
+     "+10 Hit/Avoid in Castle, City, Indoor, and Fort.",
+     "城・街・屋内・砦地形で命中・回避+10%。",
+     "+10% Chính xác/Né tránh trong Thành, Phố, Nhà và Pháo đài."),
+    (41, "anti_evil", "Anti-Evil", "破邪", "Phá Tà", "0x00000200_00000000", "CombatPassive", "vs Monsters",
+     "+20 Hit/Avoid/Crit against Monsters.",
+     "魔物系ユニットに対して命中・回避・必殺+20%。",
+     "+20% Chính xác/Né tránh/Chí mạng khi đối đầu Quái vật."),
+    (42, "arena_fighter", "Arena Fighter", "闘技の戦士", "Đấu Sĩ Võ Đài", "0x00000400_00000000", "BiomeMastery", "Arena",
+     "+20 Hit/Avoid in the Arena.",
+     "闘技場で命中・回避+20%。",
+     "+20% Chính xác/Né tránh khi chiến đấu trong Đấu trường."),
+]
+
+
+# ---------------------------------------------------------------------------
+# Regions & Factions (Grounded in Lieberia World Map & ROM TEAMDT.DAT)
+# ---------------------------------------------------------------------------
+REGIONS_DATA = [
+    {
+        "id": "wellt",
+        "overlay": "world/regions/GM00.webp",
+        "x": 22, "y": 58,
+        "chapters": "Maps 1–8",
+        "name": {"en": "Kingdom of Wellt", "ja": "ウェルト王国", "vi": "Vương quốc Welt"},
+        "factionId": "wellt",
+        "summary": {
+            "en": "Southwestern island kingdom where Runan and his Razelian exiles seek refuge after the fall of Granada. Ruled by Queen Liza while King Lofal went missing in the Balt campaign.",
+            "ja": "グラナダ陥落後、リュナン一行が逃れた南西の島国。ロファール王はバルト戦役で行方不明となり、リーザ王妃が治める。",
+            "vi": "Vương quốc hải đảo phía Tây Nam nơi Runan cùng tàn quân Razelia nương náu sau khi Granada thất thủ. Do Vương hậu Liza trị vì khi Vua Lofal mất tích ở chiến dịch Balt."
+        }
+    },
+    {
+        "id": "granada",
+        "overlay": "world/regions/GM01.webp",
+        "x": 14, "y": 76,
+        "chapters": "Prologue, Map 8–9",
+        "name": {"en": "Port Granada & Torus", "ja": "港町グラナダ・トーラス", "vi": "Cảng Granada & Torus"},
+        "factionId": "runan",
+        "summary": {
+            "en": "Southern maritime stronghold where Runan held off the Zoa Empire for a year before retreating by sea to Wellt and later launching the mainland liberation.",
+            "ja": "リュナンがゾーア帝国を1年間防ぎ切った南方の港湾拠点。のちにウェルトへ渡り、大陸解放の足掛かりとなる。",
+            "vi": "Pháo đài cảng phương Nam nơi Runan cầm chân Đế quốc Zoa suốt một năm trước khi rút sang Welt và mở đường trở lại đại lục."
+        }
+    },
+    {
+        "id": "salia",
+        "overlay": "world/regions/GM10.webp",
+        "x": 45, "y": 62,
+        "chapters": "Maps 10–14, 24–25",
+        "name": {"en": "Principality of Salia", "ja": "サリア公国", "vi": "Công quốc Salia"},
+        "factionId": "salia",
+        "summary": {
+            "en": "Western frontier realm bordering Wellt and the Mermel/Taurus regions. Torn between imperial collaborators and resistance knights loyal to the old alliance.",
+            "ja": "ウェルトと大陸西岸を結ぶサリア公国。帝国派と解放派の対立が激化し、最初の分岐後すぐの主戦場となる。",
+            "vi": "Công quốc biên viễn phía Tây nối liền Welt với đại lục, chia rẽ giữa phe thân Đế quốc và lực lượng kháng chiến."
+        }
+    },
+    {
+        "id": "isla",
+        "overlay": "world/regions/GM11.webp",
+        "x": 36, "y": 78,
+        "chapters": "Maps 11–16, Morse Tower",
+        "name": {"en": "Isla & Brahd Frontier", "ja": "イスラ島・ブラード", "vi": "Đảo Isla & Vùng Brahd"},
+        "factionId": "holmes",
+        "summary": {
+            "en": "Pirate-contested archipelago, desert oasis of Brahd, and site of the ancient Morse Tower & Revival Shrine navigated by Holmes's fleet.",
+            "ja": "ホームズ隊が航行する海域と砂漠のオアシス・ブラード、そして魔物の巣窟モースの塔と蘇生の神殿を擁する地域。",
+            "vi": "Quần đảo hải tặc, ốc đảo sa mạc Brahd cùng Tháp Morse cổ đại và Thần điện Hồi sinh thuộc tuyến đường biển của Holmes."
+        }
+    },
+    {
+        "id": "marl",
+        "overlay": "world/regions/GM12.webp",
+        "x": 52, "y": 46,
+        "chapters": "Maps 17–23",
+        "name": {"en": "Marl & Selba Plains", "ja": "マール・セルバ平原", "vi": "Vùng Marl & Thảo nguyên Selba"},
+        "factionId": "marl",
+        "summary": {
+            "en": "Central plains and Black Forest corridor leading toward Reeve. Home to fiercely independent mercenaries, dragon knights, and the Temple of Mars.",
+            "ja": "リーヴェへと続く中央のセルバ平原と黒の森地帯。竜騎士団や傭兵団、そしてマルスの神殿が位置する。",
+            "vi": "Vùng đồng bằng trung tâm Selba và Hắc Lâm dẫn về Reeve, nơi trú ngụ của kỵ sĩ rồng, lính đánh thuê và Thần điện Mars."
+        }
+    },
+    {
+        "id": "reeve",
+        "overlay": "world/regions/GM20.webp",
+        "x": 62, "y": 32,
+        "chapters": "Maps 20–26",
+        "name": {"en": "Kingdom of Reeve", "ja": "リーヴェ王国", "vi": "Vương quốc Reeve"},
+        "factionId": "reeve",
+        "summary": {
+            "en": "Homeland of Prince Runan's father Gramud and the royal house of Reeve, occupied by Zoa forces and liberated across the mid-to-late campaign.",
+            "ja": "リュナンの故国でありグラムド王家の都。ゾーア帝国の占領を経て、物語後半の奪還戦の舞台となる。",
+            "vi": "Cố quốc của Vương tử Runan và hoàng tộc Reeve, bị quân Zoa chiếm đóng trước khi được giải phóng ở nửa sau chiến dịch."
+        }
+    },
+    {
+        "id": "canaan",
+        "overlay": "world/regions/GM21.webp",
+        "x": 76, "y": 42,
+        "chapters": "Maps 26–33",
+        "name": {"en": "Kingdom of Canaan", "ja": "カナン王国", "vi": "Vương quốc Canaan"},
+        "factionId": "canaan",
+        "summary": {
+            "en": "Mighty eastern martial kingdom led by King Bahanuk and his famed Black Knights, allied with the Zoa Empire through tragic oaths and family ties.",
+            "ja": "バハヌーク王と黒騎士団を擁する東方の軍事大国カナン。帝国との盟約と王族の宿命が交錯する。",
+            "vi": "Cường quốc võ đạo phương Đông dưới trướng Vua Bahanuk và đội Hắc Kỵ Sĩ, bị ràng buộc vào liên minh với Đế quốc Zoa."
+        }
+    },
+    {
+        "id": "leda",
+        "overlay": "world/regions/GM22.webp",
+        "x": 58, "y": 68,
+        "chapters": "Maps 27–34",
+        "name": {"en": "Kingdom of Leda", "ja": "レダ王国", "vi": "Vương quốc Leda"},
+        "factionId": "leda",
+        "summary": {
+            "en": "Mystical southern realm of the Water Dragon and the four Maidens of Yutona, besieged by dark sorcery from the Gerxel cult.",
+            "ja": "水の竜とユトナの巫女ゆかりの神秘の国レダ。邪神ガーゼル教団の暗躍により危機に晒される。",
+            "vi": "Vương quốc huyền bí phương Nam gắn liền với Thủy Long và các Thánh nữ Yutona, bị giáo phái Gerxel đe dọa."
+        }
+    },
+    {
+        "id": "zoa",
+        "overlay": "world/regions/GM30.webp",
+        "x": 85, "y": 24,
+        "chapters": "Maps 34–40",
+        "name": {"en": "Zoa Empire & Temple of Gerxel", "ja": "ゾーア帝国・ガーゼル神殿", "vi": "Đế quốc Zoa & Thần điện Gerxel"},
+        "factionId": "zoa",
+        "summary": {
+            "en": "Northeastern imperial heartland and volcanic citadel where Emperor Guenchaos and the dark god Gerxel's seal culminate in the final merged campaign.",
+            "ja": "グエンカオス率いるゾーア帝国の本拠地と邪神ガーゼルの神殿。合流したリュナン・ホームズ両軍の最終決戦地。",
+            "vi": "Trung tâm Đế quốc Zoa và thánh địa của Tà thần Gerxel ở vùng Đông Bắc — nơi diễn ra trận quyết chiến cuối cùng của cả hai đạo quân."
+        }
+    }
+]
+
+FACTIONS_DATA = [
+    {
+        "id": "runan",
+        "color": "#c0392b",
+        "leader": "Runan",
+        "name": {"en": "Runan's Liberation Army", "ja": "リュナン解放軍", "vi": "Quân Giải phóng Runan"},
+        "summary": {
+            "en": "Led by Prince Runan of Razelia/Reeve and strategist Eugen. Forms the primary liberation vanguard across Wellt, Salia, Reeve, and Canaan.",
+            "ja": "リュナンと軍師オイゲンが率いる解放軍本隊。ウェルトから大陸各地を転戦し、帝国支配からの解放を目指す。",
+            "vi": "Do Vương tử Runan và quân sư Eugen dẫn dắt, là lực lượng chủ lực tiến quân giải phóng từ Welt qua Salia, Reeve đến Canaan."
+        }
+    },
+    {
+        "id": "holmes",
+        "color": "#2b6cb0",
+        "leader": "Holmes",
+        "name": {"en": "Holmes's Sea Brigade", "ja": "ホームズ隊", "vi": "Hải đoàn Holmes"},
+        "summary": {
+            "en": "Led by Prince Holmes of Granada with Katri, Shigen, and veteran mercenaries. Handles naval operations, Brahd, Isla, Leda, and Morse Tower.",
+            "ja": "グラナダ公ホームズとシゲン、カトリらが率いる海賊・傭兵混成軍。海域、ブラード、レダ、モースの塔を攻略する。",
+            "vi": "Do Công tử Holmes cùng Katri, Shigen và các lính đánh thuê chỉ huy, phụ trách mặt trận biển, Brahd, Leda và Tháp Morse."
+        }
+    },
+    {
+        "id": "wellt",
+        "color": "#2f855a",
+        "leader": "Sasha / Liza",
+        "name": {"en": "Royal House of Wellt", "ja": "ウェルト王家", "vi": "Hoàng gia Welt"},
+        "summary": {
+            "en": "Allied island monarchy granting Runan shelter and Princess Sasha's knights (Kate, Raffin, Lee, Estelle) to repel bandit and imperial threats.",
+            "ja": "サーシャ王女やリーザ王妃を擁する同盟国。ラフィンやケイトら騎士団を派遣しリュナン軍を支援する。",
+            "vi": "Vương triều đồng minh che chở Runan và phái Công chúa Sasha cùng các kỵ sĩ (Kate, Raffin, Lee, Estelle) tham chiến."
+        }
+    },
+    {
+        "id": "canaan",
+        "color": "#744210",
+        "leader": "Bahanuk / Julius / Barbarossa",
+        "name": {"en": "Kingdom of Canaan & Black Knights", "ja": "カナン王国・黒騎士団", "vi": "Vương quốc Canaan & Hắc Kỵ Sĩ"},
+        "summary": {
+            "en": "Proud warrior nation divided by loyalty to King Bahanuk, Prince Julius, General Barbarossa, and noble knights like Neyfa, Sennet, and Mintz.",
+            "ja": "バハヌーク王、ユリウス、バルバロッサ将軍を擁する武門の国。セネトやミンツなど高潔な騎士たちを輩出した。",
+            "vi": "Vương quốc chiến binh kiêu hãnh, nơi các tướng lĩnh như Julius, Barbarossa và những kỵ sĩ như Mintz, Sennet bị giằng xé giữa trung thành và chính nghĩa."
+        }
+    },
+    {
+        "id": "zoa",
+        "color": "#6b21a8",
+        "leader": "Guenchaos / Gerxel",
+        "name": {"en": "Zoa Empire & Cult of Gerxel", "ja": "ゾーア帝国・ガーゼル教団", "vi": "Đế quốc Zoa & Giáo phái Gerxel"},
+        "summary": {
+            "en": "Primary antagonistic empire and dark priesthood orchestrating the continental war to awaken the dark god Gerxel using the four Maidens.",
+            "ja": "四人の巫女を奪い邪神ガーゼル復活を企むゾーア帝国と暗黒教団。グエンカオスやカルラが暗躍する。",
+            "vi": "Thế lực phản diện chính âm mưu lợi dụng bốn Thánh nữ để hồi sinh Tà thần Gerxel thông qua cuộc chiến chinh phạt toàn lục địa."
+        }
+    }
+]
+
+
+# ---------------------------------------------------------------------------
+# WebP Optimization Helpers
+# ---------------------------------------------------------------------------
+def decode_tim_rgba(raw: bytes, transparent_idx0: bool = True) -> Image.Image | None:
+    """Decode an 8-bpp (or 4-bpp) PS1 TIM texture to RGBA, making CLUT index 0 transparent when requested."""
+    if len(raw) < 20 or struct.unpack_from("<I", raw, 0)[0] != 0x10:
+        return None
+    flags = struct.unpack_from("<I", raw, 4)[0]
+    bpp_mode = flags & 7
+    has_clut = bool(flags & 8)
+    offset = 8
+    palette: list[tuple[int, int, int, int]] = []
+    if has_clut:
+        clut_bnum = struct.unpack_from("<I", raw, offset)[0]
+        cw, ch = struct.unpack_from("<HH", raw, offset + 8)
+        n_colors = cw * ch
+        pal_raw = struct.unpack_from(f"<{n_colors}H", raw, offset + 12)
+        for idx, c in enumerate(pal_raw):
+            r = (c & 0x1F) * 255 // 31
+            g = ((c >> 5) & 0x1F) * 255 // 31
+            b = ((c >> 10) & 0x1F) * 255 // 31
+            a = 0 if (transparent_idx0 and idx == 0) else 255
+            palette.append((r, g, b, a))
+        offset += clut_bnum
+    if offset + 12 > len(raw):
+        return None
+    img_w_words, img_h = struct.unpack_from("<HH", raw, offset + 8)
+    pix_data = raw[offset + 12 :]
+    if bpp_mode == 1:  # 8-bpp
+        width = img_w_words * 2
+        im = Image.new("RGBA", (width, img_h))
+        out = bytearray(width * img_h * 4)
+        total = min(len(pix_data), width * img_h)
+        pal_len = len(palette)
+        for p_idx in range(total):
+            c_idx = pix_data[p_idx]
+            r, g, b, a = palette[c_idx] if c_idx < pal_len else (0, 0, 0, 0)
+            o = p_idx * 4
+            out[o] = r
+            out[o + 1] = g
+            out[o + 2] = b
+            out[o + 3] = a
+        im.frombytes(bytes(out))
+        return im
+    if bpp_mode == 0:  # 4-bpp
+        width = img_w_words * 4
+        im = Image.new("RGBA", (width, img_h))
+        out = bytearray(width * img_h * 4)
+        pal_len = len(palette)
+        p_out = 0
+        limit = width * img_h
+        for byte in pix_data:
+            for nibble in (byte & 0x0F, (byte >> 4) & 0x0F):
+                if p_out >= limit:
+                    break
+                r, g, b, a = palette[nibble] if nibble < pal_len else (0, 0, 0, 0)
+                o = p_out * 4
+                out[o] = r
+                out[o + 1] = g
+                out[o + 2] = b
+                out[o + 3] = a
+                p_out += 1
+            if p_out >= limit:
+                break
+        im.frombytes(bytes(out))
+        return im
+    return None
+
+
+def convert_image_to_webp(src: pathlib.Path, dst: pathlib.Path, lossless: bool = True, quality: int = 90):
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if dst.exists() and dst.stat().st_mtime >= src.stat().st_mtime:
+        return
+    with Image.open(src) as im:
+        if lossless:
+            im.save(dst, "WEBP", lossless=True, method=4)
+        else:
+            im.convert("RGBA").save(dst, "WEBP", quality=quality, method=4)
+
+
+def run_image_batch(tasks: list[tuple[pathlib.Path, pathlib.Path, bool, int]]):
+    with ThreadPoolExecutor(max_workers=max(4, os.cpu_count() or 4)) as ex:
+        list(ex.map(lambda t: convert_image_to_webp(*t), tasks))
+
+
+# Explicit ROM-grounded UDATA -> BMxx map or special mode mapping
+UDATA_SPECIAL_LABELS: dict[str, dict[str, str]] = {
+    "UDATA00.DAT": {"en": "Prologue (BM00) — Opening Narrative", "ja": "序章 (BM00) — オープニング", "vi": "Mở đầu (BM00) — Dẫn truyện"},
+    "UDATAD01.DAT": {"en": "Playable Party Master Roster", "ja": "自軍ユニット初期データ", "vi": "Danh sách Nhân vật Chính (Party)"},
+    "UDATAE00.DAT": {"en": "Holmes Squad & Event Party Pool", "ja": "ホームズ隊・イベント待機枠", "vi": "Đội Holmes & Nhân vật Sự kiện"},
+    "UDATAG01.DAT": {"en": "Guild & Guest Roster", "ja": "ギルド・ゲスト枠", "vi": "Hội & Khách mời Sự kiện"},
+}
+
+UDATA_TO_BM_MAP: dict[str, str] = {
+    "UDATA00.DAT": "BM00", "UDATA01.DAT": "BM01", "UDATA02.DAT": "BM02", "UDATA03.DAT": "BM03",
+    "UDATA04.DAT": "BM04", "UDATA05.DAT": "BM05", "UDATA06.DAT": "BM06", "UDATA07.DAT": "BM07",
+    "UDATA08.DAT": "BM08", "UDATA09.DAT": "BM90", "UDATA10.DAT": "BM10", "UDATA11.DAT": "BM11",
+    "UDATA12.DAT": "BM12", "UDATA13.DAT": "BM13", "UDATA14.DAT": "BM28", "UDATA15.DAT": "BM106",
+    "UDATA16.DAT": "BM105", "UDATA17.DAT": "BM92", "UDATA20.DAT": "BM61",
+    "UDATA36.DAT": "BM69", "UDATA37.DAT": "BM65", "UDATA38.DAT": "BM55", "UDATA39.DAT": "BM55",
+    "UDATA40.DAT": "BM104", "UDATA42.DAT": "BM28", "UDATA43.DAT": "BM28", "UDATA44.DAT": "BM17",
+    "UDATA45.DAT": "BM18", "UDATA48.DAT": "BM29", "UDATA49.DAT": "BM19", "UDATA50.DAT": "BM27",
+    "UDATA53.DAT": "BM106", "UDATA54.DAT": "BM102", "UDATA59.DAT": "BM108",
+    "UDATA63.DAT": "BM16", "UDATA64.DAT": "BM107", "UDATA67.DAT": "BM25",
+    "UDATA69.DAT": "BM31", "UDATA70.DAT": "BM32", "UDATA71.DAT": "BM78", "UDATA72.DAT": "BM30",
+    "UDATAE01.DAT": "BM01", "UDATAE04.DAT": "BM105", "UDATAE07.DAT": "BM07",
+    "UDATAE12.DAT": "BM11", "UDATAE15.DAT": "BM13", "UDATAE27.DAT": "BM90",
+    "UDATAE35.DAT": "BM04", "UDATAE37.DAT": "BM06", "UDATAE39.DAT": "BM11",
+    "UDATAE40.DAT": "BM12", "UDATAE70.DAT": "BM29", "UDATAE84.DAT": "BM102",
+    "UDATAE94.DAT": "BM32", "UDATAE97.DAT": "BM65", "UDATAS03.DAT": "BM93",
+    "UDATAS04.DAT": "BM102", "UDATAS06.DAT": "BM27",
+}
+
+DIALOGUE_EXPLICIT_TITLES: dict[str, dict[str, str]] = {
+    "DMESPL": {"en": "Character Death Quotes (Runan / General)", "ja": "キャラクター死亡台詞（一般・リュナン軍）", "vi": "Lời trăn trối khi tử trận (Chung / Quân Runan)"},
+    "DMESPLH": {"en": "Character Death Quotes (Holmes Route)", "ja": "キャラクター死亡台詞（ホームズ軍）", "vi": "Lời trăn trối khi tử trận (Tuyến Holmes)"},
+    "DMESPLJ": {"en": "Character Death Quotes (Ally / Special)", "ja": "キャラクター死亡台詞（特殊）", "vi": "Lời trăn trối khi tử trận (Đặc biệt)"},
+    "KANJI": {"en": "System Font & Kanji Glyph Table", "ja": "システムフォント・漢字テーブル", "vi": "Bảng Ký tự & Kanji Hệ thống"},
+    "MBSHOP00": {"en": "Shop, Armory & Arena Dialogues", "ja": "ショップ・武器屋・闘技場メッセージ", "vi": "Hội thoại Cửa hàng, Kho vũ khí & Đấu trường"},
+    "MB0": {"en": "Prologue — Opening & Escape from Granada", "ja": "序章 — オープニング・グラナダ脱出", "vi": "Mở đầu — Dẫn truyện & Rời khỏi Granada"},
+    "MB108": {"en": "Arena & Basic Combat Training", "ja": "訓練場 — 基本戦闘指南", "vi": "Thao trường — Huấn luyện Cơ bản"},
+    "MB117": {"en": "Tavern Coin-Toss Gamble", "ja": "酒場 — コイントス賭博", "vi": "Quán rượu — Đánh cược Tung xu"},
+    "MB118": {"en": "Plains Mastery Dojo (7000G)", "ja": "平原の道場（7000G）", "vi": "Võ đường Thảo nguyên (7000G)"},
+    "MB119": {"en": "Marine Mastery Dojo (7000G)", "ja": "水兵の道場（7000G）", "vi": "Võ đường Hải chiến (7000G)"},
+    "MB120": {"en": "Gladiator Mastery Dojo (7000G)", "ja": "剣闘士の道場（7000G）", "vi": "Võ đường Đấu sĩ (7000G)"},
+    "MB124": {"en": "Tower of Morse — Approach & Guardians", "ja": "モースの塔 — 入口・ガーディアン", "vi": "Tháp Morse — Tiếp cận & Hộ vệ"},
+    "MB125": {"en": "Tower of Morse — Upper Floors", "ja": "モースの塔 — 上層階イベント", "vi": "Tháp Morse — Các tầng trên"},
+    "MB126": {"en": "Tower of Morse — Floor Cleared", "ja": "モースの塔 — 階層制覇", "vi": "Tháp Morse — Vượt tầng"},
+    "MB129": {"en": "Master Martial Dojo", "ja": "秘伝の道場", "vi": "Võ đường Bí truyền"},
+    "GMARL1": {"en": "Arena & List Menu Prompts", "ja": "闘技場・リストメニュー文字列", "vi": "Chuỗi Menu Đấu trường & Danh sách"},
+    "GMBGM": {"en": "Sound Room & BGM Track Titles", "ja": "サウンドルーム・BGM曲名", "vi": "Phòng Âm nhạc & Tên bản BGM"},
+    "GMCHAP01": {"en": "World Map Chapter Banners", "ja": "ワールドマップ章タイトル", "vi": "Tiêu đề Chương trên Bản đồ Thế giới"},
+    "GMCONF": {"en": "System Options & Config Menu", "ja": "コンフィグ・設定メニュー", "vi": "Menu Tùy chỉnh & Cài đặt"},
+    "GMGUIDE": {"en": "Party Split & Deployment Guide Prompts", "ja": "部隊編成・分岐ガイドメッセージ", "vi": "Hướng dẫn Chia đội & Triển khai"},
+    "GMOP1": {"en": "Opening Crawl — Part 1 (Ancient Lieberia)", "ja": "オープニング字幕 1（リベリア古史）", "vi": "Lời dẫn Mở đầu 1 (Cổ sử Lieberia)"},
+    "GMOP2": {"en": "Opening Crawl — Part 2 (Kingdoms at War)", "ja": "オープニング字幕 2（戦乱の幕開け）", "vi": "Lời dẫn Mở đầu 2 (Chiến loạn bùng nổ)"},
+    "GMOP4": {"en": "Opening Crawl — Part 3 (The Young Heroes)", "ja": "オープニング字幕 3（若き英雄たち）", "vi": "Lời dẫn Mở đầu 3 (Những anh hùng trẻ)"},
+    "GMPVP": {"en": "2P VS Mode & Memory Battle Menu", "ja": "対戦モード（VS）メニュー", "vi": "Menu Chế độ Đấu tay đôi (2P VS)"},
+    "GMSAVE": {"en": "Memory Card Save / Load Prompts", "ja": "メモリーカード セーブ・ロード画面", "vi": "Thông báo Lưu / Tải Thẻ nhớ"},
+    "GMSAVEC": {"en": "Memory Card Format & Copy Prompts", "ja": "メモリーカード 整理・確認画面", "vi": "Thông báo Định dạng / Sao chép Thẻ nhớ"},
+}
+
+
+# ---------------------------------------------------------------------------
+# Main Pipeline
+# ---------------------------------------------------------------------------
+def main():
+    ap = argparse.ArgumentParser(description="Extract tri-lingual TRS wiki data & WebP assets.")
+    ap.add_argument("--extracted", default="extracted/base", help="Path to unpacked JP extracted/base dir")
+    ap.add_argument("--jp-rom", required=True, help="Path to Japanese SLPS_031.77 .zip or .bin")
+    ap.add_argument("--en-rom", required=True, help="Path to English Patched v1.04 .zip or .bin")
+    ap.add_argument("--vn-dir", required=True, help="Path to unpacked Emblem Saga VN directory")
+    ap.add_argument("--unused-dir", default="unused-report", help="Path to generated unused-report dir")
+    ap.add_argument("--walkthrough-html", default="walkthrough/index.html", help="Path to verified walkthrough HTML")
+    ap.add_argument("--out-data", default="static/data", help="Output JSON directory")
+    ap.add_argument("--out-assets", default="static/assets", help="Output WebP assets directory")
+    ap.add_argument("--skip-assets", action="store_true", help="Skip image conversion pass")
+    args = ap.parse_args()
+
+    extracted = pathlib.Path(args.extracted)
+    vn_root = pathlib.Path(args.vn_dir)
+    if (vn_root / "Emblem Saga").exists():
+        vn_root = vn_root / "Emblem Saga"
+    unused_dir = pathlib.Path(args.unused_dir)
+    out_data = pathlib.Path(args.out_data)
+    out_assets = pathlib.Path(args.out_assets)
+    out_data.mkdir(parents=True, exist_ok=True)
+    out_assets.mkdir(parents=True, exist_ok=True)
+
+    print("[1/7] Loading JP extracted tables...")
+    slps_jp = json.loads((extracted / "data/slps_tables.json").read_text("utf-8"))
+    bbin_jp = json.loads((extracted / "data/bbin_tables.json").read_text("utf-8"))
+    teams_jp = json.loads((extracted / "data/teams.json").read_text("utf-8"))
+    desc_jp = json.loads((extracted / "data/item_descriptions_decoded.json").read_text("utf-8"))
+    names_ja = json.loads((extracted / "locales/ja/slps_names.json").read_text("utf-8"))
+    items_ja_loc = json.loads((extracted / "locales/ja/items.json").read_text("utf-8"))
+
+    print("[2/7] Reading JP, EN, and VN SLPS_031.77 binaries & /EM1/BF*.TIM...")
+    em1_bf_raw: dict[int, bytes] = {}
+    with PsxIsoReader.open(pathlib.Path(args.jp_rom)) as jp_iso:
+        slps_jp_bin = jp_iso.read_file("SLPS_031.77")
+        assert slps_jp_bin is not None, "Failed to read JP SLPS_031.77"
+        for fn in sorted(jp_iso.list_dir("EM1")):
+            m_bf = re.match(r"^BF(\d+)\.TIM$", fn, re.I)
+            if m_bf:
+                raw_tim = jp_iso.read_file(f"EM1/{fn}")
+                if raw_tim:
+                    em1_bf_raw[int(m_bf.group(1))] = raw_tim
+
+    bf_ids: set[int] = set(em1_bf_raw.keys())
+    if not args.skip_assets and em1_bf_raw:
+        bf_dst_dir = out_assets / "sprites/portraits_bf"
+        bf_dst_dir.mkdir(parents=True, exist_ok=True)
+
+        def _write_bf_webp(item_t: tuple[int, bytes]):
+            num, raw_tim = item_t
+            transparent_idx0 = not (501 <= num <= 652)
+            im = decode_tim_rgba(raw_tim, transparent_idx0=transparent_idx0)
+            if im is not None:
+                im.save(bf_dst_dir / f"BF{num:03d}.webp", "WEBP", lossless=True, method=4)
+
+        with ThreadPoolExecutor(max_workers=max(4, os.cpu_count() or 4)) as ex:
+            list(ex.map(_write_bf_webp, sorted(em1_bf_raw.items())))
+        print(f"    Decoded {len(em1_bf_raw)} /EM1/BF*.TIM portraits directly from JP ROM.")
+
+    with PsxIsoReader.open(pathlib.Path(args.en_rom)) as en_iso:
+        slps_en_bin = en_iso.read_file("SLPS_031.77")
+        assert slps_en_bin is not None, "Failed to read EN SLPS_031.77"
+        itemexp_en_raw = en_iso.read_file("M/ITEMEXP.AR") or b""
+        en_mb1_dir = en_iso.list_dir("MB1")
+        en_mg1_dir = en_iso.list_dir("MG1")
+        en_mes_files: dict[str, bytes] = {}
+        for fn in en_mb1_dir:
+            if fn.endswith(".MES"):
+                data = en_iso.read_file(f"MB1/{fn}")
+                if data:
+                    en_mes_files[fn] = data
+        for fn in en_mg1_dir:
+            if fn.endswith(".MES"):
+                data = en_iso.read_file(f"MG1/{fn}")
+                if data:
+                    en_mes_files[fn] = data
+
+    vn_bin_path = vn_root / "Rom/Emblem Saga Vietnamese.bin"
+    namevn_tbl = load_tbl(vn_root / "Source code/EXE/namevn.tbl")
+    with PsxIsoReader.open(vn_bin_path) as vn_iso:
+        slps_vn_bin = vn_iso.read_file("SLPS_031.77")
+        assert slps_vn_bin is not None, "Failed to read VN SLPS_031.77"
+
+    # Extract EN & VN SLPS strings at verified offsets
+    text_start_va = slps_jp["textStartVa"]
+    exe_hdr = 0x800
+
+    def read_ptr_str_en(bin_data: bytes, ptr_va: int) -> str:
+        fo = ptr_va - text_start_va + exe_hdr
+        if 0 <= fo < len(bin_data):
+            return decode_ascii_z(bin_data[fo : fo + 128])
+        return ""
+
+    def read_ptr_str_vn(bin_data: bytes, ptr_va: int) -> str:
+        fo = ptr_va - text_start_va + exe_hdr
+        if 0 <= fo < len(bin_data):
+            return decode_with_tbl(bin_data[fo : fo + 128], namevn_tbl)
+        return ""
+
+    # Char names (268 entries, 1-based charId -> 0xAA060 + cid * 16)
+    char_names_en: dict[int, str] = {}
+    char_names_vn: dict[int, str] = {}
+    for c_ent in slps_jp["charNames"]:
+        cid = c_ent["id"]
+        char_names_en[cid] = decode_ascii_z(slps_en_bin[0xAA060 + cid * 16 : 0xAA060 + (cid + 1) * 16])
+        char_names_vn[cid] = decode_with_tbl(slps_vn_bin[0xAA060 + cid * 16 : 0xAA060 + (cid + 1) * 16], namevn_tbl)
+
+    # Class names (152 classes, 1-based classId -> 0xA9328 + cid * 16)
+    class_names_en: dict[int, str] = {}
+    class_names_vn: dict[int, str] = {}
+    for cls_ent in slps_jp["classes"]:
+        cid = cls_ent["id"]
+        class_names_en[cid] = decode_ascii_z(slps_en_bin[0xA9328 + cid * 16 : 0xA9328 + (cid + 1) * 16])
+        class_names_vn[cid] = decode_with_tbl(slps_vn_bin[0xA9328 + cid * 16 : 0xA9328 + (cid + 1) * 16], namevn_tbl)
+
+    # Terrain entries (27 entries, stride 15 @ 0xA0B08, bytes 0..11 = inline name)
+    terrain_names_en = [decode_ascii_z(slps_en_bin[0xA0B08 + i * 15 : 0xA0B08 + i * 15 + 12]) for i in range(len(slps_jp["terrainEntries"]))]
+    terrain_names_vn = [decode_with_tbl(slps_vn_bin[0xA0B08 + i * 15 : 0xA0B08 + i * 15 + 12], namevn_tbl) for i in range(len(slps_jp["terrainEntries"]))]
+
+    # Item names (204 pointers @ 0xA6F38)
+    item_names_en: list[str] = []
+    item_names_vn: list[str] = []
+    for i in range(len(slps_jp["itemNames"])):
+        p_en = struct.unpack_from("<I", slps_en_bin, 0xA6F38 + i * 4)[0]
+        p_vn = struct.unpack_from("<I", slps_vn_bin, 0xA6F38 + i * 4)[0]
+        item_names_en.append(read_ptr_str_en(slps_en_bin, p_en))
+        item_names_vn.append(read_ptr_str_vn(slps_vn_bin, p_vn))
+
+    # Titles (75 pointers @ 0xAB4D4)
+    titles_en: list[dict[str, Any]] = []
+    for t in slps_jp["titles"]:
+        idx = t["index"]
+        p_en = struct.unpack_from("<I", slps_en_bin, 0xAB4D4 + idx * 4)[0]
+        p_vn = struct.unpack_from("<I", slps_vn_bin, 0xAB4D4 + idx * 4)[0]
+        en_title = read_ptr_str_en(slps_en_bin, p_en)
+        vi_title = read_ptr_str_vn(slps_vn_bin, p_vn)
+        titles_en.append(
+            {
+                "index": idx,
+                "charId": t["charId"],
+                "titleNum": t["titleNum"],
+                "name": {
+                    "en": en_title or t["textJa"],
+                    "ja": t["textJa"],
+                    "vi": vi_title or en_title or t["textJa"],
+                },
+            }
+        )
+
+    # Item descriptions EN (M/ITEMEXP.AR) & VN (Source code/EXE/Item.txt)
+    item_desc_en = decode_en_itemexp(itemexp_en_raw)
+    vn_item_txt = (vn_root / "Source code/EXE/Item.txt").read_text("utf-8-sig", errors="ignore")
+    item_desc_vn: dict[int, str] = {}
+    for p_idx, body in re.findall(r"//POINTER #(\d+).*?\n#W16\([^\)]+\)\s*\n(?://[^\n]*\n)?(.*?)<end>", vn_item_txt, re.S):
+        clean = re.sub(r"<\$[0-9A-Fa-f]+>", " ", body).replace("\n", " ")
+        item_desc_vn[int(p_idx) + 1] = re.sub(r"\s+", " ", clean).strip()
+
+    # -----------------------------------------------------------------------
+    # 3. Build Classes, Items, Characters (Full UDATA unit), Skills & Walkthrough
+    # -----------------------------------------------------------------------
+    print("[3/7] Building classes, items, characters (UDATA + BF portraits), skills, and clean walkthrough...")
+
+    # Classes array (build first so baseStats & walkthrough cleaner can look up caps/names)
+    classes: list[dict[str, Any]] = []
+    for cls in slps_jp["classes"]:
+        cid = cls["id"]
+        ja = cls.get("nameJa") or ""
+        en = class_names_en.get(cid, "")
+        vi = class_names_vn.get(cid, "")
+        if not ja and not en:
+            continue
+        classes.append(
+            {
+                "id": cid,
+                "name": {"en": en or ja, "ja": ja or en, "vi": vi or en or ja},
+                "mov": cls["mov"],
+                "classType": cls["classType"],
+                "expBonus": cls["expBonus"],
+                "classBaseHp": cls["mhpCap"],
+                "maxHpCap": 60,
+                "luckCap": 30,
+                "movCap": 12,
+                "classPortraitPath": (
+                    f"assets/sprites/portraits_bf/BF{500 + cid:03d}.webp"
+                    if (500 + cid) in bf_ids
+                    else None
+                ),
+                "caps": {
+                    "mhp": cls["mhpCap"], "str": cls["strCap"], "skl": cls["sklCap"],
+                    "agi": cls["agiCap"], "def": cls["defCap"], "mag": cls["magCap"], "wlv": cls["wlvCap"],
+                },
+                "weaponFlags": cls["weaponFlags"],
+                "skillIds": cls["skillIds"],
+                "unitTypeFlags": cls["unitTypeFlags"],
+            }
+        )
+    class_by_id: dict[int, dict[str, Any]] = {c["id"]: c for c in classes}
+
+    # Weapons & Items array (232)
+    items: list[dict[str, Any]] = []
+    for i, w in enumerate(slps_jp["weapons"]):
+        iid = w["id"]
+        ja_name = w["nameJa"]
+        en_name = item_names_en[i] if i < len(item_names_en) else ""
+        vi_name = item_names_vn[i] if i < len(item_names_vn) else ""
+        ja_desc = items_ja_loc.get(f"@item.desc.{iid:03d}", "")
+        en_desc = item_desc_en.get(iid, "")
+        vi_desc = item_desc_vn.get(iid, "")
+        is_stub = (not ja_name and not en_name) or (iid > 204 and ja_desc == "なし")
+        items.append(
+            {
+                "id": iid,
+                "isStub": is_stub,
+                "name": {"en": en_name or ja_name or f"Item #{iid}", "ja": ja_name or en_name or f"Item #{iid}", "vi": vi_name or en_name or ja_name or f"Item #{iid}"},
+                "description": {"en": en_desc or ja_desc, "ja": ja_desc, "vi": vi_desc or en_desc or ja_desc},
+                "type": w["type"],
+                "atk": w["atk"],
+                "hit": w["hit"],
+                "crit": w["crit"],
+                "weight": w["weight"],
+                "uses": w["uses"],
+                "minRange": w["minRange"],
+                "maxRange": w["maxRange"],
+                "grade": w["grade"],
+                "wpic": w["wpic"],
+                "artworkPath": (
+                    f"assets/sprites/portraits_bf/BF{800 + iid:03d}.webp"
+                    if (800 + iid) in bf_ids
+                    else None
+                ),
+                "exclusiveCharId": w["exclusiveCharId"],
+                "effectId": w["effectId"],
+                "pricePerUse": w["pricePerUse"],
+                "shopPrice": w["shopPrice"],
+            }
+        )
+    item_by_id: dict[int, dict[str, Any]] = {it["id"]: it for it in items}
+
+    # Terrains (27 entries; 15-byte inline stride @ 0xA0B08)
+    terrains: list[dict[str, Any]] = []
+    for i, te in enumerate(slps_jp["terrainEntries"]):
+        tid = te["id"]
+        ja = te["nameJa"]
+        en = terrain_names_en[i] if i < len(terrain_names_en) else ""
+        vi = terrain_names_vn[i] if i < len(terrain_names_vn) else ""
+        if not ja and not en and te["avoid"] == 0 and te["def"] == 0:
+            continue
+        terrains.append(
+            {
+                "id": tid,
+                "name": {"en": en or ja or f"Terrain #{tid}", "ja": ja or en or f"Terrain #{tid}", "vi": vi or en or ja or f"Terrain #{tid}"},
+                "avoid": te["avoid"],
+                "def": te["def"],
+                "unk": te["unk"],
+            }
+        )
+
+    # Load Walkthrough HTML or existing migrated walkthrough.json
+    wt_html_path = pathlib.Path(args.walkthrough_html)
+    wt_json_path = out_data / "walkthrough.json"
+    if wt_html_path.exists():
+        wt = parse_walkthrough_html(wt_html_path)
+    elif wt_json_path.exists():
+        wt = json.loads(wt_json_path.read_text("utf-8"))
+    else:
+        raise FileNotFoundError(f"Neither {wt_html_path} nor {wt_json_path} found.")
+
+    wt_roster_by_id: dict[int, dict[str, Any]] = {}
+    for row in wt["roster"]:
+        if row.get("charId"):
+            wt_roster_by_id[row["charId"]] = row
+
+    # Scan EFxxx portrait inventory (BFxxx already decoded into bf_ids in [2/7])
+    ef_ids: set[int] = {
+        int(p.name[2:])
+        for p in (extracted / "sprites/portraits").iterdir()
+        if p.is_dir() and p.name.startswith("EF") and p.name[2:].isdigit()
+    }
+
+    def resolve_portrait_asset(pid: int, prefer: str = "bf") -> dict[str, str] | None:
+        if pid <= 0:
+            return None
+        if prefer == "ef":
+            if pid in ef_ids:
+                return {"id": f"EF{pid:03d}", "path": f"assets/sprites/portraits/EF{pid:03d}/portrait.webp", "source": "IE1"}
+            if pid in bf_ids:
+                return {"id": f"BF{pid:03d}", "path": f"assets/sprites/portraits_bf/BF{pid:03d}.webp", "source": "EM1"}
+        else:
+            if pid in bf_ids:
+                return {"id": f"BF{pid:03d}", "path": f"assets/sprites/portraits_bf/BF{pid:03d}.webp", "source": "EM1"}
+            if pid in ef_ids:
+                return {"id": f"EF{pid:03d}", "path": f"assets/sprites/portraits/EF{pid:03d}/portrait.webp", "source": "IE1"}
+        return None
+
+    # Build UDATA -> (mapId, chapterTitle) lookup from walkthrough + BM*.events.json + explicit table
+    wt_title_by_map: dict[str, dict[str, str]] = {
+        ch["mapId"]: ch["title"]
+        for ch in wt.get("chapters", [])
+        if ch.get("mapId") and isinstance(ch.get("title"), dict)
+    }
+    events_udata_to_map: dict[str, str] = {}
+    for ev_p in sorted((extracted / "maps").glob("BM*.events.json")):
+        bm_name = ev_p.name.split(".")[0]
+        if bm_name not in wt_title_by_map:
+            continue
+        ev_txt = ev_p.read_text("utf-8", errors="ignore")
+        for u_ref in re.findall(r"UDATA[A-Z0-9]+", ev_txt):
+            uf_dat = f"{u_ref.upper()}.DAT"
+            if uf_dat in ("UDATAE00.DAT", "UDATAE41.DAT", "UDATAD01.DAT"):
+                continue
+            events_udata_to_map.setdefault(uf_dat, bm_name)
+
+    def resolve_udata_chapter(udata_file: str) -> tuple[str | None, dict[str, str]]:
+        uf = udata_file.upper().replace(".JSON", ".DAT")
+        stem = uf[:-4]
+        if uf in UDATA_SPECIAL_LABELS:
+            bm = UDATA_TO_BM_MAP.get(uf)
+            return bm, UDATA_SPECIAL_LABELS[uf]
+        bm = UDATA_TO_BM_MAP.get(uf) or events_udata_to_map.get(uf)
+        if bm and bm in wt_title_by_map:
+            return bm, wt_title_by_map[bm]
+        if bm:
+            return bm, {"en": f"Map {bm}", "ja": f"マップ {bm}", "vi": f"Bản đồ {bm}"}
+        if stem.startswith("UDATAA"):
+            return None, {"en": f"Arena Opponent ({stem})", "ja": f"闘技場 ({stem})", "vi": f"Đấu trường ({stem})"}
+        if stem.startswith("UDATAV"):
+            return None, {"en": f"2P VS Mode Preset ({stem})", "ja": f"対戦モード ({stem})", "vi": f"Chế độ Đối kháng VS ({stem})"}
+        if stem.startswith("UDATAT"):
+            return None, {"en": f"Trial / Bonus Squad ({stem})", "ja": f"トライアル・ボーナス ({stem})", "vi": f"Thử nghiệm / Đội hình Bonus ({stem})"}
+        if stem.startswith("UDATAS"):
+            return None, {"en": f"Story Event Squad ({stem})", "ja": f"イベント登場隊 ({stem})", "vi": f"Đội hình Sự kiện ({stem})"}
+        if stem.startswith("UDATAE"):
+            return None, {"en": f"Event / Reinforcement Squad ({stem})", "ja": f"援軍・イベント枠 ({stem})", "vi": f"Quân tăng viện / Sự kiện ({stem})"}
+        m_num = re.match(r"^UDATA(\d+)$", stem)
+        if m_num and 22 <= int(m_num.group(1)) <= 35:
+            return None, {"en": f"World Map Skirmish ({stem})", "ja": f"ワールドマップ遭遇戦 ({stem})", "vi": f"Chạm trán Bản đồ ({stem})"}
+        return None, {"en": f"Scenario Roster ({stem})", "ja": f"シナリオデータ ({stem})", "vi": f"Dữ liệu Màn chơi ({stem})"}
+
+    # Scan all UDATA*.json rec["unit"] records
+    char_udata_raw: dict[int, list[tuple[str, int, dict[str, Any]]]] = {}
+    for ufile in sorted((extracted / "data/rosters").glob("UDATA*.json")):
+        udata = json.loads(ufile.read_text("utf-8"))
+        fname = udata["file"]
+        for rec in udata.get("records", []):
+            if rec.get("isZeroStub"):
+                continue
+            u = rec.get("unit")
+            if not u:
+                continue
+            cid = int(u.get("nameId", 0))
+            if cid <= 0:
+                continue
+            char_udata_raw.setdefault(cid, []).append((fname, rec["index"], u))
+
+    # Identify boss charIds referenced in walkthrough boss blocks
+    wt_boss_ids: set[int] = set()
+    for ch in wt.get("chapters", []):
+        ph = ch.get("proseHtml", "")
+        bm = re.search(r'<div class="sblk blk-boss">.*?</div>(?=\s*<div class="sblk|\s*<details|\s*$)', ph, re.S)
+        if bm:
+            for m_id in re.findall(r'(?:charId=|C)(\d+)\b|\b(\d+):[^\s<,\(\)]*[^\x00-\x7F]', bm.group(0)):
+                val = int(m_id[0] or m_id[1])
+                if 1 <= val <= 268:
+                    wt_boss_ids.add(val)
+        for b_ent in ch.get("bosses") or []:
+            if b_ent.get("charId"):
+                wt_boss_ids.add(int(b_ent["charId"]))
+
+    growth_by_id = {g["id"]: g for g in slps_jp["growths"]}
+    title_by_char: dict[int, list[dict[str, Any]]] = {}
+    for t in titles_en:
+        title_by_char.setdefault(t["charId"], []).append(t)
+
+    skill_name_by_id: dict[int, dict[str, str]] = {
+        sid: {"en": n_en, "ja": n_ja, "vi": n_vi}
+        for (sid, _k, n_en, n_ja, n_vi, *_rest) in SKILLS_META
+    }
+
+    def clean_roster_wt_html(raw_html: str) -> str:
+        t = raw_html
+        t = re.sub(r"\(\s*<code>Lv(\d+)</code>\s*,\s*<code>\d+</code>\s*\)", r"(Lv \1)", t)
+        t = re.sub(r"\s*\(\s*<code>\d+</code>\s*\)", "", t)
+        t = re.sub(r"<code>(\d+):([^<]+)</code>", lambda m: f"{skill_name_by_id[int(m.group(1))]['en']}" if int(m.group(1)) in skill_name_by_id and ":" not in m.group(2) and "(" not in m.group(2) else m.group(2), t)
+        t = re.sub(r"\b(\d+):([A-Za-z][^<\(;,]+)\((\d+)\)", r"\2 (\3)", t)
+        t = re.sub(r"\b(\d+):([A-Za-z][A-Za-z \'-]+)", r"\1:\2", t)
+        # Replace remaining Skill/Item ID:Name pairs inside <b>Skills:</b> / <b>Gear:</b>
+        def _repl_id_tok(m: re.Match) -> str:
+            idx_num = int(m.group(1))
+            label = m.group(2).strip()
+            if idx_num in item_by_id and "(" in label:
+                return label
+            if idx_num in skill_name_by_id:
+                return skill_name_by_id[idx_num]["en"]
+            return label
+        t = re.sub(r"\b(\d+):([^<,;]+)", _repl_id_tok, t)
+        t = re.sub(r"\s*\(\s*<code>(?:SC|Sc|S)\s*\d+</code>(?:\s*/\s*<code>(?:SC|Sc|S)\s*\d+</code>)*\s*\)", "", t)
+        t = re.sub(r"\s*<code>(?:SC|Sc|S|BM)\w*(?:\s*\d+)?</code>", "", t)
+        t = re.sub(r"<code>([^<]+)</code>", r"\1", t)
+        t = re.sub(r"\s{2,}", " ", t).strip()
+        return t
+
+    def pick_canonical_udata(cid: int, recs: list[tuple[str, int, dict[str, Any]]]) -> tuple[str, int, dict[str, Any]]:
+        campaign = [
+            r for r in recs
+            if not r[0].startswith("UDATAV") and not r[0].startswith("UDATAT") and r[0] != "UDATAE94.json"
+        ]
+        pool = campaign or recs
+        # For generic/common enemy units (cid >= 180 and non-playable/non-boss), prefer most frequent classId
+        cls_counts: dict[int, int] = {}
+        for _fn, _ix, u_r in pool:
+            cl_id = int(u_r.get("classId", 0))
+            cls_counts[cl_id] = cls_counts.get(cl_id, 0) + 1
+        is_generic = wt_roster_by_id.get(cid) is None and cid not in wt_boss_ids and cid >= 180
+        return min(
+            pool,
+            key=lambda r: (
+                -cls_counts.get(int(r[2].get("classId", 0)), 0) if is_generic else 0,
+                r[2]["lv"],
+                0 if r[0] == "UDATAD01.json" else (1 if r[0] == "UDATAE00.json" else 2),
+                r[0],
+                r[1],
+            ),
+        )
+
+    def compute_base_stats(u: dict[str, Any]) -> dict[str, int]:
+        cls = class_by_id.get(u["classId"])
+        if not cls:
+            return {
+                "hp": u["mhp"], "str": u["str"], "mag": u["mag"], "skl": u["skl"],
+                "agi": u["agi"], "luk": u["luk"], "def": u["def"], "wlv": u["wlv"], "mov": u["mov"],
+            }
+        caps = cls["caps"]
+        return {
+            "hp": caps["mhp"] + u["mhp"],
+            "str": min(caps["str"], max(0, caps["str"] - 15) + u["str"]),
+            "mag": min(caps["mag"], max(0, caps["mag"] - 15) + u["mag"]),
+            "skl": min(caps["skl"], max(0, caps["skl"] - 15) + u["skl"]),
+            "agi": min(caps["agi"], max(0, caps["agi"] - 15) + u["agi"]),
+            "luk": u["luk"],
+            "def": min(caps["def"], max(0, caps["def"] - 15) + u["def"]),
+            "wlv": min(caps["wlv"], max(0, caps["wlv"] - 15) + u["wlv"]),
+            "mov": cls["mov"] + u["mov"],
+        }
+
+    # Characters array (active charNames)
+    characters: list[dict[str, Any]] = []
+    for c_ent in slps_jp["charNames"]:
+        cid = c_ent["id"]
+        ja = c_ent["nameJa"]
+        en = char_names_en.get(cid, "")
+        vi = char_names_vn.get(cid, "")
+        g = growth_by_id.get(cid)
+        wt_row = wt_roster_by_id.get(cid)
+        raw_recs = char_udata_raw.get(cid, [])
+        if not ja and not en and not wt_row:
+            continue
+
+        canon = pick_canonical_udata(cid, raw_recs) if raw_recs else None
+        canon_u = canon[2] if canon else None
+
+        # Collect ALL distinct portrait variants (imgId, bfId), preferring BFxxx for status portraits
+        seen_pids: list[tuple[int, dict[str, Any], str]] = []
+        seen_pid_set: set[int] = set()
+        ordered_recs = ([canon] + [r for r in raw_recs if r is not canon]) if canon else raw_recs
+        for fname_r, _idx_r, u_r in ordered_recs:
+            for pid in (int(u_r.get("imgId", 0)), int(u_r.get("bfId", 0))):
+                if pid > 0 and pid not in seen_pid_set:
+                    if resolve_portrait_asset(pid, prefer="bf"):
+                        seen_pid_set.add(pid)
+                        seen_pids.append((pid, u_r, fname_r))
+
+        if wt_row and wt_row.get("portraitId"):
+            m_ef = re.match(r"^EF(\d+)$", wt_row["portraitId"])
+            if m_ef:
+                wpid = int(m_ef.group(1))
+                if wpid not in seen_pid_set and resolve_portrait_asset(wpid, prefer="bf"):
+                    seen_pid_set.add(wpid)
+                    seen_pids.insert(0, (wpid, canon_u or {}, "UDATAD01.json"))
+
+        portraits_variants: list[dict[str, Any]] = []
+        for idx_p, (pid, u_ctx, fn_ctx) in enumerate(seen_pids):
+            res = resolve_portrait_asset(pid, prefer="bf")
+            if not res:
+                continue
+            cls_ctx = class_by_id.get(u_ctx.get("classId", 0)) if u_ctx else None
+            if len(seen_pids) > 1 and u_ctx:
+                if u_ctx.get("ai", 0) in (13,):
+                    lbl = {"en": f"Ally (Lv {u_ctx.get('lv', '?')})", "ja": f"味方 (Lv {u_ctx.get('lv', '?')})", "vi": f"Đồng minh (Lv {u_ctx.get('lv', '?')})"}
+                elif cls_ctx:
+                    lbl = cls_ctx["name"]
+                else:
+                    lbl = {"en": f"Variant {idx_p + 1}", "ja": f"差分 {idx_p + 1}", "vi": f"Biến thể {idx_p + 1}"}
+            elif cls_ctx:
+                lbl = cls_ctx["name"]
+            else:
+                lbl = {"en": "Default", "ja": "基本", "vi": "Mặc định"}
+            portraits_variants.append(
+                {
+                    "id": res["id"],
+                    "path": res["path"],
+                    "label": lbl,
+                    "source": res["source"],
+                    "_pid": pid,
+                }
+            )
+
+        # Zieg (id=12): primary must be BF029 (unmasked Zieg), 2nd variant BF044 (Dark Knight)
+        if cid == 12:
+            zieg_list: list[dict[str, Any]] = []
+            if 29 in bf_ids:
+                zieg_list.append(
+                    {
+                        "id": "BF029",
+                        "path": "assets/sprites/portraits_bf/BF029.webp",
+                        "label": {"en": "Zieg", "ja": "ジーク", "vi": "Jeek"},
+                        "source": "EM1",
+                        "_pid": 29,
+                    }
+                )
+            if 44 in bf_ids:
+                zieg_list.append(
+                    {
+                        "id": "BF044",
+                        "path": "assets/sprites/portraits_bf/BF044.webp",
+                        "label": {"en": "Dark Knight", "ja": "ダークナイト", "vi": "Hắc Kỵ Sĩ"},
+                        "source": "EM1",
+                        "_pid": 44,
+                    }
+                )
+            for pv in portraits_variants:
+                if pv.get("_pid") not in (29, 44):
+                    zieg_list.append(pv)
+            portraits_variants = zieg_list
+
+        # Promoted Hero portraits: Runan (id=1) -> BF499, Holmes (id=37) -> BF214
+        if cid == 1 and 499 in bf_ids and all(pv["id"] != "BF499" for pv in portraits_variants):
+            portraits_variants.append(
+                {
+                    "id": "BF499",
+                    "path": "assets/sprites/portraits_bf/BF499.webp",
+                    "label": {"en": "Great Lord (Promoted)", "ja": "ロード（昇格後）", "vi": "Lãnh chúa (Thăng cấp)"},
+                    "source": "EM1",
+                    "_pid": 499,
+                }
+            )
+        if cid == 37 and 214 in bf_ids and all(pv["id"] != "BF214" for pv in portraits_variants):
+            portraits_variants.append(
+                {
+                    "id": "BF214",
+                    "path": "assets/sprites/portraits_bf/BF214.webp",
+                    "label": {"en": "Hero (Promoted)", "ja": "勇者（昇格後）", "vi": "Dũng sĩ (Thăng cấp)"},
+                    "source": "EM1",
+                    "_pid": 214,
+                }
+            )
+
+        # Common enemies with imgId == 0 -> map classId to BF(500 + classId) cards sorted by frequency
+        if not portraits_variants and raw_recs:
+            cls_freq: dict[int, int] = {}
+            for _fn_r, _ix_r, u_r in raw_recs:
+                cl_id = int(u_r.get("classId", 0))
+                if cl_id > 0:
+                    cls_freq[cl_id] = cls_freq.get(cl_id, 0) + 1
+            for cl_id, _cnt in sorted(cls_freq.items(), key=lambda kv: (-kv[1], kv[0])):
+                card_pid = 500 + cl_id
+                if card_pid in bf_ids:
+                    cls_obj = class_by_id.get(cl_id)
+                    portraits_variants.append(
+                        {
+                            "id": f"BF{card_pid:03d}",
+                            "path": f"assets/sprites/portraits_bf/BF{card_pid:03d}.webp",
+                            "label": cls_obj["name"] if cls_obj else {"en": f"Class #{cl_id}", "ja": f"クラス #{cl_id}", "vi": f"Lớp #{cl_id}"},
+                            "source": "EM1",
+                            "_pid": card_pid,
+                        }
+                    )
+
+        primary_pid = portraits_variants[0].get("_pid") if portraits_variants else None
+        for pv in portraits_variants:
+            pv.pop("_pid", None)
+        primary_portrait = portraits_variants[0] if portraits_variants else None
+
+        talk_portrait_path: str | None = None
+        if primary_pid and primary_pid in ef_ids:
+            talk_portrait_path = f"assets/sprites/portraits/EF{primary_pid:03d}/portrait.webp"
+        else:
+            for sp_pid, _u_ctx, _fn_ctx in seen_pids:
+                if sp_pid in ef_ids:
+                    talk_portrait_path = f"assets/sprites/portraits/EF{sp_pid:03d}/portrait.webp"
+                    break
+
+        appearances = []
+        for fn_r, idx_r, u_r in raw_recs:
+            ap_map_id, ap_ch_title = resolve_udata_chapter(fn_r)
+            appearances.append(
+                {
+                    "file": fn_r,
+                    "mapId": ap_map_id,
+                    "chapterTitle": ap_ch_title,
+                    "index": idx_r,
+                    "level": u_r["lv"],
+                    "classId": u_r["classId"],
+                    "aiByte": u_r.get("ai", 0),
+                    "items": [
+                        {"itemId": x["itemId"], "uses": x["uses"]}
+                        for x in (u_r.get("weapons", []) + u_r.get("items", []))
+                        if x.get("itemId", 0) > 0
+                    ],
+                }
+            )
+
+        if wt_row is not None:
+            role = "playable"
+        elif cid in wt_boss_ids or (canon_u and (canon_u.get("hasTitle") or (canon_u.get("imgId", 0) > 0 and cid < 180))):
+            role = "boss"
+        else:
+            role = "npc"
+
+        starting_weapons = (
+            [
+                {
+                    "itemId": w["itemId"],
+                    "uses": w["uses"],
+                    "kills": w.get("kills", 0),
+                    "dropFlag": bool(w.get("dropFlag")),
+                }
+                for w in canon_u.get("weapons", [])
+                if w.get("itemId", 0) > 0
+            ]
+            if canon_u
+            else []
+        )
+        starting_items = (
+            [
+                {
+                    "itemId": it["itemId"],
+                    "uses": it["uses"],
+                    "kills": it.get("kills", 0),
+                    "dropFlag": bool(it.get("dropFlag")),
+                }
+                for it in canon_u.get("items", [])
+                if it.get("itemId", 0) > 0
+            ]
+            if canon_u
+            else []
+        )
+
+        characters.append(
+            {
+                "id": cid,
+                "name": {"en": en or ja, "ja": ja or en, "vi": vi or en or ja},
+                "role": role,
+                "isPlayable": wt_row is not None,
+                "isFemale": bool(canon_u.get("isFemale")) if canon_u else False,
+                "rosterOrder": wt_row["order"] if wt_row else None,
+                "portraitId": primary_portrait["id"] if primary_portrait else None,
+                "portraitPath": primary_portrait["path"] if primary_portrait else None,
+                "talkPortraitPath": talk_portrait_path,
+                "portraits": portraits_variants,
+                "titles": [t["name"] for t in title_by_char.get(cid, [])],
+                "defaultClassId": canon_u["classId"] if canon_u else None,
+                "baseLevel": canon_u["lv"] if canon_u else None,
+                "baseStats": compute_base_stats(canon_u) if canon_u else None,
+                "maxHpCap": 60,
+                "luckCap": 30,
+                "movCap": 12,
+                "innateSkillIds": list(canon_u.get("skillIds", [])) if canon_u else [],
+                "startingWeapons": starting_weapons,
+                "startingItems": starting_items,
+                "appearances": appearances,
+                "dialogueRefs": [],
+                "growths": {
+                    "hp": g["hp"], "str": g["str"], "skl": g["skl"], "agi": g["agi"],
+                    "luk": g["luk"], "def": g["def"], "wlv": g["wlv"], "mag": g["mag"], "mov": g["mov"],
+                } if g else None,
+                "conditionalSkills": g["conditionalSkills"] if g else [],
+                "walkthrough": {
+                    "baseClassHtml": clean_roster_wt_html(wt_row["baseClassHtml"]),
+                    "joinHtml": clean_roster_wt_html(wt_row["joinHtml"]),
+                    "promotionHtml": clean_roster_wt_html(wt_row["promotionHtml"]),
+                    "notesHtml": clean_roster_wt_html(wt_row["notesHtml"]),
+                } if wt_row else None,
+            }
+        )
+
+    char_by_id: dict[int, dict[str, Any]] = {c["id"]: c for c in characters}
+
+    # Skills (32 skills + reverse learner index)
+    skill_learners: dict[int, dict[str, list[Any]]] = {s[0]: {"characters": [], "classes": []} for s in SKILLS_META}
+    for ch in characters:
+        for cs in ch.get("conditionalSkills") or []:
+            sid = cs["skillId"]
+            if sid in skill_learners:
+                skill_learners[sid]["characters"].append(
+                    {"charId": ch["id"], "level": cs["level"], "requiredClassId": cs["requiredClassId"]}
+                )
+    for cl in classes:
+        for sid in cl.get("skillIds") or []:
+            if sid in skill_learners:
+                skill_learners[sid]["classes"].append(cl["id"])
+
+    skills = [
+        {
+            "id": sid,
+            "key": key,
+            "name": {"en": n_en, "ja": n_ja, "vi": n_vi},
+            "maskHex": mask,
+            "category": cat,
+            "formula": formula,
+            "description": {"en": d_en, "ja": d_ja, "vi": d_vi},
+            "learners": skill_learners[sid],
+        }
+        for (sid, key, n_en, n_ja, n_vi, mask, cat, formula, d_en, d_ja, d_vi) in SKILLS_META
+    ]
+    skill_by_id: dict[int, dict[str, Any]] = {s["id"]: s for s in skills}
+
+    # Clean walkthrough chapters and extract structured recruits & bosses arrays
+    char_ja_to_id = {c["name"]["ja"]: c["id"] for c in characters if c["name"]["ja"]}
+    cls_ja_to_id = {c["name"]["ja"]: c["id"] for c in classes if c["name"]["ja"]}
+    item_ja_to_id = {it["name"]["ja"].lstrip("☆★"): it["id"] for it in items if it["name"]["ja"]}
+
+    def clean_walkthrough_html(s: str) -> str:
+        s = re.sub(r'<div class="sblk blk-rom">.*?</div>(?=\s*<div class="sblk|\s*<details|\s*$)', "", s, flags=re.S)
+        s = re.sub(r'<details class="ghidra-mini">.*?</details>', "", s, flags=re.S)
+
+        def repl_sk(m: re.Match) -> str:
+            parts: list[str] = []
+            for tok in m.group(1).split(","):
+                tok = tok.strip()
+                if not tok:
+                    continue
+                mm = re.match(r"(\d+)(?::(.*))?$", tok)
+                if mm:
+                    sid = int(mm.group(1))
+                    parts.append(skill_by_id[sid]["name"]["en"] if sid in skill_by_id else (mm.group(2) or f"Skill #{sid}"))
+                else:
+                    parts.append(tok)
+            return "Skills: " + ", ".join(parts) if parts else ""
+
+        s = re.sub(r"(?:<code>)?sk=\[([^\]]*)\](?:</code>)?", repl_sk, s)
+        s = re.sub(
+            r"Skills:\s*(?:<code>)?\[([0-9,\s]+)\](?:</code>)?",
+            lambda m: "Skills: " + ", ".join(skill_by_id[int(x.strip())]["name"]["en"] for x in m.group(1).split(",") if x.strip() and int(x.strip()) in skill_by_id),
+            s,
+        )
+
+        def repl_id_jp(m: re.Match) -> str:
+            num = int(m.group(1))
+            jp = m.group(2).strip()
+            jp_clean = jp.lstrip("☆★")
+            uses = m.group(3) or m.group(4)
+            star = "★" if jp.startswith(("☆", "★")) else ""
+            name = None
+            if uses is not None or jp_clean in item_ja_to_id:
+                iid = item_ja_to_id.get(jp_clean, num)
+                if iid in item_by_id:
+                    name = star + item_by_id[iid]["name"]["en"].lstrip("@*")
+            elif jp in char_ja_to_id:
+                name = char_by_id[char_ja_to_id[jp]]["name"]["en"]
+            elif jp in cls_ja_to_id:
+                name = class_by_id[cls_ja_to_id[jp]]["name"]["en"]
+            elif num in char_by_id and char_by_id[num]["name"]["ja"] == jp:
+                name = char_by_id[num]["name"]["en"]
+            elif num in class_by_id and class_by_id[num]["name"]["ja"] == jp:
+                name = class_by_id[num]["name"]["en"]
+            if not name:
+                if num in char_by_id and not uses:
+                    name = char_by_id[num]["name"]["en"]
+                elif num in class_by_id and not uses:
+                    name = class_by_id[num]["name"]["en"]
+                else:
+                    name = jp
+            return f"{name} ({uses})" if uses else name
+
+        s = re.sub(r"\bC(\d+)\s+([^\s<,\(\)]+)", lambda m: char_by_id.get(int(m.group(1)), {}).get("name", {}).get("en", m.group(2)), s)
+        s = re.sub(r"\bCL(\d+)\s+([^\s<,\(\)]+)", lambda m: class_by_id.get(int(m.group(1)), {}).get("name", {}).get("en", m.group(2)), s)
+        s = re.sub(r"\b(\d+):([^\s<,\(\)\[\]:]*[^\x00-\x7F][^\s<,\(\)\[\]:]*)(?:\[(\d+)\]|\((\d+)\))?", repl_id_jp, s)
+        s = re.sub(r"<code>(\d+):([A-Za-z][^<]*)</code>", r"<code>\2</code>", s)
+        s = re.sub(r"\b\d+:([A-Za-z][A-Za-z \'-]+)", r"\1", s)
+
+        for jp, iid in sorted(item_ja_to_id.items(), key=lambda x: -len(x[0])):
+            if len(jp) >= 2:
+                en = item_by_id[iid]["name"]["en"].lstrip("@*")
+                s = s.replace(f"☆{jp}", f"★{en}").replace(f"★{jp}", f"★{en}").replace(jp, en)
+        for jp, cid_j in sorted(char_ja_to_id.items(), key=lambda x: -len(x[0])):
+            if len(jp) >= 2:
+                s = s.replace(jp, char_by_id[cid_j]["name"]["en"])
+        for jp, cid_j in sorted(cls_ja_to_id.items(), key=lambda x: -len(x[0])):
+            if len(jp) >= 2:
+                s = s.replace(jp, class_by_id[cid_j]["name"]["en"])
+
+        s = re.sub(r",?\s*<code>?charId=\d+</code>?", "", s)
+        s = re.sub(r"<code>?weapons=\[\]</code>?", "no starting weapons", s)
+        s = re.sub(r",?\s*(?:<code>)?ai=\([^\)]*\)(?:</code>)?(?:\s*\w+)?", "", s)
+        s = re.sub(r",?\s*AI(?:=|\s*<code>)?(?:0x[0-9A-Fa-f]+|\d+/\d+)(?:</code>)?", "", s)
+        s = re.sub(r",?\s*(?:<code>)?team=\d+(?:</code>)?", "", s)
+        s = re.sub(r",?\s*(?:<code>)?dropFlag(?:=(?:True|False))?(?:</code>)?", "", s)
+        s = re.sub(r",?\s*(?:<code>)?spotCode\s*[=:]?\s*\d+(?:</code>)?", "", s)
+        s = re.sub(r",?\s*(?:<code>)?id\d+,\s*u(\d+)(?:</code>)?", r" (\1 uses)", s)
+        s = re.sub(r",?\s*(?:<code>)?eff=\d+(?:</code>)?", "", s)
+        s = re.sub(r"(?:<code>)?OP_[0-9A-Fa-f]+(?:\s+[^<;\)]*)?(?:</code>)?", "", s)
+        s = re.sub(r"(?:<code>)?SUB_VM(?:\([^\)]*\)|\s+[^<;\)]*)?(?:</code>)?", "", s)
+        s = re.sub(r"(?:<code>)?IF_COND\([^\)]*\)(?:</code>)?", "", s)
+        s = re.sub(r"leaves via\s*(?:<code>)?REMOVE_UNIT(?:</code>)?", "leaves the map", s)
+        s = re.sub(r"(?:<code>)?REMOVE_UNIT(?:</code>)?", "leaves the map", s)
+        s = re.sub(r"(?:<code>)?UDATA\w*(?:\.DAT|\.json)?(?:\[\d+\])?(?:</code>)?", "", s)
+        s = re.sub(r"\bMasterCatalog\.cs[^\.;<\)]*", "", s)
+        s = re.sub(r"\b(?:Web|FEWiki)-verified\b", "", s)
+        s = re.sub(r"\bGhidra(?:\s+RE|\s+disassembly)?\b", "", s)
+        s = re.sub(r"\((?:<code>)?(?:S|SC|Sc)\s*\d+(?:\s*/\s*(?:S|SC|Sc)\s*\d+)*(?:</code>)?\)", "", s)
+        s = re.sub(r"\b(?:Scene|Sc|SC)\s+\d+\b", "", s)
+        s = re.sub(r"\bS\d{3}\b", "", s)
+        s = re.sub(r"\b(?:grp\d+(?:\[\d+\])?|PG\[\d+\])\b", "", s)
+        s = re.sub(r"<code>\s*</code>", "", s)
+        s = re.sub(r"(<strong>([^<]+)</strong>\s*\(\s*)<code>\2</code>(\s*,?\s*)", r"\1", s)
+        s = re.sub(r"\(\s*[,;/\s]*\)", "", s)
+        s = re.sub(r"\(\s*,\s*", "(", s)
+        s = re.sub(r",\s*,", ",", s)
+        s = re.sub(r"\s{2,}", " ", s)
+        return s.strip()
+
+    def build_unit_entry(cid: int, note_html: str) -> dict[str, Any] | None:
+        ch_obj = char_by_id.get(cid)
+        if not ch_obj:
+            return None
+        cls_obj = class_by_id.get(ch_obj["defaultClassId"] or 0)
+        note_clean = html.unescape(re.sub(r"<[^>]+>", " ", clean_walkthrough_html(note_html)))
+        note_clean = re.sub(r"\s+", " ", note_clean).strip()
+        all_items_raw = (ch_obj.get("startingWeapons") or []) + (ch_obj.get("startingItems") or [])
+        items_out = []
+        drops_out = []
+        for it in all_items_raw:
+            it_obj = item_by_id.get(it["itemId"])
+            if not it_obj:
+                continue
+            items_out.append(
+                {
+                    "id": it["itemId"],
+                    "name": it_obj["name"],
+                    "uses": it.get("uses"),
+                    "drop": bool(it.get("dropFlag")),
+                }
+            )
+            if it.get("dropFlag"):
+                drops_out.append({"id": it["itemId"], "name": it_obj["name"]})
+        skills_out = [
+            {"id": sid, "name": skill_by_id[sid]["name"]}
+            for sid in (ch_obj.get("innateSkillIds") or [])
+            if sid in skill_by_id
+        ]
+        return {
+            "charId": cid,
+            "portraitPath": ch_obj.get("portraitPath"),
+            "name": ch_obj["name"],
+            "classId": ch_obj.get("defaultClassId"),
+            "className": cls_obj["name"] if cls_obj else None,
+            "level": ch_obj.get("baseLevel"),
+            "skills": skills_out,
+            "items": items_out,
+            "drops": drops_out,
+            "note": note_clean[:280],
+        }
+
+    def extract_units_from_block(blk_html: str, is_recruit: bool) -> list[dict[str, Any]]:
+        entries: list[dict[str, Any]] = []
+        seen: set[int] = set()
+        chunks = re.findall(r"<li[^>]*>(.*?)</li>|<p[^>]*>(.*?)</p>", blk_html, re.S)
+        for li_a, li_b in chunks:
+            chunk = li_a or li_b
+            if not chunk or ("none" in chunk.lower() and len(chunk) < 80):
+                continue
+            cids: list[int] = []
+            for m1, m2, m3 in re.findall(r"(?:charId=|C)(\d+)\b|\b(\d+):([^\s<,\(\)\[\]:]*[^\x00-\x7F][^\s<,\(\)\[\]:]*)", chunk):
+                if m1:
+                    val = int(m1)
+                    if val in char_by_id:
+                        cids.append(val)
+                elif m2:
+                    val = int(m2)
+                    jp_tok = m3.strip()
+                    if jp_tok in char_ja_to_id:
+                        cids.append(char_ja_to_id[jp_tok])
+                    elif val in char_by_id and not jp_tok.lstrip("☆★") in item_ja_to_id and jp_tok not in cls_ja_to_id:
+                        cids.append(val)
+            # Also check bold EN names if no explicit numeric ID matched
+            if not cids:
+                for b_name in re.findall(r"<strong>([^<]+)</strong>", chunk):
+                    bn = html.unescape(b_name).strip().lower()
+                    for ch_obj in characters:
+                        if ch_obj["name"]["en"].lower() == bn and (not is_recruit or ch_obj["isPlayable"]):
+                            cids.append(ch_obj["id"])
+                            break
+            for cid in cids:
+                if cid in seen:
+                    continue
+                if is_recruit and not char_by_id.get(cid, {}).get("isPlayable"):
+                    continue
+                seen.add(cid)
+                ent = build_unit_entry(cid, chunk)
+                if ent:
+                    entries.append(ent)
+        return entries
+
+    for ch in wt.get("chapters", []):
+        ph = ch.get("proseHtml", "")
+        if not ch.get("recruits"):
+            rec_m = re.search(r'<div class="sblk blk-recruit"><h4>[^<]+</h4>(.*?)</div>(?=\s*<div class="sblk|\s*<details|\s*$)', ph, re.S)
+            ch["recruits"] = extract_units_from_block(rec_m.group(1), is_recruit=True) if rec_m else []
+        if not ch.get("bosses"):
+            boss_m = re.search(r'<div class="sblk blk-boss"><h4>[^<]+</h4>(.*?)</div>(?=\s*<div class="sblk|\s*<details|\s*$)', ph, re.S)
+            ch["bosses"] = extract_units_from_block(boss_m.group(1), is_recruit=False) if boss_m else []
+        ch["proseHtml"] = clean_walkthrough_html(ph)
+
+    # Support / Relationship Table directly from JP SLPS_031.77 FO 0xACF84
+    print("[4/7] Parsing SLPS_031.77 FO 0xACF84 support table & relationships...")
+    support_records: list[dict[str, Any]] = []
+    support_edges: list[dict[str, Any]] = []
+    off = 0xACF84
+    for i in range(80):
+        chunk = slps_jp_bin[off + i * 11 : off + (i + 1) * 11]
+        target_id = chunk[0]
+        if target_id == 0 or target_id == 0xFF:
+            break
+        bonuses = list(chunk[1:6])
+        sups = list(chunk[6:11])
+        pairs = [
+            {
+                "supporterId": s,
+                "bonus": b,
+                "type": RELATIONSHIP_PAIR_TYPES.get(frozenset({target_id, s}), "comrade"),
+                "relationType": RELATIONSHIP_PAIR_TYPES.get(frozenset({target_id, s}), "comrade"),
+            }
+            for s, b in zip(sups, bonuses)
+            if s != 0
+        ]
+        support_records.append({"targetId": target_id, "supporters": pairs})
+        for p in pairs:
+            support_edges.append(
+                {
+                    "targetId": target_id,
+                    "supporterId": p["supporterId"],
+                    "bonus": p["bonus"],
+                    "type": p["type"],
+                    "relationType": p["relationType"],
+                }
+            )
+
+    # Write core JSON datasets (characters.json is written after [6/7] once dialogueRefs are indexed)
+    (out_data / "classes.json").write_text(json.dumps(classes, ensure_ascii=False, indent=2), "utf-8")
+    (out_data / "items.json").write_text(json.dumps(items, ensure_ascii=False, indent=2), "utf-8")
+    (out_data / "skills.json").write_text(json.dumps(skills, ensure_ascii=False, indent=2), "utf-8")
+    (out_data / "terrains.json").write_text(json.dumps(terrains, ensure_ascii=False, indent=2), "utf-8")
+    shops_clean = dict(slps_jp["shops"])
+    decoded_shop_entries: list[dict[str, Any]] = []
+    for sh in shops_clean.get("entries", []):
+        sh_copy = dict(sh)
+        raw_items = sh_copy.get("items")
+        if isinstance(raw_items, str):
+            raw_bytes = base64.b64decode(raw_items)
+            cnt = int(sh_copy.get("count", len(raw_bytes)))
+            sh_copy["items"] = [int(b) for b in raw_bytes[:cnt] if b != 0]
+        decoded_shop_entries.append(sh_copy)
+    shops_clean["entries"] = decoded_shop_entries
+    (out_data / "shops.json").write_text(json.dumps(shops_clean, ensure_ascii=False, indent=2), "utf-8")
+    (out_data / "teams.json").write_text(json.dumps(teams_jp, ensure_ascii=False, indent=2), "utf-8")
+    (out_data / "relationships.json").write_text(
+        json.dumps(
+            {
+                "sourceOffset": "0xACF84",
+                "recordCount": len(support_records),
+                "edgeCount": len(support_edges),
+                "supportRange": 3,
+                "records": support_records,
+                "edges": support_edges,
+                "auras": [
+                    {"skillId": 23, "key": "charisma", "range": 3, "hit": 5, "avoid": 5, "crit": 5, "critEva": 5},
+                    {"skillId": None, "key": "rans_mirror", "itemId": 202, "range": 3, "hit": 5, "avoid": 5, "crit": 5, "critEva": 5},
+                    {"skillId": 18, "key": "mug", "range": 3, "hit": -50, "avoid": -50, "crit": 0, "critEva": 0},
+                ],
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        "utf-8",
+    )
+    (out_data / "regions.json").write_text(
+        json.dumps({"regions": REGIONS_DATA, "factions": FACTIONS_DATA}, ensure_ascii=False, indent=2),
+        "utf-8",
+    )
+    (out_data / "walkthrough.json").write_text(json.dumps(wt, ensure_ascii=False, indent=2), "utf-8")
+
+    # -----------------------------------------------------------------------
+    # 5. Maps + Rosters + Events -> static/data/maps/
+    # -----------------------------------------------------------------------
+    print("[5/7] Building interactive map & UDATA spawn datasets...")
+    maps_out = out_data / "maps"
+    maps_out.mkdir(parents=True, exist_ok=True)
+    udata_cache = {}
+    for ufile in (extracted / "data/rosters").glob("UDATA*.json"):
+        ud = json.loads(ufile.read_text("utf-8"))
+        udata_cache[ud["file"].upper()] = [r for r in ud.get("records", []) if not r.get("isZeroStub")]
+
+    # Build mapId -> udata mapping from slps["udataMapTable"]
+    map_to_udata: dict[int, list[str]] = {}
+    for ent in slps_jp["udataMapTable"]["primary"]:
+        mid = ent["mapId"]
+        map_to_udata.setdefault(mid, []).append(ent["fileName"].upper())
+
+    map_index: list[dict[str, Any]] = []
+    for meta_path in sorted((extracted / "maps").glob("*.meta.json")):
+        map_id = meta_path.name.replace(".meta.json", "")
+        meta = json.loads(meta_path.read_text("utf-8"))
+        ev_path = extracted / "maps" / f"{map_id}.events.json"
+        events = json.loads(ev_path.read_text("utf-8")) if ev_path.exists() else {}
+        tmj_path = extracted / "maps" / f"{map_id}.tmj"
+        tmj = json.loads(tmj_path.read_text("utf-8")) if tmj_path.exists() else {}
+
+        terrain_grid: list[int] = []
+        script_region: list[int] = []
+        for layer in tmj.get("layers", []):
+            if layer.get("name") == "terrain":
+                terrain_grid = layer.get("data", [])
+            elif layer.get("name") == "script_region":
+                script_region = layer.get("data", [])
+
+        # Resolve UDATA file for numeric BMxx maps
+        num_m = re.match(r"^BM(\d+)$", map_id)
+        linked_udata: list[str] = []
+        spawns: list[dict[str, Any]] = []
+        if num_m:
+            mid_num = int(num_m.group(1))
+            linked_udata = map_to_udata.get(mid_num, [])
+            for uf in linked_udata:
+                for rec in udata_cache.get(uf, []):
+                    spawns.append(
+                        {
+                            "udataFile": uf,
+                            "index": rec["index"],
+                            "charId": rec.get("decodedCharId", 0),
+                            "classId": rec.get("decodedClassId", 0),
+                            "level": rec.get("decodedLevel", 1),
+                            "aiByte": rec.get("decodedAiByte", 0),
+                            "items": rec.get("decodedItems", []),
+                        }
+                    )
+
+        map_payload = {
+            "mapId": map_id,
+            "image": f"assets/maps/{map_id}.webp",
+            "pixelWidth": meta["pixelWidth"],
+            "pixelHeight": meta["pixelHeight"],
+            "tilesX": meta["tilesX"],
+            "tilesY": meta["tilesY"],
+            "placementGroups": meta.get("placementGroups", []),
+            "interactiveSpots": meta.get("interactiveSpots", []),
+            "objects": meta.get("objects", []),
+            "turnEvents": events.get("turnEvents", []),
+            "spotEvents": events.get("spotEvents", []),
+            "terrainGrid": terrain_grid,
+            "scriptRegion": script_region,
+            "udataFiles": linked_udata,
+            "rosters": spawns,
+        }
+        (maps_out / f"{map_id}.json").write_text(json.dumps(map_payload, ensure_ascii=False), "utf-8")
+        map_index.append(
+            {
+                "mapId": map_id,
+                "tilesX": meta["tilesX"],
+                "tilesY": meta["tilesY"],
+                "pixelWidth": meta["pixelWidth"],
+                "pixelHeight": meta["pixelHeight"],
+                "spotCount": len(meta.get("interactiveSpots", [])),
+                "turnEventCount": len(events.get("turnEvents", [])),
+                "udataFiles": linked_udata,
+            }
+        )
+    (maps_out / "index.json").write_text(json.dumps(map_index, ensure_ascii=False, indent=2), "utf-8")
+
+    # -----------------------------------------------------------------------
+    # 6. Tri-Lingual Dialogues (MB1 + MG1)
+    # -----------------------------------------------------------------------
+    print("[6/7] Aligning tri-lingual dialogues (MB1 & MG1)...")
+    dlg_out = out_data / "dialogues"
+    dlg_files_dir = dlg_out / "files"
+    dlg_files_dir.mkdir(parents=True, exist_ok=True)
+
+    mes_mb1 = json.loads((extracted / "locales/ja/mes_mb1.json").read_text("utf-8"))
+    mes_mg1 = json.loads((extracted / "locales/ja/mes_mg1.json").read_text("utf-8"))
+
+    # Load all VN Kaiwa .txt scripts
+    kaiwa_dir = vn_root / "Source code/Kaiwa"
+    vn_txt_map: dict[str, pathlib.Path] = {p.stem.upper(): p for p in kaiwa_dir.glob("*.txt")}
+
+    vn_stem_aliases = {"GMCONF": "GMCONFIG", "MBSHOP00": "SHOP"}
+
+    def load_vn_records(mes_filename: str) -> list[dict[str, Any]]:
+        stem = mes_filename.split(".")[0].upper()
+        stem = vn_stem_aliases.get(stem, stem)
+        if stem == "MB0":
+            # Concatenate MB0_a..k
+            recs: list[dict[str, Any]] = []
+            for suffix in "ABCDEFGHIJK":
+                p = vn_txt_map.get(f"MB0_{suffix}")
+                if p:
+                    recs.extend(parse_vn_atlas_script(p.read_text("utf-8-sig", errors="ignore")))
+            return recs
+        p = vn_txt_map.get(stem)
+        if not p:
+            return []
+        return parse_vn_atlas_script(p.read_text("utf-8-sig", errors="ignore"))
+
+    # Build imgId -> charId map from UDATA*.json (prefer playable > boss > lowest charId) + STORY_PORTRAIT_SPEAKERS
+    img_candidates: dict[int, list[int]] = {}
+    for cid_u, recs_u in char_udata_raw.items():
+        for _fn_u, _ix_u, u_u in recs_u:
+            for pid_u in (int(u_u.get("imgId", 0)), int(u_u.get("bfId", 0))):
+                if pid_u > 0:
+                    img_candidates.setdefault(pid_u, []).append(cid_u)
+
+    img_to_char_id: dict[int, int] = {}
+    for pid_u, cids_u in img_candidates.items():
+        best_cid = min(
+            set(cids_u),
+            key=lambda c: (
+                0 if char_by_id.get(c, {}).get("isPlayable") else 1,
+                0 if char_by_id.get(c, {}).get("role") == "boss" else 1,
+                c,
+            ),
+        )
+        img_to_char_id[pid_u] = best_cid
+
+    def resolve_dialogue_speaker(pid: int | None) -> dict[str, Any]:
+        if pid is None or pid <= 0:
+            return {"portraitPath": None, "charId": None, "name": None}
+        asset = resolve_portrait_asset(pid, prefer="ef")
+        ppath = asset["path"] if asset else None
+        ovr = STORY_PORTRAIT_SPEAKERS.get(pid)
+        if ovr:
+            if ovr.get("charId") and ovr["charId"] in char_by_id:
+                ch_o = char_by_id[ovr["charId"]]
+                return {"portraitPath": ppath, "charId": ch_o["id"], "name": ch_o["name"]}
+            return {"portraitPath": ppath, "charId": None, "name": ovr.get("name")}
+        mapped_cid = img_to_char_id.get(pid)
+        if mapped_cid and mapped_cid in char_by_id:
+            ch_o = char_by_id[mapped_cid]
+            return {"portraitPath": ppath, "charId": ch_o["id"], "name": ch_o["name"]}
+        return {"portraitPath": ppath, "charId": None, "name": None}
+
+    def build_dialogue_title(stem: str, entries: list[dict[str, Any]]) -> dict[str, str]:
+        st_up = stem.upper()
+        if st_up in DIALOGUE_EXPLICIT_TITLES:
+            return DIALOGUE_EXPLICIT_TITLES[st_up]
+        spk_names: list[dict[str, str]] = []
+        seen_spk_en: set[str] = set()
+        for me in entries:
+            for tr in me.get("turns", []):
+                sn = tr.get("speakerName")
+                if isinstance(sn, dict) and sn.get("en") and sn["en"] not in seen_spk_en:
+                    seen_spk_en.add(sn["en"])
+                    spk_names.append(sn)
+                    if len(spk_names) >= 3:
+                        break
+            if len(spk_names) >= 3:
+                break
+        if st_up.startswith("GEVMSG") and st_up[6:].isdigit():
+            num = int(st_up[6:])
+            if 50 <= num <= 68:
+                base = {"en": f"Holmes Route Interlude {num}", "ja": f"ホームズ編 幕間イベント {num}", "vi": f"Sự kiện Chuyển tiếp Tuyến Holmes {num}"}
+            elif 1 <= num <= 25:
+                base = {"en": f"Runan Route Interlude {num}", "ja": f"リュナン編 幕間イベント {num}", "vi": f"Sự kiện Chuyển tiếp Tuyến Runan {num}"}
+            else:
+                base = {"en": f"World Map Interlude {num}", "ja": f"ワールドマップ幕間 {num}", "vi": f"Sự kiện Bản đồ Thế giới {num}"}
+        elif st_up.startswith("MB") and st_up[2:].isdigit():
+            num = int(st_up[2:])
+            if 1 <= num <= 99:
+                base = {"en": f"Story Event {num} ({st_up})", "ja": f"ストーリー会話 {num} ({st_up})", "vi": f"Hội thoại Cốt truyện {num} ({st_up})"}
+            elif 100 <= num <= 199:
+                base = {"en": f"Island & Location Event {num} ({st_up})", "ja": f"拠点・ダンジョン会話 {num} ({st_up})", "vi": f"Hội thoại Đảo & Địa điểm {num} ({st_up})"}
+            else:
+                base = {"en": f"Epilogue & Bonus Event {num} ({st_up})", "ja": f"終盤・特別会話 {num} ({st_up})", "vi": f"Hội thoại Hậu truyện {num} ({st_up})"}
+        else:
+            base = {"en": f"Event Script ({st_up})", "ja": f"イベント会話 ({st_up})", "vi": f"Kịch bản Sự kiện ({st_up})"}
+        if spk_names:
+            s_en = ", ".join(s.get("en", "") for s in spk_names)
+            s_ja = "・".join(s.get("ja", s.get("en", "")) for s in spk_names)
+            s_vi = ", ".join(s.get("vi", s.get("en", "")) for s in spk_names)
+            return {
+                "en": f"{base['en']} — {s_en}",
+                "ja": f"{base['ja']} — {s_ja}",
+                "vi": f"{base['vi']} — {s_vi}",
+            }
+        return base
+
+    dlg_index: list[dict[str, Any]] = []
+    aligned_en = 0
+    aligned_vi = 0
+    total_files = 0
+    dialogue_speaker_pids: set[int] = set()
+    char_dlg_refs: dict[int, list[dict[str, Any]]] = {}
+    char_dlg_seen: dict[int, set[tuple[str, int]]] = {}
+
+    for category, ja_bundle in (("MB1", mes_mb1), ("MG1", mes_mg1)):
+        for fname, ja_records_dict in sorted(ja_bundle.items()):
+            total_files += 1
+            stem = fname.split(".")[0]
+            en_raw = en_mes_files.get(fname.upper(), b"")
+            en_recs = parse_esmd_en(en_raw) if en_raw else []
+            vn_recs = load_vn_records(fname)
+
+            if en_recs:
+                aligned_en += 1
+            if vn_recs:
+                aligned_vi += 1
+
+            # Build record list indexed by position & recordId
+            ja_list = sorted(ja_records_dict.values(), key=lambda x: x["index"])
+            en_by_idx = {r["index"]: r for r in en_recs}
+            vn_nonmeta = [r for r in vn_recs if not r["isMetadata"]]
+            vn_by_idx = {r["index"]: r for r in vn_recs}
+            en_by_id: dict[int, list[dict[str, Any]]] = {}
+            for r in en_recs:
+                en_by_id.setdefault(r["recordId"], []).append(r)
+            vn_by_id: dict[int, list[dict[str, Any]]] = {}
+            for r in vn_recs:
+                vn_by_id.setdefault(r["recordId"], []).append(r)
+
+            merged_entries: list[dict[str, Any]] = []
+            used_en = set()
+            used_vn = set()
+            vn_pos_cursor = 0
+            positional_vn = stem.upper() in ("MB0", "GMSAVE", "GMSAVEC")
+
+            for idx in range(len(ja_list)):
+                j_rec = ja_list[idx]
+                rid = j_rec.get("recordId", idx)
+                ja_txt, _ = clean_ja_mes_text(j_rec.get("text", ""))
+                ja_turns = decode_ja_mes_turns(j_rec)
+
+                # Match EN by exact index if recordId matches, else next unused with same recordId
+                e_rec = en_by_idx.get(idx)
+                if not e_rec or e_rec.get("recordId") != rid:
+                    cand = [c for c in en_by_id.get(rid, []) if c["index"] not in used_en]
+                    e_rec = cand[0] if cand else (e_rec if e_rec and e_rec.get("recordId") == rid else None)
+                if e_rec:
+                    used_en.add(e_rec["index"])
+
+                if positional_vn:
+                    v_rec = None
+                    if not j_rec.get("isMetadata") and vn_pos_cursor < len(vn_nonmeta):
+                        v_rec = vn_nonmeta[vn_pos_cursor]
+                        vn_pos_cursor += 1
+                else:
+                    v_rec = vn_by_idx.get(idx)
+                    if not v_rec or v_rec.get("recordId") != rid:
+                        cand = [c for c in vn_by_id.get(rid, []) if c["index"] not in used_vn]
+                        v_rec = cand[0] if cand else None
+                if v_rec:
+                    used_vn.add(v_rec["index"])
+
+                en_txt = e_rec["text"] if e_rec else ""
+                vi_txt = v_rec["text"] if v_rec else ""
+                en_turns = e_rec.get("turns", []) if e_rec else []
+                vn_turns = v_rec.get("turns", []) if v_rec else []
+                aligned_turns = align_dialogue_turns(en_turns, ja_turns, vn_turns, resolve_dialogue_speaker)
+
+                speakers: list[int] = []
+                for t_ent in aligned_turns:
+                    spid = t_ent["speakerPortraitId"]
+                    if spid is not None and spid not in speakers:
+                        speakers.append(spid)
+                if not speakers:
+                    speakers = (e_rec or {}).get("speakers") or (v_rec or {}).get("speakers") or []
+
+                is_meta = bool(j_rec.get("isMetadata")) and not en_txt and not vi_txt
+                if not ja_txt and not en_txt and not vi_txt:
+                    continue
+
+                merged_entries.append(
+                    {
+                        "index": idx,
+                        "recordId": rid,
+                        "speakers": speakers,
+                        "isMetadata": is_meta,
+                        "text": {"en": en_txt, "ja": ja_txt, "vi": vi_txt},
+                        "turns": aligned_turns,
+                    }
+                )
+
+            dlg_title = build_dialogue_title(stem, merged_entries)
+            file_id = f"{category}_{stem}"
+            out_file = dlg_files_dir / f"{file_id}.json"
+            out_file.write_text(
+                json.dumps(
+                    {"id": file_id, "file": fname, "category": category, "title": dlg_title, "entries": merged_entries},
+                    ensure_ascii=False,
+                ),
+                "utf-8",
+            )
+            preview = ""
+            for me in merged_entries:
+                if not me["isMetadata"] and (me["text"]["en"] or me["text"]["ja"]):
+                    preview = (me["text"]["en"] or me["text"]["ja"])[:120]
+                    break
+            # Cross-index speaker portraits and character dialogueRefs
+            for me in merged_entries:
+                for sp in me.get("speakers") or []:
+                    if isinstance(sp, int) and sp > 0:
+                        dialogue_speaker_pids.add(sp)
+                for tr in me.get("turns") or []:
+                    sp = tr.get("speakerPortraitId")
+                    if isinstance(sp, int) and sp > 0:
+                        dialogue_speaker_pids.add(sp)
+                    scid = tr.get("speakerCharId")
+                    if isinstance(scid, int) and scid in char_by_id:
+                        key_ref = (file_id, int(me["recordId"]))
+                        seen_set = char_dlg_seen.setdefault(scid, set())
+                        if key_ref not in seen_set:
+                            seen_set.add(key_ref)
+                            tr_txt = tr.get("text") or {}
+                            snip = (tr_txt.get("en") or tr_txt.get("ja") or tr_txt.get("vi") or "").replace("\n", " ").strip()[:100]
+                            char_dlg_refs.setdefault(scid, []).append(
+                                {
+                                    "fileId": file_id,
+                                    "file": fname,
+                                    "title": dlg_title,
+                                    "recordId": me["recordId"],
+                                    "sceneIndex": me["index"],
+                                    "preview": snip,
+                                }
+                            )
+            dlg_index.append(
+                {
+                    "id": file_id,
+                    "file": fname,
+                    "category": category,
+                    "title": dlg_title,
+                    "entryCount": len(merged_entries),
+                    "hasEn": bool(en_recs),
+                    "hasVi": bool(vn_recs),
+                    "preview": preview,
+                }
+            )
+
+    (dlg_out / "index.json").write_text(json.dumps(dlg_index, ensure_ascii=False, indent=2), "utf-8")
+    print(f"    Dialogues aligned: {total_files} files (EN={aligned_en}, VN={aligned_vi})")
+
+    # Attach dialogueRefs and write characters.json now that dialogue cross-index is complete
+    for ch in characters:
+        ch["dialogueRefs"] = char_dlg_refs.get(ch["id"], [])
+    (out_data / "characters.json").write_text(json.dumps(characters, ensure_ascii=False, indent=2), "utf-8")
+
+    # -----------------------------------------------------------------------
+    # 7. Animations Manifest (strictly >=90 frames for BUxxx!) & Unused Report
+    # -----------------------------------------------------------------------
+    print("[7/7] Building animations manifest, unused report, and WebP assets...")
+    battle_anims: list[dict[str, Any]] = []
+    img_tasks: list[tuple[pathlib.Path, pathlib.Path, bool, int]] = []
+
+    for bdir in sorted((extracted / "sprites/battle").glob("BU*")):
+        aj = bdir / "animations.json"
+        if not aj.exists():
+            continue
+        adata = json.loads(aj.read_text("utf-8"))
+        fcount = adata.get("frameCount", 0)
+        if fcount < 90:
+            # Skip <90-frame class block headers per AGENTS.md
+            continue
+        uid = bdir.name
+        scripts_dict = adata.get("scripts", {})
+        battle_anims.append(
+            {
+                "id": uid,
+                "frameCount": fcount,
+                "frameWidth": adata.get("frameWidth", 128),
+                "frameHeight": adata.get("frameHeight", 128),
+                "cols": adata.get("cols", 8),
+                "rows": adata.get("rows", 1),
+                "scriptNames": list(scripts_dict.keys()),
+                "preview": f"assets/sprites/battle/{uid}/preview.webp",
+                "sheet": f"assets/sprites/battle/{uid}/sheet.webp",
+                "data": f"assets/sprites/battle/{uid}/animations.json",
+            }
+        )
+        dst_dir = out_assets / "sprites/battle" / uid
+        dst_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(aj, dst_dir / "animations.json")
+        for png_name in ("sheet.png", "preview.png"):
+            sp = bdir / png_name
+            if sp.exists():
+                img_tasks.append((sp, dst_dir / png_name.replace(".png", ".webp"), True, 100))
+
+    # Map unit sprites (Uxxx)
+    unit_sprites: list[dict[str, Any]] = []
+    for udir in sorted((extracted / "sprites/units").glob("U*")):
+        if not udir.is_dir():
+            continue
+        uid = udir.name
+        anims = sorted(p.stem for p in udir.glob("*.json"))
+        unit_sprites.append({"id": uid, "animations": anims})
+        dst_dir = out_assets / "sprites/units" / uid
+        dst_dir.mkdir(parents=True, exist_ok=True)
+        for jf in udir.glob("*.json"):
+            shutil.copy2(jf, dst_dir / jf.name)
+        for pf in udir.glob("*.png"):
+            img_tasks.append((pf, dst_dir / pf.with_suffix(".webp").name, True, 100))
+
+    # Portraits (EFxxx)
+    portraits_list: list[str] = []
+    for pdir in sorted((extracted / "sprites/portraits").glob("EF*")):
+        if not pdir.is_dir():
+            continue
+        pid = pdir.name
+        portraits_list.append(pid)
+        dst_dir = out_assets / "sprites/portraits" / pid
+        dst_dir.mkdir(parents=True, exist_ok=True)
+        fj = pdir / "frames.json"
+        if fj.exists():
+            shutil.copy2(fj, dst_dir / "frames.json")
+        for png_name in ("portrait.png", "sheet.png"):
+            sp = pdir / png_name
+            if sp.exists():
+                img_tasks.append((sp, dst_dir / png_name.replace(".png", ".webp"), True, 100))
+
+    # Battle backgrounds
+    battle_bgs: list[str] = []
+    for bg in sorted((extracted / "sprites/battle_bg").glob("*.png")):
+        battle_bgs.append(bg.stem)
+        img_tasks.append((bg, out_assets / "sprites/battle_bg" / bg.with_suffix(".webp").name, False, 90))
+
+    (out_data / "animations.json").write_text(
+        json.dumps(
+            {
+                "battle": battle_anims,
+                "units": unit_sprites,
+                "portraits": portraits_list,
+                "battleBackgrounds": battle_bgs,
+            },
+            ensure_ascii=False,
+        ),
+        "utf-8",
+    )
+
+    # Maps PNG -> WebP (lossless)
+    for mp in sorted((extracted / "maps").glob("*.png")):
+        img_tasks.append((mp, out_assets / "maps" / mp.with_suffix(".webp").name, True, 100))
+
+    # World map & region overlays & backgrounds
+    for wp in (extracted / "world").glob("*.png"):
+        img_tasks.append((wp, out_assets / "world" / wp.with_suffix(".webp").name, False, 90))
+    for rp in (extracted / "world/regions").glob("*.png"):
+        img_tasks.append((rp, out_assets / "world/regions" / rp.with_suffix(".webp").name, False, 90))
+    for ep in (extracted / "backgrounds/ebg").glob("*.png"):
+        img_tasks.append((ep, out_assets / "backgrounds/ebg" / ep.with_suffix(".webp").name, False, 90))
+    for esp in (extracted / "backgrounds/ending_slides").glob("*.png"):
+        img_tasks.append((esp, out_assets / "backgrounds/ending_slides" / esp.with_suffix(".webp").name, False, 90))
+
+    # UI item icons & sheets
+    ui_icons_src = extracted / "ui/icons"
+    if (ui_icons_src / "items_sheet.png").exists():
+        img_tasks.append((ui_icons_src / "items_sheet.png", out_assets / "ui/icons/items_sheet.webp", True, 100))
+    if (ui_icons_src / "items_icons.json").exists():
+        (out_assets / "ui/icons").mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ui_icons_src / "items_icons.json", out_assets / "ui/icons/items_icons.json")
+    if (ui_icons_src / "ui_icons_sheet.png").exists():
+        img_tasks.append((ui_icons_src / "ui_icons_sheet.png", out_assets / "ui/icons/ui_icons_sheet.webp", True, 100))
+
+    # Unused content report -> static/data/unused.json & static/assets/unused/
+    # Keep ONLY genuine unused/cut/orphaned/stub items (Suspect + Stub), excluding Standard/System/Special/Duplicate
+    # AND excluding all active ROM-referenced portraits (BF501..652 class cards, BF801..976 item icons, BF214/BF499, dialogue/character/event refs).
+    active_portrait_nums: set[int] = set(range(501, 653)) | set(range(801, 977)) | {214, 499} | dialogue_speaker_pids
+    for ch in characters:
+        for pid_s in [ch.get("portraitId")] + [pv.get("id") for pv in ch.get("portraits") or []]:
+            if isinstance(pid_s, str):
+                m_p = re.search(r"(\d+)$", pid_s)
+                if m_p:
+                    active_portrait_nums.add(int(m_p.group(1)))
+    for cl in classes:
+        cp = cl.get("classPortraitPath")
+        if isinstance(cp, str):
+            m_p = re.search(r"BF(\d+)", cp)
+            if m_p:
+                active_portrait_nums.add(int(m_p.group(1)))
+    for it in items:
+        ap = it.get("artworkPath")
+        if isinstance(ap, str):
+            m_p = re.search(r"BF(\d+)", ap)
+            if m_p:
+                active_portrait_nums.add(int(m_p.group(1)))
+
+    if (unused_dir / "data.json").exists():
+        udata = json.loads((unused_dir / "data.json").read_text("utf-8"))
+        kept_items: list[dict[str, Any]] = []
+        cat_counts: dict[str, int] = {}
+        anom_counts: dict[str, int] = {}
+        for item in udata.get("items", []):
+            st = item.get("status")
+            if st not in ("Suspect", "Stub"):
+                continue
+            if item.get("category") == "Portraits":
+                meta_p = item.get("meta") or {}
+                if meta_p.get("referencedByUdata") or meta_p.get("referencedByMes"):
+                    continue
+                m_bf = re.search(r"BF(\d+)", str(item.get("name") or item.get("id") or ""))
+                if m_bf and int(m_bf.group(1)) in active_portrait_nums:
+                    continue
+            rel = item.get("imageRelPath")
+            if rel and rel.startswith("assets/"):
+                sub = rel[len("assets/"):]
+                src_img = unused_dir / rel
+                dst_sub = re.sub(r"\.png$", ".webp", sub, flags=re.I)
+                if src_img.exists():
+                    img_tasks.append((src_img, out_assets / "unused" / dst_sub, True, 100))
+                item["imageRelPath"] = f"assets/unused/{dst_sub}"
+            kept_items.append(item)
+            cat = item.get("category", "Other")
+            cat_counts[cat] = cat_counts.get(cat, 0) + 1
+            anom_counts[st] = anom_counts.get(st, 0) + 1
+        udata["items"] = kept_items
+        udata["categoryCounts"] = cat_counts
+        udata["anomalousCounts"] = anom_counts
+        (out_data / "unused.json").write_text(json.dumps(udata, ensure_ascii=False), "utf-8")
+
+    if not args.skip_assets:
+        print(f"    Converting {len(img_tasks)} images to WebP...")
+        run_image_batch(img_tasks)
+
+    print("Extraction complete!")
+
+
+if __name__ == "__main__":
+    main()

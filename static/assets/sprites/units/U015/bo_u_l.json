@@ -1,0 +1,18 @@
+{
+  "animation": "bo_u_l",
+  "frameWidth": 24,
+  "frameHeight": 32,
+  "sheetWidth": 24,
+  "sheetHeight": 32,
+  "cols": 1,
+  "rows": 1,
+  "flags": 97,
+  "steps": [
+    {
+      "FrameIndex": 0,
+      "OffsetX": 2,
+      "OffsetY": 0,
+      "DurationTicks": 1
+    }
+  ]
+}

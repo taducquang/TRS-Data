@@ -1,0 +1,595 @@
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import { browser } from '$app/environment';
+	import { goto } from '$app/navigation';
+	import { base } from '$app/paths';
+	import { page } from '$app/state';
+	import {
+		ChevronRight,
+		Images,
+		LayoutGrid,
+		Search,
+		Shield,
+		Swords,
+		Table as TableIcon,
+		Users,
+		X
+	} from 'lucide-svelte';
+	import CharacterStatusSheet from '$lib/components/CharacterStatusSheet.svelte';
+	import DataTable from '$lib/components/DataTable.svelte';
+	import PortraitBox from '$lib/components/PortraitBox.svelte';
+	import { loc, t } from '$lib/stores/i18n.svelte';
+	import { fetchData } from '$lib/utils/assets';
+	import type {
+		Character,
+		CharacterGrowths,
+		DataTableColumn,
+		RelationshipsData,
+		TrsClass,
+		TrsItem,
+		TrsSkill
+	} from '$lib/types';
+
+	type RoleTab = 'playable' | 'boss' | 'npc' | 'all';
+	type ViewMode = 'grid' | 'table';
+
+	let characters = $state<Character[]>([]);
+	let classes = $state<TrsClass[]>([]);
+	let items = $state<TrsItem[]>([]);
+	let skills = $state<TrsSkill[]>([]);
+	let relationships = $state<RelationshipsData | null>(null);
+	let loading = $state(true);
+	let errorMsg = $state('');
+
+	let roleTab = $state<RoleTab>('playable');
+	let viewMode = $state<ViewMode>('grid');
+	let searchQuery = $state('');
+
+	onMount(async () => {
+		try {
+			const [ch, cl, it, sk, rel] = await Promise.all([
+				fetchData<Character[]>('characters.json'),
+				fetchData<TrsClass[]>('classes.json'),
+				fetchData<TrsItem[]>('items.json'),
+				fetchData<TrsSkill[]>('skills.json'),
+				fetchData<RelationshipsData>('relationships.json')
+			]);
+			characters = ch;
+			classes = cl;
+			items = it;
+			skills = sk;
+			relationships = rel;
+		} catch (err) {
+			errorMsg = err instanceof Error ? err.message : t('app.error');
+		} finally {
+			loading = false;
+		}
+	});
+
+	let classMap = $derived(new Map(classes.map((c) => [c.id, c])));
+	let itemMap = $derived(new Map(items.map((i) => [i.id, i])));
+	let skillMap = $derived(new Map(skills.map((s) => [s.id, s])));
+	let charMap = $derived(new Map(characters.map((c) => [c.id, c])));
+
+	let selectedCharId = $derived.by(() => {
+		if (!browser) return null;
+		const raw = page.url.searchParams.get('id');
+		if (!raw) return null;
+		const parsed = Number(raw);
+		return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
+	});
+
+	let selectedChar = $derived(selectedCharId ? (charMap.get(selectedCharId) ?? null) : null);
+
+	function getRole(ch: Character): 'playable' | 'boss' | 'npc' {
+		if (ch.role) return ch.role;
+		return ch.isPlayable ? 'playable' : 'npc';
+	}
+
+	let playableCount = $derived(characters.filter((c) => getRole(c) === 'playable').length);
+	let bossCount = $derived(characters.filter((c) => getRole(c) === 'boss').length);
+	let npcCount = $derived(characters.filter((c) => getRole(c) === 'npc').length);
+
+	let roleFiltered = $derived.by(() => {
+		if (roleTab === 'playable') {
+			return [...characters]
+				.filter((c) => getRole(c) === 'playable')
+				.sort((a, b) => (a.rosterOrder ?? 999) - (b.rosterOrder ?? 999));
+		}
+		if (roleTab === 'boss') {
+			return characters.filter((c) => getRole(c) === 'boss');
+		}
+		if (roleTab === 'npc') {
+			return characters.filter((c) => getRole(c) === 'npc');
+		}
+		return characters;
+	});
+
+	let gridFiltered = $derived.by(() => {
+		const q = searchQuery.trim().toLowerCase();
+		if (!q) return roleFiltered;
+		return roleFiltered.filter((ch) => charSearchText(ch).includes(q));
+	});
+
+	function charSearchText(ch: Character): string {
+		const clsName = ch.defaultClassId ? classMap.get(ch.defaultClassId) : null;
+		const titleText = ch.titles.map((ti) => `${ti.en} ${ti.ja} ${ti.vi}`).join(' ');
+		return [
+			String(ch.id),
+			ch.name.en,
+			ch.name.ja,
+			ch.name.vi,
+			clsName ? `${clsName.name.en} ${clsName.name.ja} ${clsName.name.vi}` : '',
+			titleText
+		]
+			.join(' ')
+			.toLowerCase();
+	}
+
+	function resolveClassName(classId: number | null): string {
+		if (!classId) return '—';
+		const cl = classMap.get(classId);
+		return cl ? loc(cl.name) : `Class #${classId}`;
+	}
+
+	function openCharacter(charId: number) {
+		void goto(`${base}/characters/?id=${charId}`, { noScroll: true, keepFocus: true });
+	}
+
+	function closeCharacter() {
+		void goto(`${base}/characters/`, { replaceState: true, noScroll: true, keepFocus: true });
+	}
+
+	function growthSum(g: CharacterGrowths): number {
+		return g.hp + g.str + g.skl + g.agi + g.luk + g.def + g.wlv + g.mag + g.mov;
+	}
+
+	function roleTone(role: 'playable' | 'boss' | 'npc'): 'ally' | 'boss' | 'gold' {
+		if (role === 'playable') return 'ally';
+		if (role === 'boss') return 'boss';
+		return 'gold';
+	}
+
+	function roleBadgeClasses(role: 'playable' | 'boss' | 'npc'): string {
+		if (role === 'playable') return 'border-emerald-700/35 bg-emerald-100 text-emerald-900';
+		if (role === 'boss') return 'border-rose-700/35 bg-rose-100 text-rose-900';
+		return 'border-amber-700/35 bg-amber-100 text-amber-900';
+	}
+
+	function roleLabel(role: 'playable' | 'boss' | 'npc'): string {
+		if (role === 'playable') return loc({ en: 'Hero', ja: '味方', vi: 'Đồng minh' });
+		if (role === 'boss') return loc({ en: 'Boss', ja: 'ボス', vi: 'Boss' });
+		return loc({ en: 'NPC', ja: 'NPC', vi: 'NPC' });
+	}
+
+	let columns = $derived<DataTableColumn<Character>[]>([
+		{
+			key: 'id',
+			label: '#',
+			align: 'left',
+			sortValue: (row) => (roleTab === 'playable' ? (row.rosterOrder ?? row.id) : row.id)
+		},
+		{
+			key: 'name',
+			label: loc({ en: 'Character', ja: 'キャラクター', vi: 'Nhân vật' }),
+			sortValue: (row) => loc(row.name)
+		},
+		{
+			key: 'defaultClassId',
+			label: loc({ en: 'Class', ja: 'クラス', vi: 'Lớp' }),
+			sortValue: (row) => resolveClassName(row.defaultClassId)
+		},
+		{
+			key: 'baseLevel',
+			label: 'Lv',
+			align: 'center',
+			sortValue: (row) => row.baseLevel ?? 0
+		},
+		{
+			key: 'growths',
+			label: loc({ en: 'Growth Total', ja: '成長率計', vi: 'Tổng tăng trưởng' }),
+			align: 'right',
+			sortValue: (row) => (row.growths ? growthSum(row.growths) : 0)
+		},
+		{
+			key: 'titles',
+			label: loc({ en: 'Role & Title', ja: '区分・称号', vi: 'Vai trò & Danh hiệu' }),
+			sortable: false
+		}
+	]);
+</script>
+
+<svelte:head>
+	<title>
+		{selectedChar ? `${loc(selectedChar.name)} — ` : ''}{t('nav.characters')} — {t('app.title')}
+	</title>
+</svelte:head>
+
+<svelte:window
+	onkeydown={(e) => {
+		if (e.key === 'Escape' && selectedChar) {
+			closeCharacter();
+		}
+	}}
+/>
+
+<div class="space-y-6">
+	<!-- Page Heading -->
+	<div
+		class="flex flex-col gap-4 border-b border-trs-border pb-5 lg:flex-row lg:items-end lg:justify-between"
+	>
+		<div class="space-y-1.5">
+			<nav class="text-xs font-medium text-trs-muted">
+				<ol class="flex items-center gap-1.5">
+					<li><a href="{base}/" class="hover:text-trs-heading">{t('nav.home')}</a></li>
+					<li><ChevronRight class="size-3.5" aria-hidden="true" /></li>
+					<li class="text-trs-heading">{t('nav.characters')}</li>
+				</ol>
+			</nav>
+			<h1 class="font-display text-2xl font-bold text-trs-heading sm:text-3xl">
+				{t('nav.characters')}
+			</h1>
+			<p class="max-w-3xl text-sm text-trs-muted">
+				{loc({
+					en: 'All 62 playable heroes, bosses, and named NPCs from SLPS_031.77 with PS1 status sheets, portrait variants, base stats, growth rates, skills, and supports.',
+					ja: 'SLPS_031.77登録の全268名（味方62名・ボス・NPC）のPS1ステータスシート、顔グラ差分、基礎能力、成長率、習得スキル、支援関係を収録。',
+					vi: 'Danh bạ 62 nhân vật điều khiển, boss và NPC từ SLPS_031.77 kèm bảng chỉ số chuẩn PS1, chân dung đa dạng, kỹ năng và hỗ trợ.'
+				})}
+			</p>
+		</div>
+
+		<!-- View Switcher -->
+		<div class="inline-flex self-start rounded-lg border border-trs-border bg-trs-surface p-1">
+			<button
+				type="button"
+				onclick={() => (viewMode = 'grid')}
+				class="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition {viewMode ===
+				'grid'
+					? 'bg-trs-gold-soft text-trs-heading'
+					: 'text-trs-muted hover:text-trs-ink'}"
+			>
+				<LayoutGrid class="size-4" aria-hidden="true" />
+				<span>{loc({ en: 'Portrait Grid', ja: 'グリッド', vi: 'Lưới chân dung' })}</span>
+			</button>
+			<button
+				type="button"
+				onclick={() => (viewMode = 'table')}
+				class="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition {viewMode ===
+				'table'
+					? 'bg-trs-gold-soft text-trs-heading'
+					: 'text-trs-muted hover:text-trs-ink'}"
+			>
+				<TableIcon class="size-4" aria-hidden="true" />
+				<span>{loc({ en: 'Data Table', ja: 'テーブル', vi: 'Bảng dữ liệu' })}</span>
+			</button>
+		</div>
+	</div>
+
+	<!-- Role Tabs & Search -->
+	<div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+		<div class="flex flex-wrap items-center gap-2">
+			<button
+				type="button"
+				onclick={() => (roleTab = 'playable')}
+				class="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition {roleTab ===
+				'playable'
+					? 'border-[#8f7a3e] bg-[#c89a3c] text-[#2b1e10] shadow-xs'
+					: 'border-trs-border bg-trs-surface text-trs-muted hover:text-trs-ink'}"
+			>
+				<Users class="size-3.5" aria-hidden="true" />
+				<span>{t('chars.playable')}</span>
+				<span class="rounded-full bg-trs-surface/80 px-1.5 py-0.5 font-mono text-[10px] text-[#2b1e10]">
+					{playableCount}
+				</span>
+			</button>
+			<button
+				type="button"
+				onclick={() => (roleTab = 'boss')}
+				class="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition {roleTab ===
+				'boss'
+					? 'border-[#8f7a3e] bg-[#c89a3c] text-[#2b1e10] shadow-xs'
+					: 'border-trs-border bg-trs-surface text-trs-muted hover:text-trs-ink'}"
+			>
+				<Swords class="size-3.5" aria-hidden="true" />
+				<span>{loc({ en: 'Bosses', ja: 'ボス', vi: 'Boss' })}</span>
+				<span class="rounded-full bg-trs-surface/80 px-1.5 py-0.5 font-mono text-[10px] text-[#2b1e10]">
+					{bossCount}
+				</span>
+			</button>
+			<button
+				type="button"
+				onclick={() => (roleTab = 'npc')}
+				class="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition {roleTab ===
+				'npc'
+					? 'border-[#8f7a3e] bg-[#c89a3c] text-[#2b1e10] shadow-xs'
+					: 'border-trs-border bg-trs-surface text-trs-muted hover:text-trs-ink'}"
+			>
+				<Shield class="size-3.5" aria-hidden="true" />
+				<span>{loc({ en: 'NPCs / Named', ja: 'NPC・固有', vi: 'NPC' })}</span>
+				<span class="rounded-full bg-trs-surface/80 px-1.5 py-0.5 font-mono text-[10px] text-[#2b1e10]">
+					{npcCount}
+				</span>
+			</button>
+			<button
+				type="button"
+				onclick={() => (roleTab = 'all')}
+				class="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition {roleTab ===
+				'all'
+					? 'border-[#8f7a3e] bg-[#c89a3c] text-[#2b1e10] shadow-xs'
+					: 'border-trs-border bg-trs-surface text-trs-muted hover:text-trs-ink'}"
+			>
+				<span>{t('app.all')}</span>
+				<span class="rounded-full bg-trs-surface/80 px-1.5 py-0.5 font-mono text-[10px] text-[#2b1e10]">
+					{characters.length}
+				</span>
+			</button>
+		</div>
+
+		{#if viewMode === 'grid'}
+			<div class="relative w-full lg:max-w-xs">
+				<Search
+					class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-trs-muted"
+					aria-hidden="true"
+				/>
+				<input
+					type="text"
+					bind:value={searchQuery}
+					placeholder={loc({
+						en: 'Search name, class, title, #ID…',
+						ja: '名前・クラス・称号・IDで検索…',
+						vi: 'Tìm tên, lớp, danh hiệu, #ID…'
+					})}
+					class="w-full rounded-lg border border-trs-border bg-trs-surface py-1.5 pr-8 pl-9 text-sm text-trs-ink placeholder:text-trs-muted focus:border-trs-gold focus:ring-2 focus:ring-trs-gold/30"
+				/>
+				{#if searchQuery}
+					<button
+						type="button"
+						onclick={() => (searchQuery = '')}
+						class="absolute top-1/2 right-2.5 -translate-y-1/2 text-trs-muted hover:text-trs-ink"
+						aria-label={t('app.clear')}
+					>
+						<X class="size-4" />
+					</button>
+				{/if}
+			</div>
+		{/if}
+	</div>
+
+	{#if loading}
+		<div class="trs-card p-10 text-center text-sm text-trs-muted">{t('app.loading')}</div>
+	{:else if errorMsg}
+		<div class="rounded-xl border border-rose-700/40 bg-rose-50 p-6 text-sm text-rose-900">
+			{errorMsg}
+		</div>
+	{:else if viewMode === 'grid'}
+		<!-- Portrait Grid (80x80 crisp portraits, clean single-language name, multi-portrait badge) -->
+		{#if gridFiltered.length === 0}
+			<div class="trs-card p-10 text-center text-sm text-trs-muted">{t('app.noResults')}</div>
+		{:else}
+			<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+				{#each gridFiltered as ch (ch.id)}
+					{@const role = getRole(ch)}
+					{@const portraitCount = ch.portraits?.length ?? 0}
+					<button
+						type="button"
+						onclick={() => openCharacter(ch.id)}
+						class="trs-card group flex flex-col justify-between overflow-hidden text-left transition hover:-translate-y-0.5 hover:border-trs-gold"
+					>
+						<div class="flex items-start gap-3.5 p-4">
+							<PortraitBox
+								portraitId={ch.portraitId}
+								portraitPath={ch.portraitPath ?? ch.portraits?.[0]?.path ?? null}
+								alt={loc(ch.name)}
+								size="lg"
+								class="size-20!"
+								transparentBg={true}
+								tone={roleTone(role)}
+							/>
+							<div class="min-w-0 flex-1 space-y-1">
+								<div class="flex flex-wrap items-center justify-between gap-1">
+									<span class="font-mono text-[11px] font-bold text-trs-muted">
+										#{ch.id}
+									</span>
+									<span
+										class="rounded-full border px-2 py-0.5 text-[10px] font-semibold {roleBadgeClasses(
+											role
+										)}"
+									>
+										{roleLabel(role)}
+									</span>
+								</div>
+
+								<h3
+									class="truncate font-display text-base font-bold text-trs-heading group-hover:text-trs-gold-strong"
+								>
+									{loc(ch.name)}
+								</h3>
+
+								<p class="truncate text-xs font-medium text-trs-ink">
+									{resolveClassName(ch.defaultClassId)}
+									{#if ch.baseLevel}
+										<span class="font-mono text-trs-muted">• Lv {ch.baseLevel}</span>
+									{/if}
+								</p>
+
+								<div class="flex flex-wrap items-center gap-1 pt-0.5">
+									{#if ch.titles.length > 0}
+										<span class="truncate rounded bg-trs-surface-alt px-1.5 py-0.5 text-[10px] font-medium text-trs-muted">
+											{loc(ch.titles[0])}
+										</span>
+									{/if}
+									{#if portraitCount > 1}
+										<span
+											class="inline-flex items-center gap-1 rounded-full border border-[#8f7a3e] bg-[#eee4c4] px-2 py-0.5 text-[10px] font-bold text-[#6e440c]"
+										>
+											<Images class="size-2.5" aria-hidden="true" />
+											<span>
+												{loc({
+													en: `${portraitCount} Portraits`,
+													ja: `${portraitCount}種`,
+													vi: `${portraitCount} ảnh`
+												})}
+											</span>
+										</span>
+									{/if}
+								</div>
+							</div>
+						</div>
+
+						{#if ch.baseStats}
+							<div
+								class="grid grid-cols-4 border-t border-trs-border bg-trs-surface-alt/80 px-3 py-2 text-center text-[11px]"
+							>
+								<div>
+									<div class="font-mono font-bold text-trs-ink">
+										{ch.baseStats.hp}/{ch.maxHpCap ?? 60}
+									</div>
+									<div class="text-[9px] font-semibold text-trs-muted uppercase">HP</div>
+								</div>
+								<div>
+									<div class="font-mono font-bold text-trs-ink">
+										{ch.baseStats.mag > ch.baseStats.str ? ch.baseStats.mag : ch.baseStats.str}
+									</div>
+									<div class="text-[9px] font-semibold text-trs-muted uppercase">
+										{ch.baseStats.mag > ch.baseStats.str ? 'MAG' : 'STR'}
+									</div>
+								</div>
+								<div>
+									<div class="font-mono font-bold text-trs-ink">{ch.baseStats.skl}</div>
+									<div class="text-[9px] font-semibold text-trs-muted uppercase">SKL</div>
+								</div>
+								<div>
+									<div class="font-mono font-bold text-trs-ink">{ch.baseStats.agi}</div>
+									<div class="text-[9px] font-semibold text-trs-muted uppercase">AGI</div>
+								</div>
+							</div>
+						{:else if ch.growths}
+							<div
+								class="grid grid-cols-4 border-t border-trs-border bg-trs-surface-alt/80 px-3 py-2 text-center text-[11px]"
+							>
+								<div>
+									<div class="font-mono font-bold text-trs-ink">{ch.growths.hp}%</div>
+									<div class="text-[9px] font-semibold text-trs-muted uppercase">HP</div>
+								</div>
+								<div>
+									<div class="font-mono font-bold text-trs-ink">{ch.growths.str}%</div>
+									<div class="text-[9px] font-semibold text-trs-muted uppercase">STR</div>
+								</div>
+								<div>
+									<div class="font-mono font-bold text-trs-ink">{ch.growths.skl}%</div>
+									<div class="text-[9px] font-semibold text-trs-muted uppercase">SKL</div>
+								</div>
+								<div>
+									<div class="font-mono font-bold text-trs-ink">{ch.growths.agi}%</div>
+									<div class="text-[9px] font-semibold text-trs-muted uppercase">AGI</div>
+								</div>
+							</div>
+						{/if}
+					</button>
+				{/each}
+			</div>
+		{/if}
+	{:else}
+		<!-- DataTable View -->
+		<DataTable
+			rows={roleFiltered}
+			{columns}
+			bind:searchQuery
+			searchKeys={charSearchText}
+			searchPlaceholder={loc({
+				en: 'Search character name, class, title, #ID…',
+				ja: 'キャラ名・クラス・称号・IDで検索…',
+				vi: 'Tìm tên nhân vật, lớp, danh hiệu, #ID…'
+			})}
+			pageSize={50}
+			onRowClick={(row) => openCharacter(row.id)}
+		>
+			{#snippet cell(row, col)}
+				{@const role = getRole(row)}
+				{@const portraitCount = row.portraits?.length ?? 0}
+				{#if col.key === 'id'}
+					<span class="font-mono text-xs font-bold text-trs-muted">#{row.id}</span>
+				{:else if col.key === 'name'}
+					<div class="flex items-center gap-3">
+						<PortraitBox
+							portraitId={row.portraitId}
+							portraitPath={row.portraitPath ?? row.portraits?.[0]?.path ?? null}
+							alt={loc(row.name)}
+							size="md"
+							transparentBg={true}
+							tone={roleTone(role)}
+						/>
+						<div class="flex items-center gap-2">
+							<span class="font-semibold text-trs-heading">{loc(row.name)}</span>
+							{#if portraitCount > 1}
+								<span
+									class="inline-flex items-center gap-1 rounded-full border border-[#8f7a3e] bg-[#eee4c4] px-2 py-0.5 text-[10px] font-bold text-[#6e440c]"
+								>
+									<Images class="size-2.5" aria-hidden="true" />
+									<span>
+										{loc({
+											en: `${portraitCount} Portraits`,
+											ja: `${portraitCount}種`,
+											vi: `${portraitCount} ảnh`
+										})}
+									</span>
+								</span>
+							{/if}
+						</div>
+					</div>
+				{:else if col.key === 'defaultClassId'}
+					<span class="text-xs font-medium text-trs-ink">
+						{resolveClassName(row.defaultClassId)}
+					</span>
+				{:else if col.key === 'baseLevel'}
+					<span class="font-mono text-xs text-trs-ink">{row.baseLevel ?? '—'}</span>
+				{:else if col.key === 'growths'}
+					<span class="font-mono text-xs font-semibold text-trs-heading">
+						{row.growths ? `${growthSum(row.growths)}%` : '—'}
+					</span>
+				{:else if col.key === 'titles'}
+					<div class="flex flex-wrap gap-1">
+						<span class="rounded-full border px-2 py-0.5 text-[10px] font-semibold {roleBadgeClasses(role)}">
+							{roleLabel(role)}
+						</span>
+						{#each row.titles as ti}
+							<span class="rounded-full border border-trs-border bg-trs-surface-alt px-2 py-0.5 text-[10px] font-medium text-trs-ink">
+								{loc(ti)}
+							</span>
+						{/each}
+					</div>
+				{/if}
+			{/snippet}
+		</DataTable>
+	{/if}
+</div>
+
+<!-- PS1 Character Status Sheet Modal (?id=<charId>) -->
+{#if selectedChar}
+	<div
+		class="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-3 backdrop-blur-xs sm:p-6"
+		role="dialog"
+		aria-modal="true"
+		aria-label={loc(selectedChar.name)}
+	>
+		<button
+			type="button"
+			onclick={closeCharacter}
+			class="absolute inset-0 cursor-default"
+			aria-label={t('app.close')}
+		></button>
+
+		<div class="relative z-10 max-h-[92vh] w-full max-w-5xl overflow-y-auto">
+			<CharacterStatusSheet
+				character={selectedChar}
+				classesById={classMap}
+				itemsById={itemMap}
+				skillsById={skillMap}
+				charactersById={charMap}
+				{relationships}
+				onSelectCharacter={(cid) => openCharacter(cid)}
+				onClose={closeCharacter}
+			/>
+		</div>
+	</div>
+{/if}

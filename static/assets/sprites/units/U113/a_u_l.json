@@ -1,0 +1,132 @@
+{
+  "animation": "a_u_l",
+  "frameWidth": 26,
+  "frameHeight": 27,
+  "sheetWidth": 26,
+  "sheetHeight": 135,
+  "cols": 1,
+  "rows": 5,
+  "flags": 97,
+  "steps": [
+    {
+      "FrameIndex": 0,
+      "OffsetX": -4,
+      "OffsetY": -1,
+      "DurationTicks": 30
+    },
+    {
+      "FrameIndex": 1,
+      "OffsetX": 2,
+      "OffsetY": 0,
+      "DurationTicks": 6
+    },
+    {
+      "FrameIndex": 2,
+      "OffsetX": 2,
+      "OffsetY": 0,
+      "DurationTicks": 6
+    },
+    {
+      "FrameIndex": 3,
+      "OffsetX": 2,
+      "OffsetY": 0,
+      "DurationTicks": 6
+    },
+    {
+      "FrameIndex": 4,
+      "OffsetX": 2,
+      "OffsetY": 0,
+      "DurationTicks": 6
+    },
+    {
+      "FrameIndex": 3,
+      "OffsetX": 2,
+      "OffsetY": 0,
+      "DurationTicks": 6
+    },
+    {
+      "FrameIndex": 2,
+      "OffsetX": 2,
+      "OffsetY": 0,
+      "DurationTicks": 6
+    },
+    {
+      "FrameIndex": 1,
+      "OffsetX": 2,
+      "OffsetY": 0,
+      "DurationTicks": 6
+    },
+    {
+      "FrameIndex": 2,
+      "OffsetX": 2,
+      "OffsetY": 0,
+      "DurationTicks": 6
+    },
+    {
+      "FrameIndex": 3,
+      "OffsetX": 2,
+      "OffsetY": 0,
+      "DurationTicks": 6
+    },
+    {
+      "FrameIndex": 4,
+      "OffsetX": 2,
+      "OffsetY": 0,
+      "DurationTicks": 6
+    },
+    {
+      "FrameIndex": 3,
+      "OffsetX": 2,
+      "OffsetY": 0,
+      "DurationTicks": 6
+    },
+    {
+      "FrameIndex": 2,
+      "OffsetX": 2,
+      "OffsetY": 0,
+      "DurationTicks": 6
+    },
+    {
+      "FrameIndex": 1,
+      "OffsetX": 2,
+      "OffsetY": 0,
+      "DurationTicks": 6
+    },
+    {
+      "FrameIndex": 2,
+      "OffsetX": 2,
+      "OffsetY": 0,
+      "DurationTicks": 6
+    },
+    {
+      "FrameIndex": 3,
+      "OffsetX": 2,
+      "OffsetY": 0,
+      "DurationTicks": 6
+    },
+    {
+      "FrameIndex": 4,
+      "OffsetX": 2,
+      "OffsetY": 0,
+      "DurationTicks": 6
+    },
+    {
+      "FrameIndex": 3,
+      "OffsetX": 2,
+      "OffsetY": 0,
+      "DurationTicks": 6
+    },
+    {
+      "FrameIndex": 2,
+      "OffsetX": 2,
+      "OffsetY": 0,
+      "DurationTicks": 6
+    },
+    {
+      "FrameIndex": 0,
+      "OffsetX": -4,
+      "OffsetY": -1,
+      "DurationTicks": 6
+    }
+  ]
+}

@@ -1,0 +1,1986 @@
+{
+  "sourceOffset": "0xACF84",
+  "recordCount": 59,
+  "edgeCount": 127,
+  "supportRange": 3,
+  "records": [
+    {
+      "targetId": 1,
+      "supporters": [
+        {
+          "supporterId": 3,
+          "bonus": 5,
+          "type": "retainer",
+          "relationType": "retainer"
+        },
+        {
+          "supporterId": 4,
+          "bonus": 5,
+          "type": "retainer",
+          "relationType": "retainer"
+        },
+        {
+          "supporterId": 37,
+          "bonus": 10,
+          "type": "comrade",
+          "relationType": "comrade"
+        },
+        {
+          "supporterId": 5,
+          "bonus": 5,
+          "type": "comrade",
+          "relationType": "comrade"
+        }
+      ]
+    },
+    {
+      "targetId": 37,
+      "supporters": [
+        {
+          "supporterId": 1,
+          "bonus": 10,
+          "type": "comrade",
+          "relationType": "comrade"
+        },
+        {
+          "supporterId": 2,
+          "bonus": 5,
+          "type": "retainer",
+          "relationType": "retainer"
+        },
+        {
+          "supporterId": 29,
+          "bonus": 5,
+          "type": "comrade",
+          "relationType": "comrade"
+        }
+      ]
+    },
+    {
+      "targetId": 38,
+      "supporters": [
+        {
+          "supporterId": 69,
+          "bonus": 5,
+          "type": "family",
+          "relationType": "family"
+        },
+        {
+          "supporterId": 37,
+          "bonus": 10,
+          "type": "comrade",
+          "relationType": "comrade"
+        },
+        {
+          "supporterId": 156,
+          "bonus": 15,
+          "type": "lover",
+          "relationType": "lover"
+        },
+        {
+          "supporterId": 9,
+          "bonus": 5,
+          "type": "rival",
+          "relationType": "rival"
+        }
+      ]
+    },
+    {
+      "targetId": 10,
+      "supporters": [
+        {
+          "supporterId": 7,
+          "bonus": 5,
+          "type": "comrade",
+          "relationType": "comrade"
+        },
+        {
+          "supporterId": 8,
+          "bonus": 8,
+          "type": "retainer",
+          "relationType": "retainer"
+        },
+        {
+          "supporterId": 15,
+          "bonus": 10,
+          "type": "comrade",
+          "relationType": "comrade"
+        },
+        {
+          "supporterId": 22,
+          "bonus": 5,
+          "type": "comrade",
+          "relationType": "comrade"
+        },
+        {
+          "supporterId": 65,
+          "bonus": 5,
+          "type": "comrade",
+          "relationType": "comrade"
+        }
+      ]
+    },
+    {
+      "targetId": 20,
+      "supporters": [
+        {
+          "supporterId": 29,
+          "bonus": 5,
+          "type": "comrade",
+          "relationType": "comrade"
+        },
+        {
+          "supporterId": 146,
+          "bonus": 15,
+          "type": "comrade",
+          "relationType": "comrade"
+        },
+        {
+          "supporterId": 85,
+          "bonus": 5,
+          "type": "comrade",
+          "relationType": "comrade"
+        },
+        {
+          "supporterId": 88,
+          "bonus": 15,
+          "type": "retainer",
+          "relationType": "retainer"
+        },
+        {
+          "supporterId": 53,
+          "bonus": 5,
+          "type": "comrade",
+          "relationType": "comrade"
+        }
+      ]
+    },
+    {
+      "targetId": 3,
+      "supporters": [
+        {
+          "supporterId": 31,
+          "bonus": 15,
+          "type": "lover",
+          "relationType": "lover"
+        },
+        {
+          "supporterId": 4,
+          "bonus": 5,
+          "type": "comrade",
+          "relationType": "comrade"
+        }
+      ]
+    },
+    {
+      "targetId": 4,
+      "supporters": [
+        {
+          "supporterId": 3,
+          "bonus": 5,
+          "type": "comrade",
+          "relationType": "comrade"
+        },
+        {
+          "supporterId": 36,
+          "bonus": 5,
+          "type": "lover",
+          "relationType": "lover"
+        }
+      ]
+    },
+    {
+      "targetId": 43,
+      "supporters": [
+        {
+          "supporterId": 31,
+          "bonus": 5,
+          "type": "sibling",
+          "relationType": "sibling"
+        }
+      ]
+    },
+    {
+      "targetId": 31,
+      "supporters": [
+        {
+          "supporterId": 3,
+          "bonus": 15,
+          "type": "lover",
+          "relationType": "lover"
+        },
+        {
+          "supporterId": 43,
+          "bonus": 15,
+          "type": "sibling",
+          "relationType": "sibling"
+        }
+      ]
+    },
+    {
+      "targetId": 36,
+      "supporters": [
+        {
+          "supporterId": 3,
+          "bonus": 5,
+          "type": "comrade",
+          "relationType": "comrade"
+        },
+        {
+          "supporterId": 4,
+          "bonus": 5,
+          "type": "lover",
+          "relationType": "lover"
+        }
+      ]
+    },
+    {
+      "targetId": 68,
+      "supporters": [
+        {
+          "supporterId": 5,
+          "bonus": 10,
+          "type": "family",
+          "relationType": "family"
+        },
+        {
+          "supporterId": 6,
+          "bonus": 5,
+          "type": "retainer",
+          "relationType": "retainer"
+        }
+      ]
+    },
+    {
+      "targetId": 45,
+      "supporters": [
+        {
+          "supporterId": 5,
+          "bonus": 6,
+          "type": "retainer",
+          "relationType": "retainer"
+        },
+        {
+          "supporterId": 41,
+          "bonus": 10,
+          "type": "comrade",
+          "relationType": "comrade"
+        },
+        {
+          "supporterId": 40,
+          "bonus": 15,
+          "type": "retainer",
+          "relationType": "retainer"
+        }
+      ]
+    },
+    {
+      "targetId": 40,
+      "supporters": [
+        {
+          "supporterId": 45,
+          "bonus": 8,
+          "type": "retainer",
+          "relationType": "retainer"
+        }
+      ]
+    },
+    {
+      "targetId": 6,
+      "supporters": [
+        {
+          "supporterId": 5,
+          "bonus": 5,
+          "type": "retainer",
+          "relationType": "retainer"
+        }
+      ]
+    },
+    {
+      "targetId": 5,
+      "supporters": [
+        {
+          "supporterId": 6,
+          "bonus": 10,
+          "type": "retainer",
+          "relationType": "retainer"
+        },
+        {
+          "supporterId": 68,
+          "bonus": 15,
+          "type": "family",
+          "relationType": "family"
+        },
+        {
+          "supporterId": 19,
+          "bonus": 5,
+          "type": "retainer",
+          "relationType": "retainer"
+        },
+        {
+          "supporterId": 45,
+          "bonus": 5,
+          "type": "retainer",
+          "relationType": "retainer"
+        },
+        {
+          "supporterId": 74,
+          "bonus": 5,
+          "type": "comrade",
+          "relationType": "comrade"
+        }
+      ]
+    },
+    {
+      "targetId": 65,
+      "supporters": [
+        {
+          "supporterId": 8,
+          "bonus": 5,
+          "type": "sibling",
+          "relationType": "sibling"
+        },
+        {
+          "supporterId": 17,
+          "bonus": 5,
+          "type": "comrade",
+          "relationType": "comrade"
+        }
+      ]
+    },
+    {
+      "targetId": 8,
+      "supporters": [
+        {
+          "supporterId": 17,
+          "bonus": 5,
+          "type": "comrade",
+          "relationType": "comrade"
+        },
+        {
+          "supporterId": 65,
+          "bonus": 6,
+          "type": "sibling",
+          "relationType": "sibling"
+        }
+      ]
+    },
+    {
+      "targetId": 69,
+      "supporters": [
+        {
+          "supporterId": 9,
+          "bonus": 5,
+          "type": "retainer",
+          "relationType": "retainer"
+        }
+      ]
+    },
+    {
+      "targetId": 11,
+      "supporters": [
+        {
+          "supporterId": 19,
+          "bonus": 5,
+          "type": "rival",
+          "relationType": "rival"
+        }
+      ]
+    },
+    {
+      "targetId": 19,
+      "supporters": [
+        {
+          "supporterId": 11,
+          "bonus": 5,
+          "type": "rival",
+          "relationType": "rival"
+        }
+      ]
+    },
+    {
+      "targetId": 32,
+      "supporters": [
+        {
+          "supporterId": 13,
+          "bonus": 5,
+          "type": "comrade",
+          "relationType": "comrade"
+        },
+        {
+          "supporterId": 35,
+          "bonus": 8,
+          "type": "lover",
+          "relationType": "lover"
+        }
+      ]
+    },
+    {
+      "targetId": 9,
+      "supporters": [
+        {
+          "supporterId": 69,
+          "bonus": 10,
+          "type": "retainer",
+          "relationType": "retainer"
+        },
+        {
+          "supporterId": 38,
+          "bonus": 5,
+          "type": "rival",
+          "relationType": "rival"
+        }
+      ]
+    },
+    {
+      "targetId": 34,
+      "supporters": [
+        {
+          "supporterId": 15,
+          "bonus": 5,
+          "type": "sibling",
+          "relationType": "sibling"
+        },
+        {
+          "supporterId": 73,
+          "bonus": 5,
+          "type": "sibling",
+          "relationType": "sibling"
+        },
+        {
+          "supporterId": 33,
+          "bonus": 10,
+          "type": "comrade",
+          "relationType": "comrade"
+        }
+      ]
+    },
+    {
+      "targetId": 73,
+      "supporters": [
+        {
+          "supporterId": 15,
+          "bonus": 5,
+          "type": "sibling",
+          "relationType": "sibling"
+        },
+        {
+          "supporterId": 34,
+          "bonus": 5,
+          "type": "sibling",
+          "relationType": "sibling"
+        }
+      ]
+    },
+    {
+      "targetId": 15,
+      "supporters": [
+        {
+          "supporterId": 34,
+          "bonus": 5,
+          "type": "sibling",
+          "relationType": "sibling"
+        },
+        {
+          "supporterId": 73,
+          "bonus": 5,
+          "type": "sibling",
+          "relationType": "sibling"
+        }
+      ]
+    },
+    {
+      "targetId": 29,
+      "supporters": [
+        {
+          "supporterId": 53,
+          "bonus": 10,
+          "type": "comrade",
+          "relationType": "comrade"
+        },
+        {
+          "supporterId": 20,
+          "bonus": 5,
+          "type": "comrade",
+          "relationType": "comrade"
+        }
+      ]
+    },
+    {
+      "targetId": 53,
+      "supporters": [
+        {
+          "supporterId": 20,
+          "bonus": 5,
+          "type": "comrade",
+          "relationType": "comrade"
+        }
+      ]
+    },
+    {
+      "targetId": 7,
+      "supporters": [
+        {
+          "supporterId": 21,
+          "bonus": 5,
+          "type": "sibling",
+          "relationType": "sibling"
+        },
+        {
+          "supporterId": 83,
+          "bonus": 10,
+          "type": "comrade",
+          "relationType": "comrade"
+        },
+        {
+          "supporterId": 10,
+          "bonus": 5,
+          "type": "comrade",
+          "relationType": "comrade"
+        }
+      ]
+    },
+    {
+      "targetId": 35,
+      "supporters": [
+        {
+          "supporterId": 22,
+          "bonus": 10,
+          "type": "sibling",
+          "relationType": "sibling"
+        },
+        {
+          "supporterId": 32,
+          "bonus": 10,
+          "type": "lover",
+          "relationType": "lover"
+        },
+        {
+          "supporterId": 10,
+          "bonus": 7,
+          "type": "comrade",
+          "relationType": "comrade"
+        }
+      ]
+    },
+    {
+      "targetId": 30,
+      "supporters": [
+        {
+          "supporterId": 22,
+          "bonus": 5,
+          "type": "comrade",
+          "relationType": "comrade"
+        },
+        {
+          "supporterId": 25,
+          "bonus": 5,
+          "type": "retainer",
+          "relationType": "retainer"
+        },
+        {
+          "supporterId": 85,
+          "bonus": 15,
+          "type": "sibling",
+          "relationType": "sibling"
+        }
+      ]
+    },
+    {
+      "targetId": 28,
+      "supporters": [
+        {
+          "supporterId": 23,
+          "bonus": 10,
+          "type": "lover",
+          "relationType": "lover"
+        },
+        {
+          "supporterId": 77,
+          "bonus": 5,
+          "type": "comrade",
+          "relationType": "comrade"
+        }
+      ]
+    },
+    {
+      "targetId": 25,
+      "supporters": [
+        {
+          "supporterId": 23,
+          "bonus": 5,
+          "type": "retainer",
+          "relationType": "retainer"
+        },
+        {
+          "supporterId": 27,
+          "bonus": 10,
+          "type": "retainer",
+          "relationType": "retainer"
+        },
+        {
+          "supporterId": 30,
+          "bonus": 10,
+          "type": "retainer",
+          "relationType": "retainer"
+        }
+      ]
+    },
+    {
+      "targetId": 27,
+      "supporters": [
+        {
+          "supporterId": 25,
+          "bonus": 5,
+          "type": "retainer",
+          "relationType": "retainer"
+        }
+      ]
+    },
+    {
+      "targetId": 41,
+      "supporters": [
+        {
+          "supporterId": 45,
+          "bonus": 5,
+          "type": "comrade",
+          "relationType": "comrade"
+        },
+        {
+          "supporterId": 24,
+          "bonus": 15,
+          "type": "lover",
+          "relationType": "lover"
+        }
+      ]
+    },
+    {
+      "targetId": 23,
+      "supporters": [
+        {
+          "supporterId": 28,
+          "bonus": 5,
+          "type": "lover",
+          "relationType": "lover"
+        }
+      ]
+    },
+    {
+      "targetId": 77,
+      "supporters": [
+        {
+          "supporterId": 28,
+          "bonus": 5,
+          "type": "comrade",
+          "relationType": "comrade"
+        }
+      ]
+    },
+    {
+      "targetId": 85,
+      "supporters": [
+        {
+          "supporterId": 30,
+          "bonus": 10,
+          "type": "sibling",
+          "relationType": "sibling"
+        },
+        {
+          "supporterId": 75,
+          "bonus": 5,
+          "type": "comrade",
+          "relationType": "comrade"
+        }
+      ]
+    },
+    {
+      "targetId": 22,
+      "supporters": [
+        {
+          "supporterId": 30,
+          "bonus": 5,
+          "type": "comrade",
+          "relationType": "comrade"
+        },
+        {
+          "supporterId": 35,
+          "bonus": 9,
+          "type": "sibling",
+          "relationType": "sibling"
+        },
+        {
+          "supporterId": 10,
+          "bonus": 5,
+          "type": "comrade",
+          "relationType": "comrade"
+        }
+      ]
+    },
+    {
+      "targetId": 33,
+      "supporters": [
+        {
+          "supporterId": 34,
+          "bonus": 10,
+          "type": "comrade",
+          "relationType": "comrade"
+        }
+      ]
+    },
+    {
+      "targetId": 48,
+      "supporters": [
+        {
+          "supporterId": 73,
+          "bonus": 15,
+          "type": "retainer",
+          "relationType": "retainer"
+        },
+        {
+          "supporterId": 47,
+          "bonus": 15,
+          "type": "sibling",
+          "relationType": "sibling"
+        }
+      ]
+    },
+    {
+      "targetId": 72,
+      "supporters": [
+        {
+          "supporterId": 83,
+          "bonus": 5,
+          "type": "lover",
+          "relationType": "lover"
+        }
+      ]
+    },
+    {
+      "targetId": 44,
+      "supporters": [
+        {
+          "supporterId": 74,
+          "bonus": 9,
+          "type": "sibling",
+          "relationType": "sibling"
+        }
+      ]
+    },
+    {
+      "targetId": 74,
+      "supporters": [
+        {
+          "supporterId": 44,
+          "bonus": 10,
+          "type": "sibling",
+          "relationType": "sibling"
+        }
+      ]
+    },
+    {
+      "targetId": 129,
+      "supporters": [
+        {
+          "supporterId": 49,
+          "bonus": 5,
+          "type": "lover",
+          "relationType": "lover"
+        }
+      ]
+    },
+    {
+      "targetId": 47,
+      "supporters": [
+        {
+          "supporterId": 49,
+          "bonus": 5,
+          "type": "family",
+          "relationType": "family"
+        },
+        {
+          "supporterId": 73,
+          "bonus": 5,
+          "type": "retainer",
+          "relationType": "retainer"
+        }
+      ]
+    },
+    {
+      "targetId": 49,
+      "supporters": [
+        {
+          "supporterId": 47,
+          "bonus": 5,
+          "type": "family",
+          "relationType": "family"
+        }
+      ]
+    },
+    {
+      "targetId": 13,
+      "supporters": [
+        {
+          "supporterId": 32,
+          "bonus": 5,
+          "type": "comrade",
+          "relationType": "comrade"
+        }
+      ]
+    },
+    {
+      "targetId": 156,
+      "supporters": [
+        {
+          "supporterId": 38,
+          "bonus": 10,
+          "type": "lover",
+          "relationType": "lover"
+        }
+      ]
+    },
+    {
+      "targetId": 75,
+      "supporters": [
+        {
+          "supporterId": 85,
+          "bonus": 3,
+          "type": "comrade",
+          "relationType": "comrade"
+        }
+      ]
+    },
+    {
+      "targetId": 83,
+      "supporters": [
+        {
+          "supporterId": 72,
+          "bonus": 15,
+          "type": "lover",
+          "relationType": "lover"
+        }
+      ]
+    },
+    {
+      "targetId": 127,
+      "supporters": [
+        {
+          "supporterId": 84,
+          "bonus": 15,
+          "type": "lover",
+          "relationType": "lover"
+        }
+      ]
+    },
+    {
+      "targetId": 131,
+      "supporters": [
+        {
+          "supporterId": 28,
+          "bonus": 5,
+          "type": "comrade",
+          "relationType": "comrade"
+        }
+      ]
+    },
+    {
+      "targetId": 18,
+      "supporters": [
+        {
+          "supporterId": 21,
+          "bonus": 15,
+          "type": "lover",
+          "relationType": "lover"
+        }
+      ]
+    },
+    {
+      "targetId": 21,
+      "supporters": [
+        {
+          "supporterId": 18,
+          "bonus": 15,
+          "type": "lover",
+          "relationType": "lover"
+        },
+        {
+          "supporterId": 7,
+          "bonus": 5,
+          "type": "sibling",
+          "relationType": "sibling"
+        },
+        {
+          "supporterId": 83,
+          "bonus": 10,
+          "type": "comrade",
+          "relationType": "comrade"
+        }
+      ]
+    },
+    {
+      "targetId": 170,
+      "supporters": [
+        {
+          "supporterId": 171,
+          "bonus": 10,
+          "type": "comrade",
+          "relationType": "comrade"
+        },
+        {
+          "supporterId": 172,
+          "bonus": 10,
+          "type": "comrade",
+          "relationType": "comrade"
+        },
+        {
+          "supporterId": 173,
+          "bonus": 10,
+          "type": "comrade",
+          "relationType": "comrade"
+        },
+        {
+          "supporterId": 174,
+          "bonus": 10,
+          "type": "comrade",
+          "relationType": "comrade"
+        }
+      ]
+    },
+    {
+      "targetId": 171,
+      "supporters": [
+        {
+          "supporterId": 170,
+          "bonus": 10,
+          "type": "comrade",
+          "relationType": "comrade"
+        },
+        {
+          "supporterId": 172,
+          "bonus": 10,
+          "type": "comrade",
+          "relationType": "comrade"
+        },
+        {
+          "supporterId": 173,
+          "bonus": 10,
+          "type": "comrade",
+          "relationType": "comrade"
+        },
+        {
+          "supporterId": 174,
+          "bonus": 10,
+          "type": "comrade",
+          "relationType": "comrade"
+        }
+      ]
+    },
+    {
+      "targetId": 172,
+      "supporters": [
+        {
+          "supporterId": 170,
+          "bonus": 10,
+          "type": "comrade",
+          "relationType": "comrade"
+        },
+        {
+          "supporterId": 171,
+          "bonus": 10,
+          "type": "comrade",
+          "relationType": "comrade"
+        },
+        {
+          "supporterId": 173,
+          "bonus": 10,
+          "type": "comrade",
+          "relationType": "comrade"
+        },
+        {
+          "supporterId": 174,
+          "bonus": 10,
+          "type": "comrade",
+          "relationType": "comrade"
+        }
+      ]
+    },
+    {
+      "targetId": 173,
+      "supporters": [
+        {
+          "supporterId": 170,
+          "bonus": 10,
+          "type": "comrade",
+          "relationType": "comrade"
+        },
+        {
+          "supporterId": 171,
+          "bonus": 10,
+          "type": "comrade",
+          "relationType": "comrade"
+        },
+        {
+          "supporterId": 172,
+          "bonus": 10,
+          "type": "comrade",
+          "relationType": "comrade"
+        },
+        {
+          "supporterId": 174,
+          "bonus": 10,
+          "type": "comrade",
+          "relationType": "comrade"
+        }
+      ]
+    },
+    {
+      "targetId": 174,
+      "supporters": [
+        {
+          "supporterId": 170,
+          "bonus": 10,
+          "type": "comrade",
+          "relationType": "comrade"
+        },
+        {
+          "supporterId": 171,
+          "bonus": 10,
+          "type": "comrade",
+          "relationType": "comrade"
+        },
+        {
+          "supporterId": 172,
+          "bonus": 10,
+          "type": "comrade",
+          "relationType": "comrade"
+        },
+        {
+          "supporterId": 173,
+          "bonus": 10,
+          "type": "comrade",
+          "relationType": "comrade"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "targetId": 1,
+      "supporterId": 3,
+      "bonus": 5,
+      "type": "retainer",
+      "relationType": "retainer"
+    },
+    {
+      "targetId": 1,
+      "supporterId": 4,
+      "bonus": 5,
+      "type": "retainer",
+      "relationType": "retainer"
+    },
+    {
+      "targetId": 1,
+      "supporterId": 37,
+      "bonus": 10,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 1,
+      "supporterId": 5,
+      "bonus": 5,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 37,
+      "supporterId": 1,
+      "bonus": 10,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 37,
+      "supporterId": 2,
+      "bonus": 5,
+      "type": "retainer",
+      "relationType": "retainer"
+    },
+    {
+      "targetId": 37,
+      "supporterId": 29,
+      "bonus": 5,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 38,
+      "supporterId": 69,
+      "bonus": 5,
+      "type": "family",
+      "relationType": "family"
+    },
+    {
+      "targetId": 38,
+      "supporterId": 37,
+      "bonus": 10,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 38,
+      "supporterId": 156,
+      "bonus": 15,
+      "type": "lover",
+      "relationType": "lover"
+    },
+    {
+      "targetId": 38,
+      "supporterId": 9,
+      "bonus": 5,
+      "type": "rival",
+      "relationType": "rival"
+    },
+    {
+      "targetId": 10,
+      "supporterId": 7,
+      "bonus": 5,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 10,
+      "supporterId": 8,
+      "bonus": 8,
+      "type": "retainer",
+      "relationType": "retainer"
+    },
+    {
+      "targetId": 10,
+      "supporterId": 15,
+      "bonus": 10,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 10,
+      "supporterId": 22,
+      "bonus": 5,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 10,
+      "supporterId": 65,
+      "bonus": 5,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 20,
+      "supporterId": 29,
+      "bonus": 5,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 20,
+      "supporterId": 146,
+      "bonus": 15,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 20,
+      "supporterId": 85,
+      "bonus": 5,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 20,
+      "supporterId": 88,
+      "bonus": 15,
+      "type": "retainer",
+      "relationType": "retainer"
+    },
+    {
+      "targetId": 20,
+      "supporterId": 53,
+      "bonus": 5,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 3,
+      "supporterId": 31,
+      "bonus": 15,
+      "type": "lover",
+      "relationType": "lover"
+    },
+    {
+      "targetId": 3,
+      "supporterId": 4,
+      "bonus": 5,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 4,
+      "supporterId": 3,
+      "bonus": 5,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 4,
+      "supporterId": 36,
+      "bonus": 5,
+      "type": "lover",
+      "relationType": "lover"
+    },
+    {
+      "targetId": 43,
+      "supporterId": 31,
+      "bonus": 5,
+      "type": "sibling",
+      "relationType": "sibling"
+    },
+    {
+      "targetId": 31,
+      "supporterId": 3,
+      "bonus": 15,
+      "type": "lover",
+      "relationType": "lover"
+    },
+    {
+      "targetId": 31,
+      "supporterId": 43,
+      "bonus": 15,
+      "type": "sibling",
+      "relationType": "sibling"
+    },
+    {
+      "targetId": 36,
+      "supporterId": 3,
+      "bonus": 5,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 36,
+      "supporterId": 4,
+      "bonus": 5,
+      "type": "lover",
+      "relationType": "lover"
+    },
+    {
+      "targetId": 68,
+      "supporterId": 5,
+      "bonus": 10,
+      "type": "family",
+      "relationType": "family"
+    },
+    {
+      "targetId": 68,
+      "supporterId": 6,
+      "bonus": 5,
+      "type": "retainer",
+      "relationType": "retainer"
+    },
+    {
+      "targetId": 45,
+      "supporterId": 5,
+      "bonus": 6,
+      "type": "retainer",
+      "relationType": "retainer"
+    },
+    {
+      "targetId": 45,
+      "supporterId": 41,
+      "bonus": 10,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 45,
+      "supporterId": 40,
+      "bonus": 15,
+      "type": "retainer",
+      "relationType": "retainer"
+    },
+    {
+      "targetId": 40,
+      "supporterId": 45,
+      "bonus": 8,
+      "type": "retainer",
+      "relationType": "retainer"
+    },
+    {
+      "targetId": 6,
+      "supporterId": 5,
+      "bonus": 5,
+      "type": "retainer",
+      "relationType": "retainer"
+    },
+    {
+      "targetId": 5,
+      "supporterId": 6,
+      "bonus": 10,
+      "type": "retainer",
+      "relationType": "retainer"
+    },
+    {
+      "targetId": 5,
+      "supporterId": 68,
+      "bonus": 15,
+      "type": "family",
+      "relationType": "family"
+    },
+    {
+      "targetId": 5,
+      "supporterId": 19,
+      "bonus": 5,
+      "type": "retainer",
+      "relationType": "retainer"
+    },
+    {
+      "targetId": 5,
+      "supporterId": 45,
+      "bonus": 5,
+      "type": "retainer",
+      "relationType": "retainer"
+    },
+    {
+      "targetId": 5,
+      "supporterId": 74,
+      "bonus": 5,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 65,
+      "supporterId": 8,
+      "bonus": 5,
+      "type": "sibling",
+      "relationType": "sibling"
+    },
+    {
+      "targetId": 65,
+      "supporterId": 17,
+      "bonus": 5,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 8,
+      "supporterId": 17,
+      "bonus": 5,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 8,
+      "supporterId": 65,
+      "bonus": 6,
+      "type": "sibling",
+      "relationType": "sibling"
+    },
+    {
+      "targetId": 69,
+      "supporterId": 9,
+      "bonus": 5,
+      "type": "retainer",
+      "relationType": "retainer"
+    },
+    {
+      "targetId": 11,
+      "supporterId": 19,
+      "bonus": 5,
+      "type": "rival",
+      "relationType": "rival"
+    },
+    {
+      "targetId": 19,
+      "supporterId": 11,
+      "bonus": 5,
+      "type": "rival",
+      "relationType": "rival"
+    },
+    {
+      "targetId": 32,
+      "supporterId": 13,
+      "bonus": 5,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 32,
+      "supporterId": 35,
+      "bonus": 8,
+      "type": "lover",
+      "relationType": "lover"
+    },
+    {
+      "targetId": 9,
+      "supporterId": 69,
+      "bonus": 10,
+      "type": "retainer",
+      "relationType": "retainer"
+    },
+    {
+      "targetId": 9,
+      "supporterId": 38,
+      "bonus": 5,
+      "type": "rival",
+      "relationType": "rival"
+    },
+    {
+      "targetId": 34,
+      "supporterId": 15,
+      "bonus": 5,
+      "type": "sibling",
+      "relationType": "sibling"
+    },
+    {
+      "targetId": 34,
+      "supporterId": 73,
+      "bonus": 5,
+      "type": "sibling",
+      "relationType": "sibling"
+    },
+    {
+      "targetId": 34,
+      "supporterId": 33,
+      "bonus": 10,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 73,
+      "supporterId": 15,
+      "bonus": 5,
+      "type": "sibling",
+      "relationType": "sibling"
+    },
+    {
+      "targetId": 73,
+      "supporterId": 34,
+      "bonus": 5,
+      "type": "sibling",
+      "relationType": "sibling"
+    },
+    {
+      "targetId": 15,
+      "supporterId": 34,
+      "bonus": 5,
+      "type": "sibling",
+      "relationType": "sibling"
+    },
+    {
+      "targetId": 15,
+      "supporterId": 73,
+      "bonus": 5,
+      "type": "sibling",
+      "relationType": "sibling"
+    },
+    {
+      "targetId": 29,
+      "supporterId": 53,
+      "bonus": 10,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 29,
+      "supporterId": 20,
+      "bonus": 5,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 53,
+      "supporterId": 20,
+      "bonus": 5,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 7,
+      "supporterId": 21,
+      "bonus": 5,
+      "type": "sibling",
+      "relationType": "sibling"
+    },
+    {
+      "targetId": 7,
+      "supporterId": 83,
+      "bonus": 10,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 7,
+      "supporterId": 10,
+      "bonus": 5,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 35,
+      "supporterId": 22,
+      "bonus": 10,
+      "type": "sibling",
+      "relationType": "sibling"
+    },
+    {
+      "targetId": 35,
+      "supporterId": 32,
+      "bonus": 10,
+      "type": "lover",
+      "relationType": "lover"
+    },
+    {
+      "targetId": 35,
+      "supporterId": 10,
+      "bonus": 7,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 30,
+      "supporterId": 22,
+      "bonus": 5,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 30,
+      "supporterId": 25,
+      "bonus": 5,
+      "type": "retainer",
+      "relationType": "retainer"
+    },
+    {
+      "targetId": 30,
+      "supporterId": 85,
+      "bonus": 15,
+      "type": "sibling",
+      "relationType": "sibling"
+    },
+    {
+      "targetId": 28,
+      "supporterId": 23,
+      "bonus": 10,
+      "type": "lover",
+      "relationType": "lover"
+    },
+    {
+      "targetId": 28,
+      "supporterId": 77,
+      "bonus": 5,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 25,
+      "supporterId": 23,
+      "bonus": 5,
+      "type": "retainer",
+      "relationType": "retainer"
+    },
+    {
+      "targetId": 25,
+      "supporterId": 27,
+      "bonus": 10,
+      "type": "retainer",
+      "relationType": "retainer"
+    },
+    {
+      "targetId": 25,
+      "supporterId": 30,
+      "bonus": 10,
+      "type": "retainer",
+      "relationType": "retainer"
+    },
+    {
+      "targetId": 27,
+      "supporterId": 25,
+      "bonus": 5,
+      "type": "retainer",
+      "relationType": "retainer"
+    },
+    {
+      "targetId": 41,
+      "supporterId": 45,
+      "bonus": 5,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 41,
+      "supporterId": 24,
+      "bonus": 15,
+      "type": "lover",
+      "relationType": "lover"
+    },
+    {
+      "targetId": 23,
+      "supporterId": 28,
+      "bonus": 5,
+      "type": "lover",
+      "relationType": "lover"
+    },
+    {
+      "targetId": 77,
+      "supporterId": 28,
+      "bonus": 5,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 85,
+      "supporterId": 30,
+      "bonus": 10,
+      "type": "sibling",
+      "relationType": "sibling"
+    },
+    {
+      "targetId": 85,
+      "supporterId": 75,
+      "bonus": 5,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 22,
+      "supporterId": 30,
+      "bonus": 5,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 22,
+      "supporterId": 35,
+      "bonus": 9,
+      "type": "sibling",
+      "relationType": "sibling"
+    },
+    {
+      "targetId": 22,
+      "supporterId": 10,
+      "bonus": 5,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 33,
+      "supporterId": 34,
+      "bonus": 10,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 48,
+      "supporterId": 73,
+      "bonus": 15,
+      "type": "retainer",
+      "relationType": "retainer"
+    },
+    {
+      "targetId": 48,
+      "supporterId": 47,
+      "bonus": 15,
+      "type": "sibling",
+      "relationType": "sibling"
+    },
+    {
+      "targetId": 72,
+      "supporterId": 83,
+      "bonus": 5,
+      "type": "lover",
+      "relationType": "lover"
+    },
+    {
+      "targetId": 44,
+      "supporterId": 74,
+      "bonus": 9,
+      "type": "sibling",
+      "relationType": "sibling"
+    },
+    {
+      "targetId": 74,
+      "supporterId": 44,
+      "bonus": 10,
+      "type": "sibling",
+      "relationType": "sibling"
+    },
+    {
+      "targetId": 129,
+      "supporterId": 49,
+      "bonus": 5,
+      "type": "lover",
+      "relationType": "lover"
+    },
+    {
+      "targetId": 47,
+      "supporterId": 49,
+      "bonus": 5,
+      "type": "family",
+      "relationType": "family"
+    },
+    {
+      "targetId": 47,
+      "supporterId": 73,
+      "bonus": 5,
+      "type": "retainer",
+      "relationType": "retainer"
+    },
+    {
+      "targetId": 49,
+      "supporterId": 47,
+      "bonus": 5,
+      "type": "family",
+      "relationType": "family"
+    },
+    {
+      "targetId": 13,
+      "supporterId": 32,
+      "bonus": 5,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 156,
+      "supporterId": 38,
+      "bonus": 10,
+      "type": "lover",
+      "relationType": "lover"
+    },
+    {
+      "targetId": 75,
+      "supporterId": 85,
+      "bonus": 3,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 83,
+      "supporterId": 72,
+      "bonus": 15,
+      "type": "lover",
+      "relationType": "lover"
+    },
+    {
+      "targetId": 127,
+      "supporterId": 84,
+      "bonus": 15,
+      "type": "lover",
+      "relationType": "lover"
+    },
+    {
+      "targetId": 131,
+      "supporterId": 28,
+      "bonus": 5,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 18,
+      "supporterId": 21,
+      "bonus": 15,
+      "type": "lover",
+      "relationType": "lover"
+    },
+    {
+      "targetId": 21,
+      "supporterId": 18,
+      "bonus": 15,
+      "type": "lover",
+      "relationType": "lover"
+    },
+    {
+      "targetId": 21,
+      "supporterId": 7,
+      "bonus": 5,
+      "type": "sibling",
+      "relationType": "sibling"
+    },
+    {
+      "targetId": 21,
+      "supporterId": 83,
+      "bonus": 10,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 170,
+      "supporterId": 171,
+      "bonus": 10,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 170,
+      "supporterId": 172,
+      "bonus": 10,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 170,
+      "supporterId": 173,
+      "bonus": 10,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 170,
+      "supporterId": 174,
+      "bonus": 10,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 171,
+      "supporterId": 170,
+      "bonus": 10,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 171,
+      "supporterId": 172,
+      "bonus": 10,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 171,
+      "supporterId": 173,
+      "bonus": 10,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 171,
+      "supporterId": 174,
+      "bonus": 10,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 172,
+      "supporterId": 170,
+      "bonus": 10,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 172,
+      "supporterId": 171,
+      "bonus": 10,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 172,
+      "supporterId": 173,
+      "bonus": 10,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 172,
+      "supporterId": 174,
+      "bonus": 10,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 173,
+      "supporterId": 170,
+      "bonus": 10,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 173,
+      "supporterId": 171,
+      "bonus": 10,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 173,
+      "supporterId": 172,
+      "bonus": 10,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 173,
+      "supporterId": 174,
+      "bonus": 10,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 174,
+      "supporterId": 170,
+      "bonus": 10,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 174,
+      "supporterId": 171,
+      "bonus": 10,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 174,
+      "supporterId": 172,
+      "bonus": 10,
+      "type": "comrade",
+      "relationType": "comrade"
+    },
+    {
+      "targetId": 174,
+      "supporterId": 173,
+      "bonus": 10,
+      "type": "comrade",
+      "relationType": "comrade"
+    }
+  ],
+  "auras": [
+    {
+      "skillId": 23,
+      "key": "charisma",
+      "range": 3,
+      "hit": 5,
+      "avoid": 5,
+      "crit": 5,
+      "critEva": 5
+    },
+    {
+      "skillId": null,
+      "key": "rans_mirror",
+      "itemId": 202,
+      "range": 3,
+      "hit": 5,
+      "avoid": 5,
+      "crit": 5,
+      "critEva": 5
+    },
+    {
+      "skillId": 18,
+      "key": "mug",
+      "range": 3,
+      "hit": -50,
+      "avoid": -50,
+      "crit": 0,
+      "critEva": 0
+    }
+  ]
+}

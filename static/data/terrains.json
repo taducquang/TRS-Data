@@ -1,0 +1,299 @@
+[
+  {
+    "id": 0,
+    "name": {
+      "en": "Plains",
+      "ja": "平地",
+      "vi": "Bình"
+    },
+    "avoid": 0,
+    "def": 0,
+    "unk": 0
+  },
+  {
+    "id": 1,
+    "name": {
+      "en": "Base",
+      "ja": "拠点",
+      "vi": "Cứ"
+    },
+    "avoid": 30,
+    "def": 0,
+    "unk": 0
+  },
+  {
+    "id": 2,
+    "name": {
+      "en": "Road",
+      "ja": "道",
+      "vi": "Đạo"
+    },
+    "avoid": 0,
+    "def": 0,
+    "unk": 0
+  },
+  {
+    "id": 3,
+    "name": {
+      "en": "Bridge",
+      "ja": "橋",
+      "vi": "Kiều"
+    },
+    "avoid": 0,
+    "def": 0,
+    "unk": 0
+  },
+  {
+    "id": 4,
+    "name": {
+      "en": "Bridge",
+      "ja": "はね橋",
+      "vi": "Kiều"
+    },
+    "avoid": 0,
+    "def": 0,
+    "unk": 0
+  },
+  {
+    "id": 5,
+    "name": {
+      "en": "House",
+      "ja": "民家",
+      "vi": "Gia"
+    },
+    "avoid": 5,
+    "def": 0,
+    "unk": 0
+  },
+  {
+    "id": 6,
+    "name": {
+      "en": "Cave",
+      "ja": "洞窟",
+      "vi": "Động"
+    },
+    "avoid": 0,
+    "def": 0,
+    "unk": 0
+  },
+  {
+    "id": 7,
+    "name": {
+      "en": "Floor",
+      "ja": "床",
+      "vi": "Sàn"
+    },
+    "avoid": 0,
+    "def": 0,
+    "unk": 0
+  },
+  {
+    "id": 8,
+    "name": {
+      "en": "Stairs",
+      "ja": "階段",
+      "vi": "Giai"
+    },
+    "avoid": 0,
+    "def": 0,
+    "unk": 0
+  },
+  {
+    "id": 9,
+    "name": {
+      "en": "Throne",
+      "ja": "玉座",
+      "vi": "Ngọc"
+    },
+    "avoid": 10,
+    "def": 0,
+    "unk": 0
+  },
+  {
+    "id": 10,
+    "name": {
+      "en": "Tower",
+      "ja": "塔",
+      "vi": "Tháp"
+    },
+    "avoid": 15,
+    "def": 0,
+    "unk": 0
+  },
+  {
+    "id": 11,
+    "name": {
+      "en": "Gate",
+      "ja": "門",
+      "vi": "Môn"
+    },
+    "avoid": 20,
+    "def": 0,
+    "unk": 0
+  },
+  {
+    "id": 12,
+    "name": {
+      "en": "Woods",
+      "ja": "森",
+      "vi": "Sâm"
+    },
+    "avoid": 20,
+    "def": 0,
+    "unk": 0
+  },
+  {
+    "id": 13,
+    "name": {
+      "en": "Woods",
+      "ja": "森林",
+      "vi": "Lâm"
+    },
+    "avoid": 35,
+    "def": 0,
+    "unk": 0
+  },
+  {
+    "id": 14,
+    "name": {
+      "en": "River",
+      "ja": "川",
+      "vi": "Xuyên"
+    },
+    "avoid": 25,
+    "def": 0,
+    "unk": 0
+  },
+  {
+    "id": 15,
+    "name": {
+      "en": "Shoal",
+      "ja": "浅瀬",
+      "vi": "Thủy"
+    },
+    "avoid": 0,
+    "def": 0,
+    "unk": 0
+  },
+  {
+    "id": 16,
+    "name": {
+      "en": "Mountain",
+      "ja": "山",
+      "vi": "Sơn"
+    },
+    "avoid": 0,
+    "def": 0,
+    "unk": 0
+  },
+  {
+    "id": 17,
+    "name": {
+      "en": "Cliff",
+      "ja": "崖",
+      "vi": "Nhai"
+    },
+    "avoid": 0,
+    "def": 0,
+    "unk": 0
+  },
+  {
+    "id": 18,
+    "name": {
+      "en": "Frontier",
+      "ja": "荒地",
+      "vi": "Hoang"
+    },
+    "avoid": 10,
+    "def": 0,
+    "unk": 0
+  },
+  {
+    "id": 19,
+    "name": {
+      "en": "Coast",
+      "ja": "海/湖",
+      "vi": "Hải/hồ"
+    },
+    "avoid": 30,
+    "def": 0,
+    "unk": 0
+  },
+  {
+    "id": 20,
+    "name": {
+      "en": "Sand",
+      "ja": "砂地",
+      "vi": "Sa địa"
+    },
+    "avoid": 0,
+    "def": 0,
+    "unk": 0
+  },
+  {
+    "id": 21,
+    "name": {
+      "en": "Swamp",
+      "ja": "沼",
+      "vi": "Trạch"
+    },
+    "avoid": 0,
+    "def": 0,
+    "unk": 0
+  },
+  {
+    "id": 22,
+    "name": {
+      "en": "Wall",
+      "ja": "城壁",
+      "vi": "Bích"
+    },
+    "avoid": 0,
+    "def": 0,
+    "unk": 0
+  },
+  {
+    "id": 23,
+    "name": {
+      "en": "Wall",
+      "ja": "壁",
+      "vi": "Bích"
+    },
+    "avoid": 0,
+    "def": 0,
+    "unk": 0
+  },
+  {
+    "id": 24,
+    "name": {
+      "en": "Fort",
+      "ja": "砦",
+      "vi": "Trại"
+    },
+    "avoid": 20,
+    "def": 0,
+    "unk": 0
+  },
+  {
+    "id": 25,
+    "name": {
+      "en": "-",
+      "ja": "ー",
+      "vi": "--"
+    },
+    "avoid": 0,
+    "def": 0,
+    "unk": 0
+  },
+  {
+    "id": 26,
+    "name": {
+      "en": "-",
+      "ja": "ー",
+      "vi": "--"
+    },
+    "avoid": 0,
+    "def": 0,
+    "unk": 0
+  }
+]

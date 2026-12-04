@@ -1,0 +1,30 @@
+{
+  "animation": "ao_d_r",
+  "frameWidth": 32,
+  "frameHeight": 38,
+  "sheetWidth": 32,
+  "sheetHeight": 114,
+  "cols": 1,
+  "rows": 3,
+  "flags": 97,
+  "steps": [
+    {
+      "FrameIndex": 0,
+      "OffsetX": 2,
+      "OffsetY": 0,
+      "DurationTicks": 27
+    },
+    {
+      "FrameIndex": 1,
+      "OffsetX": -5,
+      "OffsetY": -12,
+      "DurationTicks": 3
+    },
+    {
+      "FrameIndex": 2,
+      "OffsetX": -5,
+      "OffsetY": -11,
+      "DurationTicks": 30
+    }
+  ]
+}

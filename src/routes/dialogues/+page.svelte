@@ -1,0 +1,569 @@
+<script lang="ts">
+	import { base } from '$app/paths';
+	import { goto } from '$app/navigation';
+	import { page } from '$app/state';
+	import {
+		ChevronRight,
+		Columns3,
+		FileText,
+		Languages,
+		MessageSquareText,
+		Search
+	} from 'lucide-svelte';
+	import CharacterStatusSheet from '$lib/components/CharacterStatusSheet.svelte';
+	import PortraitBox from '$lib/components/PortraitBox.svelte';
+	import { i18n, loc, t } from '$lib/stores/i18n.svelte';
+	import { fetchData } from '$lib/utils/assets';
+	import type { Character, DialogueFile, DialogueIndexEntry, DialogueTurn } from '$lib/types';
+
+	type DialogueGroup = 'ALL' | 'story' | 'world' | 'system';
+
+	let loading = $state(true);
+	let fileLoading = $state(false);
+	let error = $state('');
+
+	let dialogueIndex = $state<DialogueIndexEntry[]>([]);
+	let characters = $state<Character[]>([]);
+	let activeFileId = $state('MB1_MB0');
+	let activeFile = $state<DialogueFile | null>(null);
+	let inspectedChar = $state<Character | null>(null);
+
+	let fileSearch = $state('');
+	let groupFilter = $state<DialogueGroup>('ALL');
+	let entrySearch = $state('');
+	let viewMode = $state<'single' | 'compare'>('single');
+	let showMetadata = $state(false);
+
+	let charsById = $derived(new Map(characters.map((c) => [c.id, c])));
+
+	$effect(() => {
+		let cancelled = false;
+		(async () => {
+			try {
+				const [idx, chars] = await Promise.all([
+					fetchData<DialogueIndexEntry[]>('dialogues/index.json'),
+					fetchData<Character[]>('characters.json')
+				]);
+				if (cancelled) return;
+				dialogueIndex = idx;
+				characters = chars;
+				if (idx.length > 0 && !idx.some((d) => d.id === activeFileId)) {
+					activeFileId = idx[0].id;
+				}
+			} catch (e) {
+				if (!cancelled) error = e instanceof Error ? e.message : t('app.error');
+			} finally {
+				if (!cancelled) loading = false;
+			}
+		})();
+		return () => {
+			cancelled = true;
+		};
+	});
+
+	function resolveFileQuery(q: string, idx: DialogueIndexEntry[]): string | null {
+		if (!q || idx.length === 0) return null;
+		const clean = q.trim();
+		const upper = clean.toUpperCase();
+		const exact = idx.find((d) => d.id.toUpperCase() === upper || d.file.toUpperCase() === upper);
+		if (exact) return exact.id;
+		const noExt = upper.replace(/\.MES$/i, '');
+		const stripZero = noExt.replace(/^MB0+(\d+)$/, 'MB$1').replace(/^MG0+(\d+)$/, 'MG$1');
+		const byStem = idx.find((d) => {
+			const stem = d.file.replace(/\.MES$/i, '').toUpperCase();
+			return (
+				stem === noExt ||
+				stem === stripZero ||
+				d.id.toUpperCase() === `MB1_${stripZero}` ||
+				d.id.toUpperCase() === `MG1_${stripZero}`
+			);
+		});
+		return byStem?.id ?? null;
+	}
+
+	$effect(() => {
+		const qFile = page.url.searchParams.get('file');
+		if (!qFile || dialogueIndex.length === 0) return;
+		const resolved = resolveFileQuery(qFile, dialogueIndex);
+		if (resolved && resolved !== activeFileId) {
+			activeFileId = resolved;
+		}
+	});
+
+	$effect(() => {
+		const id = activeFileId;
+		if (!id) return;
+		let cancelled = false;
+		fileLoading = true;
+		entrySearch = '';
+		fetchData<DialogueFile>(`dialogues/files/${id}.json`)
+			.then((df) => {
+				if (!cancelled) activeFile = df;
+			})
+			.catch((e) => {
+				if (!cancelled) error = e instanceof Error ? e.message : t('app.error');
+			})
+			.finally(() => {
+				if (!cancelled) fileLoading = false;
+			});
+		return () => {
+			cancelled = true;
+		};
+	});
+
+	function selectFile(id: string) {
+		activeFileId = id;
+		goto(`${base}/dialogues/?file=${encodeURIComponent(id)}`, {
+			replaceState: true,
+			noScroll: true,
+			keepFocus: true
+		});
+	}
+
+	function classifyFile(d: DialogueIndexEntry): Exclude<DialogueGroup, 'ALL'> {
+		const f = d.file.toUpperCase();
+		if (f.startsWith('DMESP') || f.includes('KANJI') || f.startsWith('GM')) {
+			if (f.startsWith('GMOP')) return 'story';
+			return 'system';
+		}
+		const mbMatch = /^MB(\d+)\.MES$/i.exec(f);
+		if (mbMatch) {
+			const n = Number(mbMatch[1]);
+			return n <= 99 ? 'story' : 'world';
+		}
+		if (f.startsWith('GEVMSG') || f.startsWith('EV')) return 'world';
+		return 'world';
+	}
+
+	let filteredFiles = $derived.by(() => {
+		const q = fileSearch.trim().toLowerCase();
+		return dialogueIndex.filter((d) => {
+			if (groupFilter !== 'ALL' && classifyFile(d) !== groupFilter) return false;
+			if (!q) return true;
+			const titleText = d.title ? `${d.title.en} ${d.title.ja} ${d.title.vi}` : '';
+			return (
+				d.id.toLowerCase().includes(q) ||
+				d.file.toLowerCase().includes(q) ||
+				titleText.toLowerCase().includes(q) ||
+				d.preview.toLowerCase().includes(q)
+			);
+		});
+	});
+
+	let activeIndexMeta = $derived(dialogueIndex.find((d) => d.id === activeFileId) ?? null);
+
+	let visibleEntries = $derived.by(() => {
+		const entries = activeFile?.entries ?? [];
+		const q = entrySearch.trim().toLowerCase();
+		return entries.filter((e) => {
+			if (!showMetadata && e.isMetadata) return false;
+			if (!q) return true;
+			const turnText = (e.turns ?? [])
+				.map((tr) =>
+					`${tr.text.en} ${tr.text.ja} ${tr.text.vi} ${tr.speakerName?.en ?? ''} ${tr.speakerName?.ja ?? ''} ${tr.speakerName?.vi ?? ''}`
+				)
+				.join(' ');
+			const hay = `${e.text.en} ${e.text.ja} ${e.text.vi} ${turnText} ${e.recordId}`.toLowerCase();
+			return hay.includes(q);
+		});
+	});
+
+	interface AlignedTurn {
+		side: 'left' | 'right';
+		turn: DialogueTurn;
+	}
+
+	function getAlignedTurns(entry: DialogueFile['entries'][number], q: string): AlignedTurn[] {
+		const rawTurns: DialogueTurn[] =
+			entry.turns && entry.turns.length > 0
+				? entry.turns
+				: [
+						{
+							speakerPortraitId: null,
+							speakerPortraitPath: null,
+							speakerCharId: entry.speakers?.[0] ?? null,
+							speakerName: null,
+							text: entry.text
+						}
+					];
+
+		const out: AlignedTurn[] = [];
+		let lastSpeaker = '';
+		let side: 'left' | 'right' = 'left';
+
+		for (let i = 0; i < rawTurns.length; i++) {
+			const turn = rawTurns[i];
+			const sk =
+				turn.speakerPortraitId ??
+				turn.speakerName?.en ??
+				`anon-${entry.recordId}-${i}`;
+			if (lastSpeaker && sk !== lastSpeaker) {
+				side = side === 'left' ? 'right' : 'left';
+			}
+			lastSpeaker = sk;
+
+			if (q) {
+				const hay = `${turn.text.en} ${turn.text.ja} ${turn.text.vi} ${turn.speakerName?.en ?? ''} ${turn.speakerName?.ja ?? ''} ${turn.speakerName?.vi ?? ''}`.toLowerCase();
+				if (!hay.includes(q)) continue;
+			}
+			out.push({ side, turn });
+		}
+		return out;
+	}
+
+	function resolvePortraitPath(turn: DialogueTurn, char: Character | null): string | null {
+		if (turn.speakerPortraitPath) return turn.speakerPortraitPath;
+		if (char?.talkPortraitPath) return char.talkPortraitPath;
+		if (char?.portraitPath) return char.portraitPath;
+		if (turn.speakerPortraitId) {
+			const pid = String(turn.speakerPortraitId);
+			if (pid.startsWith('BF')) return `assets/sprites/portraits_bf/${pid}.webp`;
+			if (pid.startsWith('EF')) return `assets/sprites/portraits/${pid}/portrait.webp`;
+			const num = Number(pid);
+			if (Number.isFinite(num) && num > 0) {
+				return `assets/sprites/portraits/EF${String(num).padStart(3, '0')}/portrait.webp`;
+			}
+		}
+		return null;
+	}
+
+	let activeTitle = $derived(
+		activeFile?.title
+			? loc(activeFile.title)
+			: activeIndexMeta?.title
+				? loc(activeIndexMeta.title)
+				: activeFile?.file ?? activeFileId
+	);
+</script>
+
+<svelte:head>
+	<title>{activeTitle} — {t('nav.dialogues')} | {t('app.title')}</title>
+</svelte:head>
+
+<div class="space-y-6" data-lang={i18n.lang}>
+	<!-- Page Heading -->
+	<div
+		class="flex flex-col gap-3 border-b-2 border-trs-border pb-4 sm:flex-row sm:items-center sm:justify-between"
+	>
+		<div class="space-y-1">
+			<nav class="text-xs font-medium text-trs-muted">
+				<ol class="flex items-center gap-1">
+					<li><a href="{base}/" class="text-trs-heading hover:underline">{t('nav.home')}</a></li>
+					<li><ChevronRight class="size-3.5 opacity-60" /></li>
+					<li>{t('nav.dialogues')}</li>
+					{#if activeIndexMeta}
+						<li><ChevronRight class="size-3.5 opacity-60" /></li>
+						<li class="font-mono font-semibold text-trs-ink">{activeIndexMeta.file}</li>
+					{/if}
+				</ol>
+			</nav>
+			<h1 class="font-display text-2xl font-bold text-trs-heading sm:text-3xl">
+				{t('nav.dialogues')}
+			</h1>
+			<p class="text-xs text-trs-muted">
+				{dialogueIndex.length} aligned MB1 / MG1 script archives across English (v1.04), Japanese (SLPS_031.77), and Vietnamese.
+			</p>
+		</div>
+
+		<!-- View Mode Switcher -->
+		<div class="flex flex-wrap items-center gap-2 text-xs">
+			<button
+				type="button"
+				onclick={() => (viewMode = 'single')}
+				class="inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 font-bold transition-colors {viewMode === 'single'
+					? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
+					: 'border-[#8f7a3e] bg-[#f6efd9] text-[#2b1e10] hover:border-[#2c2010]'}"
+			>
+				<Languages class="size-4" />
+				<span>{t('dlg.single')}</span>
+			</button>
+			<button
+				type="button"
+				onclick={() => (viewMode = 'compare')}
+				class="inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 font-bold transition-colors {viewMode === 'compare'
+					? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
+					: 'border-[#8f7a3e] bg-[#f6efd9] text-[#2b1e10] hover:border-[#2c2010]'}"
+			>
+				<Columns3 class="size-4" />
+				<span>{t('dlg.compare')}</span>
+			</button>
+		</div>
+	</div>
+
+	{#if error}
+		<div class="rounded-xl border border-[#9e2a2b]/40 bg-[#fdf2f0] p-4 text-sm text-[#9e2a2b]">
+			{error}
+		</div>
+	{/if}
+
+	{#if loading}
+		<div class="trs-card p-10 text-center text-sm text-trs-muted">{t('app.loading')}</div>
+	{:else}
+		<div class="grid grid-cols-1 gap-6 xl:grid-cols-12">
+			<!-- Left Script File Sidebar -->
+			<aside class="xl:col-span-4">
+				<div class="trs-card-shell flex flex-col gap-2">
+					<div class="trs-card-inner space-y-2.5 p-3">
+						<div class="relative">
+							<Search class="pointer-events-none absolute top-2.5 left-3 size-4 text-trs-muted" />
+							<input
+								type="text"
+								bind:value={fileSearch}
+								placeholder="Search chapter, title, or line…"
+								class="block w-full rounded-lg border border-trs-border bg-trs-bg/60 py-1.5 pr-3 pl-9 text-xs text-trs-ink placeholder:text-trs-muted focus:border-trs-gold focus:ring-2 focus:ring-trs-gold/30"
+							/>
+						</div>
+						<div class="grid grid-cols-2 gap-1 text-xs font-bold sm:grid-cols-4 xl:grid-cols-2">
+							{#each [
+								{ id: 'ALL', label: `${t('app.all')} (${dialogueIndex.length})` },
+								{ id: 'story', label: 'Story Chapters' },
+								{ id: 'world', label: 'World & Events' },
+								{ id: 'system', label: 'Death & System' }
+							] as grp}
+								<button
+									type="button"
+									onclick={() => (groupFilter = grp.id as DialogueGroup)}
+									class="rounded-md border px-2 py-1 transition-colors {groupFilter === grp.id
+										? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
+										: 'border-trs-border bg-trs-surface-alt text-trs-muted hover:text-trs-ink'}"
+								>
+									{grp.label}
+								</button>
+							{/each}
+						</div>
+					</div>
+
+					<div class="trs-card-inner max-h-[640px] divide-y divide-trs-border/60 overflow-y-auto">
+						{#each filteredFiles as df}
+							{@const isActive = df.id === activeFileId}
+							<button
+								type="button"
+								onclick={() => selectFile(df.id)}
+								class="flex w-full flex-col gap-1 px-3 py-2.5 text-left transition-colors {isActive
+									? 'bg-trs-gold-soft'
+									: 'hover:bg-trs-surface-alt/70'}"
+							>
+								<div class="flex items-start justify-between gap-2 text-xs">
+									<span class="font-semibold leading-snug {isActive ? 'text-trs-heading' : 'text-trs-ink'}">
+										{df.title ? loc(df.title) : df.file}
+									</span>
+									<span class="shrink-0 rounded border border-trs-border bg-trs-surface-alt px-1.5 py-0.5 font-mono text-[10px] text-trs-muted">
+										{df.file}
+									</span>
+								</div>
+								<div class="flex items-center justify-between gap-2 text-[10px] font-semibold">
+									<span class="truncate text-trs-muted">{df.preview || `${df.entryCount} scenes`}</span>
+									<div class="flex shrink-0 items-center gap-1">
+										<span class="rounded bg-trs-surface-alt px-1.5 py-0.5 text-trs-muted">
+											{df.entryCount}
+										</span>
+										{#if df.hasEn}
+											<span class="rounded bg-[#eff8f3] px-1 text-[#1d754e]">EN</span>
+										{/if}
+										{#if df.hasVi}
+											<span class="rounded bg-[#f0f5fc] px-1 text-[#26497a]">VN</span>
+										{/if}
+									</div>
+								</div>
+							</button>
+						{/each}
+					</div>
+				</div>
+			</aside>
+
+			<!-- Right Script Reader -->
+			<section class="space-y-4 xl:col-span-8">
+				<div class="trs-card flex flex-wrap items-center justify-between gap-3 p-3 text-xs">
+					<div class="flex min-w-0 items-center gap-2">
+						<FileText class="size-4 shrink-0 text-trs-gold" />
+						<span class="truncate font-display text-sm font-bold text-trs-heading">
+							{activeTitle}
+						</span>
+						<span class="shrink-0 rounded border border-trs-border bg-trs-surface-alt px-1.5 py-0.5 font-mono text-[10px] text-trs-muted">
+							{activeFile?.file ?? activeFileId}
+						</span>
+						<span class="shrink-0 text-trs-muted">({visibleEntries.length} scenes)</span>
+					</div>
+
+					<div class="flex flex-wrap items-center gap-2">
+						<div class="relative">
+							<Search class="pointer-events-none absolute top-2 left-2.5 size-3.5 text-trs-muted" />
+							<input
+								type="text"
+								bind:value={entrySearch}
+								placeholder="Search inside script…"
+								class="w-52 rounded-lg border border-trs-border bg-trs-bg/60 py-1.5 pr-3 pl-8 text-xs text-trs-ink placeholder:text-trs-muted focus:border-trs-gold"
+							/>
+						</div>
+						<label class="inline-flex items-center gap-1.5 rounded-lg border border-trs-border bg-trs-surface-alt px-2.5 py-1.5 font-semibold text-trs-ink">
+							<input type="checkbox" bind:checked={showMetadata} class="rounded text-[#a47418]" />
+							<span>Metadata</span>
+						</label>
+					</div>
+				</div>
+
+				{#if fileLoading}
+					<div class="trs-card p-10 text-center text-sm text-trs-muted">{t('app.loading')}</div>
+				{:else if visibleEntries.length === 0}
+					<div class="trs-card p-10 text-center text-sm text-trs-muted">
+						<MessageSquareText class="mx-auto mb-2 size-7 text-trs-gold/60" />
+						{t('app.noResults')}
+					</div>
+				{:else}
+					<div class="space-y-4">
+						{#each visibleEntries as entry}
+							{@const alignedTurns = getAlignedTurns(entry, entrySearch.trim().toLowerCase())}
+							{#if alignedTurns.length > 0}
+								<article
+									class="trs-scroll-frame overflow-hidden p-4 {entry.isMetadata
+										? 'opacity-75'
+										: ''}"
+								>
+									<div class="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-trs-border pb-2">
+										<span class="font-display text-xs font-bold tracking-wide text-trs-heading uppercase">
+											Scene #{entry.index + 1}
+										</span>
+										<div class="flex items-center gap-1.5 font-mono text-[11px] text-trs-muted">
+											<span>Record {entry.recordId}</span>
+											<span>·</span>
+											<span>{alignedTurns.length} {alignedTurns.length === 1 ? 'line' : 'turns'}</span>
+											{#if entry.isMetadata}
+												<span class="rounded border border-trs-border bg-trs-surface-alt px-1.5 py-0.5 text-[10px]">
+													meta
+												</span>
+											{/if}
+										</div>
+									</div>
+
+									<!-- Alternating Left / Right PS1 Conversation Stage -->
+									<div class="space-y-3">
+										{#each alignedTurns as { side, turn }}
+											{@const char = turn.speakerCharId ? charsById.get(turn.speakerCharId) ?? null : null}
+											{@const portraitPath = resolvePortraitPath(turn, char)}
+											{@const speakerLabel = turn.speakerName
+												? loc(turn.speakerName)
+												: char
+													? loc(char.name)
+													: 'Narrator'}
+											{@const isBf = Boolean(portraitPath?.includes('portraits_bf'))}
+											<div
+												class="flex items-start gap-3 {side === 'right'
+													? 'flex-row-reverse'
+													: 'flex-row'}"
+											>
+												<!-- Uniform Aligned Portrait Column (w-20 shrink-0) -->
+												<div class="flex w-20 shrink-0 flex-col items-center gap-1 text-center">
+													{#if char}
+														<button
+															type="button"
+															onclick={() => (inspectedChar = char)}
+															title={t('status.clickDetails')}
+															class="group flex flex-col items-center gap-1 focus:outline-none"
+														>
+															<PortraitBox
+																portraitId={char.portraitId}
+																{portraitPath}
+																alt={speakerLabel}
+																size="md"
+																transparentBg={isBf}
+																tone={char.role === 'boss' ? 'boss' : char.isPlayable ? 'ally' : 'gold'}
+																class="transition group-hover:scale-105 group-hover:ring-2 group-hover:ring-trs-gold"
+															/>
+															<span class="w-20 truncate text-[11px] font-bold text-trs-heading group-hover:underline">
+																{speakerLabel}
+															</span>
+														</button>
+													{:else}
+														<PortraitBox
+															{portraitPath}
+															alt={speakerLabel}
+															size="md"
+															transparentBg={isBf}
+															tone="gold"
+														/>
+														<span class="w-20 truncate text-[11px] font-bold text-trs-heading">
+															{speakerLabel}
+														</span>
+													{/if}
+												</div>
+
+												<!-- Speech Bubble -->
+												<div class="trs-scroll-inset min-w-0 flex-1 p-3">
+													{#if viewMode === 'single'}
+														<p class="text-[15px] leading-relaxed whitespace-pre-line text-trs-ink">
+															{loc(turn.text) || '—'}
+														</p>
+													{:else}
+														<div class="grid grid-cols-1 gap-2.5 md:grid-cols-3">
+															<div class="rounded border border-trs-border/70 bg-trs-surface p-2">
+																<div class="mb-0.5 text-[10px] font-bold tracking-wider text-trs-heading uppercase">
+																	English
+																</div>
+																<p class="text-xs leading-relaxed whitespace-pre-line text-trs-ink">
+																	{turn.text.en || '—'}
+																</p>
+															</div>
+															<div class="rounded border border-trs-border/70 bg-trs-surface p-2">
+																<div class="mb-0.5 text-[10px] font-bold tracking-wider text-trs-heading uppercase">
+																	日本語 (JP)
+																</div>
+																<p class="text-xs leading-relaxed whitespace-pre-line text-trs-ink">
+																	{turn.text.ja || '—'}
+																</p>
+															</div>
+															<div class="rounded border border-trs-border/70 bg-trs-surface p-2">
+																<div class="mb-0.5 text-[10px] font-bold tracking-wider text-trs-heading uppercase">
+																	Tiếng Việt (VN)
+																</div>
+																<p class="text-xs leading-relaxed whitespace-pre-line text-trs-ink">
+																	{turn.text.vi || '—'}
+																</p>
+															</div>
+														</div>
+													{/if}
+												</div>
+											</div>
+										{/each}
+									</div>
+								</article>
+							{/if}
+						{/each}
+					</div>
+				{/if}
+			</section>
+		</div>
+	{/if}
+</div>
+
+<!-- Character Status Sheet Modal (single Close button rendered by CharacterStatusSheet) -->
+<svelte:window
+	onkeydown={(e) => {
+		if (e.key === 'Escape' && inspectedChar) inspectedChar = null;
+	}}
+/>
+{#if inspectedChar}
+	<div
+		class="fixed inset-0 z-50 flex items-center justify-center p-4"
+		role="dialog"
+		aria-modal="true"
+		aria-label={loc(inspectedChar.name)}
+	>
+		<button
+			type="button"
+			aria-label={t('app.close')}
+			onclick={() => (inspectedChar = null)}
+			class="fixed inset-0 bg-black/55 backdrop-blur-xs"
+		></button>
+		<div class="relative z-10 max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-xl">
+			<CharacterStatusSheet
+				character={inspectedChar}
+				charactersById={charsById}
+				onSelectCharacter={(id) => {
+					const next = charsById.get(id);
+					if (next) inspectedChar = next;
+				}}
+				onClose={() => (inspectedChar = null)}
+			/>
+		</div>
+	</div>
+{/if}

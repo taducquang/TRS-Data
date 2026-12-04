@@ -1,0 +1,609 @@
+{
+  "id": "EF323",
+  "sheetWidth": 256,
+  "sheetHeight": 128,
+  "portraitWidth": 128,
+  "portraitHeight": 128,
+  "blocks": [
+    {
+      "index": 0,
+      "eyeDestX": 32,
+      "eyeDestY": 56,
+      "mouthDestX": 56,
+      "mouthDestY": 80,
+      "eyeFrames": [
+        {
+          "u": 128,
+          "v": 0,
+          "w": 64,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 0
+        },
+        {
+          "u": 192,
+          "v": 0,
+          "w": 64,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 0
+        },
+        {
+          "u": 128,
+          "v": 16,
+          "w": 64,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        },
+        {
+          "u": 192,
+          "v": 0,
+          "w": 64,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 0
+        },
+        {
+          "u": 128,
+          "v": 0,
+          "w": 64,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 0
+        }
+      ],
+      "mouthFrames": [
+        {
+          "u": 192,
+          "v": 16,
+          "w": 16,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        },
+        {
+          "u": 208,
+          "v": 16,
+          "w": 16,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        },
+        {
+          "u": 224,
+          "v": 16,
+          "w": 16,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        },
+        {
+          "u": 208,
+          "v": 16,
+          "w": 16,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        },
+        {
+          "u": 192,
+          "v": 16,
+          "w": 16,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        }
+      ],
+      "extra": {
+        "enabled": false,
+        "destX": 0,
+        "destY": 0,
+        "u": 0,
+        "v": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "index": 1,
+      "eyeDestX": 32,
+      "eyeDestY": 56,
+      "mouthDestX": 56,
+      "mouthDestY": 80,
+      "eyeFrames": [
+        {
+          "u": 128,
+          "v": 0,
+          "w": 64,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 0
+        },
+        {
+          "u": 192,
+          "v": 0,
+          "w": 64,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 0
+        },
+        {
+          "u": 128,
+          "v": 16,
+          "w": 64,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        },
+        {
+          "u": 192,
+          "v": 0,
+          "w": 64,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 0
+        },
+        {
+          "u": 128,
+          "v": 0,
+          "w": 64,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 0
+        }
+      ],
+      "mouthFrames": [
+        {
+          "u": 192,
+          "v": 16,
+          "w": 16,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        },
+        {
+          "u": 208,
+          "v": 16,
+          "w": 16,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        },
+        {
+          "u": 224,
+          "v": 16,
+          "w": 16,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        },
+        {
+          "u": 208,
+          "v": 16,
+          "w": 16,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        },
+        {
+          "u": 192,
+          "v": 16,
+          "w": 16,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        }
+      ],
+      "extra": {
+        "enabled": false,
+        "destX": 0,
+        "destY": 0,
+        "u": 0,
+        "v": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "index": 2,
+      "eyeDestX": 32,
+      "eyeDestY": 56,
+      "mouthDestX": 56,
+      "mouthDestY": 80,
+      "eyeFrames": [
+        {
+          "u": 128,
+          "v": 0,
+          "w": 64,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 0
+        },
+        {
+          "u": 192,
+          "v": 0,
+          "w": 64,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 0
+        },
+        {
+          "u": 128,
+          "v": 16,
+          "w": 64,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        },
+        {
+          "u": 192,
+          "v": 0,
+          "w": 64,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 0
+        },
+        {
+          "u": 128,
+          "v": 0,
+          "w": 64,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 0
+        }
+      ],
+      "mouthFrames": [
+        {
+          "u": 192,
+          "v": 16,
+          "w": 16,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        },
+        {
+          "u": 208,
+          "v": 16,
+          "w": 16,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        },
+        {
+          "u": 224,
+          "v": 16,
+          "w": 16,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        },
+        {
+          "u": 208,
+          "v": 16,
+          "w": 16,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        },
+        {
+          "u": 192,
+          "v": 16,
+          "w": 16,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        }
+      ],
+      "extra": {
+        "enabled": false,
+        "destX": 0,
+        "destY": 0,
+        "u": 0,
+        "v": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "index": 3,
+      "eyeDestX": 32,
+      "eyeDestY": 56,
+      "mouthDestX": 56,
+      "mouthDestY": 80,
+      "eyeFrames": [
+        {
+          "u": 128,
+          "v": 0,
+          "w": 64,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 0
+        },
+        {
+          "u": 192,
+          "v": 0,
+          "w": 64,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 0
+        },
+        {
+          "u": 128,
+          "v": 16,
+          "w": 64,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        },
+        {
+          "u": 192,
+          "v": 0,
+          "w": 64,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 0
+        },
+        {
+          "u": 128,
+          "v": 0,
+          "w": 64,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 0
+        }
+      ],
+      "mouthFrames": [
+        {
+          "u": 192,
+          "v": 16,
+          "w": 16,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        },
+        {
+          "u": 208,
+          "v": 16,
+          "w": 16,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        },
+        {
+          "u": 224,
+          "v": 16,
+          "w": 16,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        },
+        {
+          "u": 208,
+          "v": 16,
+          "w": 16,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        },
+        {
+          "u": 192,
+          "v": 16,
+          "w": 16,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        }
+      ],
+      "extra": {
+        "enabled": false,
+        "destX": 0,
+        "destY": 0,
+        "u": 0,
+        "v": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "index": 4,
+      "eyeDestX": 32,
+      "eyeDestY": 56,
+      "mouthDestX": 56,
+      "mouthDestY": 80,
+      "eyeFrames": [
+        {
+          "u": 128,
+          "v": 0,
+          "w": 64,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 0
+        },
+        {
+          "u": 192,
+          "v": 0,
+          "w": 64,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 0
+        },
+        {
+          "u": 128,
+          "v": 16,
+          "w": 64,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        },
+        {
+          "u": 192,
+          "v": 0,
+          "w": 64,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 0
+        },
+        {
+          "u": 128,
+          "v": 0,
+          "w": 64,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 0
+        }
+      ],
+      "mouthFrames": [
+        {
+          "u": 192,
+          "v": 16,
+          "w": 16,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        },
+        {
+          "u": 208,
+          "v": 16,
+          "w": 16,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        },
+        {
+          "u": 224,
+          "v": 16,
+          "w": 16,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        },
+        {
+          "u": 208,
+          "v": 16,
+          "w": 16,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        },
+        {
+          "u": 192,
+          "v": 16,
+          "w": 16,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        }
+      ],
+      "extra": {
+        "enabled": false,
+        "destX": 0,
+        "destY": 0,
+        "u": 0,
+        "v": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "index": 5,
+      "eyeDestX": 32,
+      "eyeDestY": 56,
+      "mouthDestX": 56,
+      "mouthDestY": 80,
+      "eyeFrames": [
+        {
+          "u": 128,
+          "v": 0,
+          "w": 64,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 0
+        },
+        {
+          "u": 192,
+          "v": 0,
+          "w": 64,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 0
+        },
+        {
+          "u": 128,
+          "v": 16,
+          "w": 64,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        },
+        {
+          "u": 192,
+          "v": 0,
+          "w": 64,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 0
+        },
+        {
+          "u": 128,
+          "v": 0,
+          "w": 64,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 0
+        }
+      ],
+      "mouthFrames": [
+        {
+          "u": 192,
+          "v": 16,
+          "w": 16,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        },
+        {
+          "u": 208,
+          "v": 16,
+          "w": 16,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        },
+        {
+          "u": 224,
+          "v": 16,
+          "w": 16,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        },
+        {
+          "u": 208,
+          "v": 16,
+          "w": 16,
+          "h": 16,
+          "durationTicks": 255,
+          "resolvedV": 16
+        },
+        {
+          "u": 192,
+          "v": 16,
+          "w": 16,
+          "h": 16,
+          "durationTicks": 10,
+          "resolvedV": 16
+        }
+      ],
+      "extra": {
+        "enabled": false,
+        "destX": 0,
+        "destY": 0,
+        "u": 0,
+        "v": 0,
+        "w": 0,
+        "h": 0
+      }
+    }
+  ]
+}

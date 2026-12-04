@@ -1,0 +1,551 @@
+{
+  "recordCount": 78,
+  "teams": [
+    {
+      "index": 0,
+      "teamId": 23,
+      "gold": 4000,
+      "flags": 0,
+      "udataFileName": "UDATA00.DAT"
+    },
+    {
+      "index": 1,
+      "teamId": 121,
+      "gold": 5000,
+      "flags": 0,
+      "udataFileName": "UDATA01.DAT"
+    },
+    {
+      "index": 2,
+      "teamId": 27,
+      "gold": 0,
+      "flags": 0,
+      "udataFileName": "UDATA02.DAT"
+    },
+    {
+      "index": 3,
+      "teamId": 23,
+      "gold": 0,
+      "flags": 1,
+      "udataFileName": "UDATA03.DAT"
+    },
+    {
+      "index": 4,
+      "teamId": 26,
+      "gold": 0,
+      "flags": 1,
+      "udataFileName": "UDATA04.DAT"
+    },
+    {
+      "index": 5,
+      "teamId": 21,
+      "gold": 0,
+      "flags": 1,
+      "udataFileName": "UDATA05.DAT"
+    },
+    {
+      "index": 6,
+      "teamId": 23,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA06.DAT"
+    },
+    {
+      "index": 7,
+      "teamId": 23,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA07.DAT"
+    },
+    {
+      "index": 8,
+      "teamId": 32,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA08.DAT"
+    },
+    {
+      "index": 9,
+      "teamId": 86,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA09.DAT"
+    },
+    {
+      "index": 10,
+      "teamId": 123,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA18.DAT"
+    },
+    {
+      "index": 11,
+      "teamId": 87,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA10.DAT"
+    },
+    {
+      "index": 12,
+      "teamId": 93,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA11.DAT"
+    },
+    {
+      "index": 13,
+      "teamId": 83,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA12.DAT"
+    },
+    {
+      "index": 14,
+      "teamId": 80,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA13.DAT"
+    },
+    {
+      "index": 15,
+      "teamId": 38,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA14.DAT"
+    },
+    {
+      "index": 16,
+      "teamId": 90,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA15.DAT"
+    },
+    {
+      "index": 17,
+      "teamId": 90,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA16.DAT"
+    },
+    {
+      "index": 18,
+      "teamId": 87,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA17.DAT"
+    },
+    {
+      "index": 19,
+      "teamId": 26,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA19.DAT"
+    },
+    {
+      "index": 20,
+      "teamId": 82,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA20.DAT"
+    },
+    {
+      "index": 21,
+      "teamId": 38,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA21.DAT"
+    },
+    {
+      "index": 22,
+      "teamId": 27,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA22.DAT"
+    },
+    {
+      "index": 23,
+      "teamId": 27,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA23.DAT"
+    },
+    {
+      "index": 24,
+      "teamId": 143,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA24.DAT"
+    },
+    {
+      "index": 25,
+      "teamId": 4,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA25.DAT"
+    },
+    {
+      "index": 26,
+      "teamId": 10,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA26.DAT"
+    },
+    {
+      "index": 27,
+      "teamId": 10,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA27.DAT"
+    },
+    {
+      "index": 28,
+      "teamId": 32,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA28.DAT"
+    },
+    {
+      "index": 29,
+      "teamId": 19,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA29.DAT"
+    },
+    {
+      "index": 30,
+      "teamId": 84,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA30.DAT"
+    },
+    {
+      "index": 31,
+      "teamId": 95,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA34.DAT"
+    },
+    {
+      "index": 32,
+      "teamId": 10,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA35.DAT"
+    },
+    {
+      "index": 33,
+      "teamId": 10,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA36.DAT"
+    },
+    {
+      "index": 34,
+      "teamId": 79,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA37.DAT"
+    },
+    {
+      "index": 35,
+      "teamId": 79,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA38.DAT"
+    },
+    {
+      "index": 36,
+      "teamId": 21,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA39.DAT"
+    },
+    {
+      "index": 37,
+      "teamId": 95,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA40.DAT"
+    },
+    {
+      "index": 38,
+      "teamId": 82,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA41.DAT"
+    },
+    {
+      "index": 39,
+      "teamId": 139,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA42.DAT"
+    },
+    {
+      "index": 40,
+      "teamId": 139,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA43.DAT"
+    },
+    {
+      "index": 41,
+      "teamId": 39,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA44.DAT"
+    },
+    {
+      "index": 42,
+      "teamId": 47,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA45.DAT"
+    },
+    {
+      "index": 43,
+      "teamId": 49,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA46.DAT"
+    },
+    {
+      "index": 44,
+      "teamId": 78,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA47.DAT"
+    },
+    {
+      "index": 45,
+      "teamId": 50,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA48.DAT"
+    },
+    {
+      "index": 46,
+      "teamId": 169,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA49.DAT"
+    },
+    {
+      "index": 47,
+      "teamId": 170,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA50.DAT"
+    },
+    {
+      "index": 48,
+      "teamId": 112,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA51.DAT"
+    },
+    {
+      "index": 49,
+      "teamId": 10,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA52.DAT"
+    },
+    {
+      "index": 50,
+      "teamId": 149,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA53.DAT"
+    },
+    {
+      "index": 51,
+      "teamId": 171,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA54.DAT"
+    },
+    {
+      "index": 52,
+      "teamId": 101,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA55.DAT"
+    },
+    {
+      "index": 53,
+      "teamId": 5,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA56.DAT"
+    },
+    {
+      "index": 54,
+      "teamId": 148,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA57.DAT"
+    },
+    {
+      "index": 55,
+      "teamId": 84,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA58.DAT"
+    },
+    {
+      "index": 56,
+      "teamId": 90,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA59.DAT"
+    },
+    {
+      "index": 57,
+      "teamId": 90,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA60.DAT"
+    },
+    {
+      "index": 58,
+      "teamId": 105,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA61.DAT"
+    },
+    {
+      "index": 59,
+      "teamId": 10,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA62.DAT"
+    },
+    {
+      "index": 60,
+      "teamId": 1,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA63.DAT"
+    },
+    {
+      "index": 61,
+      "teamId": 33,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA64.DAT"
+    },
+    {
+      "index": 62,
+      "teamId": 34,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA65.DAT"
+    },
+    {
+      "index": 63,
+      "teamId": 48,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA66.DAT"
+    },
+    {
+      "index": 64,
+      "teamId": 1,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA67.DAT"
+    },
+    {
+      "index": 65,
+      "teamId": 184,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA68.DAT"
+    },
+    {
+      "index": 66,
+      "teamId": 89,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA69.DAT"
+    },
+    {
+      "index": 67,
+      "teamId": 7,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA70.DAT"
+    },
+    {
+      "index": 68,
+      "teamId": 81,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA71.DAT"
+    },
+    {
+      "index": 69,
+      "teamId": 172,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA72.DAT"
+    },
+    {
+      "index": 70,
+      "teamId": 105,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA73.DAT"
+    },
+    {
+      "index": 71,
+      "teamId": 104,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA74.DAT"
+    },
+    {
+      "index": 72,
+      "teamId": 35,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA78.DAT"
+    },
+    {
+      "index": 73,
+      "teamId": 174,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA79.DAT"
+    },
+    {
+      "index": 74,
+      "teamId": 175,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA80.DAT"
+    },
+    {
+      "index": 75,
+      "teamId": 176,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA81.DAT"
+    },
+    {
+      "index": 76,
+      "teamId": 177,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA82.DAT"
+    },
+    {
+      "index": 77,
+      "teamId": 19,
+      "gold": 0,
+      "flags": 2,
+      "udataFileName": "UDATA83.DAT"
+    }
+  ]
+}

@@ -1,0 +1,7672 @@
+[
+  {
+    "id": 1,
+    "name": {
+      "en": "Squire",
+      "ja": "ハイドナイト",
+      "vi": "Social Knight"
+    },
+    "mov": 8,
+    "classType": 1,
+    "expBonus": 0,
+    "classBaseHp": 23,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF501.webp",
+    "caps": {
+      "mhp": 23,
+      "str": 22,
+      "skl": 21,
+      "agi": 21,
+      "def": 21,
+      "mag": 15,
+      "wlv": 19
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 2,
+    "name": {
+      "en": "Squire",
+      "ja": "ハイドナイト",
+      "vi": "Social Knight"
+    },
+    "mov": 5,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 23,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF502.webp",
+    "caps": {
+      "mhp": 23,
+      "str": 20,
+      "skl": 19,
+      "agi": 19,
+      "def": 19,
+      "mag": 15,
+      "wlv": 19
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 3,
+    "name": {
+      "en": "Mage Knight",
+      "ja": "マージナイト",
+      "vi": "Mage Knight"
+    },
+    "mov": 7,
+    "classType": 1,
+    "expBonus": 0,
+    "classBaseHp": 18,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF503.webp",
+    "caps": {
+      "mhp": 18,
+      "str": 17,
+      "skl": 16,
+      "agi": 17,
+      "def": 17,
+      "mag": 18,
+      "wlv": 18
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 4,
+    "name": {
+      "en": "Mage",
+      "ja": "まどうし",
+      "vi": "Ma đạo sĩ"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 18,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF504.webp",
+    "caps": {
+      "mhp": 18,
+      "str": 15,
+      "skl": 20,
+      "agi": 19,
+      "def": 17,
+      "mag": 19,
+      "wlv": 18
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 5,
+    "name": {
+      "en": "Troubadour",
+      "ja": "トルバドール",
+      "vi": "Troubadour"
+    },
+    "mov": 7,
+    "classType": 1,
+    "expBonus": 0,
+    "classBaseHp": 18,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF505.webp",
+    "caps": {
+      "mhp": 18,
+      "str": 17,
+      "skl": 18,
+      "agi": 18,
+      "def": 17,
+      "mag": 18,
+      "wlv": 18
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 6,
+    "name": {
+      "en": "Troubadour",
+      "ja": "トルバドール",
+      "vi": "Troubadour"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 18,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF506.webp",
+    "caps": {
+      "mhp": 18,
+      "str": 16,
+      "skl": 18,
+      "agi": 18,
+      "def": 16,
+      "mag": 18,
+      "wlv": 18
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 7,
+    "name": {
+      "en": "Silver Paladin",
+      "ja": "パラディン",
+      "vi": "Paladin"
+    },
+    "mov": 8,
+    "classType": 1,
+    "expBonus": 0,
+    "classBaseHp": 23,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF507.webp",
+    "caps": {
+      "mhp": 23,
+      "str": 22,
+      "skl": 22,
+      "agi": 22,
+      "def": 21,
+      "mag": 15,
+      "wlv": 19
+    },
+    "weaponFlags": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 8,
+    "name": {
+      "en": "Silver Paladin",
+      "ja": "パラディン",
+      "vi": "Paladin"
+    },
+    "mov": 5,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 23,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF508.webp",
+    "caps": {
+      "mhp": 23,
+      "str": 20,
+      "skl": 19,
+      "agi": 19,
+      "def": 19,
+      "mag": 15,
+      "wlv": 19
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 9,
+    "name": {
+      "en": "Cavalier",
+      "ja": "ルークナイト",
+      "vi": "Luke Knight"
+    },
+    "mov": 7,
+    "classType": 1,
+    "expBonus": 0,
+    "classBaseHp": 20,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF509.webp",
+    "caps": {
+      "mhp": 20,
+      "str": 19,
+      "skl": 18,
+      "agi": 18,
+      "def": 18,
+      "mag": 15,
+      "wlv": 16
+    },
+    "weaponFlags": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 10,
+    "name": {
+      "en": "Cavalier",
+      "ja": "ルークナイト",
+      "vi": "Luke Knight"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 20,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF510.webp",
+    "caps": {
+      "mhp": 20,
+      "str": 18,
+      "skl": 17,
+      "agi": 17,
+      "def": 17,
+      "mag": 15,
+      "wlv": 16
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 11,
+    "name": {
+      "en": "Royal Knight",
+      "ja": "キングスナイト",
+      "vi": "King Knight"
+    },
+    "mov": 7,
+    "classType": 1,
+    "expBonus": 0,
+    "classBaseHp": 25,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF511.webp",
+    "caps": {
+      "mhp": 25,
+      "str": 25,
+      "skl": 25,
+      "agi": 25,
+      "def": 23,
+      "mag": 15,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [
+      38
+    ],
+    "unitTypeFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 12,
+    "name": {
+      "en": "Royal Knight",
+      "ja": "キングスナイト",
+      "vi": "King Knight"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 25,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF512.webp",
+    "caps": {
+      "mhp": 25,
+      "str": 21,
+      "skl": 21,
+      "agi": 21,
+      "def": 21,
+      "mag": 15,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [
+      38
+    ],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 13,
+    "name": {
+      "en": "Bronze Paladin",
+      "ja": "コマンドナイト",
+      "vi": "Comando Knight"
+    },
+    "mov": 7,
+    "classType": 1,
+    "expBonus": 0,
+    "classBaseHp": 23,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF513.webp",
+    "caps": {
+      "mhp": 23,
+      "str": 21,
+      "skl": 20,
+      "agi": 19,
+      "def": 20,
+      "mag": 15,
+      "wlv": 19
+    },
+    "weaponFlags": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 14,
+    "name": {
+      "en": "Bronze Paladin",
+      "ja": "コマンドナイト",
+      "vi": "Comando Knight"
+    },
+    "mov": 5,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 23,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF514.webp",
+    "caps": {
+      "mhp": 23,
+      "str": 21,
+      "skl": 20,
+      "agi": 19,
+      "def": 20,
+      "mag": 15,
+      "wlv": 19
+    },
+    "weaponFlags": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 15,
+    "name": {
+      "en": "Gold Paladin",
+      "ja": "ゴールドナイト",
+      "vi": "Gold Knight"
+    },
+    "mov": 8,
+    "classType": 1,
+    "expBonus": 0,
+    "classBaseHp": 28,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF515.webp",
+    "caps": {
+      "mhp": 28,
+      "str": 25,
+      "skl": 25,
+      "agi": 25,
+      "def": 23,
+      "mag": 15,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [
+      6,
+      9
+    ],
+    "unitTypeFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 16,
+    "name": {
+      "en": "Gold Paladin",
+      "ja": "ゴールドナイト",
+      "vi": "Gold Knight"
+    },
+    "mov": 5,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 28,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF516.webp",
+    "caps": {
+      "mhp": 28,
+      "str": 22,
+      "skl": 22,
+      "agi": 21,
+      "def": 21,
+      "mag": 15,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [
+      6,
+      9
+    ],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 17,
+    "name": {
+      "en": "Black Paladin",
+      "ja": "ブラックナイト",
+      "vi": "Black Knight"
+    },
+    "mov": 8,
+    "classType": 1,
+    "expBonus": 0,
+    "classBaseHp": 24,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF517.webp",
+    "caps": {
+      "mhp": 24,
+      "str": 22,
+      "skl": 22,
+      "agi": 22,
+      "def": 22,
+      "mag": 15,
+      "wlv": 19
+    },
+    "weaponFlags": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [
+      20
+    ],
+    "unitTypeFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 18,
+    "name": {
+      "en": "Black Paladin",
+      "ja": "ブラックナイト",
+      "vi": "Black Knight"
+    },
+    "mov": 5,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 24,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF518.webp",
+    "caps": {
+      "mhp": 24,
+      "str": 20,
+      "skl": 20,
+      "agi": 20,
+      "def": 20,
+      "mag": 15,
+      "wlv": 19
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 19,
+    "name": {
+      "en": "Bow Knight",
+      "ja": "アローナイト",
+      "vi": "Arrow Knight"
+    },
+    "mov": 7,
+    "classType": 1,
+    "expBonus": 0,
+    "classBaseHp": 22,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF519.webp",
+    "caps": {
+      "mhp": 22,
+      "str": 20,
+      "skl": 21,
+      "agi": 20,
+      "def": 19,
+      "mag": 15,
+      "wlv": 19
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 20,
+    "name": {
+      "en": "Bow Knight",
+      "ja": "アローナイト",
+      "vi": "Arrow Knight"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 22,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF520.webp",
+    "caps": {
+      "mhp": 22,
+      "str": 19,
+      "skl": 20,
+      "agi": 20,
+      "def": 18,
+      "mag": 15,
+      "wlv": 19
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 21,
+    "name": {
+      "en": "Nomad",
+      "ja": "ホースメン",
+      "vi": "Horsemen"
+    },
+    "mov": 7,
+    "classType": 1,
+    "expBonus": 0,
+    "classBaseHp": 20,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF521.webp",
+    "caps": {
+      "mhp": 20,
+      "str": 21,
+      "skl": 20,
+      "agi": 21,
+      "def": 18,
+      "mag": 15,
+      "wlv": 17
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [
+      33
+    ],
+    "unitTypeFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 22,
+    "name": {
+      "en": "Nomad",
+      "ja": "ホースメン",
+      "vi": "Horsemen"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 20,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF522.webp",
+    "caps": {
+      "mhp": 20,
+      "str": 20,
+      "skl": 19,
+      "agi": 19,
+      "def": 17,
+      "mag": 15,
+      "wlv": 17
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [
+      33
+    ],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 23,
+    "name": {
+      "en": "Nmd. Trooper",
+      "ja": "マムルーク",
+      "vi": "Mamuluke"
+    },
+    "mov": 7,
+    "classType": 1,
+    "expBonus": 0,
+    "classBaseHp": 23,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF523.webp",
+    "caps": {
+      "mhp": 23,
+      "str": 22,
+      "skl": 21,
+      "agi": 22,
+      "def": 20,
+      "mag": 15,
+      "wlv": 19
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [
+      33
+    ],
+    "unitTypeFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 24,
+    "name": {
+      "en": "Nmd. Trooper",
+      "ja": "マムルーク",
+      "vi": "Mamuluke"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 23,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF524.webp",
+    "caps": {
+      "mhp": 23,
+      "str": 20,
+      "skl": 19,
+      "agi": 21,
+      "def": 18,
+      "mag": 15,
+      "wlv": 19
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [
+      33
+    ],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 25,
+    "name": {
+      "en": "Bow Knight",
+      "ja": "アローナイト",
+      "vi": "Arrow Knight"
+    },
+    "mov": 7,
+    "classType": 1,
+    "expBonus": 0,
+    "classBaseHp": 22,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF525.webp",
+    "caps": {
+      "mhp": 22,
+      "str": 20,
+      "skl": 21,
+      "agi": 20,
+      "def": 19,
+      "mag": 15,
+      "wlv": 19
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 26,
+    "name": {
+      "en": "Bow Knight",
+      "ja": "アローナイト",
+      "vi": "Arrow Knight"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 22,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF526.webp",
+    "caps": {
+      "mhp": 22,
+      "str": 19,
+      "skl": 20,
+      "agi": 20,
+      "def": 18,
+      "mag": 15,
+      "wlv": 19
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 27,
+    "name": {
+      "en": "Great Knight",
+      "ja": "アイアンナイト",
+      "vi": "Iron Knight"
+    },
+    "mov": 6,
+    "classType": 1,
+    "expBonus": 0,
+    "classBaseHp": 28,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF527.webp",
+    "caps": {
+      "mhp": 28,
+      "str": 22,
+      "skl": 19,
+      "agi": 17,
+      "def": 25,
+      "mag": 15,
+      "wlv": 19
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 28,
+    "name": {
+      "en": "Great Knight",
+      "ja": "アイアンナイト",
+      "vi": "Iron Knight"
+    },
+    "mov": 3,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 28,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF528.webp",
+    "caps": {
+      "mhp": 28,
+      "str": 20,
+      "skl": 18,
+      "agi": 16,
+      "def": 25,
+      "mag": 15,
+      "wlv": 19
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 29,
+    "name": {
+      "en": "Wyvern Knight",
+      "ja": "ドラゴンナイト",
+      "vi": "Dragon Knight"
+    },
+    "mov": 7,
+    "classType": 2,
+    "expBonus": 0,
+    "classBaseHp": 25,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF529.webp",
+    "caps": {
+      "mhp": 25,
+      "str": 23,
+      "skl": 20,
+      "agi": 21,
+      "def": 22,
+      "mag": 15,
+      "wlv": 19
+    },
+    "weaponFlags": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false
+    ]
+  },
+  {
+    "id": 30,
+    "name": {
+      "en": "Wyvern Knight",
+      "ja": "ドラゴンナイト",
+      "vi": "Dragon Knight"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 25,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF530.webp",
+    "caps": {
+      "mhp": 25,
+      "str": 20,
+      "skl": 18,
+      "agi": 19,
+      "def": 19,
+      "mag": 15,
+      "wlv": 19
+    },
+    "weaponFlags": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 31,
+    "name": {
+      "en": "Shadow Knight",
+      "ja": "ダークナイト",
+      "vi": "Dark Knight"
+    },
+    "mov": 7,
+    "classType": 1,
+    "expBonus": 0,
+    "classBaseHp": 23,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF531.webp",
+    "caps": {
+      "mhp": 23,
+      "str": 22,
+      "skl": 20,
+      "agi": 20,
+      "def": 21,
+      "mag": 15,
+      "wlv": 19
+    },
+    "weaponFlags": [
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [
+      36
+    ],
+    "unitTypeFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 32,
+    "name": {
+      "en": "Shadow Knight",
+      "ja": "ダークナイト",
+      "vi": "Dark Knight"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 23,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF532.webp",
+    "caps": {
+      "mhp": 23,
+      "str": 20,
+      "skl": 19,
+      "agi": 19,
+      "def": 19,
+      "mag": 15,
+      "wlv": 19
+    },
+    "weaponFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [
+      36
+    ],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 33,
+    "name": {
+      "en": "Pegasus Knight",
+      "ja": "ペガサスナイト",
+      "vi": "Pegasus Knight"
+    },
+    "mov": 7,
+    "classType": 2,
+    "expBonus": 0,
+    "classBaseHp": 20,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF533.webp",
+    "caps": {
+      "mhp": 20,
+      "str": 20,
+      "skl": 19,
+      "agi": 22,
+      "def": 18,
+      "mag": 21,
+      "wlv": 17
+    },
+    "weaponFlags": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  {
+    "id": 34,
+    "name": {
+      "en": "Pegasus Knight",
+      "ja": "ペガサスナイト",
+      "vi": "Pegasus Knight"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 20,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF534.webp",
+    "caps": {
+      "mhp": 20,
+      "str": 18,
+      "skl": 17,
+      "agi": 19,
+      "def": 17,
+      "mag": 15,
+      "wlv": 17
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 35,
+    "name": {
+      "en": "Wyvern Knight",
+      "ja": "ドラゴンナイト",
+      "vi": "Dragon Knight"
+    },
+    "mov": 7,
+    "classType": 2,
+    "expBonus": 0,
+    "classBaseHp": 25,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF535.webp",
+    "caps": {
+      "mhp": 25,
+      "str": 23,
+      "skl": 20,
+      "agi": 21,
+      "def": 22,
+      "mag": 15,
+      "wlv": 19
+    },
+    "weaponFlags": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false
+    ]
+  },
+  {
+    "id": 36,
+    "name": {
+      "en": "Wyvern Knight",
+      "ja": "ドラゴンナイト",
+      "vi": "Dragon Knight"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 25,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF536.webp",
+    "caps": {
+      "mhp": 25,
+      "str": 20,
+      "skl": 18,
+      "agi": 19,
+      "def": 19,
+      "mag": 15,
+      "wlv": 19
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 37,
+    "name": {
+      "en": "Wyvern Lord",
+      "ja": "ドラゴンロード",
+      "vi": "Dragon Lord"
+    },
+    "mov": 7,
+    "classType": 2,
+    "expBonus": 0,
+    "classBaseHp": 30,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": null,
+    "caps": {
+      "mhp": 30,
+      "str": 25,
+      "skl": 25,
+      "agi": 25,
+      "def": 25,
+      "mag": 15,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false
+    ]
+  },
+  {
+    "id": 38,
+    "name": {
+      "en": "-",
+      "ja": "ー",
+      "vi": "r"
+    },
+    "mov": 5,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 30,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": null,
+    "caps": {
+      "mhp": 30,
+      "str": 22,
+      "skl": 21,
+      "agi": 21,
+      "def": 22,
+      "mag": 15,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 39,
+    "name": {
+      "en": "Pegasus Rider",
+      "ja": "ペガサスライダー",
+      "vi": "Pegasus Rider"
+    },
+    "mov": 7,
+    "classType": 2,
+    "expBonus": 0,
+    "classBaseHp": 20,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF539.webp",
+    "caps": {
+      "mhp": 20,
+      "str": 20,
+      "skl": 19,
+      "agi": 21,
+      "def": 18,
+      "mag": 17,
+      "wlv": 17
+    },
+    "weaponFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  {
+    "id": 40,
+    "name": {
+      "en": "Wyvern Rider",
+      "ja": "ドラゴンライダー",
+      "vi": "Dragon Rider"
+    },
+    "mov": 7,
+    "classType": 2,
+    "expBonus": 0,
+    "classBaseHp": 25,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF540.webp",
+    "caps": {
+      "mhp": 25,
+      "str": 22,
+      "skl": 19,
+      "agi": 19,
+      "def": 21,
+      "mag": 15,
+      "wlv": 17
+    },
+    "weaponFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false
+    ]
+  },
+  {
+    "id": 41,
+    "name": {
+      "en": "Lance Rider",
+      "ja": "スピアライダー",
+      "vi": "Spear Rider"
+    },
+    "mov": 7,
+    "classType": 1,
+    "expBonus": 0,
+    "classBaseHp": 22,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF541.webp",
+    "caps": {
+      "mhp": 22,
+      "str": 20,
+      "skl": 18,
+      "agi": 18,
+      "def": 18,
+      "mag": 15,
+      "wlv": 17
+    },
+    "weaponFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 42,
+    "name": {
+      "en": "Bow Rider",
+      "ja": "ボウライダー",
+      "vi": "Bow Rider"
+    },
+    "mov": 7,
+    "classType": 1,
+    "expBonus": 0,
+    "classBaseHp": 22,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF542.webp",
+    "caps": {
+      "mhp": 22,
+      "str": 20,
+      "skl": 18,
+      "agi": 18,
+      "def": 17,
+      "mag": 15,
+      "wlv": 17
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 43,
+    "name": {
+      "en": "Axe Rider",
+      "ja": "アクスライダー",
+      "vi": "Axe Rider"
+    },
+    "mov": 7,
+    "classType": 1,
+    "expBonus": 0,
+    "classBaseHp": 22,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF543.webp",
+    "caps": {
+      "mhp": 22,
+      "str": 20,
+      "skl": 18,
+      "agi": 18,
+      "def": 18,
+      "mag": 15,
+      "wlv": 17
+    },
+    "weaponFlags": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 44,
+    "name": {
+      "en": "Shadow Rider",
+      "ja": "ダークライダー",
+      "vi": "Dark Rider"
+    },
+    "mov": 7,
+    "classType": 1,
+    "expBonus": 0,
+    "classBaseHp": 25,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF544.webp",
+    "caps": {
+      "mhp": 25,
+      "str": 22,
+      "skl": 19,
+      "agi": 19,
+      "def": 19,
+      "mag": 19,
+      "wlv": 17
+    },
+    "weaponFlags": [
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [
+      36
+    ],
+    "unitTypeFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 45,
+    "name": {
+      "en": "Bishop",
+      "ja": "しさい",
+      "vi": "Tư tế"
+    },
+    "mov": 5,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 20,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF545.webp",
+    "caps": {
+      "mhp": 20,
+      "str": 15,
+      "skl": 20,
+      "agi": 22,
+      "def": 18,
+      "mag": 22,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 46,
+    "name": {
+      "en": "Blade Soldier",
+      "ja": "ガードナイト",
+      "vi": "Guard Knight"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 22,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF546.webp",
+    "caps": {
+      "mhp": 22,
+      "str": 20,
+      "skl": 19,
+      "agi": 19,
+      "def": 19,
+      "mag": 15,
+      "wlv": 18
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [
+      38
+    ],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 47,
+    "name": {
+      "en": "Bow Soldier",
+      "ja": "ボウナイト",
+      "vi": "Bow Knight"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 20,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF547.webp",
+    "caps": {
+      "mhp": 20,
+      "str": 20,
+      "skl": 19,
+      "agi": 19,
+      "def": 18,
+      "mag": 15,
+      "wlv": 18
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [
+      38
+    ],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 48,
+    "name": {
+      "en": "Spear Soldier",
+      "ja": "スピアナイト",
+      "vi": "Spear Knight"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 22,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF548.webp",
+    "caps": {
+      "mhp": 22,
+      "str": 20,
+      "skl": 19,
+      "agi": 19,
+      "def": 19,
+      "mag": 15,
+      "wlv": 18
+    },
+    "weaponFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [
+      38
+    ],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 49,
+    "name": {
+      "en": "Lady Knight",
+      "ja": "レディナイト",
+      "vi": "Lady Knight"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 20,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF549.webp",
+    "caps": {
+      "mhp": 20,
+      "str": 19,
+      "skl": 20,
+      "agi": 20,
+      "def": 18,
+      "mag": 15,
+      "wlv": 18
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [
+      38
+    ],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 50,
+    "name": {
+      "en": "Axe Soldier",
+      "ja": "アクスナイト",
+      "vi": "Axe Knight"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 22,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF550.webp",
+    "caps": {
+      "mhp": 22,
+      "str": 20,
+      "skl": 19,
+      "agi": 19,
+      "def": 20,
+      "mag": 15,
+      "wlv": 18
+    },
+    "weaponFlags": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [
+      38
+    ],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 51,
+    "name": {
+      "en": "Sergeant",
+      "ja": "サージェント",
+      "vi": "Sergeant"
+    },
+    "mov": 5,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 24,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF551.webp",
+    "caps": {
+      "mhp": 24,
+      "str": 22,
+      "skl": 21,
+      "agi": 21,
+      "def": 21,
+      "mag": 15,
+      "wlv": 19
+    },
+    "weaponFlags": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [
+      38
+    ],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 52,
+    "name": {
+      "en": "Sniper",
+      "ja": "ボウマスター",
+      "vi": "Bow Master"
+    },
+    "mov": 5,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 22,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF552.webp",
+    "caps": {
+      "mhp": 22,
+      "str": 22,
+      "skl": 21,
+      "agi": 21,
+      "def": 20,
+      "mag": 15,
+      "wlv": 19
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [
+      38
+    ],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 53,
+    "name": {
+      "en": "Prince",
+      "ja": "プリンス",
+      "vi": "Prince"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 20,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": null,
+    "caps": {
+      "mhp": 20,
+      "str": 19,
+      "skl": 19,
+      "agi": 19,
+      "def": 19,
+      "mag": 15,
+      "wlv": 18
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 54,
+    "name": {
+      "en": "Princess",
+      "ja": "プリンセス",
+      "vi": "Princess"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 18,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": null,
+    "caps": {
+      "mhp": 18,
+      "str": 17,
+      "skl": 17,
+      "agi": 18,
+      "def": 17,
+      "mag": 15,
+      "wlv": 17
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 55,
+    "name": {
+      "en": "Armor Knight",
+      "ja": "アーマーナイト",
+      "vi": "Armor Knight"
+    },
+    "mov": 3,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 28,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF555.webp",
+    "caps": {
+      "mhp": 28,
+      "str": 20,
+      "skl": 19,
+      "agi": 17,
+      "def": 24,
+      "mag": 15,
+      "wlv": 18
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 56,
+    "name": {
+      "en": "General",
+      "ja": "ジェネラル",
+      "vi": "General"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 30,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF556.webp",
+    "caps": {
+      "mhp": 30,
+      "str": 22,
+      "skl": 22,
+      "agi": 19,
+      "def": 25,
+      "mag": 15,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 57,
+    "name": {
+      "en": "-",
+      "ja": "ー",
+      "vi": "r"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 30,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF557.webp",
+    "caps": {
+      "mhp": 30,
+      "str": 22,
+      "skl": 20,
+      "agi": 20,
+      "def": 23,
+      "mag": 19,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 58,
+    "name": {
+      "en": "Duke",
+      "ja": "デューク",
+      "vi": "Duke"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 25,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF558.webp",
+    "caps": {
+      "mhp": 25,
+      "str": 21,
+      "skl": 19,
+      "agi": 19,
+      "def": 21,
+      "mag": 19,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 59,
+    "name": {
+      "en": "Emperor",
+      "ja": "エンペラー",
+      "vi": "Emperor"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 40,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": null,
+    "caps": {
+      "mhp": 40,
+      "str": 25,
+      "skl": 25,
+      "agi": 25,
+      "def": 25,
+      "mag": 25,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 60,
+    "name": {
+      "en": "Artilleryman",
+      "ja": "ウッドシューター",
+      "vi": "Mộc Cơ"
+    },
+    "mov": 3,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 30,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF560.webp",
+    "caps": {
+      "mhp": 30,
+      "str": 20,
+      "skl": 20,
+      "agi": 20,
+      "def": 30,
+      "mag": 15,
+      "wlv": 18
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 61,
+    "name": {
+      "en": "Spearman",
+      "ja": "ソルジャー",
+      "vi": "Soldier"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 20,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF561.webp",
+    "caps": {
+      "mhp": 20,
+      "str": 19,
+      "skl": 16,
+      "agi": 16,
+      "def": 17,
+      "mag": 15,
+      "wlv": 17
+    },
+    "weaponFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 62,
+    "name": {
+      "en": "Bowman",
+      "ja": "アーチャー",
+      "vi": "Archer"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 20,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF562.webp",
+    "caps": {
+      "mhp": 20,
+      "str": 19,
+      "skl": 16,
+      "agi": 16,
+      "def": 17,
+      "mag": 15,
+      "wlv": 17
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 63,
+    "name": {
+      "en": "Marksman",
+      "ja": "スナイパー",
+      "vi": "Sniper"
+    },
+    "mov": 5,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 22,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF563.webp",
+    "caps": {
+      "mhp": 22,
+      "str": 22,
+      "skl": 21,
+      "agi": 21,
+      "def": 20,
+      "mag": 15,
+      "wlv": 19
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [
+      38
+    ],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 64,
+    "name": {
+      "en": "Shadow Lancer",
+      "ja": "ダークソルジャー",
+      "vi": "Dark Soldier"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 25,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF564.webp",
+    "caps": {
+      "mhp": 25,
+      "str": 21,
+      "skl": 18,
+      "agi": 18,
+      "def": 19,
+      "mag": 15,
+      "wlv": 17
+    },
+    "weaponFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 65,
+    "name": {
+      "en": "Ballistician",
+      "ja": "クインクレイン",
+      "vi": "Quin Crane"
+    },
+    "mov": 0,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 20,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF565.webp",
+    "caps": {
+      "mhp": 20,
+      "str": 15,
+      "skl": 15,
+      "agi": 15,
+      "def": 20,
+      "mag": 15,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 66,
+    "name": {
+      "en": "Catapulter",
+      "ja": "ストーンヘッジ",
+      "vi": "Stone Hedge"
+    },
+    "mov": 0,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 20,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF566.webp",
+    "caps": {
+      "mhp": 20,
+      "str": 15,
+      "skl": 15,
+      "agi": 15,
+      "def": 20,
+      "mag": 15,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 67,
+    "name": {
+      "en": "Lord",
+      "ja": "ナイトロード",
+      "vi": "Lord Knight"
+    },
+    "mov": 5,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 20,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": null,
+    "caps": {
+      "mhp": 20,
+      "str": 20,
+      "skl": 20,
+      "agi": 20,
+      "def": 19,
+      "mag": 15,
+      "wlv": 18
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 68,
+    "name": {
+      "en": "Great Lord",
+      "ja": "ロード",
+      "vi": "Lord"
+    },
+    "mov": 6,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 23,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": null,
+    "caps": {
+      "mhp": 23,
+      "str": 23,
+      "skl": 23,
+      "agi": 23,
+      "def": 22,
+      "mag": 19,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [
+      9,
+      23
+    ],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 69,
+    "name": {
+      "en": "Stealth Hunter",
+      "ja": "ハイドハンター",
+      "vi": "Dõng giả"
+    },
+    "mov": 6,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 25,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": null,
+    "caps": {
+      "mhp": 25,
+      "str": 23,
+      "skl": 23,
+      "agi": 22,
+      "def": 21,
+      "mag": 15,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [
+      23
+    ],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 70,
+    "name": {
+      "en": "Prince",
+      "ja": "プリンス",
+      "vi": "Prince"
+    },
+    "mov": 5,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 23,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF570.webp",
+    "caps": {
+      "mhp": 23,
+      "str": 23,
+      "skl": 23,
+      "agi": 23,
+      "def": 22,
+      "mag": 19,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [
+      23
+    ],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 71,
+    "name": {
+      "en": "-",
+      "ja": "ー",
+      "vi": "r"
+    },
+    "mov": 7,
+    "classType": 1,
+    "expBonus": 0,
+    "classBaseHp": 25,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": null,
+    "caps": {
+      "mhp": 25,
+      "str": 25,
+      "skl": 22,
+      "agi": 22,
+      "def": 25,
+      "mag": 19,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 72,
+    "name": {
+      "en": "--",
+      "ja": "ーー",
+      "vi": "rr"
+    },
+    "mov": 5,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 25,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": null,
+    "caps": {
+      "mhp": 25,
+      "str": 25,
+      "skl": 22,
+      "agi": 22,
+      "def": 25,
+      "mag": 19,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 73,
+    "name": {
+      "en": "-",
+      "ja": "ー",
+      "vi": "r"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 18,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": null,
+    "caps": {
+      "mhp": 18,
+      "str": 18,
+      "skl": 19,
+      "agi": 17,
+      "def": 18,
+      "mag": 21,
+      "wlv": 18
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 74,
+    "name": {
+      "en": "--",
+      "ja": "ーー",
+      "vi": "rr"
+    },
+    "mov": 5,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 20,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": null,
+    "caps": {
+      "mhp": 20,
+      "str": 20,
+      "skl": 23,
+      "agi": 23,
+      "def": 20,
+      "mag": 25,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 75,
+    "name": {
+      "en": "-",
+      "ja": "ー",
+      "vi": "r"
+    },
+    "mov": 7,
+    "classType": 1,
+    "expBonus": 0,
+    "classBaseHp": 20,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": null,
+    "caps": {
+      "mhp": 20,
+      "str": 20,
+      "skl": 18,
+      "agi": 21,
+      "def": 17,
+      "mag": 15,
+      "wlv": 18
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 76,
+    "name": {
+      "en": "--",
+      "ja": "ーー",
+      "vi": "rr"
+    },
+    "mov": 5,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 20,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": null,
+    "caps": {
+      "mhp": 20,
+      "str": 20,
+      "skl": 18,
+      "agi": 21,
+      "def": 17,
+      "mag": 15,
+      "wlv": 18
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 77,
+    "name": {
+      "en": "-",
+      "ja": "ー",
+      "vi": "r"
+    },
+    "mov": 8,
+    "classType": 1,
+    "expBonus": 0,
+    "classBaseHp": 22,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": null,
+    "caps": {
+      "mhp": 22,
+      "str": 22,
+      "skl": 24,
+      "agi": 25,
+      "def": 22,
+      "mag": 15,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 78,
+    "name": {
+      "en": "--",
+      "ja": "ーー",
+      "vi": "rr"
+    },
+    "mov": 5,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 22,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": null,
+    "caps": {
+      "mhp": 22,
+      "str": 22,
+      "skl": 24,
+      "agi": 25,
+      "def": 22,
+      "mag": 15,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 79,
+    "name": {
+      "en": "-",
+      "ja": "ー",
+      "vi": "r"
+    },
+    "mov": 7,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 23,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": null,
+    "caps": {
+      "mhp": 23,
+      "str": 20,
+      "skl": 23,
+      "agi": 25,
+      "def": 21,
+      "mag": 25,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 80,
+    "name": {
+      "en": "--",
+      "ja": "ーー",
+      "vi": "rr"
+    },
+    "mov": 5,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 20,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": null,
+    "caps": {
+      "mhp": 20,
+      "str": 21,
+      "skl": 23,
+      "agi": 25,
+      "def": 21,
+      "mag": 25,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 81,
+    "name": {
+      "en": "Leda Princess",
+      "ja": "レダプリンセス",
+      "vi": "Princess"
+    },
+    "mov": 5,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 20,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF581.webp",
+    "caps": {
+      "mhp": 20,
+      "str": 21,
+      "skl": 23,
+      "agi": 25,
+      "def": 21,
+      "mag": 25,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 82,
+    "name": {
+      "en": "-",
+      "ja": "ー",
+      "vi": "r"
+    },
+    "mov": 7,
+    "classType": 1,
+    "expBonus": 0,
+    "classBaseHp": 23,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF582.webp",
+    "caps": {
+      "mhp": 23,
+      "str": 21,
+      "skl": 22,
+      "agi": 23,
+      "def": 21,
+      "mag": 15,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 83,
+    "name": {
+      "en": "--",
+      "ja": "ーー",
+      "vi": "rr"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 23,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF583.webp",
+    "caps": {
+      "mhp": 23,
+      "str": 21,
+      "skl": 22,
+      "agi": 23,
+      "def": 21,
+      "mag": 15,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 84,
+    "name": {
+      "en": "Hero",
+      "ja": "ゆうしゃ",
+      "vi": "Dũng sĩ"
+    },
+    "mov": 6,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 25,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF584.webp",
+    "caps": {
+      "mhp": 25,
+      "str": 22,
+      "skl": 23,
+      "agi": 22,
+      "def": 20,
+      "mag": 15,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 85,
+    "name": {
+      "en": "Swordmaster",
+      "ja": "ソードマスター",
+      "vi": "Kiếm sư"
+    },
+    "mov": 6,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 22,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF585.webp",
+    "caps": {
+      "mhp": 22,
+      "str": 21,
+      "skl": 25,
+      "agi": 25,
+      "def": 18,
+      "mag": 15,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 86,
+    "name": {
+      "en": "-",
+      "ja": "ー",
+      "vi": "r"
+    },
+    "mov": 6,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 25,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": null,
+    "caps": {
+      "mhp": 25,
+      "str": 23,
+      "skl": 23,
+      "agi": 22,
+      "def": 21,
+      "mag": 15,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [
+      42
+    ],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 87,
+    "name": {
+      "en": "Warrior",
+      "ja": "ウォーリア",
+      "vi": "Warrior"
+    },
+    "mov": 6,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 25,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF587.webp",
+    "caps": {
+      "mhp": 25,
+      "str": 22,
+      "skl": 22,
+      "agi": 23,
+      "def": 20,
+      "mag": 15,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 88,
+    "name": {
+      "en": "-",
+      "ja": "ー",
+      "vi": "r"
+    },
+    "mov": 5,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 25,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF588.webp",
+    "caps": {
+      "mhp": 25,
+      "str": 22,
+      "skl": 23,
+      "agi": 23,
+      "def": 21,
+      "mag": 15,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 89,
+    "name": {
+      "en": "Privateer",
+      "ja": "ボウヒーロー",
+      "vi": "Bow hero"
+    },
+    "mov": 5,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 23,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF589.webp",
+    "caps": {
+      "mhp": 23,
+      "str": 22,
+      "skl": 22,
+      "agi": 22,
+      "def": 19,
+      "mag": 15,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 90,
+    "name": {
+      "en": "Sellsword",
+      "ja": "ようへい",
+      "vi": "Dong binh"
+    },
+    "mov": 5,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 22,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF590.webp",
+    "caps": {
+      "mhp": 22,
+      "str": 20,
+      "skl": 21,
+      "agi": 21,
+      "def": 18,
+      "mag": 15,
+      "wlv": 18
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 91,
+    "name": {
+      "en": "Swordmaster",
+      "ja": "ソードマスター",
+      "vi": "Kiếm sư"
+    },
+    "mov": 6,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 22,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": null,
+    "caps": {
+      "mhp": 22,
+      "str": 21,
+      "skl": 25,
+      "agi": 25,
+      "def": 18,
+      "mag": 15,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 92,
+    "name": {
+      "en": "Myrmidon",
+      "ja": "けんし",
+      "vi": "Kiếm sĩ"
+    },
+    "mov": 5,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 20,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF592.webp",
+    "caps": {
+      "mhp": 20,
+      "str": 18,
+      "skl": 22,
+      "agi": 23,
+      "def": 17,
+      "mag": 15,
+      "wlv": 19
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 93,
+    "name": {
+      "en": "Mercenary",
+      "ja": "せんし",
+      "vi": "Chiến sĩ"
+    },
+    "mov": 5,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 22,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF593.webp",
+    "caps": {
+      "mhp": 22,
+      "str": 19,
+      "skl": 20,
+      "agi": 20,
+      "def": 18,
+      "mag": 15,
+      "wlv": 18
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 94,
+    "name": {
+      "en": "Fighter",
+      "ja": "おのせんし",
+      "vi": "Chiến sĩ búa"
+    },
+    "mov": 5,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 22,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF594.webp",
+    "caps": {
+      "mhp": 22,
+      "str": 20,
+      "skl": 20,
+      "agi": 21,
+      "def": 18,
+      "mag": 15,
+      "wlv": 18
+    },
+    "weaponFlags": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 95,
+    "name": {
+      "en": "Archer",
+      "ja": "ゆみせんし",
+      "vi": "Chiến sĩ cung"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 18,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF595.webp",
+    "caps": {
+      "mhp": 18,
+      "str": 19,
+      "skl": 20,
+      "agi": 20,
+      "def": 17,
+      "mag": 15,
+      "wlv": 18
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 96,
+    "name": {
+      "en": "Thief",
+      "ja": "とうぞく",
+      "vi": "Đạo tặc"
+    },
+    "mov": 5,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 18,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF596.webp",
+    "caps": {
+      "mhp": 18,
+      "str": 16,
+      "skl": 20,
+      "agi": 25,
+      "def": 15,
+      "mag": 15,
+      "wlv": 18
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [
+      19
+    ],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 97,
+    "name": {
+      "en": "Myrmidon",
+      "ja": "けんし",
+      "vi": "Kiếm sĩ"
+    },
+    "mov": 5,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 20,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF597.webp",
+    "caps": {
+      "mhp": 20,
+      "str": 18,
+      "skl": 22,
+      "agi": 23,
+      "def": 17,
+      "mag": 15,
+      "wlv": 19
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 98,
+    "name": {
+      "en": "Dancer",
+      "ja": "おどりこ",
+      "vi": "Con hát"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 15,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF598.webp",
+    "caps": {
+      "mhp": 15,
+      "str": 15,
+      "skl": 15,
+      "agi": 22,
+      "def": 15,
+      "mag": 15,
+      "wlv": 16
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 99,
+    "name": {
+      "en": "Hunter",
+      "ja": "ハンター",
+      "vi": "Hunter"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 18,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF599.webp",
+    "caps": {
+      "mhp": 18,
+      "str": 19,
+      "skl": 20,
+      "agi": 20,
+      "def": 17,
+      "mag": 15,
+      "wlv": 18
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 100,
+    "name": {
+      "en": "Chief",
+      "ja": "とうもく",
+      "vi": "Đầu mục"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 25,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF600.webp",
+    "caps": {
+      "mhp": 25,
+      "str": 22,
+      "skl": 17,
+      "agi": 19,
+      "def": 19,
+      "mag": 15,
+      "wlv": 18
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 101,
+    "name": {
+      "en": "Bandit",
+      "ja": "さんぞく",
+      "vi": "Sơn tặc"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 25,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF601.webp",
+    "caps": {
+      "mhp": 25,
+      "str": 19,
+      "skl": 16,
+      "agi": 19,
+      "def": 18,
+      "mag": 15,
+      "wlv": 16
+    },
+    "weaponFlags": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [
+      34
+    ],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 102,
+    "name": {
+      "en": "Pirate",
+      "ja": "かいぞく",
+      "vi": "Hải tặc"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 25,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF602.webp",
+    "caps": {
+      "mhp": 25,
+      "str": 19,
+      "skl": 16,
+      "agi": 18,
+      "def": 18,
+      "mag": 15,
+      "wlv": 16
+    },
+    "weaponFlags": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [
+      35
+    ],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 103,
+    "name": {
+      "en": "Barbarian",
+      "ja": "ばんぞく",
+      "vi": "Man tặc"
+    },
+    "mov": 5,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 30,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF603.webp",
+    "caps": {
+      "mhp": 30,
+      "str": 22,
+      "skl": 17,
+      "agi": 20,
+      "def": 19,
+      "mag": 15,
+      "wlv": 16
+    },
+    "weaponFlags": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [
+      36
+    ],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 104,
+    "name": {
+      "en": "Rogue",
+      "ja": "とうぞく",
+      "vi": "Đạo tặc"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 20,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF604.webp",
+    "caps": {
+      "mhp": 20,
+      "str": 18,
+      "skl": 16,
+      "agi": 18,
+      "def": 16,
+      "mag": 15,
+      "wlv": 16
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [
+      18,
+      19
+    ],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 105,
+    "name": {
+      "en": "Ruffian",
+      "ja": "ばぞく",
+      "vi": "Mã tặc"
+    },
+    "mov": 7,
+    "classType": 1,
+    "expBonus": 0,
+    "classBaseHp": 20,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF605.webp",
+    "caps": {
+      "mhp": 20,
+      "str": 18,
+      "skl": 16,
+      "agi": 18,
+      "def": 16,
+      "mag": 15,
+      "wlv": 16
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [
+      33
+    ],
+    "unitTypeFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 106,
+    "name": {
+      "en": "Saint",
+      "ja": "せいじょ",
+      "vi": "Thánh nữ"
+    },
+    "mov": 5,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 20,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF606.webp",
+    "caps": {
+      "mhp": 20,
+      "str": 15,
+      "skl": 20,
+      "agi": 22,
+      "def": 18,
+      "mag": 22,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 107,
+    "name": {
+      "en": "Sage",
+      "ja": "けんじゃ",
+      "vi": "Hiền giả"
+    },
+    "mov": 5,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 20,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF607.webp",
+    "caps": {
+      "mhp": 20,
+      "str": 15,
+      "skl": 23,
+      "agi": 23,
+      "def": 19,
+      "mag": 22,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 108,
+    "name": {
+      "en": "Cleric",
+      "ja": "しんかん",
+      "vi": "Thần quan"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 18,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF608.webp",
+    "caps": {
+      "mhp": 18,
+      "str": 15,
+      "skl": 17,
+      "agi": 18,
+      "def": 16,
+      "mag": 19,
+      "wlv": 18
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 109,
+    "name": {
+      "en": "Mage",
+      "ja": "まどうし",
+      "vi": "Ma đạo sư"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 18,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF609.webp",
+    "caps": {
+      "mhp": 18,
+      "str": 15,
+      "skl": 20,
+      "agi": 19,
+      "def": 17,
+      "mag": 19,
+      "wlv": 18
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 110,
+    "name": {
+      "en": "Shaman",
+      "ja": "シスター",
+      "vi": "Nữ tu"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 15,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF610.webp",
+    "caps": {
+      "mhp": 15,
+      "str": 15,
+      "skl": 19,
+      "agi": 20,
+      "def": 16,
+      "mag": 20,
+      "wlv": 19
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 111,
+    "name": {
+      "en": "Mage",
+      "ja": "まどうし",
+      "vi": "Ma đạo sư"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 18,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF611.webp",
+    "caps": {
+      "mhp": 18,
+      "str": 15,
+      "skl": 20,
+      "agi": 19,
+      "def": 17,
+      "mag": 19,
+      "wlv": 18
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 112,
+    "name": {
+      "en": "Pontiff",
+      "ja": "デアボリスト",
+      "vi": "DEAPOLIST"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 30,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF612.webp",
+    "caps": {
+      "mhp": 30,
+      "str": 15,
+      "skl": 25,
+      "agi": 25,
+      "def": 22,
+      "mag": 25,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 113,
+    "name": {
+      "en": "Shadow Bishop",
+      "ja": "あんこくしさい",
+      "vi": "Hắc ám tư tế"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 25,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF613.webp",
+    "caps": {
+      "mhp": 25,
+      "str": 15,
+      "skl": 20,
+      "agi": 21,
+      "def": 19,
+      "mag": 25,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 114,
+    "name": {
+      "en": "Shadow Mage",
+      "ja": "あんこくまどうし",
+      "vi": "Hắc ám ma đạo sĩ"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 20,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF614.webp",
+    "caps": {
+      "mhp": 20,
+      "str": 15,
+      "skl": 20,
+      "agi": 19,
+      "def": 18,
+      "mag": 20,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 115,
+    "name": {
+      "en": "High Mage",
+      "ja": "まどうし",
+      "vi": "Ma đạo sĩ"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 20,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF615.webp",
+    "caps": {
+      "mhp": 20,
+      "str": 15,
+      "skl": 18,
+      "agi": 17,
+      "def": 17,
+      "mag": 19,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 116,
+    "name": {
+      "en": "Summoner",
+      "ja": "きとうし",
+      "vi": "Thầy bùa"
+    },
+    "mov": 3,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 20,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF616.webp",
+    "caps": {
+      "mhp": 20,
+      "str": 15,
+      "skl": 17,
+      "agi": 18,
+      "def": 17,
+      "mag": 20,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ],
+    "skillIds": [
+      15
+    ],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 117,
+    "name": {
+      "en": "Sorcerer",
+      "ja": "ようじゅつし",
+      "vi": "Yêu thuật sư"
+    },
+    "mov": 3,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 25,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF617.webp",
+    "caps": {
+      "mhp": 25,
+      "str": 15,
+      "skl": 23,
+      "agi": 25,
+      "def": 19,
+      "mag": 25,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 118,
+    "name": {
+      "en": "Witch",
+      "ja": "まじょ",
+      "vi": "Ma nữ"
+    },
+    "mov": 3,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 20,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF618.webp",
+    "caps": {
+      "mhp": 20,
+      "str": 15,
+      "skl": 18,
+      "agi": 21,
+      "def": 17,
+      "mag": 20,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false
+    ],
+    "skillIds": [
+      12
+    ],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 119,
+    "name": {
+      "en": "Ogre",
+      "ja": "オーガ",
+      "vi": "Orge"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 25,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF619.webp",
+    "caps": {
+      "mhp": 25,
+      "str": 18,
+      "skl": 16,
+      "agi": 19,
+      "def": 18,
+      "mag": 15,
+      "wlv": 16
+    },
+    "weaponFlags": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  {
+    "id": 120,
+    "name": {
+      "en": "Greatogre",
+      "ja": "アークオーガ",
+      "vi": "Arch Orge"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 30,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF620.webp",
+    "caps": {
+      "mhp": 30,
+      "str": 23,
+      "skl": 19,
+      "agi": 21,
+      "def": 22,
+      "mag": 15,
+      "wlv": 16
+    },
+    "weaponFlags": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  {
+    "id": 121,
+    "name": {
+      "en": "Revenant",
+      "ja": "ゾンビ",
+      "vi": "Zombie"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 20,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF621.webp",
+    "caps": {
+      "mhp": 20,
+      "str": 16,
+      "skl": 15,
+      "agi": 15,
+      "def": 16,
+      "mag": 15,
+      "wlv": 16
+    },
+    "weaponFlags": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  {
+    "id": 122,
+    "name": {
+      "en": "Entombed",
+      "ja": "グレイスマミー",
+      "vi": "Xác ướp"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 60,
+    "classBaseHp": 10,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF622.webp",
+    "caps": {
+      "mhp": 10,
+      "str": 15,
+      "skl": 15,
+      "agi": 15,
+      "def": 15,
+      "mag": 15,
+      "wlv": 16
+    },
+    "weaponFlags": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  {
+    "id": 123,
+    "name": {
+      "en": "Bonewalker",
+      "ja": "スケルトン",
+      "vi": "Bạch cốt"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 20,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF623.webp",
+    "caps": {
+      "mhp": 20,
+      "str": 20,
+      "skl": 17,
+      "agi": 20,
+      "def": 20,
+      "mag": 15,
+      "wlv": 16
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  {
+    "id": 124,
+    "name": {
+      "en": "Wight",
+      "ja": "メイルスケルトン",
+      "vi": "Giáp bạch cốt"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 25,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF624.webp",
+    "caps": {
+      "mhp": 25,
+      "str": 22,
+      "skl": 18,
+      "agi": 22,
+      "def": 23,
+      "mag": 15,
+      "wlv": 16
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  {
+    "id": 125,
+    "name": {
+      "en": "Mogall",
+      "ja": "オープス",
+      "vi": "Orpuss"
+    },
+    "mov": 4,
+    "classType": 2,
+    "expBonus": 0,
+    "classBaseHp": 15,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF625.webp",
+    "caps": {
+      "mhp": 15,
+      "str": 19,
+      "skl": 15,
+      "agi": 25,
+      "def": 17,
+      "mag": 25,
+      "wlv": 16
+    },
+    "weaponFlags": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true
+    ]
+  },
+  {
+    "id": 126,
+    "name": {
+      "en": "Arch Mogall",
+      "ja": "アークオープス",
+      "vi": "Arch Orpuss"
+    },
+    "mov": 3,
+    "classType": 2,
+    "expBonus": 0,
+    "classBaseHp": 50,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF626.webp",
+    "caps": {
+      "mhp": 50,
+      "str": 25,
+      "skl": 15,
+      "agi": 20,
+      "def": 25,
+      "mag": 25,
+      "wlv": 16
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true
+    ]
+  },
+  {
+    "id": 127,
+    "name": {
+      "en": "Harpy",
+      "ja": "ハーピィ",
+      "vi": "Harpy"
+    },
+    "mov": 4,
+    "classType": 2,
+    "expBonus": 0,
+    "classBaseHp": 10,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF627.webp",
+    "caps": {
+      "mhp": 10,
+      "str": 18,
+      "skl": 25,
+      "agi": 25,
+      "def": 16,
+      "mag": 17,
+      "wlv": 16
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true
+    ]
+  },
+  {
+    "id": 128,
+    "name": {
+      "en": "Gargoyle",
+      "ja": "ガーゴイル",
+      "vi": "Gargoyle"
+    },
+    "mov": 5,
+    "classType": 2,
+    "expBonus": 0,
+    "classBaseHp": 22,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF628.webp",
+    "caps": {
+      "mhp": 22,
+      "str": 21,
+      "skl": 25,
+      "agi": 23,
+      "def": 18,
+      "mag": 23,
+      "wlv": 16
+    },
+    "weaponFlags": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true
+    ]
+  },
+  {
+    "id": 129,
+    "name": {
+      "en": "Earthborn",
+      "ja": "ゴーレム",
+      "vi": "Golem"
+    },
+    "mov": 3,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 40,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF629.webp",
+    "caps": {
+      "mhp": 40,
+      "str": 25,
+      "skl": 17,
+      "agi": 17,
+      "def": 20,
+      "mag": 17,
+      "wlv": 16
+    },
+    "weaponFlags": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  {
+    "id": 130,
+    "name": {
+      "en": "Stoneborn",
+      "ja": "ストンゴーレム",
+      "vi": "Stone Golem"
+    },
+    "mov": 3,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 40,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF630.webp",
+    "caps": {
+      "mhp": 40,
+      "str": 25,
+      "skl": 17,
+      "agi": 17,
+      "def": 30,
+      "mag": 25,
+      "wlv": 16
+    },
+    "weaponFlags": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [
+      38
+    ],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  {
+    "id": 131,
+    "name": {
+      "en": "Dracozombie",
+      "ja": "ドラゴンゾンビ",
+      "vi": "Dragon Zombie"
+    },
+    "mov": 5,
+    "classType": 2,
+    "expBonus": 0,
+    "classBaseHp": 40,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF631.webp",
+    "caps": {
+      "mhp": 40,
+      "str": 22,
+      "skl": 19,
+      "agi": 19,
+      "def": 30,
+      "mag": 22,
+      "wlv": 16
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "id": 132,
+    "name": {
+      "en": "Mother Dragon",
+      "ja": "ナーガドラゴン",
+      "vi": "NARGA DRAGON"
+    },
+    "mov": 0,
+    "classType": 2,
+    "expBonus": 0,
+    "classBaseHp": 60,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF632.webp",
+    "caps": {
+      "mhp": 60,
+      "str": 25,
+      "skl": 25,
+      "agi": 25,
+      "def": 45,
+      "mag": 45,
+      "wlv": 16
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false
+    ]
+  },
+  {
+    "id": 133,
+    "name": {
+      "en": "Pretender God",
+      "ja": "ダークドラゴン",
+      "vi": "DARK DRAGON"
+    },
+    "mov": 0,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 60,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF633.webp",
+    "caps": {
+      "mhp": 60,
+      "str": 25,
+      "skl": 45,
+      "agi": 40,
+      "def": 45,
+      "mag": 45,
+      "wlv": 30
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 134,
+    "name": {
+      "en": "Wind Dragon",
+      "ja": "スカイドラゴン",
+      "vi": "SKY DRAGON"
+    },
+    "mov": 8,
+    "classType": 2,
+    "expBonus": 0,
+    "classBaseHp": 60,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF634.webp",
+    "caps": {
+      "mhp": 60,
+      "str": 25,
+      "skl": 25,
+      "agi": 25,
+      "def": 25,
+      "mag": 25,
+      "wlv": 16
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false
+    ]
+  },
+  {
+    "id": 135,
+    "name": {
+      "en": "Water Dragon",
+      "ja": "ミストドラゴン",
+      "vi": "MIST DRAGON"
+    },
+    "mov": 5,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 60,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF635.webp",
+    "caps": {
+      "mhp": 60,
+      "str": 25,
+      "skl": 25,
+      "agi": 25,
+      "def": 25,
+      "mag": 25,
+      "wlv": 16
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 136,
+    "name": {
+      "en": "Earth Dragon",
+      "ja": "イビルドラゴン",
+      "vi": "EVIL DRAGON"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 60,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF636.webp",
+    "caps": {
+      "mhp": 60,
+      "str": 25,
+      "skl": 25,
+      "agi": 25,
+      "def": 25,
+      "mag": 25,
+      "wlv": 16
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 137,
+    "name": {
+      "en": "Fire Dragon",
+      "ja": "ファイアドラゴン",
+      "vi": "FIRE DRAGON"
+    },
+    "mov": 5,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 60,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF637.webp",
+    "caps": {
+      "mhp": 60,
+      "str": 25,
+      "skl": 25,
+      "agi": 25,
+      "def": 25,
+      "mag": 25,
+      "wlv": 16
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 138,
+    "name": {
+      "en": "Civilian",
+      "ja": "NPC",
+      "vi": "NPC"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 10,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF638.webp",
+    "caps": {
+      "mhp": 10,
+      "str": 15,
+      "skl": 15,
+      "agi": 15,
+      "def": 15,
+      "mag": 15,
+      "wlv": 15
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 139,
+    "name": {
+      "en": "Child",
+      "ja": "チルドレン",
+      "vi": "Trẻ trâu"
+    },
+    "mov": 3,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 10,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF639.webp",
+    "caps": {
+      "mhp": 10,
+      "str": 15,
+      "skl": 15,
+      "agi": 15,
+      "def": 15,
+      "mag": 15,
+      "wlv": 15
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 140,
+    "name": {
+      "en": "Civilian",
+      "ja": "NPC",
+      "vi": "NPC"
+    },
+    "mov": 4,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 10,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF640.webp",
+    "caps": {
+      "mhp": 10,
+      "str": 15,
+      "skl": 15,
+      "agi": 15,
+      "def": 15,
+      "mag": 15,
+      "wlv": 15
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 141,
+    "name": {
+      "en": "Quarter",
+      "ja": "クォーター",
+      "vi": "QUORTER"
+    },
+    "mov": 3,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 10,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF641.webp",
+    "caps": {
+      "mhp": 10,
+      "str": 15,
+      "skl": 15,
+      "agi": 15,
+      "def": 15,
+      "mag": 15,
+      "wlv": 15
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 142,
+    "name": {
+      "en": "Queen",
+      "ja": "クイーン",
+      "vi": "QUEEN"
+    },
+    "mov": 3,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 10,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF642.webp",
+    "caps": {
+      "mhp": 10,
+      "str": 15,
+      "skl": 15,
+      "agi": 15,
+      "def": 15,
+      "mag": 15,
+      "wlv": 15
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 143,
+    "name": {
+      "en": "King",
+      "ja": "キング",
+      "vi": "KING"
+    },
+    "mov": 3,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 10,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF643.webp",
+    "caps": {
+      "mhp": 10,
+      "str": 15,
+      "skl": 15,
+      "agi": 15,
+      "def": 15,
+      "mag": 15,
+      "wlv": 15
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 144,
+    "name": {
+      "en": "Goddess",
+      "ja": "女神",
+      "vi": "Vu nữ"
+    },
+    "mov": 6,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 22,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": "assets/sprites/portraits_bf/BF644.webp",
+    "caps": {
+      "mhp": 22,
+      "str": 21,
+      "skl": 25,
+      "agi": 25,
+      "def": 18,
+      "mag": 15,
+      "wlv": 20
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 145,
+    "name": {
+      "en": "Fleet",
+      "ja": "船",
+      "vi": "Thuyền"
+    },
+    "mov": 3,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 10,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": null,
+    "caps": {
+      "mhp": 10,
+      "str": 15,
+      "skl": 15,
+      "agi": 15,
+      "def": 45,
+      "mag": 15,
+      "wlv": 15
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 146,
+    "name": {
+      "en": "Shaman",
+      "ja": "シスター",
+      "vi": "Nữ tu"
+    },
+    "mov": 0,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 15,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": null,
+    "caps": {
+      "mhp": 15,
+      "str": 15,
+      "skl": 18,
+      "agi": 20,
+      "def": 15,
+      "mag": 18,
+      "wlv": 16
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 147,
+    "name": {
+      "en": "-",
+      "ja": "ー",
+      "vi": "r"
+    },
+    "mov": 0,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 10,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": null,
+    "caps": {
+      "mhp": 10,
+      "str": 15,
+      "skl": 15,
+      "agi": 17,
+      "def": 15,
+      "mag": 15,
+      "wlv": 17
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 148,
+    "name": {
+      "en": "Shaman",
+      "ja": "シスター",
+      "vi": "Nữ tu"
+    },
+    "mov": 0,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 15,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": null,
+    "caps": {
+      "mhp": 15,
+      "str": 15,
+      "skl": 18,
+      "agi": 20,
+      "def": 15,
+      "mag": 18,
+      "wlv": 16
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 149,
+    "name": {
+      "en": "-",
+      "ja": "ー",
+      "vi": "r"
+    },
+    "mov": 0,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 10,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": null,
+    "caps": {
+      "mhp": 10,
+      "str": 15,
+      "skl": 15,
+      "agi": 17,
+      "def": 15,
+      "mag": 15,
+      "wlv": 17
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 150,
+    "name": {
+      "en": "Shaman",
+      "ja": "シスター",
+      "vi": "Nữ tu"
+    },
+    "mov": 0,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 15,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": null,
+    "caps": {
+      "mhp": 15,
+      "str": 15,
+      "skl": 18,
+      "agi": 20,
+      "def": 15,
+      "mag": 18,
+      "wlv": 16
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 151,
+    "name": {
+      "en": "-",
+      "ja": "ー",
+      "vi": "r"
+    },
+    "mov": 0,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 10,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": null,
+    "caps": {
+      "mhp": 10,
+      "str": 15,
+      "skl": 15,
+      "agi": 17,
+      "def": 15,
+      "mag": 15,
+      "wlv": 17
+    },
+    "weaponFlags": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "id": 152,
+    "name": {
+      "en": "Shaman",
+      "ja": "シスター",
+      "vi": "Nữ tu"
+    },
+    "mov": 0,
+    "classType": 0,
+    "expBonus": 0,
+    "classBaseHp": 15,
+    "maxHpCap": 60,
+    "luckCap": 30,
+    "movCap": 12,
+    "classPortraitPath": null,
+    "caps": {
+      "mhp": 15,
+      "str": 15,
+      "skl": 18,
+      "agi": 20,
+      "def": 15,
+      "mag": 18,
+      "wlv": 16
+    },
+    "weaponFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ],
+    "skillIds": [],
+    "unitTypeFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ]
+  }
+]

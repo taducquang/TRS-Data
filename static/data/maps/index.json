@@ -1,0 +1,1332 @@
+[
+  {
+    "mapId": "BM00",
+    "tilesX": 15,
+    "tilesY": 24,
+    "pixelWidth": 360,
+    "pixelHeight": 480,
+    "spotCount": 5,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM01",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 10,
+    "turnEventCount": 7,
+    "udataFiles": [
+      "UDATA01.DAT",
+      "UDATA02.DAT",
+      "UDATA03.DAT",
+      "UDATA04.DAT",
+      "UDATA05.DAT",
+      "UDATA06.DAT",
+      "UDATA07.DAT",
+      "UDATA08.DAT",
+      "UDATA09.DAT",
+      "UDATA17.DAT",
+      "UDATA10.DAT",
+      "UDATA11.DAT",
+      "UDATA12.DAT",
+      "UDATA13.DAT",
+      "UDATA06.DAT",
+      "UDATA07.DAT",
+      "UDATA83.DAT",
+      "UDATA20.DAT",
+      "UDATA37.DAT",
+      "UDATA38.DAT",
+      "UDATA39.DAT",
+      "UDATA40.DAT",
+      "UDATA19.DAT",
+      "UDATA14.DAT",
+      "UDATA44.DAT"
+    ]
+  },
+  {
+    "mapId": "BM02",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 5,
+    "turnEventCount": 2,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM03",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 9,
+    "turnEventCount": 4,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM04",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 3,
+    "turnEventCount": 7,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM05",
+    "tilesX": 17,
+    "tilesY": 24,
+    "pixelWidth": 408,
+    "pixelHeight": 480,
+    "spotCount": 0,
+    "turnEventCount": 3,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM06",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 0,
+    "turnEventCount": 4,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM07",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 11,
+    "turnEventCount": 4,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM08",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 7,
+    "turnEventCount": 8,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM09",
+    "tilesX": 20,
+    "tilesY": 24,
+    "pixelWidth": 480,
+    "pixelHeight": 480,
+    "spotCount": 12,
+    "turnEventCount": 1,
+    "udataFiles": [
+      "UDATA23.DAT",
+      "UDATA36.DAT",
+      "UDATA25.DAT"
+    ]
+  },
+  {
+    "mapId": "BM10",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 5,
+    "turnEventCount": 8,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM101",
+    "tilesX": 14,
+    "tilesY": 13,
+    "pixelWidth": 336,
+    "pixelHeight": 260,
+    "spotCount": 1,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM102",
+    "tilesX": 26,
+    "tilesY": 21,
+    "pixelWidth": 624,
+    "pixelHeight": 420,
+    "spotCount": 2,
+    "turnEventCount": 15,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM103",
+    "tilesX": 21,
+    "tilesY": 20,
+    "pixelWidth": 504,
+    "pixelHeight": 400,
+    "spotCount": 0,
+    "turnEventCount": 3,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM104",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 15,
+    "turnEventCount": 2,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM105",
+    "tilesX": 25,
+    "tilesY": 24,
+    "pixelWidth": 600,
+    "pixelHeight": 480,
+    "spotCount": 9,
+    "turnEventCount": 2,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM106",
+    "tilesX": 26,
+    "tilesY": 16,
+    "pixelWidth": 624,
+    "pixelHeight": 320,
+    "spotCount": 0,
+    "turnEventCount": 4,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM107",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 0,
+    "turnEventCount": 3,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM108",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 14,
+    "turnEventCount": 2,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM109",
+    "tilesX": 21,
+    "tilesY": 20,
+    "pixelWidth": 504,
+    "pixelHeight": 400,
+    "spotCount": 3,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM11",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 6,
+    "turnEventCount": 6,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM110",
+    "tilesX": 20,
+    "tilesY": 19,
+    "pixelWidth": 480,
+    "pixelHeight": 380,
+    "spotCount": 5,
+    "turnEventCount": 2,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM111",
+    "tilesX": 20,
+    "tilesY": 19,
+    "pixelWidth": 480,
+    "pixelHeight": 380,
+    "spotCount": 5,
+    "turnEventCount": 2,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM112",
+    "tilesX": 26,
+    "tilesY": 16,
+    "pixelWidth": 624,
+    "pixelHeight": 320,
+    "spotCount": 4,
+    "turnEventCount": 2,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM113",
+    "tilesX": 20,
+    "tilesY": 24,
+    "pixelWidth": 480,
+    "pixelHeight": 480,
+    "spotCount": 4,
+    "turnEventCount": 1,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM114",
+    "tilesX": 14,
+    "tilesY": 12,
+    "pixelWidth": 336,
+    "pixelHeight": 240,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM115",
+    "tilesX": 14,
+    "tilesY": 12,
+    "pixelWidth": 336,
+    "pixelHeight": 240,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM116",
+    "tilesX": 14,
+    "tilesY": 12,
+    "pixelWidth": 336,
+    "pixelHeight": 240,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM117",
+    "tilesX": 14,
+    "tilesY": 12,
+    "pixelWidth": 336,
+    "pixelHeight": 240,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM118",
+    "tilesX": 14,
+    "tilesY": 12,
+    "pixelWidth": 336,
+    "pixelHeight": 240,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM119",
+    "tilesX": 17,
+    "tilesY": 20,
+    "pixelWidth": 408,
+    "pixelHeight": 400,
+    "spotCount": 0,
+    "turnEventCount": 1,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM12",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 6,
+    "turnEventCount": 4,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM120",
+    "tilesX": 24,
+    "tilesY": 24,
+    "pixelWidth": 576,
+    "pixelHeight": 480,
+    "spotCount": 8,
+    "turnEventCount": 2,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM121",
+    "tilesX": 24,
+    "tilesY": 24,
+    "pixelWidth": 576,
+    "pixelHeight": 480,
+    "spotCount": 5,
+    "turnEventCount": 1,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM122",
+    "tilesX": 24,
+    "tilesY": 24,
+    "pixelWidth": 576,
+    "pixelHeight": 480,
+    "spotCount": 7,
+    "turnEventCount": 1,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM123",
+    "tilesX": 24,
+    "tilesY": 24,
+    "pixelWidth": 576,
+    "pixelHeight": 480,
+    "spotCount": 6,
+    "turnEventCount": 1,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM124",
+    "tilesX": 24,
+    "tilesY": 24,
+    "pixelWidth": 576,
+    "pixelHeight": 480,
+    "spotCount": 14,
+    "turnEventCount": 2,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM125",
+    "tilesX": 15,
+    "tilesY": 12,
+    "pixelWidth": 360,
+    "pixelHeight": 240,
+    "spotCount": 2,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM13",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 14,
+    "turnEventCount": 4,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM130",
+    "tilesX": 25,
+    "tilesY": 24,
+    "pixelWidth": 600,
+    "pixelHeight": 480,
+    "spotCount": 8,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM131",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM14",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 2,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM15",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 5,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM16",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 26,
+    "turnEventCount": 5,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM17",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 1,
+    "turnEventCount": 4,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM18",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 12,
+    "turnEventCount": 8,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM19",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 7,
+    "turnEventCount": 6,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM196",
+    "tilesX": 23,
+    "tilesY": 20,
+    "pixelWidth": 552,
+    "pixelHeight": 400,
+    "spotCount": 2,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM197",
+    "tilesX": 26,
+    "tilesY": 16,
+    "pixelWidth": 624,
+    "pixelHeight": 320,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM198",
+    "tilesX": 23,
+    "tilesY": 24,
+    "pixelWidth": 552,
+    "pixelHeight": 480,
+    "spotCount": 6,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM199",
+    "tilesX": 19,
+    "tilesY": 24,
+    "pixelWidth": 456,
+    "pixelHeight": 480,
+    "spotCount": 2,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM20",
+    "tilesX": 23,
+    "tilesY": 19,
+    "pixelWidth": 552,
+    "pixelHeight": 380,
+    "spotCount": 8,
+    "turnEventCount": 2,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM200",
+    "tilesX": 26,
+    "tilesY": 16,
+    "pixelWidth": 624,
+    "pixelHeight": 320,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM201",
+    "tilesX": 18,
+    "tilesY": 24,
+    "pixelWidth": 432,
+    "pixelHeight": 480,
+    "spotCount": 2,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM202",
+    "tilesX": 23,
+    "tilesY": 24,
+    "pixelWidth": 552,
+    "pixelHeight": 480,
+    "spotCount": 5,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM203",
+    "tilesX": 23,
+    "tilesY": 20,
+    "pixelWidth": 552,
+    "pixelHeight": 400,
+    "spotCount": 2,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM204",
+    "tilesX": 23,
+    "tilesY": 24,
+    "pixelWidth": 552,
+    "pixelHeight": 480,
+    "spotCount": 6,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM205",
+    "tilesX": 26,
+    "tilesY": 16,
+    "pixelWidth": 624,
+    "pixelHeight": 320,
+    "spotCount": 2,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM206",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 6,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM21",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 11,
+    "turnEventCount": 3,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM22",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM23",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM24",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 1,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM25",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 2,
+    "turnEventCount": 2,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM26",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM27",
+    "tilesX": 25,
+    "tilesY": 24,
+    "pixelWidth": 600,
+    "pixelHeight": 480,
+    "spotCount": 8,
+    "turnEventCount": 12,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM28",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 15,
+    "turnEventCount": 13,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM29",
+    "tilesX": 20,
+    "tilesY": 21,
+    "pixelWidth": 480,
+    "pixelHeight": 420,
+    "spotCount": 1,
+    "turnEventCount": 5,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM30",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 3,
+    "turnEventCount": 2,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM31",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 14,
+    "turnEventCount": 2,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM32",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 8,
+    "turnEventCount": 3,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM40",
+    "tilesX": 26,
+    "tilesY": 16,
+    "pixelWidth": 624,
+    "pixelHeight": 320,
+    "spotCount": 2,
+    "turnEventCount": 1,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM41",
+    "tilesX": 19,
+    "tilesY": 24,
+    "pixelWidth": 456,
+    "pixelHeight": 480,
+    "spotCount": 2,
+    "turnEventCount": 1,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM42",
+    "tilesX": 22,
+    "tilesY": 19,
+    "pixelWidth": 528,
+    "pixelHeight": 380,
+    "spotCount": 2,
+    "turnEventCount": 1,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM43",
+    "tilesX": 26,
+    "tilesY": 16,
+    "pixelWidth": 624,
+    "pixelHeight": 320,
+    "spotCount": 2,
+    "turnEventCount": 1,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM44",
+    "tilesX": 25,
+    "tilesY": 24,
+    "pixelWidth": 600,
+    "pixelHeight": 480,
+    "spotCount": 2,
+    "turnEventCount": 1,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM45",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 6,
+    "turnEventCount": 1,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM46",
+    "tilesX": 18,
+    "tilesY": 24,
+    "pixelWidth": 432,
+    "pixelHeight": 480,
+    "spotCount": 2,
+    "turnEventCount": 1,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM47",
+    "tilesX": 23,
+    "tilesY": 24,
+    "pixelWidth": 552,
+    "pixelHeight": 480,
+    "spotCount": 5,
+    "turnEventCount": 1,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM48",
+    "tilesX": 20,
+    "tilesY": 24,
+    "pixelWidth": 480,
+    "pixelHeight": 480,
+    "spotCount": 4,
+    "turnEventCount": 1,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM49",
+    "tilesX": 25,
+    "tilesY": 17,
+    "pixelWidth": 600,
+    "pixelHeight": 340,
+    "spotCount": 6,
+    "turnEventCount": 1,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM50",
+    "tilesX": 15,
+    "tilesY": 12,
+    "pixelWidth": 360,
+    "pixelHeight": 240,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM51",
+    "tilesX": 21,
+    "tilesY": 16,
+    "pixelWidth": 504,
+    "pixelHeight": 320,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM52",
+    "tilesX": 18,
+    "tilesY": 12,
+    "pixelWidth": 432,
+    "pixelHeight": 240,
+    "spotCount": 1,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM53",
+    "tilesX": 13,
+    "tilesY": 24,
+    "pixelWidth": 312,
+    "pixelHeight": 480,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM54",
+    "tilesX": 14,
+    "tilesY": 13,
+    "pixelWidth": 336,
+    "pixelHeight": 260,
+    "spotCount": 2,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM55",
+    "tilesX": 18,
+    "tilesY": 24,
+    "pixelWidth": 432,
+    "pixelHeight": 480,
+    "spotCount": 16,
+    "turnEventCount": 2,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM56",
+    "tilesX": 14,
+    "tilesY": 13,
+    "pixelWidth": 336,
+    "pixelHeight": 260,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM57",
+    "tilesX": 21,
+    "tilesY": 19,
+    "pixelWidth": 504,
+    "pixelHeight": 380,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM58",
+    "tilesX": 21,
+    "tilesY": 17,
+    "pixelWidth": 504,
+    "pixelHeight": 340,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM59",
+    "tilesX": 14,
+    "tilesY": 18,
+    "pixelWidth": 336,
+    "pixelHeight": 360,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM60",
+    "tilesX": 19,
+    "tilesY": 15,
+    "pixelWidth": 456,
+    "pixelHeight": 300,
+    "spotCount": 5,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM61",
+    "tilesX": 26,
+    "tilesY": 12,
+    "pixelWidth": 624,
+    "pixelHeight": 240,
+    "spotCount": 4,
+    "turnEventCount": 2,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM62",
+    "tilesX": 15,
+    "tilesY": 15,
+    "pixelWidth": 360,
+    "pixelHeight": 300,
+    "spotCount": 1,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM63",
+    "tilesX": 14,
+    "tilesY": 12,
+    "pixelWidth": 336,
+    "pixelHeight": 240,
+    "spotCount": 6,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM64",
+    "tilesX": 16,
+    "tilesY": 24,
+    "pixelWidth": 384,
+    "pixelHeight": 480,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM65",
+    "tilesX": 14,
+    "tilesY": 20,
+    "pixelWidth": 336,
+    "pixelHeight": 400,
+    "spotCount": 3,
+    "turnEventCount": 3,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM66",
+    "tilesX": 16,
+    "tilesY": 24,
+    "pixelWidth": 384,
+    "pixelHeight": 480,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM67",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM68",
+    "tilesX": 14,
+    "tilesY": 16,
+    "pixelWidth": 336,
+    "pixelHeight": 320,
+    "spotCount": 1,
+    "turnEventCount": 2,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM69",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 5,
+    "turnEventCount": 2,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM70",
+    "tilesX": 15,
+    "tilesY": 18,
+    "pixelWidth": 360,
+    "pixelHeight": 360,
+    "spotCount": 5,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM71",
+    "tilesX": 14,
+    "tilesY": 12,
+    "pixelWidth": 336,
+    "pixelHeight": 240,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM72",
+    "tilesX": 14,
+    "tilesY": 24,
+    "pixelWidth": 336,
+    "pixelHeight": 480,
+    "spotCount": 11,
+    "turnEventCount": 2,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM73",
+    "tilesX": 14,
+    "tilesY": 12,
+    "pixelWidth": 336,
+    "pixelHeight": 240,
+    "spotCount": 28,
+    "turnEventCount": 1,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM74",
+    "tilesX": 14,
+    "tilesY": 20,
+    "pixelWidth": 336,
+    "pixelHeight": 400,
+    "spotCount": 8,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM75",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM76",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 12,
+    "turnEventCount": 2,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM77",
+    "tilesX": 26,
+    "tilesY": 20,
+    "pixelWidth": 624,
+    "pixelHeight": 400,
+    "spotCount": 0,
+    "turnEventCount": 2,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM78",
+    "tilesX": 21,
+    "tilesY": 17,
+    "pixelWidth": 504,
+    "pixelHeight": 340,
+    "spotCount": 1,
+    "turnEventCount": 2,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM79",
+    "tilesX": 26,
+    "tilesY": 22,
+    "pixelWidth": 624,
+    "pixelHeight": 440,
+    "spotCount": 2,
+    "turnEventCount": 3,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM80",
+    "tilesX": 20,
+    "tilesY": 24,
+    "pixelWidth": 480,
+    "pixelHeight": 480,
+    "spotCount": 6,
+    "turnEventCount": 1,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM81",
+    "tilesX": 25,
+    "tilesY": 17,
+    "pixelWidth": 600,
+    "pixelHeight": 340,
+    "spotCount": 6,
+    "turnEventCount": 1,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM82",
+    "tilesX": 19,
+    "tilesY": 20,
+    "pixelWidth": 456,
+    "pixelHeight": 400,
+    "spotCount": 8,
+    "turnEventCount": 1,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM83",
+    "tilesX": 23,
+    "tilesY": 24,
+    "pixelWidth": 552,
+    "pixelHeight": 480,
+    "spotCount": 6,
+    "turnEventCount": 1,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM84",
+    "tilesX": 15,
+    "tilesY": 24,
+    "pixelWidth": 360,
+    "pixelHeight": 480,
+    "spotCount": 8,
+    "turnEventCount": 1,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM85",
+    "tilesX": 23,
+    "tilesY": 20,
+    "pixelWidth": 552,
+    "pixelHeight": 400,
+    "spotCount": 2,
+    "turnEventCount": 1,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM86",
+    "tilesX": 15,
+    "tilesY": 12,
+    "pixelWidth": 360,
+    "pixelHeight": 240,
+    "spotCount": 0,
+    "turnEventCount": 4,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM87",
+    "tilesX": 26,
+    "tilesY": 16,
+    "pixelWidth": 624,
+    "pixelHeight": 320,
+    "spotCount": 0,
+    "turnEventCount": 1,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM88",
+    "tilesX": 15,
+    "tilesY": 12,
+    "pixelWidth": 360,
+    "pixelHeight": 240,
+    "spotCount": 0,
+    "turnEventCount": 1,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM90",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 3,
+    "turnEventCount": 6,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM91",
+    "tilesX": 15,
+    "tilesY": 12,
+    "pixelWidth": 360,
+    "pixelHeight": 240,
+    "spotCount": 0,
+    "turnEventCount": 2,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM92",
+    "tilesX": 15,
+    "tilesY": 24,
+    "pixelWidth": 360,
+    "pixelHeight": 480,
+    "spotCount": 6,
+    "turnEventCount": 3,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM93",
+    "tilesX": 15,
+    "tilesY": 12,
+    "pixelWidth": 360,
+    "pixelHeight": 240,
+    "spotCount": 0,
+    "turnEventCount": 1,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM94",
+    "tilesX": 17,
+    "tilesY": 12,
+    "pixelWidth": 408,
+    "pixelHeight": 240,
+    "spotCount": 0,
+    "turnEventCount": 1,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM95",
+    "tilesX": 15,
+    "tilesY": 24,
+    "pixelWidth": 360,
+    "pixelHeight": 480,
+    "spotCount": 6,
+    "turnEventCount": 1,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM96",
+    "tilesX": 14,
+    "tilesY": 24,
+    "pixelWidth": 336,
+    "pixelHeight": 480,
+    "spotCount": 12,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM97",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 15,
+    "turnEventCount": 0,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM98",
+    "tilesX": 4,
+    "tilesY": 4,
+    "pixelWidth": 96,
+    "pixelHeight": 80,
+    "spotCount": 0,
+    "turnEventCount": 1,
+    "udataFiles": []
+  },
+  {
+    "mapId": "BM99",
+    "tilesX": 26,
+    "tilesY": 24,
+    "pixelWidth": 624,
+    "pixelHeight": 480,
+    "spotCount": 0,
+    "turnEventCount": 0,
+    "udataFiles": []
+  }
+]

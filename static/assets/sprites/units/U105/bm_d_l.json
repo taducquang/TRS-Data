@@ -1,0 +1,18 @@
+{
+  "animation": "bm_d_l",
+  "frameWidth": 30,
+  "frameHeight": 27,
+  "sheetWidth": 30,
+  "sheetHeight": 27,
+  "cols": 1,
+  "rows": 1,
+  "flags": 97,
+  "steps": [
+    {
+      "FrameIndex": 0,
+      "OffsetX": 1,
+      "OffsetY": 0,
+      "DurationTicks": 1
+    }
+  ]
+}

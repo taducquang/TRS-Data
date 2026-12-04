@@ -1,0 +1,30 @@
+{
+  "animation": "ay_l",
+  "frameWidth": 34,
+  "frameHeight": 31,
+  "sheetWidth": 34,
+  "sheetHeight": 93,
+  "cols": 1,
+  "rows": 3,
+  "flags": 97,
+  "steps": [
+    {
+      "FrameIndex": 0,
+      "OffsetX": -5,
+      "OffsetY": 0,
+      "DurationTicks": 27
+    },
+    {
+      "FrameIndex": 1,
+      "OffsetX": 3,
+      "OffsetY": -4,
+      "DurationTicks": 3
+    },
+    {
+      "FrameIndex": 2,
+      "OffsetX": 3,
+      "OffsetY": -4,
+      "DurationTicks": 30
+    }
+  ]
+}

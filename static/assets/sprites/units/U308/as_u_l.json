@@ -1,0 +1,108 @@
+{
+  "animation": "as_u_l",
+  "frameWidth": 22,
+  "frameHeight": 32,
+  "sheetWidth": 22,
+  "sheetHeight": 256,
+  "cols": 1,
+  "rows": 8,
+  "flags": 97,
+  "steps": [
+    {
+      "FrameIndex": 0,
+      "OffsetX": 0,
+      "OffsetY": -8,
+      "DurationTicks": 7
+    },
+    {
+      "FrameIndex": 1,
+      "OffsetX": -2,
+      "OffsetY": -3,
+      "DurationTicks": 7
+    },
+    {
+      "FrameIndex": 2,
+      "OffsetX": -1,
+      "OffsetY": -6,
+      "DurationTicks": 7
+    },
+    {
+      "FrameIndex": 3,
+      "OffsetX": 0,
+      "OffsetY": -5,
+      "DurationTicks": 7
+    },
+    {
+      "FrameIndex": 0,
+      "OffsetX": 0,
+      "OffsetY": -8,
+      "DurationTicks": 7
+    },
+    {
+      "FrameIndex": 1,
+      "OffsetX": -2,
+      "OffsetY": -3,
+      "DurationTicks": 7
+    },
+    {
+      "FrameIndex": 2,
+      "OffsetX": -1,
+      "OffsetY": -6,
+      "DurationTicks": 7
+    },
+    {
+      "FrameIndex": 3,
+      "OffsetX": 0,
+      "OffsetY": -5,
+      "DurationTicks": 7
+    },
+    {
+      "FrameIndex": 0,
+      "OffsetX": 0,
+      "OffsetY": -8,
+      "DurationTicks": 7
+    },
+    {
+      "FrameIndex": 1,
+      "OffsetX": -2,
+      "OffsetY": -3,
+      "DurationTicks": 7
+    },
+    {
+      "FrameIndex": 2,
+      "OffsetX": -1,
+      "OffsetY": -6,
+      "DurationTicks": 7
+    },
+    {
+      "FrameIndex": 3,
+      "OffsetX": 0,
+      "OffsetY": -5,
+      "DurationTicks": 7
+    },
+    {
+      "FrameIndex": 4,
+      "OffsetX": -3,
+      "OffsetY": -10,
+      "DurationTicks": 18
+    },
+    {
+      "FrameIndex": 5,
+      "OffsetX": -4,
+      "OffsetY": 1,
+      "DurationTicks": 6
+    },
+    {
+      "FrameIndex": 6,
+      "OffsetX": -3,
+      "OffsetY": -6,
+      "DurationTicks": 6
+    },
+    {
+      "FrameIndex": 7,
+      "OffsetX": -3,
+      "OffsetY": -6,
+      "DurationTicks": 6
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "animation": "br_u",
+  "frameWidth": 16,
+  "frameHeight": 25,
+  "sheetWidth": 16,
+  "sheetHeight": 25,
+  "cols": 1,
+  "rows": 1,
+  "flags": 97,
+  "steps": [
+    {
+      "FrameIndex": 0,
+      "OffsetX": 0,
+      "OffsetY": 1,
+      "DurationTicks": 1
+    }
+  ]
+}

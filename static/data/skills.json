@@ -1,0 +1,1313 @@
+[
+  {
+    "id": 0,
+    "key": "earth_saint",
+    "name": {
+      "en": "Earth Saint",
+      "ja": "地の聖星",
+      "vi": "Địa Thánh Tinh"
+    },
+    "maskHex": "0x00000001",
+    "category": "CombatProc",
+    "formula": "max(0, Atk.Skl - Def.Skl) + 3%",
+    "description": {
+      "en": "Negates terrain avoid and guarantees a critical hit.",
+      "ja": "地形回避効果を無視し、必殺の一撃を放つ。",
+      "vi": "Bỏ qua né tránh địa hình và chắc chắn đánh chí mạng."
+    },
+    "learners": {
+      "characters": [
+        {
+          "charId": 6,
+          "level": 18,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 15,
+          "level": 15,
+          "requiredClassId": 0
+        }
+      ],
+      "classes": []
+    }
+  },
+  {
+    "id": 1,
+    "key": "dragon_saint",
+    "name": {
+      "en": "Dragon Saint",
+      "ja": "竜の聖星",
+      "vi": "Long Thánh Tinh"
+    },
+    "maskHex": "0x00000002",
+    "category": "CombatProc",
+    "formula": "max(0, Atk.Skl - Def.Skl) + 3%",
+    "description": {
+      "en": "Executes 5 consecutive physical strikes.",
+      "ja": "5回連続で物理攻撃を行う。",
+      "vi": "Thực hiện 5 đòn tấn công vật lý liên tiếp."
+    },
+    "learners": {
+      "characters": [
+        {
+          "charId": 32,
+          "level": 40,
+          "requiredClassId": 0
+        }
+      ],
+      "classes": []
+    }
+  },
+  {
+    "id": 2,
+    "key": "heaven_saint",
+    "name": {
+      "en": "Heaven Saint",
+      "ja": "天の聖星",
+      "vi": "Thiên Thánh Tinh"
+    },
+    "maskHex": "0x00000004",
+    "category": "CombatProc",
+    "formula": "max(0, Atk.Skl - Def.Skl) + 3%",
+    "description": {
+      "en": "Drains HP equal to damage dealt.",
+      "ja": "与えたダメージ分だけ自身のHPを回復する。",
+      "vi": "Hút HP bằng lượng sát thương gây ra."
+    },
+    "learners": {
+      "characters": [
+        {
+          "charId": 7,
+          "level": 20,
+          "requiredClassId": 107
+        },
+        {
+          "charId": 22,
+          "level": 30,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 85,
+          "level": 15,
+          "requiredClassId": 93
+        }
+      ],
+      "classes": []
+    }
+  },
+  {
+    "id": 3,
+    "key": "geomancy",
+    "name": {
+      "en": "Geomancy",
+      "ja": "風水",
+      "vi": "Phong Thủy"
+    },
+    "maskHex": "0x00000008",
+    "category": "CombatProc",
+    "formula": "max(0, Atk.Skl - Def.Skl) + 3%",
+    "description": {
+      "en": "Ignores defender's defense.",
+      "ja": "相手の防御力を無視して攻撃する。",
+      "vi": "Bỏ qua phòng thủ của đối phương."
+    },
+    "learners": {
+      "characters": [
+        {
+          "charId": 3,
+          "level": 25,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 22,
+          "level": 15,
+          "requiredClassId": 107
+        },
+        {
+          "charId": 23,
+          "level": 19,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 33,
+          "level": 25,
+          "requiredClassId": 0
+        }
+      ],
+      "classes": []
+    }
+  },
+  {
+    "id": 4,
+    "key": "blazing_wind",
+    "name": {
+      "en": "Blazing Wind",
+      "ja": "烈風",
+      "vi": "Liệt Phong"
+    },
+    "maskHex": "0x00000010",
+    "category": "CombatProc",
+    "formula": "max(0, Atk.Skl - Def.Skl) + 3%",
+    "description": {
+      "en": "Melee physical attack guarantees a critical hit.",
+      "ja": "近接物理攻撃時に必殺の一撃を放つ。",
+      "vi": "Đòn cận chiến vật lý chắc chắn gây chí mạng."
+    },
+    "learners": {
+      "characters": [
+        {
+          "charId": 4,
+          "level": 16,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 16,
+          "level": 12,
+          "requiredClassId": 15
+        },
+        {
+          "charId": 26,
+          "level": 28,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 29,
+          "level": 13,
+          "requiredClassId": 93
+        },
+        {
+          "charId": 85,
+          "level": 26,
+          "requiredClassId": 0
+        }
+      ],
+      "classes": []
+    }
+  },
+  {
+    "id": 5,
+    "key": "gale",
+    "name": {
+      "en": "Gale",
+      "ja": "疾風",
+      "vi": "Tật Phong"
+    },
+    "maskHex": "0x00000020",
+    "category": "CombatPassive",
+    "formula": "Defender AS > Attacker AS",
+    "description": {
+      "en": "Strikes first when defending if able to counter and faster than attacker.",
+      "ja": "反撃可能かつ相手より攻撃速度が高い場合、先制攻撃する。",
+      "vi": "Phản công trước nếu có thể đáp trả và tốc độ cao hơn kẻ tấn công."
+    },
+    "learners": {
+      "characters": [
+        {
+          "charId": 3,
+          "level": 19,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 5,
+          "level": 8,
+          "requiredClassId": 54
+        },
+        {
+          "charId": 13,
+          "level": 25,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 14,
+          "level": 35,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 36,
+          "level": 18,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 38,
+          "level": 38,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 40,
+          "level": 28,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 45,
+          "level": 17,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 84,
+          "level": 14,
+          "requiredClassId": 0
+        }
+      ],
+      "classes": []
+    }
+  },
+  {
+    "id": 6,
+    "key": "big_shield",
+    "name": {
+      "en": "Big Shield",
+      "ja": "大盾",
+      "vi": "Đại Thuẫn"
+    },
+    "maskHex": "0x00000040",
+    "category": "CombatProc",
+    "formula": "Def.Lv%",
+    "description": {
+      "en": "Reduces incoming physical damage by 20.",
+      "ja": "受ける物理ダメージを20軽減する。",
+      "vi": "Giảm 20 sát thương vật lý nhận vào."
+    },
+    "learners": {
+      "characters": [
+        {
+          "charId": 19,
+          "level": 12,
+          "requiredClassId": 27
+        },
+        {
+          "charId": 19,
+          "level": 25,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 77,
+          "level": 18,
+          "requiredClassId": 0
+        }
+      ],
+      "classes": [
+        15,
+        16
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "key": "awareness",
+    "name": {
+      "en": "Awareness",
+      "ja": "見切り",
+      "vi": "Nhìn Thấu"
+    },
+    "maskHex": "0x00000080",
+    "category": "CombatPassive",
+    "formula": "Always active",
+    "description": {
+      "en": "Negates incoming critical hits and suppresses opponent combat proc skills.",
+      "ja": "敵の必殺攻撃および戦闘発動スキルを無効化する。",
+      "vi": "Vô hiệu hóa đòn chí mạng và khóa kỹ năng kích hoạt của đối thủ."
+    },
+    "learners": {
+      "characters": [
+        {
+          "charId": 1,
+          "level": 35,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 2,
+          "level": 30,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 3,
+          "level": 37,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 11,
+          "level": 17,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 13,
+          "level": 17,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 24,
+          "level": 26,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 33,
+          "level": 40,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 74,
+          "level": 31,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 84,
+          "level": 20,
+          "requiredClassId": 94
+        }
+      ],
+      "classes": []
+    }
+  },
+  {
+    "id": 8,
+    "key": "life_or_death",
+    "name": {
+      "en": "Life or Death",
+      "ja": "死生の技",
+      "vi": "Tử Sinh"
+    },
+    "maskHex": "0x00000100",
+    "category": "CombatPassive",
+    "formula": "+floor(100*(MaxHP-HP)/MaxHP)% Crit",
+    "description": {
+      "en": "Increases Critical rate proportionally to missing HP.",
+      "ja": "減少しているHPの割合に応じて必殺率が上昇する。",
+      "vi": "Tăng tỷ lệ chí mạng tỷ lệ thuận với lượng HP đã mất."
+    },
+    "learners": {
+      "characters": [
+        {
+          "charId": 2,
+          "level": 28,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 18,
+          "level": 18,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 22,
+          "level": 15,
+          "requiredClassId": 111
+        },
+        {
+          "charId": 26,
+          "level": 18,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 40,
+          "level": 14,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 42,
+          "level": 13,
+          "requiredClassId": 0
+        }
+      ],
+      "classes": []
+    }
+  },
+  {
+    "id": 9,
+    "key": "continue",
+    "name": {
+      "en": "Continue",
+      "ja": "連続",
+      "vi": "Liên Tiếp"
+    },
+    "maskHex": "0x00000200",
+    "category": "CombatProc",
+    "formula": "max(0, AS)%",
+    "description": {
+      "en": "Performs 2 strikes in a single attack.",
+      "ja": "1回の攻撃で2回連続攻撃を行う。",
+      "vi": "Tấn công 2 lần liên tiếp trong một lượt đánh."
+    },
+    "learners": {
+      "characters": [
+        {
+          "charId": 1,
+          "level": 7,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 4,
+          "level": 25,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 5,
+          "level": 15,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 7,
+          "level": 19,
+          "requiredClassId": 109
+        },
+        {
+          "charId": 9,
+          "level": 8,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 13,
+          "level": 31,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 15,
+          "level": 25,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 17,
+          "level": 30,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 23,
+          "level": 34,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 24,
+          "level": 31,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 27,
+          "level": 28,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 34,
+          "level": 12,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 35,
+          "level": 32,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 36,
+          "level": 23,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 37,
+          "level": 32,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 44,
+          "level": 30,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 45,
+          "level": 24,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 53,
+          "level": 28,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 72,
+          "level": 32,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 84,
+          "level": 29,
+          "requiredClassId": 0
+        }
+      ],
+      "classes": [
+        15,
+        16,
+        68
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "key": "rising_dragon",
+    "name": {
+      "en": "Rising Dragon",
+      "ja": "昇竜",
+      "vi": "Thăng Long"
+    },
+    "maskHex": "0x00000400",
+    "category": "CombatProc",
+    "formula": "max(0, Atk.Skl - Def.Skl) + 3%",
+    "description": {
+      "en": "Own-phase melee physical attack triples attack power.",
+      "ja": "自軍フェイズの近接物理攻撃時、攻撃力が3倍になる。",
+      "vi": "Đòn cận chiến vật lý ở lượt mình tăng gấp 3 lần sức tấn công."
+    },
+    "learners": {
+      "characters": [
+        {
+          "charId": 1,
+          "level": 15,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 9,
+          "level": 18,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 14,
+          "level": 15,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 29,
+          "level": 30,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 37,
+          "level": 16,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 38,
+          "level": 28,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 87,
+          "level": 17,
+          "requiredClassId": 0
+        }
+      ],
+      "classes": []
+    }
+  },
+  {
+    "id": 11,
+    "key": "steal",
+    "name": {
+      "en": "Steal",
+      "ja": "盗む",
+      "vi": "Ăn Trộm"
+    },
+    "maskHex": "0x00000800",
+    "category": "MapAction",
+    "formula": "Command",
+    "description": {
+      "en": "Steals unequipped items from adjacent targets.",
+      "ja": "隣接する敵から装備していないアイテムを盗む。",
+      "vi": "Đánh cắp vật phẩm chưa trang bị từ mục tiêu liền kề."
+    },
+    "learners": {
+      "characters": [
+        {
+          "charId": 71,
+          "level": 30,
+          "requiredClassId": 0
+        }
+      ],
+      "classes": []
+    }
+  },
+  {
+    "id": 12,
+    "key": "warp",
+    "name": {
+      "en": "Warp",
+      "ja": "ワープ",
+      "vi": "Dịch Chuyển"
+    },
+    "maskHex": "0x00001000",
+    "category": "MapAction",
+    "formula": "Command",
+    "description": {
+      "en": "Teleports across the map.",
+      "ja": "マップ上の別の場所へ瞬間移動する。",
+      "vi": "Dịch chuyển tức thời tới ô khác trên bản đồ."
+    },
+    "learners": {
+      "characters": [],
+      "classes": [
+        118
+      ]
+    }
+  },
+  {
+    "id": 13,
+    "key": "dance",
+    "name": {
+      "en": "Dance",
+      "ja": "おどる",
+      "vi": "Múa"
+    },
+    "maskHex": "0x00002000",
+    "category": "MapAction",
+    "formula": "Command",
+    "description": {
+      "en": "Refreshes an adjacent ally's turn.",
+      "ja": "隣接する味方1人を再行動させる。",
+      "vi": "Giúp một đồng minh liền kề hành động thêm lần nữa."
+    },
+    "learners": {
+      "characters": [],
+      "classes": []
+    }
+  },
+  {
+    "id": 14,
+    "key": "sing",
+    "name": {
+      "en": "Sing",
+      "ja": "うたう",
+      "vi": "Hát"
+    },
+    "maskHex": "0x00004000",
+    "category": "MapAction",
+    "formula": "Command",
+    "description": {
+      "en": "Refreshes adjacent allies via song.",
+      "ja": "歌によって隣接する味方を再行動させる。",
+      "vi": "Khôi phục lượt hành động cho đồng minh liền kề bằng tiếng hát."
+    },
+    "learners": {
+      "characters": [],
+      "classes": []
+    }
+  },
+  {
+    "id": 15,
+    "key": "summon",
+    "name": {
+      "en": "Summon",
+      "ja": "しょうかん",
+      "vi": "Triệu Hồi"
+    },
+    "maskHex": "0x00008000",
+    "category": "MapAction",
+    "formula": "Staff",
+    "description": {
+      "en": "Enables use of Summon staves.",
+      "ja": "召喚の杖を使用できるようになる。",
+      "vi": "Cho phép sử dụng các trượng triệu hồi."
+    },
+    "learners": {
+      "characters": [
+        {
+          "charId": 10,
+          "level": 30,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 31,
+          "level": 8,
+          "requiredClassId": 0
+        }
+      ],
+      "classes": [
+        116
+      ]
+    }
+  },
+  {
+    "id": 16,
+    "key": "transform",
+    "name": {
+      "en": "Transform",
+      "ja": "へんしん",
+      "vi": "Biến Hình"
+    },
+    "maskHex": "0x00010000",
+    "category": "MapAction",
+    "formula": "Command",
+    "description": {
+      "en": "Transforms into an allied unit for battle.",
+      "ja": "味方ユニットの姿と能力に変身する。",
+      "vi": "Biến hình thành một đơn vị đồng minh trong trận chiến."
+    },
+    "learners": {
+      "characters": [],
+      "classes": []
+    }
+  },
+  {
+    "id": 17,
+    "key": "re_move",
+    "name": {
+      "en": "Re-move",
+      "ja": "再移動",
+      "vi": "Tái Di Chuyển"
+    },
+    "maskHex": "0x00020000",
+    "category": "MapAction",
+    "formula": "Passive",
+    "description": {
+      "en": "Spend remaining movement after acting.",
+      "ja": "行動後に残った移動力を使って再び移動できる。",
+      "vi": "Di chuyển tiếp bằng số bước còn dư sau khi hành động."
+    },
+    "learners": {
+      "characters": [
+        {
+          "charId": 4,
+          "level": 38,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 6,
+          "level": 27,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 12,
+          "level": 14,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 16,
+          "level": 16,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 21,
+          "level": 14,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 27,
+          "level": 14,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 36,
+          "level": 9,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 41,
+          "level": 32,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 42,
+          "level": 26,
+          "requiredClassId": 0
+        }
+      ],
+      "classes": []
+    }
+  },
+  {
+    "id": 18,
+    "key": "mug",
+    "name": {
+      "en": "Mug",
+      "ja": "すりとる",
+      "vi": "Cướp Bóc"
+    },
+    "maskHex": "0x00040000",
+    "category": "Aura",
+    "formula": "Kill + 3-tile Aura",
+    "description": {
+      "en": "Steals items on kill; lowers Hit and Avoid of allies within 3 tiles by 50.",
+      "ja": "敵を倒すとアイテムを奪う。周囲3マスの味方の命中・回避-50。",
+      "vi": "Cướp đồ khi hạ địch; giảm 50 Chính xác & Né tránh của đồng minh trong phạm vi 3 ô."
+    },
+    "learners": {
+      "characters": [],
+      "classes": [
+        104
+      ]
+    }
+  },
+  {
+    "id": 19,
+    "key": "picklock",
+    "name": {
+      "en": "Picklock",
+      "ja": "かぎあけ",
+      "vi": "Mở Khóa"
+    },
+    "maskHex": "0x00080000",
+    "category": "MapAction",
+    "formula": "Command",
+    "description": {
+      "en": "Unlocks doors and chests without keys.",
+      "ja": "カギを使わずに扉や宝箱を開ける。",
+      "vi": "Mở cửa và rương báu mà không cần chìa khóa."
+    },
+    "learners": {
+      "characters": [
+        {
+          "charId": 71,
+          "level": 25,
+          "requiredClassId": 0
+        }
+      ],
+      "classes": [
+        96,
+        104
+      ]
+    }
+  },
+  {
+    "id": 20,
+    "key": "charge",
+    "name": {
+      "en": "Charge",
+      "ja": "とつげき",
+      "vi": "Đột Kích"
+    },
+    "maskHex": "0x00100000",
+    "category": "CombatPassive",
+    "formula": "Condition",
+    "description": {
+      "en": "Extends melee combat into multiple rounds.",
+      "ja": "近接戦闘を複数ラウンドに延長する。",
+      "vi": "Kéo dài giao tranh cận chiến thêm nhiều hiệp."
+    },
+    "learners": {
+      "characters": [
+        {
+          "charId": 2,
+          "level": 29,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 7,
+          "level": 39,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 8,
+          "level": 15,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 24,
+          "level": 38,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 28,
+          "level": 20,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 41,
+          "level": 15,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 44,
+          "level": 15,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 68,
+          "level": 32,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 72,
+          "level": 16,
+          "requiredClassId": 0
+        }
+      ],
+      "classes": [
+        17
+      ]
+    }
+  },
+  {
+    "id": 21,
+    "key": "spy",
+    "name": {
+      "en": "Spy",
+      "ja": "ひそむ",
+      "vi": "Ẩn Thân"
+    },
+    "maskHex": "0x00200000",
+    "category": "MapAction",
+    "formula": "Command",
+    "description": {
+      "en": "Enters stealth until attacking or revealed.",
+      "ja": "攻撃するか発見されるまで潜伏状態になる。",
+      "vi": "Ẩn thân trên bản đồ cho đến khi tấn công hoặc bị phát hiện."
+    },
+    "learners": {
+      "characters": [],
+      "classes": []
+    }
+  },
+  {
+    "id": 22,
+    "key": "elite",
+    "name": {
+      "en": "Elite",
+      "ja": "エリート",
+      "vi": "Tinh Anh"
+    },
+    "maskHex": "0x00400000",
+    "category": "Growth",
+    "formula": "x2 EXP",
+    "description": {
+      "en": "Doubles (x2) all EXP gained.",
+      "ja": "獲得する経験値が2倍になる。",
+      "vi": "Nhân đôi (x2) toàn bộ EXP nhận được."
+    },
+    "learners": {
+      "characters": [
+        {
+          "charId": 5,
+          "level": 10,
+          "requiredClassId": 54
+        },
+        {
+          "charId": 23,
+          "level": 9,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 32,
+          "level": 10,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 33,
+          "level": 5,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 40,
+          "level": 20,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 70,
+          "level": 16,
+          "requiredClassId": 0
+        }
+      ],
+      "classes": []
+    }
+  },
+  {
+    "id": 23,
+    "key": "charisma",
+    "name": {
+      "en": "Charisma",
+      "ja": "カリスマ",
+      "vi": "Uy Quyền"
+    },
+    "maskHex": "0x00800000",
+    "category": "Aura",
+    "formula": "3-tile Aura",
+    "description": {
+      "en": "Grants +5 Hit/Avoid/Crit/CritEva to allies within 3 tiles.",
+      "ja": "周囲3マスの味方の命中・回避・必殺・必殺回避+5%。",
+      "vi": "Tăng +5% Chính xác/Né tránh/Chí mạng/Kháng chí mạng cho đồng minh trong 3 ô."
+    },
+    "learners": {
+      "characters": [
+        {
+          "charId": 53,
+          "level": 35,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 70,
+          "level": 38,
+          "requiredClassId": 0
+        }
+      ],
+      "classes": [
+        68,
+        69,
+        70
+      ]
+    }
+  },
+  {
+    "id": 32,
+    "key": "forest_fighter",
+    "name": {
+      "en": "Forest Fighter",
+      "ja": "森の戦士",
+      "vi": "Chiến Binh Rừng"
+    },
+    "maskHex": "0x00000001_00000000",
+    "category": "BiomeMastery",
+    "formula": "Terrain",
+    "description": {
+      "en": "+10 Hit/Avoid in Forest and Dense Forest.",
+      "ja": "森・深い森地形で命中・回避+10%。",
+      "vi": "+10% Chính xác/Né tránh ở địa hình Rừng và Rừng rậm."
+    },
+    "learners": {
+      "characters": [],
+      "classes": []
+    }
+  },
+  {
+    "id": 33,
+    "key": "plain_fighter",
+    "name": {
+      "en": "Plain Fighter",
+      "ja": "草原の戦士",
+      "vi": "Chiến Binh Thảo Nguyên"
+    },
+    "maskHex": "0x00000002_00000000",
+    "category": "BiomeMastery",
+    "formula": "Terrain",
+    "description": {
+      "en": "+10 Hit/Avoid in Plains.",
+      "ja": "平地・草原地形で命中・回避+10%。",
+      "vi": "+10% Chính xác/Né tránh ở địa hình Đồng bằng."
+    },
+    "learners": {
+      "characters": [
+        {
+          "charId": 43,
+          "level": 18,
+          "requiredClassId": 0
+        }
+      ],
+      "classes": [
+        21,
+        22,
+        23,
+        24,
+        105
+      ]
+    }
+  },
+  {
+    "id": 34,
+    "key": "mountain_fighter",
+    "name": {
+      "en": "Mountain Fighter",
+      "ja": "山の戦士",
+      "vi": "Chiến Binh Núi"
+    },
+    "maskHex": "0x00000004_00000000",
+    "category": "BiomeMastery",
+    "formula": "Terrain",
+    "description": {
+      "en": "+10 Hit/Avoid in Mountain and Hills.",
+      "ja": "山・荒地地形で命中・回避+10%。",
+      "vi": "+10% Chính xác/Né tránh ở địa hình Núi và Đồi."
+    },
+    "learners": {
+      "characters": [
+        {
+          "charId": 43,
+          "level": 12,
+          "requiredClassId": 0
+        }
+      ],
+      "classes": [
+        101
+      ]
+    }
+  },
+  {
+    "id": 35,
+    "key": "sea_fighter",
+    "name": {
+      "en": "Sea Fighter",
+      "ja": "海の戦士",
+      "vi": "Chiến Binh Biển"
+    },
+    "maskHex": "0x00000008_00000000",
+    "category": "BiomeMastery",
+    "formula": "Terrain",
+    "description": {
+      "en": "+10 Hit/Avoid in Sea, River, and Shallows.",
+      "ja": "海・川・浅瀬地形で命中・回避+10%。",
+      "vi": "+10% Chính xác/Né tránh ở địa hình Biển, Sông và Bãi cạn."
+    },
+    "learners": {
+      "characters": [],
+      "classes": [
+        102
+      ]
+    }
+  },
+  {
+    "id": 36,
+    "key": "frontier_fighter",
+    "name": {
+      "en": "Frontier Fighter",
+      "ja": "辺境の戦士",
+      "vi": "Chiến Binh Biên Cương"
+    },
+    "maskHex": "0x00000010_00000000",
+    "category": "BiomeMastery",
+    "formula": "Terrain",
+    "description": {
+      "en": "+10 Hit/Avoid in Frontier/Sand/Swamp and Swamp hazard immunity.",
+      "ja": "砂漠・沼地形で命中・回避+10%、毒沼ダメージ無効。",
+      "vi": "+10% Chính xác/Né tránh ở Sa mạc/Đầm lầy và miễn nhiễm sát thương đầm lầy."
+    },
+    "learners": {
+      "characters": [
+        {
+          "charId": 43,
+          "level": 24,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 53,
+          "level": 12,
+          "requiredClassId": 0
+        }
+      ],
+      "classes": [
+        31,
+        32,
+        44,
+        103
+      ]
+    }
+  },
+  {
+    "id": 38,
+    "key": "city_fighter",
+    "name": {
+      "en": "City Fighter",
+      "ja": "街の戦士",
+      "vi": "Chiến Binh Thành Thị"
+    },
+    "maskHex": "0x00000040_00000000",
+    "category": "BiomeMastery",
+    "formula": "Terrain",
+    "description": {
+      "en": "+10 Hit/Avoid in Castle, City, Indoor, and Fort.",
+      "ja": "城・街・屋内・砦地形で命中・回避+10%。",
+      "vi": "+10% Chính xác/Né tránh trong Thành, Phố, Nhà và Pháo đài."
+    },
+    "learners": {
+      "characters": [],
+      "classes": [
+        11,
+        12,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        63,
+        130
+      ]
+    }
+  },
+  {
+    "id": 41,
+    "key": "anti_evil",
+    "name": {
+      "en": "Anti-Evil",
+      "ja": "破邪",
+      "vi": "Phá Tà"
+    },
+    "maskHex": "0x00000200_00000000",
+    "category": "CombatPassive",
+    "formula": "vs Monsters",
+    "description": {
+      "en": "+20 Hit/Avoid/Crit against Monsters.",
+      "ja": "魔物系ユニットに対して命中・回避・必殺+20%。",
+      "vi": "+20% Chính xác/Né tránh/Chí mạng khi đối đầu Quái vật."
+    },
+    "learners": {
+      "characters": [
+        {
+          "charId": 9,
+          "level": 25,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 25,
+          "level": 22,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 29,
+          "level": 20,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 34,
+          "level": 25,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 35,
+          "level": 15,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 68,
+          "level": 37,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 74,
+          "level": 16,
+          "requiredClassId": 0
+        }
+      ],
+      "classes": []
+    }
+  },
+  {
+    "id": 42,
+    "key": "arena_fighter",
+    "name": {
+      "en": "Arena Fighter",
+      "ja": "闘技の戦士",
+      "vi": "Đấu Sĩ Võ Đài"
+    },
+    "maskHex": "0x00000400_00000000",
+    "category": "BiomeMastery",
+    "formula": "Arena",
+    "description": {
+      "en": "+20 Hit/Avoid in the Arena.",
+      "ja": "闘技場で命中・回避+20%。",
+      "vi": "+20% Chính xác/Né tránh khi chiến đấu trong Đấu trường."
+    },
+    "learners": {
+      "characters": [
+        {
+          "charId": 11,
+          "level": 21,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 38,
+          "level": 21,
+          "requiredClassId": 0
+        },
+        {
+          "charId": 46,
+          "level": 17,
+          "requiredClassId": 0
+        }
+      ],
+      "classes": [
+        86
+      ]
+    }
+  }
+]

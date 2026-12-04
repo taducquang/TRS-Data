@@ -1,0 +1,18 @@
+{
+  "animation": "b_r",
+  "frameWidth": 20,
+  "frameHeight": 25,
+  "sheetWidth": 20,
+  "sheetHeight": 25,
+  "cols": 1,
+  "rows": 1,
+  "flags": 97,
+  "steps": [
+    {
+      "FrameIndex": 0,
+      "OffsetX": 2,
+      "OffsetY": 0,
+      "DurationTicks": 1
+    }
+  ]
+}

@@ -1,0 +1,6730 @@
+[
+  {
+    "id": 1,
+    "isStub": false,
+    "name": {
+      "en": "Slim Sword",
+      "ja": "たんけん",
+      "vi": "Đoản kiếm"
+    },
+    "description": {
+      "en": "A thin, lightweight sword.",
+      "ja": "ごしんようの   みじかめの剣",
+      "vi": "Kiếm nhẹ hộ thân"
+    },
+    "type": 0,
+    "atk": 3,
+    "hit": 53,
+    "crit": 0,
+    "weight": 1,
+    "uses": 46,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 1,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF801.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 10,
+    "shopPrice": 460
+  },
+  {
+    "id": 2,
+    "isStub": false,
+    "name": {
+      "en": "Iron Sword",
+      "ja": "てつの剣",
+      "vi": "Thiết kiếm"
+    },
+    "description": {
+      "en": "A standard-issue sword.",
+      "ja": "あつかいやすい  ふつうの剣",
+      "vi": "Kiếm phổ thông dễ dùng"
+    },
+    "type": 0,
+    "atk": 6,
+    "hit": 70,
+    "crit": 0,
+    "weight": 4,
+    "uses": 50,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 3,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF802.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 20,
+    "shopPrice": 1000
+  },
+  {
+    "id": 3,
+    "isStub": false,
+    "name": {
+      "en": "Steel Sword",
+      "ja": "はがねの剣",
+      "vi": "Cương kiếm"
+    },
+    "description": {
+      "en": "A heavy but strong sword.",
+      "ja": "すこしおもいが  ちからがつよい剣",
+      "vi": "Kiếm hơi nặng nhưng uy lực"
+    },
+    "type": 0,
+    "atk": 9,
+    "hit": 60,
+    "crit": 0,
+    "weight": 6,
+    "uses": 50,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 4,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF803.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 30,
+    "shopPrice": 1500
+  },
+  {
+    "id": 4,
+    "isStub": false,
+    "name": {
+      "en": "Silver Sword",
+      "ja": "ぎんの剣",
+      "vi": "Ngân kiếm"
+    },
+    "description": {
+      "en": "An ornate and expensive sword.",
+      "ja": "するどくかるいが ねだんがたかい剣",
+      "vi": "Kiếm sắc bén và nhẹ nhưng giá cao"
+    },
+    "type": 0,
+    "atk": 12,
+    "hit": 80,
+    "crit": 0,
+    "weight": 4,
+    "uses": 30,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 10,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF804.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 100,
+    "shopPrice": 3000
+  },
+  {
+    "id": 5,
+    "isStub": false,
+    "name": {
+      "en": "Rapier",
+      "ja": "レイピア",
+      "vi": "Rapier"
+    },
+    "description": {
+      "en": "A thin sword used by nobles. ★ Armor, Cavalry",
+      "ja": "おうぞくようの  こうかな剣    ★騎兵、アーマー",
+      "vi": "Kiếm đắt giá của Vương tộc *Kỵ mã,giáp"
+    },
+    "type": 0,
+    "atk": 5,
+    "hit": 100,
+    "crit": 3,
+    "weight": 3,
+    "uses": 25,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF805.webp",
+    "exclusiveCharId": 1,
+    "effectId": 3,
+    "pricePerUse": 100,
+    "shopPrice": 2500
+  },
+  {
+    "id": 6,
+    "isStub": false,
+    "name": {
+      "en": "Estoc",
+      "ja": "エストック",
+      "vi": "Estoc"
+    },
+    "description": {
+      "en": "Effective against armoredunits. ★ Armor",
+      "ja": "つらぬく攻撃に  てきした剣    ★アーマー",
+      "vi": "Kiếm thích hợp đâm xuyên *Giáp trụ hệ"
+    },
+    "type": 0,
+    "atk": 4,
+    "hit": 90,
+    "crit": 7,
+    "weight": 2,
+    "uses": 22,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 5,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF806.webp",
+    "exclusiveCharId": 0,
+    "effectId": 2,
+    "pricePerUse": 60,
+    "shopPrice": 1320
+  },
+  {
+    "id": 7,
+    "isStub": false,
+    "name": {
+      "en": "Iron Blade",
+      "ja": "てつの大剣",
+      "vi": "Đại thiết kiếm"
+    },
+    "description": {
+      "en": "A large two-handed sword.",
+      "ja": "りょうてもちの  大きな剣",
+      "vi": "Kiếm to cầm bằng 2 tay"
+    },
+    "type": 0,
+    "atk": 12,
+    "hit": 60,
+    "crit": 0,
+    "weight": 8,
+    "uses": 50,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 7,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF807.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 40,
+    "shopPrice": 2000
+  },
+  {
+    "id": 8,
+    "isStub": false,
+    "name": {
+      "en": "Steel Blade",
+      "ja": "はがねの大剣",
+      "vi": "Đại ngân kiếm"
+    },
+    "description": {
+      "en": "A heavy but powerful zweihander.",
+      "ja": "はかい力は大きいがあつかいにくい",
+      "vi": "#W16($394) //あつかいづらいが <kana>はかい力がある"
+    },
+    "type": 0,
+    "atk": 15,
+    "hit": 55,
+    "crit": 0,
+    "weight": 10,
+    "uses": 50,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 8,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF808.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 50,
+    "shopPrice": 2500
+  },
+  {
+    "id": 9,
+    "isStub": false,
+    "name": {
+      "en": "Killing Edge",
+      "ja": "キルブレード",
+      "vi": "Tất sát kiếm"
+    },
+    "description": {
+      "en": "Increases critical rate.",
+      "ja": "ひっさつのでやすいするどい剣",
+      "vi": "Kiếm sắc bén dễ tất sát"
+    },
+    "type": 0,
+    "atk": 7,
+    "hit": 90,
+    "crit": 20,
+    "weight": 3,
+    "uses": 24,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 7,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF809.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 120,
+    "shopPrice": 2880
+  },
+  {
+    "id": 10,
+    "isStub": false,
+    "name": {
+      "en": "Scimitar",
+      "ja": "シミター",
+      "vi": "Wanken"
+    },
+    "description": {
+      "en": "A rare, curved blade.",
+      "ja": "ごくありふれた  えんげつ刀",
+      "vi": "Đao cong phổ biến"
+    },
+    "type": 0,
+    "atk": 7,
+    "hit": 60,
+    "crit": 3,
+    "weight": 5,
+    "uses": 33,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 2,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF810.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 20,
+    "shopPrice": 660
+  },
+  {
+    "id": 11,
+    "isStub": false,
+    "name": {
+      "en": "Brave Sword",
+      "ja": "マスターソード",
+      "vi": "Yūsha no Ken"
+    },
+    "description": {
+      "en": "Doubles number of attacks.",
+      "ja": "2回攻撃ができる ゆうしゃの剣",
+      "vi": "Kiếm dõng giả tấn công 2 lần"
+    },
+    "type": 0,
+    "atk": 10,
+    "hit": 70,
+    "crit": 0,
+    "weight": 5,
+    "uses": 70,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 12,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF811.webp",
+    "exclusiveCharId": 0,
+    "effectId": 1,
+    "pricePerUse": 100,
+    "shopPrice": 7000
+  },
+  {
+    "id": 12,
+    "isStub": false,
+    "name": {
+      "en": "Shieldblade",
+      "ja": "シールドソード",
+      "vi": "Thủ hộ kiếm"
+    },
+    "description": {
+      "en": "Raises DEF randomly by 1-20 while equipped.",
+      "ja": "しゅび力を    1〜20アップする",
+      "vi": "Thủ bị cộng thêm 1~20"
+    },
+    "type": 0,
+    "atk": 7,
+    "hit": 70,
+    "crit": 0,
+    "weight": 6,
+    "uses": 22,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 6,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF812.webp",
+    "exclusiveCharId": 0,
+    "effectId": 7,
+    "pricePerUse": 300,
+    "shopPrice": 6600
+  },
+  {
+    "id": 13,
+    "isStub": false,
+    "name": {
+      "en": "Levin Sword",
+      "ja": "サンダーソード",
+      "vi": "Lôi kiếm"
+    },
+    "description": {
+      "en": "A magic weapon that strikes with lightning.",
+      "ja": "いかづちをはなつ 魔法の剣",
+      "vi": "Kiếm ma pháp phóng sét"
+    },
+    "type": 0,
+    "atk": 8,
+    "hit": 65,
+    "crit": 0,
+    "weight": 7,
+    "uses": 23,
+    "minRange": 1,
+    "maxRange": 2,
+    "grade": 8,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF813.webp",
+    "exclusiveCharId": 0,
+    "effectId": 8,
+    "pricePerUse": 150,
+    "shopPrice": 3450
+  },
+  {
+    "id": 14,
+    "isStub": false,
+    "name": {
+      "en": "Swordbreaker",
+      "ja": "ソードブレイカー",
+      "vi": "Đả phá kiếm"
+    },
+    "description": {
+      "en": "Breaks all non-* swordson hit.",
+      "ja": "めいちゅうすると ☆いがいの剣を  はかいする",
+      "vi": "Đánh gãy các loại kiếm trừ kiếm*"
+    },
+    "type": 0,
+    "atk": 3,
+    "hit": 50,
+    "crit": 0,
+    "weight": 1,
+    "uses": 8,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 13,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF814.webp",
+    "exclusiveCharId": 0,
+    "effectId": 9,
+    "pricePerUse": 300,
+    "shopPrice": 2400
+  },
+  {
+    "id": 15,
+    "isStub": false,
+    "name": {
+      "en": "Main Gauche",
+      "ja": "マンゴーシュ",
+      "vi": "Hoạt nhân kiếm"
+    },
+    "description": {
+      "en": "Raises AVO by 20 while equipped.",
+      "ja": "あいての攻撃を  よけやすくなる",
+      "vi": "Dễ tránh đòn của đối thủ"
+    },
+    "type": 0,
+    "atk": 2,
+    "hit": 45,
+    "crit": 12,
+    "weight": 1,
+    "uses": 14,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 5,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF815.webp",
+    "exclusiveCharId": 0,
+    "effectId": 10,
+    "pricePerUse": 180,
+    "shopPrice": 2520
+  },
+  {
+    "id": 16,
+    "isStub": false,
+    "name": {
+      "en": "Armorslayer",
+      "ja": "アーマーキラー",
+      "vi": "Trảm thiết kiếm"
+    },
+    "description": {
+      "en": "Effective against armoredunits. ★ Armor",
+      "ja": "かたいよろいを  きりさく剣    ★アーマー",
+      "vi": "Kiếm chém giáp trụ cứng *Giáp trụ hệ"
+    },
+    "type": 0,
+    "atk": 7,
+    "hit": 55,
+    "crit": 0,
+    "weight": 7,
+    "uses": 22,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 8,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF816.webp",
+    "exclusiveCharId": 0,
+    "effectId": 2,
+    "pricePerUse": 100,
+    "shopPrice": 2200
+  },
+  {
+    "id": 17,
+    "isStub": false,
+    "name": {
+      "en": "Thief's Dagger",
+      "ja": "シーフソード",
+      "vi": "Đạo tặc kiếm"
+    },
+    "description": {
+      "en": "Activates Steal on hit.",
+      "ja": "あいてのもちものをうばいとる剣",
+      "vi": "Kiếm cướp đồ của đối thủ"
+    },
+    "type": 0,
+    "atk": 5,
+    "hit": 65,
+    "crit": 0,
+    "weight": 3,
+    "uses": 8,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 1,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF817.webp",
+    "exclusiveCharId": 0,
+    "effectId": 33,
+    "pricePerUse": 250,
+    "shopPrice": 2000
+  },
+  {
+    "id": 18,
+    "isStub": false,
+    "name": {
+      "en": "Shamshir",
+      "ja": "シャムシール",
+      "vi": "Sát nhân đao"
+    },
+    "description": {
+      "en": "A curved sword from the East.",
+      "ja": "ひがしの国からきたきれあじのよい刀",
+      "vi": "Đao sắc đến từ Đông quốc"
+    },
+    "type": 0,
+    "atk": 11,
+    "hit": 75,
+    "crit": 7,
+    "weight": 7,
+    "uses": 40,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 7,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF818.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 70,
+    "shopPrice": 2800
+  },
+  {
+    "id": 19,
+    "isStub": false,
+    "name": {
+      "en": "Wardblade",
+      "ja": "ホーリーソード",
+      "vi": "Langrisser"
+    },
+    "description": {
+      "en": "Raises RES by 7 while equipped.",
+      "ja": "魔法のダメージを 7へらす",
+      "vi": "Giảm 7 thương tích ma pháp"
+    },
+    "type": 0,
+    "atk": 1,
+    "hit": 50,
+    "crit": 4,
+    "weight": 1,
+    "uses": 16,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 14,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF819.webp",
+    "exclusiveCharId": 0,
+    "effectId": 11,
+    "pricePerUse": 300,
+    "shopPrice": 4800
+  },
+  {
+    "id": 20,
+    "isStub": false,
+    "name": {
+      "en": "*Schram",
+      "ja": "☆シュラム",
+      "vi": "Muramasa"
+    },
+    "description": {
+      "en": "Halves damage received. ★ Monster",
+      "ja": "うけるダメージを 1/2にする魔剣 ★モンスター",
+      "vi": "Ma kiếm giảm nửa thương tích *Ma vật"
+    },
+    "type": 0,
+    "atk": 10,
+    "hit": 80,
+    "crit": 20,
+    "weight": 2,
+    "uses": 60,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF820.webp",
+    "exclusiveCharId": 14,
+    "effectId": 12,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 21,
+    "isStub": false,
+    "name": {
+      "en": "*Sol",
+      "ja": "☆マインスター",
+      "vi": "Tylfing"
+    },
+    "description": {
+      "en": "Activates Sol on hit. ★ Monster",
+      "ja": "ＨＰをうばいとる 聖剣       ★モンスター",
+      "vi": "Thánh kiếm đoạt HP *Ma vật"
+    },
+    "type": 0,
+    "atk": 12,
+    "hit": 80,
+    "crit": 0,
+    "weight": 3,
+    "uses": 55,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 5,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF821.webp",
+    "exclusiveCharId": 0,
+    "effectId": 27,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 22,
+    "isStub": false,
+    "name": {
+      "en": "*Lukuud",
+      "ja": "☆ルクード",
+      "vi": "Musashi"
+    },
+    "description": {
+      "en": "Raises RES by 7. ★ Monster",
+      "ja": "魔法のダメージを 7へらす聖剣   ★モンスター",
+      "vi": "Thánh kiếm giảm 7 dam ma pháp *Ma vật"
+    },
+    "type": 0,
+    "atk": 15,
+    "hit": 65,
+    "crit": 80,
+    "weight": 7,
+    "uses": 50,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 15,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF822.webp",
+    "exclusiveCharId": 0,
+    "effectId": 11,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 23,
+    "isStub": false,
+    "name": {
+      "en": "*Dullahan",
+      "ja": "☆デュラハン",
+      "vi": "Masamune"
+    },
+    "description": {
+      "en": "Revives user upon defeat.",
+      "ja": "つかいてを    よみがえらせる魔剣",
+      "vi": "Ma kiếm hồi sinh kẻ sử dụng"
+    },
+    "type": 0,
+    "atk": 12,
+    "hit": 50,
+    "crit": 0,
+    "weight": 10,
+    "uses": 40,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF823.webp",
+    "exclusiveCharId": 38,
+    "effectId": 15,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 24,
+    "isStub": false,
+    "name": {
+      "en": "Slayer Sword",
+      "ja": "ソルの剣",
+      "vi": "Nhật kiếm"
+    },
+    "description": {
+      "en": "A sword for slaying monsters. ★ Monster",
+      "ja": "魔物をほろぼす力をひめた剣     ★モンスター",
+      "vi": "Kiếm có sức mạnh diệt ma *Ma vật"
+    },
+    "type": 0,
+    "atk": 16,
+    "hit": 100,
+    "crit": 7,
+    "weight": 3,
+    "uses": 30,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 7,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF824.webp",
+    "exclusiveCharId": 0,
+    "effectId": 6,
+    "pricePerUse": 200,
+    "shopPrice": 6000
+  },
+  {
+    "id": 25,
+    "isStub": false,
+    "name": {
+      "en": "Luna",
+      "ja": "ルナの剣",
+      "vi": "Nguyệt kiếm"
+    },
+    "description": {
+      "en": "Activates Luna on hit. Canbe used to restore HP.",
+      "ja": "よろいをつらぬく剣つかうとＨＰを  かいふくする",
+      "vi": "Kiếm đâm giáp trụ.Dùng hồi phục HP"
+    },
+    "type": 0,
+    "atk": 14,
+    "hit": 80,
+    "crit": 7,
+    "weight": 3,
+    "uses": 30,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 7,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF825.webp",
+    "exclusiveCharId": 0,
+    "effectId": 13,
+    "pricePerUse": 200,
+    "shopPrice": 6000
+  },
+  {
+    "id": 26,
+    "isStub": false,
+    "name": {
+      "en": "Paragon",
+      "ja": "ステラの剣",
+      "vi": "Tinh kiếm"
+    },
+    "description": {
+      "en": "Activates Paragon while equipped.",
+      "ja": "えられるけいけんを2ばいにする",
+      "vi": "Nhân 2 kinh nghiệm"
+    },
+    "type": 0,
+    "atk": 12,
+    "hit": 85,
+    "crit": 7,
+    "weight": 3,
+    "uses": 30,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 7,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF826.webp",
+    "exclusiveCharId": 0,
+    "effectId": 20,
+    "pricePerUse": 200,
+    "shopPrice": 6000
+  },
+  {
+    "id": 27,
+    "isStub": false,
+    "name": {
+      "en": "*Varunastra",
+      "ja": "☆聖剣リーヴェ",
+      "vi": "Thánh kiếm Reeve"
+    },
+    "description": {
+      "en": "Pierces dragon scales andweakens breath attacks.",
+      "ja": "ブレスをよわめ  聖竜のウロコを  むこうにする",
+      "vi": "Giảm uy lực hơi thở,vô hiệu vảy rồng"
+    },
+    "type": 0,
+    "atk": 20,
+    "hit": 78,
+    "crit": 15,
+    "weight": 7,
+    "uses": 0,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF827.webp",
+    "exclusiveCharId": 1,
+    "effectId": 19,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 28,
+    "isStub": false,
+    "name": {
+      "en": "*Vayavyastra",
+      "ja": "☆聖剣カナン",
+      "vi": "Thánh kiếm Canaan"
+    },
+    "description": {
+      "en": "Pierces dragon scales andweakens breath attacks.",
+      "ja": "ブレスをよわめ  聖竜のウロコを  むこうにする",
+      "vi": "Giảm uy lực hơi thở,vô hiệu vảy rồng"
+    },
+    "type": 0,
+    "atk": 22,
+    "hit": 73,
+    "crit": 0,
+    "weight": 8,
+    "uses": 0,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF828.webp",
+    "exclusiveCharId": 47,
+    "effectId": 19,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 29,
+    "isStub": false,
+    "name": {
+      "en": "*Agneyastra",
+      "ja": "☆聖剣サリア",
+      "vi": "Thánh kiếm Saria"
+    },
+    "description": {
+      "en": "Pierces dragon scales andweakens breath attacks.",
+      "ja": "ブレスをよわめ  聖竜のウロコを  むこうにする",
+      "vi": "Giảm uy lực hơi thở,vô hiệu vảy rồng"
+    },
+    "type": 0,
+    "atk": 17,
+    "hit": 88,
+    "crit": 20,
+    "weight": 5,
+    "uses": 0,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF829.webp",
+    "exclusiveCharId": 37,
+    "effectId": 19,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 30,
+    "isStub": false,
+    "name": {
+      "en": "*Bhaumastra",
+      "ja": "☆聖剣レダ",
+      "vi": "Thánh kiếm Leda"
+    },
+    "description": {
+      "en": "Pierces dragon scales andweakens breath attacks.",
+      "ja": "ブレスをよわめ  聖竜のウロコを  むこうにする",
+      "vi": "Giảm uy lực hơi thở,vô hiệu vảy rồng"
+    },
+    "type": 0,
+    "atk": 17,
+    "hit": 100,
+    "crit": 25,
+    "weight": 3,
+    "uses": 0,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF830.webp",
+    "exclusiveCharId": 49,
+    "effectId": 19,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 31,
+    "isStub": false,
+    "name": {
+      "en": "Iron Sword",
+      "ja": "てつの剣",
+      "vi": "Thiết kiếm"
+    },
+    "description": {
+      "en": "Unused.",
+      "ja": "あつかいやすい  てつの剣",
+      "vi": "Kiếm sắt dễ sử dụng"
+    },
+    "type": 0,
+    "atk": 6,
+    "hit": 70,
+    "crit": 0,
+    "weight": 4,
+    "uses": 50,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 3,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF831.webp",
+    "exclusiveCharId": 0,
+    "effectId": 25,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 32,
+    "isStub": false,
+    "name": {
+      "en": "Slim Lance",
+      "ja": "ほそみのやり",
+      "vi": "Tombogiri"
+    },
+    "description": {
+      "en": "A thin, lightweight lance.",
+      "ja": "ごしんようの   かるいやり",
+      "vi": "Lao nhẹ dùng hộ thân"
+    },
+    "type": 1,
+    "atk": 6,
+    "hit": 80,
+    "crit": 0,
+    "weight": 4,
+    "uses": 50,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 2,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF832.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 10,
+    "shopPrice": 500
+  },
+  {
+    "id": 33,
+    "isStub": false,
+    "name": {
+      "en": "Iron Lance",
+      "ja": "てつのやり",
+      "vi": "Thiết thương"
+    },
+    "description": {
+      "en": "A standard-issue lance.",
+      "ja": "あつかいやすい  ふつうのやり",
+      "vi": "Lao phổ thông dễ dùng"
+    },
+    "type": 1,
+    "atk": 8,
+    "hit": 85,
+    "crit": 0,
+    "weight": 7,
+    "uses": 60,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 4,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF833.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 20,
+    "shopPrice": 1200
+  },
+  {
+    "id": 34,
+    "isStub": false,
+    "name": {
+      "en": "Steel Lance",
+      "ja": "はがねのやり",
+      "vi": "Cương thương"
+    },
+    "description": {
+      "en": "A heavy but strong lance.",
+      "ja": "すこしおもいが  ちからはつよい",
+      "vi": "Hơi nặng nhưng uy lực lớn"
+    },
+    "type": 1,
+    "atk": 11,
+    "hit": 75,
+    "crit": 0,
+    "weight": 10,
+    "uses": 60,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 7,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF834.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 30,
+    "shopPrice": 1800
+  },
+  {
+    "id": 35,
+    "isStub": false,
+    "name": {
+      "en": "Silver Lance",
+      "ja": "ぎんのやり",
+      "vi": "Ngân thương"
+    },
+    "description": {
+      "en": "An ornate and expensive lance.",
+      "ja": "するどくかるいが ねだんがたかい",
+      "vi": "Nhẹ và sắc nhưng giá cao"
+    },
+    "type": 1,
+    "atk": 14,
+    "hit": 100,
+    "crit": 0,
+    "weight": 7,
+    "uses": 32,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 11,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF835.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 100,
+    "shopPrice": 3200
+  },
+  {
+    "id": 36,
+    "isStub": false,
+    "name": {
+      "en": "Brave Lance",
+      "ja": "マスタースピア",
+      "vi": "Kuroda yari"
+    },
+    "description": {
+      "en": "Doubles number of attacks.",
+      "ja": "2回攻撃ができる ゆうしゃのやり",
+      "vi": "Dõng giả thương tấn công 2 lần"
+    },
+    "type": 1,
+    "atk": 12,
+    "hit": 80,
+    "crit": 0,
+    "weight": 8,
+    "uses": 80,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 13,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF836.webp",
+    "exclusiveCharId": 0,
+    "effectId": 1,
+    "pricePerUse": 80,
+    "shopPrice": 6400
+  },
+  {
+    "id": 37,
+    "isStub": false,
+    "name": {
+      "en": "Javelin",
+      "ja": "てやり",
+      "vi": "Lao ném"
+    },
+    "description": {
+      "en": "A light throwing spear.",
+      "ja": "こがたのなげやり",
+      "vi": "Lao ném kiểu nhỏ"
+    },
+    "type": 1,
+    "atk": 7,
+    "hit": 60,
+    "crit": 0,
+    "weight": 10,
+    "uses": 32,
+    "minRange": 1,
+    "maxRange": 2,
+    "grade": 5,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF837.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 20,
+    "shopPrice": 640
+  },
+  {
+    "id": 38,
+    "isStub": false,
+    "name": {
+      "en": "Killer Lance",
+      "ja": "ニードルスピア",
+      "vi": "Gaeborg"
+    },
+    "description": {
+      "en": "Increases critical rate.",
+      "ja": "ひっさつがでやすいするどいやり",
+      "vi": "Lao sắc dễ tất sát"
+    },
+    "type": 1,
+    "atk": 10,
+    "hit": 100,
+    "crit": 20,
+    "weight": 7,
+    "uses": 32,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 8,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF838.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 100,
+    "shopPrice": 3200
+  },
+  {
+    "id": 39,
+    "isStub": false,
+    "name": {
+      "en": "Greatlance",
+      "ja": "ランス",
+      "vi": "Nihongō"
+    },
+    "description": {
+      "en": "An unwieldy but powerful lance.",
+      "ja": "あつかいづらいが はかい力がある",
+      "vi": "Lao của Thánh kỵ sĩ đoạt HP"
+    },
+    "type": 1,
+    "atk": 15,
+    "hit": 65,
+    "crit": 0,
+    "weight": 14,
+    "uses": 48,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 6,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF839.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 40,
+    "shopPrice": 1920
+  },
+  {
+    "id": 40,
+    "isStub": false,
+    "name": {
+      "en": "*Canaan Spear",
+      "ja": "☆カナンのやり",
+      "vi": "Lao Canaan"
+    },
+    "description": {
+      "en": "Absorbs damage dealt.",
+      "ja": "ＨＰをうばいとる 聖騎士のやり   ",
+      "vi": "Absorbs damage dealt."
+    },
+    "type": 1,
+    "atk": 15,
+    "hit": 100,
+    "crit": 0,
+    "weight": 6,
+    "uses": 20,
+    "minRange": 1,
+    "maxRange": 2,
+    "grade": 10,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF840.webp",
+    "exclusiveCharId": 0,
+    "effectId": 27,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 41,
+    "isStub": false,
+    "name": {
+      "en": "Pilum",
+      "ja": "ピラム",
+      "vi": "Piram"
+    },
+    "description": {
+      "en": "A well-balanced throwing spear.",
+      "ja": "かるくて力のある なげやり",
+      "vi": "Lao ném nhẹ mà uy lực"
+    },
+    "type": 1,
+    "atk": 10,
+    "hit": 68,
+    "crit": 0,
+    "weight": 7,
+    "uses": 30,
+    "minRange": 1,
+    "maxRange": 2,
+    "grade": 9,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF841.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 50,
+    "shopPrice": 1500
+  },
+  {
+    "id": 42,
+    "isStub": false,
+    "name": {
+      "en": "Spear",
+      "ja": "ジャベリン",
+      "vi": "Gungnir"
+    },
+    "description": {
+      "en": "A powerful throwing spear.",
+      "ja": "さいきょうの   なげやり",
+      "vi": "Lao ném mạnh nhất"
+    },
+    "type": 1,
+    "atk": 13,
+    "hit": 75,
+    "crit": 7,
+    "weight": 9,
+    "uses": 30,
+    "minRange": 1,
+    "maxRange": 2,
+    "grade": 14,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF842.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 120,
+    "shopPrice": 3600
+  },
+  {
+    "id": 43,
+    "isStub": false,
+    "name": {
+      "en": "Devil Lance",
+      "ja": "デビルスピア",
+      "vi": "Devil spear"
+    },
+    "description": {
+      "en": "A deadly, cursed spear.",
+      "ja": "のろいをおびた  あんこくのやり",
+      "vi": "Hắc ám thương bị nguyền rủa"
+    },
+    "type": 1,
+    "atk": 13,
+    "hit": 62,
+    "crit": 0,
+    "weight": 12,
+    "uses": 73,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 1,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF843.webp",
+    "exclusiveCharId": 0,
+    "effectId": 22,
+    "pricePerUse": 10,
+    "shopPrice": 730
+  },
+  {
+    "id": 44,
+    "isStub": false,
+    "name": {
+      "en": "Blessed Lance",
+      "ja": "ドラゴンスピア",
+      "vi": "Long thương"
+    },
+    "description": {
+      "en": "Can be used to recover HP. ★ Monster",
+      "ja": "つかうとＨＰを  かいふくする   ★モンスター",
+      "vi": "#W16($5A4) //つかうとHテ<kana>を 皇<kana>かいふくする 皇皇コ<kana>モンスタ-"
+    },
+    "type": 1,
+    "atk": 20,
+    "hit": 80,
+    "crit": 0,
+    "weight": 13,
+    "uses": 30,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 15,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF844.webp",
+    "exclusiveCharId": 0,
+    "effectId": 6,
+    "pricePerUse": 300,
+    "shopPrice": 9000
+  },
+  {
+    "id": 45,
+    "isStub": false,
+    "name": {
+      "en": "*Salia Spear",
+      "ja": "☆サリアのやり",
+      "vi": "Lao Saria"
+    },
+    "description": {
+      "en": "Doubles number of attacks.",
+      "ja": "2回攻撃ができる 聖騎士のやり   ",
+      "vi": "Lao của Thánh kỵ sĩ công 2 lần"
+    },
+    "type": 1,
+    "atk": 18,
+    "hit": 100,
+    "crit": 15,
+    "weight": 4,
+    "uses": 74,
+    "minRange": 1,
+    "maxRange": 2,
+    "grade": 11,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF845.webp",
+    "exclusiveCharId": 0,
+    "effectId": 1,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 46,
+    "isStub": false,
+    "name": {
+      "en": "*Leda Spear",
+      "ja": "☆レダのやり",
+      "vi": "Lao Leda"
+    },
+    "description": {
+      "en": "Halves damage received. ★ Monster",
+      "ja": "うけるダメージを 1/2にする   聖騎士のやり   ★モンスター",
+      "vi": "Lao của Thánh kỵ sĩ giảm nửa sát thương *Ma vật"
+    },
+    "type": 1,
+    "atk": 17,
+    "hit": 100,
+    "crit": 0,
+    "weight": 7,
+    "uses": 80,
+    "minRange": 1,
+    "maxRange": 2,
+    "grade": 8,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF846.webp",
+    "exclusiveCharId": 0,
+    "effectId": 12,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 47,
+    "isStub": false,
+    "name": {
+      "en": "Broken Lance",
+      "ja": "こわれた槍",
+      "vi": "Đã hỏng"
+    },
+    "description": {
+      "en": "A broken lance.",
+      "ja": "こわれたやり",
+      "vi": "Lao đã hỏng"
+    },
+    "type": 1,
+    "atk": 1,
+    "hit": 0,
+    "crit": 0,
+    "weight": 20,
+    "uses": 0,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF847.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 10,
+    "shopPrice": 10
+  },
+  {
+    "id": 48,
+    "isStub": false,
+    "name": {
+      "en": "Hand Axe",
+      "ja": "ておの",
+      "vi": "Búa ném"
+    },
+    "description": {
+      "en": "A small thrown axe.",
+      "ja": "なげることもできるこがたの斧",
+      "vi": "Búa nhỏ ném được"
+    },
+    "type": 2,
+    "atk": 6,
+    "hit": 38,
+    "crit": 0,
+    "weight": 6,
+    "uses": 60,
+    "minRange": 1,
+    "maxRange": 2,
+    "grade": 1,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF848.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 10,
+    "shopPrice": 600
+  },
+  {
+    "id": 49,
+    "isStub": false,
+    "name": {
+      "en": "Iron Axe",
+      "ja": "てつの斧",
+      "vi": "Búa sắt"
+    },
+    "description": {
+      "en": "A standard-issue axe.",
+      "ja": "ありふれた    ふつうの斧",
+      "vi": "Búa phổ biến dễ gặp"
+    },
+    "type": 2,
+    "atk": 9,
+    "hit": 60,
+    "crit": 0,
+    "weight": 9,
+    "uses": 88,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 3,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF849.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 10,
+    "shopPrice": 880
+  },
+  {
+    "id": 50,
+    "isStub": false,
+    "name": {
+      "en": "Steel Axe",
+      "ja": "はがねの斧",
+      "vi": "Búa thép"
+    },
+    "description": {
+      "en": "A heavy but strong axe.",
+      "ja": "せんとうようの  きょうりょくな斧",
+      "vi": "Búa uy lực dùng chiến đấu"
+    },
+    "type": 2,
+    "atk": 14,
+    "hit": 50,
+    "crit": 0,
+    "weight": 13,
+    "uses": 52,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 4,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF850.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 30,
+    "shopPrice": 1560
+  },
+  {
+    "id": 51,
+    "isStub": false,
+    "name": {
+      "en": "Killer Axe",
+      "ja": "シザーアクス",
+      "vi": "Búa Ceaser"
+    },
+    "description": {
+      "en": "Increases critical rate.",
+      "ja": "ひっさつがでやすいするどい斧",
+      "vi": "Búa sắc bén dễ tất sát"
+    },
+    "type": 2,
+    "atk": 12,
+    "hit": 87,
+    "crit": 20,
+    "weight": 10,
+    "uses": 40,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 9,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF851.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 50,
+    "shopPrice": 2000
+  },
+  {
+    "id": 52,
+    "isStub": false,
+    "name": {
+      "en": "Tomahawk",
+      "ja": "ハチェット",
+      "vi": "Hachet"
+    },
+    "description": {
+      "en": "A powerful thrown axe.",
+      "ja": "きょうりょくなて斧なげることもできる",
+      "vi": "Búa ném uy lực"
+    },
+    "type": 2,
+    "atk": 10,
+    "hit": 54,
+    "crit": 7,
+    "weight": 7,
+    "uses": 32,
+    "minRange": 1,
+    "maxRange": 2,
+    "grade": 10,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF852.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 80,
+    "shopPrice": 2560
+  },
+  {
+    "id": 53,
+    "isStub": false,
+    "name": {
+      "en": "Silver Axe",
+      "ja": "ぎんの斧",
+      "vi": "Búa bạc"
+    },
+    "description": {
+      "en": "An ornate and expensive axe.",
+      "ja": "するどくかるいが ねだんがたかい斧",
+      "vi": "Búa sắc bén song cao giá"
+    },
+    "type": 2,
+    "atk": 18,
+    "hit": 77,
+    "crit": 0,
+    "weight": 8,
+    "uses": 40,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 11,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF853.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 100,
+    "shopPrice": 4000
+  },
+  {
+    "id": 54,
+    "isStub": false,
+    "name": {
+      "en": "Halberd",
+      "ja": "ポールアクス",
+      "vi": "Pole axe"
+    },
+    "description": {
+      "en": "Effective against cavalry. ★ Cavalry",
+      "ja": "騎兵には大きな  ダメージをあたえる★騎兵",
+      "vi": "Gây sát thương lớn cho kỵ binh *Kỵ mã hệ"
+    },
+    "type": 2,
+    "atk": 10,
+    "hit": 55,
+    "crit": 0,
+    "weight": 15,
+    "uses": 44,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 8,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF854.webp",
+    "exclusiveCharId": 0,
+    "effectId": 4,
+    "pricePerUse": 50,
+    "shopPrice": 2200
+  },
+  {
+    "id": 55,
+    "isStub": false,
+    "name": {
+      "en": "@Foul Claw",
+      "ja": "★デビルクロー",
+      "vi": "*Ma trảo"
+    },
+    "description": {
+      "en": "The claws of a monster.",
+      "ja": "モンスターのつめ",
+      "vi": "Quỷ trảo ẩn kiếm"
+    },
+    "type": 2,
+    "atk": 3,
+    "hit": 65,
+    "crit": 7,
+    "weight": 0,
+    "uses": 0,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF855.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 56,
+    "isStub": false,
+    "name": {
+      "en": "Hammer",
+      "ja": "ハンマー",
+      "vi": "Hammer"
+    },
+    "description": {
+      "en": "Effective against armoredunits. ★ Armor",
+      "ja": "よろいをうちくだく大きなカナヅチ  ★アーマー",
+      "vi": "Búa sắt phá giáp *Giáp trụ hệ"
+    },
+    "type": 2,
+    "atk": 12,
+    "hit": 37,
+    "crit": 0,
+    "weight": 14,
+    "uses": 60,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 5,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF856.webp",
+    "exclusiveCharId": 0,
+    "effectId": 2,
+    "pricePerUse": 20,
+    "shopPrice": 1200
+  },
+  {
+    "id": 57,
+    "isStub": false,
+    "name": {
+      "en": "*Dolharken",
+      "ja": "☆ドルハーケン",
+      "vi": "Osafune"
+    },
+    "description": {
+      "en": "Halves damage received.",
+      "ja": "うけるダメージを 1/2にする   聖戦士の斧",
+      "vi": "Búa của Thánh chiến sĩ giảm nửa sát thương"
+    },
+    "type": 2,
+    "atk": 20,
+    "hit": 64,
+    "crit": 0,
+    "weight": 20,
+    "uses": 94,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 13,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF857.webp",
+    "exclusiveCharId": 0,
+    "effectId": 12,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 58,
+    "isStub": false,
+    "name": {
+      "en": "@Foul Fist",
+      "ja": "★デビルハンド",
+      "vi": "*Ma thủ"
+    },
+    "description": {
+      "en": "The fists of a monster.",
+      "ja": "モンスターのこぶし",
+      "vi": "Nắm tay quỷ"
+    },
+    "type": 2,
+    "atk": 7,
+    "hit": 60,
+    "crit": 0,
+    "weight": 0,
+    "uses": 0,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF858.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 59,
+    "isStub": false,
+    "name": {
+      "en": "@Ops",
+      "ja": "★オープス",
+      "vi": "*Orpuss"
+    },
+    "description": {
+      "en": "The strike of a mogall.",
+      "ja": "モンスターの   たいあたり",
+      "vi": "Quỷ đột"
+    },
+    "type": 2,
+    "atk": 10,
+    "hit": 50,
+    "crit": 0,
+    "weight": 0,
+    "uses": 0,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF859.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 60,
+    "isStub": false,
+    "name": {
+      "en": "Shieldaxe",
+      "ja": "シールドアクス",
+      "vi": "Swantika"
+    },
+    "description": {
+      "en": "Raises DEF by 10 while equipped.",
+      "ja": "しゅび力を    10アップする  まもりの斧",
+      "vi": "Búa hộ vệ tăng 10 thủ bị"
+    },
+    "type": 2,
+    "atk": 13,
+    "hit": 37,
+    "crit": 0,
+    "weight": 17,
+    "uses": 28,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 12,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF860.webp",
+    "exclusiveCharId": 0,
+    "effectId": 18,
+    "pricePerUse": 100,
+    "shopPrice": 2800
+  },
+  {
+    "id": 61,
+    "isStub": false,
+    "name": {
+      "en": "Blessed Axe",
+      "ja": "ドラゴンアクス",
+      "vi": "Long phủ"
+    },
+    "description": {
+      "en": "Can be used to recover HP. ★ Monster",
+      "ja": "つかうとＨＰを  かいふくする   ★モンスター",
+      "vi": "Búa dõng giả công 2 lần"
+    },
+    "type": 2,
+    "atk": 20,
+    "hit": 78,
+    "crit": 0,
+    "weight": 15,
+    "uses": 40,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 15,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF861.webp",
+    "exclusiveCharId": 0,
+    "effectId": 6,
+    "pricePerUse": 200,
+    "shopPrice": 8000
+  },
+  {
+    "id": 62,
+    "isStub": false,
+    "name": {
+      "en": "Brave Axe",
+      "ja": "マスターアクス",
+      "vi": "Yūsha no Ono"
+    },
+    "description": {
+      "en": "Doubles number of attacks.",
+      "ja": "2回攻撃ができる ゆうしゃの斧",
+      "vi": "Doubles number of attacks."
+    },
+    "type": 2,
+    "atk": 14,
+    "hit": 70,
+    "crit": 0,
+    "weight": 11,
+    "uses": 90,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 12,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF862.webp",
+    "exclusiveCharId": 0,
+    "effectId": 1,
+    "pricePerUse": 50,
+    "shopPrice": 4500
+  },
+  {
+    "id": 63,
+    "isStub": false,
+    "name": {
+      "en": "Broken Axe",
+      "ja": "こわれた斧",
+      "vi": "Đã hỏng"
+    },
+    "description": {
+      "en": "A broken axe.",
+      "ja": "こわれた斧",
+      "vi": "Búa đã hỏng"
+    },
+    "type": 2,
+    "atk": 1,
+    "hit": 0,
+    "crit": 0,
+    "weight": 20,
+    "uses": 0,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF863.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 10,
+    "shopPrice": 10
+  },
+  {
+    "id": 64,
+    "isStub": false,
+    "name": {
+      "en": "Wooden Bow",
+      "ja": "てゆみ",
+      "vi": "Teyumi"
+    },
+    "description": {
+      "en": "A thin, lightweight bow. ★ Flying",
+      "ja": "りょうしがつかう ちいさな弓    ★空をとぶもの",
+      "vi": "Cung nhỏ của thợ săn *Phi hệ"
+    },
+    "type": 3,
+    "atk": 3,
+    "hit": 65,
+    "crit": 0,
+    "weight": 1,
+    "uses": 50,
+    "minRange": 2,
+    "maxRange": 2,
+    "grade": 2,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF864.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 10,
+    "shopPrice": 500
+  },
+  {
+    "id": 65,
+    "isStub": false,
+    "name": {
+      "en": "Iron Bow",
+      "ja": "てつの弓",
+      "vi": "Thiết cung"
+    },
+    "description": {
+      "en": "A standard-issue bow. ★ Flying",
+      "ja": "ありふれた    ふつうの弓    ★空をとぶもの",
+      "vi": "Cung thường phổ biến *Phi hệ"
+    },
+    "type": 3,
+    "atk": 6,
+    "hit": 70,
+    "crit": 0,
+    "weight": 5,
+    "uses": 40,
+    "minRange": 2,
+    "maxRange": 2,
+    "grade": 6,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF865.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 30,
+    "shopPrice": 1200
+  },
+  {
+    "id": 66,
+    "isStub": false,
+    "name": {
+      "en": "Silver Bow",
+      "ja": "ぎんの弓",
+      "vi": "Ngân cung"
+    },
+    "description": {
+      "en": "An ornate and expensive bow. ★ Flying",
+      "ja": "するどくかるいが ねだんがたかい弓 ★空をとぶもの",
+      "vi": "Cung nhẹ uy lực lớn song cao giá *Phi hệ"
+    },
+    "type": 3,
+    "atk": 13,
+    "hit": 80,
+    "crit": 0,
+    "weight": 6,
+    "uses": 28,
+    "minRange": 2,
+    "maxRange": 2,
+    "grade": 11,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF866.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 100,
+    "shopPrice": 2800
+  },
+  {
+    "id": 67,
+    "isStub": false,
+    "name": {
+      "en": "Steel Bow",
+      "ja": "はがねの弓",
+      "vi": "Cương cung"
+    },
+    "description": {
+      "en": "A heavy but strong bow. ★ Flying",
+      "ja": "すこしおもいが  ちからがつよい弓 ★空をとぶもの",
+      "vi": "Cung hơi nặng nhưng uy lực *Phi hệ"
+    },
+    "type": 3,
+    "atk": 10,
+    "hit": 65,
+    "crit": 0,
+    "weight": 8,
+    "uses": 40,
+    "minRange": 2,
+    "maxRange": 2,
+    "grade": 8,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF867.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 50,
+    "shopPrice": 2000
+  },
+  {
+    "id": 68,
+    "isStub": false,
+    "name": {
+      "en": "Blessed Bow",
+      "ja": "ドラゴンアロー",
+      "vi": "Long tiễn"
+    },
+    "description": {
+      "en": "Can be used to recover HP. ★ Flying, Monster",
+      "ja": "つかうとＨＰを  かいふくする   ★モンスター   ★空をとぶもの",
+      "vi": "Dùng hồi phục HP *Ma vật *Phi hệ"
+    },
+    "type": 3,
+    "atk": 17,
+    "hit": 80,
+    "crit": 7,
+    "weight": 10,
+    "uses": 30,
+    "minRange": 2,
+    "maxRange": 3,
+    "grade": 14,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF868.webp",
+    "exclusiveCharId": 0,
+    "effectId": 6,
+    "pricePerUse": 300,
+    "shopPrice": 9000
+  },
+  {
+    "id": 69,
+    "isStub": false,
+    "name": {
+      "en": "@Harpy Bow",
+      "ja": "★ハーピィロッド",
+      "vi": "*Harpy rod"
+    },
+    "description": {
+      "en": "Weapon of choice for harpies. ★ Flying",
+      "ja": "ハーピィがもつ弓          ★空をとぶもの",
+      "vi": "Cung của Harpy *Phi hệ"
+    },
+    "type": 3,
+    "atk": 7,
+    "hit": 50,
+    "crit": 3,
+    "weight": 3,
+    "uses": 40,
+    "minRange": 2,
+    "maxRange": 2,
+    "grade": 1,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF869.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 70,
+    "isStub": false,
+    "name": {
+      "en": "Brave Bow",
+      "ja": "マスターボウ",
+      "vi": "Yūsha no Yumi"
+    },
+    "description": {
+      "en": "Doubles number of attacks. ★ Flying",
+      "ja": "2回攻撃ができる ゆうしゃの弓   ★空をとぶもの",
+      "vi": "Dõng giả cung bắn 2 lần *Phi hệ"
+    },
+    "type": 3,
+    "atk": 10,
+    "hit": 70,
+    "crit": 0,
+    "weight": 8,
+    "uses": 60,
+    "minRange": 2,
+    "maxRange": 2,
+    "grade": 12,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF870.webp",
+    "exclusiveCharId": 0,
+    "effectId": 1,
+    "pricePerUse": 80,
+    "shopPrice": 4800
+  },
+  {
+    "id": 71,
+    "isStub": false,
+    "name": {
+      "en": "Longbow",
+      "ja": "ロングボウ",
+      "vi": "Long bow"
+    },
+    "description": {
+      "en": "Can shoot greater distances. ★ Flying",
+      "ja": "しゃてい3の   とくべつな弓   ★空をとぶもの",
+      "vi": "Cung đặc biệt tầm bắn 3 *Phi hệ"
+    },
+    "type": 3,
+    "atk": 6,
+    "hit": 65,
+    "crit": 0,
+    "weight": 10,
+    "uses": 40,
+    "minRange": 2,
+    "maxRange": 3,
+    "grade": 10,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF871.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 120,
+    "shopPrice": 4800
+  },
+  {
+    "id": 72,
+    "isStub": false,
+    "name": {
+      "en": "Bowgun",
+      "ja": "ボウガン",
+      "vi": "Bow gun"
+    },
+    "description": {
+      "en": "A standard-issue crossbow. ★ Flying",
+      "ja": "きほんてきな革弓          ★空をとぶもの",
+      "vi": "Nỏ cơ bản *Phi hệ"
+    },
+    "type": 3,
+    "atk": 8,
+    "hit": 90,
+    "crit": 0,
+    "weight": 10,
+    "uses": 44,
+    "minRange": 2,
+    "maxRange": 2,
+    "grade": 3,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF872.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 30,
+    "shopPrice": 1320
+  },
+  {
+    "id": 73,
+    "isStub": false,
+    "name": {
+      "en": "Brave Crossbow",
+      "ja": "リピータボウ",
+      "vi": "Hậu Nghệ"
+    },
+    "description": {
+      "en": "Doubles number of attacks. ★ Flying",
+      "ja": "2回攻撃ができる れんしゃしきの革弓★空をとぶもの",
+      "vi": "Nỏ liên xạ 2 lần *Phi hệ"
+    },
+    "type": 3,
+    "atk": 6,
+    "hit": 80,
+    "crit": 0,
+    "weight": 15,
+    "uses": 40,
+    "minRange": 2,
+    "maxRange": 2,
+    "grade": 7,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF873.webp",
+    "exclusiveCharId": 0,
+    "effectId": 1,
+    "pricePerUse": 40,
+    "shopPrice": 1600
+  },
+  {
+    "id": 74,
+    "isStub": false,
+    "name": {
+      "en": "Arbalest",
+      "ja": "アーバンレスト",
+      "vi": "Ichiival"
+    },
+    "description": {
+      "en": "A long-distance crossbowwith range 2-4. ★ Flying",
+      "ja": "しゃてい4をもつ 大きな革弓    ★空をとぶもの",
+      "vi": "Nỏ lớn tầm 4 *Phi hệ"
+    },
+    "type": 3,
+    "atk": 7,
+    "hit": 60,
+    "crit": 0,
+    "weight": 20,
+    "uses": 22,
+    "minRange": 2,
+    "maxRange": 4,
+    "grade": 15,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF874.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 200,
+    "shopPrice": 4400
+  },
+  {
+    "id": 75,
+    "isStub": false,
+    "name": {
+      "en": "Killer Crossbow",
+      "ja": "スピニングボウ",
+      "vi": "Nippon Ichi"
+    },
+    "description": {
+      "en": "Increases critical rate. ★ Flying",
+      "ja": "ひっさつがでやすい革弓       ★空をとぶもの",
+      "vi": "Nỏ dễ tất sát *Phi hệ"
+    },
+    "type": 3,
+    "atk": 7,
+    "hit": 100,
+    "crit": 20,
+    "weight": 14,
+    "uses": 23,
+    "minRange": 2,
+    "maxRange": 2,
+    "grade": 9,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF875.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 100,
+    "shopPrice": 2300
+  },
+  {
+    "id": 76,
+    "isStub": false,
+    "name": {
+      "en": "Chu-ko-nu",
+      "ja": "ガトリングボウ",
+      "vi": "Gatling bow"
+    },
+    "description": {
+      "en": "Quadruples number of attacks. ★ Flying",
+      "ja": "4回攻撃できる  れんしゃしきの革弓★空をとぶもの",
+      "vi": "Nỏ liên xạ 4 lần *Phi hệ"
+    },
+    "type": 3,
+    "atk": 5,
+    "hit": 65,
+    "crit": 0,
+    "weight": 20,
+    "uses": 60,
+    "minRange": 2,
+    "maxRange": 2,
+    "grade": 10,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF876.webp",
+    "exclusiveCharId": 0,
+    "effectId": 28,
+    "pricePerUse": 60,
+    "shopPrice": 3600
+  },
+  {
+    "id": 77,
+    "isStub": false,
+    "name": {
+      "en": "Arrowspate",
+      "ja": "クインクレイン",
+      "vi": "Quin crane"
+    },
+    "description": {
+      "en": "Fixes user in place. Range3-7. ★ Flying",
+      "ja": "しゃてい7をもち 大きなやをとばす いどうはできない ★空をとぶもの",
+      "vi": "Máy bắn bất động bắn tên lớn,tầm 7 *Phi hệ"
+    },
+    "type": 3,
+    "atk": 15,
+    "hit": 70,
+    "crit": 0,
+    "weight": 20,
+    "uses": 22,
+    "minRange": 3,
+    "maxRange": 7,
+    "grade": 4,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF877.webp",
+    "exclusiveCharId": 0,
+    "effectId": 31,
+    "pricePerUse": 200,
+    "shopPrice": 4400
+  },
+  {
+    "id": 78,
+    "isStub": false,
+    "name": {
+      "en": "Stonehoist",
+      "ja": "ストーンヘッジ",
+      "vi": "Stone hedge"
+    },
+    "description": {
+      "en": "Fixes user in place. Range3-7. ★ Flying",
+      "ja": "しゃてい7をもち 大きないしをとばすいどうはできない ★空をとぶもの",
+      "vi": "Máy bắn bất động bắn đá lớn,tầm 7 *Phi hệ"
+    },
+    "type": 3,
+    "atk": 20,
+    "hit": 55,
+    "crit": 0,
+    "weight": 20,
+    "uses": 15,
+    "minRange": 3,
+    "maxRange": 7,
+    "grade": 5,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF878.webp",
+    "exclusiveCharId": 0,
+    "effectId": 31,
+    "pricePerUse": 200,
+    "shopPrice": 3000
+  },
+  {
+    "id": 79,
+    "isStub": false,
+    "name": {
+      "en": "Broken Bow",
+      "ja": "こわれた弓",
+      "vi": "Đã hỏng"
+    },
+    "description": {
+      "en": "A broken bow.",
+      "ja": "こわれた弓",
+      "vi": "Cung đã hỏng"
+    },
+    "type": 3,
+    "atk": 1,
+    "hit": 0,
+    "crit": 0,
+    "weight": 20,
+    "uses": 0,
+    "minRange": 2,
+    "maxRange": 2,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF879.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 10,
+    "shopPrice": 10
+  },
+  {
+    "id": 80,
+    "isStub": false,
+    "name": {
+      "en": "Fire",
+      "ja": "ファイアー",
+      "vi": "Liệt hỏa"
+    },
+    "description": {
+      "en": "A simple flame spell.",
+      "ja": "火のたまをなげる きほんてきな炎魔法",
+      "vi": "Hỏa ma pháp cơ bản bắn hỏa cầu"
+    },
+    "type": 4,
+    "atk": 8,
+    "hit": 60,
+    "crit": 0,
+    "weight": 6,
+    "uses": 30,
+    "minRange": 1,
+    "maxRange": 2,
+    "grade": 3,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF880.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 80,
+    "shopPrice": 2400
+  },
+  {
+    "id": 81,
+    "isStub": false,
+    "name": {
+      "en": "Elfire",
+      "ja": "ヘルファイアー",
+      "vi": "A Tỳ hỏa"
+    },
+    "description": {
+      "en": "A powerful flame spell.",
+      "ja": "もえさかる死の炎であいてをつつみこむ",
+      "vi": "Lửa rực thiêu đốt địch"
+    },
+    "type": 4,
+    "atk": 11,
+    "hit": 54,
+    "crit": 0,
+    "weight": 10,
+    "uses": 25,
+    "minRange": 1,
+    "maxRange": 2,
+    "grade": 6,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF881.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 120,
+    "shopPrice": 3000
+  },
+  {
+    "id": 82,
+    "isStub": false,
+    "name": {
+      "en": "Bolganone",
+      "ja": "ボルガノン",
+      "vi": "Hỏa sơn"
+    },
+    "description": {
+      "en": "Calls forth magma from the earth.",
+      "ja": "あいてのあしもとでばくはつをおこす",
+      "vi": "Gây nổ dưới chân địch"
+    },
+    "type": 4,
+    "atk": 15,
+    "hit": 70,
+    "crit": 0,
+    "weight": 14,
+    "uses": 18,
+    "minRange": 1,
+    "maxRange": 2,
+    "grade": 12,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF882.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 180,
+    "shopPrice": 3240
+  },
+  {
+    "id": 83,
+    "isStub": false,
+    "name": {
+      "en": "Meteor",
+      "ja": "メティオール",
+      "vi": "Tejah Samvartani"
+    },
+    "description": {
+      "en": "Summons a falling star. Range 2-5.",
+      "ja": "いんせきをよびだしあいてにぶつける しゃてい5",
+      "vi": "Gọi thiên thạch đè chết địch Tầm 5"
+    },
+    "type": 4,
+    "atk": 9,
+    "hit": 48,
+    "crit": 0,
+    "weight": 15,
+    "uses": 15,
+    "minRange": 2,
+    "maxRange": 5,
+    "grade": 13,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF883.webp",
+    "exclusiveCharId": 0,
+    "effectId": 31,
+    "pricePerUse": 220,
+    "shopPrice": 3300
+  },
+  {
+    "id": 84,
+    "isStub": false,
+    "name": {
+      "en": "Ifrit",
+      "ja": "イフリード",
+      "vi": "Abhāsvara"
+    },
+    "description": {
+      "en": "Strikes 9 tiles in a square. Usable every 2 turns.",
+      "ja": "炎のせいれいの力で9エリアを攻撃する2のばいすうターンのみしようかのう",
+      "vi": "#W16($844) //雷のせいれいの力で9エリアを攻撃する2のばいすうタ-ンのみしようかのう"
+    },
+    "type": 4,
+    "atk": 8,
+    "hit": 55,
+    "crit": 0,
+    "weight": 18,
+    "uses": 12,
+    "minRange": 2,
+    "maxRange": 3,
+    "grade": 15,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF884.webp",
+    "exclusiveCharId": 0,
+    "effectId": 23,
+    "pricePerUse": 300,
+    "shopPrice": 3600
+  },
+  {
+    "id": 85,
+    "isStub": false,
+    "name": {
+      "en": "Thunder",
+      "ja": "サンダー",
+      "vi": "Vajra-nirghosa"
+    },
+    "description": {
+      "en": "A simple lightning spell.",
+      "ja": "霊をおとす    きほんてきな霊魔法",
+      "vi": "Lôi ma pháp phóng sét cơ bản"
+    },
+    "type": 5,
+    "atk": 6,
+    "hit": 84,
+    "crit": 0,
+    "weight": 5,
+    "uses": 30,
+    "minRange": 1,
+    "maxRange": 2,
+    "grade": 4,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF885.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 80,
+    "shopPrice": 2400
+  },
+  {
+    "id": 86,
+    "isStub": false,
+    "name": {
+      "en": "Elthunder",
+      "ja": "ライトニング",
+      "vi": "Điện quang"
+    },
+    "description": {
+      "en": "A powerful lightning spell.",
+      "ja": "でんげきをはなち あいてをつらぬく",
+      "vi": "Phóng điện kích xuyên địch"
+    },
+    "type": 5,
+    "atk": 9,
+    "hit": 90,
+    "crit": 0,
+    "weight": 7,
+    "uses": 25,
+    "minRange": 1,
+    "maxRange": 2,
+    "grade": 8,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF886.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 120,
+    "shopPrice": 3000
+  },
+  {
+    "id": 87,
+    "isStub": false,
+    "name": {
+      "en": "*Dire Thunder",
+      "ja": "☆ブレンサンダ",
+      "vi": "Thần lôi"
+    },
+    "description": {
+      "en": "Doubles number of attacks.",
+      "ja": "れんぞくして   霊をおとす   ",
+      "vi": "Liên tục lôi lạc"
+    },
+    "type": 5,
+    "atk": 12,
+    "hit": 95,
+    "crit": 7,
+    "weight": 4,
+    "uses": 62,
+    "minRange": 1,
+    "maxRange": 2,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF887.webp",
+    "exclusiveCharId": 72,
+    "effectId": 1,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 88,
+    "isStub": false,
+    "name": {
+      "en": "Thoron",
+      "ja": "ゴッドアハンド",
+      "vi": "Điện kích"
+    },
+    "description": {
+      "en": "Calls lightning from one's fingertips.",
+      "ja": "ほとばしる神の霊であいてをつらぬく ",
+      "vi": "Thần lôi đâm xuyên địch"
+    },
+    "type": 5,
+    "atk": 16,
+    "hit": 88,
+    "crit": 7,
+    "weight": 12,
+    "uses": 20,
+    "minRange": 1,
+    "maxRange": 2,
+    "grade": 12,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF888.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 300,
+    "shopPrice": 6000
+  },
+  {
+    "id": 89,
+    "isStub": false,
+    "name": {
+      "en": "Darkthunder",
+      "ja": "イビルサンダ",
+      "vi": "Subhakrtsana"
+    },
+    "description": {
+      "en": "Strikes 9 tiles in a square. Usable every 2 turns.",
+      "ja": "霊のせいれいの力で9エリアを攻撃する2のばいすうターンのみしようかのう",
+      "vi": "Phong ma pháp cơ bản gọi đao gió"
+    },
+    "type": 5,
+    "atk": 7,
+    "hit": 70,
+    "crit": 0,
+    "weight": 18,
+    "uses": 14,
+    "minRange": 2,
+    "maxRange": 3,
+    "grade": 15,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF889.webp",
+    "exclusiveCharId": 0,
+    "effectId": 23,
+    "pricePerUse": 300,
+    "shopPrice": 4200
+  },
+  {
+    "id": 90,
+    "isStub": false,
+    "name": {
+      "en": "Wind",
+      "ja": "ウインド",
+      "vi": "Tật phong"
+    },
+    "description": {
+      "en": "A simple wind spell.",
+      "ja": "かぜのやいば   きほんてきな風魔法",
+      "vi": "A simple wind spell."
+    },
+    "type": 6,
+    "atk": 5,
+    "hit": 73,
+    "crit": 0,
+    "weight": 3,
+    "uses": 44,
+    "minRange": 1,
+    "maxRange": 2,
+    "grade": 5,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF890.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 60,
+    "shopPrice": 2640
+  },
+  {
+    "id": 91,
+    "isStub": false,
+    "name": {
+      "en": "Blizzard",
+      "ja": "ブリザード",
+      "vi": "Tuyết phong"
+    },
+    "description": {
+      "en": "Calls down a furious snowstorm.",
+      "ja": "れいきをあびせて あいてをこおらせるはんげきされない",
+      "vi": "Dùng khí lạnh phong tỏa địch không để phản kích"
+    },
+    "type": 6,
+    "atk": 7,
+    "hit": 64,
+    "crit": 0,
+    "weight": 8,
+    "uses": 30,
+    "minRange": 1,
+    "maxRange": 2,
+    "grade": 7,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF891.webp",
+    "exclusiveCharId": 0,
+    "effectId": 25,
+    "pricePerUse": 100,
+    "shopPrice": 3000
+  },
+  {
+    "id": 92,
+    "isStub": false,
+    "name": {
+      "en": "*Wundergust",
+      "ja": "☆ヴンダーガスト",
+      "vi": "Vāyu"
+    },
+    "description": {
+      "en": "Holy magic of the Wind Sages.",
+      "ja": "きせきの風が   あいてをなぎはらう",
+      "vi": "Ngọn gió kỳ tích thổi bay địch"
+    },
+    "type": 6,
+    "atk": 10,
+    "hit": 100,
+    "crit": 20,
+    "weight": 5,
+    "uses": 58,
+    "minRange": 1,
+    "maxRange": 2,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF892.webp",
+    "exclusiveCharId": 50,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 93,
+    "isStub": false,
+    "name": {
+      "en": "Tornado",
+      "ja": "トーネード",
+      "vi": "Sempū"
+    },
+    "description": {
+      "en": "Strikes 5 tiles in a cross.Usable every 2 turns.",
+      "ja": "たつまきをおこして5エリアを攻撃する2のばいすうターンのみしようかのう",
+      "vi": "Vòi rồng tấn công 5 ô Chỉ dùng ở lượt chẵn"
+    },
+    "type": 6,
+    "atk": 10,
+    "hit": 70,
+    "crit": 0,
+    "weight": 15,
+    "uses": 12,
+    "minRange": 2,
+    "maxRange": 2,
+    "grade": 14,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF893.webp",
+    "exclusiveCharId": 0,
+    "effectId": 23,
+    "pricePerUse": 300,
+    "shopPrice": 3600
+  },
+  {
+    "id": 94,
+    "isStub": false,
+    "name": {
+      "en": "*Sylphid",
+      "ja": "☆シルフィード",
+      "vi": "Holsety"
+    },
+    "description": {
+      "en": "Cannot be countered.",
+      "ja": "風のせいれいの力であいてを攻撃   はんげきされない",
+      "vi": "Dùng linh lực của gió không để địch phản kích"
+    },
+    "type": 6,
+    "atk": 18,
+    "hit": 92,
+    "crit": 0,
+    "weight": 6,
+    "uses": 47,
+    "minRange": 1,
+    "maxRange": 2,
+    "grade": 7,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF894.webp",
+    "exclusiveCharId": 0,
+    "effectId": 25,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 95,
+    "isStub": false,
+    "name": {
+      "en": "*Sunflame",
+      "ja": "☆サンフレイム",
+      "vi": "Fala Flame"
+    },
+    "description": {
+      "en": "Raises DEF by 10 while equipped. Range 1-3. ★ Monster",
+      "ja": "たいようのほのお しゅび力10アップ★モンスター",
+      "vi": "FALAFLAME Thủ bị +<kana>10 *Ma vật"
+    },
+    "type": 4,
+    "atk": 15,
+    "hit": 100,
+    "crit": 0,
+    "weight": 10,
+    "uses": 70,
+    "minRange": 1,
+    "maxRange": 3,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF895.webp",
+    "exclusiveCharId": 35,
+    "effectId": 18,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 96,
+    "isStub": false,
+    "name": {
+      "en": "Moonlight",
+      "ja": "ムーンライト",
+      "vi": "Nguyệt ảnh"
+    },
+    "description": {
+      "en": "Absorbs damage dealt. ★ Monster",
+      "ja": "聖なるつきの光  ＨＰをうばう   ★モンスター",
+      "vi": "Ánh trăng thần thánh đoạt HP *Ma vật"
+    },
+    "type": 7,
+    "atk": 12,
+    "hit": 93,
+    "crit": 0,
+    "weight": 7,
+    "uses": 18,
+    "minRange": 1,
+    "maxRange": 2,
+    "grade": 7,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF896.webp",
+    "exclusiveCharId": 0,
+    "effectId": 27,
+    "pricePerUse": 300,
+    "shopPrice": 5400
+  },
+  {
+    "id": 97,
+    "isStub": false,
+    "name": {
+      "en": "*Starlight",
+      "ja": "☆スターライト",
+      "vi": "Tinh quang"
+    },
+    "description": {
+      "en": "Rases AVO by 30 while equipped. ★ Monster",
+      "ja": "聖なるほしの光  かいひりつがあがる★モンスター",
+      "vi": "Ánh sao thần thánh tăng Eva *Ma vật"
+    },
+    "type": 7,
+    "atk": 20,
+    "hit": 97,
+    "crit": 0,
+    "weight": 12,
+    "uses": 50,
+    "minRange": 1,
+    "maxRange": 2,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF897.webp",
+    "exclusiveCharId": 22,
+    "effectId": 24,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 98,
+    "isStub": false,
+    "name": {
+      "en": "*Canticle",
+      "ja": "☆プレリュード",
+      "vi": "Prajnā Pāramitā"
+    },
+    "description": {
+      "en": "Cannot be countered. ★ Monster",
+      "ja": "ザッハークに   たいこうできる  神聖なる光の魔法 ★モンスター",
+      "vi": "Quang ma pháp kháng được Zahhak *Ma vật"
+    },
+    "type": 7,
+    "atk": 10,
+    "hit": 100,
+    "crit": 0,
+    "weight": 8,
+    "uses": 40,
+    "minRange": 1,
+    "maxRange": 2,
+    "grade": 10,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF898.webp",
+    "exclusiveCharId": 0,
+    "effectId": 25,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 99,
+    "isStub": false,
+    "name": {
+      "en": "*Aura Rain",
+      "ja": "☆オーラレイン",
+      "vi": "Ap-samvartani"
+    },
+    "description": {
+      "en": "Hits all enemies. Usable every 5 turns. ★ Monster",
+      "ja": "5のばいすうターンのみしようかのう ★モンスター",
+      "vi": "Chỉ dùng ở lượt bội của 5 *Ma vật"
+    },
+    "type": 7,
+    "atk": 7,
+    "hit": 74,
+    "crit": 0,
+    "weight": 15,
+    "uses": 7,
+    "minRange": 2,
+    "maxRange": 15,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF899.webp",
+    "exclusiveCharId": 22,
+    "effectId": 29,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 100,
+    "isStub": false,
+    "name": {
+      "en": "Swarm",
+      "ja": "イビルワーム",
+      "vi": "Ma trùng"
+    },
+    "description": {
+      "en": "Summons biting insects. Range 1-3.",
+      "ja": "どくむしをよびだしてきをおそわせる しゃてい3",
+      "vi": "Gọi trùng độc hạ địch Tầm 3"
+    },
+    "type": 8,
+    "atk": 8,
+    "hit": 60,
+    "crit": 0,
+    "weight": 12,
+    "uses": 26,
+    "minRange": 1,
+    "maxRange": 3,
+    "grade": 4,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF900.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 100,
+    "shopPrice": 2600
+  },
+  {
+    "id": 101,
+    "isStub": false,
+    "name": {
+      "en": "Nosferatu",
+      "ja": "ジャヌーラ",
+      "vi": "Dokuja"
+    },
+    "description": {
+      "en": "Absorbs damage dealt.",
+      "ja": "暗黒のへびを   よびだしＨＰを  きゅうしゅうさせる",
+      "vi": "Gọi độc xà đoạt sanh mệnh"
+    },
+    "type": 8,
+    "atk": 10,
+    "hit": 84,
+    "crit": 0,
+    "weight": 8,
+    "uses": 30,
+    "minRange": 1,
+    "maxRange": 2,
+    "grade": 7,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF901.webp",
+    "exclusiveCharId": 0,
+    "effectId": 27,
+    "pricePerUse": 100,
+    "shopPrice": 3000
+  },
+  {
+    "id": 102,
+    "isStub": false,
+    "name": {
+      "en": "Death",
+      "ja": "デス",
+      "vi": "Yama-Rāja"
+    },
+    "description": {
+      "en": "Increases critical rate.",
+      "ja": "死神をよびだし  あいてをおそわせるひっさつがでやすい",
+      "vi": "Gọi tử thần đoạt hồn địch Dễ tất sát"
+    },
+    "type": 8,
+    "atk": 7,
+    "hit": 70,
+    "crit": 20,
+    "weight": 13,
+    "uses": 18,
+    "minRange": 1,
+    "maxRange": 2,
+    "grade": 10,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF902.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 150,
+    "shopPrice": 2700
+  },
+  {
+    "id": 103,
+    "isStub": false,
+    "name": {
+      "en": "@Zahhak",
+      "ja": "★ザッハーク",
+      "vi": "*Zahhak"
+    },
+    "description": {
+      "en": "Forbidden magic. Cannot be countered.",
+      "ja": "邪神ガーゼルの力をかりる暗黒の魔法 あいてはうごけない",
+      "vi": "Hắc ám ma pháp của Garzel khiến địch bất động"
+    },
+    "type": 8,
+    "atk": 12,
+    "hit": 68,
+    "crit": 0,
+    "weight": 20,
+    "uses": 68,
+    "minRange": 1,
+    "maxRange": 2,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF903.webp",
+    "exclusiveCharId": 0,
+    "effectId": 26,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 104,
+    "isStub": false,
+    "name": {
+      "en": "Tumahann",
+      "ja": "トゥマハーン",
+      "vi": "Māra"
+    },
+    "description": {
+      "en": "Cannot be countered. Range 1-3.",
+      "ja": "おそろしい暗黒魔法しゃてい3でかつ はんげきされない",
+      "vi": "Hắc ám ma pháp đáng sợ khiến địch bất động Tầm 3"
+    },
+    "type": 8,
+    "atk": 18,
+    "hit": 100,
+    "crit": 0,
+    "weight": 10,
+    "uses": 40,
+    "minRange": 1,
+    "maxRange": 3,
+    "grade": 15,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF904.webp",
+    "exclusiveCharId": 0,
+    "effectId": 25,
+    "pricePerUse": 70,
+    "shopPrice": 2800
+  },
+  {
+    "id": 105,
+    "isStub": false,
+    "name": {
+      "en": "@Black Rain",
+      "ja": "★ブラックレイン",
+      "vi": "*Hắc vũ"
+    },
+    "description": {
+      "en": "Kills all other units.",
+      "ja": "暗黒のあめをふらせすべてのてきを攻撃邪神ガーゼルの暗黒魔法",
+      "vi": "Hắc ám ma pháp của Garzel gọi mưa đen diệt vạn vật"
+    },
+    "type": 8,
+    "atk": 20,
+    "hit": 120,
+    "crit": 100,
+    "weight": 20,
+    "uses": 0,
+    "minRange": 2,
+    "maxRange": 15,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF905.webp",
+    "exclusiveCharId": 0,
+    "effectId": 29,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 106,
+    "isStub": false,
+    "name": {
+      "en": "Black Hole",
+      "ja": "ブラックホール",
+      "vi": "Hố đen"
+    },
+    "description": {
+      "en": "Strikes 5 tiles in a cross.Usable every 2 turns.",
+      "ja": "暗黒のあなをうみだし5エリアを攻撃 2のばいすうターンのみしようかのう",
+      "vi": "Hố đen công 5 ô Chỉ dùng ở lượt chẵn"
+    },
+    "type": 8,
+    "atk": 4,
+    "hit": 90,
+    "crit": 0,
+    "weight": 15,
+    "uses": 12,
+    "minRange": 2,
+    "maxRange": 3,
+    "grade": 14,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF906.webp",
+    "exclusiveCharId": 0,
+    "effectId": 23,
+    "pricePerUse": 250,
+    "shopPrice": 3000
+  },
+  {
+    "id": 107,
+    "isStub": false,
+    "name": {
+      "en": "Earthquake",
+      "ja": "アースクエイク",
+      "vi": "Địa chấn"
+    },
+    "description": {
+      "en": "Hits all enemies. Usable every 5 turns.",
+      "ja": "じしんをおこし  地御のてきを攻撃 5のばいすうターンのみしようかのう",
+      "vi": "Gây địa chấn Chỉ dùng ở lượt bội của 5"
+    },
+    "type": 8,
+    "atk": 1,
+    "hit": 50,
+    "crit": 0,
+    "weight": 20,
+    "uses": 10,
+    "minRange": 2,
+    "maxRange": 15,
+    "grade": 15,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF907.webp",
+    "exclusiveCharId": 0,
+    "effectId": 29,
+    "pricePerUse": 400,
+    "shopPrice": 4000
+  },
+  {
+    "id": 108,
+    "isStub": false,
+    "name": {
+      "en": "Land Burst",
+      "ja": "ランドバースト",
+      "vi": "Đại chấn"
+    },
+    "description": {
+      "en": "Strikes 9 tiles in a square. Usable every 2 turns.",
+      "ja": "だいちをひきさき 9エリアを攻撃  2のばいすうターンのみしようかのう",
+      "vi": "Xé đất công 9 ô Chỉ dùng ở lượt chẵn"
+    },
+    "type": 8,
+    "atk": 6,
+    "hit": 82,
+    "crit": 0,
+    "weight": 18,
+    "uses": 12,
+    "minRange": 2,
+    "maxRange": 3,
+    "grade": 14,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF908.webp",
+    "exclusiveCharId": 0,
+    "effectId": 23,
+    "pricePerUse": 300,
+    "shopPrice": 3600
+  },
+  {
+    "id": 109,
+    "isStub": false,
+    "name": {
+      "en": "Kishar's Wrath",
+      "ja": "バウクラッシュ",
+      "vi": "Bhūkampa"
+    },
+    "description": {
+      "en": "Strikes 5 tiles in a cross.Usable every 2 turns.",
+      "ja": "5エリアのてきをじめんにたたきつける2のばいすうターンのみしようかのう",
+      "vi": "Đập nát địch trong 5 ô Chỉ dùng ở lượt chẵn"
+    },
+    "type": 8,
+    "atk": 5,
+    "hit": 74,
+    "crit": 0,
+    "weight": 15,
+    "uses": 12,
+    "minRange": 2,
+    "maxRange": 5,
+    "grade": 13,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF909.webp",
+    "exclusiveCharId": 0,
+    "effectId": 23,
+    "pricePerUse": 320,
+    "shopPrice": 3840
+  },
+  {
+    "id": 110,
+    "isStub": false,
+    "name": {
+      "en": "*Breath",
+      "ja": "☆ブレスS",
+      "vi": "Mukhavāta S"
+    },
+    "description": {
+      "en": "A dragon's fire. There is no protection.",
+      "ja": "ドラゴンのブレス しゅび力むこう  しゃてい2",
+      "vi": "Hơi thở rồng vô hiệu hóa thủ bị Tầm 2"
+    },
+    "type": 4,
+    "atk": 1,
+    "hit": 80,
+    "crit": 0,
+    "weight": 10,
+    "uses": 0,
+    "minRange": 1,
+    "maxRange": 2,
+    "grade": 1,
+    "wpic": 3,
+    "artworkPath": "assets/sprites/portraits_bf/BF910.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 111,
+    "isStub": false,
+    "name": {
+      "en": "@Shadowflame",
+      "ja": "★闇のブレス",
+      "vi": "*Krsnakrsna-Prana"
+    },
+    "description": {
+      "en": "Breath of the dark god. Strikes 9 tiles in a square.",
+      "ja": "邪神のブレス   9エリアを攻撃  しゅび力むこう  しゃてい3",
+      "vi": "Hơi thở Tà thần công 9 ô Tầm 3"
+    },
+    "type": 8,
+    "atk": 20,
+    "hit": 50,
+    "crit": 0,
+    "weight": 15,
+    "uses": 0,
+    "minRange": 1,
+    "maxRange": 3,
+    "grade": 30,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF911.webp",
+    "exclusiveCharId": 0,
+    "effectId": 23,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 112,
+    "isStub": false,
+    "name": {
+      "en": "*Fierce Breath",
+      "ja": "☆ブレスL",
+      "vi": "Mukhavāta L"
+    },
+    "description": {
+      "en": "Strikes 9 tiles in a square. There is no protection.",
+      "ja": "ドラゴンのブレス 9エリアを攻撃  しゅび力むこう  しゃてい2",
+      "vi": "Hơi thở rồng công 9 ô vô hiệu thủ bị Tầm 2"
+    },
+    "type": 4,
+    "atk": 20,
+    "hit": 50,
+    "crit": 0,
+    "weight": 20,
+    "uses": 0,
+    "minRange": 1,
+    "maxRange": 2,
+    "grade": 1,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF912.webp",
+    "exclusiveCharId": 0,
+    "effectId": 23,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 113,
+    "isStub": false,
+    "name": {
+      "en": "Heal",
+      "ja": "いやしの杖",
+      "vi": "Hoa Đà"
+    },
+    "description": {
+      "en": "Heals an adjacent ally by MAG+10.",
+      "ja": "りんせつする   なかまのＨＰを  ＭＡＧ＋10   かいふく",
+      "vi": "Hồi phục 10 HP cho đồng đội đứng cạnh"
+    },
+    "type": 9,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 22,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 1,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF913.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 100,
+    "shopPrice": 2200
+  },
+  {
+    "id": 114,
+    "isStub": false,
+    "name": {
+      "en": "Physic",
+      "ja": "とおいやしの杖",
+      "vi": "Dược Sư"
+    },
+    "description": {
+      "en": "Heals a faraway ally by MAG+10.",
+      "ja": "ばしょをとわず  なかまのＨＰを  ＭＡＧ＋10   かいふく",
+      "vi": "Cách không hồi phục 10 HP"
+    },
+    "type": 9,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 15,
+    "minRange": 1,
+    "maxRange": 15,
+    "grade": 6,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF914.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 300,
+    "shopPrice": 4500
+  },
+  {
+    "id": 115,
+    "isStub": false,
+    "name": {
+      "en": "*Save",
+      "ja": "☆きおくの杖",
+      "vi": "Bảo lưu"
+    },
+    "description": {
+      "en": "Saves the game.",
+      "ja": "せんとうちゅうに セーブができる  聖なる杖",
+      "vi": "Pháp trượng Save giữa trận đánh"
+    },
+    "type": 9,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 18,
+    "minRange": 1,
+    "maxRange": 15,
+    "grade": 2,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF915.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 116,
+    "isStub": false,
+    "name": {
+      "en": "*Hammerne",
+      "ja": "☆リペアの杖",
+      "vi": "Đại tu"
+    },
+    "description": {
+      "en": "Can repair any weapon orstaff.",
+      "ja": "すべての武器と杖をしゅうりできる  聖なる杖",
+      "vi": "Pháp trượng sửa mọi loại võ khí"
+    },
+    "type": 9,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 3,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 14,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF916.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 117,
+    "isStub": false,
+    "name": {
+      "en": "*Enarmor",
+      "ja": "☆まもりの杖",
+      "vi": "Gia hộ"
+    },
+    "description": {
+      "en": "Halves the damage that anally receives.",
+      "ja": "魔法の力でなかまをつつみダメージを 1/2にする",
+      "vi": "Ma lực làm giảm nửa sát thương"
+    },
+    "type": 9,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 18,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF917.webp",
+    "exclusiveCharId": 65,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 118,
+    "isStub": false,
+    "name": {
+      "en": "*Exorcise",
+      "ja": "☆はじゃの杖",
+      "vi": "Phá tà"
+    },
+    "description": {
+      "en": "Kills MAG number of monsters.",
+      "ja": "魔獣を      しょうめつさせる ぜんたいまほう",
+      "vi": "Ma pháp đối trị thối tán ma thú"
+    },
+    "type": 9,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 7,
+    "minRange": 1,
+    "maxRange": 15,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF918.webp",
+    "exclusiveCharId": 30,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 119,
+    "isStub": false,
+    "name": {
+      "en": "*Silence",
+      "ja": "☆ちんもくの杖",
+      "vi": "Trầm mặc"
+    },
+    "description": {
+      "en": "Silences all enemy magic for 1 turn.",
+      "ja": "かかると1ターン 魔法をふうじる  ぜんたいまほう",
+      "vi": "Phong ấn ma pháp 1 lượt"
+    },
+    "type": 9,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 9,
+    "minRange": 1,
+    "maxRange": 15,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF919.webp",
+    "exclusiveCharId": 31,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 120,
+    "isStub": false,
+    "name": {
+      "en": "*Empower",
+      "ja": "☆ちからの杖",
+      "vi": "Đại lực"
+    },
+    "description": {
+      "en": "Boosts an adjacent ally's STR by 10.",
+      "ja": "魔法の力でなかまをつつみ ＳＴＲを 10アップする",
+      "vi": "Ma pháp tăng 10 Str cho đồng đội"
+    },
+    "type": 9,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 14,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF920.webp",
+    "exclusiveCharId": 75,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 121,
+    "isStub": false,
+    "name": {
+      "en": "*Ensorcel",
+      "ja": "☆まりょくの杖",
+      "vi": "Ma lực"
+    },
+    "description": {
+      "en": "Boosts an adjacent ally's MAG by 7.",
+      "ja": "魔法の力でなかまをつつみ ＭＡＧを 7アップする",
+      "vi": "Ma lực tăng 7 Mag cho đồng đội"
+    },
+    "type": 9,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 10,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF921.webp",
+    "exclusiveCharId": 21,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 122,
+    "isStub": false,
+    "name": {
+      "en": "Zombie",
+      "ja": "ゾンビの杖",
+      "vi": "Trượng Zombie"
+    },
+    "description": {
+      "en": "Summons revenants and entombed.",
+      "ja": "ゾンビや     グレイスマミーを しょうかんする",
+      "vi": "Triệu hồi xác ướp và Zombie"
+    },
+    "type": 9,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 12,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 3,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF922.webp",
+    "exclusiveCharId": 0,
+    "effectId": 30,
+    "pricePerUse": 300,
+    "shopPrice": 3600
+  },
+  {
+    "id": 123,
+    "isStub": false,
+    "name": {
+      "en": "Skeleton",
+      "ja": "スケルトンの杖",
+      "vi": "Trượng Bạch cốt"
+    },
+    "description": {
+      "en": "Summons bonewalkers andwights.",
+      "ja": "スケルトンや   メイルスケルトンをしょうかんする",
+      "vi": "Triệu hồi Bạch cốt và Giáp bạch cốt"
+    },
+    "type": 9,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 12,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 9,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF923.webp",
+    "exclusiveCharId": 0,
+    "effectId": 30,
+    "pricePerUse": 350,
+    "shopPrice": 4200
+  },
+  {
+    "id": 124,
+    "isStub": false,
+    "name": {
+      "en": "Ogre",
+      "ja": "オーガの杖",
+      "vi": "Trượng Orge"
+    },
+    "description": {
+      "en": "Summons ogres and greatogres.",
+      "ja": "オーガや     アークオーガを  しょうかんする",
+      "vi": "Triệu hồi Orge và Arch Orge"
+    },
+    "type": 9,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 12,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 5,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF924.webp",
+    "exclusiveCharId": 0,
+    "effectId": 30,
+    "pricePerUse": 350,
+    "shopPrice": 4200
+  },
+  {
+    "id": 125,
+    "isStub": false,
+    "name": {
+      "en": "Gargoyle",
+      "ja": "ガーゴイルの杖",
+      "vi": "Trượng Gargoyle"
+    },
+    "description": {
+      "en": "Summons gargoyles.",
+      "ja": "ガーゴイルを   しょうかんする",
+      "vi": "Triệu hồi Gargoyle"
+    },
+    "type": 9,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 12,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 15,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF925.webp",
+    "exclusiveCharId": 0,
+    "effectId": 30,
+    "pricePerUse": 400,
+    "shopPrice": 4800
+  },
+  {
+    "id": 126,
+    "isStub": false,
+    "name": {
+      "en": "Harpy",
+      "ja": "ハーピィの杖",
+      "vi": "Trượng Harpy"
+    },
+    "description": {
+      "en": "Summons harpies.",
+      "ja": "ハーピィを    しょうかんする",
+      "vi": "Triệu hồi Harpy"
+    },
+    "type": 9,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 12,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 12,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF926.webp",
+    "exclusiveCharId": 0,
+    "effectId": 30,
+    "pricePerUse": 400,
+    "shopPrice": 4800
+  },
+  {
+    "id": 127,
+    "isStub": false,
+    "name": {
+      "en": "Golem",
+      "ja": "ゴーレムの杖",
+      "vi": "Trượng Golem"
+    },
+    "description": {
+      "en": "Summons earthborn and stoneborn.",
+      "ja": "ゴーレムや    ストンゴーレムを しょうかんする",
+      "vi": "Triệu hồi Golem và Stone Golem"
+    },
+    "type": 9,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 12,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 8,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF927.webp",
+    "exclusiveCharId": 0,
+    "effectId": 30,
+    "pricePerUse": 500,
+    "shopPrice": 6000
+  },
+  {
+    "id": 128,
+    "isStub": false,
+    "name": {
+      "en": "*Warp",
+      "ja": "☆てんそうの杖",
+      "vi": "Tensō"
+    },
+    "description": {
+      "en": "Teleports an adjacent allyto another tile.",
+      "ja": "そばにいるなかまをワープさせる   ",
+      "vi": "Tống chuyển đồng đội bên cạnh"
+    },
+    "type": 9,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 15,
+    "minRange": 1,
+    "maxRange": 1,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF928.webp",
+    "exclusiveCharId": 30,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 129,
+    "isStub": false,
+    "name": {
+      "en": "Herb",
+      "ja": "やくそう",
+      "vi": "Tía tô"
+    },
+    "description": {
+      "en": "Heals 10 HP.",
+      "ja": "いやしの力をひめた聖なるやくそう  ＨＰを10かいふく",
+      "vi": "Thảo dược phục hồi 10 HP"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 3,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF929.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 400,
+    "shopPrice": 1200
+  },
+  {
+    "id": 130,
+    "isStub": false,
+    "name": {
+      "en": "Fruit",
+      "ja": "いやしのかじつ",
+      "vi": "Phật thủ"
+    },
+    "description": {
+      "en": "Heals 20 HP.",
+      "ja": "いやしの力をひめた聖なるかじつ   ＨＰを20かいふく",
+      "vi": "Quả Phật thủ hồi phục 20 HP"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 3,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF930.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 700,
+    "shopPrice": 2100
+  },
+  {
+    "id": 131,
+    "isStub": false,
+    "name": {
+      "en": "Elixir",
+      "ja": "いやしのしずく",
+      "vi": "Cam lồ"
+    },
+    "description": {
+      "en": "Heals all HP.",
+      "ja": "いやしの力をひめた聖なるみず    ＨＰをぜんかいふく",
+      "vi": "Nước Cam lồ hồi phục hoàn toàn HP"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 3,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF931.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 1000,
+    "shopPrice": 3000
+  },
+  {
+    "id": 132,
+    "isStub": false,
+    "name": {
+      "en": "Miracle Charm",
+      "ja": "おまもり",
+      "vi": "Bùa hộ mạng"
+    },
+    "description": {
+      "en": "Negates one fatal attack.",
+      "ja": "こううんのおまもり命をすくうときえる",
+      "vi": "Bùa cứu mệnh"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF932.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 5000,
+    "shopPrice": 5000
+  },
+  {
+    "id": 133,
+    "isStub": false,
+    "name": {
+      "en": "Knight Crest",
+      "ja": "ナイトのあかし",
+      "vi": "Kỵ huấn"
+    },
+    "description": {
+      "en": "Promotes knight-type classes.",
+      "ja": "きしけいユニットのクラスチェンジを おこなう",
+      "vi": "Hệ Kỵ sĩ dùng Class change"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF933.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 7800,
+    "shopPrice": 7800
+  },
+  {
+    "id": 134,
+    "isStub": false,
+    "name": {
+      "en": "Hero Crest",
+      "ja": "ゆうしゃのあかし",
+      "vi": "Dõng giả"
+    },
+    "description": {
+      "en": "Promotes fighter-type classes.",
+      "ja": "せんしユニットの クラスチェンジを おこなう",
+      "vi": "Hệ Chiến sĩ dùng Class change"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF934.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 7800,
+    "shopPrice": 7800
+  },
+  {
+    "id": 135,
+    "isStub": false,
+    "name": {
+      "en": "Sage's Cloak",
+      "ja": "せいじゃのあかし",
+      "vi": "Thánh giả"
+    },
+    "description": {
+      "en": "Promotes mages.",
+      "ja": "神官けいユニットのクラスチェンジを おこなう",
+      "vi": "Hệ Thần quan dùng Class change"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF935.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 7800,
+    "shopPrice": 7800
+  },
+  {
+    "id": 136,
+    "isStub": false,
+    "name": {
+      "en": "Door Key",
+      "ja": "とびらのカギ",
+      "vi": "Khóa cửa"
+    },
+    "description": {
+      "en": "Opens doors.",
+      "ja": "カギのかかった  扉をひらくカギ",
+      "vi": "Khóa mở cổng"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF936.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 500,
+    "shopPrice": 500
+  },
+  {
+    "id": 137,
+    "isStub": false,
+    "name": {
+      "en": "Mystery Key",
+      "ja": "??のカギ",
+      "vi": "Khóa??"
+    },
+    "description": {
+      "en": "Unused.",
+      "ja": "??",
+      "vi": "???"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF937.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 138,
+    "isStub": false,
+    "name": {
+      "en": "*Member Key",
+      "ja": "☆ギルドのカギ",
+      "vi": "Khóa Guild"
+    },
+    "description": {
+      "en": "Allows access to secret shops.",
+      "ja": "ひみつのみせに  はいるためのカギ",
+      "vi": "Chìa khóa vào hiệu bí mật"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 5,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF938.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 139,
+    "isStub": false,
+    "name": {
+      "en": "Emblem of Canaan",
+      "ja": "カナンエムブレム",
+      "vi": "Canaan Emblem"
+    },
+    "description": {
+      "en": "The coat of arms of Canaan.",
+      "ja": "カナンおうけの  もんしょう",
+      "vi": "Biểu trưng Vương gia Canaan"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 0,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF939.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 140,
+    "isStub": false,
+    "name": {
+      "en": "Emblem of Reeve",
+      "ja": "リーバエムブレム",
+      "vi": "Reeve Emblem"
+    },
+    "description": {
+      "en": "The coat of arms of Reeve.",
+      "ja": "リーヴェおうけの もんしょう",
+      "vi": "Biểu trưng Vương gia Reeve"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 0,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF940.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 141,
+    "isStub": false,
+    "name": {
+      "en": "Emblem of Salia",
+      "ja": "サリアエムブレム",
+      "vi": "Saria Emblem"
+    },
+    "description": {
+      "en": "Coat of arms of Salia.",
+      "ja": "サリアおうけの  もんしょう",
+      "vi": "Biểu trưng Vương gia Saria"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 0,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF941.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 142,
+    "isStub": false,
+    "name": {
+      "en": "Emblem of Leda",
+      "ja": "レダエムブレム",
+      "vi": "Leda Emblem"
+    },
+    "description": {
+      "en": "Coat of arms of Leda.",
+      "ja": "レダおうけの   もんしょう",
+      "vi": "Biểu trưng Vương gia Leda"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 0,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF942.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 143,
+    "isStub": false,
+    "name": {
+      "en": "Ring of Canaan",
+      "ja": "リングオブカナン",
+      "vi": "Vòng tay Canaan"
+    },
+    "description": {
+      "en": "Unleashes the power of Rachis.",
+      "ja": "カナンおうけに  つたわるという  でんせつのうでわ",
+      "vi": "Vòng tay huyền thoại của Vương gia Canaan"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 0,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF943.webp",
+    "exclusiveCharId": 0,
+    "effectId": 1,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 144,
+    "isStub": false,
+    "name": {
+      "en": "Ring of Reeve",
+      "ja": "リングオブリーヴ",
+      "vi": "Vòng tay Reeve"
+    },
+    "description": {
+      "en": "Unleashes the power of Mousa.",
+      "ja": "リーヴェおうけに つたわるという  でんせつのうでわ",
+      "vi": "Vòng tay huyền thoại của Vương gia Reeve"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 0,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF944.webp",
+    "exclusiveCharId": 0,
+    "effectId": 1,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 145,
+    "isStub": false,
+    "name": {
+      "en": "Ring of Salia",
+      "ja": "リングオブサリア",
+      "vi": "Vòng tay Saria"
+    },
+    "description": {
+      "en": "Unleashes the power of Neuron.",
+      "ja": "カトリがつかうと 火竜にへんしんするでんせつのうでわ",
+      "vi": "Vòng tay Katori dùng hóa thân Hỏa long"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 0,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF945.webp",
+    "exclusiveCharId": 0,
+    "effectId": 1,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 146,
+    "isStub": false,
+    "name": {
+      "en": "Ring of Leda",
+      "ja": "リングオブレダ",
+      "vi": "Vòng tay Leda"
+    },
+    "description": {
+      "en": "Unleashes the power of Kranion.",
+      "ja": "レダおうけに   つたわるという  でんせつのうでわ",
+      "vi": "Vòng tay huyền thoại của Vương gia Leda"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 0,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF946.webp",
+    "exclusiveCharId": 0,
+    "effectId": 1,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 147,
+    "isStub": false,
+    "name": {
+      "en": "Energy Potion",
+      "ja": "POWプラス",
+      "vi": "POW+"
+    },
+    "description": {
+      "en": "Boosts STR by 3.",
+      "ja": "力を       せいちょうさせる 魔法のクスリ",
+      "vi": "Ma pháp dược tăng lực"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF947.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 8000,
+    "shopPrice": 8000
+  },
+  {
+    "id": 148,
+    "isStub": false,
+    "name": {
+      "en": "Secret Potion",
+      "ja": "SKLプラス",
+      "vi": "SKL+"
+    },
+    "description": {
+      "en": "Boosts SKL by 3.",
+      "ja": "わざを      せいちょうさせる 魔法のクスリ",
+      "vi": "Ma pháp dược tăng kỹ"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF948.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 8000,
+    "shopPrice": 8000
+  },
+  {
+    "id": 149,
+    "isStub": false,
+    "name": {
+      "en": "Wing Potion",
+      "ja": "AGIプラス",
+      "vi": "AGI+"
+    },
+    "description": {
+      "en": "Boosts SPD by 3.",
+      "ja": "すばやさを    せいちょうさせる 魔法のクスリ",
+      "vi": "Ma pháp dược tăng tốc"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF949.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 8000,
+    "shopPrice": 8000
+  },
+  {
+    "id": 150,
+    "isStub": false,
+    "name": {
+      "en": "Goddess Potion",
+      "ja": "LUKプラス",
+      "vi": "LUK+"
+    },
+    "description": {
+      "en": "Boosts LCK by 3.",
+      "ja": "うんのよさを   たかめる     魔法のクスリ",
+      "vi": "Ma pháp dược tăng vận"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF950.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 8000,
+    "shopPrice": 8000
+  },
+  {
+    "id": 151,
+    "isStub": false,
+    "name": {
+      "en": "Dragon Potion",
+      "ja": "DEFプラス",
+      "vi": "DEF+"
+    },
+    "description": {
+      "en": "Boosts DEF by 3.",
+      "ja": "しゅび力を    せいちょうさせる 魔法のクスリ",
+      "vi": "Ma pháp dược tăng thủ bị"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF951.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 8000,
+    "shopPrice": 8000
+  },
+  {
+    "id": 152,
+    "isStub": false,
+    "name": {
+      "en": "Spirit Potion",
+      "ja": "MAGプラス",
+      "vi": "MAG+"
+    },
+    "description": {
+      "en": "Boosts MAG by 3.",
+      "ja": "魔力を      せいちょうさせる 魔法のクスリ",
+      "vi": "Ma pháp dược tăng ma lực"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF952.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 8000,
+    "shopPrice": 8000
+  },
+  {
+    "id": 153,
+    "isStub": false,
+    "name": {
+      "en": "Angelic Potion",
+      "ja": "MHPプラス",
+      "vi": "MHP+"
+    },
+    "description": {
+      "en": "Boosts HP by 5.",
+      "ja": "さいだいＨＰを  せいちょうさせる 魔法のクスリ",
+      "vi": "Ma pháp dược tăng MHP"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF953.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 8000,
+    "shopPrice": 8000
+  },
+  {
+    "id": 154,
+    "isStub": false,
+    "name": {
+      "en": "Swift Potion",
+      "ja": "MOVプラス",
+      "vi": "MOV+"
+    },
+    "description": {
+      "en": "Boosts MOV by 3.",
+      "ja": "いどう力をたかめる魔法のクスリ   きちょうひん",
+      "vi": "Ma pháp dược tăng Mv"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF954.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 8000,
+    "shopPrice": 8000
+  },
+  {
+    "id": 155,
+    "isStub": false,
+    "name": {
+      "en": "*Goddess Shield",
+      "ja": "☆めがみのたて",
+      "vi": "Khiên Iote"
+    },
+    "description": {
+      "en": "Negates effective and critical hits.",
+      "ja": "こだいのひほう  とっこうとひっさつ攻撃をうけない",
+      "vi": "Bí bảo cổ đại phòng tất sát và công kích đặc thù"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 0,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF955.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 156,
+    "isStub": false,
+    "name": {
+      "en": "*Salia Codex",
+      "ja": "☆サリアの聖書",
+      "vi": "Thánh thư Saria"
+    },
+    "description": {
+      "en": "Promotes STR, SKL, SPD, and DEF growth.",
+      "ja": "こだいのひほう  せいちょうりつが すこしあがるらしい",
+      "vi": "#W16($EA4) //こだいのひほう 皇<kana>せいちょうりつが <kana>すこしあがるらしい"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 0,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF956.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 157,
+    "isStub": false,
+    "name": {
+      "en": "*Reeve Codex",
+      "ja": "☆リーヴェの聖書",
+      "vi": "Thánh thư Reeve"
+    },
+    "description": {
+      "en": "Promotes HP, LCK, MAG, and MST growth.",
+      "ja": "こだいのひほう  せいちょうりつが すこしあがるらしい",
+      "vi": "Vảy rồng giảm nửa sát thương"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 0,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF957.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 158,
+    "isStub": false,
+    "name": {
+      "en": "*Dragon Scute",
+      "ja": "☆ドラゴンメイル",
+      "vi": "Long giáp"
+    },
+    "description": {
+      "en": "Halves damage received.",
+      "ja": "ドラゴンのウロコ ダメージを1/2",
+      "vi": "Halves damage received."
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 0,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF958.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 159,
+    "isStub": false,
+    "name": {
+      "en": "*Dragon Skin",
+      "ja": "☆聖竜のウロコ",
+      "vi": "Vảy Thánh long"
+    },
+    "description": {
+      "en": "Raises DEF and RES by 40and negates eff. and crit.hits.",
+      "ja": "しゅび力と魔法ぼうぎょが40あがる とっこうとひっさつ攻撃をうけない",
+      "vi": "Tăng 40 thủ bị và phòng ma pháp,tất sát"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 0,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF959.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 160,
+    "isStub": false,
+    "name": {
+      "en": "Crest",
+      "ja": "もんしょう",
+      "vi": "MONSHŌ"
+    },
+    "description": {
+      "en": "Unused.",
+      "ja": "せいきぐんのあかしまいターン    ぐんしきんがはいる",
+      "vi": "Mỗi lượt có thêm quân kim"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 0,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF960.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 161,
+    "isStub": false,
+    "name": {
+      "en": "*Flame Shield",
+      "ja": "☆ほのおのたて",
+      "vi": "Viêm thuẫn"
+    },
+    "description": {
+      "en": "Raises RES by 12 against fire.",
+      "ja": "炎の魔法にたいして魔法ぼうぎょが  12あがる聖なる盾",
+      "vi": "Tăng 12 thủ bị hỏa ma pháp"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 0,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF961.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 162,
+    "isStub": false,
+    "name": {
+      "en": "*Thunder Shield",
+      "ja": "☆いかづちのたて",
+      "vi": "Lôi thuẫn"
+    },
+    "description": {
+      "en": "Raises RES by 12 against thunder.",
+      "ja": "霊の魔法にたいして魔法ぼうぎょが  12あがる聖なる盾",
+      "vi": "Tăng 12 thủ bị lôi ma pháp"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 0,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF962.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 163,
+    "isStub": false,
+    "name": {
+      "en": "*Wind Shield",
+      "ja": "☆かぜのたて",
+      "vi": "Phong thuẫn"
+    },
+    "description": {
+      "en": "Raises RES by 12 against wind.",
+      "ja": "風の魔法にたいして魔法ぼうぎょが  12あがる聖なる盾",
+      "vi": "Tăng 12 thủ bị phong ma pháp"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 0,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF963.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 164,
+    "isStub": false,
+    "name": {
+      "en": "Silver Shield",
+      "ja": "ぎんのたて",
+      "vi": "Ngân thuẫn"
+    },
+    "description": {
+      "en": "Raises DEF by 20 when held.",
+      "ja": "しゅび力が＋20 2かいあたると  こわれる",
+      "vi": "Tăng 20 thủ bị lực"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 2,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF964.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 4000,
+    "shopPrice": 8000
+  },
+  {
+    "id": 165,
+    "isStub": false,
+    "name": {
+      "en": "Steel Shield",
+      "ja": "はがねのたて",
+      "vi": "Cương thuẫn"
+    },
+    "description": {
+      "en": "Raises DEF by 12 when held.",
+      "ja": "しゅび力が＋12 3かいあたると  こわれる",
+      "vi": "Tăng 12 thủ bị lực"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 3,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF965.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 2000,
+    "shopPrice": 6000
+  },
+  {
+    "id": 166,
+    "isStub": false,
+    "name": {
+      "en": "Iron Shield",
+      "ja": "てつのたて",
+      "vi": "Thiết thuẫn"
+    },
+    "description": {
+      "en": "Raises DEF by 7 when held.",
+      "ja": "しゅび力が＋7  4かいあたると  こわれる",
+      "vi": "Tăng 7 thủ bị lực"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 4,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF966.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 1000,
+    "shopPrice": 4000
+  },
+  {
+    "id": 167,
+    "isStub": false,
+    "name": {
+      "en": "Leather Shield",
+      "ja": "かわのたて",
+      "vi": "Bì thuẫn"
+    },
+    "description": {
+      "en": "Raises DEF by 4 when held.",
+      "ja": "しゅび力が＋4  4かいあたると  こわれる",
+      "vi": "Tăng 4 thủ bị lực"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 4,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF967.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 500,
+    "shopPrice": 2000
+  },
+  {
+    "id": 168,
+    "isStub": false,
+    "name": {
+      "en": "Magic Shield",
+      "ja": "まほうのたて",
+      "vi": "Ma thuẫn"
+    },
+    "description": {
+      "en": "Raises RES by 7 when held.",
+      "ja": "魔法ぼうぎょが＋74かいあたると  こわれる",
+      "vi": "Tăng 7 phòng ma pháp"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 4,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF968.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 2000,
+    "shopPrice": 8000
+  },
+  {
+    "id": 169,
+    "isStub": false,
+    "name": {
+      "en": "Money Bag",
+      "ja": "きんかのふくろ",
+      "vi": "Túi tiền"
+    },
+    "description": {
+      "en": "Can be opened or sold forgold.",
+      "ja": "きんかがはいった ふくろ      つかうことも   うることもできる",
+      "vi": "Mệt!Khỏi giải thích nhóe!"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF969.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 4500,
+    "shopPrice": 4500
+  },
+  {
+    "id": 170,
+    "isStub": false,
+    "name": {
+      "en": "Smith's Hammer",
+      "ja": "リペアハンマー",
+      "vi": "Búa đại tu"
+    },
+    "description": {
+      "en": "Can repair any non-*/ ★ weapon or staff.",
+      "ja": "しょうもうした  ☆★いがいの武器をしゅうりできる  まほうのハンマー",
+      "vi": "Búa ma pháp sửa vật hỏng"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF970.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 8000,
+    "shopPrice": 8000
+  },
+  {
+    "id": 171,
+    "isStub": false,
+    "name": {
+      "en": "*Dakruon",
+      "ja": "☆ダクリュオン",
+      "vi": "Dagruon"
+    },
+    "description": {
+      "en": "Said to contain the tears of the Goddess.",
+      "ja": "女神のなみだがけっしょうになったといわれる聖なるオーブ",
+      "vi": "Thánh ngọc kết tinh nước mắt của nữ thần"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 3,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF971.webp",
+    "exclusiveCharId": 0,
+    "effectId": 1,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 172,
+    "isStub": false,
+    "name": {
+      "en": "@Azoth",
+      "ja": "★エリクサー",
+      "vi": "*Elixir"
+    },
+    "description": {
+      "en": "Revives holder once upon defeat.",
+      "ja": "ダクリュオンの力からつくられたというこだいのひほう  死からよみがえる",
+      "vi": "Bí bảo cổ đại chế từ sức mạnh của Dagruon Hồi sinh kẻ chết"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF972.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 173,
+    "isStub": false,
+    "name": {
+      "en": "Bridge Key",
+      "ja": "はしのカギ",
+      "vi": "Khóa cầu"
+    },
+    "description": {
+      "en": "Raises drawbridges.",
+      "ja": "あげられた跳ね橋をおろすためのカギ",
+      "vi": "Khóa hạ cầu treo"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF973.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 2000,
+    "shopPrice": 2000
+  },
+  {
+    "id": 174,
+    "isStub": false,
+    "name": {
+      "en": "*Pegasus Flute",
+      "ja": "☆天馬の笛",
+      "vi": "Sáo Thiên mã"
+    },
+    "description": {
+      "en": "Summons a pegasus to theuser.",
+      "ja": "サリアにつたわる ペガサスをよぶフエ",
+      "vi": "Sáo gọi Pegasus ở Saria"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 0,
+    "artworkPath": "assets/sprites/portraits_bf/BF974.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 175,
+    "isStub": false,
+    "name": {
+      "en": "AE",
+      "ja": "☆ソウルブレード",
+      "vi": "Tẩy tủy kinh"
+    },
+    "description": {
+      "en": "Teaches the skill Terra.",
+      "ja": "地聖の技の    ひでんについて  しるされたしょもつ",
+      "vi": "Bí truyền thư dạy Địa thánh kỹ"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 1,
+    "artworkPath": "assets/sprites/portraits_bf/BF975.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 176,
+    "isStub": false,
+    "name": {
+      "en": "AF",
+      "ja": "☆ダンシングソル",
+      "vi": "Ngũ luân thư"
+    },
+    "description": {
+      "en": "Teaches the skill Astra.",
+      "ja": "竜聖の技の    ひでんについて  しるされたしょもつ",
+      "vi": "Bí truyền thư dạy Long thánh kỹ"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 1,
+    "artworkPath": "assets/sprites/portraits_bf/BF976.webp",
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 177,
+    "isStub": false,
+    "name": {
+      "en": "B0",
+      "ja": "☆ライフソーサー",
+      "vi": "9 âm chân kinh"
+    },
+    "description": {
+      "en": "Teaches the skill Sol.",
+      "ja": "天聖の技の    ひでんについて  しるされたしょもつ",
+      "vi": "Bí truyền thư dạy Thiên thánh kỹ"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 1,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 178,
+    "isStub": false,
+    "name": {
+      "en": "B1",
+      "ja": "☆アーマーキル",
+      "vi": "Nhất đao thư"
+    },
+    "description": {
+      "en": "Teaches the skill Luna.",
+      "ja": "風水の技の    ひでんについて  しるされたしょもつ",
+      "vi": "Bí truyền thư dạy Phong thủy kỹ"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 1,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 179,
+    "isStub": false,
+    "name": {
+      "en": "B2",
+      "ja": "☆スターダスト",
+      "vi": "Dịch cân kinh"
+    },
+    "description": {
+      "en": "Unused. Teaches a skill?",
+      "ja": "刻風の技の    ひでんについて  しるされたしょもつ",
+      "vi": "Bí truyền thư dạy Liệt phong kỹ"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 1,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 180,
+    "isStub": false,
+    "name": {
+      "en": "B3",
+      "ja": "☆イニシアチブ",
+      "vi": "9 dương kinh"
+    },
+    "description": {
+      "en": "Teaches the skill Vantage.",
+      "ja": "疾風の技の    ひでんについて  しるされたしょもつ",
+      "vi": "Bí truyền thư dạy Tật phong kỹ"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 1,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 181,
+    "isStub": false,
+    "name": {
+      "en": "B4",
+      "ja": "☆パワーシールド",
+      "vi": "Thiết bố sam"
+    },
+    "description": {
+      "en": "Teaches the skill Pavise.",
+      "ja": "あらゆる攻撃の  ふせぎかたについてしるされたしょもつ",
+      "vi": "Bí truyền thư dạy phòng vệ mọi kiểu tấn công"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 1,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 182,
+    "isStub": false,
+    "name": {
+      "en": "B5",
+      "ja": "☆インディード",
+      "vi": "Tâm nhãn thư"
+    },
+    "description": {
+      "en": "Teaches the skill Nihil.",
+      "ja": "あいてのわざの  みきりかたについてしるされたしょもつ",
+      "vi": "Bí truyền thư dạy nhìn thấu chiêu thức của địch"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 1,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 183,
+    "isStub": false,
+    "name": {
+      "en": "B6",
+      "ja": "☆バイタリティ",
+      "vi": "Càn khôn đồ"
+    },
+    "description": {
+      "en": "Teaches the skill Wrath.",
+      "ja": "ピンチのときの  たたかいについて しるされたしょもつ",
+      "vi": "Bí truyền thư dạy chiến đấu khi cận tử"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 1,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 184,
+    "isStub": false,
+    "name": {
+      "en": "B7",
+      "ja": "☆Dクラッシュ",
+      "vi": "Bát cực đồ"
+    },
+    "description": {
+      "en": "Teaches the skill Adept.",
+      "ja": "連騎の技の    ひでんについて  しるされたしょもつ",
+      "vi": "Bí truyền thư dạy Liên tục kỹ"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 1,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 185,
+    "isStub": false,
+    "name": {
+      "en": "B8",
+      "ja": "☆フライングソル",
+      "vi": "Lưỡng nghi đồ"
+    },
+    "description": {
+      "en": "Teaches the skill Draco.",
+      "ja": "神竜の技の    ひでんについて  しるされたしょもつ",
+      "vi": "Bí truyền thư dạy Phi long kỹ"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 1,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 186,
+    "isStub": false,
+    "name": {
+      "en": "B9",
+      "ja": "盗賊の書",
+      "vi": "Đạo Chích thư"
+    },
+    "description": {
+      "en": "Teaches the skill Steal.",
+      "ja": "たにんのもちもののくすねかたについてしるされたしょもつ",
+      "vi": "Bí truyền thư dạy trộm đồ"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 1,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 187,
+    "isStub": false,
+    "name": {
+      "en": "BA",
+      "ja": "ワープの書",
+      "vi": "Niệm động thư"
+    },
+    "description": {
+      "en": "Teaches the skill Warp.",
+      "ja": "魔女のおうぎ   ワープについて  しるされたしょもつ",
+      "vi": "Bí truyền thư dạy xê dịch tức thời"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 1,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 188,
+    "isStub": false,
+    "name": {
+      "en": "Mug Scroll",
+      "ja": "やましい心",
+      "vi": "Tố nữ kinh"
+    },
+    "description": {
+      "en": "Teaches the skill Mug.",
+      "ja": "きんだんのしな  つかうとこころが やましくなる?",
+      "vi": "Sách cấm.Đọc là bị tẩu hỏa nhập ma?"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 1,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 5000,
+    "shopPrice": 5000
+  },
+  {
+    "id": 189,
+    "isStub": false,
+    "name": {
+      "en": "BC",
+      "ja": "カギ開けの書",
+      "vi": "Bẻ khóa dạo"
+    },
+    "description": {
+      "en": "Teaches the skill Locktouch.",
+      "ja": "カギあけの    きほんについて  しるされたしょもつ",
+      "vi": "Sách dạy thuật mở khóa"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 1,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 190,
+    "isStub": false,
+    "name": {
+      "en": "BD",
+      "ja": "突撃の書",
+      "vi": "Đột kích thư"
+    },
+    "description": {
+      "en": "Teaches the skill Flurry.",
+      "ja": "とつげきのさいの こころえについて しるされたしょもつ",
+      "vi": "Sách dạy đột kích"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 1,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 191,
+    "isStub": false,
+    "name": {
+      "en": "Canto Scroll",
+      "ja": "再移動の書",
+      "vi": "Lăng Ba thư"
+    },
+    "description": {
+      "en": "Teaches the skill Canto.",
+      "ja": "こうげきのあとの いどうについて  しるされたしょもつ",
+      "vi": "Sách dạy Đâm Xong Dông"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 1,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 192,
+    "isStub": false,
+    "name": {
+      "en": "BF",
+      "ja": "素質の書",
+      "vi": "Hoa Nghiêm kinh"
+    },
+    "description": {
+      "en": "Teaches the skill Paragon.",
+      "ja": "ひめられたそしつをめざめさせる   ふしぎなしょもつ",
+      "vi": "Sách khơi dậy tố chất tiềm ẩn"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 1,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 193,
+    "isStub": false,
+    "name": {
+      "en": "C0",
+      "ja": "魔物じてん",
+      "vi": "Quỷ mị thư"
+    },
+    "description": {
+      "en": "Teaches the skill Slayer.",
+      "ja": "まものをかるためのちしきについて  しるされたしょもつ",
+      "vi": "Yêu ma quỷ mị đại từ điển"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 1,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 194,
+    "isStub": false,
+    "name": {
+      "en": "C1",
+      "ja": "森のひみつ",
+      "vi": "Đại sâm lâm thư"
+    },
+    "description": {
+      "en": "Teaches the skill Forester.",
+      "ja": "もりのなかでの  たたかいについて しるされたしょもつ",
+      "vi": "Sách dạy đánh nhau trong rừng"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 1,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 195,
+    "isStub": false,
+    "name": {
+      "en": "C2",
+      "ja": "草原のひみつ",
+      "vi": "Thảo nguyên thư"
+    },
+    "description": {
+      "en": "Teaches the skill Plainsman.",
+      "ja": "そうげんでの   たたかいについて しるされたしょもつ",
+      "vi": "Sách dạy chiến đấu ở thảo nguyên"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 1,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 196,
+    "isStub": false,
+    "name": {
+      "en": "C3",
+      "ja": "山のひみつ",
+      "vi": "Tu Di sơn thư"
+    },
+    "description": {
+      "en": "Teaches the skill Mountaineer.",
+      "ja": "さんがくちたいでのたたかいについて しるされたしょもつ",
+      "vi": "Sách dạy chiến đấu ở đồi núi"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 1,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 197,
+    "isStub": false,
+    "name": {
+      "en": "C4",
+      "ja": "うみがスキ",
+      "vi": "Đại hải thư"
+    },
+    "description": {
+      "en": "Teaches the skill Seafarer.",
+      "ja": "海やふねのうえでのたたかいについて しるされたしょもつ",
+      "vi": "Sách dạy chiến đấu trên biển"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 1,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 198,
+    "isStub": false,
+    "name": {
+      "en": "C5",
+      "ja": "辺境のひみつ",
+      "vi": "Biên địa thư"
+    },
+    "description": {
+      "en": "Teaches the skill Frontiersman.",
+      "ja": "へんきょうのちでのたたかいについて しるされたしょもつ",
+      "vi": "Sách dạy chiến đấu ở biên địa"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 1,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 199,
+    "isStub": false,
+    "name": {
+      "en": "C6",
+      "ja": "砂漠のひみつ",
+      "vi": "Sa mạc thư"
+    },
+    "description": {
+      "en": "Teaches the skill Desert-Dweller.",
+      "ja": "さばくでの    たたかいについて しるされたしょもつ",
+      "vi": "Sách dạy chiến đấu ở sa mạc"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 1,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 200,
+    "isStub": false,
+    "name": {
+      "en": "C7",
+      "ja": "城のひみつ",
+      "vi": "Công thành thư"
+    },
+    "description": {
+      "en": "Teaches the skill Urbanite.",
+      "ja": "じょうさいでの  たたかいについて しるされたしょもつ",
+      "vi": "Sách dạy chiến đấu ở thành trại"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 1,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 201,
+    "isStub": false,
+    "name": {
+      "en": "Occult Book",
+      "ja": "スーパープルフ",
+      "vi": "Pháp Hoa kinh"
+    },
+    "description": {
+      "en": "Boosts level cap by 10 (up to 40).",
+      "ja": "レベルアップの  じょうげんを   ＋10する",
+      "vi": "Đọc thuộc kinh này tự nới giới hạn 10 LV"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 1,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 8000,
+    "shopPrice": 8000
+  },
+  {
+    "id": 202,
+    "isStub": false,
+    "name": {
+      "en": "Lan's Mirror",
+      "ja": "ランのてかがみ",
+      "vi": "Kính của Lan"
+    },
+    "description": {
+      "en": "Raises HIT and AVO by 5 within 3 tiles.",
+      "ja": "プラムのははおや ランのかたみのしな",
+      "vi": "Chiếc gương di vật của mẹ PLUM"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 0,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 4,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 203,
+    "isStub": false,
+    "name": {
+      "en": "Master Potion",
+      "ja": "WLVプラス",
+      "vi": "WLV+"
+    },
+    "description": {
+      "en": "Boosts MST by 3.",
+      "ja": "武器レベルを   せいちょうさせる 魔法のクスリ",
+      "vi": "Ma pháp dược tăng WLV"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 2,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 8000,
+    "shopPrice": 8000
+  },
+  {
+    "id": 204,
+    "isStub": false,
+    "name": {
+      "en": "Wyvern Flute",
+      "ja": "神竜の笛",
+      "vi": "Sáo phi long"
+    },
+    "description": {
+      "en": "Calls a wyvern to the user.",
+      "ja": "カナンにつたわる ドラゴンをよぶフエ",
+      "vi": "Sáo gọi rồng ở Canaan"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 1,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 1,
+    "wpic": 5,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 205,
+    "isStub": true,
+    "name": {
+      "en": "Item #205",
+      "ja": "Item #205",
+      "vi": "Item #205"
+    },
+    "description": {
+      "en": "なし",
+      "ja": "なし",
+      "vi": "#W16($133C) #W16($1354) #W16($136C) #W16($1384) #W16($139C) #W16($13B4) #W16($13CC) #W16($13E4) #W16($13FC) #W16($1414) #W16($142C) #W16($1444) #W16($145C) #W16($1474) #W16($148C) #W16($14A4) #W16($14BC) #W16($14D4) #W16($14EC) #W16($1504) #W16($151C) #W16($1534) #W16($154C) #W16($1564) #W16($157C) #W16($1594) #W16($15AC) //なし"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 20,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 206,
+    "isStub": true,
+    "name": {
+      "en": "Item #206",
+      "ja": "Item #206",
+      "vi": "Item #206"
+    },
+    "description": {
+      "en": "なし",
+      "ja": "なし",
+      "vi": "なし"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 20,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 207,
+    "isStub": true,
+    "name": {
+      "en": "Item #207",
+      "ja": "Item #207",
+      "vi": "Item #207"
+    },
+    "description": {
+      "en": "なし",
+      "ja": "なし",
+      "vi": "なし"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 20,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 208,
+    "isStub": true,
+    "name": {
+      "en": "Item #208",
+      "ja": "Item #208",
+      "vi": "Item #208"
+    },
+    "description": {
+      "en": "なし",
+      "ja": "なし",
+      "vi": "なし"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 20,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 209,
+    "isStub": true,
+    "name": {
+      "en": "Item #209",
+      "ja": "Item #209",
+      "vi": "Item #209"
+    },
+    "description": {
+      "en": "なし",
+      "ja": "なし",
+      "vi": "なし"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 20,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 210,
+    "isStub": true,
+    "name": {
+      "en": "Item #210",
+      "ja": "Item #210",
+      "vi": "Item #210"
+    },
+    "description": {
+      "en": "なし",
+      "ja": "なし",
+      "vi": "なし"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 20,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 211,
+    "isStub": true,
+    "name": {
+      "en": "Item #211",
+      "ja": "Item #211",
+      "vi": "Item #211"
+    },
+    "description": {
+      "en": "なし",
+      "ja": "なし",
+      "vi": "なし"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 20,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 212,
+    "isStub": true,
+    "name": {
+      "en": "Item #212",
+      "ja": "Item #212",
+      "vi": "Item #212"
+    },
+    "description": {
+      "en": "なし",
+      "ja": "なし",
+      "vi": "なし"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 20,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 213,
+    "isStub": true,
+    "name": {
+      "en": "Item #213",
+      "ja": "Item #213",
+      "vi": "Item #213"
+    },
+    "description": {
+      "en": "なし",
+      "ja": "なし",
+      "vi": "なし"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 20,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 214,
+    "isStub": true,
+    "name": {
+      "en": "Item #214",
+      "ja": "Item #214",
+      "vi": "Item #214"
+    },
+    "description": {
+      "en": "なし",
+      "ja": "なし",
+      "vi": "なし"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 20,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 215,
+    "isStub": true,
+    "name": {
+      "en": "Item #215",
+      "ja": "Item #215",
+      "vi": "Item #215"
+    },
+    "description": {
+      "en": "なし",
+      "ja": "なし",
+      "vi": "なし"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 20,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 216,
+    "isStub": true,
+    "name": {
+      "en": "Item #216",
+      "ja": "Item #216",
+      "vi": "Item #216"
+    },
+    "description": {
+      "en": "なし",
+      "ja": "なし",
+      "vi": "なし"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 20,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 217,
+    "isStub": true,
+    "name": {
+      "en": "Item #217",
+      "ja": "Item #217",
+      "vi": "Item #217"
+    },
+    "description": {
+      "en": "なし",
+      "ja": "なし",
+      "vi": "なし"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 20,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 218,
+    "isStub": true,
+    "name": {
+      "en": "Item #218",
+      "ja": "Item #218",
+      "vi": "Item #218"
+    },
+    "description": {
+      "en": "なし",
+      "ja": "なし",
+      "vi": "なし"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 20,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 219,
+    "isStub": true,
+    "name": {
+      "en": "Item #219",
+      "ja": "Item #219",
+      "vi": "Item #219"
+    },
+    "description": {
+      "en": "なし",
+      "ja": "なし",
+      "vi": "なし"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 20,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 220,
+    "isStub": true,
+    "name": {
+      "en": "Item #220",
+      "ja": "Item #220",
+      "vi": "Item #220"
+    },
+    "description": {
+      "en": "なし",
+      "ja": "なし",
+      "vi": "なし"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 20,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 221,
+    "isStub": true,
+    "name": {
+      "en": "Item #221",
+      "ja": "Item #221",
+      "vi": "Item #221"
+    },
+    "description": {
+      "en": "なし",
+      "ja": "なし",
+      "vi": "なし"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 20,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 222,
+    "isStub": true,
+    "name": {
+      "en": "Item #222",
+      "ja": "Item #222",
+      "vi": "Item #222"
+    },
+    "description": {
+      "en": "なし",
+      "ja": "なし",
+      "vi": "なし"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 20,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 223,
+    "isStub": true,
+    "name": {
+      "en": "Item #223",
+      "ja": "Item #223",
+      "vi": "Item #223"
+    },
+    "description": {
+      "en": "なし",
+      "ja": "なし",
+      "vi": "なし"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 20,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 224,
+    "isStub": true,
+    "name": {
+      "en": "Item #224",
+      "ja": "Item #224",
+      "vi": "Item #224"
+    },
+    "description": {
+      "en": "なし",
+      "ja": "なし",
+      "vi": "なし"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 20,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 225,
+    "isStub": true,
+    "name": {
+      "en": "Item #225",
+      "ja": "Item #225",
+      "vi": "Item #225"
+    },
+    "description": {
+      "en": "なし",
+      "ja": "なし",
+      "vi": "なし"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 20,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 226,
+    "isStub": true,
+    "name": {
+      "en": "Item #226",
+      "ja": "Item #226",
+      "vi": "Item #226"
+    },
+    "description": {
+      "en": "なし",
+      "ja": "なし",
+      "vi": "なし"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 20,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 227,
+    "isStub": true,
+    "name": {
+      "en": "Item #227",
+      "ja": "Item #227",
+      "vi": "Item #227"
+    },
+    "description": {
+      "en": "なし",
+      "ja": "なし",
+      "vi": "なし"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 20,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 228,
+    "isStub": true,
+    "name": {
+      "en": "Item #228",
+      "ja": "Item #228",
+      "vi": "Item #228"
+    },
+    "description": {
+      "en": "なし",
+      "ja": "なし",
+      "vi": "なし"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 20,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 229,
+    "isStub": true,
+    "name": {
+      "en": "Item #229",
+      "ja": "Item #229",
+      "vi": "Item #229"
+    },
+    "description": {
+      "en": "なし",
+      "ja": "なし",
+      "vi": "なし"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 20,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 230,
+    "isStub": true,
+    "name": {
+      "en": "Item #230",
+      "ja": "Item #230",
+      "vi": "Item #230"
+    },
+    "description": {
+      "en": "なし",
+      "ja": "なし",
+      "vi": "なし"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 20,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 231,
+    "isStub": true,
+    "name": {
+      "en": "Item #231",
+      "ja": "Item #231",
+      "vi": "Item #231"
+    },
+    "description": {
+      "en": "なし",
+      "ja": "なし",
+      "vi": "なし"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 20,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  },
+  {
+    "id": 232,
+    "isStub": true,
+    "name": {
+      "en": "Item #232",
+      "ja": "Item #232",
+      "vi": "Item #232"
+    },
+    "description": {
+      "en": "なし",
+      "ja": "なし",
+      "vi": "なし"
+    },
+    "type": 10,
+    "atk": 0,
+    "hit": 0,
+    "crit": 0,
+    "weight": 0,
+    "uses": 20,
+    "minRange": 0,
+    "maxRange": 0,
+    "grade": 0,
+    "wpic": 0,
+    "artworkPath": null,
+    "exclusiveCharId": 0,
+    "effectId": 0,
+    "pricePerUse": 0,
+    "shopPrice": 0
+  }
+]

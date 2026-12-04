@@ -1,0 +1,30 @@
+{
+  "animation": "at_d_l",
+  "frameWidth": 24,
+  "frameHeight": 34,
+  "sheetWidth": 24,
+  "sheetHeight": 102,
+  "cols": 1,
+  "rows": 3,
+  "flags": 97,
+  "steps": [
+    {
+      "FrameIndex": 0,
+      "OffsetX": -1,
+      "OffsetY": 0,
+      "DurationTicks": 27
+    },
+    {
+      "FrameIndex": 1,
+      "OffsetX": -1,
+      "OffsetY": -9,
+      "DurationTicks": 3
+    },
+    {
+      "FrameIndex": 2,
+      "OffsetX": -1,
+      "OffsetY": -8,
+      "DurationTicks": 30
+    }
+  ]
+}

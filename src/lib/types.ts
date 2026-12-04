@@ -1,0 +1,474 @@
+export type Lang = 'en' | 'ja' | 'vi';
+
+export interface DataTableColumn<Row = Record<string, unknown>> {
+	key: string;
+	label: string;
+	align?: 'left' | 'right' | 'center';
+	sortable?: boolean;
+	sortValue?: (row: Row) => string | number | null | undefined;
+	headerClass?: string;
+	cellClass?: string;
+}
+
+export interface LocalizedText {
+	en: string;
+	ja: string;
+	vi: string;
+}
+
+export type LocalizedInput = { en?: string; ja?: string; vi?: string } | string | null | undefined;
+
+export interface CharacterItemSlot {
+	itemId: number;
+	uses: number;
+	kills?: number;
+	dropFlag?: boolean;
+}
+
+export interface CharacterPortraitVariant {
+	id: string;
+	path: string;
+	label: LocalizedText;
+	source: string;
+}
+
+export interface CharacterBaseStats {
+	hp: number;
+	str: number;
+	mag: number;
+	skl: number;
+	agi: number;
+	luk: number;
+	def: number;
+	wlv: number;
+	mov: number;
+}
+
+export interface CharacterAppearance {
+	file: string;
+	mapId?: string | null;
+	chapterTitle?: LocalizedText;
+	index: number;
+	level: number;
+	classId: number;
+	aiByte: number;
+	items: Array<number | CharacterItemSlot>;
+}
+
+export interface CharacterDialogueRef {
+	fileId: string;
+	file: string;
+	title: LocalizedText;
+	recordId: number;
+	sceneIndex: number;
+	preview: string;
+}
+
+export interface CharacterGrowths {
+	hp: number;
+	str: number;
+	skl: number;
+	agi: number;
+	luk: number;
+	def: number;
+	wlv: number;
+	mag: number;
+	mov: number;
+}
+
+export interface ConditionalSkill {
+	skillId: number;
+	level: number;
+	requiredClassId: number;
+}
+
+export interface CharacterWalkthroughInfo {
+	baseClassHtml: string;
+	joinHtml: string;
+	promotionHtml: string;
+	notesHtml: string;
+}
+
+export interface Character {
+	id: number;
+	name: LocalizedText;
+	role?: 'playable' | 'boss' | 'npc';
+	isPlayable: boolean;
+	isFemale?: boolean;
+	rosterOrder: number | null;
+	portraitId: string | null;
+	portraitPath?: string | null;
+	talkPortraitPath?: string | null;
+	portraits?: CharacterPortraitVariant[];
+	titles: LocalizedText[];
+	defaultClassId: number | null;
+	baseLevel: number | null;
+	baseStats?: CharacterBaseStats | null;
+	maxHpCap?: number;
+	luckCap?: number;
+	movCap?: number;
+	innateSkillIds?: number[];
+	startingWeapons?: CharacterItemSlot[];
+	startingItems: Array<number | CharacterItemSlot>;
+	appearances: CharacterAppearance[];
+	dialogueRefs?: CharacterDialogueRef[];
+	growths: CharacterGrowths | null;
+	conditionalSkills: ConditionalSkill[];
+	walkthrough: CharacterWalkthroughInfo | null;
+}
+
+export interface ClassCaps {
+	mhp: number;
+	str: number;
+	skl: number;
+	agi: number;
+	def: number;
+	mag: number;
+	wlv: number;
+}
+
+export interface TrsClass {
+	id: number;
+	name: LocalizedText;
+	mov: number;
+	classType: number;
+	expBonus: number;
+	classBaseHp?: number;
+	maxHpCap?: number;
+	luckCap?: number;
+	movCap?: number;
+	classPortraitPath?: string | null;
+	caps: ClassCaps;
+	weaponFlags: boolean[];
+	skillIds: number[];
+	unitTypeFlags: boolean[];
+}
+
+export interface TrsItem {
+	id: number;
+	isStub: boolean;
+	name: LocalizedText;
+	description: LocalizedText;
+	type: number;
+	atk: number;
+	hit: number;
+	crit: number;
+	weight: number;
+	uses: number;
+	minRange: number;
+	maxRange: number;
+	grade: number;
+	wpic: number;
+	exclusiveCharId: number;
+	effectId: number;
+	pricePerUse: number;
+	shopPrice: number;
+	artworkPath?: string | null;
+}
+
+export interface SkillLearners {
+	characters: Array<{
+		charId: number;
+		level: number;
+		requiredClassId: number;
+	}>;
+	classes: number[];
+}
+
+export interface TrsSkill {
+	id: number;
+	key: string;
+	name: LocalizedText;
+	maskHex: string;
+	category: string;
+	formula: string;
+	description: LocalizedText;
+	learners: SkillLearners;
+}
+
+export interface TrsTerrain {
+	id: number;
+	name: LocalizedText;
+	avoid: number;
+	def: number;
+	unk: number;
+}
+
+export interface ShopEntry {
+	id?: number;
+	index?: number;
+	key?: string;
+	sub?: number;
+	kind?: string;
+	count?: number;
+	items: number[];
+	[key: string]: unknown;
+}
+
+export interface ShopsData {
+	entries: ShopEntry[];
+	chapterOrder: unknown[];
+	pairs: unknown[];
+}
+
+export interface TeamEntry {
+	id?: number;
+	index?: number;
+	teamId?: number;
+	gold?: number;
+	flags?: number;
+	udataFileName?: string;
+	[key: string]: unknown;
+}
+
+export interface TeamsData {
+	recordCount: number;
+	teams: TeamEntry[];
+}
+
+export interface SupportPair {
+	supporterId: number;
+	bonus: number;
+	type?: string;
+	relationType?: string;
+}
+
+export interface SupportRecord {
+	targetId: number;
+	supporters: SupportPair[];
+}
+
+export interface SupportEdge {
+	targetId: number;
+	supporterId: number;
+	bonus: number;
+	type?: string;
+	relationType?: string;
+}
+
+export interface SupportAura {
+	skillId: number | null;
+	key: string;
+	itemId?: number;
+	range: number;
+	hit: number;
+	avoid: number;
+	crit: number;
+	critEva: number;
+}
+
+export interface RelationshipsData {
+	sourceOffset: string;
+	recordCount: number;
+	edgeCount: number;
+	supportRange: number;
+	records: SupportRecord[];
+	edges: SupportEdge[];
+	auras: SupportAura[];
+}
+
+export interface RegionEntry {
+	id: string;
+	overlay: string;
+	x: number;
+	y: number;
+	chapters: string;
+	name: LocalizedText;
+	factionId: string;
+	summary: LocalizedText;
+}
+
+export interface FactionEntry {
+	id: string;
+	color: string;
+	leader: string;
+	name: LocalizedText;
+	summary: LocalizedText;
+}
+
+export interface RegionsData {
+	regions: RegionEntry[];
+	factions: FactionEntry[];
+}
+
+export interface ChapterUnitEntry {
+	charId: number;
+	portraitPath: string | null;
+	name: LocalizedText;
+	classId: number;
+	className: LocalizedText | null;
+	level: number;
+	skills: Array<{ id: number; name: LocalizedText }>;
+	items: Array<{ id: number; name: LocalizedText; uses?: number; drop?: boolean }>;
+	drops: Array<{ id: number; name: LocalizedText }>;
+	note: string;
+}
+
+export interface WalkthroughChapter {
+	id: string;
+	kind: 'map' | 'interlude';
+	route: string;
+	mapNum: number | null;
+	mapId: string | null;
+	title: LocalizedText | string;
+	objective: LocalizedText | string;
+	summary?: LocalizedText | string;
+	badges: string[];
+	portraits: string[];
+	recruits?: ChapterUnitEntry[];
+	bosses?: ChapterUnitEntry[];
+	proseHtml: string;
+}
+
+export interface EndingSlide {
+	image: string;
+	caption: string | LocalizedText;
+}
+
+export interface WalkthroughData {
+	overviewHtml: string;
+	chapters: WalkthroughChapter[];
+	endingSlides: EndingSlide[];
+	endingsHtml: string;
+	roster: unknown[];
+	worldHtml: string;
+	secretsHtml: string;
+	auditHtml: string;
+}
+
+export interface MapIndexEntry {
+	mapId: string;
+	tilesX: number;
+	tilesY: number;
+	pixelWidth: number;
+	pixelHeight: number;
+	spotCount: number;
+	turnEventCount: number;
+	udataFiles: string[];
+}
+
+export interface MapRosterSpawn {
+	udataFile: string;
+	index: number;
+	charId: number;
+	classId: number;
+	level: number;
+	aiByte: number;
+	items: number[];
+}
+
+export interface MapDetail {
+	mapId: string;
+	image: string;
+	pixelWidth: number;
+	pixelHeight: number;
+	tilesX: number;
+	tilesY: number;
+	placementGroups: Array<Record<string, unknown>>;
+	interactiveSpots: Array<Record<string, unknown>>;
+	objects: Array<Record<string, unknown>>;
+	turnEvents: Array<Record<string, unknown>>;
+	spotEvents: Array<Record<string, unknown>>;
+	terrainGrid: number[];
+	scriptRegion: number[];
+	udataFiles: string[];
+	rosters: MapRosterSpawn[];
+}
+
+export interface DialogueIndexEntry {
+	id: string;
+	file: string;
+	category: 'MB1' | 'MG1';
+	title?: LocalizedText;
+	entryCount: number;
+	hasEn: boolean;
+	hasVi: boolean;
+	preview: string;
+}
+
+export interface DialogueTurn {
+	speakerPortraitId: string | null;
+	speakerPortraitPath: string | null;
+	speakerCharId: number | null;
+	speakerName: LocalizedText | null;
+	text: LocalizedText;
+}
+
+export interface DialogueEntry {
+	index: number;
+	recordId: number;
+	speakers: number[];
+	isMetadata: boolean;
+	text: LocalizedText;
+	turns?: DialogueTurn[];
+}
+
+export interface DialogueFile {
+	file: string;
+	category: 'MB1' | 'MG1';
+	title?: LocalizedText;
+	entries: DialogueEntry[];
+}
+
+export interface BattleAnimationManifestItem {
+	id: string;
+	frameCount: number;
+	frameWidth: number;
+	frameHeight: number;
+	cols: number;
+	rows: number;
+	scriptNames: string[];
+	preview: string;
+	sheet: string;
+	data: string;
+}
+
+export interface UnitSpriteManifestItem {
+	id: string;
+	animations: string[];
+}
+
+export interface AnimationsManifest {
+	battle: BattleAnimationManifestItem[];
+	units: UnitSpriteManifestItem[];
+	portraits: string[];
+	battleBackgrounds: string[];
+}
+
+export interface UnusedItem {
+	id?: string;
+	category?: string;
+	title?: string;
+	name?: string;
+	discPath?: string;
+	description?: string;
+	sizeBytes?: number;
+	width?: number;
+	height?: number;
+	status?: string;
+	hypothesis?: string;
+	tags?: string[];
+	pixelHash?: string;
+	duplicateGroup?: string | null;
+	notes?: string;
+	meta?: Record<string, unknown>;
+	anomaly?: string;
+	anomalies?: string[];
+	imageRelPath?: string;
+	[key: string]: unknown;
+}
+
+export interface UnusedReportData {
+	volumeId?: string;
+	bootExecutable?: string;
+	exeSha256?: string;
+	totalDiscFiles?: number;
+	categoryCounts?: Record<string, number>;
+	anomalousCounts?: Record<string, number>;
+	items: UnusedItem[];
+	idGaps?: unknown[];
+	directoryFileCounts?: Record<string, number>;
+	categories?: unknown[];
+	summary?: Record<string, unknown>;
+	[key: string]: unknown;
+}

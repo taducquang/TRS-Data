@@ -1,0 +1,243 @@
+{
+  "regions": [
+    {
+      "id": "wellt",
+      "overlay": "world/regions/GM00.webp",
+      "x": 22,
+      "y": 58,
+      "chapters": "Maps 1–8",
+      "name": {
+        "en": "Kingdom of Wellt",
+        "ja": "ウェルト王国",
+        "vi": "Vương quốc Welt"
+      },
+      "factionId": "wellt",
+      "summary": {
+        "en": "Southwestern island kingdom where Runan and his Razelian exiles seek refuge after the fall of Granada. Ruled by Queen Liza while King Lofal went missing in the Balt campaign.",
+        "ja": "グラナダ陥落後、リュナン一行が逃れた南西の島国。ロファール王はバルト戦役で行方不明となり、リーザ王妃が治める。",
+        "vi": "Vương quốc hải đảo phía Tây Nam nơi Runan cùng tàn quân Razelia nương náu sau khi Granada thất thủ. Do Vương hậu Liza trị vì khi Vua Lofal mất tích ở chiến dịch Balt."
+      }
+    },
+    {
+      "id": "granada",
+      "overlay": "world/regions/GM01.webp",
+      "x": 14,
+      "y": 76,
+      "chapters": "Prologue, Map 8–9",
+      "name": {
+        "en": "Port Granada & Torus",
+        "ja": "港町グラナダ・トーラス",
+        "vi": "Cảng Granada & Torus"
+      },
+      "factionId": "runan",
+      "summary": {
+        "en": "Southern maritime stronghold where Runan held off the Zoa Empire for a year before retreating by sea to Wellt and later launching the mainland liberation.",
+        "ja": "リュナンがゾーア帝国を1年間防ぎ切った南方の港湾拠点。のちにウェルトへ渡り、大陸解放の足掛かりとなる。",
+        "vi": "Pháo đài cảng phương Nam nơi Runan cầm chân Đế quốc Zoa suốt một năm trước khi rút sang Welt và mở đường trở lại đại lục."
+      }
+    },
+    {
+      "id": "salia",
+      "overlay": "world/regions/GM10.webp",
+      "x": 45,
+      "y": 62,
+      "chapters": "Maps 10–14, 24–25",
+      "name": {
+        "en": "Principality of Salia",
+        "ja": "サリア公国",
+        "vi": "Công quốc Salia"
+      },
+      "factionId": "salia",
+      "summary": {
+        "en": "Western frontier realm bordering Wellt and the Mermel/Taurus regions. Torn between imperial collaborators and resistance knights loyal to the old alliance.",
+        "ja": "ウェルトと大陸西岸を結ぶサリア公国。帝国派と解放派の対立が激化し、最初の分岐後すぐの主戦場となる。",
+        "vi": "Công quốc biên viễn phía Tây nối liền Welt với đại lục, chia rẽ giữa phe thân Đế quốc và lực lượng kháng chiến."
+      }
+    },
+    {
+      "id": "isla",
+      "overlay": "world/regions/GM11.webp",
+      "x": 36,
+      "y": 78,
+      "chapters": "Maps 11–16, Morse Tower",
+      "name": {
+        "en": "Isla & Brahd Frontier",
+        "ja": "イスラ島・ブラード",
+        "vi": "Đảo Isla & Vùng Brahd"
+      },
+      "factionId": "holmes",
+      "summary": {
+        "en": "Pirate-contested archipelago, desert oasis of Brahd, and site of the ancient Morse Tower & Revival Shrine navigated by Holmes's fleet.",
+        "ja": "ホームズ隊が航行する海域と砂漠のオアシス・ブラード、そして魔物の巣窟モースの塔と蘇生の神殿を擁する地域。",
+        "vi": "Quần đảo hải tặc, ốc đảo sa mạc Brahd cùng Tháp Morse cổ đại và Thần điện Hồi sinh thuộc tuyến đường biển của Holmes."
+      }
+    },
+    {
+      "id": "marl",
+      "overlay": "world/regions/GM12.webp",
+      "x": 52,
+      "y": 46,
+      "chapters": "Maps 17–23",
+      "name": {
+        "en": "Marl & Selba Plains",
+        "ja": "マール・セルバ平原",
+        "vi": "Vùng Marl & Thảo nguyên Selba"
+      },
+      "factionId": "marl",
+      "summary": {
+        "en": "Central plains and Black Forest corridor leading toward Reeve. Home to fiercely independent mercenaries, dragon knights, and the Temple of Mars.",
+        "ja": "リーヴェへと続く中央のセルバ平原と黒の森地帯。竜騎士団や傭兵団、そしてマルスの神殿が位置する。",
+        "vi": "Vùng đồng bằng trung tâm Selba và Hắc Lâm dẫn về Reeve, nơi trú ngụ của kỵ sĩ rồng, lính đánh thuê và Thần điện Mars."
+      }
+    },
+    {
+      "id": "reeve",
+      "overlay": "world/regions/GM20.webp",
+      "x": 62,
+      "y": 32,
+      "chapters": "Maps 20–26",
+      "name": {
+        "en": "Kingdom of Reeve",
+        "ja": "リーヴェ王国",
+        "vi": "Vương quốc Reeve"
+      },
+      "factionId": "reeve",
+      "summary": {
+        "en": "Homeland of Prince Runan's father Gramud and the royal house of Reeve, occupied by Zoa forces and liberated across the mid-to-late campaign.",
+        "ja": "リュナンの故国でありグラムド王家の都。ゾーア帝国の占領を経て、物語後半の奪還戦の舞台となる。",
+        "vi": "Cố quốc của Vương tử Runan và hoàng tộc Reeve, bị quân Zoa chiếm đóng trước khi được giải phóng ở nửa sau chiến dịch."
+      }
+    },
+    {
+      "id": "canaan",
+      "overlay": "world/regions/GM21.webp",
+      "x": 76,
+      "y": 42,
+      "chapters": "Maps 26–33",
+      "name": {
+        "en": "Kingdom of Canaan",
+        "ja": "カナン王国",
+        "vi": "Vương quốc Canaan"
+      },
+      "factionId": "canaan",
+      "summary": {
+        "en": "Mighty eastern martial kingdom led by King Bahanuk and his famed Black Knights, allied with the Zoa Empire through tragic oaths and family ties.",
+        "ja": "バハヌーク王と黒騎士団を擁する東方の軍事大国カナン。帝国との盟約と王族の宿命が交錯する。",
+        "vi": "Cường quốc võ đạo phương Đông dưới trướng Vua Bahanuk và đội Hắc Kỵ Sĩ, bị ràng buộc vào liên minh với Đế quốc Zoa."
+      }
+    },
+    {
+      "id": "leda",
+      "overlay": "world/regions/GM22.webp",
+      "x": 58,
+      "y": 68,
+      "chapters": "Maps 27–34",
+      "name": {
+        "en": "Kingdom of Leda",
+        "ja": "レダ王国",
+        "vi": "Vương quốc Leda"
+      },
+      "factionId": "leda",
+      "summary": {
+        "en": "Mystical southern realm of the Water Dragon and the four Maidens of Yutona, besieged by dark sorcery from the Gerxel cult.",
+        "ja": "水の竜とユトナの巫女ゆかりの神秘の国レダ。邪神ガーゼル教団の暗躍により危機に晒される。",
+        "vi": "Vương quốc huyền bí phương Nam gắn liền với Thủy Long và các Thánh nữ Yutona, bị giáo phái Gerxel đe dọa."
+      }
+    },
+    {
+      "id": "zoa",
+      "overlay": "world/regions/GM30.webp",
+      "x": 85,
+      "y": 24,
+      "chapters": "Maps 34–40",
+      "name": {
+        "en": "Zoa Empire & Temple of Gerxel",
+        "ja": "ゾーア帝国・ガーゼル神殿",
+        "vi": "Đế quốc Zoa & Thần điện Gerxel"
+      },
+      "factionId": "zoa",
+      "summary": {
+        "en": "Northeastern imperial heartland and volcanic citadel where Emperor Guenchaos and the dark god Gerxel's seal culminate in the final merged campaign.",
+        "ja": "グエンカオス率いるゾーア帝国の本拠地と邪神ガーゼルの神殿。合流したリュナン・ホームズ両軍の最終決戦地。",
+        "vi": "Trung tâm Đế quốc Zoa và thánh địa của Tà thần Gerxel ở vùng Đông Bắc — nơi diễn ra trận quyết chiến cuối cùng của cả hai đạo quân."
+      }
+    }
+  ],
+  "factions": [
+    {
+      "id": "runan",
+      "color": "#c0392b",
+      "leader": "Runan",
+      "name": {
+        "en": "Runan's Liberation Army",
+        "ja": "リュナン解放軍",
+        "vi": "Quân Giải phóng Runan"
+      },
+      "summary": {
+        "en": "Led by Prince Runan of Razelia/Reeve and strategist Eugen. Forms the primary liberation vanguard across Wellt, Salia, Reeve, and Canaan.",
+        "ja": "リュナンと軍師オイゲンが率いる解放軍本隊。ウェルトから大陸各地を転戦し、帝国支配からの解放を目指す。",
+        "vi": "Do Vương tử Runan và quân sư Eugen dẫn dắt, là lực lượng chủ lực tiến quân giải phóng từ Welt qua Salia, Reeve đến Canaan."
+      }
+    },
+    {
+      "id": "holmes",
+      "color": "#2b6cb0",
+      "leader": "Holmes",
+      "name": {
+        "en": "Holmes's Sea Brigade",
+        "ja": "ホームズ隊",
+        "vi": "Hải đoàn Holmes"
+      },
+      "summary": {
+        "en": "Led by Prince Holmes of Granada with Katri, Shigen, and veteran mercenaries. Handles naval operations, Brahd, Isla, Leda, and Morse Tower.",
+        "ja": "グラナダ公ホームズとシゲン、カトリらが率いる海賊・傭兵混成軍。海域、ブラード、レダ、モースの塔を攻略する。",
+        "vi": "Do Công tử Holmes cùng Katri, Shigen và các lính đánh thuê chỉ huy, phụ trách mặt trận biển, Brahd, Leda và Tháp Morse."
+      }
+    },
+    {
+      "id": "wellt",
+      "color": "#2f855a",
+      "leader": "Sasha / Liza",
+      "name": {
+        "en": "Royal House of Wellt",
+        "ja": "ウェルト王家",
+        "vi": "Hoàng gia Welt"
+      },
+      "summary": {
+        "en": "Allied island monarchy granting Runan shelter and Princess Sasha's knights (Kate, Raffin, Lee, Estelle) to repel bandit and imperial threats.",
+        "ja": "サーシャ王女やリーザ王妃を擁する同盟国。ラフィンやケイトら騎士団を派遣しリュナン軍を支援する。",
+        "vi": "Vương triều đồng minh che chở Runan và phái Công chúa Sasha cùng các kỵ sĩ (Kate, Raffin, Lee, Estelle) tham chiến."
+      }
+    },
+    {
+      "id": "canaan",
+      "color": "#744210",
+      "leader": "Bahanuk / Julius / Barbarossa",
+      "name": {
+        "en": "Kingdom of Canaan & Black Knights",
+        "ja": "カナン王国・黒騎士団",
+        "vi": "Vương quốc Canaan & Hắc Kỵ Sĩ"
+      },
+      "summary": {
+        "en": "Proud warrior nation divided by loyalty to King Bahanuk, Prince Julius, General Barbarossa, and noble knights like Neyfa, Sennet, and Mintz.",
+        "ja": "バハヌーク王、ユリウス、バルバロッサ将軍を擁する武門の国。セネトやミンツなど高潔な騎士たちを輩出した。",
+        "vi": "Vương quốc chiến binh kiêu hãnh, nơi các tướng lĩnh như Julius, Barbarossa và những kỵ sĩ như Mintz, Sennet bị giằng xé giữa trung thành và chính nghĩa."
+      }
+    },
+    {
+      "id": "zoa",
+      "color": "#6b21a8",
+      "leader": "Guenchaos / Gerxel",
+      "name": {
+        "en": "Zoa Empire & Cult of Gerxel",
+        "ja": "ゾーア帝国・ガーゼル教団",
+        "vi": "Đế quốc Zoa & Giáo phái Gerxel"
+      },
+      "summary": {
+        "en": "Primary antagonistic empire and dark priesthood orchestrating the continental war to awaken the dark god Gerxel using the four Maidens.",
+        "ja": "四人の巫女を奪い邪神ガーゼル復活を企むゾーア帝国と暗黒教団。グエンカオスやカルラが暗躍する。",
+        "vi": "Thế lực phản diện chính âm mưu lợi dụng bốn Thánh nữ để hồi sinh Tà thần Gerxel thông qua cuộc chiến chinh phạt toàn lục địa."
+      }
+    }
+  ]
+}

@@ -1,0 +1,824 @@
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import { base } from '$app/paths';
+	import {
+		BookOpen,
+		ChevronDown,
+		ChevronRight,
+		ChevronsDownUp,
+		ChevronsUpDown,
+		ExternalLink,
+		Image as ImageIcon,
+		Map as MapIcon,
+		MessageSquareText,
+		Search,
+		Shield,
+		Swords,
+		Users,
+		X
+	} from 'lucide-svelte';
+	import CharacterHoverCard from '$lib/components/CharacterHoverCard.svelte';
+	import CharacterStatusSheet from '$lib/components/CharacterStatusSheet.svelte';
+	import DialogueModal from '$lib/components/DialogueModal.svelte';
+	import { loc, t } from '$lib/stores/i18n.svelte';
+	import { assetUrl, fetchData } from '$lib/utils/assets';
+	import type {
+		Character,
+		DialogueIndexEntry,
+		LocalizedText,
+		RelationshipsData,
+		TrsClass,
+		TrsItem,
+		TrsSkill,
+		WalkthroughChapter,
+		WalkthroughData
+	} from '$lib/types';
+
+	type ActId = 'all' | 'act1' | 'act2' | 'act3' | 'act4' | 'endings';
+	type RouteFilter = 'all' | 'Pre-split' | 'Runan' | 'Holmes' | 'Merged' | 'Story';
+
+	let wtData = $state<WalkthroughData | null>(null);
+	let characters = $state<Character[]>([]);
+	let classes = $state<TrsClass[]>([]);
+	let items = $state<TrsItem[]>([]);
+	let skills = $state<TrsSkill[]>([]);
+	let relationships = $state<RelationshipsData | null>(null);
+	let dialogueMap = $state<Map<string, DialogueIndexEntry>>(new Map());
+	let loading = $state(true);
+	let errorMsg = $state('');
+
+	let routeFilter = $state<RouteFilter>('all');
+	let actFilter = $state<ActId>('all');
+	let searchQuery = $state('');
+	let activeChapterId = $state<string>('prologue-bm00-opening-narrative');
+	let openChapters = $state<Set<string>>(
+		new Set(['prologue-bm00-opening-narrative', 'map-1-bm01-arrival-at-wellt'])
+	);
+	let inspectedChar = $state<Character | null>(null);
+	let activeDialogue = $state<DialogueIndexEntry | null>(null);
+	let lightboxSrc = $state<string | null>(null);
+	let lightboxCaption = $state('');
+
+	onMount(async () => {
+		try {
+			const [wt, chars, clss, itms, skls, rels, dlgs] = await Promise.all([
+				fetchData<WalkthroughData>('walkthrough.json'),
+				fetchData<Character[]>('characters.json'),
+				fetchData<TrsClass[]>('classes.json'),
+				fetchData<TrsItem[]>('items.json'),
+				fetchData<TrsSkill[]>('skills.json'),
+				fetchData<RelationshipsData>('relationships.json'),
+				fetchData<DialogueIndexEntry[]>('dialogues/index.json')
+			]);
+			wtData = wt;
+			characters = chars;
+			classes = clss;
+			items = itms;
+			skills = skls;
+			relationships = rels;
+			dialogueMap = new Map(dlgs.map((d) => [d.id, d]));
+
+			if (typeof window !== 'undefined') {
+				const qChapter = new URLSearchParams(window.location.search).get('chapter');
+				const targetId = qChapter || (window.location.hash ? window.location.hash.slice(1) : '');
+				if (targetId) {
+					activeChapterId = targetId;
+					openChapters = new Set([...openChapters, targetId]);
+					setTimeout(() => {
+						document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+					}, 80);
+				}
+			}
+		} catch (err) {
+			errorMsg = err instanceof Error ? err.message : t('app.error');
+		} finally {
+			loading = false;
+		}
+	});
+
+	let charById = $derived(new Map(characters.map((c) => [c.id, c])));
+	let classById = $derived(new Map(classes.map((c) => [c.id, c])));
+	let itemById = $derived(new Map(items.map((i) => [i.id, i])));
+	let skillById = $derived(new Map(skills.map((s) => [s.id, s])));
+
+	let charByPortrait = $derived.by(() => {
+		const map = new Map<string, Character>();
+		for (const c of characters) {
+			if (c.portraitId && !map.has(c.portraitId)) {
+				map.set(c.portraitId, c);
+			}
+		}
+		return map;
+	});
+
+	function resolveChapterAct(ch: WalkthroughChapter): Exclude<ActId, 'all' | 'endings'> {
+		const id = ch.id;
+		if (
+			id.startsWith('prologue-') ||
+			id.startsWith('interlude-wellt-') ||
+			id.startsWith('interlude-port-torus-')
+		) {
+			return 'act1';
+		}
+		if (id.startsWith('second-route-split')) return 'act3';
+		if (id.startsWith('third-final-route-split')) return 'act4';
+		const m = id.match(/^map-(\d+)/);
+		if (m) {
+			const n = Number(m[1]);
+			if (n <= 10) return 'act1';
+			if (n <= 20) return 'act2';
+			if (n <= 30) return 'act3';
+			return 'act4';
+		}
+		return 'act1';
+	}
+
+	function chapterSortOrder(ch: WalkthroughChapter, originalIdx: number): number {
+		if (ch.id === 'second-route-split-after-map-23-clear') return 27.5;
+		if (ch.id === 'third-final-route-split-after-map-30-before-map-31-at-lazeria') return 35.5;
+		return originalIdx;
+	}
+
+	let orderedChapters = $derived.by(() => {
+		if (!wtData) return [];
+		return wtData.chapters
+			.map((ch, idx) => ({ ch, order: chapterSortOrder(ch, idx) }))
+			.sort((a, b) => a.order - b.order)
+			.map((x) => x.ch);
+	});
+
+	let filteredChapters = $derived.by(() => {
+		if (actFilter === 'endings') return [];
+		const q = searchQuery.trim().toLowerCase();
+		return orderedChapters.filter((ch) => {
+			if (routeFilter !== 'all' && ch.route !== routeFilter) return false;
+			if (actFilter !== 'all' && resolveChapterAct(ch) !== actFilter) return false;
+			if (q) {
+				const hay = [
+					ch.id,
+					ch.mapId ?? '',
+					ch.route,
+					typeof ch.title === 'string' ? ch.title : `${ch.title.en} ${ch.title.ja} ${ch.title.vi}`,
+					typeof ch.objective === 'string'
+						? ch.objective
+						: `${ch.objective.en} ${ch.objective.ja} ${ch.objective.vi}`,
+					ch.badges.join(' ')
+				]
+					.join(' ')
+					.toLowerCase();
+				if (!hay.includes(q)) return false;
+			}
+			return true;
+		});
+	});
+
+	function resolveDialogueEntry(mapId: string | null): DialogueIndexEntry | null {
+		if (!mapId) return null;
+		const exact = `MB1_${mapId.replace(/^BM/i, 'MB')}`;
+		if (dialogueMap.has(exact)) return dialogueMap.get(exact) ?? null;
+		const m = mapId.match(/^BM0*(\d+)$/i);
+		if (m) {
+			const stripped = `MB1_MB${m[1]}`;
+			if (dialogueMap.has(stripped)) return dialogueMap.get(stripped) ?? null;
+		}
+		return null;
+	}
+
+	function rewriteAssetUrlsInHtml(htmlStr: string): string {
+		return htmlStr.replace(/src="assets\/([^"]+)"/g, (_, p1) => `src="${assetUrl(`assets/${p1}`)}"`);
+	}
+
+	let endingsCardsHtml = $derived.by(() => {
+		if (!wtData?.endingsHtml) return '';
+		const firstDetails = wtData.endingsHtml.indexOf('<details');
+		const raw = firstDetails >= 0 ? wtData.endingsHtml.slice(firstDetails) : '';
+		return rewriteAssetUrlsInHtml(raw);
+	});
+
+	function toggleChapter(id: string) {
+		activeChapterId = id;
+		const next = new Set(openChapters);
+		if (next.has(id)) {
+			next.delete(id);
+		} else {
+			next.add(id);
+		}
+		openChapters = next;
+	}
+
+	function expandAll() {
+		openChapters = new Set(filteredChapters.map((c) => c.id));
+	}
+
+	function collapseAll() {
+		openChapters = new Set();
+	}
+
+	function jumpToChapter(id: string) {
+		activeChapterId = id;
+		const next = new Set(openChapters);
+		next.add(id);
+		openChapters = next;
+		setTimeout(() => {
+			document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+		}, 20);
+	}
+
+	function routeBadgeStyle(route: string): string {
+		switch (route) {
+			case 'Pre-split':
+				return 'border-amber-700/35 bg-amber-100 text-amber-900';
+			case 'Runan':
+				return 'border-rose-700/35 bg-rose-100 text-rose-900';
+			case 'Holmes':
+				return 'border-sky-700/35 bg-sky-100 text-sky-900';
+			case 'Merged':
+				return 'border-emerald-700/35 bg-emerald-100 text-emerald-900';
+			default:
+				return 'border-purple-700/35 bg-purple-100 text-purple-900';
+		}
+	}
+
+	const actLabels: Record<ActId, LocalizedText> = {
+		all: { en: 'All Acts', ja: '全章', vi: 'Tất cả' },
+		act1: { en: 'Act I (Prologue–10)', ja: '第1部 (序章〜10章)', vi: 'Hồi I (Mở đầu–10)' },
+		act2: { en: 'Act II (11–20)', ja: '第2部 (11〜20章)', vi: 'Hồi II (11–20)' },
+		act3: { en: 'Act III (21–30)', ja: '第3部 (21〜30章)', vi: 'Hồi III (21–30)' },
+		act4: { en: 'Act IV (31–40)', ja: '第4部 (31〜40章)', vi: 'Hồi IV (31–40)' },
+		endings: { en: 'Ending Slides', ja: 'エンディング', vi: 'Kết thúc' }
+	};
+
+	const routeLabels: Record<RouteFilter, LocalizedText> = {
+		all: { en: 'All Routes', ja: '全ルート', vi: 'Mọi tuyến' },
+		'Pre-split': { en: 'Pre-split', ja: '合流前', vi: 'Trước chia quân' },
+		Runan: { en: 'Runan', ja: 'リュナン隊', vi: 'Runan' },
+		Holmes: { en: 'Holmes', ja: 'ホームズ隊', vi: 'Holmes' },
+		Merged: { en: 'Merged', ja: '最終合流', vi: 'Hội quân' },
+		Story: { en: 'Splits / Choices', ja: '分岐・選択', vi: 'Chia quân / Lựa chọn' }
+	};
+</script>
+
+<svelte:head>
+	<title>{t('nav.walkthrough')} — {t('app.title')}</title>
+</svelte:head>
+
+<svelte:window
+	onkeydown={(e) => {
+		if (e.key === 'Escape') {
+			if (activeDialogue) activeDialogue = null;
+			else if (inspectedChar) inspectedChar = null;
+			else if (lightboxSrc) lightboxSrc = null;
+		}
+	}}
+/>
+
+<div class="space-y-6">
+	<!-- Page Heading -->
+	<div
+		class="flex flex-col gap-4 border-b border-trs-border pb-5 lg:flex-row lg:items-end lg:justify-between"
+	>
+		<div class="space-y-1.5">
+			<nav class="text-xs font-medium text-trs-muted">
+				<ol class="flex items-center gap-1.5">
+					<li><a href="{base}/" class="hover:text-trs-heading">{t('nav.home')}</a></li>
+					<li><ChevronRight class="size-3.5" aria-hidden="true" /></li>
+					<li class="text-trs-heading">{t('nav.walkthrough')}</li>
+				</ol>
+			</nav>
+			<h1 class="font-display text-2xl font-bold text-trs-heading sm:text-3xl">
+				{loc({
+					en: '40-Chapter Campaign Walkthrough',
+					ja: '全40章 完全攻略ガイド',
+					vi: 'Hướng dẫn Chiến dịch 40 Chương'
+				})}
+			</h1>
+			<p class="max-w-3xl text-sm text-trs-muted">
+				{loc({
+					en: 'ROM-verified chapter objectives, featured recruits & bosses with interactive status sheets, popup script viewer, shops, and buried treasures.',
+					ja: 'SLPS_031.77 / B.BIN検証済みの勝利条件・味方・ボス（ホバー＆ステータスシート対応）・台詞モーダル・ショップ・埋蔵品データ。',
+					vi: 'Mục tiêu chương, đồng minh & boss kèm thẻ xem nhanh chỉ số, đọc thoại trực tiếp, cửa hàng và kho báu.'
+				})}
+			</p>
+		</div>
+
+		<div class="flex flex-wrap items-center gap-2">
+			<button
+				type="button"
+				onclick={expandAll}
+				class="inline-flex items-center gap-1.5 rounded-lg border border-trs-border bg-trs-surface px-3 py-2 text-xs font-semibold text-trs-ink transition hover:border-trs-gold"
+			>
+				<ChevronsUpDown class="size-4 text-trs-gold-strong" aria-hidden="true" />
+				<span>{loc({ en: 'Expand All', ja: 'すべて展開', vi: 'Mở tất cả' })}</span>
+			</button>
+			<button
+				type="button"
+				onclick={collapseAll}
+				class="inline-flex items-center gap-1.5 rounded-lg border border-trs-border bg-trs-surface px-3 py-2 text-xs font-semibold text-trs-ink transition hover:border-trs-gold"
+			>
+				<ChevronsDownUp class="size-4 text-trs-gold-strong" aria-hidden="true" />
+				<span>{loc({ en: 'Collapse All', ja: 'すべて折りたたむ', vi: 'Thu gọn' })}</span>
+			</button>
+		</div>
+	</div>
+
+	<!-- Filter Toolbar -->
+	<div class="trs-card space-y-3 p-4">
+		<div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+			<div class="relative flex-1">
+				<Search
+					class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-trs-muted"
+					aria-hidden="true"
+				/>
+				<input
+					type="text"
+					bind:value={searchQuery}
+					placeholder={loc({
+						en: 'Filter chapters by title, BMxx map ID, boss, recruit, or objective…',
+						ja: '章タイトル、BMxx、ボス名、加入キャラで絞り込み…',
+						vi: 'Lọc chương theo tên, mã bản đồ BMxx, boss hoặc nhân vật thu phục…'
+					})}
+					class="w-full rounded-lg border border-trs-border bg-trs-bg/60 py-2 pr-9 pl-9 text-sm text-trs-ink placeholder:text-trs-muted focus:border-trs-gold focus:ring-2 focus:ring-trs-gold/30"
+				/>
+				{#if searchQuery}
+					<button
+						type="button"
+						onclick={() => (searchQuery = '')}
+						class="absolute top-1/2 right-2.5 -translate-y-1/2 text-trs-muted hover:text-trs-ink"
+						aria-label={t('app.clear')}
+					>
+						<X class="size-4" />
+					</button>
+				{/if}
+			</div>
+
+			<!-- Route Filters -->
+			<div class="flex flex-wrap items-center gap-1.5">
+				{#each ['all', 'Pre-split', 'Runan', 'Holmes', 'Merged', 'Story'] as RouteFilter[] as rt}
+					<button
+						type="button"
+						onclick={() => {
+							routeFilter = rt;
+							if (actFilter === 'endings') actFilter = 'all';
+						}}
+						class="rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition {routeFilter === rt
+							? 'border-[#8f7a3e] bg-[#c89a3c] text-[#2b1e10]'
+							: 'border-trs-border bg-trs-surface text-trs-muted hover:border-trs-gold/60 hover:text-trs-ink'}"
+					>
+						{loc(routeLabels[rt])}
+					</button>
+				{/each}
+			</div>
+		</div>
+
+		<!-- Act Tabs -->
+		<div class="flex flex-wrap items-center gap-1.5 border-t border-trs-border/70 pt-3">
+			{#each ['all', 'act1', 'act2', 'act3', 'act4', 'endings'] as ActId[] as aid}
+				<button
+					type="button"
+					onclick={() => (actFilter = aid)}
+					class="rounded-md border px-3 py-1.5 text-xs font-semibold transition {actFilter === aid
+						? 'border-[#8f7a3e] bg-[#c89a3c] text-[#2b1e10] shadow-xs'
+						: 'border-transparent bg-trs-surface-alt text-trs-muted hover:text-trs-ink'}"
+				>
+					{loc(actLabels[aid])}
+				</button>
+			{/each}
+			<span class="ml-auto text-xs font-medium text-trs-muted">
+				{filteredChapters.length} {t('app.results')}
+			</span>
+		</div>
+	</div>
+
+	{#if loading}
+		<div class="trs-card p-10 text-center text-sm text-trs-muted">{t('app.loading')}</div>
+	{:else if errorMsg}
+		<div class="rounded-xl border border-rose-700/40 bg-rose-50 p-6 text-sm text-rose-900">
+			{errorMsg}
+		</div>
+	{:else if wtData}
+		<div class="flex flex-col gap-6 lg:flex-row lg:items-start">
+			<!-- Sticky Chapter Sidebar (Single activeChapterId highlight!) -->
+			<aside
+				class="trs-scroll-frame w-full shrink-0 p-3 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:w-72 lg:overflow-y-auto"
+				aria-label="Chapter Index"
+			>
+				<div class="mb-2 flex items-center justify-between border-b border-trs-border px-1 pb-2">
+					<span class="text-xs font-bold tracking-wider text-trs-heading uppercase">
+						{loc({ en: 'Chapter Index', ja: '章インデックス', vi: 'Mục lục chương' })}
+					</span>
+					<BookOpen class="size-3.5 text-trs-gold-strong" aria-hidden="true" />
+				</div>
+				<nav class="space-y-0.5">
+					{#each filteredChapters as ch (ch.id)}
+						{@const isSelected = activeChapterId === ch.id}
+						<button
+							type="button"
+							onclick={() => jumpToChapter(ch.id)}
+							aria-current={isSelected ? 'location' : undefined}
+							class="flex w-full items-center justify-between gap-2 rounded-md border px-2 py-1.5 text-left text-xs transition {isSelected
+								? 'border-[#8f7a3e] bg-[#c89a3c] font-bold text-[#2b1e10] shadow-xs'
+								: 'border-transparent text-trs-ink hover:bg-trs-surface-alt'}"
+						>
+							<span class="truncate">{loc(ch.title)}</span>
+							{#if ch.mapId}
+								<span
+									class="shrink-0 font-mono text-[10px] {isSelected
+										? 'font-bold text-[#2b1e10]'
+										: 'text-trs-muted'}"
+								>
+									{ch.mapId}
+								</span>
+							{/if}
+						</button>
+					{/each}
+					<button
+						type="button"
+						onclick={() => {
+							actFilter = 'all';
+							activeChapterId = 'act-endings';
+							setTimeout(() => {
+								document.getElementById('act-endings')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+							}, 20);
+						}}
+						class="mt-2 flex w-full items-center justify-between rounded-md border-t border-trs-border/70 px-2 pt-2.5 pb-1 text-xs font-semibold {activeChapterId ===
+						'act-endings'
+							? 'text-[#6e440c] underline'
+							: 'text-trs-heading hover:underline'}"
+					>
+						<span>{loc(actLabels.endings)}</span>
+						<span class="font-mono text-[10px] text-trs-muted">6</span>
+					</button>
+				</nav>
+			</aside>
+
+			<!-- Main Chapter Cards + Ending Slides -->
+			<div class="min-w-0 flex-1 space-y-4">
+				{#each filteredChapters as ch (ch.id)}
+					{@const isOpen = openChapters.has(ch.id)}
+					{@const isActive = activeChapterId === ch.id}
+					{@const dlgEntry = resolveDialogueEntry(ch.mapId)}
+					{@const recruits = ch.recruits ?? []}
+					{@const bosses = ch.bosses ?? []}
+					<article
+						id={ch.id}
+						class="trs-card scroll-mt-20 overflow-hidden transition {isActive
+							? 'ring-2 ring-[#c89a3c]'
+							: isOpen
+								? 'ring-1 ring-[#b8a567]'
+								: ''}"
+					>
+						<button
+							type="button"
+							onclick={() => toggleChapter(ch.id)}
+							aria-expanded={isOpen}
+							class="flex w-full items-start justify-between gap-4 p-4 text-left transition hover:bg-trs-surface-alt/60 sm:p-5"
+						>
+							<div class="min-w-0 space-y-1.5">
+								<div class="flex flex-wrap items-center gap-2">
+									<span class="rounded-full border px-2.5 py-0.5 text-[11px] font-semibold {routeBadgeStyle(ch.route)}">
+										{ch.route}
+									</span>
+									{#if ch.mapId}
+										<span class="rounded-md border border-trs-border bg-trs-surface-alt px-2 py-0.5 font-mono text-[11px] font-bold text-trs-heading">
+											{ch.mapId}
+										</span>
+									{/if}
+									{#if ch.kind === 'interlude'}
+										<span class="rounded-md border border-purple-700/30 bg-purple-100 px-2 py-0.5 text-[11px] font-semibold text-purple-900">
+											{loc({ en: 'Interlude / Split', ja: '幕間・部隊編成', vi: 'Chuyển đoạn' })}
+										</span>
+									{/if}
+								</div>
+								<h2 class="font-display text-lg font-bold text-trs-heading sm:text-xl">
+									{loc(ch.title)}
+								</h2>
+								{#if ch.objective}
+									<p class="text-xs font-medium text-trs-ink sm:text-sm">
+										<span class="text-trs-muted">
+											{loc({ en: 'Objective:', ja: '勝利条件:', vi: 'Mục tiêu:' })}
+										</span>
+										{loc(ch.objective)}
+									</p>
+								{/if}
+								{#if ch.summary}
+									<p class="text-xs leading-relaxed text-trs-muted">{loc(ch.summary)}</p>
+								{/if}
+							</div>
+
+							<span class="mt-1 shrink-0 rounded-lg border border-trs-border bg-trs-surface-alt p-1.5 text-trs-muted">
+								{#if isOpen}
+									<ChevronDown class="size-4" aria-hidden="true" />
+								{:else}
+									<ChevronRight class="size-4" aria-hidden="true" />
+								{/if}
+							</span>
+						</button>
+
+						{#if isOpen}
+							<div class="space-y-4 border-t border-trs-border p-4 sm:p-5">
+								<!-- Deep Action Links (Map + In-Place DialogueModal Popup) -->
+								{#if ch.mapId || dlgEntry}
+									<div class="flex flex-wrap items-center gap-2">
+										{#if ch.mapId}
+											<a
+												href="{base}/maps/?id={ch.mapId}"
+												class="inline-flex items-center gap-1.5 rounded-lg border border-[#8f7a3e] bg-[#c89a3c]/25 px-3 py-1.5 text-xs font-semibold text-trs-heading transition hover:bg-[#c89a3c]/40"
+											>
+												<MapIcon class="size-3.5" aria-hidden="true" />
+												<span>
+													{loc({
+														en: `Inspect Map ${ch.mapId}`,
+														ja: `マップ ${ch.mapId} を開く`,
+														vi: `Xem bản đồ ${ch.mapId}`
+													})}
+												</span>
+												<ExternalLink class="size-3" aria-hidden="true" />
+											</a>
+										{/if}
+										{#if dlgEntry}
+											<button
+												type="button"
+												onclick={() => (activeDialogue = dlgEntry)}
+												class="inline-flex items-center gap-1.5 rounded-lg border border-[#8f7a3e] bg-trs-surface-alt px-3 py-1.5 text-xs font-semibold text-trs-heading transition hover:bg-[#c89a3c]/25"
+											>
+												<MessageSquareText class="size-3.5 text-[#8a5710]" aria-hidden="true" />
+												<span>
+													{loc({
+														en: `Read Script: ${dlgEntry.title ? loc(dlgEntry.title) : dlgEntry.file}`,
+														ja: `台詞を読む: ${dlgEntry.title ? loc(dlgEntry.title) : dlgEntry.file}`,
+														vi: `Đọc thoại: ${dlgEntry.title ? loc(dlgEntry.title) : dlgEntry.file}`
+													})}
+												</span>
+											</button>
+										{/if}
+									</div>
+								{/if}
+
+								<!-- Uniform Grid Featured Allies / Recruits & Chapter Bosses -->
+								{#if recruits.length > 0 || bosses.length > 0}
+									<div class="space-y-3">
+										{#if recruits.length > 0}
+											<div class="trs-scroll-inset p-3.5">
+												<div class="mb-2.5 flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#1d754e] uppercase">
+													<Users class="size-3.5" aria-hidden="true" />
+													<span>
+														{loc({
+															en: `Featured Allies & Recruits (${recruits.length})`,
+															ja: `味方・加入ユニット (${recruits.length})`,
+															vi: `Đồng minh & Thu phục (${recruits.length})`
+														})}
+													</span>
+												</div>
+												<div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
+													{#each recruits as rec, ridx (`rec-${rec.charId}-${ridx}`)}
+														<CharacterHoverCard
+															character={charById.get(rec.charId) ?? null}
+															charId={rec.charId || undefined}
+															portraitPath={rec.portraitPath}
+															nameOverride={rec.name}
+															levelOverride={rec.level}
+															classNameOverride={rec.className}
+															roleLabel={rec.className
+																? `${loc(rec.className)} • Lv ${rec.level}`
+																: `Lv ${rec.level}`}
+															size="md"
+															tone="ally"
+															block={true}
+															onclick={(c) => (inspectedChar = c)}
+														/>
+													{/each}
+												</div>
+											</div>
+										{/if}
+
+										{#if bosses.length > 0}
+											<div class="trs-scroll-inset p-3.5">
+												<div class="mb-2.5 flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#9e2a2b] uppercase">
+													<Swords class="size-3.5" aria-hidden="true" />
+													<span>
+														{loc({
+															en: `Chapter Bosses & Commanders (${bosses.length})`,
+															ja: `敵ボス・指揮官 (${bosses.length})`,
+															vi: `Boss & Chỉ huy địch (${bosses.length})`
+														})}
+													</span>
+												</div>
+												<div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
+													{#each bosses as boss, bidx (`boss-${boss.charId}-${bidx}`)}
+														<CharacterHoverCard
+															character={charById.get(boss.charId) ?? null}
+															charId={boss.charId || undefined}
+															portraitPath={boss.portraitPath}
+															nameOverride={boss.name}
+															levelOverride={boss.level}
+															classNameOverride={boss.className}
+															roleLabel={boss.className
+																? `${loc(boss.className)} • Lv ${boss.level}`
+																: `Lv ${boss.level}`}
+															size="md"
+															tone="boss"
+															block={true}
+															onclick={(c) => (inspectedChar = c)}
+														/>
+													{/each}
+												</div>
+											</div>
+										{/if}
+									</div>
+								{:else if ch.portraits.length > 0}
+									<div class="trs-scroll-inset p-3.5">
+										<div class="mb-2.5 flex items-center gap-1.5 text-xs font-bold tracking-wider text-trs-heading uppercase">
+											<Shield class="size-3.5" aria-hidden="true" />
+											<span>
+												{loc({
+													en: 'Featured Story Characters',
+													ja: '登場キャラクター',
+													vi: 'Nhân vật xuất hiện'
+												})}
+											</span>
+										</div>
+										<div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
+											{#each ch.portraits as pid (pid)}
+												{@const linkedChar = charByPortrait.get(pid)}
+												{#if linkedChar}
+													<CharacterHoverCard
+														character={linkedChar}
+														size="md"
+														tone={linkedChar.isPlayable ? 'ally' : 'gold'}
+														block={true}
+														onclick={(c) => (inspectedChar = c)}
+													/>
+												{/if}
+											{/each}
+										</div>
+									</div>
+								{/if}
+
+								<div class="grid grid-cols-1 gap-5 {ch.mapId ? 'xl:grid-cols-12' : ''}">
+									{#if ch.mapId}
+										<div class="xl:col-span-4">
+											<figure class="overflow-hidden rounded-xl border border-trs-border bg-[#dfd3ae]">
+												<button
+													type="button"
+													onclick={() => {
+														lightboxSrc = assetUrl(`maps/${ch.mapId}.webp`);
+														lightboxCaption = `${loc(ch.title)} (${ch.mapId})`;
+													}}
+													class="group relative block w-full cursor-zoom-in"
+												>
+													<img
+														src={assetUrl(`maps/${ch.mapId}.webp`)}
+														alt="{ch.mapId} map"
+														loading="lazy"
+														class="pixelated w-full object-contain"
+													/>
+													<span
+														class="absolute right-2 bottom-2 rounded-md border border-[#8f7a3e] bg-[#faf5e8]/95 px-2 py-0.5 text-[10px] font-bold text-[#2b1e10] shadow-xs transition group-hover:bg-[#c89a3c]"
+													>
+														{loc({ en: 'Zoom', ja: '拡大', vi: 'Phóng to' })}
+													</span>
+												</button>
+											</figure>
+										</div>
+									{/if}
+
+									<div class="{ch.mapId ? 'xl:col-span-8' : ''} min-w-0">
+										<div class="prose-trs overflow-x-auto">
+											{@html rewriteAssetUrlsInHtml(ch.proseHtml)}
+										</div>
+									</div>
+								</div>
+							</div>
+						{/if}
+					</article>
+				{/each}
+
+				<!-- Ending Slides & Endgame Systems -->
+				{#if actFilter === 'all' || actFilter === 'endings'}
+					<section id="act-endings" class="trs-scroll-frame scroll-mt-20 space-y-5 p-5 sm:p-6">
+						<div class="flex items-center justify-between border-b border-trs-border pb-3">
+							<div class="flex items-center gap-2">
+								<ImageIcon class="size-5 text-trs-gold-strong" aria-hidden="true" />
+								<h2 class="font-display text-xl font-bold text-trs-heading">
+									{loc({
+										en: 'Endgame Systems, Holy Swords & Ending Slides',
+										ja: '終盤システム・四聖剣・エンディングスライド',
+										vi: 'Hệ thống cuối game, Thánh kiếm & Ảnh kết thúc'
+									})}
+								</h2>
+							</div>
+							<span class="rounded-full bg-trs-gold-soft px-2.5 py-0.5 text-xs font-semibold text-trs-heading">
+								SXAEND (6)
+							</span>
+						</div>
+
+						<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+							{#each wtData.endingSlides as slide, idx (slide.image)}
+								<figure class="overflow-hidden rounded-xl border border-trs-border bg-trs-surface">
+									<button
+										type="button"
+										onclick={() => {
+											lightboxSrc = assetUrl(slide.image);
+											lightboxCaption = loc(slide.caption);
+										}}
+										class="block w-full cursor-zoom-in bg-[#dfd3ae]"
+									>
+										<img
+											src={assetUrl(slide.image)}
+											alt={loc(slide.caption)}
+											loading="lazy"
+											class="aspect-4/3 w-full object-cover transition hover:scale-[1.02]"
+										/>
+									</button>
+									<figcaption class="px-3 py-2 text-center text-xs font-semibold text-trs-ink">
+										{loc(slide.caption)} (#{idx})
+									</figcaption>
+								</figure>
+							{/each}
+						</div>
+
+						{#if endingsCardsHtml}
+							<div class="prose-trs overflow-x-auto">
+								{@html endingsCardsHtml}
+							</div>
+						{/if}
+					</section>
+				{/if}
+			</div>
+		</div>
+	{/if}
+</div>
+
+<!-- PS1 Character Status Sheet Modal -->
+{#if inspectedChar}
+	<div
+		class="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-3 backdrop-blur-xs sm:p-6"
+		role="dialog"
+		aria-modal="true"
+		aria-label={loc(inspectedChar.name)}
+	>
+		<button
+			type="button"
+			onclick={() => (inspectedChar = null)}
+			class="absolute inset-0 cursor-default"
+			aria-label={t('app.close')}
+		></button>
+		<div class="relative z-10 max-h-[92vh] w-full max-w-5xl overflow-y-auto">
+			<CharacterStatusSheet
+				character={inspectedChar}
+				classesById={classById}
+				itemsById={itemById}
+				skillsById={skillById}
+				charactersById={charById}
+				{relationships}
+				onSelectCharacter={(cid) => {
+					const next = charById.get(cid);
+					if (next) inspectedChar = next;
+				}}
+				onClose={() => (inspectedChar = null)}
+			/>
+		</div>
+	</div>
+{/if}
+
+<!-- In-Place Dialogue Script Popup -->
+{#if activeDialogue}
+	<DialogueModal
+		fileId={activeDialogue.id}
+		title={activeDialogue.title}
+		onClose={() => (activeDialogue = null)}
+	/>
+{/if}
+
+<!-- Lightbox Modal -->
+{#if lightboxSrc}
+	<div
+		class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs"
+		role="dialog"
+		aria-modal="true"
+		aria-label={lightboxCaption}
+	>
+		<button
+			type="button"
+			onclick={() => (lightboxSrc = null)}
+			class="absolute inset-0 cursor-default"
+			aria-label={t('app.close')}
+		></button>
+		<div class="trs-scroll-frame relative z-10 max-h-[90vh] max-w-5xl overflow-hidden shadow-2xl">
+			<div class="flex items-center justify-between border-b border-trs-border bg-trs-surface-alt px-4 py-3">
+				<h3 class="font-display text-sm font-bold text-trs-heading">{lightboxCaption}</h3>
+				<button
+					type="button"
+					onclick={() => (lightboxSrc = null)}
+					class="rounded-lg p-1 text-trs-muted hover:bg-trs-surface hover:text-trs-ink"
+					aria-label={t('app.close')}
+				>
+					<X class="size-5" />
+				</button>
+			</div>
+			<div class="max-h-[80vh] overflow-auto bg-[#dfd3ae] p-4">
+				<img src={lightboxSrc} alt={lightboxCaption} class="pixelated mx-auto max-h-[74vh] w-auto" />
+			</div>
+		</div>
+	</div>
+{/if}

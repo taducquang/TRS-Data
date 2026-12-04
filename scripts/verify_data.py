@@ -1,0 +1,365 @@
+#!/usr/bin/env python3
+"""
+Verification suite for TearRing Saga Wiki tri-lingual datasets and WebP assets.
+
+Validates:
+1. EN/JA/VI coverage across characters, classes, items, terrains, titles,
+   item descriptions, skills, walkthrough chapters, and >90% MB1/MG1 alignment.
+2. relationships.json has 59 records and 127 directional pairs from FO 0xACF84
+   with valid ROM-grounded relationship types.
+3. animations.json battle entries all have frameCount >= 90 (zero <90 headers).
+4. Total static/ size < 250 MB and max single file < 25 MB.
+5. Zero hardcoded Windows drive letters, user home directories, or local URI schemes in tracked files.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import pathlib
+import re
+import sys
+
+from PIL import Image
+
+VALID_REL_TYPES = {"lover", "sibling", "family", "retainer", "comrade", "rival"}
+FORBIDDEN_PATH_RE = re.compile(
+    r"(?<![A-Za-z0-9_\[])[A-Za-z]:[/\\](?!d\+)|(?<![A-Za-z0-9_])" + "Users" + r"[/\\]|" + "file:" + "//",
+    re.I,
+)
+
+
+def assert_trilingual_field(obj: dict, label: str, errors: list[str]) -> None:
+    if not isinstance(obj, dict):
+        errors.append(f"{label}: expected tri-lingual dict, got {type(obj).__name__}")
+        return
+    for lang in ("en", "ja", "vi"):
+        val = obj.get(lang)
+        if not isinstance(val, str) or not val.strip():
+            errors.append(f"{label}: missing/empty '{lang}'")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Verify extracted TRS static/data and static/assets.")
+    ap.add_argument("--data", default="static/data", help="Path to static/data")
+    ap.add_argument("--static", default="static", help="Path to static root")
+    ap.add_argument("--repo", default=".", help="Path to repository root for hygiene scan")
+    args = ap.parse_args()
+
+    data_dir = pathlib.Path(args.data)
+    static_dir = pathlib.Path(args.static)
+    repo_dir = pathlib.Path(args.repo)
+    errors: list[str] = []
+
+    # 1. Characters, titles, playable count
+    chars = json.loads((data_dir / "characters.json").read_text("utf-8"))
+    playable = [c for c in chars if c.get("isPlayable")]
+    if len(chars) < 260:
+        errors.append(f"characters.json: expected >=260 records, got {len(chars)}")
+    if len(playable) != 62:
+        errors.append(f"characters.json: expected 62 playable characters, got {len(playable)}")
+    char_by_id = {c["id"]: c for c in chars}
+    if char_by_id.get(1, {}).get("name", {}).get("en") != "Runan":
+        errors.append(f"characters.json: id=1 expected 'Runan', got {char_by_id.get(1, {}).get('name')}")
+    if char_by_id.get(37, {}).get("name", {}).get("en") != "Holmes":
+        errors.append(f"characters.json: id=37 expected 'Holmes', got {char_by_id.get(37, {}).get('name')}")
+    title_count = sum(len(c.get("titles") or []) for c in chars)
+    if title_count != 75:
+        errors.append(f"characters.json: expected 75 titles across characters, got {title_count}")
+    for c in chars:
+        assert_trilingual_field(c.get("name"), f"character#{c.get('id')}.name", errors)
+        for idx_t, t in enumerate(c.get("titles") or []):
+            assert_trilingual_field(t, f"character#{c.get('id')}.titles[{idx_t}]", errors)
+        if c.get("isPlayable"):
+            if not c.get("portraitPath") or not (static_dir / c["portraitPath"]).exists():
+                errors.append(f"characters.json: playable #{c.get('id')} missing portraitPath {c.get('portraitPath')}")
+            if not c.get("baseStats"):
+                errors.append(f"characters.json: playable #{c.get('id')} missing baseStats")
+    # Specific canonical & #46 checks (Runan, Sasha, Maruj, Holmes, Zieg, Bandit, Gram Soldier, caps, transparency)
+    if char_by_id.get(1, {}).get("defaultClassId") != 67 or char_by_id.get(1, {}).get("baseLevel") != 2:
+        errors.append(f"characters.json: Runan expected classId=67 lv=2, got {char_by_id.get(1, {}).get('defaultClassId')} lv={char_by_id.get(1, {}).get('baseLevel')}")
+    if char_by_id.get(5, {}).get("defaultClassId") != 54 or char_by_id.get(5, {}).get("baseLevel") != 1:
+        errors.append(f"characters.json: Sasha expected classId=54 lv=1, got {char_by_id.get(5, {}).get('defaultClassId')} lv={char_by_id.get(5, {}).get('baseLevel')}")
+    if char_by_id.get(7, {}).get("defaultClassId") != 109 or char_by_id.get(7, {}).get("baseLevel") != 1:
+        errors.append(f"characters.json: Maruj expected classId=109 (Mage) lv=1, got {char_by_id.get(7, {}).get('defaultClassId')} lv={char_by_id.get(7, {}).get('baseLevel')}")
+
+    runan = char_by_id.get(1, {})
+    runan_pids = [p.get("id") for p in runan.get("portraits") or []]
+    if "BF499" not in runan_pids or not runan.get("talkPortraitPath") or not runan.get("dialogueRefs") or not (runan["dialogueRefs"][0].get("preview") or "").strip():
+        errors.append(f"characters.json: Runan expected BF499 portrait, talkPortraitPath & non-empty dialogueRefs preview; got portraits={runan_pids}, talk={runan.get('talkPortraitPath')}, refs={runan.get('dialogueRefs')[:1]}")
+
+    holmes = char_by_id.get(37, {})
+    holmes_pids = [p.get("id") for p in holmes.get("portraits") or []]
+    if "BF214" not in holmes_pids or not holmes.get("talkPortraitPath") or not holmes.get("dialogueRefs"):
+        errors.append(f"characters.json: Holmes expected BF214 portrait, talkPortraitPath & dialogueRefs; got portraits={holmes_pids}, talk={holmes.get('talkPortraitPath')}, refs={len(holmes.get('dialogueRefs') or [])}")
+
+    zieg = char_by_id.get(12, {})
+    zieg_pv = zieg.get("portraits") or []
+    zieg_pids = [p.get("id") for p in zieg_pv]
+    if (
+        zieg.get("defaultClassId") != 31
+        or zieg.get("baseLevel") != 5
+        or zieg.get("portraitId") != "BF029"
+        or len(zieg_pv) < 2
+        or zieg_pv[0].get("id") != "BF029"
+        or zieg_pv[0].get("label", {}).get("en") != "Zieg"
+        or zieg_pv[1].get("id") != "BF044"
+        or zieg_pv[1].get("label", {}).get("en") != "Dark Knight"
+    ):
+        errors.append(f"characters.json: Zieg expected primary BF029 ('Zieg') + alt BF044 ('Dark Knight'), got primary={zieg.get('portraitId')} portraits={zieg_pv}")
+
+    bandit = char_by_id.get(181, {})
+    if bandit.get("portraitId") != "BF601":
+        errors.append(f"characters.json: Bandit (181) expected primary portrait BF601, got {bandit.get('portraitId')}")
+    gram_soldier = char_by_id.get(211, {})
+    gram_pids = [p.get("id") for p in gram_soldier.get("portraits") or []]
+    if "BF561" not in gram_pids:
+        errors.append(f"characters.json: Gram Soldier (211) expected BF561 in portraits[], got {gram_pids}")
+
+    for c in chars:
+        if c.get("maxHpCap") != 60 or c.get("luckCap") != 30 or c.get("movCap") != 12:
+            errors.append(f"characters.json: #{c.get('id')} missing stat caps (60/30/12)")
+            break
+        for idx_a, ap in enumerate(c.get("appearances") or []):
+            assert_trilingual_field(ap.get("chapterTitle"), f"character#{c.get('id')}.appearances[{idx_a}].chapterTitle", errors)
+            if errors:
+                break
+
+    udata_chars = [c for c in chars if c.get("appearances")]
+    if sum(1 for c in udata_chars if c.get("baseStats")) < 215:
+        errors.append(f"characters.json: expected >=215 UDATA chars with baseStats, got {sum(1 for c in udata_chars if c.get('baseStats'))}")
+    bf_files = list((static_dir / "assets/sprites/portraits_bf").glob("BF*.webp"))
+    if len(bf_files) < 641:
+        errors.append(f"portraits_bf: expected 641 BF*.webp files, got {len(bf_files)}")
+    # Transparency checks on unframed vs framed TIM portraits
+    for bf_name, want_transparent in (("BF001.webp", True), ("BF029.webp", True), ("BF501.webp", False)):
+        bf_p = static_dir / "assets/sprites/portraits_bf" / bf_name
+        if bf_p.exists():
+            with Image.open(bf_p) as im_bf:
+                alpha0 = im_bf.convert("RGBA").getpixel((0, 0))[3]
+                if want_transparent and alpha0 != 0:
+                    errors.append(f"portraits_bf/{bf_name}: expected corner alpha=0 (transparent), got {alpha0}")
+                if not want_transparent and alpha0 != 255:
+                    errors.append(f"portraits_bf/{bf_name}: expected corner alpha=255 (opaque), got {alpha0}")
+
+    # 2. Classes
+    classes = json.loads((data_dir / "classes.json").read_text("utf-8"))
+    if len(classes) != 152:
+        errors.append(f"classes.json: expected 152 classes, got {len(classes)}")
+    cls_by_id = {c["id"]: c for c in classes}
+    if cls_by_id.get(4, {}).get("name", {}).get("en") != "Mage":
+        errors.append(f"classes.json: id=4 expected 'Mage', got {cls_by_id.get(4, {}).get('name')}")
+    cls_with_card = sum(1 for cl in classes if cl.get("classPortraitPath"))
+    if cls_with_card < 120:
+        errors.append(f"classes.json: expected >=120 classPortraitPath entries, got {cls_with_card}")
+    for cl in classes:
+        assert_trilingual_field(cl.get("name"), f"class#{cl.get('id')}.name", errors)
+        if cl.get("classBaseHp") is None or cl.get("maxHpCap") != 60 or cl.get("luckCap") != 30 or cl.get("movCap") != 12:
+            errors.append(f"classes.json: class#{cl.get('id')} missing classBaseHp or caps (60/30/12)")
+            break
+
+    # 3. Items & item descriptions
+    items = json.loads((data_dir / "items.json").read_text("utf-8"))
+    active_items = [i for i in items if not i.get("isStub")]
+    if len(items) != 232 or len(active_items) != 204:
+        errors.append(f"items.json: expected 232 total / 204 active, got {len(items)} / {len(active_items)}")
+    items_with_art = sum(1 for it in active_items if it.get("artworkPath"))
+    if items_with_art < 170:
+        errors.append(f"items.json: expected >=170 active items with artworkPath, got {items_with_art}")
+    for it in active_items:
+        assert_trilingual_field(it.get("name"), f"item#{it.get('id')}.name", errors)
+        assert_trilingual_field(it.get("description"), f"item#{it.get('id')}.description", errors)
+
+    # 4. Terrains
+    terrains = json.loads((data_dir / "terrains.json").read_text("utf-8"))
+    if len(terrains) != 27:
+        errors.append(f"terrains.json: expected 27 terrains, got {len(terrains)}")
+    terr_by_id = {t["id"]: t for t in terrains}
+    if terr_by_id.get(0, {}).get("name", {}).get("en") != "Plains":
+        errors.append(f"terrains.json: id=0 expected 'Plains', got {terr_by_id.get(0, {}).get('name')}")
+    if terr_by_id.get(24, {}).get("name", {}).get("en") != "Fort":
+        errors.append(f"terrains.json: id=24 expected 'Fort', got {terr_by_id.get(24, {}).get('name')}")
+    for tr in terrains:
+        assert_trilingual_field(tr.get("name"), f"terrain#{tr.get('id')}.name", errors)
+
+    # 5. Skills
+    skills = json.loads((data_dir / "skills.json").read_text("utf-8"))
+    if len(skills) != 32:
+        errors.append(f"skills.json: expected 32 skills, got {len(skills)}")
+    for sk in skills:
+        assert_trilingual_field(sk.get("name"), f"skill#{sk.get('id')}.name", errors)
+        assert_trilingual_field(sk.get("description"), f"skill#{sk.get('id')}.description", errors)
+
+    # 6. Walkthrough tri-lingual chapters & ending slides
+    wt = json.loads((data_dir / "walkthrough.json").read_text("utf-8"))
+    chapters = wt.get("chapters", [])
+    if len(chapters) != 46:
+        errors.append(f"walkthrough.json: expected 46 chapters, got {len(chapters)}")
+    if len(wt.get("roster", [])) != 62:
+        errors.append(f"walkthrough.json: expected 62 roster entries, got {len(wt.get('roster', []))}")
+    jargon_pat = re.compile(r"sk=\[|team=|OP_2D|MasterCatalog\.cs|dropFlag=|blk-rom")
+    for ch in chapters:
+        cid = ch.get("id", "?")
+        assert_trilingual_field(ch.get("title"), f"walkthrough.{cid}.title", errors)
+        assert_trilingual_field(ch.get("objective"), f"walkthrough.{cid}.objective", errors)
+        assert_trilingual_field(ch.get("summary"), f"walkthrough.{cid}.summary", errors)
+        ph = ch.get("proseHtml") or ""
+        if not ph.strip():
+            errors.append(f"walkthrough.{cid}: empty proseHtml")
+        if jargon_pat.search(ph):
+            errors.append(f"walkthrough.{cid}: raw developer jargon found in proseHtml")
+    for idx_s, sl in enumerate(wt.get("endingSlides", [])):
+        assert_trilingual_field(sl.get("caption"), f"walkthrough.endingSlides[{idx_s}].caption", errors)
+
+    # 7. Dialogues >90% alignment (file-level & record-level for EN and VI)
+    dlg_idx = json.loads((data_dir / "dialogues/index.json").read_text("utf-8"))
+    total_dlg_files = len(dlg_idx)
+    files_en = sum(1 for x in dlg_idx if x.get("hasEn"))
+    files_vi = sum(1 for x in dlg_idx if x.get("hasVi"))
+    rec_total = 0
+    rec_ja = 0
+    rec_en = 0
+    rec_vi = 0
+    leak_pat = re.compile(r"PaP8PaZ|\bPHey\b|\bPUgh\b")
+    for item in dlg_idx:
+        assert_trilingual_field(item.get("title"), f"dialogues.{item.get('id')}.title", errors)
+        fpath = data_dir / "dialogues/files" / f"{item['id']}.json"
+        if not fpath.exists():
+            errors.append(f"dialogues: missing file {fpath}")
+            continue
+        fjson = json.loads(fpath.read_text("utf-8"))
+        for ent in fjson.get("entries", []):
+            if ent.get("isMetadata"):
+                continue
+            rec_total += 1
+            txt = ent.get("text", {})
+            if item["file"] != "KANJI.MES" and leak_pat.search(txt.get("en") or ""):
+                errors.append(f"dialogues: opcode leak in {item['id']} record {ent.get('recordId')}")
+            if (txt.get("ja") or "").strip():
+                rec_ja += 1
+            if (txt.get("en") or "").strip():
+                rec_en += 1
+            if (txt.get("vi") or "").strip():
+                rec_vi += 1
+    # Verify MB0 speakers resolve to Runan (498 -> charId 1) and Eugen (132 -> Eugen)
+    mb0_json = json.loads((data_dir / "dialogues/files/MB1_MB0.json").read_text("utf-8"))
+    mb0_turns = [t for ent in mb0_json.get("entries", []) for t in ent.get("turns", [])]
+    mb0_names = {(t.get("speakerPortraitId"), (t.get("speakerName") or {}).get("en")) for t in mb0_turns}
+    if (498, "Runan") not in mb0_names or (132, "Eugen") not in mb0_names:
+        errors.append(f"MB1_MB0.json: expected Runan(498) & Eugen(132) turns, got {sorted(x for x in mb0_names if x[0] in (498, 132))}")
+
+    file_en_pct = (files_en * 100.0 / total_dlg_files) if total_dlg_files else 0.0
+    file_vi_pct = (files_vi * 100.0 / total_dlg_files) if total_dlg_files else 0.0
+    rec_en_pct = (rec_en * 100.0 / rec_total) if rec_total else 0.0
+    rec_vi_pct = (rec_vi * 100.0 / rec_total) if rec_total else 0.0
+    if file_en_pct <= 90.0 or file_vi_pct <= 90.0:
+        errors.append(f"dialogues file alignment <=90%: EN={file_en_pct:.1f}%, VI={file_vi_pct:.1f}%")
+    if rec_en_pct <= 90.0 or rec_vi_pct <= 90.0:
+        errors.append(f"dialogues record alignment <=90%: EN={rec_en_pct:.1f}%, VI={rec_vi_pct:.1f}%")
+
+    # 8. Relationships (59 records, 127 edges, valid types)
+    rel = json.loads((data_dir / "relationships.json").read_text("utf-8"))
+    if rel.get("recordCount") != 59 or len(rel.get("records", [])) != 59:
+        errors.append(f"relationships.json: expected 59 records, got {rel.get('recordCount')} / {len(rel.get('records', []))}")
+    if rel.get("edgeCount") != 127 or len(rel.get("edges", [])) != 127:
+        errors.append(f"relationships.json: expected 127 edges, got {rel.get('edgeCount')} / {len(rel.get('edges', []))}")
+    for idx_e, edge in enumerate(rel.get("edges", [])):
+        etype = edge.get("type")
+        if etype not in VALID_REL_TYPES:
+            errors.append(f"relationships.json: edge[{idx_e}] invalid type {etype!r}")
+
+    # 9. Animations (all battle >= 90 frames)
+    anims = json.loads((data_dir / "animations.json").read_text("utf-8"))
+    battle = anims.get("battle", [])
+    if not battle:
+        errors.append("animations.json: empty battle list")
+    bad_battle = [b["id"] for b in battle if b.get("frameCount", 0) < 90]
+    if bad_battle:
+        errors.append(f"animations.json: battle entries with frameCount < 90: {bad_battle[:10]}")
+
+    # 10. Maps index & payloads
+    maps_idx = json.loads((data_dir / "maps/index.json").read_text("utf-8"))
+    if len(maps_idx) < 40:
+        errors.append(f"maps/index.json: expected >=40 maps, got {len(maps_idx)}")
+    for m in maps_idx:
+        if not (data_dir / "maps" / f"{m['mapId']}.json").exists():
+            errors.append(f"maps: missing {m['mapId']}.json")
+
+    # 10b. Unused.json truthfulness (0 Standard/System/Special/Duplicate, and 0 active portraits BF501..652/BF801..976/BF214/BF499)
+    unused_json = json.loads((data_dir / "unused.json").read_text("utf-8"))
+    unused_items = unused_json.get("items", [])
+    bad_unused = [x.get("status") for x in unused_items if x.get("status") not in ("Suspect", "Stub")]
+    if bad_unused:
+        errors.append(f"unused.json: found {len(bad_unused)} non-(Suspect|Stub) items")
+    forbidden_unused_portraits = set(range(501, 653)) | set(range(801, 977)) | {214, 499}
+    leaked_active_bf: list[str] = []
+    for x in unused_items:
+        if x.get("category") == "Portraits":
+            m_bf = re.search(r"BF(\d+)", str(x.get("name") or x.get("id") or ""))
+            if m_bf and int(m_bf.group(1)) in forbidden_unused_portraits:
+                leaked_active_bf.append(str(x.get("name")))
+    if leaked_active_bf:
+        errors.append(f"unused.json: active portraits leaked into unused list: {leaked_active_bf[:10]}")
+
+    # 11. Size budgets (<250 MB total static/, <25 MB max single file)
+    total_bytes = 0
+    max_file = ("", 0)
+    for p in static_dir.rglob("*"):
+        if p.is_file():
+            sz = p.stat().st_size
+            total_bytes += sz
+            if sz > max_file[1]:
+                max_file = (str(p.relative_to(repo_dir)), sz)
+    total_mb = total_bytes / (1024 * 1024)
+    max_mb = max_file[1] / (1024 * 1024)
+    if total_mb >= 250.0:
+        errors.append(f"static/ size {total_mb:.2f} MB exceeds 250 MB budget")
+    if max_mb >= 25.0:
+        errors.append(f"max single file {max_file[0]} ({max_mb:.2f} MB) exceeds 25 MB limit")
+
+    # 12. Strict repo hygiene scan (zero hardcoded Windows drive letters, user dirs, or local URIs)
+    scan_roots = ["src", "scripts", "docs", "README.md", "AGENTS.md", "unused-report/index.html", "package.json", "svelte.config.js", "vite.config.js"]
+    scan_exts = {".py", ".ts", ".js", ".svelte", ".md", ".html", ".json", ".css", ".yml", ".yaml"}
+    hygiene_hits: list[str] = []
+    for root_rel in scan_roots:
+        rp = repo_dir / root_rel
+        if not rp.exists():
+            continue
+        targets = [rp] if rp.is_file() else [f for f in rp.rglob("*") if f.is_file() and f.suffix.lower() in scan_exts]
+        for tf in targets:
+            txt = tf.read_text("utf-8", errors="ignore")
+            for ln_no, line in enumerate(txt.splitlines(), start=1):
+                if FORBIDDEN_PATH_RE.search(line):
+                    hygiene_hits.append(f"{tf.relative_to(repo_dir)}:{ln_no}: {line.strip()[:120]}")
+    if hygiene_hits:
+        errors.append(f"Repo hygiene violation(s) found:\n  " + "\n  ".join(hygiene_hits[:10]))
+
+    # Summary output
+    print("=== TRS Data & Hygiene Verification ===")
+    print(f"Characters : {len(chars)} total, {len(playable)} playable, {title_count} titles")
+    print(f"Classes    : {len(classes)}")
+    print(f"Items      : {len(items)} total, {len(active_items)} active")
+    print(f"Terrains   : {len(terrains)}")
+    print(f"Skills     : {len(skills)}")
+    print(f"Walkthrough: {len(chapters)} chapters, {len(wt.get('roster', []))} roster, {len(wt.get('endingSlides', []))} ending slides")
+    print(f"Dialogues  : {total_dlg_files} files (EN={files_en}/{total_dlg_files} {file_en_pct:.1f}%, VI={files_vi}/{total_dlg_files} {file_vi_pct:.1f}%)")
+    print(f"Records    : {rec_total} non-meta (JA={rec_ja}, EN={rec_en} {rec_en_pct:.1f}%, VI={rec_vi} {rec_vi_pct:.1f}%)")
+    print(f"Relations  : {rel.get('recordCount')} records, {rel.get('edgeCount')} directional edges")
+    print(f"Animations : {len(battle)} battle (min frameCount={min((b['frameCount'] for b in battle), default=0)}), {len(anims.get('units', []))} units, {len(anims.get('portraits', []))} portraits, {len(anims.get('battleBackgrounds', []))} BGs")
+    print(f"Maps       : {len(maps_idx)}")
+    print(f"Unused     : {len(unused_items)} items, {len(unused_json.get('idGaps', []))} ID gaps (Portraits={unused_json.get('categoryCounts', {}).get('Portraits', 0)})")
+    print(f"Static Size: {total_mb:.2f} MB total, max file {max_file[0]} ({max_mb:.2f} MB)")
+    print(f"Hygiene    : {'PASS (0 local paths)' if not hygiene_hits else f'FAIL ({len(hygiene_hits)} hits)'}")
+
+    if errors:
+        print("\nFAILURES:")
+        for err in errors:
+            print(f"  - {err}")
+        return 1
+
+    print("\nALL VERIFICATION CHECKS PASSED!")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,3444 @@
+{
+  "unitId": "BU378",
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "cols": 8,
+  "rows": 13,
+  "basFrameCount": 4,
+  "frameCount": 98,
+  "bset": {
+    "anchorX": 42,
+    "pivotX": 64,
+    "pivotY": 64,
+    "basFrameCount": 4,
+    "maxTileId": 848,
+    "totalFrameCount": 98
+  },
+  "sDat": {
+    "anchorX": 42,
+    "pivotX": 64,
+    "pivotY": 64,
+    "basFrameCount": 4,
+    "maxTileId": 57,
+    "totalFrameCount": 98
+  },
+  "scripts": {
+    "M0_0": {
+      "name": "M0_0",
+      "action": "idle",
+      "totalDurationTicks": 60,
+      "chainedScripts": "AAAAAA==",
+      "tracks": [
+        {
+          "trackIndex": 0,
+          "active": true,
+          "anchorX": 64,
+          "anchorY": 96,
+          "stepCount": 0,
+          "steps": [
+            {
+              "flags": 1,
+              "seqIndex": 2,
+              "durationTicks": 20,
+              "frameWord": 0,
+              "frameIndex": 0,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 1,
+              "seqIndex": 3,
+              "durationTicks": 7,
+              "frameWord": 1,
+              "frameIndex": 1,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 1,
+              "seqIndex": 4,
+              "durationTicks": 7,
+              "frameWord": 2,
+              "frameIndex": 2,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 1,
+              "seqIndex": 5,
+              "durationTicks": 7,
+              "frameWord": 3,
+              "frameIndex": 3,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 1,
+              "seqIndex": 6,
+              "durationTicks": 7,
+              "frameWord": 2,
+              "frameIndex": 2,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 1,
+              "seqIndex": 1,
+              "durationTicks": 7,
+              "frameWord": 1,
+              "frameIndex": 1,
+              "frameFlags": 0,
+              "param": 0
+            }
+          ],
+          "motions": []
+        },
+        {
+          "trackIndex": 1,
+          "active": false,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 0,
+          "steps": [],
+          "motions": []
+        },
+        {
+          "trackIndex": 2,
+          "active": false,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 0,
+          "steps": [],
+          "motions": []
+        },
+        {
+          "trackIndex": 3,
+          "active": false,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 0,
+          "steps": [],
+          "motions": []
+        }
+      ]
+    },
+    "M0_1": {
+      "name": "M0_1",
+      "action": "hit_recoil",
+      "totalDurationTicks": 10,
+      "chainedScripts": "AAAAAA==",
+      "tracks": [
+        {
+          "trackIndex": 0,
+          "active": true,
+          "anchorX": 64,
+          "anchorY": 96,
+          "stepCount": 0,
+          "steps": [
+            {
+              "flags": 1,
+              "seqIndex": 1,
+              "durationTicks": 3,
+              "frameWord": 0,
+              "frameIndex": 0,
+              "frameFlags": 0,
+              "param": 0
+            }
+          ],
+          "motions": []
+        },
+        {
+          "trackIndex": 1,
+          "active": false,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 0,
+          "steps": [],
+          "motions": []
+        },
+        {
+          "trackIndex": 2,
+          "active": false,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 0,
+          "steps": [],
+          "motions": []
+        },
+        {
+          "trackIndex": 3,
+          "active": false,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 0,
+          "steps": [],
+          "motions": []
+        }
+      ]
+    },
+    "M0_4": {
+      "name": "M0_4",
+      "action": "dodge",
+      "totalDurationTicks": 23,
+      "chainedScripts": "AAAAAA==",
+      "tracks": [
+        {
+          "trackIndex": 0,
+          "active": true,
+          "anchorX": 64,
+          "anchorY": 96,
+          "stepCount": 0,
+          "steps": [
+            {
+              "flags": 1,
+              "seqIndex": 2,
+              "durationTicks": 3,
+              "frameWord": 5,
+              "frameIndex": 5,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 1,
+              "seqIndex": 3,
+              "durationTicks": 3,
+              "frameWord": 6,
+              "frameIndex": 6,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 1,
+              "seqIndex": 4,
+              "durationTicks": 9,
+              "frameWord": 7,
+              "frameIndex": 7,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 1,
+              "seqIndex": 0,
+              "durationTicks": 5,
+              "frameWord": 0,
+              "frameIndex": 0,
+              "frameFlags": 0,
+              "param": 0
+            }
+          ],
+          "motions": []
+        },
+        {
+          "trackIndex": 1,
+          "active": false,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 0,
+          "steps": [],
+          "motions": []
+        },
+        {
+          "trackIndex": 2,
+          "active": false,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 0,
+          "steps": [],
+          "motions": []
+        },
+        {
+          "trackIndex": 3,
+          "active": false,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 0,
+          "steps": [],
+          "motions": []
+        }
+      ]
+    },
+    "M0_7": {
+      "name": "M0_7",
+      "action": "special",
+      "totalDurationTicks": 150,
+      "chainedScripts": "AgMAAQ==",
+      "tracks": [
+        {
+          "trackIndex": 0,
+          "active": true,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 0,
+          "steps": [],
+          "motions": []
+        },
+        {
+          "trackIndex": 1,
+          "active": false,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 0,
+          "steps": [],
+          "motions": []
+        },
+        {
+          "trackIndex": 2,
+          "active": false,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 0,
+          "steps": [],
+          "motions": []
+        },
+        {
+          "trackIndex": 3,
+          "active": false,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 0,
+          "steps": [],
+          "motions": []
+        }
+      ]
+    },
+    "M1_0": {
+      "name": "M1_0",
+      "action": "ranged_attack",
+      "totalDurationTicks": 300,
+      "chainedScripts": "BgUAAA==",
+      "tracks": [
+        {
+          "trackIndex": 0,
+          "active": true,
+          "anchorX": 64,
+          "anchorY": 96,
+          "stepCount": 0,
+          "steps": [
+            {
+              "flags": 1,
+              "seqIndex": 2,
+              "durationTicks": 7,
+              "frameWord": 9,
+              "frameIndex": 9,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 1,
+              "seqIndex": 3,
+              "durationTicks": 6,
+              "frameWord": 10,
+              "frameIndex": 10,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 1,
+              "seqIndex": 4,
+              "durationTicks": 20,
+              "frameWord": 11,
+              "frameIndex": 11,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 1,
+              "seqIndex": 5,
+              "durationTicks": 6,
+              "frameWord": 12,
+              "frameIndex": 12,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 1,
+              "seqIndex": 6,
+              "durationTicks": 4,
+              "frameWord": 13,
+              "frameIndex": 13,
+              "frameFlags": 0,
+              "param": 0
+            }
+          ],
+          "motions": []
+        },
+        {
+          "trackIndex": 1,
+          "active": true,
+          "anchorX": 64,
+          "anchorY": 96,
+          "stepCount": 0,
+          "steps": [
+            {
+              "flags": 0,
+              "seqIndex": 2,
+              "durationTicks": 47,
+              "frameWord": 0,
+              "frameIndex": 0,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 1,
+              "seqIndex": 3,
+              "durationTicks": 3,
+              "frameWord": 14,
+              "frameIndex": 14,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 1,
+              "seqIndex": 4,
+              "durationTicks": 3,
+              "frameWord": 15,
+              "frameIndex": 15,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 1,
+              "seqIndex": 5,
+              "durationTicks": 3,
+              "frameWord": 16,
+              "frameIndex": 16,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 1,
+              "seqIndex": 7,
+              "durationTicks": 3,
+              "frameWord": 1041,
+              "frameIndex": 17,
+              "frameFlags": 4,
+              "param": 0
+            }
+          ],
+          "motions": []
+        },
+        {
+          "trackIndex": 2,
+          "active": false,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 0,
+          "steps": [],
+          "motions": []
+        },
+        {
+          "trackIndex": 3,
+          "active": false,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 0,
+          "steps": [],
+          "motions": []
+        }
+      ]
+    },
+    "M2_0": {
+      "name": "M2_0",
+      "action": "approach",
+      "totalDurationTicks": 300,
+      "chainedScripts": "AAAAAA==",
+      "tracks": [
+        {
+          "trackIndex": 0,
+          "active": true,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 10,
+          "steps": [
+            {
+              "flags": 0,
+              "seqIndex": 2,
+              "durationTicks": 82,
+              "frameWord": 0,
+              "frameIndex": 0,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 61,
+              "seqIndex": 3,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 2048
+            },
+            {
+              "flags": 61,
+              "seqIndex": 4,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 4096
+            },
+            {
+              "flags": 61,
+              "seqIndex": 5,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 6144
+            },
+            {
+              "flags": 29,
+              "seqIndex": 6,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 8192
+            },
+            {
+              "flags": 61,
+              "seqIndex": 7,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 6144
+            },
+            {
+              "flags": 61,
+              "seqIndex": 8,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 5732
+            },
+            {
+              "flags": 61,
+              "seqIndex": 9,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 5324
+            },
+            {
+              "flags": 61,
+              "seqIndex": 10,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 4913
+            },
+            {
+              "flags": 61,
+              "seqIndex": 11,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 4505
+            },
+            {
+              "flags": 61,
+              "seqIndex": 12,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 4096
+            }
+          ],
+          "motions": [
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 256,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 512,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 768,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 1024,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 1280,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 1536,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 1792,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 2048,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 2304,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 2560,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 2816,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 3072,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 3328,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 3584,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 3840,
+              "endOrEasing": 3276
+            }
+          ]
+        },
+        {
+          "trackIndex": 1,
+          "active": true,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 10,
+          "steps": [
+            {
+              "flags": 0,
+              "seqIndex": 2,
+              "durationTicks": 102,
+              "frameWord": 0,
+              "frameIndex": 0,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 61,
+              "seqIndex": 3,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 3684
+            },
+            {
+              "flags": 29,
+              "seqIndex": 4,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 3276
+            },
+            {
+              "flags": 29,
+              "seqIndex": 5,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 2866
+            },
+            {
+              "flags": 29,
+              "seqIndex": 6,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 2457
+            },
+            {
+              "flags": 29,
+              "seqIndex": 7,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 2048
+            },
+            {
+              "flags": 29,
+              "seqIndex": 8,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 1637
+            },
+            {
+              "flags": 29,
+              "seqIndex": 9,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 1228
+            },
+            {
+              "flags": 29,
+              "seqIndex": 10,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 818
+            },
+            {
+              "flags": 61,
+              "seqIndex": 11,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 409
+            },
+            {
+              "flags": 61,
+              "seqIndex": 12,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 204
+            }
+          ],
+          "motions": [
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 256,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 512,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 768,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 1024,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 1280,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 1536,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 1792,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 2048,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 2304,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 2560,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 2816,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 3072,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 3328,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 3584,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 3840,
+              "endOrEasing": 3276
+            }
+          ]
+        },
+        {
+          "trackIndex": 2,
+          "active": true,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 10,
+          "steps": [
+            {
+              "flags": 0,
+              "seqIndex": 2,
+              "durationTicks": 88,
+              "frameWord": 95,
+              "frameIndex": 95,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 61,
+              "seqIndex": 3,
+              "durationTicks": 1,
+              "frameWord": 92,
+              "frameIndex": 92,
+              "frameFlags": 0,
+              "param": 1024
+            },
+            {
+              "flags": 61,
+              "seqIndex": 4,
+              "durationTicks": 1,
+              "frameWord": 92,
+              "frameIndex": 92,
+              "frameFlags": 0,
+              "param": 2048
+            },
+            {
+              "flags": 61,
+              "seqIndex": 5,
+              "durationTicks": 1,
+              "frameWord": 92,
+              "frameIndex": 92,
+              "frameFlags": 0,
+              "param": 3072
+            },
+            {
+              "flags": 53,
+              "seqIndex": 6,
+              "durationTicks": 2,
+              "frameWord": 92,
+              "frameIndex": 92,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 53,
+              "seqIndex": 7,
+              "durationTicks": 2,
+              "frameWord": 92,
+              "frameIndex": 92,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 61,
+              "seqIndex": 8,
+              "durationTicks": 2,
+              "frameWord": 92,
+              "frameIndex": 92,
+              "frameFlags": 0,
+              "param": 3685
+            },
+            {
+              "flags": 61,
+              "seqIndex": 9,
+              "durationTicks": 2,
+              "frameWord": 92,
+              "frameIndex": 92,
+              "frameFlags": 0,
+              "param": 3276
+            },
+            {
+              "flags": 61,
+              "seqIndex": 10,
+              "durationTicks": 2,
+              "frameWord": 92,
+              "frameIndex": 92,
+              "frameFlags": 0,
+              "param": 2457
+            },
+            {
+              "flags": 61,
+              "seqIndex": 11,
+              "durationTicks": 2,
+              "frameWord": 92,
+              "frameIndex": 92,
+              "frameFlags": 0,
+              "param": 1637
+            },
+            {
+              "flags": 61,
+              "seqIndex": 12,
+              "durationTicks": 2,
+              "frameWord": 92,
+              "frameIndex": 92,
+              "frameFlags": 0,
+              "param": 817
+            }
+          ],
+          "motions": [
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            }
+          ]
+        },
+        {
+          "trackIndex": 3,
+          "active": false,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 0,
+          "steps": [],
+          "motions": []
+        }
+      ]
+    },
+    "M2_1": {
+      "name": "M2_1",
+      "action": "attack",
+      "totalDurationTicks": 200,
+      "chainedScripts": "AAAAAA==",
+      "tracks": [
+        {
+          "trackIndex": 0,
+          "active": true,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 12,
+          "steps": [
+            {
+              "flags": 0,
+              "seqIndex": 2,
+              "durationTicks": 0,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 61,
+              "seqIndex": 3,
+              "durationTicks": 1,
+              "frameWord": 96,
+              "frameIndex": 96,
+              "frameFlags": 0,
+              "param": 8192
+            },
+            {
+              "flags": 21,
+              "seqIndex": 4,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 29,
+              "seqIndex": 5,
+              "durationTicks": 1,
+              "frameWord": 96,
+              "frameIndex": 96,
+              "frameFlags": 0,
+              "param": 7780
+            },
+            {
+              "flags": 29,
+              "seqIndex": 6,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 3890
+            },
+            {
+              "flags": 29,
+              "seqIndex": 7,
+              "durationTicks": 1,
+              "frameWord": 96,
+              "frameIndex": 96,
+              "frameFlags": 0,
+              "param": 7372
+            },
+            {
+              "flags": 29,
+              "seqIndex": 8,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 3685
+            },
+            {
+              "flags": 29,
+              "seqIndex": 9,
+              "durationTicks": 1,
+              "frameWord": 96,
+              "frameIndex": 96,
+              "frameFlags": 0,
+              "param": 6962
+            },
+            {
+              "flags": 29,
+              "seqIndex": 10,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 3481
+            },
+            {
+              "flags": 29,
+              "seqIndex": 11,
+              "durationTicks": 1,
+              "frameWord": 96,
+              "frameIndex": 96,
+              "frameFlags": 0,
+              "param": 6553
+            },
+            {
+              "flags": 29,
+              "seqIndex": 12,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 3276
+            }
+          ],
+          "motions": [
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -2560,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -2048,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -1536,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -1024,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -512,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 0,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 512,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 1024,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 1536,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": -72,
+              "durationTicks": 42,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 25,
+              "durationTicks": 35,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 39,
+              "durationTicks": -1,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 52,
+              "durationTicks": 16,
+              "velOrY": 4096,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 74,
+              "durationTicks": 32,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 86,
+              "durationTicks": 0,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 104,
+              "durationTicks": 16,
+              "velOrY": 5120,
+              "endOrEasing": 3276
+            }
+          ]
+        },
+        {
+          "trackIndex": 1,
+          "active": true,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 12,
+          "steps": [
+            {
+              "flags": 0,
+              "seqIndex": 2,
+              "durationTicks": 20,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 29,
+              "seqIndex": 3,
+              "durationTicks": 1,
+              "frameWord": 96,
+              "frameIndex": 96,
+              "frameFlags": 0,
+              "param": 6144
+            },
+            {
+              "flags": 29,
+              "seqIndex": 4,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 3072
+            },
+            {
+              "flags": 29,
+              "seqIndex": 5,
+              "durationTicks": 1,
+              "frameWord": 96,
+              "frameIndex": 96,
+              "frameFlags": 0,
+              "param": 5731
+            },
+            {
+              "flags": 29,
+              "seqIndex": 6,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 2866
+            },
+            {
+              "flags": 29,
+              "seqIndex": 7,
+              "durationTicks": 1,
+              "frameWord": 96,
+              "frameIndex": 96,
+              "frameFlags": 0,
+              "param": 5324
+            },
+            {
+              "flags": 29,
+              "seqIndex": 8,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 2661
+            },
+            {
+              "flags": 29,
+              "seqIndex": 9,
+              "durationTicks": 1,
+              "frameWord": 96,
+              "frameIndex": 96,
+              "frameFlags": 0,
+              "param": 4914
+            },
+            {
+              "flags": 29,
+              "seqIndex": 10,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 2457
+            },
+            {
+              "flags": 29,
+              "seqIndex": 11,
+              "durationTicks": 1,
+              "frameWord": 96,
+              "frameIndex": 96,
+              "frameFlags": 0,
+              "param": 4505
+            },
+            {
+              "flags": 29,
+              "seqIndex": 12,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 2252
+            }
+          ],
+          "motions": [
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -2560,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -2048,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -1536,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -1024,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -512,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 0,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 512,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 1024,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 1536,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": -3,
+              "durationTicks": 16,
+              "velOrY": 3072,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 25,
+              "durationTicks": 35,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 39,
+              "durationTicks": -1,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 52,
+              "durationTicks": 16,
+              "velOrY": 4096,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 74,
+              "durationTicks": 32,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 86,
+              "durationTicks": 0,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 104,
+              "durationTicks": 16,
+              "velOrY": 5120,
+              "endOrEasing": 3276
+            }
+          ]
+        },
+        {
+          "trackIndex": 2,
+          "active": true,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 12,
+          "steps": [
+            {
+              "flags": 0,
+              "seqIndex": 2,
+              "durationTicks": 40,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 29,
+              "seqIndex": 3,
+              "durationTicks": 1,
+              "frameWord": 96,
+              "frameIndex": 96,
+              "frameFlags": 0,
+              "param": 4096
+            },
+            {
+              "flags": 29,
+              "seqIndex": 4,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 2048
+            },
+            {
+              "flags": 29,
+              "seqIndex": 5,
+              "durationTicks": 1,
+              "frameWord": 96,
+              "frameIndex": 96,
+              "frameFlags": 0,
+              "param": 3683
+            },
+            {
+              "flags": 29,
+              "seqIndex": 6,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 1842
+            },
+            {
+              "flags": 29,
+              "seqIndex": 7,
+              "durationTicks": 1,
+              "frameWord": 96,
+              "frameIndex": 96,
+              "frameFlags": 0,
+              "param": 3276
+            },
+            {
+              "flags": 29,
+              "seqIndex": 8,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 1637
+            },
+            {
+              "flags": 29,
+              "seqIndex": 9,
+              "durationTicks": 1,
+              "frameWord": 96,
+              "frameIndex": 96,
+              "frameFlags": 0,
+              "param": 2865
+            },
+            {
+              "flags": 29,
+              "seqIndex": 10,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 1433
+            },
+            {
+              "flags": 29,
+              "seqIndex": 11,
+              "durationTicks": 1,
+              "frameWord": 96,
+              "frameIndex": 96,
+              "frameFlags": 0,
+              "param": 2457
+            },
+            {
+              "flags": 29,
+              "seqIndex": 12,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 1228
+            }
+          ],
+          "motions": [
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -2560,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -2048,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -1536,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -1024,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -512,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 0,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 512,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 1024,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 1536,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": -3,
+              "durationTicks": 16,
+              "velOrY": 3072,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 25,
+              "durationTicks": 35,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 39,
+              "durationTicks": -1,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 52,
+              "durationTicks": 16,
+              "velOrY": 4096,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 74,
+              "durationTicks": 32,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 86,
+              "durationTicks": 0,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 104,
+              "durationTicks": 16,
+              "velOrY": 5120,
+              "endOrEasing": 3276
+            }
+          ]
+        },
+        {
+          "trackIndex": 3,
+          "active": true,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 12,
+          "steps": [
+            {
+              "flags": 0,
+              "seqIndex": 2,
+              "durationTicks": 60,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 29,
+              "seqIndex": 3,
+              "durationTicks": 1,
+              "frameWord": 96,
+              "frameIndex": 96,
+              "frameFlags": 0,
+              "param": 2048
+            },
+            {
+              "flags": 29,
+              "seqIndex": 4,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 1024
+            },
+            {
+              "flags": 29,
+              "seqIndex": 5,
+              "durationTicks": 1,
+              "frameWord": 96,
+              "frameIndex": 96,
+              "frameFlags": 0,
+              "param": 1636
+            },
+            {
+              "flags": 29,
+              "seqIndex": 6,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 818
+            },
+            {
+              "flags": 29,
+              "seqIndex": 7,
+              "durationTicks": 1,
+              "frameWord": 96,
+              "frameIndex": 96,
+              "frameFlags": 0,
+              "param": 1228
+            },
+            {
+              "flags": 29,
+              "seqIndex": 8,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 613
+            },
+            {
+              "flags": 29,
+              "seqIndex": 9,
+              "durationTicks": 1,
+              "frameWord": 96,
+              "frameIndex": 96,
+              "frameFlags": 0,
+              "param": 817
+            },
+            {
+              "flags": 29,
+              "seqIndex": 10,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 409
+            },
+            {
+              "flags": 29,
+              "seqIndex": 11,
+              "durationTicks": 1,
+              "frameWord": 96,
+              "frameIndex": 96,
+              "frameFlags": 0,
+              "param": 409
+            },
+            {
+              "flags": 29,
+              "seqIndex": 12,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 204
+            }
+          ],
+          "motions": [
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -2560,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -2048,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -1536,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -1024,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -512,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 0,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 512,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 1024,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 1536,
+              "endOrEasing": 1638
+            },
+            {
+              "dx": -3,
+              "durationTicks": 16,
+              "velOrY": 3072,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 25,
+              "durationTicks": 35,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 39,
+              "durationTicks": -1,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 52,
+              "durationTicks": 16,
+              "velOrY": 4096,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 74,
+              "durationTicks": 32,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 86,
+              "durationTicks": 0,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 104,
+              "durationTicks": 16,
+              "velOrY": 5120,
+              "endOrEasing": 3276
+            }
+          ]
+        }
+      ]
+    },
+    "M2_2": {
+      "name": "M2_2",
+      "action": "approach",
+      "totalDurationTicks": 10,
+      "chainedScripts": "AAAAAA==",
+      "tracks": [
+        {
+          "trackIndex": 0,
+          "active": true,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 12,
+          "steps": [
+            {
+              "flags": 0,
+              "seqIndex": 2,
+              "durationTicks": 10,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 61,
+              "seqIndex": 3,
+              "durationTicks": 1,
+              "frameWord": 94,
+              "frameIndex": 94,
+              "frameFlags": 0,
+              "param": 8192
+            },
+            {
+              "flags": 20,
+              "seqIndex": 4,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 61,
+              "seqIndex": 5,
+              "durationTicks": 1,
+              "frameWord": 94,
+              "frameIndex": 94,
+              "frameFlags": 0,
+              "param": 7780
+            },
+            {
+              "flags": 20,
+              "seqIndex": 6,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 61,
+              "seqIndex": 7,
+              "durationTicks": 1,
+              "frameWord": 94,
+              "frameIndex": 94,
+              "frameFlags": 0,
+              "param": 7372
+            },
+            {
+              "flags": 20,
+              "seqIndex": 8,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 61,
+              "seqIndex": 9,
+              "durationTicks": 1,
+              "frameWord": 94,
+              "frameIndex": 94,
+              "frameFlags": 0,
+              "param": 6962
+            },
+            {
+              "flags": 20,
+              "seqIndex": 10,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 61,
+              "seqIndex": 11,
+              "durationTicks": 1,
+              "frameWord": 94,
+              "frameIndex": 94,
+              "frameFlags": 0,
+              "param": 6553
+            },
+            {
+              "flags": 20,
+              "seqIndex": 12,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 0
+            }
+          ],
+          "motions": [
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -2560,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -2048,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -1536,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -1024,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -512,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 0,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 512,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 1024,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 1536,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": -72,
+              "durationTicks": 42,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 25,
+              "durationTicks": 35,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 39,
+              "durationTicks": -1,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 52,
+              "durationTicks": 16,
+              "velOrY": 4096,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 74,
+              "durationTicks": 32,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 86,
+              "durationTicks": 0,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 104,
+              "durationTicks": 16,
+              "velOrY": 5120,
+              "endOrEasing": 3276
+            }
+          ]
+        },
+        {
+          "trackIndex": 1,
+          "active": true,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 12,
+          "steps": [
+            {
+              "flags": 0,
+              "seqIndex": 2,
+              "durationTicks": 30,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 61,
+              "seqIndex": 3,
+              "durationTicks": 1,
+              "frameWord": 94,
+              "frameIndex": 94,
+              "frameFlags": 0,
+              "param": 6144
+            },
+            {
+              "flags": 20,
+              "seqIndex": 4,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 61,
+              "seqIndex": 5,
+              "durationTicks": 1,
+              "frameWord": 94,
+              "frameIndex": 94,
+              "frameFlags": 0,
+              "param": 5731
+            },
+            {
+              "flags": 20,
+              "seqIndex": 6,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 61,
+              "seqIndex": 7,
+              "durationTicks": 1,
+              "frameWord": 94,
+              "frameIndex": 94,
+              "frameFlags": 0,
+              "param": 5324
+            },
+            {
+              "flags": 20,
+              "seqIndex": 8,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 61,
+              "seqIndex": 9,
+              "durationTicks": 1,
+              "frameWord": 94,
+              "frameIndex": 94,
+              "frameFlags": 0,
+              "param": 4914
+            },
+            {
+              "flags": 20,
+              "seqIndex": 10,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 61,
+              "seqIndex": 11,
+              "durationTicks": 1,
+              "frameWord": 94,
+              "frameIndex": 94,
+              "frameFlags": 0,
+              "param": 4505
+            },
+            {
+              "flags": 20,
+              "seqIndex": 12,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 0
+            }
+          ],
+          "motions": [
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -2560,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -2048,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -1536,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -1024,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -512,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 0,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 512,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 1024,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 1536,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": -3,
+              "durationTicks": 16,
+              "velOrY": 3072,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 25,
+              "durationTicks": 35,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 39,
+              "durationTicks": -1,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 52,
+              "durationTicks": 16,
+              "velOrY": 4096,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 74,
+              "durationTicks": 32,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 86,
+              "durationTicks": 0,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 104,
+              "durationTicks": 16,
+              "velOrY": 5120,
+              "endOrEasing": 3276
+            }
+          ]
+        },
+        {
+          "trackIndex": 2,
+          "active": true,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 12,
+          "steps": [
+            {
+              "flags": 0,
+              "seqIndex": 2,
+              "durationTicks": 50,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 61,
+              "seqIndex": 3,
+              "durationTicks": 1,
+              "frameWord": 94,
+              "frameIndex": 94,
+              "frameFlags": 0,
+              "param": 4096
+            },
+            {
+              "flags": 20,
+              "seqIndex": 4,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 61,
+              "seqIndex": 5,
+              "durationTicks": 1,
+              "frameWord": 94,
+              "frameIndex": 94,
+              "frameFlags": 0,
+              "param": 3683
+            },
+            {
+              "flags": 20,
+              "seqIndex": 6,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 61,
+              "seqIndex": 7,
+              "durationTicks": 1,
+              "frameWord": 94,
+              "frameIndex": 94,
+              "frameFlags": 0,
+              "param": 3276
+            },
+            {
+              "flags": 20,
+              "seqIndex": 8,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 61,
+              "seqIndex": 9,
+              "durationTicks": 1,
+              "frameWord": 94,
+              "frameIndex": 94,
+              "frameFlags": 0,
+              "param": 2865
+            },
+            {
+              "flags": 20,
+              "seqIndex": 10,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 61,
+              "seqIndex": 11,
+              "durationTicks": 1,
+              "frameWord": 94,
+              "frameIndex": 94,
+              "frameFlags": 0,
+              "param": 2457
+            },
+            {
+              "flags": 20,
+              "seqIndex": 12,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 0
+            }
+          ],
+          "motions": [
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -2560,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -2048,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -1536,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -1024,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -512,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 0,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 512,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 1024,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 1536,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": -3,
+              "durationTicks": 16,
+              "velOrY": 3072,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 25,
+              "durationTicks": 35,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 39,
+              "durationTicks": -1,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 52,
+              "durationTicks": 16,
+              "velOrY": 4096,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 74,
+              "durationTicks": 32,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 86,
+              "durationTicks": 0,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 104,
+              "durationTicks": 16,
+              "velOrY": 5120,
+              "endOrEasing": 3276
+            }
+          ]
+        },
+        {
+          "trackIndex": 3,
+          "active": true,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 12,
+          "steps": [
+            {
+              "flags": 0,
+              "seqIndex": 2,
+              "durationTicks": 70,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 61,
+              "seqIndex": 3,
+              "durationTicks": 1,
+              "frameWord": 94,
+              "frameIndex": 94,
+              "frameFlags": 0,
+              "param": 2048
+            },
+            {
+              "flags": 20,
+              "seqIndex": 4,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 29,
+              "seqIndex": 5,
+              "durationTicks": 1,
+              "frameWord": 94,
+              "frameIndex": 94,
+              "frameFlags": 0,
+              "param": 1635
+            },
+            {
+              "flags": 20,
+              "seqIndex": 6,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 61,
+              "seqIndex": 7,
+              "durationTicks": 1,
+              "frameWord": 94,
+              "frameIndex": 94,
+              "frameFlags": 0,
+              "param": 1228
+            },
+            {
+              "flags": 20,
+              "seqIndex": 8,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 61,
+              "seqIndex": 9,
+              "durationTicks": 1,
+              "frameWord": 94,
+              "frameIndex": 94,
+              "frameFlags": 0,
+              "param": 817
+            },
+            {
+              "flags": 20,
+              "seqIndex": 10,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 61,
+              "seqIndex": 11,
+              "durationTicks": 1,
+              "frameWord": 94,
+              "frameIndex": 94,
+              "frameFlags": 0,
+              "param": 409
+            },
+            {
+              "flags": 20,
+              "seqIndex": 12,
+              "durationTicks": 1,
+              "frameWord": 97,
+              "frameIndex": 97,
+              "frameFlags": 0,
+              "param": 0
+            }
+          ],
+          "motions": [
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -2560,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -2048,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -1536,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -1024,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": -512,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 0,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 512,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 1024,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": 0,
+              "durationTicks": 16,
+              "velOrY": 1536,
+              "endOrEasing": 1000
+            },
+            {
+              "dx": -3,
+              "durationTicks": 16,
+              "velOrY": 3072,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 25,
+              "durationTicks": 35,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 39,
+              "durationTicks": -1,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 52,
+              "durationTicks": 16,
+              "velOrY": 4096,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 74,
+              "durationTicks": 32,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 86,
+              "durationTicks": 0,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": 104,
+              "durationTicks": 16,
+              "velOrY": 5120,
+              "endOrEasing": 3276
+            }
+          ]
+        }
+      ]
+    },
+    "M2_4": {
+      "name": "M2_4",
+      "action": "crit",
+      "totalDurationTicks": 10,
+      "chainedScripts": "AAAAAA==",
+      "tracks": [
+        {
+          "trackIndex": 0,
+          "active": true,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 12,
+          "steps": [
+            {
+              "flags": 0,
+              "seqIndex": 2,
+              "durationTicks": 55,
+              "frameWord": 0,
+              "frameIndex": 0,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 29,
+              "seqIndex": 3,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 817
+            },
+            {
+              "flags": 29,
+              "seqIndex": 4,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 2048
+            },
+            {
+              "flags": 29,
+              "seqIndex": 5,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 3276
+            },
+            {
+              "flags": 29,
+              "seqIndex": 6,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 3889
+            },
+            {
+              "flags": 21,
+              "seqIndex": 7,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 29,
+              "seqIndex": 8,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 3889
+            },
+            {
+              "flags": 29,
+              "seqIndex": 9,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 3276
+            },
+            {
+              "flags": 29,
+              "seqIndex": 10,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 2048
+            },
+            {
+              "flags": 29,
+              "seqIndex": 11,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 817
+            },
+            {
+              "flags": 0,
+              "seqIndex": 12,
+              "durationTicks": 0,
+              "frameWord": 0,
+              "frameIndex": 0,
+              "frameFlags": 0,
+              "param": 0
+            }
+          ],
+          "motions": [
+            {
+              "dx": -19,
+              "durationTicks": 16,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            }
+          ]
+        },
+        {
+          "trackIndex": 1,
+          "active": true,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 12,
+          "steps": [
+            {
+              "flags": 0,
+              "seqIndex": 2,
+              "durationTicks": 60,
+              "frameWord": 0,
+              "frameIndex": 0,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 29,
+              "seqIndex": 3,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 817
+            },
+            {
+              "flags": 29,
+              "seqIndex": 4,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 2048
+            },
+            {
+              "flags": 29,
+              "seqIndex": 5,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 3276
+            },
+            {
+              "flags": 29,
+              "seqIndex": 6,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 3889
+            },
+            {
+              "flags": 21,
+              "seqIndex": 7,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 29,
+              "seqIndex": 8,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 3889
+            },
+            {
+              "flags": 29,
+              "seqIndex": 9,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 3276
+            },
+            {
+              "flags": 29,
+              "seqIndex": 10,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 2048
+            },
+            {
+              "flags": 29,
+              "seqIndex": 11,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 817
+            },
+            {
+              "flags": 0,
+              "seqIndex": 12,
+              "durationTicks": 0,
+              "frameWord": 0,
+              "frameIndex": 0,
+              "frameFlags": 0,
+              "param": 0
+            }
+          ],
+          "motions": [
+            {
+              "dx": -35,
+              "durationTicks": 28,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            }
+          ]
+        },
+        {
+          "trackIndex": 2,
+          "active": true,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 12,
+          "steps": [
+            {
+              "flags": 0,
+              "seqIndex": 2,
+              "durationTicks": 65,
+              "frameWord": 0,
+              "frameIndex": 0,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 29,
+              "seqIndex": 3,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 817
+            },
+            {
+              "flags": 29,
+              "seqIndex": 4,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 2048
+            },
+            {
+              "flags": 29,
+              "seqIndex": 5,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 3276
+            },
+            {
+              "flags": 29,
+              "seqIndex": 6,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 3889
+            },
+            {
+              "flags": 21,
+              "seqIndex": 7,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 29,
+              "seqIndex": 8,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 3889
+            },
+            {
+              "flags": 29,
+              "seqIndex": 9,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 3276
+            },
+            {
+              "flags": 29,
+              "seqIndex": 10,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 2048
+            },
+            {
+              "flags": 29,
+              "seqIndex": 11,
+              "durationTicks": 1,
+              "frameWord": 93,
+              "frameIndex": 93,
+              "frameFlags": 0,
+              "param": 817
+            },
+            {
+              "flags": 0,
+              "seqIndex": 12,
+              "durationTicks": 0,
+              "frameWord": 0,
+              "frameIndex": 0,
+              "frameFlags": 0,
+              "param": 0
+            }
+          ],
+          "motions": [
+            {
+              "dx": -11,
+              "durationTicks": 36,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            }
+          ]
+        },
+        {
+          "trackIndex": 3,
+          "active": false,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 0,
+          "steps": [],
+          "motions": []
+        }
+      ]
+    },
+    "M2_5": {
+      "name": "M2_5",
+      "action": "crit",
+      "totalDurationTicks": 10,
+      "chainedScripts": "AAAAAA==",
+      "tracks": [
+        {
+          "trackIndex": 0,
+          "active": true,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 10,
+          "steps": [
+            {
+              "flags": 0,
+              "seqIndex": 2,
+              "durationTicks": 16,
+              "frameWord": 0,
+              "frameIndex": 0,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 61,
+              "seqIndex": 3,
+              "durationTicks": 1,
+              "frameWord": 92,
+              "frameIndex": 92,
+              "frameFlags": 0,
+              "param": 1024
+            },
+            {
+              "flags": 61,
+              "seqIndex": 4,
+              "durationTicks": 1,
+              "frameWord": 92,
+              "frameIndex": 92,
+              "frameFlags": 0,
+              "param": 3072
+            },
+            {
+              "flags": 61,
+              "seqIndex": 5,
+              "durationTicks": 1,
+              "frameWord": 92,
+              "frameIndex": 92,
+              "frameFlags": 0,
+              "param": 5120
+            },
+            {
+              "flags": 29,
+              "seqIndex": 6,
+              "durationTicks": 2,
+              "frameWord": 92,
+              "frameIndex": 92,
+              "frameFlags": 0,
+              "param": 6144
+            },
+            {
+              "flags": 29,
+              "seqIndex": 7,
+              "durationTicks": 1,
+              "frameWord": 92,
+              "frameIndex": 92,
+              "frameFlags": 0,
+              "param": 5120
+            },
+            {
+              "flags": 61,
+              "seqIndex": 8,
+              "durationTicks": 1,
+              "frameWord": 92,
+              "frameIndex": 92,
+              "frameFlags": 0,
+              "param": 4505
+            },
+            {
+              "flags": 61,
+              "seqIndex": 9,
+              "durationTicks": 1,
+              "frameWord": 92,
+              "frameIndex": 92,
+              "frameFlags": 0,
+              "param": 4096
+            },
+            {
+              "flags": 61,
+              "seqIndex": 10,
+              "durationTicks": 1,
+              "frameWord": 92,
+              "frameIndex": 92,
+              "frameFlags": 0,
+              "param": 3685
+            },
+            {
+              "flags": 61,
+              "seqIndex": 11,
+              "durationTicks": 1,
+              "frameWord": 92,
+              "frameIndex": 92,
+              "frameFlags": 0,
+              "param": 3276
+            },
+            {
+              "flags": 61,
+              "seqIndex": 12,
+              "durationTicks": 1,
+              "frameWord": 92,
+              "frameIndex": 92,
+              "frameFlags": 0,
+              "param": 2867
+            }
+          ],
+          "motions": [
+            {
+              "dx": -11,
+              "durationTicks": 24,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": -11,
+              "durationTicks": 24,
+              "velOrY": 256,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": -11,
+              "durationTicks": 24,
+              "velOrY": 512,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": -11,
+              "durationTicks": 24,
+              "velOrY": 768,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": -11,
+              "durationTicks": 24,
+              "velOrY": 1024,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": -11,
+              "durationTicks": 24,
+              "velOrY": 1280,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": -11,
+              "durationTicks": 24,
+              "velOrY": 1536,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": -11,
+              "durationTicks": 24,
+              "velOrY": 1792,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": -11,
+              "durationTicks": 24,
+              "velOrY": 2048,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": -11,
+              "durationTicks": 24,
+              "velOrY": 2304,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": -11,
+              "durationTicks": 24,
+              "velOrY": 2560,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": -11,
+              "durationTicks": 24,
+              "velOrY": 2816,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": -11,
+              "durationTicks": 24,
+              "velOrY": 3072,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": -11,
+              "durationTicks": 24,
+              "velOrY": 3328,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": -11,
+              "durationTicks": 24,
+              "velOrY": 3584,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": -11,
+              "durationTicks": 24,
+              "velOrY": 3840,
+              "endOrEasing": 3276
+            }
+          ]
+        },
+        {
+          "trackIndex": 1,
+          "active": true,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 10,
+          "steps": [
+            {
+              "flags": 0,
+              "seqIndex": 2,
+              "durationTicks": 26,
+              "frameWord": 0,
+              "frameIndex": 0,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 61,
+              "seqIndex": 3,
+              "durationTicks": 1,
+              "frameWord": 92,
+              "frameIndex": 92,
+              "frameFlags": 0,
+              "param": 2457
+            },
+            {
+              "flags": 61,
+              "seqIndex": 4,
+              "durationTicks": 1,
+              "frameWord": 92,
+              "frameIndex": 92,
+              "frameFlags": 0,
+              "param": 2048
+            },
+            {
+              "flags": 61,
+              "seqIndex": 5,
+              "durationTicks": 1,
+              "frameWord": 92,
+              "frameIndex": 92,
+              "frameFlags": 0,
+              "param": 1638
+            },
+            {
+              "flags": 61,
+              "seqIndex": 6,
+              "durationTicks": 1,
+              "frameWord": 92,
+              "frameIndex": 92,
+              "frameFlags": 0,
+              "param": 1228
+            },
+            {
+              "flags": 61,
+              "seqIndex": 7,
+              "durationTicks": 1,
+              "frameWord": 92,
+              "frameIndex": 92,
+              "frameFlags": 0,
+              "param": 818
+            },
+            {
+              "flags": 61,
+              "seqIndex": 8,
+              "durationTicks": 1,
+              "frameWord": 92,
+              "frameIndex": 92,
+              "frameFlags": 0,
+              "param": 409
+            },
+            {
+              "flags": 61,
+              "seqIndex": 9,
+              "durationTicks": 1,
+              "frameWord": 92,
+              "frameIndex": 92,
+              "frameFlags": 0,
+              "param": 204
+            },
+            {
+              "flags": 48,
+              "seqIndex": 0,
+              "durationTicks": 0,
+              "frameWord": 0,
+              "frameIndex": 0,
+              "frameFlags": 0,
+              "param": 0
+            },
+            {
+              "flags": 48,
+              "seqIndex": 0,
+              "durationTicks": 0,
+              "frameWord": 0,
+              "frameIndex": 0,
+              "frameFlags": 0,
+              "param": 0
+            }
+          ],
+          "motions": [
+            {
+              "dx": -11,
+              "durationTicks": 24,
+              "velOrY": 0,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": -11,
+              "durationTicks": 24,
+              "velOrY": 256,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": -11,
+              "durationTicks": 24,
+              "velOrY": 512,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": -11,
+              "durationTicks": 24,
+              "velOrY": 768,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": -11,
+              "durationTicks": 24,
+              "velOrY": 1024,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": -11,
+              "durationTicks": 24,
+              "velOrY": 1280,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": -11,
+              "durationTicks": 24,
+              "velOrY": 1536,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": -11,
+              "durationTicks": 24,
+              "velOrY": 1792,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": -11,
+              "durationTicks": 24,
+              "velOrY": 2048,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": -11,
+              "durationTicks": 24,
+              "velOrY": 2304,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": -11,
+              "durationTicks": 24,
+              "velOrY": 2560,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": -11,
+              "durationTicks": 24,
+              "velOrY": 2816,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": -11,
+              "durationTicks": 24,
+              "velOrY": 3072,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": -11,
+              "durationTicks": 24,
+              "velOrY": 3328,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": -11,
+              "durationTicks": 24,
+              "velOrY": 3584,
+              "endOrEasing": 3276
+            },
+            {
+              "dx": -11,
+              "durationTicks": 24,
+              "velOrY": 3840,
+              "endOrEasing": 3276
+            }
+          ]
+        },
+        {
+          "trackIndex": 2,
+          "active": false,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 0,
+          "steps": [],
+          "motions": []
+        },
+        {
+          "trackIndex": 3,
+          "active": false,
+          "anchorX": 64,
+          "anchorY": 64,
+          "stepCount": 0,
+          "steps": [],
+          "motions": []
+        }
+      ]
+    }
+  }
+}
