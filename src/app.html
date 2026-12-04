@@ -21,7 +21,8 @@
 		/>
 		<script>
 			try {
-				var savedLang = localStorage.getItem('trs-lang');
+				var m = document.cookie.match(/(?:^|;\s*)trs_lang=(en|ja|vi)(?:;|$)/);
+				var savedLang = m ? m[1] : localStorage.getItem('trs-lang');
 				if (savedLang === 'en' || savedLang === 'ja' || savedLang === 'vi') {
 					document.documentElement.lang = savedLang;
 				}

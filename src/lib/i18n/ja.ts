@@ -122,6 +122,13 @@ const ja: Record<string, string> = {
 	'db.skills': 'スキル',
 	'db.terrains': '地形効果',
 	'db.shops': 'ショップ',
+	'db.perPage': '表示件数',
+	'db.hoverInspectHint': '行にカーソルを合わせて詳細を表示',
+	'db.shopLocations': '出現マップ',
+	'db.shopWorldOrUnused': 'ワールドマップ・未割当',
+	'db.prev': '前へ',
+	'db.next': '次へ',
+	'db.showingRange': '{total}件中 {from}〜{to}件を表示',
 
 	'dlg.single': '単一言語',
 	'dlg.compare': '3言語比較 (EN | JP | VN)',

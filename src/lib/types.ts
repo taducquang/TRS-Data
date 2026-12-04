@@ -252,6 +252,15 @@ export interface TrsTerrain {
 	unk: number;
 }
 
+export interface ShopMapRef {
+	mapId: string | null;
+	chapterOrder?: number | null;
+	label: LocalizedText;
+	kind?: string;
+	x?: number | null;
+	y?: number | null;
+}
+
 export interface ShopEntry {
 	id?: number;
 	index?: number;
@@ -260,8 +269,11 @@ export interface ShopEntry {
 	kind?: string;
 	count?: number;
 	items: number[];
+	maps?: ShopMapRef[];
 	[key: string]: unknown;
 }
+
+export type TrsShop = ShopEntry;
 
 export interface ShopsData {
 	entries: ShopEntry[];

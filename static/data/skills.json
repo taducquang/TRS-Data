@@ -171,11 +171,6 @@
           "requiredClassId": 15
         },
         {
-          "charId": 26,
-          "level": 28,
-          "requiredClassId": 0
-        },
-        {
           "charId": 29,
           "level": 13,
           "requiredClassId": 93
@@ -401,18 +396,8 @@
           "requiredClassId": 111
         },
         {
-          "charId": 26,
-          "level": 18,
-          "requiredClassId": 0
-        },
-        {
           "charId": 40,
           "level": 14,
-          "requiredClassId": 0
-        },
-        {
-          "charId": 42,
-          "level": 13,
           "requiredClassId": 0
         }
       ],
@@ -622,13 +607,7 @@
       "vi": "Đánh cắp vật phẩm chưa trang bị từ mục tiêu liền kề."
     },
     "learners": {
-      "characters": [
-        {
-          "charId": 71,
-          "level": 30,
-          "requiredClassId": 0
-        }
-      ],
+      "characters": [],
       "classes": []
     }
   },
@@ -815,11 +794,6 @@
           "charId": 41,
           "level": 32,
           "requiredClassId": 0
-        },
-        {
-          "charId": 42,
-          "level": 26,
-          "requiredClassId": 0
         }
       ],
       "classes": []
@@ -867,13 +841,7 @@
       "vi": "Mở cửa và rương báu mà không cần chìa khóa."
     },
     "learners": {
-      "characters": [
-        {
-          "charId": 71,
-          "level": 25,
-          "requiredClassId": 0
-        }
-      ],
+      "characters": [],
       "classes": [
         96,
         104
@@ -1329,11 +1297,6 @@
         {
           "charId": 38,
           "level": 21,
-          "requiredClassId": 0
-        },
-        {
-          "charId": 46,
-          "level": 17,
           "requiredClassId": 0
         }
       ],

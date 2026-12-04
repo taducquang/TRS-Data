@@ -4,9 +4,32 @@ import vi from '$lib/i18n/vi';
 import type { Lang, LocalizedInput } from '$lib/types';
 
 const STORAGE_KEY = 'trs-lang';
+const COOKIE_KEY = 'trs_lang';
 const dictionaries: Record<Lang, Record<string, string>> = { en, ja, vi };
 
+function readCookieLang(): Lang | null {
+	if (typeof document === 'undefined') return null;
+	try {
+		const parts = document.cookie ? document.cookie.split('; ') : [];
+		for (const part of parts) {
+			const eq = part.indexOf('=');
+			if (eq === -1) continue;
+			if (part.slice(0, eq).trim() === COOKIE_KEY) {
+				const val = decodeURIComponent(part.slice(eq + 1).trim());
+				if (val === 'en' || val === 'ja' || val === 'vi') {
+					return val;
+				}
+			}
+		}
+	} catch {
+		// Ignore cookie errors
+	}
+	return null;
+}
+
 function readInitialLang(): Lang {
+	const fromCookie = readCookieLang();
+	if (fromCookie) return fromCookie;
 	if (typeof window !== 'undefined') {
 		try {
 			const saved = window.localStorage.getItem(STORAGE_KEY);
@@ -25,13 +48,20 @@ class I18nStore {
 
 	setLang(l: Lang): void {
 		this.lang = l;
+		if (typeof document !== 'undefined') {
+			try {
+				document.cookie = `${COOKIE_KEY}=${encodeURIComponent(l)}; path=/; max-age=31536000; SameSite=Lax`;
+			} catch {
+				// Ignore cookie errors
+			}
+			document.documentElement.lang = l;
+		}
 		if (typeof window !== 'undefined') {
 			try {
 				window.localStorage.setItem(STORAGE_KEY, l);
 			} catch {
 				// Ignore storage errors
 			}
-			document.documentElement.lang = l;
 		}
 	}
 

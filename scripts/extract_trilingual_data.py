@@ -3047,9 +3047,11 @@ def main():
 
     char_by_id: dict[int, dict[str, Any]] = {c["id"]: c for c in characters}
 
-    # Skills (32 skills + reverse learner index)
+    # Skills (32 skills + reverse learner index strictly limited to playable heroes)
     skill_learners: dict[int, dict[str, list[Any]]] = {s[0]: {"characters": [], "classes": []} for s in SKILLS_META}
     for ch in characters:
+        if ch.get("role") != "playable":
+            continue
         for cs in ch.get("conditionalSkills") or []:
             sid = cs["skillId"]
             if sid in skill_learners:
@@ -3460,7 +3462,6 @@ def main():
             sh_copy["items"] = [int(b) for b in raw_bytes[:cnt] if b != 0]
         decoded_shop_entries.append(sh_copy)
     shops_clean["entries"] = decoded_shop_entries
-    (out_data / "shops.json").write_text(json.dumps(shops_clean, ensure_ascii=False, indent=2), "utf-8")
     (out_data / "teams.json").write_text(json.dumps(teams_jp, ensure_ascii=False, indent=2), "utf-8")
     (out_data / "relationships.json").write_text(
         json.dumps(
@@ -4417,6 +4418,84 @@ def main():
             es["caption"] = ENDING_SLIDES_META[s_num]
 
     (out_data / "walkthrough.json").write_text(json.dumps(wt, ensure_ascii=False, indent=2), "utf-8")
+
+    # Enrich shops.json entries with exact map & town/secret-shop location refs (after map_payloads & wt are built)
+    wt_by_map: dict[str, dict[str, Any]] = {
+        ch["mapId"]: ch for ch in wt.get("chapters", []) if ch.get("mapId")
+    }
+    HUB_SHOP_LABELS: dict[str, dict[str, str]] = {
+        "BM15": {"en": "Welt / Verje World Map Shop (BM15)", "ja": "ウエルト・ベルジェ周辺 拠点ショップ (BM15)", "vi": "Cửa hàng Thế giới Welt / Verje (BM15)"},
+        "BM58": {"en": "Granada & Port Torus Town Shop (BM58)", "ja": "グラナダ・トーラス港 街ショップ (BM58)", "vi": "Cửa hàng Thị trấn Granada & Cảng Torus (BM58)"},
+        "BM59": {"en": "Isla & Brahd Harbor Town Shop (BM59)", "ja": "イスラ・ブラード港 街ショップ (BM59)", "vi": "Cửa hàng Thị trấn Isla & Cảng Brahd (BM59)"},
+        "BM20": {"en": "Western Frontier / Salia Hub (BM20)", "ja": "サリア西部・拠点ショップ (BM20)", "vi": "Cửa hàng Tiền tuyến Tây Salia (BM20)"},
+    }
+    spot_locs_by_shop: dict[int, list[dict[str, Any]]] = {}
+    for m_id, mp_p in map_payloads.items():
+        ch_ent = wt_by_map.get(m_id)
+        ch_ord = mp_p.get("chapterOrder")
+        base_lbl = (
+            ch_ent["title"]
+            if ch_ent
+            else {"en": f"Extra / World Map ({m_id})", "ja": f"外伝・ワールドマップ ({m_id})", "vi": f"Bản đồ Phụ / Thế giới ({m_id})"}
+        )
+        for sp in mp_p.get("interactiveSpots", []):
+            sid_sp = sp.get("shopId")
+            if sid_sp is not None:
+                spot_locs_by_shop.setdefault(int(sid_sp), []).append({
+                    "mapId": m_id,
+                    "chapterOrder": ch_ord,
+                    "label": base_lbl,
+                    "kind": str(sp.get("kind") or "WeaponShop"),
+                    "x": sp.get("x"),
+                    "y": sp.get("y"),
+                })
+
+    for sh_ent in shops_clean.get("entries", []):
+        sid_sh = int(sh_ent["index"])
+        refs = list(spot_locs_by_shop.get(sid_sh, []))
+        if not refs:
+            disp_bm = bm_dispatch.get(str(sh_ent.get("key")))
+            is_secret = int(sh_ent.get("kind", 0)) == 3 or int(sh_ent.get("sub", 0)) == 4
+            k_lbl = "SecretShop" if is_secret else ("ItemShop" if int(sh_ent.get("kind", 0)) == 1 else "WeaponShop")
+            tag = (
+                {"en": "Secret Shop", "ja": "秘密の店", "vi": "Cửa hàng Bí mật"}
+                if is_secret
+                else {"en": "Town / Prep Shop", "ja": "拠点・町ショップ", "vi": "Cửa hàng Thị trấn / Chuẩn bị"}
+            )
+            if disp_bm and disp_bm in wt_by_map:
+                ct = wt_by_map[disp_bm]["title"]
+                refs.append({
+                    "mapId": disp_bm,
+                    "chapterOrder": bm_chapter_order.get(disp_bm),
+                    "label": {ln: f"{ct[ln]} ({tag[ln]})" for ln in ("en", "ja", "vi")},
+                    "kind": k_lbl,
+                    "x": None,
+                    "y": None,
+                })
+            elif disp_bm and disp_bm in map_payloads:
+                hub_lbl = HUB_SHOP_LABELS.get(
+                    disp_bm,
+                    {"en": f"Overworld / Town Hub ({disp_bm})", "ja": f"ワールドマップ拠点 ({disp_bm})", "vi": f"Cửa hàng Thế giới ({disp_bm})"},
+                )
+                refs.append({
+                    "mapId": disp_bm,
+                    "chapterOrder": bm_chapter_order.get(disp_bm),
+                    "label": hub_lbl,
+                    "kind": k_lbl,
+                    "x": None,
+                    "y": None,
+                })
+            else:
+                refs.append({
+                    "mapId": None,
+                    "chapterOrder": None,
+                    "label": {"en": "Overworld / Unassigned ROM Slot", "ja": "ワールドマップ・未割当", "vi": "Bản đồ thế giới / Chưa gán"},
+                    "kind": k_lbl,
+                    "x": None,
+                    "y": None,
+                })
+        sh_ent["maps"] = refs
+    (out_data / "shops.json").write_text(json.dumps(shops_clean, ensure_ascii=False, indent=2), "utf-8")
 
     # -----------------------------------------------------------------------
     # 7. Animations Manifest (strictly >=90 frames for BUxxx!) & Unused Report

@@ -122,6 +122,13 @@ const vi: Record<string, string> = {
 	'db.skills': 'Kỹ Năng',
 	'db.terrains': 'Địa Hình',
 	'db.shops': 'Cửa Hàng',
+	'db.perPage': 'Hiển thị',
+	'db.hoverInspectHint': 'Di chuột vào từng dòng để xem chi tiết',
+	'db.shopLocations': 'Vị trí bản đồ',
+	'db.shopWorldOrUnused': 'Bản đồ thế giới / Chưa gán',
+	'db.prev': 'Trước',
+	'db.next': 'Sau',
+	'db.showingRange': 'Hiển thị {from}–{to} / {total}',
 
 	'dlg.single': 'Đơn Ngữ',
 	'dlg.compare': 'So Sánh EN | JP | VN',

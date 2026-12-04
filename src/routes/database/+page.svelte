@@ -3,11 +3,17 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import {
+		ArrowDown,
+		ArrowUp,
+		ArrowUpDown,
+		ChevronLeft,
 		ChevronRight,
 		LayoutGrid,
 		List,
+		MapPin,
 		Mountain,
 		Package,
+		Search,
 		Shield,
 		ShoppingBag,
 		Sparkles,
@@ -15,6 +21,7 @@
 		X
 	} from 'lucide-svelte';
 	import CharacterStatusSheet from '$lib/components/CharacterStatusSheet.svelte';
+	import ChibiUnitIcon from '$lib/components/ChibiUnitIcon.svelte';
 	import DataTable, { type DataTableColumn } from '$lib/components/DataTable.svelte';
 	import PortraitBox from '$lib/components/PortraitBox.svelte';
 	import SkillBadge from '$lib/components/SkillBadge.svelte';
@@ -29,6 +36,7 @@
 	} from '$lib/utils/icons';
 	import type {
 		Character,
+		ShopMapRef,
 		TrsClass,
 		TrsItem,
 		TrsSkill,
@@ -42,6 +50,7 @@
 		kind: number;
 		count: number;
 		items: number[];
+		maps?: ShopMapRef[];
 	}
 
 	interface ShopsPayload {
@@ -51,6 +60,9 @@
 	}
 
 	type TabId = 'weapons' | 'items' | 'classes' | 'skills' | 'terrains' | 'shops';
+	type PageSizeOption = 5 | 10 | 20;
+
+	const PAGE_SIZE_OPTIONS: readonly PageSizeOption[] = [5, 10, 20];
 
 	const CLASS_TYPE_NAMES: Record<number, string> = {
 		0: 'Foot',
@@ -72,13 +84,25 @@
 	let weaponSearch = $state('');
 	let weaponTypeFilter = $state<number | 'all'>('all');
 	let includeWeaponStubs = $state(false);
+	let weaponSortKey = $state<string>('id');
+	let weaponSortDir = $state<'asc' | 'desc'>('asc');
+	let weaponPageSize = $state<PageSizeOption>(10);
+	let weaponPage = $state(1);
+
 	let itemSearch = $state('');
 	let includeItemStubs = $state(false);
-	let selectedItem = $state<TrsItem | null>(null);
+	let itemSortKey = $state<string>('id');
+	let itemSortDir = $state<'asc' | 'desc'>('asc');
+	let itemPageSize = $state<PageSizeOption>(10);
+	let itemPage = $state(1);
+
+	let hoveredItem = $state<TrsItem | null>(null);
+	let hoverPos = $state({ left: 16, top: 16 });
 	let inspectedChar = $state<Character | null>(null);
 
 	let classSearch = $state('');
 	let classMoveFilter = $state<number | 'all'>('all');
+	let classPageSize = $state<PageSizeOption>(10);
 
 	let skillSearch = $state('');
 	let skillCategoryFilter = $state('all');
@@ -88,6 +112,8 @@
 
 	let shopSearch = $state('');
 	let shopKindFilter = $state<number | 'all'>('all');
+	let shopPageSize = $state<PageSizeOption>(10);
+	let shopPage = $state(1);
 
 	let itemsById = $derived(new Map(items.map((i) => [i.id, i])));
 	let charsById = $derived(new Map(characters.map((c) => [c.id, c])));
@@ -149,7 +175,7 @@
 
 	function switchTab(tab: TabId) {
 		activeTab = tab;
-		selectedItem = null;
+		hoveredItem = null;
 		goto(`${base}/database/?tab=${tab}`, {
 			replaceState: true,
 			noScroll: true,
@@ -168,27 +194,106 @@
 		return 'Item';
 	}
 
+	function positionHoverCard(target: HTMLElement | null, clientX?: number, clientY?: number) {
+		if (typeof window === 'undefined') return;
+		const cardW = 360;
+		const cardH = 270;
+		const pad = 12;
+		let left = clientX != null ? clientX + 18 : 16;
+		let top = clientY != null ? clientY + 14 : 16;
+		if (target && (clientX == null || clientY == null)) {
+			const rect = target.getBoundingClientRect();
+			left = Math.min(rect.left + 80, window.innerWidth - cardW - pad);
+			top = rect.bottom + 6;
+		}
+		if (left + cardW > window.innerWidth - pad) {
+			left = clientX != null ? clientX - cardW - 18 : window.innerWidth - cardW - pad;
+		}
+		if (left < pad) left = pad;
+		if (top + cardH > window.innerHeight - pad) {
+			top = Math.max(
+				pad,
+				clientY != null ? clientY - cardH - 14 : window.innerHeight - cardH - pad
+			);
+		}
+		hoverPos = { left: Math.round(left), top: Math.round(top) };
+	}
+
+	function showItemHover(item: TrsItem, e: MouseEvent | FocusEvent) {
+		hoveredItem = item;
+		const target = e.currentTarget as HTMLElement | null;
+		if ('clientX' in e && typeof e.clientX === 'number' && (e.clientX !== 0 || e.clientY !== 0)) {
+			positionHoverCard(target, e.clientX, e.clientY);
+		} else {
+			positionHoverCard(target);
+		}
+	}
+
+	function moveItemHover(e: MouseEvent) {
+		if (!hoveredItem) return;
+		positionHoverCard(e.currentTarget as HTMLElement | null, e.clientX, e.clientY);
+	}
+
+	function hideItemHover() {
+		hoveredItem = null;
+	}
+
+	function itemSearchMatch(it: TrsItem, q: string): boolean {
+		if (!q) return true;
+		const hay = `${it.id} ${it.name.en} ${it.name.ja} ${it.name.vi} ${it.description.en} ${it.description.ja} ${it.description.vi} ${weaponTypeLabel(it.type)}`.toLowerCase();
+		return hay.includes(q);
+	}
+
+	function sortItemRows(
+		rows: TrsItem[],
+		columns: DataTableColumn<TrsItem>[],
+		sortKey: string,
+		sortDir: 'asc' | 'desc'
+	): TrsItem[] {
+		if (!sortKey) return rows;
+		const col = columns.find((c) => c.key === sortKey);
+		if (!col) return rows;
+		const dir = sortDir === 'asc' ? 1 : -1;
+		return [...rows].sort((a, b) => {
+			const va = col.sortValue ? col.sortValue(a) : a[col.key as keyof TrsItem];
+			const vb = col.sortValue ? col.sortValue(b) : b[col.key as keyof TrsItem];
+			if (va == null && vb == null) return 0;
+			if (va == null) return 1;
+			if (vb == null) return -1;
+			if (typeof va === 'number' && typeof vb === 'number') {
+				return (va - vb) * dir;
+			}
+			return String(va).localeCompare(String(vb), undefined, { numeric: true }) * dir;
+		});
+	}
+
+	function pageButtons(current: number, total: number): Array<number | 'ellipsis'> {
+		if (total <= 7) {
+			return Array.from({ length: total }, (_, i) => i + 1);
+		}
+		const out: Array<number | 'ellipsis'> = [1];
+		const start = Math.max(2, current - 1);
+		const end = Math.min(total - 1, current + 1);
+		if (start > 2) out.push('ellipsis');
+		for (let p = start; p <= end; p++) out.push(p);
+		if (end < total - 1) out.push('ellipsis');
+		out.push(total);
+		return out;
+	}
+
+	function showingRangeLabel(current: number, size: number, total: number): string {
+		const from = total === 0 ? 0 : (current - 1) * size + 1;
+		const to = Math.min(total, current * size);
+		return t('db.showingRange')
+			.replace('{from}', String(from))
+			.replace('{to}', String(to))
+			.replace('{total}', String(total));
+	}
+
 	let weaponsActiveCount = $derived(items.filter((i) => !i.isStub && isWeaponItem(i)).length);
 	let itemsActiveCount = $derived(items.filter((i) => !i.isStub && !isWeaponItem(i)).length);
 	let weaponStubCount = $derived(items.filter((i) => i.isStub && isWeaponItem(i)).length);
 	let itemStubCount = $derived(items.filter((i) => i.isStub && !isWeaponItem(i)).length);
-
-	let filteredWeapons = $derived.by(() => {
-		return items.filter((it) => {
-			if (!isWeaponItem(it)) return false;
-			if (!includeWeaponStubs && it.isStub) return false;
-			if (weaponTypeFilter !== 'all' && it.type !== weaponTypeFilter) return false;
-			return true;
-		});
-	});
-
-	let filteredItems = $derived.by(() => {
-		return items.filter((it) => {
-			if (isWeaponItem(it)) return false;
-			if (!includeItemStubs && it.isStub) return false;
-			return true;
-		});
-	});
 
 	let weaponColumns = $derived<DataTableColumn<TrsItem>[]>([
 		{ key: 'id', label: 'ID', align: 'center', sortable: true },
@@ -211,6 +316,79 @@
 		{ key: 'effectId', label: 'Effect', align: 'center', sortable: true },
 		{ key: 'shopPrice', label: t('stats.price'), align: 'right', sortable: true }
 	]);
+
+	let filteredWeapons = $derived.by(() => {
+		const q = weaponSearch.trim().toLowerCase();
+		const matching = items.filter((it) => {
+			if (!isWeaponItem(it)) return false;
+			if (!includeWeaponStubs && it.isStub) return false;
+			if (weaponTypeFilter !== 'all' && it.type !== weaponTypeFilter) return false;
+			return itemSearchMatch(it, q);
+		});
+		return sortItemRows(matching, weaponColumns, weaponSortKey, weaponSortDir);
+	});
+
+	let weaponTotalPages = $derived(Math.max(1, Math.ceil(filteredWeapons.length / weaponPageSize)));
+	let pagedWeapons = $derived(
+		filteredWeapons.slice((weaponPage - 1) * weaponPageSize, weaponPage * weaponPageSize)
+	);
+
+	let filteredItems = $derived.by(() => {
+		const q = itemSearch.trim().toLowerCase();
+		const matching = items.filter((it) => {
+			if (isWeaponItem(it)) return false;
+			if (!includeItemStubs && it.isStub) return false;
+			return itemSearchMatch(it, q);
+		});
+		return sortItemRows(matching, consumableColumns, itemSortKey, itemSortDir);
+	});
+
+	let itemTotalPages = $derived(Math.max(1, Math.ceil(filteredItems.length / itemPageSize)));
+	let pagedItems = $derived(
+		filteredItems.slice((itemPage - 1) * itemPageSize, itemPage * itemPageSize)
+	);
+
+	$effect(() => {
+		void weaponSearch;
+		void weaponTypeFilter;
+		void includeWeaponStubs;
+		void weaponPageSize;
+		weaponPage = 1;
+	});
+
+	$effect(() => {
+		void itemSearch;
+		void includeItemStubs;
+		void itemPageSize;
+		itemPage = 1;
+	});
+
+	$effect(() => {
+		if (weaponPage > weaponTotalPages) weaponPage = 1;
+		if (itemPage > itemTotalPages) itemPage = 1;
+	});
+
+	function toggleWeaponSort(col: DataTableColumn<TrsItem>) {
+		if (col.sortable === false) return;
+		if (weaponSortKey === col.key) {
+			weaponSortDir = weaponSortDir === 'asc' ? 'desc' : 'asc';
+		} else {
+			weaponSortKey = col.key;
+			weaponSortDir = 'asc';
+		}
+		weaponPage = 1;
+	}
+
+	function toggleItemSort(col: DataTableColumn<TrsItem>) {
+		if (col.sortable === false) return;
+		if (itemSortKey === col.key) {
+			itemSortDir = itemSortDir === 'asc' ? 'desc' : 'asc';
+		} else {
+			itemSortKey = col.key;
+			itemSortDir = 'asc';
+		}
+		itemPage = 1;
+	}
 
 	let filteredClasses = $derived.by(() => {
 		return classes.filter((cl) => {
@@ -259,12 +437,37 @@
 			if (shopKindFilter !== 'all' && sh.kind !== shopKindFilter) return false;
 			if (!q) return true;
 			if (`#${sh.index} key:${sh.key} ${sh.key}`.includes(q)) return true;
+			if (
+				(sh.maps ?? []).some((m) =>
+					`${m.mapId ?? ''} ${m.label.en} ${m.label.ja} ${m.label.vi} ${m.kind ?? ''}`
+						.toLowerCase()
+						.includes(q)
+				)
+			) {
+				return true;
+			}
 			return sh.items.some((id) => {
 				const it = itemsById.get(id);
 				if (!it) return false;
 				return `${it.name.en} ${it.name.ja} ${it.name.vi}`.toLowerCase().includes(q);
 			});
 		});
+	});
+
+	let shopTotalPages = $derived(Math.max(1, Math.ceil(filteredShops.length / shopPageSize)));
+	let pagedShops = $derived(
+		filteredShops.slice((shopPage - 1) * shopPageSize, shopPage * shopPageSize)
+	);
+
+	$effect(() => {
+		void shopSearch;
+		void shopKindFilter;
+		void shopPageSize;
+		shopPage = 1;
+	});
+
+	$effect(() => {
+		if (shopPage > shopTotalPages) shopPage = 1;
 	});
 
 	function shopKindLabel(kind: number): { label: string; cls: string } {
@@ -402,247 +605,345 @@
 			</button>
 		</div>
 
-		<!-- TAB 1 & 2: Weapons & Magic / Items & Consumables -->
-		{#if activeTab === 'weapons' || activeTab === 'items'}
-			{#if selectedItem}
-				{@const owner = selectedItem.exclusiveCharId ? charsById.get(selectedItem.exclusiveCharId) : undefined}
-				<div class="trs-scroll-frame p-4">
-					<div class="flex flex-wrap items-start justify-between gap-4 border-b border-trs-border pb-3">
-						<div class="flex items-center gap-4">
-							{#if selectedItem.artworkPath}
-								<img
-									src={assetUrl(selectedItem.artworkPath)}
-									alt={loc(selectedItem.name)}
-									class="pixelated size-20 shrink-0 rounded-lg border border-trs-border bg-[#efe4c2]/60 object-contain p-1.5"
-								/>
-							{/if}
-							<div class="flex items-center gap-3">
-								<span
-									class="inline-flex shrink-0 items-center justify-center rounded-md border border-trs-border/80 bg-[#efe4c2]/80 p-1"
-								>
-									<span
-										class="pixelated inline-block shrink-0"
-										style={spriteIconStyle(itemIconIndex(selectedItem), 2)}
-										aria-hidden="true"
-									></span>
-								</span>
-								<div>
-									<h2 class="font-display text-lg font-bold text-trs-heading">
-										{loc(selectedItem.name)}
-										<span class="ml-1 font-mono text-xs text-trs-muted">#{selectedItem.id}</span>
-									</h2>
-									<p class="text-xs text-trs-muted">
-										{weaponTypeLabel(selectedItem.type)} · Grade {selectedItem.grade} · Effect #{selectedItem.effectId} · {selectedItem.pricePerUse}G/use
-										{#if owner}
-											· Exclusive to
-											<button
-												type="button"
-												onclick={() => (inspectedChar = owner)}
-												class="font-semibold text-trs-heading underline hover:text-trs-gold"
-											>
-												{loc(owner.name)}
-											</button>
-										{/if}
-									</p>
-								</div>
-							</div>
-						</div>
+{#snippet paginationBar(
+	currentPage: number,
+	totalPages: number,
+	totalCount: number,
+	pageSize: PageSizeOption,
+	onPageChange: (p: number) => void,
+	onSizeChange: (s: PageSizeOption) => void
+)}
+	<div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-trs-border/70 pt-3 text-xs">
+		<div class="flex flex-wrap items-center gap-3">
+			<span class="font-medium text-trs-muted">
+				{showingRangeLabel(currentPage, pageSize, totalCount)}
+			</span>
+			<div class="inline-flex items-center gap-1 rounded-lg border border-trs-border bg-trs-surface-alt px-2 py-1">
+				<span class="pr-1 font-semibold text-trs-muted">{t('db.perPage')}:</span>
+				{#each PAGE_SIZE_OPTIONS as sz}
+					<button
+						type="button"
+						onclick={() => onSizeChange(sz)}
+						class="rounded px-2 py-0.5 font-mono font-bold transition-colors {pageSize === sz
+							? 'bg-[#c89a3c] text-[#2b1e10] shadow-2xs'
+							: 'text-trs-muted hover:text-trs-ink'}"
+					>
+						{sz}
+					</button>
+				{/each}
+			</div>
+		</div>
+
+		{#if totalPages > 1}
+			<div class="inline-flex flex-wrap items-center gap-1">
+				<button
+					type="button"
+					disabled={currentPage <= 1}
+					onclick={() => onPageChange(Math.max(1, currentPage - 1))}
+					class="inline-flex items-center gap-1 rounded-lg border border-trs-border bg-trs-surface px-2.5 py-1.5 font-semibold text-trs-ink hover:border-trs-gold disabled:cursor-not-allowed disabled:opacity-40"
+				>
+					<ChevronLeft class="size-3.5" />
+					<span>{t('db.prev')}</span>
+				</button>
+
+				{#each pageButtons(currentPage, totalPages) as token}
+					{#if token === 'ellipsis'}
+						<span class="px-1.5 font-mono text-trs-muted">…</span>
+					{:else}
 						<button
 							type="button"
-							onclick={() => (selectedItem = null)}
-							aria-label={t('app.close')}
-							class="rounded-lg border border-trs-border bg-trs-surface p-1.5 text-trs-muted hover:text-trs-ink"
+							onclick={() => onPageChange(token)}
+							aria-current={token === currentPage ? 'page' : undefined}
+							class="min-w-7 rounded-lg border px-2 py-1 font-mono font-bold transition-colors {token === currentPage
+								? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
+								: 'border-trs-border bg-trs-surface text-trs-ink hover:border-trs-gold'}"
 						>
-							<X class="size-4" />
+							{token}
 						</button>
+					{/if}
+				{/each}
+
+				<button
+					type="button"
+					disabled={currentPage >= totalPages}
+					onclick={() => onPageChange(Math.min(totalPages, currentPage + 1))}
+					class="inline-flex items-center gap-1 rounded-lg border border-trs-border bg-trs-surface px-2.5 py-1.5 font-semibold text-trs-ink hover:border-trs-gold disabled:cursor-not-allowed disabled:opacity-40"
+				>
+					<span>{t('db.next')}</span>
+					<ChevronRight class="size-3.5" />
+				</button>
+			</div>
+		{/if}
+	</div>
+{/snippet}
+
+<!-- TAB 1 & 2: Weapons & Magic / Items & Consumables -->
+		{#if activeTab === 'weapons' || activeTab === 'items'}
+			{@const isWeaponTab = activeTab === 'weapons'}
+			{@const activeCols = isWeaponTab ? weaponColumns : consumableColumns}
+			{@const activeRows = isWeaponTab ? filteredWeapons : filteredItems}
+			{@const activePaged = isWeaponTab ? pagedWeapons : pagedItems}
+			{@const activePage = isWeaponTab ? weaponPage : itemPage}
+			{@const activeTotalPages = isWeaponTab ? weaponTotalPages : itemTotalPages}
+			{@const activePageSize = isWeaponTab ? weaponPageSize : itemPageSize}
+			{@const activeSortKey = isWeaponTab ? weaponSortKey : itemSortKey}
+			{@const activeSortDir = isWeaponTab ? weaponSortDir : itemSortDir}
+			<div class="flex flex-col rounded-xl border border-trs-border bg-trs-surface-alt/80 p-2">
+				<div class="flex flex-col gap-2 px-4 pt-2 pb-4 sm:flex-row sm:items-center sm:justify-between">
+					<div>
+						<h2 class="font-display text-base font-bold text-trs-heading">
+							{isWeaponTab ? t('db.weaponsMagic') : t('db.itemsConsumables')}
+						</h2>
+						<p class="text-xs font-medium text-trs-muted">{t('db.hoverInspectHint')}</p>
 					</div>
-					<div class="mt-3 grid grid-cols-1 gap-3 md:grid-cols-3">
-						<div class="trs-scroll-inset p-3 text-xs">
-							<div class="mb-1 font-bold text-trs-heading">EN · {selectedItem.name.en}</div>
-							<p class="text-trs-ink">{selectedItem.description.en || '—'}</p>
+					<div class="inline-flex items-center gap-1 self-start rounded-lg border border-trs-border bg-trs-surface px-2.5 py-1 text-xs sm:self-auto">
+						<span class="pr-1 font-semibold text-trs-muted">{t('db.perPage')}:</span>
+						{#each PAGE_SIZE_OPTIONS as sz}
+							<button
+								type="button"
+								onclick={() => {
+									if (isWeaponTab) weaponPageSize = sz;
+									else itemPageSize = sz;
+								}}
+								class="rounded px-2 py-0.5 font-mono font-bold transition-colors {activePageSize === sz
+									? 'bg-[#c89a3c] text-[#2b1e10] shadow-2xs'
+									: 'text-trs-muted hover:text-trs-ink'}"
+							>
+								{sz}
+							</button>
+						{/each}
+					</div>
+				</div>
+
+				<!-- Search & Filters -->
+				<div class="mb-2 rounded-lg border border-trs-border/70 bg-trs-surface p-3 shadow-xs sm:p-4">
+					<div class="flex flex-col gap-3 lg:flex-row lg:items-center">
+						<div class="relative flex-1">
+							<div class="pointer-events-none absolute inset-y-0 left-0 flex w-10 items-center justify-center text-trs-muted">
+								<Search class="size-4" aria-hidden="true" />
+							</div>
+							{#if isWeaponTab}
+								<input
+									type="text"
+									bind:value={weaponSearch}
+									placeholder={t('app.search')}
+									class="block w-full rounded-lg border border-trs-border bg-trs-bg/60 py-2 pr-9 pl-10 text-sm text-trs-ink placeholder:text-trs-muted/75 focus:border-trs-gold focus:ring-2 focus:ring-trs-gold/30"
+								/>
+								{#if weaponSearch}
+									<button
+										type="button"
+										onclick={() => (weaponSearch = '')}
+										aria-label={t('app.clear')}
+										class="absolute inset-y-0 right-0 flex w-9 items-center justify-center text-trs-muted hover:text-trs-ink"
+									>
+										<X class="size-4" />
+									</button>
+								{/if}
+							{:else}
+								<input
+									type="text"
+									bind:value={itemSearch}
+									placeholder={t('app.search')}
+									class="block w-full rounded-lg border border-trs-border bg-trs-bg/60 py-2 pr-9 pl-10 text-sm text-trs-ink placeholder:text-trs-muted/75 focus:border-trs-gold focus:ring-2 focus:ring-trs-gold/30"
+								/>
+								{#if itemSearch}
+									<button
+										type="button"
+										onclick={() => (itemSearch = '')}
+										aria-label={t('app.clear')}
+										class="absolute inset-y-0 right-0 flex w-9 items-center justify-center text-trs-muted hover:text-trs-ink"
+									>
+										<X class="size-4" />
+									</button>
+								{/if}
+							{/if}
 						</div>
-						<div class="trs-scroll-inset p-3 text-xs">
-							<div class="mb-1 font-bold text-trs-heading">JP · {selectedItem.name.ja}</div>
-							<p class="text-trs-ink">{selectedItem.description.ja || '—'}</p>
+
+						<div class="flex flex-wrap items-center gap-2">
+							{#if isWeaponTab}
+								<select
+									bind:value={weaponTypeFilter}
+									class="rounded-lg border border-trs-border bg-trs-bg/60 py-1.5 pr-8 pl-2.5 text-xs font-semibold text-trs-ink"
+								>
+									<option value="all">{t('app.all')} Weapon Types</option>
+									{#each WEAPON_TYPE_LABELS as lbl, tid}
+										<option value={tid}>{loc(lbl)}</option>
+									{/each}
+								</select>
+								{#if weaponStubCount > 0}
+									<label class="inline-flex items-center gap-1.5 rounded-lg border border-trs-border bg-trs-bg/60 px-2.5 py-1.5 text-xs font-semibold text-trs-ink">
+										<input type="checkbox" bind:checked={includeWeaponStubs} class="rounded text-[#a47418]" />
+										<span>Include stubs ({weaponStubCount})</span>
+									</label>
+								{/if}
+							{:else if itemStubCount > 0}
+								<label class="inline-flex items-center gap-1.5 rounded-lg border border-trs-border bg-trs-bg/60 px-2.5 py-1.5 text-xs font-semibold text-trs-ink">
+									<input type="checkbox" bind:checked={includeItemStubs} class="rounded text-[#a47418]" />
+									<span>Include stubs ({itemStubCount})</span>
+								</label>
+							{/if}
 						</div>
-						<div class="trs-scroll-inset p-3 text-xs">
-							<div class="mb-1 font-bold text-trs-heading">VN · {selectedItem.name.vi}</div>
-							<p class="text-trs-ink">{selectedItem.description.vi || '—'}</p>
+
+						<div class="text-xs font-semibold whitespace-nowrap text-trs-muted">
+							{activeRows.length} {t('app.results')}
 						</div>
 					</div>
 				</div>
-			{/if}
 
-			{#if activeTab === 'weapons'}
-				<DataTable
-					rows={filteredWeapons}
-					columns={weaponColumns}
-					bind:searchQuery={weaponSearch}
-					searchKeys={(r) =>
-						`${r.id} ${r.name.en} ${r.name.ja} ${r.name.vi} ${r.description.en} ${r.description.ja} ${r.description.vi}`
-					}
-					title={t('db.weaponsMagic')}
-					subtitle="Click any row to inspect 80×80 transparent PS1 weapon artwork and tri-lingual EN / JP / VN descriptions"
-					pageSize={40}
-					initialSortKey="id"
-					onRowClick={(row) => (selectedItem = row)}
-				>
-					{#snippet filters()}
-						<select
-							bind:value={weaponTypeFilter}
-							class="rounded-lg border border-trs-border bg-trs-bg/60 py-1.5 pr-8 pl-2.5 text-xs font-semibold text-trs-ink"
-						>
-							<option value="all">{t('app.all')} Weapon Types</option>
-							{#each WEAPON_TYPE_LABELS as lbl, tid}
-								<option value={tid}>{loc(lbl)}</option>
-							{/each}
-						</select>
-						{#if weaponStubCount > 0}
-							<label class="inline-flex items-center gap-1.5 rounded-lg border border-trs-border bg-trs-bg/60 px-2.5 py-1.5 text-xs font-semibold text-trs-ink">
-								<input type="checkbox" bind:checked={includeWeaponStubs} class="rounded text-[#a47418]" />
-								<span>Include stubs ({weaponStubCount})</span>
-							</label>
-						{/if}
-					{/snippet}
-
-					{#snippet cell(row, col)}
-						{#if col.key === 'id'}
-							<span class="font-mono text-xs text-trs-muted">#{row.id}</span>
-						{:else if col.key === 'name'}
-							<div class="flex items-center gap-3">
-								{#if row.artworkPath}
-									<img
-										src={assetUrl(row.artworkPath)}
-										alt={loc(row.name)}
-										loading="lazy"
-										class="pixelated size-14 shrink-0 rounded-lg border border-trs-border/70 bg-[#efe4c2]/60 object-contain p-1"
-									/>
+				<!-- Table -->
+				<div class="grow rounded-lg border border-trs-border/70 bg-trs-surface p-3 shadow-xs sm:p-4">
+					<div class="min-w-full overflow-x-auto rounded-sm">
+						<table class="min-w-full align-middle text-sm">
+							<thead>
+								<tr>
+									{#each activeCols as col}
+										<th
+											class="border-b-2 border-trs-border pb-3 pr-3 pl-2 font-semibold whitespace-nowrap text-trs-heading {col.align === 'right'
+												? 'text-right'
+												: col.align === 'center'
+													? 'text-center'
+													: 'text-left'}"
+										>
+											{#if col.sortable !== false}
+												<button
+													type="button"
+													onclick={() => (isWeaponTab ? toggleWeaponSort(col) : toggleItemSort(col))}
+													class="inline-flex items-center gap-1 hover:text-trs-gold focus:outline-none"
+												>
+													<span>{col.label}</span>
+													{#if activeSortKey === col.key}
+														{#if activeSortDir === 'asc'}
+															<ArrowUp class="size-3.5 text-trs-gold" />
+														{:else}
+															<ArrowDown class="size-3.5 text-trs-gold" />
+														{/if}
+													{:else}
+														<ArrowUpDown class="size-3.5 opacity-35" />
+													{/if}
+												</button>
+											{:else}
+												<span>{col.label}</span>
+											{/if}
+										</th>
+									{/each}
+								</tr>
+							</thead>
+							<tbody>
+								{#if activePaged.length === 0}
+									<tr>
+										<td colspan={activeCols.length} class="py-10 text-center text-sm text-trs-muted">
+											{t('app.noResults')}
+										</td>
+									</tr>
 								{:else}
-									<span
-										class="inline-flex size-14 shrink-0 items-center justify-center rounded-lg border border-trs-border/70 bg-[#efe4c2]/60"
-									>
-										<span
-											class="pixelated inline-block"
-											style={spriteIconStyle(itemIconIndex(row), 2)}
-											aria-hidden="true"
-										></span>
-									</span>
+									{#each activePaged as row (row.id)}
+										<tr
+											tabindex="0"
+											onmouseenter={(e) => showItemHover(row, e)}
+											onmousemove={moveItemHover}
+											onmouseleave={hideItemHover}
+											onfocusin={(e) => showItemHover(row, e)}
+											onfocusout={hideItemHover}
+											class="border-b border-trs-border/60 transition-colors hover:bg-trs-gold-soft/60 focus:bg-trs-gold-soft/60 focus:outline-none"
+										>
+											{#each activeCols as col}
+												<td
+													class="py-2.5 pr-3 pl-2 {col.align === 'right'
+														? 'text-right'
+														: col.align === 'center'
+															? 'text-center'
+															: 'text-left'}"
+												>
+													{#if col.key === 'id'}
+														<span class="font-mono text-xs text-trs-muted">#{row.id}</span>
+													{:else if col.key === 'name'}
+														<div class="flex items-center gap-3">
+															{#if row.artworkPath}
+																<img
+																	src={assetUrl(row.artworkPath)}
+																	alt={loc(row.name)}
+																	loading="lazy"
+																	class="pixelated size-14 shrink-0 rounded-lg border border-trs-border/70 bg-[#efe4c2]/60 object-contain p-1"
+																/>
+															{:else}
+																<span
+																	class="inline-flex size-14 shrink-0 items-center justify-center rounded-lg border border-trs-border/70 bg-[#efe4c2]/60"
+																>
+																	<span
+																		class="pixelated inline-block"
+																		style={spriteIconStyle(itemIconIndex(row), 2)}
+																		aria-hidden="true"
+																	></span>
+																</span>
+															{/if}
+															<div class="min-w-0">
+																<div class="flex items-center gap-1.5 font-semibold text-trs-ink">
+																	<span
+																		class="pixelated inline-block shrink-0 rounded-xs border border-trs-border/50 bg-[#efe4c2]/80"
+																		style={spriteIconStyle(itemIconIndex(row), 1)}
+																		aria-hidden="true"
+																	></span>
+																	<span>{loc(row.name)}</span>
+																	{#if row.isStub}
+																		<span class="rounded bg-trs-surface-alt px-1 text-[10px] text-trs-muted">stub</span>
+																	{/if}
+																</div>
+																<div class="mt-0.5 max-w-md truncate text-[11px] text-trs-muted">
+																	{loc(row.description)}
+																</div>
+															</div>
+														</div>
+													{:else if col.key === 'type'}
+														<span class="rounded-full border border-trs-border bg-trs-surface-alt px-2 py-0.5 text-xs font-semibold text-trs-ink">
+															{weaponTypeLabel(row.type)}
+														</span>
+													{:else if col.key === 'range'}
+														<span class="font-mono text-xs text-trs-ink">
+															{row.minRange === row.maxRange ? row.minRange : `${row.minRange}–${row.maxRange}`}
+														</span>
+													{:else if col.key === 'effectId'}
+														<span class="font-mono text-xs text-trs-muted">
+															{row.effectId > 0 ? `#${row.effectId}` : '—'}
+														</span>
+													{:else if col.key === 'shopPrice'}
+														<span class="font-mono text-xs font-semibold text-trs-heading">
+															{row.shopPrice > 0 ? `${row.shopPrice}G` : '—'}
+														</span>
+													{:else}
+														<span class="font-mono text-xs text-trs-ink">{row[col.key as keyof TrsItem]}</span>
+													{/if}
+												</td>
+											{/each}
+										</tr>
+									{/each}
 								{/if}
-								<div class="min-w-0">
-									<div class="flex items-center gap-1.5 font-semibold text-trs-ink">
-										<span
-											class="pixelated inline-block shrink-0 rounded-xs border border-trs-border/50 bg-[#efe4c2]/80"
-											style={spriteIconStyle(itemIconIndex(row), 1)}
-											aria-hidden="true"
-										></span>
-										<span>{loc(row.name)}</span>
-										{#if row.isStub}
-											<span class="rounded bg-trs-surface-alt px-1 text-[10px] text-trs-muted">stub</span>
-										{/if}
-									</div>
-									<div class="mt-0.5 max-w-xs truncate text-[11px] text-trs-muted">
-										{loc(row.description)}
-									</div>
-								</div>
-							</div>
-						{:else if col.key === 'type'}
-							<span class="rounded-full border border-trs-border bg-trs-surface-alt px-2 py-0.5 text-xs font-semibold text-trs-ink">
-								{weaponTypeLabel(row.type)}
-							</span>
-						{:else if col.key === 'range'}
-							<span class="font-mono text-xs text-trs-ink">
-								{row.minRange === row.maxRange ? row.minRange : `${row.minRange}–${row.maxRange}`}
-							</span>
-						{:else if col.key === 'shopPrice'}
-							<span class="font-mono text-xs font-semibold text-trs-heading">
-								{row.shopPrice > 0 ? `${row.shopPrice}G` : '—'}
-							</span>
-						{:else}
-							<span class="font-mono text-xs text-trs-ink">{row[col.key as keyof TrsItem]}</span>
-						{/if}
-					{/snippet}
-				</DataTable>
-			{:else}
-				<DataTable
-					rows={filteredItems}
-					columns={consumableColumns}
-					bind:searchQuery={itemSearch}
-					searchKeys={(r) =>
-						`${r.id} ${r.name.en} ${r.name.ja} ${r.name.vi} ${r.description.en} ${r.description.ja} ${r.description.vi}`
-					}
-					title={t('db.itemsConsumables')}
-					subtitle="Click any row to inspect 80×80 transparent PS1 item artwork and tri-lingual EN / JP / VN descriptions"
-					pageSize={40}
-					initialSortKey="id"
-					onRowClick={(row) => (selectedItem = row)}
-				>
-					{#snippet filters()}
-						{#if itemStubCount > 0}
-							<label class="inline-flex items-center gap-1.5 rounded-lg border border-trs-border bg-trs-bg/60 px-2.5 py-1.5 text-xs font-semibold text-trs-ink">
-								<input type="checkbox" bind:checked={includeItemStubs} class="rounded text-[#a47418]" />
-								<span>Include stubs ({itemStubCount})</span>
-							</label>
-						{/if}
-					{/snippet}
+							</tbody>
+						</table>
+					</div>
 
-					{#snippet cell(row, col)}
-						{#if col.key === 'id'}
-							<span class="font-mono text-xs text-trs-muted">#{row.id}</span>
-						{:else if col.key === 'name'}
-							<div class="flex items-center gap-3">
-								{#if row.artworkPath}
-									<img
-										src={assetUrl(row.artworkPath)}
-										alt={loc(row.name)}
-										loading="lazy"
-										class="pixelated size-14 shrink-0 rounded-lg border border-trs-border/70 bg-[#efe4c2]/60 object-contain p-1"
-									/>
-								{:else}
-									<span
-										class="inline-flex size-14 shrink-0 items-center justify-center rounded-lg border border-trs-border/70 bg-[#efe4c2]/60"
-									>
-										<span
-											class="pixelated inline-block"
-											style={spriteIconStyle(itemIconIndex(row), 2)}
-											aria-hidden="true"
-										></span>
-									</span>
-								{/if}
-								<div class="min-w-0">
-									<div class="flex items-center gap-1.5 font-semibold text-trs-ink">
-										<span
-											class="pixelated inline-block shrink-0 rounded-xs border border-trs-border/50 bg-[#efe4c2]/80"
-											style={spriteIconStyle(itemIconIndex(row), 1)}
-											aria-hidden="true"
-										></span>
-										<span>{loc(row.name)}</span>
-										{#if row.isStub}
-											<span class="rounded bg-trs-surface-alt px-1 text-[10px] text-trs-muted">stub</span>
-										{/if}
-									</div>
-									<div class="mt-0.5 max-w-md truncate text-[11px] text-trs-muted">
-										{loc(row.description)}
-									</div>
-								</div>
-							</div>
-						{:else if col.key === 'type'}
-							<span class="rounded-full border border-trs-border bg-trs-surface-alt px-2 py-0.5 text-xs font-semibold text-trs-ink">
-								{weaponTypeLabel(row.type)}
-							</span>
-						{:else if col.key === 'effectId'}
-							<span class="font-mono text-xs text-trs-muted">
-								{row.effectId > 0 ? `#${row.effectId}` : '—'}
-							</span>
-						{:else if col.key === 'shopPrice'}
-							<span class="font-mono text-xs font-semibold text-trs-heading">
-								{row.shopPrice > 0 ? `${row.shopPrice}G` : '—'}
-							</span>
-						{:else}
-							<span class="font-mono text-xs text-trs-ink">{row[col.key as keyof TrsItem]}</span>
-						{/if}
-					{/snippet}
-				</DataTable>
-			{/if}
+					{@render paginationBar(
+						activePage,
+						activeTotalPages,
+						activeRows.length,
+						activePageSize,
+						(p) => {
+							hoveredItem = null;
+							if (isWeaponTab) weaponPage = p;
+							else itemPage = p;
+						},
+						(sz) => {
+							hoveredItem = null;
+							if (isWeaponTab) {
+								weaponPageSize = sz;
+								weaponPage = 1;
+							} else {
+								itemPageSize = sz;
+								itemPage = 1;
+							}
+						}
+					)}
+				</div>
+			</div>
 
 		<!-- TAB 2: Classes -->
 		{:else if activeTab === 'classes'}
@@ -653,7 +954,7 @@
 				searchKeys={(r) => `${r.id} ${r.name.en} ${r.name.ja} ${r.name.vi}`}
 				title={t('db.classes')}
 				subtitle="All 152 ROM class slots with BF501–BF652 class cards, stat caps, weapon permissions, and innate skills"
-				pageSize={40}
+				pageSize={classPageSize}
 				initialSortKey="id"
 			>
 				{#snippet filters()}
@@ -666,6 +967,20 @@
 						<option value={1}>Mounted (1)</option>
 						<option value={2}>Flying (2)</option>
 					</select>
+					<div class="inline-flex items-center gap-1 rounded-lg border border-trs-border bg-trs-bg/60 px-2 py-1 text-xs">
+						<span class="pr-1 font-semibold text-trs-muted">{t('db.perPage')}:</span>
+						{#each PAGE_SIZE_OPTIONS as sz}
+							<button
+								type="button"
+								onclick={() => (classPageSize = sz)}
+								class="rounded px-2 py-0.5 font-mono font-bold transition-colors {classPageSize === sz
+									? 'bg-[#c89a3c] text-[#2b1e10]'
+									: 'text-trs-muted hover:text-trs-ink'}"
+							>
+								{sz}
+							</button>
+						{/each}
+					</div>
 				{/snippet}
 
 				{#snippet cell(row, col)}
@@ -854,7 +1169,7 @@
 														</div>
 													{/if}
 													{#if sk.learners.classes.length > 0}
-														<div class="flex flex-wrap gap-1">
+														<div class="flex flex-wrap gap-1.5">
 															{#each sk.learners.classes as cid}
 																{@const cl = classesById.get(cid)}
 																<button
@@ -863,9 +1178,19 @@
 																		classSearch = cl ? loc(cl.name) : String(cid);
 																		switchTab('classes');
 																	}}
-																	class="rounded border border-trs-border bg-trs-surface-alt px-1.5 py-0.5 text-[11px] font-medium text-trs-ink hover:border-trs-gold"
+																	class="inline-flex items-center gap-1.5 rounded-md border border-trs-border bg-trs-surface-alt px-2 py-0.5 text-[11px] font-medium text-trs-ink hover:border-trs-gold"
 																>
-																	{cl ? loc(cl.name) : `Class #${cid}`}
+																	{#if cl?.classPortraitPath}
+																		<img
+																			src={assetUrl(cl.classPortraitPath)}
+																			alt={loc(cl.name)}
+																			loading="lazy"
+																			class="pixelated size-7 shrink-0 rounded border border-trs-border/60 bg-[#efe4c2]/80 object-contain"
+																		/>
+																	{:else if cl?.mapSpritePath}
+																		<ChibiUnitIcon path={cl.mapSpritePath} alt={loc(cl.name)} size={24} />
+																	{/if}
+																	<span>{cl ? loc(cl.name) : `Class #${cid}`}</span>
 																</button>
 															{/each}
 														</div>
@@ -960,7 +1285,7 @@
 											<span class="text-[11px] font-bold tracking-wide text-trs-muted uppercase">
 												Innate Classes ({sk.learners.classes.length})
 											</span>
-											<div class="mt-1 flex flex-wrap gap-1">
+											<div class="mt-1 flex flex-wrap gap-1.5">
 												{#each sk.learners.classes as cid}
 													{@const cl = classesById.get(cid)}
 													<button
@@ -969,9 +1294,19 @@
 															classSearch = cl ? loc(cl.name) : String(cid);
 															switchTab('classes');
 														}}
-														class="rounded border border-trs-border bg-trs-surface px-1.5 py-0.5 text-[11px] text-trs-ink hover:border-trs-gold"
+														class="inline-flex items-center gap-1.5 rounded-md border border-trs-border bg-trs-surface px-2 py-0.5 text-[11px] font-medium text-trs-ink hover:border-trs-gold"
 													>
-														{cl ? loc(cl.name) : `Class #${cid}`}
+														{#if cl?.classPortraitPath}
+															<img
+																src={assetUrl(cl.classPortraitPath)}
+																alt={loc(cl.name)}
+																loading="lazy"
+																class="pixelated size-7 shrink-0 rounded border border-trs-border/60 bg-[#efe4c2]/80 object-contain"
+															/>
+														{:else if cl?.mapSpritePath}
+															<ChibiUnitIcon path={cl.mapSpritePath} alt={loc(cl.name)} size={24} />
+														{/if}
+														<span>{cl ? loc(cl.name) : `Class #${cid}`}</span>
 													</button>
 												{/each}
 											</div>
@@ -1026,7 +1361,7 @@
 					<input
 						type="text"
 						bind:value={shopSearch}
-						placeholder="Search shop item or key…"
+						placeholder="Search shop item, map, or key…"
 						class="min-w-52 flex-1 rounded-lg border border-trs-border bg-trs-bg/60 px-3 py-1.5 text-xs text-trs-ink placeholder:text-trs-muted focus:border-trs-gold"
 					/>
 					<select
@@ -1038,13 +1373,27 @@
 						<option value={1}>Vendor (Items)</option>
 						<option value={3}>Secret Shops</option>
 					</select>
+					<div class="inline-flex items-center gap-1 rounded-lg border border-trs-border bg-trs-bg/60 px-2 py-1">
+						<span class="pr-1 font-semibold text-trs-muted">{t('db.perPage')}:</span>
+						{#each PAGE_SIZE_OPTIONS as sz}
+							<button
+								type="button"
+								onclick={() => (shopPageSize = sz)}
+								class="rounded px-2 py-0.5 font-mono font-bold transition-colors {shopPageSize === sz
+									? 'bg-[#c89a3c] text-[#2b1e10]'
+									: 'text-trs-muted hover:text-trs-ink'}"
+							>
+								{sz}
+							</button>
+						{/each}
+					</div>
 				</div>
 
 				<div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-					{#each filteredShops as sh}
+					{#each pagedShops as sh}
 						{@const badge = shopKindLabel(sh.kind)}
 						<div class="trs-scroll-frame flex flex-col p-4">
-							<div class="mb-3 flex items-center justify-between gap-2 border-b border-trs-border pb-2">
+							<div class="mb-2.5 flex items-center justify-between gap-2 border-b border-trs-border pb-2">
 								<div>
 									<span class="font-mono text-xs font-bold text-trs-heading">
 										Shop #{sh.index}
@@ -1056,6 +1405,38 @@
 								<span class="rounded-full border px-2 py-0.5 text-[10px] font-semibold {badge.cls}">
 									{badge.label}
 								</span>
+							</div>
+
+							<div class="mb-3 space-y-1">
+								<div class="text-[10px] font-bold tracking-wide text-trs-muted uppercase">
+									{t('db.shopLocations')}
+								</div>
+								{#if (sh.maps ?? []).length > 0}
+									<div class="flex flex-wrap gap-1.5">
+										{#each sh.maps ?? [] as m}
+											{#if m.mapId}
+												<a
+													href="{base}/maps/?id={m.mapId}"
+													class="inline-flex items-center gap-1 rounded-full border border-[#8f7a3e]/60 bg-[#eee4c4] px-2 py-0.5 text-[11px] font-semibold text-[#6e440c] transition hover:border-[#6e440c] hover:bg-[#e4d5a6]"
+												>
+													<MapPin class="size-3 shrink-0" aria-hidden="true" />
+													<span>
+														{loc(m.label)}{m.x != null && m.y != null ? ` (${m.x}, ${m.y})` : ''}
+													</span>
+												</a>
+											{:else}
+												<span class="inline-flex items-center gap-1 rounded-full border border-trs-border bg-trs-surface-alt px-2 py-0.5 text-[11px] text-trs-muted">
+													<MapPin class="size-3 shrink-0" aria-hidden="true" />
+													<span>{loc(m.label)}</span>
+												</span>
+											{/if}
+										{/each}
+									</div>
+								{:else}
+									<span class="inline-flex items-center gap-1 rounded-full border border-trs-border bg-trs-surface-alt px-2 py-0.5 text-[11px] text-trs-muted">
+										{t('db.shopWorldOrUnused')}
+									</span>
+								{/if}
 							</div>
 
 							<ul class="space-y-1.5 text-xs">
@@ -1083,10 +1464,140 @@
 						</div>
 					{/each}
 				</div>
+
+				<div class="trs-card px-4 pb-3 pt-1">
+					{@render paginationBar(
+						shopPage,
+						shopTotalPages,
+						filteredShops.length,
+						shopPageSize,
+						(p) => (shopPage = p),
+						(sz) => {
+							shopPageSize = sz;
+							shopPage = 1;
+						}
+					)}
+				</div>
 			</div>
 		{/if}
 	{/if}
 </div>
+
+<!-- Viewport-clamped Item / Weapon Hover Popover (single active language) -->
+{#if hoveredItem}
+	{@const owner = hoveredItem.exclusiveCharId ? charsById.get(hoveredItem.exclusiveCharId) : undefined}
+	{@const isWeapon = isWeaponItem(hoveredItem)}
+	<div
+		role="tooltip"
+		style="left: {hoverPos.left}px; top: {hoverPos.top}px;"
+		class="pointer-events-none fixed z-50 w-[356px] max-w-[calc(100vw-24px)] rounded-xl border-2 border-[#8f7a3e] bg-[#f6efd9] p-3.5 text-xs text-[#2b1e10] shadow-xl"
+	>
+		<div class="flex items-start gap-3 border-b border-trs-border/80 pb-2.5">
+			{#if hoveredItem.artworkPath}
+				<img
+					src={assetUrl(hoveredItem.artworkPath)}
+					alt={loc(hoveredItem.name)}
+					class="pixelated size-20 shrink-0 rounded-lg border border-trs-border bg-[#efe4c2]/60 object-contain p-1"
+				/>
+			{:else}
+				<span class="inline-flex size-20 shrink-0 items-center justify-center rounded-lg border border-trs-border bg-[#efe4c2]/60">
+					<span
+						class="pixelated inline-block"
+						style={spriteIconStyle(itemIconIndex(hoveredItem), 2)}
+						aria-hidden="true"
+					></span>
+				</span>
+			{/if}
+			<div class="min-w-0 flex-1 space-y-1">
+				<div class="flex items-start justify-between gap-2">
+					<h3 class="font-display text-base leading-tight font-bold text-trs-heading">
+						{loc(hoveredItem.name)}
+					</h3>
+					<span class="shrink-0 font-mono text-[11px] font-semibold text-trs-muted">
+						#{hoveredItem.id}
+					</span>
+				</div>
+				<div class="flex flex-wrap items-center gap-1">
+					<span class="rounded-full border border-trs-border bg-[#eee4c4] px-2 py-0.5 text-[10px] font-bold text-trs-heading">
+						{weaponTypeLabel(hoveredItem.type)}
+					</span>
+					{#if hoveredItem.grade > 0}
+						<span class="rounded border border-trs-border bg-trs-surface px-1.5 py-0.5 font-mono text-[10px] text-trs-muted">
+							Wlv {hoveredItem.grade}
+						</span>
+					{/if}
+					{#if owner}
+						<span class="rounded-full border border-[#1d754e]/40 bg-[#eff8f3] px-2 py-0.5 text-[10px] font-bold text-[#1d754e]">
+							{loc(owner.name)}
+						</span>
+					{/if}
+				</div>
+			</div>
+		</div>
+
+		{#if isWeapon}
+			<div class="mt-2.5 grid grid-cols-4 gap-1.5 text-center font-mono text-[11px]">
+				<div class="rounded border border-trs-border/70 bg-[#eee4c4]/70 px-1.5 py-1">
+					<div class="text-[9px] font-bold text-trs-muted">{t('stats.atk')}</div>
+					<div class="font-bold text-trs-ink">{hoveredItem.atk}</div>
+				</div>
+				<div class="rounded border border-trs-border/70 bg-[#eee4c4]/70 px-1.5 py-1">
+					<div class="text-[9px] font-bold text-trs-muted">{t('stats.hit')}</div>
+					<div class="font-bold text-trs-ink">{hoveredItem.hit}</div>
+				</div>
+				<div class="rounded border border-trs-border/70 bg-[#eee4c4]/70 px-1.5 py-1">
+					<div class="text-[9px] font-bold text-trs-muted">{t('stats.crit')}</div>
+					<div class="font-bold text-trs-ink">{hoveredItem.crit}</div>
+				</div>
+				<div class="rounded border border-trs-border/70 bg-[#eee4c4]/70 px-1.5 py-1">
+					<div class="text-[9px] font-bold text-trs-muted">{t('stats.wt')}</div>
+					<div class="font-bold text-trs-ink">{hoveredItem.weight}</div>
+				</div>
+				<div class="rounded border border-trs-border/70 bg-[#eee4c4]/70 px-1.5 py-1">
+					<div class="text-[9px] font-bold text-trs-muted">{t('stats.uses')}</div>
+					<div class="font-bold text-trs-ink">{hoveredItem.uses}</div>
+				</div>
+				<div class="rounded border border-trs-border/70 bg-[#eee4c4]/70 px-1.5 py-1">
+					<div class="text-[9px] font-bold text-trs-muted">{t('stats.range')}</div>
+					<div class="font-bold text-trs-ink">
+						{hoveredItem.minRange === hoveredItem.maxRange
+							? hoveredItem.minRange
+							: `${hoveredItem.minRange}–${hoveredItem.maxRange}`}
+					</div>
+				</div>
+				<div class="col-span-2 rounded border border-trs-border/70 bg-[#eee4c4]/70 px-1.5 py-1">
+					<div class="text-[9px] font-bold text-trs-muted">{t('stats.price')}</div>
+					<div class="font-bold text-trs-heading">
+						{hoveredItem.shopPrice > 0 ? `${hoveredItem.shopPrice}G` : '—'}
+					</div>
+				</div>
+			</div>
+		{:else}
+			<div class="mt-2.5 grid grid-cols-3 gap-1.5 text-center font-mono text-[11px]">
+				<div class="rounded border border-trs-border/70 bg-[#eee4c4]/70 px-1.5 py-1">
+					<div class="text-[9px] font-bold text-trs-muted">{t('stats.uses')}</div>
+					<div class="font-bold text-trs-ink">{hoveredItem.uses}</div>
+				</div>
+				<div class="rounded border border-trs-border/70 bg-[#eee4c4]/70 px-1.5 py-1">
+					<div class="text-[9px] font-bold text-trs-muted">{t('stats.price')}</div>
+					<div class="font-bold text-trs-heading">
+						{hoveredItem.shopPrice > 0 ? `${hoveredItem.shopPrice}G` : '—'}
+					</div>
+				</div>
+				<div class="rounded border border-trs-border/70 bg-[#eee4c4]/70 px-1.5 py-1">
+					<div class="text-[9px] font-bold text-trs-muted">Effect</div>
+					<div class="font-bold text-trs-ink">
+						{hoveredItem.effectId > 0 ? `#${hoveredItem.effectId}` : '—'}
+					</div>
+				</div>
+			</div>
+		{/if}
+
+		<p class="mt-2.5 rounded-lg border border-trs-border/70 bg-trs-surface px-2.5 py-2 leading-relaxed text-trs-ink">
+			{loc(hoveredItem.description) || '—'}
+		</p>
+	</div>
+{/if}
 
 <!-- Character Status Sheet Modal (single Close button rendered by CharacterStatusSheet) -->
 <svelte:window

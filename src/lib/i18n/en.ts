@@ -122,6 +122,13 @@ const en: Record<string, string> = {
 	'db.skills': 'Skills',
 	'db.terrains': 'Terrains',
 	'db.shops': 'Shops',
+	'db.perPage': 'Per page',
+	'db.hoverInspectHint': 'Hover any row to inspect details',
+	'db.shopLocations': 'Map Locations',
+	'db.shopWorldOrUnused': 'Overworld / Unassigned ROM Slot',
+	'db.prev': 'Prev',
+	'db.next': 'Next',
+	'db.showingRange': 'Showing {from}–{to} of {total}',
 
 	'dlg.single': 'Single Language',
 	'dlg.compare': 'Compare EN | JP | VN',

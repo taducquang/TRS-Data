@@ -12,6 +12,20 @@
         64,
         48,
         113
+      ],
+      "maps": [
+        {
+          "mapId": "BM01",
+          "chapterOrder": 1,
+          "label": {
+            "en": "Map 1 (BM01) — Arrival at Welt",
+            "ja": "第1章 (BM01) — ウェルトへ",
+            "vi": "Chương 1 (BM01) — Đặt chân tới Welt"
+          },
+          "kind": "WeaponShop",
+          "x": 14,
+          "y": 5
+        }
       ]
     },
     {
@@ -23,6 +37,20 @@
       "items": [
         129,
         167
+      ],
+      "maps": [
+        {
+          "mapId": "BM01",
+          "chapterOrder": 1,
+          "label": {
+            "en": "Map 1 (BM01) — Arrival at Welt",
+            "ja": "第1章 (BM01) — ウェルトへ",
+            "vi": "Chương 1 (BM01) — Đặt chân tới Welt"
+          },
+          "kind": "ItemShop",
+          "x": 14,
+          "y": 7
+        }
       ]
     },
     {
@@ -37,6 +65,20 @@
         64,
         48,
         113
+      ],
+      "maps": [
+        {
+          "mapId": "BM03",
+          "chapterOrder": 3,
+          "label": {
+            "en": "Map 3 (BM03) — The Encounter",
+            "ja": "第3章 (BM03) — 出会い",
+            "vi": "Chương 3 (BM03) — Cuộc hội ngộ"
+          },
+          "kind": "WeaponShop",
+          "x": 14,
+          "y": 5
+        }
       ]
     },
     {
@@ -48,6 +90,20 @@
       "items": [
         129,
         167
+      ],
+      "maps": [
+        {
+          "mapId": "BM03",
+          "chapterOrder": 3,
+          "label": {
+            "en": "Map 3 (BM03) — The Encounter",
+            "ja": "第3章 (BM03) — 出会い",
+            "vi": "Chương 3 (BM03) — Cuộc hội ngộ"
+          },
+          "kind": "ItemShop",
+          "x": 14,
+          "y": 7
+        }
       ]
     },
     {
@@ -62,6 +118,20 @@
         64,
         48,
         113
+      ],
+      "maps": [
+        {
+          "mapId": "BM15",
+          "chapterOrder": null,
+          "label": {
+            "en": "Welt / Verje World Map Shop (BM15)",
+            "ja": "ウエルト・ベルジェ周辺 拠点ショップ (BM15)",
+            "vi": "Cửa hàng Thế giới Welt / Verje (BM15)"
+          },
+          "kind": "WeaponShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -73,6 +143,20 @@
       "items": [
         129,
         167
+      ],
+      "maps": [
+        {
+          "mapId": "BM15",
+          "chapterOrder": null,
+          "label": {
+            "en": "Welt / Verje World Map Shop (BM15)",
+            "ja": "ウエルト・ベルジェ周辺 拠点ショップ (BM15)",
+            "vi": "Cửa hàng Thế giới Welt / Verje (BM15)"
+          },
+          "kind": "ItemShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -87,6 +171,20 @@
         64,
         48,
         113
+      ],
+      "maps": [
+        {
+          "mapId": "BM58",
+          "chapterOrder": null,
+          "label": {
+            "en": "Granada & Port Torus Town Shop (BM58)",
+            "ja": "グラナダ・トーラス港 街ショップ (BM58)",
+            "vi": "Cửa hàng Thị trấn Granada & Cảng Torus (BM58)"
+          },
+          "kind": "WeaponShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -98,6 +196,20 @@
       "items": [
         129,
         167
+      ],
+      "maps": [
+        {
+          "mapId": "BM58",
+          "chapterOrder": null,
+          "label": {
+            "en": "Granada & Port Torus Town Shop (BM58)",
+            "ja": "グラナダ・トーラス港 街ショップ (BM58)",
+            "vi": "Cửa hàng Thị trấn Granada & Cảng Torus (BM58)"
+          },
+          "kind": "ItemShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -112,6 +224,20 @@
         64,
         48,
         113
+      ],
+      "maps": [
+        {
+          "mapId": "BM58",
+          "chapterOrder": null,
+          "label": {
+            "en": "Granada & Port Torus Town Shop (BM58)",
+            "ja": "グラナダ・トーラス港 街ショップ (BM58)",
+            "vi": "Cửa hàng Thị trấn Granada & Cảng Torus (BM58)"
+          },
+          "kind": "WeaponShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -123,6 +249,20 @@
       "items": [
         129,
         167
+      ],
+      "maps": [
+        {
+          "mapId": "BM58",
+          "chapterOrder": null,
+          "label": {
+            "en": "Granada & Port Torus Town Shop (BM58)",
+            "ja": "グラナダ・トーラス港 街ショップ (BM58)",
+            "vi": "Cửa hàng Thị trấn Granada & Cảng Torus (BM58)"
+          },
+          "kind": "ItemShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -135,6 +275,20 @@
         56,
         49,
         65
+      ],
+      "maps": [
+        {
+          "mapId": "BM02",
+          "chapterOrder": 2,
+          "label": {
+            "en": "Map 2 (BM02) — Subduing the Bandits",
+            "ja": "第2章 (BM02) — 山賊討伐",
+            "vi": "Chương 2 (BM02) — Dẹp loạn sơn tặc"
+          },
+          "kind": "WeaponShop",
+          "x": 21,
+          "y": 22
+        }
       ]
     },
     {
@@ -147,6 +301,20 @@
         56,
         49,
         65
+      ],
+      "maps": [
+        {
+          "mapId": "BM15",
+          "chapterOrder": null,
+          "label": {
+            "en": "Welt / Verje World Map Shop (BM15)",
+            "ja": "ウエルト・ベルジェ周辺 拠点ショップ (BM15)",
+            "vi": "Cửa hàng Thế giới Welt / Verje (BM15)"
+          },
+          "kind": "WeaponShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -159,6 +327,20 @@
         56,
         49,
         65
+      ],
+      "maps": [
+        {
+          "mapId": "BM59",
+          "chapterOrder": null,
+          "label": {
+            "en": "Isla & Brahd Harbor Town Shop (BM59)",
+            "ja": "イスラ・ブラード港 街ショップ (BM59)",
+            "vi": "Cửa hàng Thị trấn Isla & Cảng Brahd (BM59)"
+          },
+          "kind": "WeaponShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -171,6 +353,20 @@
         56,
         49,
         65
+      ],
+      "maps": [
+        {
+          "mapId": "BM59",
+          "chapterOrder": null,
+          "label": {
+            "en": "Isla & Brahd Harbor Town Shop (BM59)",
+            "ja": "イスラ・ブラード港 街ショップ (BM59)",
+            "vi": "Cửa hàng Thị trấn Isla & Cảng Brahd (BM59)"
+          },
+          "kind": "WeaponShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -186,6 +382,20 @@
         37,
         72,
         113
+      ],
+      "maps": [
+        {
+          "mapId": "BM15",
+          "chapterOrder": null,
+          "label": {
+            "en": "Welt / Verje World Map Shop (BM15)",
+            "ja": "ウエルト・ベルジェ周辺 拠点ショップ (BM15)",
+            "vi": "Cửa hàng Thế giới Welt / Verje (BM15)"
+          },
+          "kind": "WeaponShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -198,6 +408,20 @@
         129,
         167,
         132
+      ],
+      "maps": [
+        {
+          "mapId": "BM15",
+          "chapterOrder": null,
+          "label": {
+            "en": "Welt / Verje World Map Shop (BM15)",
+            "ja": "ウエルト・ベルジェ周辺 拠点ショップ (BM15)",
+            "vi": "Cửa hàng Thế giới Welt / Verje (BM15)"
+          },
+          "kind": "ItemShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -215,6 +439,20 @@
         50,
         72,
         113
+      ],
+      "maps": [
+        {
+          "mapId": "BM07",
+          "chapterOrder": 7,
+          "label": {
+            "en": "Map 7 (BM07) — Liberation of Welt",
+            "ja": "第7章 (BM07) — ウェルト解放",
+            "vi": "Chương 7 (BM07) — Giải phóng Welt"
+          },
+          "kind": "WeaponShop",
+          "x": 17,
+          "y": 19
+        }
       ]
     },
     {
@@ -227,6 +465,20 @@
         130,
         166,
         170
+      ],
+      "maps": [
+        {
+          "mapId": "BM07",
+          "chapterOrder": 7,
+          "label": {
+            "en": "Map 7 (BM07) — Liberation of Welt",
+            "ja": "第7章 (BM07) — ウェルト解放",
+            "vi": "Chương 7 (BM07) — Giải phóng Welt"
+          },
+          "kind": "ItemShop",
+          "x": 13,
+          "y": 21
+        }
       ]
     },
     {
@@ -244,6 +496,20 @@
         50,
         72,
         113
+      ],
+      "maps": [
+        {
+          "mapId": "BM15",
+          "chapterOrder": null,
+          "label": {
+            "en": "Welt / Verje World Map Shop (BM15)",
+            "ja": "ウエルト・ベルジェ周辺 拠点ショップ (BM15)",
+            "vi": "Cửa hàng Thế giới Welt / Verje (BM15)"
+          },
+          "kind": "WeaponShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -256,6 +522,20 @@
         130,
         166,
         170
+      ],
+      "maps": [
+        {
+          "mapId": "BM15",
+          "chapterOrder": null,
+          "label": {
+            "en": "Welt / Verje World Map Shop (BM15)",
+            "ja": "ウエルト・ベルジェ周辺 拠点ショップ (BM15)",
+            "vi": "Cửa hàng Thế giới Welt / Verje (BM15)"
+          },
+          "kind": "ItemShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -273,6 +553,20 @@
         48,
         64,
         113
+      ],
+      "maps": [
+        {
+          "mapId": "BM09",
+          "chapterOrder": null,
+          "label": {
+            "en": "Extra / World Map (BM09)",
+            "ja": "外伝・ワールドマップ (BM09)",
+            "vi": "Bản đồ Phụ / Thế giới (BM09)"
+          },
+          "kind": "WeaponShop",
+          "x": 12,
+          "y": 7
+        }
       ]
     },
     {
@@ -286,6 +580,20 @@
         167,
         170,
         132
+      ],
+      "maps": [
+        {
+          "mapId": "BM09",
+          "chapterOrder": null,
+          "label": {
+            "en": "Extra / World Map (BM09)",
+            "ja": "外伝・ワールドマップ (BM09)",
+            "vi": "Bản đồ Phụ / Thế giới (BM09)"
+          },
+          "kind": "ItemShop",
+          "x": 10,
+          "y": 7
+        }
       ]
     },
     {
@@ -303,6 +611,20 @@
         48,
         64,
         113
+      ],
+      "maps": [
+        {
+          "mapId": "BM06",
+          "chapterOrder": 6,
+          "label": {
+            "en": "Map 6 (BM06) — Across the River (Town / Prep Shop)",
+            "ja": "第6章 (BM06) — 川を越えて (拠点・町ショップ)",
+            "vi": "Chương 6 (BM06) — Vượt sông (Cửa hàng Thị trấn / Chuẩn bị)"
+          },
+          "kind": "WeaponShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -316,6 +638,20 @@
         167,
         170,
         132
+      ],
+      "maps": [
+        {
+          "mapId": "BM06",
+          "chapterOrder": 6,
+          "label": {
+            "en": "Map 6 (BM06) — Across the River (Town / Prep Shop)",
+            "ja": "第6章 (BM06) — 川を越えて (拠点・町ショップ)",
+            "vi": "Chương 6 (BM06) — Vượt sông (Cửa hàng Thị trấn / Chuẩn bị)"
+          },
+          "kind": "ItemShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -329,6 +665,20 @@
         15,
         13,
         114
+      ],
+      "maps": [
+        {
+          "mapId": "BM90",
+          "chapterOrder": 9,
+          "label": {
+            "en": "Map 9 (BM90) — Two Paths (Secret Shop)",
+            "ja": "第9章 (BM90) — 二つの道 (秘密の店)",
+            "vi": "Chương 9 (BM90) — Hai ngả đường (Cửa hàng Bí mật)"
+          },
+          "kind": "SecretShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -346,6 +696,20 @@
         67,
         52,
         113
+      ],
+      "maps": [
+        {
+          "mapId": "BM10",
+          "chapterOrder": 10,
+          "label": {
+            "en": "Map 10 (BM10) — Freedom and Justice",
+            "ja": "第10章 (BM10) — 自由と正義",
+            "vi": "Chương 10 (BM10) — Tự do và Công lý"
+          },
+          "kind": "WeaponShop",
+          "x": 7,
+          "y": 21
+        }
       ]
     },
     {
@@ -359,6 +723,20 @@
         130,
         167,
         166
+      ],
+      "maps": [
+        {
+          "mapId": "BM10",
+          "chapterOrder": 10,
+          "label": {
+            "en": "Map 10 (BM10) — Freedom and Justice",
+            "ja": "第10章 (BM10) — 自由と正義",
+            "vi": "Chương 10 (BM10) — Tự do và Công lý"
+          },
+          "kind": "ItemShop",
+          "x": 2,
+          "y": 20
+        }
       ]
     },
     {
@@ -376,6 +754,20 @@
         67,
         52,
         113
+      ],
+      "maps": [
+        {
+          "mapId": "BM10",
+          "chapterOrder": 10,
+          "label": {
+            "en": "Map 10 (BM10) — Freedom and Justice (Town / Prep Shop)",
+            "ja": "第10章 (BM10) — 自由と正義 (拠点・町ショップ)",
+            "vi": "Chương 10 (BM10) — Tự do và Công lý (Cửa hàng Thị trấn / Chuẩn bị)"
+          },
+          "kind": "WeaponShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -389,6 +781,20 @@
         130,
         167,
         166
+      ],
+      "maps": [
+        {
+          "mapId": "BM10",
+          "chapterOrder": 10,
+          "label": {
+            "en": "Map 10 (BM10) — Freedom and Justice (Town / Prep Shop)",
+            "ja": "第10章 (BM10) — 自由と正義 (拠点・町ショップ)",
+            "vi": "Chương 10 (BM10) — Tự do và Công lý (Cửa hàng Thị trấn / Chuẩn bị)"
+          },
+          "kind": "ItemShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -402,6 +808,20 @@
         50,
         54,
         67
+      ],
+      "maps": [
+        {
+          "mapId": "BM74",
+          "chapterOrder": null,
+          "label": {
+            "en": "Extra / World Map (BM74)",
+            "ja": "外伝・ワールドマップ (BM74)",
+            "vi": "Bản đồ Phụ / Thế giới (BM74)"
+          },
+          "kind": "WeaponShop",
+          "x": 1,
+          "y": 7
+        }
       ]
     },
     {
@@ -413,6 +833,20 @@
       "items": [
         173,
         129
+      ],
+      "maps": [
+        {
+          "mapId": "BM74",
+          "chapterOrder": null,
+          "label": {
+            "en": "Extra / World Map (BM74)",
+            "ja": "外伝・ワールドマップ (BM74)",
+            "vi": "Bản đồ Phụ / Thế giới (BM74)"
+          },
+          "kind": "ItemShop",
+          "x": 3,
+          "y": 7
+        }
       ]
     },
     {
@@ -426,6 +860,20 @@
         50,
         54,
         67
+      ],
+      "maps": [
+        {
+          "mapId": "BM65",
+          "chapterOrder": 12,
+          "label": {
+            "en": "Map 12 (BM65) — The Youth from Brahd / Mars Harbor",
+            "ja": "第12章 (BM65) — ブラードの少年 / マルス港",
+            "vi": "Chương 12 (BM65) — Thiếu niên xứ Brahd / Cảng Mars"
+          },
+          "kind": "WeaponShop",
+          "x": 1,
+          "y": 7
+        }
       ]
     },
     {
@@ -437,6 +885,20 @@
       "items": [
         173,
         129
+      ],
+      "maps": [
+        {
+          "mapId": "BM65",
+          "chapterOrder": 12,
+          "label": {
+            "en": "Map 12 (BM65) — The Youth from Brahd / Mars Harbor",
+            "ja": "第12章 (BM65) — ブラードの少年 / マルス港",
+            "vi": "Chương 12 (BM65) — Thiếu niên xứ Brahd / Cảng Mars"
+          },
+          "kind": "ItemShop",
+          "x": 3,
+          "y": 7
+        }
       ]
     },
     {
@@ -450,6 +912,20 @@
         50,
         54,
         67
+      ],
+      "maps": [
+        {
+          "mapId": "BM65",
+          "chapterOrder": 12,
+          "label": {
+            "en": "Map 12 (BM65) — The Youth from Brahd / Mars Harbor (Town / Prep Shop)",
+            "ja": "第12章 (BM65) — ブラードの少年 / マルス港 (拠点・町ショップ)",
+            "vi": "Chương 12 (BM65) — Thiếu niên xứ Brahd / Cảng Mars (Cửa hàng Thị trấn / Chuẩn bị)"
+          },
+          "kind": "WeaponShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -461,6 +937,20 @@
       "items": [
         173,
         129
+      ],
+      "maps": [
+        {
+          "mapId": "BM65",
+          "chapterOrder": 12,
+          "label": {
+            "en": "Map 12 (BM65) — The Youth from Brahd / Mars Harbor (Town / Prep Shop)",
+            "ja": "第12章 (BM65) — ブラードの少年 / マルス港 (拠点・町ショップ)",
+            "vi": "Chương 12 (BM65) — Thiếu niên xứ Brahd / Cảng Mars (Cửa hàng Thị trấn / Chuẩn bị)"
+          },
+          "kind": "ItemShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -474,6 +964,20 @@
         50,
         54,
         67
+      ],
+      "maps": [
+        {
+          "mapId": "BM65",
+          "chapterOrder": 12,
+          "label": {
+            "en": "Map 12 (BM65) — The Youth from Brahd / Mars Harbor (Town / Prep Shop)",
+            "ja": "第12章 (BM65) — ブラードの少年 / マルス港 (拠点・町ショップ)",
+            "vi": "Chương 12 (BM65) — Thiếu niên xứ Brahd / Cảng Mars (Cửa hàng Thị trấn / Chuẩn bị)"
+          },
+          "kind": "WeaponShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -485,6 +989,20 @@
       "items": [
         173,
         129
+      ],
+      "maps": [
+        {
+          "mapId": "BM65",
+          "chapterOrder": 12,
+          "label": {
+            "en": "Map 12 (BM65) — The Youth from Brahd / Mars Harbor (Town / Prep Shop)",
+            "ja": "第12章 (BM65) — ブラードの少年 / マルス港 (拠点・町ショップ)",
+            "vi": "Chương 12 (BM65) — Thiếu niên xứ Brahd / Cảng Mars (Cửa hàng Thị trấn / Chuẩn bị)"
+          },
+          "kind": "ItemShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -499,6 +1017,20 @@
         16,
         41,
         113
+      ],
+      "maps": [
+        {
+          "mapId": "BM55",
+          "chapterOrder": 14,
+          "label": {
+            "en": "Map 14 (BM55) — Holmes the Hero / Town of Oaks",
+            "ja": "第14章 (BM55) — 勇者ホームズ / オークスの街",
+            "vi": "Chương 14 (BM55) — Dũng sĩ Holmes / Thị trấn Oaks"
+          },
+          "kind": "WeaponShop",
+          "x": 5,
+          "y": 14
+        }
       ]
     },
     {
@@ -510,6 +1042,20 @@
       "items": [
         168,
         136
+      ],
+      "maps": [
+        {
+          "mapId": "BM55",
+          "chapterOrder": 14,
+          "label": {
+            "en": "Map 14 (BM55) — Holmes the Hero / Town of Oaks",
+            "ja": "第14章 (BM55) — 勇者ホームズ / オークスの街",
+            "vi": "Chương 14 (BM55) — Dũng sĩ Holmes / Thị trấn Oaks"
+          },
+          "kind": "ItemShop",
+          "x": 6,
+          "y": 12
+        }
       ]
     },
     {
@@ -524,6 +1070,20 @@
         16,
         41,
         113
+      ],
+      "maps": [
+        {
+          "mapId": "BM55",
+          "chapterOrder": 14,
+          "label": {
+            "en": "Map 14 (BM55) — Holmes the Hero / Town of Oaks (Town / Prep Shop)",
+            "ja": "第14章 (BM55) — 勇者ホームズ / オークスの街 (拠点・町ショップ)",
+            "vi": "Chương 14 (BM55) — Dũng sĩ Holmes / Thị trấn Oaks (Cửa hàng Thị trấn / Chuẩn bị)"
+          },
+          "kind": "WeaponShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -535,6 +1095,20 @@
       "items": [
         168,
         136
+      ],
+      "maps": [
+        {
+          "mapId": "BM55",
+          "chapterOrder": 14,
+          "label": {
+            "en": "Map 14 (BM55) — Holmes the Hero / Town of Oaks (Town / Prep Shop)",
+            "ja": "第14章 (BM55) — 勇者ホームズ / オークスの街 (拠点・町ショップ)",
+            "vi": "Chương 14 (BM55) — Dũng sĩ Holmes / Thị trấn Oaks (Cửa hàng Thị trấn / Chuẩn bị)"
+          },
+          "kind": "ItemShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -549,6 +1123,20 @@
         16,
         41,
         113
+      ],
+      "maps": [
+        {
+          "mapId": "BM55",
+          "chapterOrder": 14,
+          "label": {
+            "en": "Map 14 (BM55) — Holmes the Hero / Town of Oaks (Town / Prep Shop)",
+            "ja": "第14章 (BM55) — 勇者ホームズ / オークスの街 (拠点・町ショップ)",
+            "vi": "Chương 14 (BM55) — Dũng sĩ Holmes / Thị trấn Oaks (Cửa hàng Thị trấn / Chuẩn bị)"
+          },
+          "kind": "WeaponShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -560,6 +1148,20 @@
       "items": [
         168,
         136
+      ],
+      "maps": [
+        {
+          "mapId": "BM55",
+          "chapterOrder": 14,
+          "label": {
+            "en": "Map 14 (BM55) — Holmes the Hero / Town of Oaks (Town / Prep Shop)",
+            "ja": "第14章 (BM55) — 勇者ホームズ / オークスの街 (拠点・町ショップ)",
+            "vi": "Chương 14 (BM55) — Dũng sĩ Holmes / Thị trấn Oaks (Cửa hàng Thị trấn / Chuẩn bị)"
+          },
+          "kind": "ItemShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -574,6 +1176,20 @@
         16,
         41,
         113
+      ],
+      "maps": [
+        {
+          "mapId": "BM55",
+          "chapterOrder": 14,
+          "label": {
+            "en": "Map 14 (BM55) — Holmes the Hero / Town of Oaks (Town / Prep Shop)",
+            "ja": "第14章 (BM55) — 勇者ホームズ / オークスの街 (拠点・町ショップ)",
+            "vi": "Chương 14 (BM55) — Dũng sĩ Holmes / Thị trấn Oaks (Cửa hàng Thị trấn / Chuẩn bị)"
+          },
+          "kind": "WeaponShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -585,6 +1201,20 @@
       "items": [
         168,
         136
+      ],
+      "maps": [
+        {
+          "mapId": "BM55",
+          "chapterOrder": 14,
+          "label": {
+            "en": "Map 14 (BM55) — Holmes the Hero / Town of Oaks (Town / Prep Shop)",
+            "ja": "第14章 (BM55) — 勇者ホームズ / オークスの街 (拠点・町ショップ)",
+            "vi": "Chương 14 (BM55) — Dũng sĩ Holmes / Thị trấn Oaks (Cửa hàng Thị trấn / Chuẩn bị)"
+          },
+          "kind": "ItemShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -602,6 +1232,20 @@
         49,
         65,
         113
+      ],
+      "maps": [
+        {
+          "mapId": "BM72",
+          "chapterOrder": null,
+          "label": {
+            "en": "Extra / World Map (BM72)",
+            "ja": "外伝・ワールドマップ (BM72)",
+            "vi": "Bản đồ Phụ / Thế giới (BM72)"
+          },
+          "kind": "WeaponShop",
+          "x": 6,
+          "y": 16
+        }
       ]
     },
     {
@@ -615,6 +1259,20 @@
         167,
         132,
         170
+      ],
+      "maps": [
+        {
+          "mapId": "BM72",
+          "chapterOrder": null,
+          "label": {
+            "en": "Extra / World Map (BM72)",
+            "ja": "外伝・ワールドマップ (BM72)",
+            "vi": "Bản đồ Phụ / Thế giới (BM72)"
+          },
+          "kind": "ItemShop",
+          "x": 8,
+          "y": 16
+        }
       ]
     },
     {
@@ -632,6 +1290,20 @@
         49,
         65,
         113
+      ],
+      "maps": [
+        {
+          "mapId": "BM96",
+          "chapterOrder": null,
+          "label": {
+            "en": "Extra / World Map (BM96)",
+            "ja": "外伝・ワールドマップ (BM96)",
+            "vi": "Bản đồ Phụ / Thế giới (BM96)"
+          },
+          "kind": "WeaponShop",
+          "x": 6,
+          "y": 16
+        }
       ]
     },
     {
@@ -645,6 +1317,20 @@
         167,
         132,
         170
+      ],
+      "maps": [
+        {
+          "mapId": "BM96",
+          "chapterOrder": null,
+          "label": {
+            "en": "Extra / World Map (BM96)",
+            "ja": "外伝・ワールドマップ (BM96)",
+            "vi": "Bản đồ Phụ / Thế giới (BM96)"
+          },
+          "kind": "ItemShop",
+          "x": 8,
+          "y": 16
+        }
       ]
     },
     {
@@ -658,6 +1344,20 @@
         42,
         71,
         13
+      ],
+      "maps": [
+        {
+          "mapId": "BM12",
+          "chapterOrder": 18,
+          "label": {
+            "en": "Map 18 (BM12) — The Black Forest (Secret Shop)",
+            "ja": "第18章 (BM12) — 黒い森 / ルキノの森 (秘密の店)",
+            "vi": "Chương 18 (BM12) — Rừng Đen / Rừng Lukino (Cửa hàng Bí mật)"
+          },
+          "kind": "SecretShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -675,6 +1375,20 @@
         65,
         66,
         113
+      ],
+      "maps": [
+        {
+          "mapId": "BM92",
+          "chapterOrder": 19,
+          "label": {
+            "en": "Map 19 (BM92) — A Chance Encounter",
+            "ja": "第19章 (BM92) — 巡り会い",
+            "vi": "Chương 19 (BM92) — Cuộc tương phùng"
+          },
+          "kind": "WeaponShop",
+          "x": 12,
+          "y": 2
+        }
       ]
     },
     {
@@ -688,6 +1402,20 @@
         167,
         168,
         132
+      ],
+      "maps": [
+        {
+          "mapId": "BM92",
+          "chapterOrder": 19,
+          "label": {
+            "en": "Map 19 (BM92) — A Chance Encounter",
+            "ja": "第19章 (BM92) — 巡り会い",
+            "vi": "Chương 19 (BM92) — Cuộc tương phùng"
+          },
+          "kind": "ItemShop",
+          "x": 13,
+          "y": 8
+        }
       ]
     },
     {
@@ -705,6 +1433,20 @@
         65,
         66,
         113
+      ],
+      "maps": [
+        {
+          "mapId": "BM92",
+          "chapterOrder": 19,
+          "label": {
+            "en": "Map 19 (BM92) — A Chance Encounter (Town / Prep Shop)",
+            "ja": "第19章 (BM92) — 巡り会い (拠点・町ショップ)",
+            "vi": "Chương 19 (BM92) — Cuộc tương phùng (Cửa hàng Thị trấn / Chuẩn bị)"
+          },
+          "kind": "WeaponShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -718,6 +1460,20 @@
         167,
         168,
         132
+      ],
+      "maps": [
+        {
+          "mapId": "BM92",
+          "chapterOrder": 19,
+          "label": {
+            "en": "Map 19 (BM92) — A Chance Encounter (Town / Prep Shop)",
+            "ja": "第19章 (BM92) — 巡り会い (拠点・町ショップ)",
+            "vi": "Chương 19 (BM92) — Cuộc tương phùng (Cửa hàng Thị trấn / Chuẩn bị)"
+          },
+          "kind": "ItemShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -735,6 +1491,20 @@
         54,
         51,
         73
+      ],
+      "maps": [
+        {
+          "mapId": "BM104",
+          "chapterOrder": 15,
+          "label": {
+            "en": "Map 15 (BM104) — The Oasis Brahd",
+            "ja": "第15章 (BM104) — オアシスの街 / オアシスブラード",
+            "vi": "Chương 15 (BM104) — Ốc đảo Brahd"
+          },
+          "kind": "WeaponShop",
+          "x": 8,
+          "y": 12
+        }
       ]
     },
     {
@@ -748,6 +1518,20 @@
         36,
         62,
         70
+      ],
+      "maps": [
+        {
+          "mapId": "BM104",
+          "chapterOrder": 15,
+          "label": {
+            "en": "Map 15 (BM104) — The Oasis Brahd (Secret Shop)",
+            "ja": "第15章 (BM104) — オアシスの街 / オアシスブラード (秘密の店)",
+            "vi": "Chương 15 (BM104) — Ốc đảo Brahd (Cửa hàng Bí mật)"
+          },
+          "kind": "SecretShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -765,6 +1549,20 @@
         54,
         51,
         73
+      ],
+      "maps": [
+        {
+          "mapId": "BM108",
+          "chapterOrder": 22,
+          "label": {
+            "en": "Map 22 (BM108) — Old General Zachariah",
+            "ja": "第22章 (BM108) — 老将ザカリア",
+            "vi": "Chương 22 (BM108) — Lão tướng Zachariah"
+          },
+          "kind": "WeaponShop",
+          "x": 8,
+          "y": 12
+        }
       ]
     },
     {
@@ -778,6 +1576,20 @@
         36,
         62,
         70
+      ],
+      "maps": [
+        {
+          "mapId": "BM108",
+          "chapterOrder": 22,
+          "label": {
+            "en": "Map 22 (BM108) — Old General Zachariah (Secret Shop)",
+            "ja": "第22章 (BM108) — 老将ザカリア (秘密の店)",
+            "vi": "Chương 22 (BM108) — Lão tướng Zachariah (Cửa hàng Bí mật)"
+          },
+          "kind": "SecretShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -795,6 +1607,20 @@
         54,
         51,
         73
+      ],
+      "maps": [
+        {
+          "mapId": "BM97",
+          "chapterOrder": null,
+          "label": {
+            "en": "Extra / World Map (BM97)",
+            "ja": "外伝・ワールドマップ (BM97)",
+            "vi": "Bản đồ Phụ / Thế giới (BM97)"
+          },
+          "kind": "WeaponShop",
+          "x": 8,
+          "y": 12
+        }
       ]
     },
     {
@@ -812,6 +1638,20 @@
         54,
         51,
         73
+      ],
+      "maps": [
+        {
+          "mapId": "BM108",
+          "chapterOrder": 22,
+          "label": {
+            "en": "Map 22 (BM108) — Old General Zachariah (Town / Prep Shop)",
+            "ja": "第22章 (BM108) — 老将ザカリア (拠点・町ショップ)",
+            "vi": "Chương 22 (BM108) — Lão tướng Zachariah (Cửa hàng Thị trấn / Chuẩn bị)"
+          },
+          "kind": "WeaponShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -829,6 +1669,20 @@
         53,
         65,
         66
+      ],
+      "maps": [
+        {
+          "mapId": "BM13",
+          "chapterOrder": 24,
+          "label": {
+            "en": "Map 24 (BM13) — The River of Reeve",
+            "ja": "第24章 (BM13) — リーヴェの大河",
+            "vi": "Chương 24 (BM13) — Đại hà Reeve"
+          },
+          "kind": "WeaponShop",
+          "x": 21,
+          "y": 6
+        }
       ]
     },
     {
@@ -842,6 +1696,20 @@
         166,
         170,
         136
+      ],
+      "maps": [
+        {
+          "mapId": "BM13",
+          "chapterOrder": 24,
+          "label": {
+            "en": "Map 24 (BM13) — The River of Reeve",
+            "ja": "第24章 (BM13) — リーヴェの大河",
+            "vi": "Chương 24 (BM13) — Đại hà Reeve"
+          },
+          "kind": "ItemShop",
+          "x": 20,
+          "y": 2
+        }
       ]
     },
     {
@@ -859,6 +1727,20 @@
         53,
         65,
         66
+      ],
+      "maps": [
+        {
+          "mapId": "BM13",
+          "chapterOrder": 24,
+          "label": {
+            "en": "Map 24 (BM13) — The River of Reeve (Town / Prep Shop)",
+            "ja": "第24章 (BM13) — リーヴェの大河 (拠点・町ショップ)",
+            "vi": "Chương 24 (BM13) — Đại hà Reeve (Cửa hàng Thị trấn / Chuẩn bị)"
+          },
+          "kind": "WeaponShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -872,6 +1754,20 @@
         166,
         170,
         136
+      ],
+      "maps": [
+        {
+          "mapId": "BM13",
+          "chapterOrder": 24,
+          "label": {
+            "en": "Map 24 (BM13) — The River of Reeve (Town / Prep Shop)",
+            "ja": "第24章 (BM13) — リーヴェの大河 (拠点・町ショップ)",
+            "vi": "Chương 24 (BM13) — Đại hà Reeve (Cửa hàng Thị trấn / Chuẩn bị)"
+          },
+          "kind": "ItemShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -885,6 +1781,20 @@
         122,
         126,
         124
+      ],
+      "maps": [
+        {
+          "mapId": "BM28",
+          "chapterOrder": 25,
+          "label": {
+            "en": "Map 25 (BM28) — Desert Storm (Secret Shop)",
+            "ja": "第25章 (BM28) — 砂漠の嵐 (秘密の店)",
+            "vi": "Chương 25 (BM28) — Bão cát sa mạc (Cửa hàng Bí mật)"
+          },
+          "kind": "SecretShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -902,6 +1812,20 @@
         41,
         75,
         113
+      ],
+      "maps": [
+        {
+          "mapId": "BM16",
+          "chapterOrder": 26,
+          "label": {
+            "en": "Map 26A (BM16) — Ghost Operation",
+            "ja": "第26章A (BM16) — 幽霊作戦",
+            "vi": "Chương 26A (BM16) — Chiến dịch Bóng ma"
+          },
+          "kind": "WeaponShop",
+          "x": 13,
+          "y": 9
+        }
       ]
     },
     {
@@ -915,6 +1839,20 @@
         167,
         166,
         170
+      ],
+      "maps": [
+        {
+          "mapId": "BM16",
+          "chapterOrder": 26,
+          "label": {
+            "en": "Map 26A (BM16) — Ghost Operation",
+            "ja": "第26章A (BM16) — 幽霊作戦",
+            "vi": "Chương 26A (BM16) — Chiến dịch Bóng ma"
+          },
+          "kind": "ItemShop",
+          "x": 15,
+          "y": 16
+        }
       ]
     },
     {
@@ -928,6 +1866,20 @@
         12,
         76,
         74
+      ],
+      "maps": [
+        {
+          "mapId": "BM16",
+          "chapterOrder": 26,
+          "label": {
+            "en": "Map 26A (BM16) — Ghost Operation (Secret Shop)",
+            "ja": "第26章A (BM16) — 幽霊作戦 (秘密の店)",
+            "vi": "Chương 26A (BM16) — Chiến dịch Bóng ma (Cửa hàng Bí mật)"
+          },
+          "kind": "SecretShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -945,6 +1897,20 @@
         41,
         75,
         113
+      ],
+      "maps": [
+        {
+          "mapId": "BM16",
+          "chapterOrder": 26,
+          "label": {
+            "en": "Map 26A (BM16) — Ghost Operation (Town / Prep Shop)",
+            "ja": "第26章A (BM16) — 幽霊作戦 (拠点・町ショップ)",
+            "vi": "Chương 26A (BM16) — Chiến dịch Bóng ma (Cửa hàng Thị trấn / Chuẩn bị)"
+          },
+          "kind": "WeaponShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -958,6 +1924,20 @@
         167,
         166,
         170
+      ],
+      "maps": [
+        {
+          "mapId": "BM16",
+          "chapterOrder": 26,
+          "label": {
+            "en": "Map 26A (BM16) — Ghost Operation (Town / Prep Shop)",
+            "ja": "第26章A (BM16) — 幽霊作戦 (拠点・町ショップ)",
+            "vi": "Chương 26A (BM16) — Chiến dịch Bóng ma (Cửa hàng Thị trấn / Chuẩn bị)"
+          },
+          "kind": "ItemShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -975,6 +1955,20 @@
         52,
         51,
         73
+      ],
+      "maps": [
+        {
+          "mapId": "BM105",
+          "chapterOrder": 29,
+          "label": {
+            "en": "Map 29 (BM105) — Flag of the Sea Lion",
+            "ja": "第29章 (BM105) — 海獅子の旗",
+            "vi": "Chương 29 (BM105) — Ngọn cờ Hải Sư"
+          },
+          "kind": "WeaponShop",
+          "x": 13,
+          "y": 12
+        }
       ]
     },
     {
@@ -988,6 +1982,20 @@
         167,
         132,
         170
+      ],
+      "maps": [
+        {
+          "mapId": "BM105",
+          "chapterOrder": 29,
+          "label": {
+            "en": "Map 29 (BM105) — Flag of the Sea Lion",
+            "ja": "第29章 (BM105) — 海獅子の旗",
+            "vi": "Chương 29 (BM105) — Ngọn cờ Hải Sư"
+          },
+          "kind": "ItemShop",
+          "x": 16,
+          "y": 13
+        }
       ]
     },
     {
@@ -1005,6 +2013,20 @@
         52,
         51,
         73
+      ],
+      "maps": [
+        {
+          "mapId": "BM105",
+          "chapterOrder": 29,
+          "label": {
+            "en": "Map 29 (BM105) — Flag of the Sea Lion (Town / Prep Shop)",
+            "ja": "第29章 (BM105) — 海獅子の旗 (拠点・町ショップ)",
+            "vi": "Chương 29 (BM105) — Ngọn cờ Hải Sư (Cửa hàng Thị trấn / Chuẩn bị)"
+          },
+          "kind": "WeaponShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -1018,6 +2040,20 @@
         167,
         132,
         170
+      ],
+      "maps": [
+        {
+          "mapId": "BM105",
+          "chapterOrder": 29,
+          "label": {
+            "en": "Map 29 (BM105) — Flag of the Sea Lion (Town / Prep Shop)",
+            "ja": "第29章 (BM105) — 海獅子の旗 (拠点・町ショップ)",
+            "vi": "Chương 29 (BM105) — Ngọn cờ Hải Sư (Cửa hàng Thị trấn / Chuẩn bị)"
+          },
+          "kind": "ItemShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -1035,6 +2071,20 @@
         10,
         18,
         9
+      ],
+      "maps": [
+        {
+          "mapId": "BM76",
+          "chapterOrder": 30,
+          "label": {
+            "en": "Map 30 (BM76) — The Legendary Swordsman",
+            "ja": "第30章 (BM76) — 伝説の剣士",
+            "vi": "Chương 30 (BM76) — Kiếm sĩ huyền thoại"
+          },
+          "kind": "WeaponShop",
+          "x": 18,
+          "y": 11
+        }
       ]
     },
     {
@@ -1052,6 +2102,20 @@
         10,
         18,
         9
+      ],
+      "maps": [
+        {
+          "mapId": "BM76",
+          "chapterOrder": 30,
+          "label": {
+            "en": "Map 30 (BM76) — The Legendary Swordsman (Town / Prep Shop)",
+            "ja": "第30章 (BM76) — 伝説の剣士 (拠点・町ショップ)",
+            "vi": "Chương 30 (BM76) — Kiếm sĩ huyền thoại (Cửa hàng Thị trấn / Chuẩn bị)"
+          },
+          "kind": "WeaponShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -1069,6 +2133,20 @@
         53,
         66,
         113
+      ],
+      "maps": [
+        {
+          "mapId": "BM18",
+          "chapterOrder": 35,
+          "label": {
+            "en": "Map 35 (BM18) — Julius...",
+            "ja": "第35章 (BM18) — ジュリアス…",
+            "vi": "Chương 35 (BM18) — Julius..."
+          },
+          "kind": "WeaponShop",
+          "x": 16,
+          "y": 15
+        }
       ]
     },
     {
@@ -1082,6 +2160,20 @@
         166,
         165,
         132
+      ],
+      "maps": [
+        {
+          "mapId": "BM18",
+          "chapterOrder": 35,
+          "label": {
+            "en": "Map 35 (BM18) — Julius...",
+            "ja": "第35章 (BM18) — ジュリアス…",
+            "vi": "Chương 35 (BM18) — Julius..."
+          },
+          "kind": "ItemShop",
+          "x": 14,
+          "y": 15
+        }
       ]
     },
     {
@@ -1099,6 +2191,20 @@
         53,
         66,
         113
+      ],
+      "maps": [
+        {
+          "mapId": "BM18",
+          "chapterOrder": 35,
+          "label": {
+            "en": "Map 35 (BM18) — Julius... (Town / Prep Shop)",
+            "ja": "第35章 (BM18) — ジュリアス… (拠点・町ショップ)",
+            "vi": "Chương 35 (BM18) — Julius... (Cửa hàng Thị trấn / Chuẩn bị)"
+          },
+          "kind": "WeaponShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -1112,6 +2218,20 @@
         166,
         165,
         132
+      ],
+      "maps": [
+        {
+          "mapId": "BM18",
+          "chapterOrder": 35,
+          "label": {
+            "en": "Map 35 (BM18) — Julius... (Town / Prep Shop)",
+            "ja": "第35章 (BM18) — ジュリアス… (拠点・町ショップ)",
+            "vi": "Chương 35 (BM18) — Julius... (Cửa hàng Thị trấn / Chuẩn bị)"
+          },
+          "kind": "ItemShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -1129,6 +2249,20 @@
         52,
         72,
         114
+      ],
+      "maps": [
+        {
+          "mapId": "BM20",
+          "chapterOrder": null,
+          "label": {
+            "en": "Extra / World Map (BM20)",
+            "ja": "外伝・ワールドマップ (BM20)",
+            "vi": "Bản đồ Phụ / Thế giới (BM20)"
+          },
+          "kind": "WeaponShop",
+          "x": 17,
+          "y": 6
+        }
       ]
     },
     {
@@ -1142,6 +2276,20 @@
         168,
         170,
         136
+      ],
+      "maps": [
+        {
+          "mapId": "BM20",
+          "chapterOrder": null,
+          "label": {
+            "en": "Extra / World Map (BM20)",
+            "ja": "外伝・ワールドマップ (BM20)",
+            "vi": "Bản đồ Phụ / Thế giới (BM20)"
+          },
+          "kind": "ItemShop",
+          "x": 16,
+          "y": 6
+        }
       ]
     },
     {
@@ -1159,6 +2307,20 @@
         52,
         72,
         114
+      ],
+      "maps": [
+        {
+          "mapId": "BM20",
+          "chapterOrder": null,
+          "label": {
+            "en": "Western Frontier / Salia Hub (BM20)",
+            "ja": "サリア西部・拠点ショップ (BM20)",
+            "vi": "Cửa hàng Tiền tuyến Tây Salia (BM20)"
+          },
+          "kind": "WeaponShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -1172,6 +2334,20 @@
         168,
         170,
         136
+      ],
+      "maps": [
+        {
+          "mapId": "BM20",
+          "chapterOrder": null,
+          "label": {
+            "en": "Western Frontier / Salia Hub (BM20)",
+            "ja": "サリア西部・拠点ショップ (BM20)",
+            "vi": "Cửa hàng Tiền tuyến Tây Salia (BM20)"
+          },
+          "kind": "ItemShop",
+          "x": null,
+          "y": null
+        }
       ]
     },
     {
@@ -1185,6 +2361,20 @@
         101,
         102,
         104
+      ],
+      "maps": [
+        {
+          "mapId": "BM79",
+          "chapterOrder": 31,
+          "label": {
+            "en": "Map 31 (BM79) — Traitor... (Secret Shop)",
+            "ja": "第31章 (BM79) — 裏切り者… (秘密の店)",
+            "vi": "Chương 31 (BM79) — Kẻ phản bội... (Cửa hàng Bí mật)"
+          },
+          "kind": "SecretShop",
+          "x": null,
+          "y": null
+        }
       ]
     }
   ],

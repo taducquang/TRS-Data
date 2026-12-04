@@ -347,6 +347,30 @@ def main() -> int:
         ic_idx = sk.get("iconIndex")
         if not isinstance(ic_idx, int) or not (0 <= ic_idx <= 255):
             errors.append(f"skills.json: skill#{sk.get('id')} invalid iconIndex {ic_idx!r}")
+        for lr in (sk.get("learners") or {}).get("characters") or []:
+            l_cid = lr.get("charId")
+            l_ch = char_by_id.get(l_cid, {})
+            if l_ch.get("role") != "playable" or l_cid in (26, 42):
+                errors.append(f"skills.json: skill#{sk.get('id')} non-playable learner char#{l_cid} ({l_ch.get('name')})")
+                break
+
+    # 5b. Shops & map/town location refs
+    shops_data = json.loads((data_dir / "shops.json").read_text("utf-8"))
+    shop_entries_chk = shops_data.get("entries", [])
+    if len(shop_entries_chk) != 85:
+        errors.append(f"shops.json: expected 85 entries, got {len(shop_entries_chk)}")
+    shops_with_map = 0
+    for sh_c in shop_entries_chk:
+        m_refs = sh_c.get("maps")
+        if not isinstance(m_refs, list) or not m_refs:
+            errors.append(f"shops.json: shop#{sh_c.get('index')} missing non-empty maps array")
+            break
+        for mr in m_refs:
+            assert_trilingual_field(mr.get("label"), f"shop#{sh_c.get('index')}.maps.label", errors)
+        if any(mr.get("mapId") for mr in m_refs):
+            shops_with_map += 1
+    if shops_with_map < 37:
+        errors.append(f"shops.json: expected >=37 shops with verified mapId links, got {shops_with_map}")
 
     # 6. Walkthrough tri-lingual chapters & ending slides
     wt = json.loads((data_dir / "walkthrough.json").read_text("utf-8"))
