@@ -204,11 +204,29 @@ def main() -> int:
                 if alpha_ef != 0:
                     errors.append(f"portraits/{ef_check}: expected corner alpha=0 (transparent), got {alpha_ef}")
 
-    # Alternate outfit checks (#33 San -> BF058, #152 Russ -> BF100, #21 Mel -> BF006, #49 Tia -> BF417)
-    for alt_cid, alt_bf in ((33, "BF058"), (152, "BF100"), (21, "BF006"), (49, "BF417")):
+    # Alternate & story portrait checks (including BF650+classId isFemale cards & EF500..535 story variants)
+    for alt_cid, alt_bf in (
+        (1, "EF502"), (1, "EF503"),
+        (5, "BF334"), (5, "EF504"),
+        (10, "EF507"), (10, "EF508"), (10, "EF521"), (10, "BF425"), (10, "BF416"), (10, "BF008"),
+        (12, "BF386"), (12, "EF532"), (12, "EF533"),
+        (20, "EF501"), (20, "EF527"),
+        (21, "BF006"),
+        (22, "BF346"), (22, "EF509"),
+        (33, "BF058"),
+        (37, "EF513"), (37, "EF514"), (37, "EF530"),
+        (47, "EF500"),
+        (49, "BF417"), (49, "EF525"),
+        (76, "EF505"), (78, "EF506"),
+        (89, "BF364"), (132, "BF430"),
+        (152, "BF100"), (156, "EF510"), (162, "EF534"),
+        (206, "BF768"), (228, "BF790"), (266, "BF052"),
+    ):
         ch_a = char_by_id.get(alt_cid, {})
         if alt_bf not in [p.get("id") for p in ch_a.get("portraits") or []]:
-            errors.append(f"characters.json: char#{alt_cid} missing alternate portrait {alt_bf}")
+            errors.append(f"characters.json: char#{alt_cid} missing portrait {alt_bf}")
+    if not char_by_id.get(12, {}).get("talkPortraitPath"):
+        errors.append("characters.json: Zieg (#12) missing talkPortraitPath (expected EF533)")
 
     # 2. Classes
     classes = json.loads((data_dir / "classes.json").read_text("utf-8"))
@@ -218,8 +236,15 @@ def main() -> int:
     if cls_by_id.get(4, {}).get("name", {}).get("en") != "Mage":
         errors.append(f"classes.json: id=4 expected 'Mage', got {cls_by_id.get(4, {}).get('name')}")
     cls_with_card = sum(1 for cl in classes if cl.get("classPortraitPath"))
-    if cls_with_card < 105:
-        errors.append(f"classes.json: expected >=105 valid (non-placeholder) classPortraitPath entries, got {cls_with_card}")
+    if cls_with_card < 107:
+        errors.append(f"classes.json: expected >=107 valid (non-placeholder) classPortraitPath entries, got {cls_with_card}")
+    cls_with_alt = sum(1 for cl in classes if cl.get("altClassPortraitPath"))
+    if cls_with_alt < 30:
+        errors.append(f"classes.json: expected >=30 valid BF653..BF792 altClassPortraitPath entries, got {cls_with_alt}")
+    if cls_by_id.get(5, {}).get("classPortraitPath") != "assets/sprites/portraits_bf/BF655.webp":
+        errors.append(f"classes.json: Troubadour (#5) expected BF655, got {cls_by_id.get(5, {}).get('classPortraitPath')}")
+    if cls_by_id.get(142, {}).get("classPortraitPath") != "assets/sprites/portraits_bf/BF792.webp":
+        errors.append(f"classes.json: Queen (#142) expected BF792, got {cls_by_id.get(142, {}).get('classPortraitPath')}")
     xbox_md5s: set[str] = set()
     import hashlib
     for xb_name in ("BF533.webp", "BF505.webp"):
@@ -232,12 +257,12 @@ def main() -> int:
         if cl.get("classBaseHp") is None or cl.get("maxHpCap") != 60 or cl.get("luckCap") != 30 or cl.get("movCap") != 12:
             errors.append(f"classes.json: class#{cl.get('id')} missing classBaseHp or caps (60/30/12)")
             break
-        cp = cl.get("classPortraitPath")
-        if cp and xbox_md5s:
-            with Image.open(static_dir / cp) as im_c:
-                if hashlib.md5(im_c.convert("RGBA").tobytes()).hexdigest() in xbox_md5s:
-                    errors.append(f"classes.json: class#{cl.get('id')} references X-box placeholder {cp}")
-                    break
+        for cp in (cl.get("classPortraitPath"), cl.get("altClassPortraitPath")):
+            if cp and xbox_md5s:
+                with Image.open(static_dir / cp) as im_c:
+                    if hashlib.md5(im_c.convert("RGBA").tobytes()).hexdigest() in xbox_md5s:
+                        errors.append(f"classes.json: class#{cl.get('id')} references X-box placeholder {cp}")
+                        break
 
     # 3. Items & item descriptions
     items = json.loads((data_dir / "items.json").read_text("utf-8"))
@@ -475,7 +500,12 @@ def main() -> int:
     raw_ef_names = [pa["id"] for pa in portrait_anims if re.match(r"^EF\d+$", (pa.get("characterName") or {}).get("en", ""))]
     if raw_ef_names:
         errors.append(f"animations.json: portraitAnims with bare EFxxx fallback names: {raw_ef_names[:10]}")
-    for exp_eid, exp_cname in (("EF006", "Mel"), ("EF058", "San"), ("EF417", "Tia"), ("EF499", "Runan"), ("EF513", "Holmes")):
+    for exp_eid, exp_cname in (
+        ("EF006", "Mel"), ("EF058", "San"), ("EF334", "Sasha"), ("EF346", "Meriel"),
+        ("EF386", "Zieg"), ("EF417", "Tia"), ("EF499", "Runan"), ("EF500", "Sennet"),
+        ("EF504", "Sasha"), ("EF505", "Stephanie"), ("EF506", "Theodora"), ("EF507", "Enteh"),
+        ("EF513", "Holmes"), ("EF525", "Tia"), ("EF533", "Zieg"), ("EF534", "Carla"),
+    ):
         got_cname = (pa_by_id.get(exp_eid, {}).get("characterName") or {}).get("en")
         if got_cname != exp_cname:
             errors.append(f"animations.json: {exp_eid} expected characterName={exp_cname!r}, got {got_cname!r}")
@@ -512,25 +542,43 @@ def main() -> int:
     if not bm04_houses or bm04_houses[0].get("dialogueFileId") != "MB1_MB4":
         errors.append(f"maps/BM04.json: (2,2) House missing dialogueFileId=MB1_MB4 ({bm04_houses})")
 
-    # 10b. Unused.json truthfulness (0 Standard/System/Special/Duplicate, and 0 active portraits BF501..652/BF801..976/BF214/BF499/alts/NPCs)
+    # 10b. Unused.json truthfulness (0 Standard/System/Special/Duplicate, 0 active BF/EF portraits, and 0 missing asset files)
     unused_json = json.loads((data_dir / "unused.json").read_text("utf-8"))
     unused_items = unused_json.get("items", [])
     bad_unused = [x.get("status") for x in unused_items if x.get("status") not in ("Suspect", "Stub")]
     if bad_unused:
         errors.append(f"unused.json: found {len(bad_unused)} non-(Suspect|Stub) items")
-    forbidden_unused_portraits = (
-        set(range(501, 653))
+    xbox_card_ids = {505, 508, 512, 514, 516, 518, 526, 533, 536, 583, 642, 656, 684}
+    forbidden_unused_bf = (
+        (set(range(501, 800)) - xbox_card_ids)
         | set(range(801, 977))
-        | {214, 499, 6, 8, 28, 48, 56, 58, 100, 170, 331, 414, 417, 425, 426, 432, 498}
+        | {214, 499, 6, 8, 48, 52, 56, 58, 100, 170, 331, 333, 334, 344, 346, 364, 386, 414, 416, 417, 425, 426, 430, 431, 432, 498}
     )
+    forbidden_unused_ef = {
+        8, 52, 331, 333, 334, 344, 346, 364, 386, 414, 416, 417, 425, 426, 430, 431, 432, 498,
+        500, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 512, 513, 514, 520, 521, 522, 523,
+        524, 525, 527, 528, 529, 530, 532, 533, 534, 535,
+    }
     leaked_active_bf: list[str] = []
+    missing_unused_imgs: list[str] = []
     for x in unused_items:
+        rel_u = x.get("imageRelPath")
+        if rel_u and not (static_dir / rel_u).exists():
+            missing_unused_imgs.append(rel_u)
         if x.get("category") == "Portraits":
-            m_bf = re.search(r"(?:BF|EF)(\d+)", str(x.get("name") or x.get("id") or ""))
-            if m_bf and int(m_bf.group(1)) in forbidden_unused_portraits:
-                leaked_active_bf.append(str(x.get("name")))
+            iid_u = str(x.get("id") or "")
+            m_bf = re.search(r"(?:BF|EF)(\d+)", str(x.get("name") or iid_u))
+            if m_bf:
+                p_u = int(m_bf.group(1))
+                if iid_u.startswith("ie1:") or "EF" in str(x.get("name") or ""):
+                    if p_u in forbidden_unused_ef:
+                        leaked_active_bf.append(str(x.get("name")))
+                elif p_u in forbidden_unused_bf:
+                    leaked_active_bf.append(str(x.get("name")))
     if leaked_active_bf:
         errors.append(f"unused.json: active portraits leaked into unused list: {leaked_active_bf[:10]}")
+    if missing_unused_imgs:
+        errors.append(f"unused.json: missing imageRelPath files on disk: {missing_unused_imgs[:10]}")
 
     # 11. Size budgets (<250 MB total static/, <25 MB max single file)
     total_bytes = 0

@@ -195,9 +195,9 @@
 			</h1>
 			<p class="max-w-3xl text-sm text-trs-muted">
 				{loc({
-					en: `Filtered exclusively to genuine cut, unreferenced, orphaned, stub, and debug PS1 assets (${report ? report.items.length.toLocaleString() : '602'} Suspect/Stub items, zero active BF/Standard files) plus 12 missing ID gap analyses.`,
-					ja: `現役ファイル（BF501..652・BF801..976・BF214・BF499等）を完全除外し、真に未使用・未参照・孤立・欠番の資産${report ? report.items.length.toLocaleString() : '602'}件と欠番ID解析12種のみを厳選収録。`,
-					vi: `Chỉ liệt kê ${report ? report.items.length.toLocaleString() : '602'} tài nguyên thực sự bị cắt, không tham chiếu, mồ côi hoặc rỗng (loại bỏ toàn bộ tệp đang dùng) cùng 12 phân tích khoảng trống ID.`
+					en: `Filtered exclusively to genuine cut, unreferenced, orphaned, stub, and debug PS1 assets (${report ? report.items.length.toLocaleString() : '573'} Suspect/Stub items, zero active BF/Standard files) plus 12 missing ID gap analyses.`,
+					ja: `現役ファイル（BF501..792・BF801..976・BF214・BF499等）を完全除外し、真に未使用・未参照・孤立・欠番の資産${report ? report.items.length.toLocaleString() : '573'}件と欠番ID解析12種のみを厳選収録。`,
+					vi: `Chỉ liệt kê ${report ? report.items.length.toLocaleString() : '573'} tài nguyên thực sự bị cắt, không tham chiếu, mồ côi hoặc rỗng (loại bỏ toàn bộ tệp đang dùng) cùng 12 phân tích khoảng trống ID.`
 				})}
 			</p>
 		</div>

@@ -551,18 +551,19 @@ STORY_PORTRAIT_SPEAKERS: dict[int, dict[str, Any]] = {
     3: {"charId": None, "name": {"en": "Blacksmith", "ja": "鍛冶屋", "vi": "Thợ rèn"}},
     4: {"charId": None, "name": {"en": "Luna", "ja": "ルナ", "vi": "Luna"}},
     5: {"charId": None, "name": {"en": "Noble Lady", "ja": "貴族の娘", "vi": "Tiểu thư quý tộc"}},
-    8: {"charId": None, "name": {"en": "Town Girl", "ja": "町の娘", "vi": "Cô gái"}},
+    8: {"charId": 10},     # Enteh (Priestess of Mars)
     21: {"charId": None, "name": {"en": "Alchemist", "ja": "錬金術師", "vi": "Nhà giả kim"}},
     22: {"charId": None, "name": {"en": "Elder Woman", "ja": "老婆", "vi": "Bà lão"}},
     27: {"charId": None, "name": {"en": "Innkeeper", "ja": "宿屋の女将", "vi": "Chủ quán trọ"}},
-    28: {"charId": None, "name": {"en": "House Villager", "ja": "村人（民家）", "vi": "Dân làng"}},
     41: {"charId": None, "name": {"en": "Dance Master", "ja": "踊りの師匠", "vi": "Bậc thầy vũ đạo"}},
     42: {"charId": None, "name": {"en": "Imperial Scout", "ja": "帝国密使", "vi": "Trinh sát Đế quốc"}},
     45: {"charId": None, "name": {"en": "Townsman", "ja": "町の男", "vi": "Người dân"}},
     48: {"charId": None, "name": {"en": "Privateer Sailor", "ja": "船員", "vi": "Thủy thủ"}},
     51: {"charId": None, "name": {"en": "Elder Villager", "ja": "村の長老", "vi": "Trưởng lão"}},
+    52: {"charId": 266},    # Queen of Salia
     53: {"charId": None, "name": {"en": "Pirate", "ja": "海賊", "vi": "Hải tặc"}},
-    61: {"charId": None, "name": {"en": "Village Girl", "ja": "村の少女", "vi": "Thiếu nữ"}},
+    61: {"charId": None, "name": {"en": "Silva's Daughter", "ja": "シルヴァの娘", "vi": "Con gái Silva"}},
+    62: {"charId": None, "name": {"en": "Silva's Daughter (Alt)", "ja": "シルヴァの娘（差分）", "vi": "Con gái Silva (Khác)"}},
     73: {"charId": None, "name": {"en": "Allied Soldier", "ja": "味方兵士", "vi": "Binh sĩ"}},
     80: {"charId": None, "name": {"en": "Dojo Disciple", "ja": "道場の門下生", "vi": "Môn đồ võ đường"}},
     82: {"charId": None, "name": {"en": "Elder Villager", "ja": "老人", "vi": "Cụ già"}},
@@ -611,7 +612,7 @@ STORY_PORTRAIT_SPEAKERS: dict[int, dict[str, Any]] = {
     299: {"charId": None, "name": {"en": "Oaks Watchman", "ja": "オークスの見張り", "vi": "Lính canh Oaks"}},
     310: {"charId": None, "name": {"en": "Temple Mage", "ja": "神殿の魔道士", "vi": "Pháp sư thần điện"}},
     362: {"charId": None, "name": {"en": "Imperial Adjutant", "ja": "副官", "vi": "Phó tướng"}},
-    364: {"charId": None, "name": {"en": "Isla Mercenary", "ja": "イスラの傭兵", "vi": "Lính đánh thuê Isla"}},
+    364: {"charId": 89},    # King Dagnell of Salia
     365: {"charId": None, "name": {"en": "Dojo Master", "ja": "道場師範", "vi": "Chưởng môn võ đường"}},
     367: {"charId": None, "name": {"en": "Fleet Captain", "ja": "船長", "vi": "Thuyền trưởng"}},
     370: {"charId": None, "name": {"en": "Canaan Officer", "ja": "カナン将校", "vi": "Sĩ quan Canaan"}},
@@ -619,27 +620,32 @@ STORY_PORTRAIT_SPEAKERS: dict[int, dict[str, Any]] = {
     385: {"charId": None, "name": {"en": "King Albert", "ja": "アルバート王", "vi": "Vua Albert"}},
     390: {"charId": None, "name": {"en": "Port Lookout", "ja": "港の見張り", "vi": "Lính gác cảng"}},
     393: {"charId": None, "name": {"en": "Royal Advisor", "ja": "王室参謀", "vi": "Cố vấn hoàng gia"}},
-    430: {"charId": None, "name": {"en": "Bishop", "ja": "司祭", "vi": "Giám mục"}},
-    333: {"charId": 5},    # Sasha (expression)
-    504: {"charId": 1},    # Runan (expression)
-    500: {"charId": 37},   # Holmes (expression)
-    501: {"charId": 20},   # Katri (expression)
-    505: {"charId": 41},   # Sharon (expression)
-    19: {"charId": 31},    # Letena (expression)
-    97: {"charId": 65},    # Plum (expression)
-    425: {"charId": 10},   # Enteh (expression)
-    509: {"charId": 22},   # Meriel (expression)
-    510: {"charId": 156},  # Sierra (wounded expression)
-    520: {"charId": 36},   # Lina (prison expression)
-    522: {"charId": 53},   # Juni (disguise expression)
-    523: {"charId": 75},   # Lyria (expression)
-    524: {"charId": 65},   # Plum (captive expression)
-    528: {"charId": 53},   # Juni (expression)
-    530: {"charId": 37},   # Holmes (altar expression)
+    430: {"charId": 132},   # Miradona (Saint Yutona epilogue)
+    333: {"charId": 5},     # Sasha (expression)
+    334: {"charId": 5},     # Sasha (princess attire)
+    346: {"charId": 22},    # Meriel (alternate pose)
+    504: {"charId": 5},     # Sasha (pensive / escape)
+    500: {"charId": 47},    # Sennet (story expression)
+    501: {"charId": 20},    # Katri (tearful / shawl)
+    505: {"charId": 76},    # Stephanie (tearful expression)
+    506: {"charId": 78},    # Theodora (red wyvern armor)
+    19: {"charId": 31},     # Letena (expression)
+    97: {"charId": 65},     # Plum (expression)
+    425: {"charId": 10},    # Enteh (Maiden of Water)
+    509: {"charId": 22},    # Meriel (apologetic / story)
+    510: {"charId": 156},   # Sierra (wounded expression)
+    520: {"charId": 36},    # Lina (prison expression)
+    522: {"charId": 53},    # Juni (dancer disguise)
+    523: {"charId": 75},    # Lyria (superstar dress)
+    524: {"charId": 65},    # Plum (dancer dress)
+    525: {"charId": 49},    # Tia (pensive profile)
+    527: {"charId": 20},    # Katri (quiet shawl)
+    528: {"charId": 53},    # Juni (story expression)
+    530: {"charId": 37},    # Holmes (altar expression)
     531: {"charId": None, "name": {"en": "Imperial Officer", "ja": "帝国将校", "vi": "Sĩ quan Đế quốc"}},
-    532: {"charId": None, "name": {"en": "Imperial Commander", "ja": "帝国指揮官", "vi": "Chỉ huy Đế quốc"}},
-    533: {"charId": 135},  # Praeva
-    534: {"charId": 139},  # Guenchaos
+    532: {"charId": 12},    # Zieg (Masked Dark Knight)
+    533: {"charId": 12},    # Zieg (Dark Knight Story)
+    534: {"charId": 162},   # Carla (Dark Witch cloak)
     537: {"charId": None, "name": {"en": "Pavlov's Aide", "ja": "パブロフの副官", "vi": "Phó tướng của Pavlov"}},
     539: {"charId": None, "name": {"en": "Zoa Strategist", "ja": "ゾーア軍師", "vi": "Quân sư Zoa"}},
     540: {"charId": None, "name": {"en": "Church Sister", "ja": "修道女", "vi": "Nữ tu viện"}},
@@ -648,7 +654,7 @@ STORY_PORTRAIT_SPEAKERS: dict[int, dict[str, Any]] = {
     543: {"charId": None, "name": {"en": "Resistance Fighter", "ja": "解放戦士", "vi": "Chiến binh kháng chiến"}},
     544: {"charId": None, "name": {"en": "Reeve Soldier", "ja": "リーヴェ兵", "vi": "Binh sĩ Reeve"}},
     545: {"charId": None, "name": {"en": "Canaan Soldier", "ja": "カナン兵", "vi": "Binh sĩ Canaan"}},
-    546: {"charId": None, "name": {"en": "Imperial Guard", "ja": "帝国衛兵", "vi": "Cận vệ Đế quốc"}},
+    546: {"charId": None, "name": {"en": "Martha / Townswoman", "ja": "マルタ／町の女性", "vi": "Martha / Phụ nữ"}},
     547: {"charId": None, "name": {"en": "Eritz's Scout", "ja": "エリッツの斥候", "vi": "Trinh sát của Eritz"}},
     548: {"charId": None, "name": {"en": "Palace Guard", "ja": "城塞兵", "vi": "Lính thành"}},
     549: {"charId": None, "name": {"en": "Guard Captain", "ja": "守備隊長", "vi": "Đội trưởng thủ vệ"}},
@@ -665,46 +671,112 @@ STORY_PORTRAIT_SPEAKERS: dict[int, dict[str, Any]] = {
     561: {"charId": None, "name": {"en": "Lookout", "ja": "見張り", "vi": "Lính canh"}},
     562: {"charId": None, "name": {"en": "Galley Cook", "ja": "船の料理番", "vi": "Đầu bếp tàu"}},
     563: {"charId": None, "name": {"en": "Imperial Aide", "ja": "帝国参謀", "vi": "Tham mưu Đế quốc"}},
-    # Verified IE1 expression / outfit variants & cut prototype portraits for portraitAnims
+    # Verified IE1 expression / outfit variants for active characters
     6: {"charId": 21},     # Mel alt outfit
     58: {"charId": 33},    # San casual/story
-    62: {"charId": 33},    # San waving alt expression
     214: {"charId": 37},   # Holmes (Promoted)
-    243: {"charId": 65},   # Plum (Dancer Awakening)
-    386: {"charId": 135},  # Praeva alt
+    386: {"charId": 12},   # Zieg (Zoa Noble Tunic)
     416: {"charId": 10},   # Enteh shrine variant
     417: {"charId": 49},   # Tia alt outfit
+    431: {"charId": 49},   # Tia royal gown
     499: {"charId": 1},    # Runan (Promoted)
-    502: {"charId": 1},    # Runan alt expression
-    503: {"charId": 1},    # Runan (Great Lord)
-    507: {"charId": 10},   # Enteh (Maiden of Water)
-    508: {"charId": 10},   # Enteh (White Robes)
-    511: {"charId": 65},   # Plum (Dancer)
+    502: {"charId": 1},    # Runan beta Lord (blue hair)
+    503: {"charId": 1},    # Runan beta Great Lord (blue hair)
+    507: {"charId": 10},   # Enteh (Royal Gown)
+    508: {"charId": 10},   # Enteh (Shrine / Tearful)
     512: {"charId": 23},   # Leonie alt expression
-    513: {"charId": 37},   # Holmes alt
-    514: {"charId": 37},   # Holmes (Bandana)
-    521: {"charId": 10},   # Enteh alt
-    529: {"charId": 37},   # Holmes alt cape
-    535: {"charId": 37},   # Holmes (Promoted Hero)
-    559: {"charId": 146},  # Maerchen alt expression
-    0: {"charId": None, "name": {"en": "Cut Prototype Portrait (EF000)", "ja": "未使用プロトタイプ (EF000)", "vi": "Chân dung Thử nghiệm (EF000)"}},
-    7: {"charId": None, "name": {"en": "Cut Knight Prototype (EF007)", "ja": "未使用騎士プロトタイプ (EF007)", "vi": "Chân dung Kỵ sĩ Thử nghiệm (EF007)"}},
-    11: {"charId": None, "name": {"en": "Cut Noble Prototype (EF011)", "ja": "未使用貴族プロトタイプ (EF011)", "vi": "Chân dung Quý tộc Thử nghiệm (EF011)"}},
-    12: {"charId": None, "name": {"en": "Cut Cavalier Prototype (EF012)", "ja": "未使用騎兵プロトタイプ (EF012)", "vi": "Chân dung Kỵ binh Thử nghiệm (EF012)"}},
-    13: {"charId": None, "name": {"en": "Cut Youth Prototype (EF013)", "ja": "未使用少年プロトタイプ (EF013)", "vi": "Chân dung Thiếu niên Thử nghiệm (EF013)"}},
-    15: {"charId": None, "name": {"en": "Cut Pegasus Prototype (EF015)", "ja": "未使用天馬騎士プロトタイプ (EF015)", "vi": "Chân dung Thiên mã Thử nghiệm (EF015)"}},
+    513: {"charId": 37},   # Holmes (Bandana Variant)
+    514: {"charId": 37},   # Holmes (Hero Armor)
+    521: {"charId": 10},   # Enteh (Soft Expression)
+    529: {"charId": 37},   # Holmes (Green Tunic Variant)
+    535: {"charId": 37},   # Holmes (Hero Armor Alt)
 }
 
-# Verified alternate / casual portraits from /EM1/ to attach to existing characters (and exclude from unused.json)
-ALT_CHARACTER_PORTRAITS: dict[int, list[tuple[int, dict[str, str]]]] = {
-    33: [(58, {"en": "Casual / Story", "ja": "普段着・ストーリー", "vi": "Thường phục / Cốt truyện"})],
-    152: [(100, {"en": "Casual / Variant", "ja": "別衣装・ストーリー", "vi": "Trang phục khác"})],
-    21: [(6, {"en": "Alternate Outfit", "ja": "別衣装", "vi": "Trang phục khác"})],
-    49: [(417, {"en": "Alternate Outfit", "ja": "別衣装", "vi": "Trang phục khác"})],
+# Genuine unused/cut prototypes (NOT active NPCs — kept in unused.json, labeled honestly in portraitAnims)
+CUT_PROTOTYPE_PORTRAITS: dict[int, dict[str, str]] = {
+    0: {"en": "Cut Prototype Portrait (EF000)", "ja": "未使用プロトタイプ (EF000)", "vi": "Chân dung Thử nghiệm (EF000)"},
+    7: {"en": "Cut Knight Prototype (EF007)", "ja": "未使用騎士プロトタイプ (EF007)", "vi": "Chân dung Kỵ sĩ Thử nghiệm (EF007)"},
+    11: {"en": "Cut Noble Prototype (EF011)", "ja": "未使用貴族プロトタイプ (EF011)", "vi": "Chân dung Quý tộc Thử nghiệm (EF011)"},
+    12: {"en": "Cut Cavalier Prototype (EF012)", "ja": "未使用騎兵プロトタイプ (EF012)", "vi": "Chân dung Kỵ binh Thử nghiệm (EF012)"},
+    13: {"en": "Cut Youth Prototype (EF013)", "ja": "未使用少年プロトタイプ (EF013)", "vi": "Chân dung Thiếu niên Thử nghiệm (EF013)"},
+    15: {"en": "Cut Pegasus Prototype (EF015)", "ja": "未使用天馬騎士プロトタイプ (EF015)", "vi": "Chân dung Thiên mã Thử nghiệm (EF015)"},
+    28: {"en": "Unused Housewoman Portrait (EF028)", "ja": "未使用町人女性 (EF028)", "vi": "Chân dung Phụ nữ Chưa dùng (EF028)"},
+    243: {"en": "Unused Dancer Prototype (EF243)", "ja": "未使用踊り子プロトタイプ (EF243)", "vi": "Chân dung Vũ nữ Thử nghiệm (EF243)"},
+    511: {"en": "Unused Dancer Prototype (EF511)", "ja": "未使用踊り子プロトタイプ (EF511)", "vi": "Chân dung Vũ nữ Thử nghiệm (EF511)"},
+    526: {"en": "Unused Youth Prototype (EF526)", "ja": "未使用青年プロトタイプ (EF526)", "vi": "Chân dung Thiếu niên Thử nghiệm (EF526)"},
+    559: {"en": "Unused Pirate Prototype (EF559)", "ja": "未使用海賊プロトタイプ (EF559)", "vi": "Chân dung Hải tặc Thử nghiệm (EF559)"},
 }
 
-# Additional active non-unused /EM1/ portrait IDs referenced by house/village NPCs or dialogues
-ACTIVE_NPC_PORTRAIT_IDS: set[int] = {28, 58, 100, 6, 417} | set(STORY_PORTRAIT_SPEAKERS.keys())
+# Verified alternate / casual portraits from /EM1/ (bf) or /IE1/ (ef) to attach to existing characters
+# Format: charId -> [(assetKind "bf"|"ef", portraitId, localizedLabel)]
+ALT_CHARACTER_PORTRAITS: dict[int, list[tuple[str, int, dict[str, str]]]] = {
+    1: [
+        ("bf", 499, {"en": "Great Lord (Promoted)", "ja": "ロード（昇格後）", "vi": "Lãnh chúa (Thăng cấp)"}),
+        ("ef", 502, {"en": "Beta Portrait (Lord)", "ja": "初期案（ロード）", "vi": "Phác thảo (Lãnh chúa)"}),
+        ("ef", 503, {"en": "Beta Portrait (Great Lord)", "ja": "初期案（上級職）", "vi": "Phác thảo (Thăng cấp)"}),
+    ],
+    5: [
+        ("ef", 333, {"en": "Story Expression", "ja": "イベント表情", "vi": "Biểu cảm Cốt truyện"}),
+        ("bf", 334, {"en": "Princess Attire", "ja": "王女衣装", "vi": "Trang phục Công chúa"}),
+        ("ef", 504, {"en": "Pensive / Escape", "ja": "逃避行・憂い", "vi": "Ưu tư / Chạy trốn"}),
+    ],
+    10: [
+        ("bf", 8, {"en": "Priestess of Mars", "ja": "マルスの神官", "vi": "Nữ tu thần Mars"}),
+        ("bf", 416, {"en": "Shrine Robes", "ja": "神殿衣装", "vi": "Áo choàng Thánh điện"}),
+        ("bf", 425, {"en": "Maiden of Water", "ja": "水の巫女", "vi": "Vu nữ Thủy thần"}),
+        ("ef", 507, {"en": "Royal Gown", "ja": "王女正装", "vi": "Lễ phục Hoàng gia"}),
+        ("ef", 508, {"en": "Shrine / Tearful", "ja": "神殿・悲しみ", "vi": "Thánh điện / Đau buồn"}),
+        ("ef", 521, {"en": "Soft Expression", "ja": "微笑み・差分", "vi": "Biểu cảm Dịu dàng"}),
+    ],
+    12: [
+        ("bf", 386, {"en": "Zoa Noble Tunic", "ja": "ゾーア礼服", "vi": "Lễ phục Zoa"}),
+        ("ef", 532, {"en": "Masked Dark Knight", "ja": "黒騎士（兜）", "vi": "Hắc Kỵ sĩ (Đội mũ)"}),
+        ("ef", 533, {"en": "Dark Knight (Story)", "ja": "黒騎士（素顔）", "vi": "Hắc Kỵ sĩ (Cốt truyện)"}),
+    ],
+    20: [
+        ("ef", 501, {"en": "Tearful / Shawl", "ja": "涙・ショール", "vi": "Khóc / Khăn choàng"}),
+        ("ef", 527, {"en": "Quiet / Shawl", "ja": "ショール（別表情）", "vi": "Khăn choàng (Khác)"}),
+    ],
+    21: [("bf", 6, {"en": "Alternate Outfit", "ja": "別衣装", "vi": "Trang phục khác"})],
+    22: [
+        ("bf", 346, {"en": "Alternate Pose", "ja": "別ポーズ", "vi": "Tư thế khác"}),
+        ("ef", 509, {"en": "Apologetic / Story", "ja": "イベント表情", "vi": "Biểu cảm Cốt truyện"}),
+    ],
+    23: [("ef", 512, {"en": "Alternate Expression", "ja": "別表情", "vi": "Biểu cảm khác"})],
+    33: [("bf", 58, {"en": "Casual / Story", "ja": "普段着・ストーリー", "vi": "Thường phục / Cốt truyện"})],
+    36: [("ef", 520, {"en": "Captive Expression", "ja": "囚われ・イベント", "vi": "Biểu cảm Bị bắt"})],
+    37: [
+        ("bf", 214, {"en": "Hero (Promoted)", "ja": "勇者（昇格後）", "vi": "Dũng sĩ (Thăng cấp)"}),
+        ("ef", 513, {"en": "Bandana Variant", "ja": "バンダナ差分", "vi": "Biến thể Khăn trán"}),
+        ("ef", 514, {"en": "Hero Armor", "ja": "勇者鎧", "vi": "Giáp Dũng sĩ"}),
+        ("ef", 529, {"en": "Green Tunic Variant", "ja": "緑衣差分", "vi": "Áo lục biến thể"}),
+        ("ef", 530, {"en": "Altar / Shocked", "ja": "祭壇イベント", "vi": "Biểu cảm Tế đàn"}),
+        ("ef", 535, {"en": "Hero Armor (Alt)", "ja": "勇者鎧（差分）", "vi": "Giáp Dũng sĩ (Khác)"}),
+    ],
+    47: [("ef", 500, {"en": "Story Expression", "ja": "イベント表情", "vi": "Biểu cảm Cốt truyện"})],
+    49: [
+        ("bf", 417, {"en": "Alternate Outfit", "ja": "別衣装", "vi": "Trang phục khác"}),
+        ("bf", 431, {"en": "Royal Gown", "ja": "王女正装", "vi": "Lễ phục Hoàng gia"}),
+        ("ef", 525, {"en": "Pensive Profile", "ja": "横顔・憂い", "vi": "Góc nghiêng Trầm tư"}),
+    ],
+    53: [
+        ("ef", 522, {"en": "Dancer Disguise", "ja": "踊り子変装", "vi": "Cải trang Vũ nữ"}),
+        ("ef", 528, {"en": "Story Expression", "ja": "イベント表情", "vi": "Biểu cảm Cốt truyện"}),
+    ],
+    65: [("ef", 524, {"en": "Dancer Dress", "ja": "踊り子衣装", "vi": "Trang phục Vũ nữ"})],
+    75: [("ef", 523, {"en": "Superstar Dress", "ja": "スター衣装", "vi": "Trang phục Ca sĩ"})],
+    76: [("ef", 505, {"en": "Tearful Expression", "ja": "涙・イベント", "vi": "Biểu cảm Rơi lệ"})],
+    78: [("ef", 506, {"en": "Red Wyvern Armor", "ja": "紅竜騎士鎧", "vi": "Giáp Xích Long Kỵ sĩ"})],
+    89: [("bf", 364, {"en": "Imprisoned King", "ja": "幽閉の王", "vi": "Quốc vương Bị giam"})],
+    132: [("bf", 430, {"en": "Saint Yutona / Epilogue", "ja": "ユトナ・エピローグ", "vi": "Thánh Yutona / Hậu truyện"})],
+    152: [("bf", 100, {"en": "Casual / Variant", "ja": "別衣装・ストーリー", "vi": "Trang phục khác"})],
+    156: [("ef", 510, {"en": "Wounded / Poisoned", "ja": "負傷・イベント", "vi": "Trọng thương / Sự kiện"})],
+    162: [("ef", 534, {"en": "Dark Witch Cloak", "ja": "暗黒魔女マント", "vi": "Áo choàng Ma nữ"})],
+    266: [("bf", 52, {"en": "Royal Captive", "ja": "幽閉の王妃", "vi": "Hoàng hậu Bị giam"})],
+}
+
+# Active non-unused /IE1/ & /EM1/ portrait IDs referenced by in-game NPCs or dialogues
+ACTIVE_NPC_PORTRAIT_IDS: set[int] = {58, 100, 6, 417} | set(STORY_PORTRAIT_SPEAKERS.keys())
 
 
 def align_dialogue_turns(
@@ -2245,15 +2317,16 @@ def main():
     # -----------------------------------------------------------------------
     print("[3/7] Building classes, items, characters (UDATA + BF portraits), skills, and clean walkthrough...")
 
-    # Detect pink X-box placeholder BF5xx cards (matching BF533 or BF505 raw TIM bytes) so UI never shows X placeholders
+    # Detect pink X-box placeholder BF5xx/BF6xx/BF7xx cards (matching BF533 or BF505 raw TIM bytes) so UI never shows X placeholders
     xbox_bf_ids: set[int] = set()
     ref_xboxes = {raw for raw in (em1_bf_raw.get(533), em1_bf_raw.get(505)) if raw}
     if ref_xboxes:
         for bf_num, raw_tim in em1_bf_raw.items():
-            if 501 <= bf_num <= 652 and raw_tim in ref_xboxes:
+            if 501 <= bf_num <= 799 and raw_tim in ref_xboxes:
                 xbox_bf_ids.add(bf_num)
 
     # Classes array (build first so baseStats & walkthrough cleaner can look up caps/names)
+    # SLPS_031.77 0x8008c80c..0x8008c824 maps generic units to BF(500 + classId + 150 * isFemale).
     classes: list[dict[str, Any]] = []
     for cls in slps_jp["classes"]:
         cid = cls["id"]
@@ -2263,12 +2336,24 @@ def main():
         if not ja and not en:
             continue
         card_id = 500 + cid
-        if cid in (33, 34) and 539 in bf_ids and 539 not in xbox_bf_ids:
+        alt_card_id = 650 + cid
+        alt_cls_portrait = (
+            f"assets/sprites/portraits_bf/BF{alt_card_id:03d}.webp"
+            if alt_card_id in bf_ids and alt_card_id not in xbox_bf_ids
+            else None
+        )
+        if cid in (33, 34) and 683 in bf_ids and 683 not in xbox_bf_ids:
+            cls_portrait = "assets/sprites/portraits_bf/BF683.webp"
+        elif cid in (33, 34) and 539 in bf_ids and 539 not in xbox_bf_ids:
             cls_portrait = "assets/sprites/portraits_bf/BF539.webp"
         elif card_id in bf_ids and card_id not in xbox_bf_ids:
             cls_portrait = f"assets/sprites/portraits_bf/BF{card_id:03d}.webp"
+        elif alt_cls_portrait:
+            cls_portrait = alt_cls_portrait
         else:
             cls_portrait = None
+        if alt_cls_portrait == cls_portrait:
+            alt_cls_portrait = None
         classes.append(
             {
                 "id": cid,
@@ -2281,6 +2366,7 @@ def main():
                 "luckCap": 30,
                 "movCap": 12,
                 "classPortraitPath": cls_portrait,
+                "altClassPortraitPath": alt_cls_portrait,
                 "caps": {
                     "mhp": cls["mhpCap"], "str": cls["strCap"], "skl": cls["sklCap"],
                     "agi": cls["agiCap"], "def": cls["defCap"], "mag": cls["magCap"], "wlv": cls["wlvCap"],
@@ -2671,29 +2757,51 @@ def main():
                     "_pid": 214,
                 }
             )
-        # Alternate character portraits (BF058 -> #33 San, BF100 -> #152 Russ, BF006 -> #21 Mel, BF417 -> #49 Tia)
-        for alt_pid, alt_lbl in ALT_CHARACTER_PORTRAITS.get(cid, []):
-            if alt_pid in bf_ids and all(pv["id"] != f"BF{alt_pid:03d}" for pv in portraits_variants):
+        # Alternate & story portraits (/EM1/ BFxxx or /IE1/ EFxxx) attached to existing characters
+        for alt_kind, alt_pid, alt_lbl in ALT_CHARACTER_PORTRAITS.get(cid, []):
+            if alt_kind == "bf":
+                if alt_pid in bf_ids:
+                    alt_id_s = f"BF{alt_pid:03d}"
+                    alt_path_s = f"assets/sprites/portraits_bf/BF{alt_pid:03d}.webp"
+                    alt_src = "EM1"
+                elif alt_pid in ef_ids:
+                    alt_id_s = f"EF{alt_pid:03d}"
+                    alt_path_s = f"assets/sprites/portraits/EF{alt_pid:03d}/portrait.webp"
+                    alt_src = "IE1"
+                else:
+                    continue
+            else:
+                if alt_pid not in ef_ids:
+                    continue
+                alt_id_s = f"EF{alt_pid:03d}"
+                alt_path_s = f"assets/sprites/portraits/EF{alt_pid:03d}/portrait.webp"
+                alt_src = "IE1"
+            if all(pv["id"] != alt_id_s for pv in portraits_variants):
                 portraits_variants.append(
                     {
-                        "id": f"BF{alt_pid:03d}",
-                        "path": f"assets/sprites/portraits_bf/BF{alt_pid:03d}.webp",
+                        "id": alt_id_s,
+                        "path": alt_path_s,
                         "label": alt_lbl,
-                        "source": "EM1",
+                        "source": alt_src,
                         "_pid": alt_pid,
                     }
                 )
 
-        # Common enemies with imgId == 0 -> map classId to BF(500 + classId) cards sorted by frequency
+        # Common enemies with imgId == 0 -> SLPS_031.77 0x8008c80c: BF(500 + classId + 150 * isFemale)
         if not portraits_variants and raw_recs:
-            cls_freq: dict[int, int] = {}
+            cls_freq: dict[tuple[int, bool], int] = {}
             for _fn_r, _ix_r, u_r in raw_recs:
                 cl_id = int(u_r.get("classId", 0))
                 if cl_id > 0:
-                    cls_freq[cl_id] = cls_freq.get(cl_id, 0) + 1
-            for cl_id, _cnt in sorted(cls_freq.items(), key=lambda kv: (-kv[1], kv[0])):
-                card_pid = 500 + cl_id
-                if card_pid in bf_ids and card_pid not in xbox_bf_ids:
+                    key_cf = (cl_id, bool(u_r.get("isFemale")))
+                    cls_freq[key_cf] = cls_freq.get(key_cf, 0) + 1
+            seen_cards: set[int] = set()
+            for (cl_id, is_fem), _cnt in sorted(cls_freq.items(), key=lambda kv: (-kv[1], kv[0])):
+                card_pid = 500 + cl_id + (150 if is_fem else 0)
+                if card_pid not in bf_ids or card_pid in xbox_bf_ids:
+                    card_pid = 500 + cl_id
+                if card_pid in bf_ids and card_pid not in xbox_bf_ids and card_pid not in seen_cards:
+                    seen_cards.add(card_pid)
                     cls_obj = class_by_id.get(cl_id)
                     portraits_variants.append(
                         {
@@ -2706,18 +2814,26 @@ def main():
                     )
 
         primary_pid = portraits_variants[0].get("_pid") if portraits_variants else None
+        primary_src = portraits_variants[0].get("source") if portraits_variants else None
         for pv in portraits_variants:
             pv.pop("_pid", None)
         primary_portrait = portraits_variants[0] if portraits_variants else None
 
         talk_portrait_path: str | None = None
-        if primary_pid and primary_pid in ef_ids:
+        if primary_pid and primary_pid in ef_ids and (primary_pid < 500 or primary_src == "IE1"):
             talk_portrait_path = f"assets/sprites/portraits/EF{primary_pid:03d}/portrait.webp"
         else:
             for sp_pid, _u_ctx, _fn_ctx in seen_pids:
                 if sp_pid in ef_ids:
                     talk_portrait_path = f"assets/sprites/portraits/EF{sp_pid:03d}/portrait.webp"
                     break
+            if not talk_portrait_path:
+                for alt_kind, alt_pid, _alt_lbl in ALT_CHARACTER_PORTRAITS.get(cid, []):
+                    if alt_pid in ef_ids and (alt_kind == "ef" or alt_pid < 500):
+                        talk_portrait_path = f"assets/sprites/portraits/EF{alt_pid:03d}/portrait.webp"
+                        break
+        if cid == 12 and 533 in ef_ids:
+            talk_portrait_path = "assets/sprites/portraits/EF533/portrait.webp"
 
         appearances = []
         for fn_r, idx_r, u_r in raw_recs:
@@ -3373,9 +3489,8 @@ def main():
 
     def resolve_portrait_anim_owner(pid_num: int, pid_str: str) -> dict[str, Any]:
         """Resolve EFxxx expression portrait owner for animations.json (handling EF000 & cut prototypes)."""
-        if pid_num == 0:
-            ovr0 = STORY_PORTRAIT_SPEAKERS.get(0, {})
-            return {"charId": None, "name": ovr0.get("name") or {"en": f"Unused Portrait ({pid_str})", "ja": f"未使用顔グラフィック ({pid_str})", "vi": f"Chân dung Chưa dùng ({pid_str})"}}
+        if pid_num in CUT_PROTOTYPE_PORTRAITS:
+            return {"charId": None, "name": CUT_PROTOTYPE_PORTRAITS[pid_num]}
         spk = resolve_dialogue_speaker(pid_num)
         if spk.get("name"):
             return spk
@@ -4093,34 +4208,48 @@ def main():
         img_tasks.append((ui_icons_src / "ui_icons_sheet.png", out_assets / "ui/icons/ui_icons_sheet.webp", True, 100))
 
     # Unused content report -> static/data/unused.json & static/assets/unused/
-    # Keep ONLY genuine unused/cut/orphaned/stub items (Suspect + Stub), excluding Standard/System/Special/Duplicate
-    # AND excluding all active ROM-referenced portraits (BF501..652 class cards, BF801..976 item icons, BF214/BF499, dialogue/character/event refs).
-    active_portrait_nums: set[int] = (
-        set(range(501, 653))
+    # Separate /EM1/ (BFxxx: class cards 501..799 except X-box stubs, items 801..976, character BF variants)
+    # from /IE1/ (EFxxx: dialogue speakers, character EF variants) so BF class cards 501..652 never hide unused EF prototypes!
+    active_bf_nums: set[int] = (
+        (set(range(501, 800)) - xbox_bf_ids)
         | set(range(801, 977))
         | {214, 499}
-        | ACTIVE_NPC_PORTRAIT_IDS
+        | {pid for pid in ACTIVE_NPC_PORTRAIT_IDS if pid < 500}
+        | {pid for pid in dialogue_speaker_pids if pid < 500}
+    )
+    active_ef_nums: set[int] = (
+        ACTIVE_NPC_PORTRAIT_IDS
         | dialogue_speaker_pids
     )
     for ch in characters:
         for pid_s in [ch.get("portraitId")] + [pv.get("id") for pv in ch.get("portraits") or []]:
             if isinstance(pid_s, str):
-                m_p = re.search(r"(\d+)$", pid_s)
+                m_p = re.match(r"^(BF|EF)(\d+)$", pid_s)
                 if m_p:
-                    active_portrait_nums.add(int(m_p.group(1)))
+                    pnum_c = int(m_p.group(2))
+                    if m_p.group(1) == "BF":
+                        active_bf_nums.add(pnum_c)
+                    else:
+                        active_ef_nums.add(pnum_c)
+        tp_s = ch.get("talkPortraitPath")
+        if isinstance(tp_s, str):
+            m_t = re.search(r"EF(\d+)", tp_s)
+            if m_t:
+                active_ef_nums.add(int(m_t.group(1)))
     for cl in classes:
-        cp = cl.get("classPortraitPath")
-        if isinstance(cp, str):
-            m_p = re.search(r"BF(\d+)", cp)
-            if m_p:
-                active_portrait_nums.add(int(m_p.group(1)))
+        for cp in (cl.get("classPortraitPath"), cl.get("altClassPortraitPath")):
+            if isinstance(cp, str):
+                m_p = re.search(r"BF(\d+)", cp)
+                if m_p:
+                    active_bf_nums.add(int(m_p.group(1)))
     for it in items:
         ap = it.get("artworkPath")
         if isinstance(ap, str):
             m_p = re.search(r"BF(\d+)", ap)
             if m_p:
-                active_portrait_nums.add(int(m_p.group(1)))
+                active_bf_nums.add(int(m_p.group(1)))
 
+    kept_unused_rels: set[str] = set()
     if (unused_dir / "data.json").exists():
         udata = json.loads((unused_dir / "data.json").read_text("utf-8"))
         kept_items: list[dict[str, Any]] = []
@@ -4134,9 +4263,15 @@ def main():
                 meta_p = item.get("meta") or {}
                 if meta_p.get("referencedByUdata") or meta_p.get("referencedByMes"):
                     continue
-                m_bf = re.search(r"(?:BF|EF)(\d+)", str(item.get("name") or item.get("id") or ""))
-                if m_bf and int(m_bf.group(1)) in active_portrait_nums:
-                    continue
+                iid_s = str(item.get("id") or "")
+                m_bf = re.search(r"(?:BF|EF)(\d+)", str(item.get("name") or iid_s))
+                if m_bf:
+                    pnum_u = int(m_bf.group(1))
+                    if iid_s.startswith("ie1:") or "EF" in str(item.get("name") or ""):
+                        if pnum_u in active_ef_nums:
+                            continue
+                    elif pnum_u in active_bf_nums:
+                        continue
             rel = item.get("imageRelPath")
             if rel and rel.startswith("assets/"):
                 sub = rel[len("assets/"):]
@@ -4144,7 +4279,7 @@ def main():
                 dst_sub = re.sub(r"\.png$", ".webp", sub, flags=re.I)
                 dst_img = out_assets / "unused" / dst_sub
                 decoded_from_rom = False
-                if not args.skip_assets:
+                if not args.skip_assets or not dst_img.exists():
                     m_u_bf = re.search(r"(?:^|/)portraits/BF(\d+)\.png$", sub, re.I)
                     m_u_ef = re.search(r"(?:^|/)portraits_ie1/EF(\d+)\.png$", sub, re.I)
                     if m_u_bf and int(m_u_bf.group(1)) in em1_bf_raw:
@@ -4159,13 +4294,22 @@ def main():
                             dst_img.parent.mkdir(parents=True, exist_ok=True)
                             im_u.crop((0, 0, min(128, im_u.width), min(128, im_u.height))).save(dst_img, "WEBP", lossless=True, method=4)
                             decoded_from_rom = True
-                if not decoded_from_rom and src_img.exists():
+                if not decoded_from_rom and not dst_img.exists() and src_img.exists():
                     img_tasks.append((src_img, dst_img, True, 100))
                 item["imageRelPath"] = f"assets/unused/{dst_sub}"
+                kept_unused_rels.add(item["imageRelPath"])
             kept_items.append(item)
             cat = item.get("category", "Other")
             cat_counts[cat] = cat_counts.get(cat, 0) + 1
             anom_counts[st] = anom_counts.get(st, 0) + 1
+        # Prune orphaned unused portrait files that became active (e.g. BF653..792, BF334/346/386/416)
+        for u_sub_dir in ("portraits", "portraits_ie1"):
+            udir_path = out_assets / "unused" / u_sub_dir
+            if udir_path.exists():
+                for wf in udir_path.glob("*.webp"):
+                    rel_w = f"assets/unused/{u_sub_dir}/{wf.name}"
+                    if rel_w not in kept_unused_rels:
+                        wf.unlink()
         udata["items"] = kept_items
         udata["categoryCounts"] = cat_counts
         udata["anomalousCounts"] = anom_counts

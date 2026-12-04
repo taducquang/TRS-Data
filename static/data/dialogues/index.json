@@ -130,9 +130,9 @@
     "file": "MB5.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 5 (MB5) — Town Girl, Runan, Maruj",
-      "ja": "ストーリー会話 5 (MB5) — 町の娘・リュナン・マルジュ",
-      "vi": "Hội thoại Cốt truyện 5 (MB5) — Cô gái, RUNAN, MARUJU"
+      "en": "Story Event 5 (MB5) — Enteh, Runan, Maruj",
+      "ja": "ストーリー会話 5 (MB5) — エンテ・リュナン・マルジュ",
+      "vi": "Hội thoại Cốt truyện 5 (MB5) — ENTEH, RUNAN, MARUJU"
     },
     "entryCount": 12,
     "hasEn": true,
@@ -396,9 +396,9 @@
     "file": "MB24.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 24 (MB24) — Town Girl, Eisenbach, Maruj",
-      "ja": "ストーリー会話 24 (MB24) — 町の娘・エーゼンバッハ・マルジュ",
-      "vi": "Hội thoại Cốt truyện 24 (MB24) — Cô gái, EISENBACH, MARUJU"
+      "en": "Story Event 24 (MB24) — Enteh, Eisenbach, Maruj",
+      "ja": "ストーリー会話 24 (MB24) — エンテ・エーゼンバッハ・マルジュ",
+      "vi": "Hội thoại Cốt truyện 24 (MB24) — ENTEH, EISENBACH, MARUJU"
     },
     "entryCount": 6,
     "hasEn": true,
@@ -676,9 +676,9 @@
     "file": "MB44.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 44 (MB44) — Barker, Ernst, Sharon",
-      "ja": "ストーリー会話 44 (MB44) — バルカ・エルンスト・シャロン",
-      "vi": "Hội thoại Cốt truyện 44 (MB44) — BALCA, ERUNSTH, SHARON"
+      "en": "Story Event 44 (MB44) — Barker, Ernst, Stephanie",
+      "ja": "ストーリー会話 44 (MB44) — バルカ・エルンスト・エストファーネ",
+      "vi": "Hội thoại Cốt truyện 44 (MB44) — BALCA, ERUNSTH, ESTFANE"
     },
     "entryCount": 10,
     "hasEn": true,
@@ -733,8 +733,8 @@
     "category": "MB1",
     "title": {
       "en": "Story Event 48 (MB48) — Theodora, Eugen, Runan",
-      "ja": "ストーリー会話 48 (MB48) — テオドラ・オイゲン・リュナン",
-      "vi": "Hội thoại Cốt truyện 48 (MB48) — Theodora, Oigen, RUNAN"
+      "ja": "ストーリー会話 48 (MB48) — セオドラ・オイゲン・リュナン",
+      "vi": "Hội thoại Cốt truyện 48 (MB48) — THEODRA, Oigen, RUNAN"
     },
     "entryCount": 8,
     "hasEn": true,
@@ -774,9 +774,9 @@
     "file": "MB51.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 51 (MB51) — Holmes, Neyfa, Guenchaos",
-      "ja": "ストーリー会話 51 (MB51) — ホームズ・ネイファ・グエンカオス",
-      "vi": "Hội thoại Cốt truyện 51 (MB51) — HOLMES, NEEFA, GUEN CHAOS"
+      "en": "Story Event 51 (MB51) — Sennet, Neyfa, Guenchaos",
+      "ja": "ストーリー会話 51 (MB51) — セネト・ネイファ・グエンカオス",
+      "vi": "Hội thoại Cốt truyện 51 (MB51) — SENETH, NEEFA, GUEN CHAOS"
     },
     "entryCount": 4,
     "hasEn": true,
@@ -858,9 +858,9 @@
     "file": "MB57.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 57 (MB57) — Katri, Guenchaos, Resshea",
-      "ja": "ストーリー会話 57 (MB57) — カトリ・グエンカオス・レシエ",
-      "vi": "Hội thoại Cốt truyện 57 (MB57) — KATORI, GUEN CHAOS, LESHE"
+      "en": "Story Event 57 (MB57) — Katri, Carla, Resshea",
+      "ja": "ストーリー会話 57 (MB57) — カトリ・カルラ・レシエ",
+      "vi": "Hội thoại Cốt truyện 57 (MB57) — KATORI, Ca Lâu La, LESHE"
     },
     "entryCount": 10,
     "hasEn": true,
@@ -928,9 +928,9 @@
     "file": "MB62.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 62 (MB62) — Guenchaos, Tia, Richard",
-      "ja": "ストーリー会話 62 (MB62) — グエンカオス・ティーエ・リチャード",
-      "vi": "Hội thoại Cốt truyện 62 (MB62) — GUEN CHAOS, TIA, RICHARD"
+      "en": "Story Event 62 (MB62) — Carla, Tia, Richard",
+      "ja": "ストーリー会話 62 (MB62) — カルラ・ティーエ・リチャード",
+      "vi": "Hội thoại Cốt truyện 62 (MB62) — Ca Lâu La, TIA, RICHARD"
     },
     "entryCount": 9,
     "hasEn": true,
@@ -1082,9 +1082,9 @@
     "file": "MB73.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 73 (MB73) — Theodora, Praeva, Guenchaos",
-      "ja": "ストーリー会話 73 (MB73) — テオドラ・プラエバ・グエンカオス",
-      "vi": "Hội thoại Cốt truyện 73 (MB73) — Theodora, PLAEVA, GUEN CHAOS"
+      "en": "Story Event 73 (MB73) — Theodora, Zieg, Carla",
+      "ja": "ストーリー会話 73 (MB73) — セオドラ・ジーク・カルラ",
+      "vi": "Hội thoại Cốt truyện 73 (MB73) — THEODRA, JEEK, Ca Lâu La"
     },
     "entryCount": 3,
     "hasEn": true,
@@ -1096,9 +1096,9 @@
     "file": "MB74.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 74 (MB74) — Bishop",
-      "ja": "ストーリー会話 74 (MB74) — 司祭",
-      "vi": "Hội thoại Cốt truyện 74 (MB74) — Giám mục"
+      "en": "Story Event 74 (MB74) — Miradona",
+      "ja": "ストーリー会話 74 (MB74) — ミラドナ",
+      "vi": "Hội thoại Cốt truyện 74 (MB74) — MIRADONA"
     },
     "entryCount": 1,
     "hasEn": true,
@@ -1222,9 +1222,9 @@
     "file": "MB104.MES",
     "category": "MB1",
     "title": {
-      "en": "Island & Location Event 104 (MB104) — Holmes, Tia, Runan",
-      "ja": "拠点・ダンジョン会話 104 (MB104) — ホームズ・ティーエ・リュナン",
-      "vi": "Hội thoại Đảo & Địa điểm 104 (MB104) — HOLMES, TIA, RUNAN"
+      "en": "Island & Location Event 104 (MB104) — Holmes, Tia, Sennet",
+      "ja": "拠点・ダンジョン会話 104 (MB104) — ホームズ・ティーエ・セネト",
+      "vi": "Hội thoại Đảo & Địa điểm 104 (MB104) — HOLMES, TIA, SENETH"
     },
     "entryCount": 7,
     "hasEn": true,
@@ -1292,9 +1292,9 @@
     "file": "MB109.MES",
     "category": "MB1",
     "title": {
-      "en": "Island & Location Event 109 (MB109) — Richard, Alfred, Holmes",
-      "ja": "拠点・ダンジョン会話 109 (MB109) — リチャード・アフリード・ホームズ",
-      "vi": "Hội thoại Đảo & Địa điểm 109 (MB109) — RICHARD, AFREED, HOLMES"
+      "en": "Island & Location Event 109 (MB109) — Richard, Alfred, Sennet",
+      "ja": "拠点・ダンジョン会話 109 (MB109) — リチャード・アフリード・セネト",
+      "vi": "Hội thoại Đảo & Địa điểm 109 (MB109) — RICHARD, AFREED, SENETH"
     },
     "entryCount": 15,
     "hasEn": true,
@@ -2160,9 +2160,9 @@
     "file": "MB300.MES",
     "category": "MB1",
     "title": {
-      "en": "Epilogue & Bonus Event 300 (MB300) — Runan, Town Girl",
-      "ja": "終盤・特別会話 300 (MB300) — リュナン・町の娘",
-      "vi": "Hội thoại Hậu truyện 300 (MB300) — RUNAN, Cô gái"
+      "en": "Epilogue & Bonus Event 300 (MB300) — Runan, Enteh",
+      "ja": "終盤・特別会話 300 (MB300) — リュナン・エンテ",
+      "vi": "Hội thoại Hậu truyện 300 (MB300) — RUNAN, ENTEH"
     },
     "entryCount": 4,
     "hasEn": true,
@@ -2188,9 +2188,9 @@
     "file": "GEVMSG01.MES",
     "category": "MG1",
     "title": {
-      "en": "Runan Route Interlude 1 — Raffin, Runan, Sasha",
-      "ja": "リュナン編 幕間イベント 1 — ラフィン・リュナン・サーシャ",
-      "vi": "Sự kiện Chuyển tiếp Tuyến Runan 1 — LAFIN, RUNAN, SASHA"
+      "en": "Runan Route Interlude 1 — Raffin, Sasha, Eugen",
+      "ja": "リュナン編 幕間イベント 1 — ラフィン・サーシャ・オイゲン",
+      "vi": "Sự kiện Chuyển tiếp Tuyến Runan 1 — LAFIN, SASHA, Oigen"
     },
     "entryCount": 3,
     "hasEn": true,
@@ -2413,8 +2413,8 @@
     "category": "MG1",
     "title": {
       "en": "Runan Route Interlude 17 — Julius, Theodora, Verna",
-      "ja": "リュナン編 幕間イベント 17 — ジュリアス・テオドラ・ヴェーヌ",
-      "vi": "Sự kiện Chuyển tiếp Tuyến Runan 17 — JULIUS, Theodora, VENU"
+      "ja": "リュナン編 幕間イベント 17 — ジュリアス・セオドラ・ヴェーヌ",
+      "vi": "Sự kiện Chuyển tiếp Tuyến Runan 17 — JULIUS, THEODRA, VENU"
     },
     "entryCount": 5,
     "hasEn": true,
@@ -2468,9 +2468,9 @@
     "file": "GEVMSG21.MES",
     "category": "MG1",
     "title": {
-      "en": "Runan Route Interlude 21 — Meriel, Townswoman, Town Girl",
-      "ja": "リュナン編 幕間イベント 21 — メリエル・町の女性・町の娘",
-      "vi": "Sự kiện Chuyển tiếp Tuyến Runan 21 — MERIEL, Phụ nữ thị trấn, Cô gái"
+      "en": "Runan Route Interlude 21 — Meriel, Townswoman, Enteh",
+      "ja": "リュナン編 幕間イベント 21 — メリエル・町の女性・エンテ",
+      "vi": "Sự kiện Chuyển tiếp Tuyến Runan 21 — MERIEL, Phụ nữ thị trấn, ENTEH"
     },
     "entryCount": 5,
     "hasEn": true,
@@ -2888,9 +2888,9 @@
     "file": "GEVMSG59.MES",
     "category": "MG1",
     "title": {
-      "en": "Holmes Route Interlude 59 — Holmes, Isla Mercenary, Lionheart",
-      "ja": "ホームズ編 幕間イベント 59 — ホームズ・イスラの傭兵・レオンハート",
-      "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 59 — HOLMES, Lính đánh thuê Isla, LEONHART"
+      "en": "Holmes Route Interlude 59 — Holmes, Dagnell, Lionheart",
+      "ja": "ホームズ編 幕間イベント 59 — ホームズ・サリア王・レオンハート",
+      "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 59 — HOLMES, Vua SARIA, LEONHART"
     },
     "entryCount": 6,
     "hasEn": true,
@@ -2902,9 +2902,9 @@
     "file": "GEVMSG60.MES",
     "category": "MG1",
     "title": {
-      "en": "Holmes Route Interlude 60 — Claris, Town Elder, Isla Mercenary",
-      "ja": "ホームズ編 幕間イベント 60 — クラリス・長老・イスラの傭兵",
-      "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 60 — CLARIS, Trưởng lão, Lính đánh thuê Isla"
+      "en": "Holmes Route Interlude 60 — Claris, Town Elder, Dagnell",
+      "ja": "ホームズ編 幕間イベント 60 — クラリス・長老・サリア王",
+      "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 60 — CLARIS, Trưởng lão, Vua SARIA"
     },
     "entryCount": 6,
     "hasEn": true,
@@ -2986,9 +2986,9 @@
     "file": "GEVMSG66.MES",
     "category": "MG1",
     "title": {
-      "en": "Holmes Route Interlude 66 — Runan, Town Girl, Eugen",
-      "ja": "ホームズ編 幕間イベント 66 — リュナン・町の娘・オイゲン",
-      "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 66 — RUNAN, Cô gái, Oigen"
+      "en": "Holmes Route Interlude 66 — Runan, Enteh, Eugen",
+      "ja": "ホームズ編 幕間イベント 66 — リュナン・エンテ・オイゲン",
+      "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 66 — RUNAN, ENTEH, Oigen"
     },
     "entryCount": 5,
     "hasEn": true,
