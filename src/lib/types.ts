@@ -137,10 +137,18 @@ export interface CharacterWalkthroughInfo {
 	notesHtml: string;
 }
 
+export type CharacterRosterGroup =
+	| 'playable'
+	| 'boss'
+	| 'npc'
+	| 'common_enemy'
+	| 'named_no_portrait';
+
 export interface Character {
 	id: number;
 	name: LocalizedText;
 	role?: 'playable' | 'boss' | 'npc';
+	rosterGroup?: CharacterRosterGroup;
 	isPlayable: boolean;
 	isFemale?: boolean;
 	rosterOrder: number | null;

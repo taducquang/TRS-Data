@@ -111,6 +111,12 @@ const vi: Record<string, string> = {
 
 	'chars.playable': 'Nhân Vật Thu Phục',
 	'chars.npcs': 'Trùm & NPC',
+	'chars.tabPlayable': 'Nhân vật điều khiển',
+	'chars.tabBoss': 'Boss & Chỉ huy',
+	'chars.tabNpc': 'NPC Cốt truyện',
+	'chars.tabCommonEnemy': 'Kẻ địch thường',
+	'chars.tabNamedNoPortrait': 'Có tên (Không ảnh)',
+	'chars.tabAll': 'Tất cả',
 	'chars.growths': 'Tỷ Lệ Tăng Chỉ Số',
 	'chars.skills': 'Kỹ Năng Theo Cấp',
 	'chars.supports': 'Quan Hệ Hỗ Trợ',

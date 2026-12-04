@@ -206,7 +206,7 @@ def main() -> int:
 
     # Alternate & story portrait checks (including BF650+classId isFemale cards & EF500..535 story variants)
     for alt_cid, alt_bf in (
-        (1, "BF012"), (1, "EF012"), (1, "EF502"), (1, "EF503"),
+        (1, "BF012"), (1, "EF502"), (1, "EF503"),
         (4, "BF135"), (4, "EF135"),
         (5, "BF334"), (5, "EF504"),
         (10, "EF521"),
@@ -278,6 +278,20 @@ def main() -> int:
     for bad_ep in ("BF008", "BF416", "BF425", "EF507", "EF508"):
         if bad_ep in enteh_ids:
             errors.append(f"characters.json: Enteh (#10) should not contain {bad_ep}, got {enteh_ids}")
+    runan_ids = [p.get("id") for p in char_by_id.get(1, {}).get("portraits") or []]
+    if "EF012" in runan_ids:
+        errors.append(f"characters.json: Runan (#1) should not contain EF012, got {runan_ids}")
+    valid_roster_groups = {"playable", "boss", "npc", "common_enemy", "named_no_portrait"}
+    rg_counts: dict[str, int] = {k: 0 for k in valid_roster_groups}
+    for c_rg in chars:
+        rg = c_rg.get("rosterGroup")
+        if rg not in valid_roster_groups:
+            errors.append(f"characters.json: char#{c_rg['id']} invalid/missing rosterGroup {rg!r}")
+        else:
+            rg_counts[rg] += 1
+    for rg_k, rg_cnt in rg_counts.items():
+        if rg_cnt == 0:
+            errors.append(f"characters.json: rosterGroup {rg_k!r} is empty")
     ef521_enteh = next((pv for pv in enteh_pvs if pv.get("id") == "EF521"), None)
     if not ef521_enteh or (ef521_enteh.get("label") or {}) != {"en": "Full Portrait", "ja": "立ち絵（全身）", "vi": "Chân dung toàn thân"}:
         errors.append(f"characters.json: Enteh (#10) EF521 expected Full Portrait, got {ef521_enteh}")
@@ -628,7 +642,7 @@ def main() -> int:
     if raw_ef_names:
         errors.append(f"animations.json: portraitAnims with bare EFxxx fallback names: {raw_ef_names[:10]}")
     for exp_eid, exp_cname in (
-        ("EF006", "Mel"), ("EF058", "San"), ("EF334", "Sasha"), ("EF346", "Meriel"),
+        ("EF006", "Mel"), ("EF012", "Cut Cavalier Prototype (EF012)"), ("EF058", "San"), ("EF334", "Sasha"), ("EF346", "Meriel"),
         ("EF386", "Zieg"), ("EF417", "Tia"), ("EF499", "Runan"), ("EF500", "Sennet"),
         ("EF425", "Princess Maeve"), ("EF504", "Sasha"), ("EF505", "Stephanie"), ("EF506", "Theodora"), ("EF507", "Cut Royal Princess Prototype (EF507)"),
         ("EF513", "Holmes"), ("EF521", "Enteh"), ("EF525", "Tia"), ("EF533", "Zieg"), ("EF534", "Carla"),
@@ -694,8 +708,10 @@ def main() -> int:
     for un_it in unused_items:
         cat_chk = un_it.get("category")
         if cat_chk == "Portraits":
-            if un_it.get("id") in ("portrait:BF012", "ie1:EF012") and ("Runan" not in str(un_it.get("name", "")) or "Beta Portrait" not in str(un_it.get("name", ""))):
-                errors.append(f"unused.json: {un_it.get('id')} must be labeled Runan (Beta Portrait), got {un_it.get('name')!r}")
+            if un_it.get("id") == "portrait:BF012" and ("Runan" not in str(un_it.get("name", "")) or "Beta Portrait" not in str(un_it.get("name", ""))):
+                errors.append(f"unused.json: portrait:BF012 must be labeled Runan (Beta Portrait), got {un_it.get('name')!r}")
+            if un_it.get("id") == "ie1:EF012" and "Cut Cavalier Prototype" not in str(un_it.get("name", "")):
+                errors.append(f"unused.json: ie1:EF012 must be labeled Cut Cavalier Prototype, got {un_it.get('name')!r}")
         elif cat_chk == "Items":
             if not isinstance(un_it.get("localizedName"), dict) or (not un_it.get("imageRelPath") and un_it.get("iconIndex") is None):
                 errors.append(f"unused.json: item {un_it.get('id')} missing localizedName or visual path/iconIndex")

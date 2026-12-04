@@ -7,6 +7,7 @@
       "vi": "RUNAN"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 1,
@@ -63,16 +64,6 @@
           "vi": "Chân dung Bản thử nghiệm"
         },
         "source": "EM1"
-      },
-      {
-        "id": "EF012",
-        "path": "assets/sprites/portraits/EF012/portrait.webp",
-        "label": {
-          "en": "Full Beta Portrait",
-          "ja": "初期案（立ち絵）",
-          "vi": "Chân dung Bản thử nghiệm (Đầy đủ)"
-        },
-        "source": "IE1"
       }
     ],
     "mapSpriteId": "U067",
@@ -3399,6 +3390,7 @@
       "vi": "GARO"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 2,
@@ -3894,6 +3886,7 @@
       "vi": "CLAISS"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 3,
@@ -4562,6 +4555,7 @@
       "vi": "ARKIS"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 4,
@@ -5285,6 +5279,7 @@
       "vi": "SASHA"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": true,
     "rosterOrder": 5,
@@ -6148,6 +6143,7 @@
       "vi": "KATE"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": true,
     "rosterOrder": 6,
@@ -6853,6 +6849,7 @@
       "vi": "MARUJU"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 7,
@@ -7471,6 +7468,7 @@
       "vi": "BART"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 8,
@@ -7994,6 +7992,7 @@
       "vi": "JULIA"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": true,
     "rosterOrder": 9,
@@ -8636,6 +8635,7 @@
       "vi": "ENTEH"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": true,
     "rosterOrder": 10,
@@ -9549,6 +9549,7 @@
       "vi": "LIONEL"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 11,
@@ -10083,6 +10084,7 @@
       "vi": "JEEK"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 12,
@@ -10747,6 +10749,7 @@
       "vi": "NARSUS"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 13,
@@ -11349,6 +11352,7 @@
       "vi": "VEGA"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 14,
@@ -11856,6 +11860,7 @@
       "vi": "MARTEL"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": true,
     "rosterOrder": 15,
@@ -12368,6 +12373,7 @@
       "vi": "NARON"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 16,
@@ -12732,6 +12738,7 @@
       "vi": "THOMUS"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 17,
@@ -13086,6 +13093,7 @@
       "vi": "ROGER"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 18,
@@ -13808,6 +13816,7 @@
       "vi": "NORTON"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 19,
@@ -14261,6 +14270,7 @@
       "vi": "KATORI"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": true,
     "rosterOrder": 20,
@@ -15778,6 +15788,7 @@
       "vi": "MEL"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": true,
     "rosterOrder": 21,
@@ -16515,6 +16526,7 @@
       "vi": "MERIEL"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": true,
     "rosterOrder": 22,
@@ -17097,6 +17109,7 @@
       "vi": "LENY"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": true,
     "rosterOrder": 23,
@@ -17550,6 +17563,7 @@
       "vi": "BILLFORD"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 24,
@@ -17985,6 +17999,7 @@
       "vi": "LEONHART"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 25,
@@ -18673,6 +18688,7 @@
       "vi": "TEO"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -18755,6 +18771,7 @@
       "vi": "SHIROU"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 26,
@@ -19196,6 +19213,7 @@
       "vi": "MINTZ"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 27,
@@ -19690,6 +19708,7 @@
       "vi": "XENO"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 29,
@@ -20175,6 +20194,7 @@
       "vi": "LENE"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": true,
     "rosterOrder": 30,
@@ -20723,6 +20743,7 @@
       "vi": "LETINA"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": true,
     "rosterOrder": 61,
@@ -21175,6 +21196,7 @@
       "vi": "BADO"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": true,
     "rosterOrder": 60,
@@ -21554,6 +21576,7 @@
       "vi": "SUN"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": true,
     "rosterOrder": 31,
@@ -21996,6 +22019,7 @@
       "vi": "FRAU"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": true,
     "rosterOrder": 32,
@@ -22581,6 +22605,7 @@
       "vi": "RISHUEL"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 33,
@@ -23116,6 +23141,7 @@
       "vi": "REENA"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": true,
     "rosterOrder": 62,
@@ -23564,6 +23590,7 @@
       "vi": "HOLMES"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 34,
@@ -27190,6 +27217,7 @@
       "vi": "SHIGEN"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 35,
@@ -28579,6 +28607,7 @@
       "vi": "LEE"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 36,
@@ -28893,6 +28922,7 @@
       "vi": "ESTEL"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": true,
     "rosterOrder": 37,
@@ -29362,6 +29392,7 @@
       "vi": "SHARON"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": true,
     "rosterOrder": 38,
@@ -29913,6 +29944,7 @@
       "vi": "YOSHUA"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -29995,6 +30027,7 @@
       "vi": "EZEKIEL"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 39,
@@ -30354,6 +30387,7 @@
       "vi": "LUCA"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 40,
@@ -30814,6 +30848,7 @@
       "vi": "LAFIN"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 41,
@@ -31398,6 +31433,7 @@
       "vi": "TEPSTAR"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -31553,6 +31589,7 @@
       "vi": "SENETH"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 42,
@@ -32438,6 +32475,7 @@
       "vi": "NEEFA"
     },
     "role": "boss",
+    "rosterGroup": "npc",
     "isPlayable": false,
     "isFemale": true,
     "rosterOrder": null,
@@ -32898,6 +32936,7 @@
       "vi": "TIA"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": true,
     "rosterOrder": 43,
@@ -33609,6 +33648,7 @@
       "vi": "EISENBACH"
     },
     "role": "boss",
+    "rosterGroup": "npc",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -33868,6 +33908,7 @@
       "vi": "SIGNESS"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -34027,6 +34068,7 @@
       "vi": "Carl"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -34158,6 +34200,7 @@
       "vi": "YUNI"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": true,
     "rosterOrder": 44,
@@ -34663,6 +34706,7 @@
       "vi": "ASSH"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -34835,6 +34879,7 @@
       "vi": "HARBEL"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -34954,6 +34999,7 @@
       "vi": "ERIN"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": true,
     "rosterOrder": null,
@@ -35098,6 +35144,7 @@
       "vi": "ALTORAN"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -35257,6 +35304,7 @@
       "vi": "MORTON"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -35470,6 +35518,7 @@
       "vi": "WARREN"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -35602,6 +35651,7 @@
       "vi": "LADYHAWK"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": true,
     "rosterOrder": null,
@@ -35826,6 +35876,7 @@
       "vi": "MARLA"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": true,
     "rosterOrder": null,
@@ -35966,6 +36017,7 @@
       "vi": "SKINHEAD"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -36087,6 +36139,7 @@
       "vi": "JULIUS"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -36641,6 +36694,7 @@
       "vi": "EDVAN"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -36762,6 +36816,7 @@
       "vi": "PLUM"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": true,
     "rosterOrder": 45,
@@ -37474,6 +37529,7 @@
       "vi": "BOBO"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -37599,6 +37655,7 @@
       "vi": "NARUCA"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": true,
     "rosterOrder": null,
@@ -37733,6 +37790,7 @@
       "vi": "LOFAL"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 46,
@@ -38205,6 +38263,7 @@
       "vi": "YODA"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 47,
@@ -38619,6 +38678,7 @@
       "vi": "RIBECA"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": true,
     "rosterOrder": 48,
@@ -38920,6 +38980,7 @@
       "vi": "JACOB"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -39081,6 +39142,7 @@
       "vi": "ELICIA"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": true,
     "rosterOrder": 49,
@@ -39511,6 +39573,7 @@
       "vi": "VENU"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": true,
     "rosterOrder": 50,
@@ -40003,6 +40066,7 @@
       "vi": "LAQUEL"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": true,
     "rosterOrder": 51,
@@ -40544,6 +40608,7 @@
       "vi": "RIRIE"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": true,
     "rosterOrder": 52,
@@ -40981,6 +41046,7 @@
       "vi": "ESTFANE"
     },
     "role": "boss",
+    "rosterGroup": "npc",
     "isPlayable": false,
     "isFemale": true,
     "rosterOrder": null,
@@ -41379,6 +41445,7 @@
       "vi": "HAGARU"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 28,
@@ -41703,6 +41770,7 @@
       "vi": "THEODRA"
     },
     "role": "boss",
+    "rosterGroup": "npc",
     "isPlayable": false,
     "isFemale": true,
     "rosterOrder": null,
@@ -42038,6 +42106,7 @@
       "vi": "BALCA"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -42472,6 +42541,7 @@
       "vi": "LESHE"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": true,
     "rosterOrder": null,
@@ -42898,6 +42968,7 @@
       "vi": "TEMJIN"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -43263,6 +43334,7 @@
       "vi": "BALDOL"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -43385,6 +43457,7 @@
       "vi": "AFREED"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 53,
@@ -43858,6 +43931,7 @@
       "vi": "SAMSON"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 54,
@@ -44384,6 +44458,7 @@
       "vi": "ATROM"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 55,
@@ -44952,6 +45027,7 @@
       "vi": "ELCONDOR"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -45023,6 +45099,7 @@
       "vi": "CRISEENU"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": true,
     "rosterOrder": 56,
@@ -45674,6 +45751,7 @@
       "vi": "ZACARIA"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 57,
@@ -46097,6 +46175,7 @@
       "vi": "Vua SARIA"
     },
     "role": "npc",
+    "rosterGroup": "npc",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -46319,6 +46398,7 @@
       "vi": "NICHE"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -46390,6 +46470,7 @@
       "vi": "LEGION"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -46512,6 +46593,7 @@
       "vi": "SOLO"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -46631,6 +46713,7 @@
       "vi": "GAUS"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -46786,6 +46869,7 @@
       "vi": "CATERINU"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": true,
     "rosterOrder": null,
@@ -46915,6 +46999,7 @@
       "vi": "TED"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -47046,6 +47131,7 @@
       "vi": "SAMUEL"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -47165,6 +47251,7 @@
       "vi": "WACKA"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -47314,6 +47401,7 @@
       "vi": "Chúa lòng đất"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -47517,6 +47605,7 @@
       "vi": "MORSE"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -47588,6 +47677,7 @@
       "vi": "ESREL"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -47893,6 +47983,7 @@
       "vi": "PERISITEE"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -48076,6 +48167,7 @@
       "vi": "Hắc ám kỵ sĩ"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -48328,6 +48420,7 @@
       "vi": "Man tặc"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -48561,6 +48654,7 @@
       "vi": "Quân Erial"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -48737,6 +48831,7 @@
       "vi": "Mermel chúa"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -48867,6 +48962,7 @@
       "vi": "Hắc ám thần quan"
     },
     "role": "boss",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -50365,6 +50461,7 @@
       "vi": "LAZUFON"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -50486,6 +50583,7 @@
       "vi": "LOID"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -50615,6 +50713,7 @@
       "vi": "FARGUS"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -50747,6 +50846,7 @@
       "vi": "MACROI"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -50879,6 +50979,7 @@
       "vi": "PHILIP"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -51052,6 +51153,7 @@
       "vi": "JIN"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -51171,6 +51273,7 @@
       "vi": "KAIL"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -51290,6 +51393,7 @@
       "vi": "CYSS"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -51409,6 +51513,7 @@
       "vi": "CALF"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -51480,6 +51585,7 @@
       "vi": "GORGODA"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -51696,6 +51802,7 @@
       "vi": "ELENOA"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -51767,6 +51874,7 @@
       "vi": "QUATRO"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -51838,6 +51946,7 @@
       "vi": "MARIUS"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -51909,6 +52018,7 @@
       "vi": "LUPART"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -51980,6 +52090,7 @@
       "vi": "JESTER"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -52051,6 +52162,7 @@
       "vi": "MARLON"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -52586,6 +52698,7 @@
       "vi": "LEEN"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -52657,6 +52770,7 @@
       "vi": "Đạo sĩ lang thang"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -52795,6 +52909,7 @@
       "vi": "Thần quan lạc lối"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -52933,6 +53048,7 @@
       "vi": "Ma nữ lang thang"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": true,
     "rosterOrder": null,
@@ -53071,6 +53187,7 @@
       "vi": "CATINA"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": true,
     "rosterOrder": null,
@@ -53425,6 +53542,7 @@
       "vi": "GARKO"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -53496,6 +53614,7 @@
       "vi": "RICHARD"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -54016,6 +54135,7 @@
       "vi": "CLARIS"
     },
     "role": "boss",
+    "rosterGroup": "npc",
     "isPlayable": false,
     "isFemale": true,
     "rosterOrder": null,
@@ -54625,6 +54745,7 @@
       "vi": "SILVA"
     },
     "role": "boss",
+    "rosterGroup": "npc",
     "isPlayable": false,
     "isFemale": true,
     "rosterOrder": null,
@@ -54955,6 +55076,7 @@
       "vi": "MIRADONA"
     },
     "role": "boss",
+    "rosterGroup": "npc",
     "isPlayable": false,
     "isFemale": true,
     "rosterOrder": null,
@@ -55188,6 +55310,7 @@
       "vi": "SION"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -55544,6 +55667,7 @@
       "vi": "SHARLAN"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -55826,6 +55950,7 @@
       "vi": "PLAEVA"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -56058,6 +56183,7 @@
       "vi": "BISMARK"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -56298,6 +56424,7 @@
       "vi": "YAZAM"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -56609,6 +56736,7 @@
       "vi": "DAGON"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -56991,6 +57119,7 @@
       "vi": "GUEN CHAOS"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -57713,6 +57842,7 @@
       "vi": "DOMES"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -58010,6 +58140,7 @@
       "vi": "CODDA"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -58348,6 +58479,7 @@
       "vi": "LERNIN"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -58531,6 +58663,7 @@
       "vi": "ERUNSTH"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -58964,6 +59097,7 @@
       "vi": "PABLOF"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -59266,6 +59400,7 @@
       "vi": "CARNEL"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -59549,6 +59684,7 @@
       "vi": "MELHEN"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": false,
     "rosterOrder": 58,
@@ -60112,6 +60248,7 @@
       "vi": "BALBAROSSA"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -60393,6 +60530,7 @@
       "vi": "PIKE"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -60597,6 +60735,7 @@
       "vi": "Mầm2"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -60668,6 +60807,7 @@
       "vi": "ELITH"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -60902,6 +61042,7 @@
       "vi": "MERYSARL"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -61122,6 +61263,7 @@
       "vi": "LOOTH"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -61393,6 +61535,7 @@
       "vi": "Mầm3"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -61464,6 +61607,7 @@
       "vi": "PAIRON"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -61535,6 +61679,7 @@
       "vi": "AHABU"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -61837,6 +61982,7 @@
       "vi": "SHERRA"
     },
     "role": "playable",
+    "rosterGroup": "playable",
     "isPlayable": true,
     "isFemale": true,
     "rosterOrder": 59,
@@ -62385,6 +62531,7 @@
       "vi": "Mầm4"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -62456,6 +62603,7 @@
       "vi": "KEIMOSS"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -62721,6 +62869,7 @@
       "vi": "Mầm5"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -62792,6 +62941,7 @@
       "vi": "BEROM"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -63105,6 +63255,7 @@
       "vi": "KUNUDO"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -63353,6 +63504,7 @@
       "vi": "Ca Lâu La"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": true,
     "rosterOrder": null,
@@ -63922,6 +64074,7 @@
       "vi": "MAHOVA"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -64160,6 +64313,7 @@
       "vi": "DLOOM"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -64394,6 +64548,7 @@
       "vi": "NUVA"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -64513,6 +64668,7 @@
       "vi": "TATIANA"
     },
     "role": "boss",
+    "rosterGroup": "npc",
     "isPlayable": false,
     "isFemale": true,
     "rosterOrder": null,
@@ -64688,6 +64844,7 @@
       "vi": "DORUKU"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -64898,6 +65055,7 @@
       "vi": "BOHEM"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -65105,6 +65263,7 @@
       "vi": "ZEPP"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -65395,6 +65554,7 @@
       "vi": "SIMON"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -65675,6 +65835,7 @@
       "vi": "ANDELA"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -65938,6 +66099,7 @@
       "vi": "PIRIPO"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -66201,6 +66363,7 @@
       "vi": "THOMAS"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -66464,6 +66627,7 @@
       "vi": "MARCO"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -66751,6 +66915,7 @@
       "vi": "LENTCHEN"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -67175,6 +67340,7 @@
       "vi": "SODON"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -67246,6 +67412,7 @@
       "vi": "GORAN"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -67317,6 +67484,7 @@
       "vi": "BUDOU"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -67388,6 +67556,7 @@
       "vi": "BAHANUK"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -67547,6 +67716,7 @@
       "vi": "GRAM"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -67771,6 +67941,7 @@
       "vi": "Sơn tặc Thorax"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -68983,6 +69154,7 @@
       "vi": "Hải quân Đế quốc"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -69746,6 +69918,7 @@
       "vi": "Đội đạo tặc"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -70054,6 +70227,7 @@
       "vi": "Quân đoàn 3"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -72066,6 +72240,7 @@
       "vi": "Quân Lazeria"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -72290,6 +72465,7 @@
       "vi": "Đế quốc quân"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -73115,6 +73291,7 @@
       "vi": "Hắc ám binh"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -74765,6 +74942,7 @@
       "vi": "Thần quan Marusu"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -74951,6 +75129,7 @@
       "vi": "Kiếm sĩ"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -75196,6 +75375,7 @@
       "vi": "Yêu quái"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -83210,6 +83390,7 @@
       "vi": "Đế quốc quân"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -83464,6 +83645,7 @@
       "vi": "Quân đoàn 15"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -83904,6 +84086,7 @@
       "vi": "Dong binh Sener"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -84148,6 +84331,7 @@
       "vi": "Đội đánh thuê"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -84387,6 +84571,7 @@
       "vi": "Binh đoàn 21"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -84458,6 +84643,7 @@
       "vi": "Quân Selba"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -84706,6 +84892,7 @@
       "vi": "Mã tặc"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -84905,6 +85092,7 @@
       "vi": "Quân Balt"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -85393,6 +85581,7 @@
       "vi": "Nghĩa quân Saria"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -85464,6 +85653,7 @@
       "vi": "Quân Zemseria"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -85535,6 +85725,7 @@
       "vi": "Long kỵ sĩ"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -85918,6 +86109,7 @@
       "vi": "Đội đánh thuê"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -86151,6 +86343,7 @@
       "vi": "Đội thủ bị"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -86705,6 +86898,7 @@
       "vi": "Hải tặc Isura"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -87584,6 +87778,7 @@
       "vi": "Quân Pairon"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -87655,6 +87850,7 @@
       "vi": "Zornenbrume"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": true,
     "rosterOrder": null,
@@ -88347,6 +88543,7 @@
       "vi": "Quân Marco"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -88418,6 +88615,7 @@
       "vi": "Quân Keimoss"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -89006,6 +89204,7 @@
       "vi": "Đội trợ tẩu"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -89277,6 +89476,7 @@
       "vi": "Binh đoàn 14"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -89615,6 +89815,7 @@
       "vi": "Quân Codda"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -91448,6 +91649,7 @@
       "vi": "Quân Lentchen"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -92877,6 +93079,7 @@
       "vi": "Thầy bùa"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -93091,6 +93294,7 @@
       "vi": "Dong binh"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -93585,6 +93789,7 @@
       "vi": "Ma đạo sĩ"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -93783,6 +93988,7 @@
       "vi": "Hải tặc Sener"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -94277,6 +94483,7 @@
       "vi": "Đầu mục"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -94348,6 +94555,7 @@
       "vi": "Thần quan"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -94419,6 +94627,7 @@
       "vi": "Côn đồ"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -94633,6 +94842,7 @@
       "vi": "Đạo tặc"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -94832,6 +95042,7 @@
       "vi": "Yêu thuật sư"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -94903,6 +95114,7 @@
       "vi": "Quân Halfa"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -95351,6 +95563,7 @@
       "vi": "Giang hồ"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -96299,6 +96512,7 @@
       "vi": "Quân Male"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -96370,6 +96584,7 @@
       "vi": "Guardian"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -99344,6 +99559,7 @@
       "vi": "Quân Dloom"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -100146,6 +100362,7 @@
       "vi": "Quân Ahabu"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -101488,6 +101705,7 @@
       "vi": "Thị dân"
     },
     "role": "npc",
+    "rosterGroup": "npc",
     "isPlayable": false,
     "isFemale": true,
     "rosterOrder": null,
@@ -101693,6 +101911,7 @@
       "vi": "Vệ sĩ"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -101764,6 +101983,7 @@
       "vi": "Binh đoàn 1"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -102383,6 +102603,7 @@
       "vi": "Lũ săn tiền"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -102603,6 +102824,7 @@
       "vi": "Lính Trente"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -102827,6 +103049,7 @@
       "vi": "LODORIGES"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -102898,6 +103121,7 @@
       "vi": "RUCARDO"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -102969,6 +103193,7 @@
       "vi": "MOHZES"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -103040,6 +103265,7 @@
       "vi": "CORBAN"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -103111,6 +103337,7 @@
       "vi": "MAHOGANI"
     },
     "role": "npc",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -103240,6 +103467,7 @@
       "vi": "BARL"
     },
     "role": "npc",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -103434,6 +103662,7 @@
       "vi": "NEBUKA"
     },
     "role": "npc",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -103840,6 +104069,7 @@
       "vi": "SEA LION"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -104064,6 +104294,7 @@
       "vi": "GANON"
     },
     "role": "npc",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -104196,6 +104427,7 @@
       "vi": "Lính Blado"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -104267,6 +104499,7 @@
       "vi": "Zombie"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -104338,6 +104571,7 @@
       "vi": "Bạch cốt"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -104409,6 +104643,7 @@
       "vi": "Orge"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -104480,6 +104715,7 @@
       "vi": "Vương quốc binh"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -105031,6 +105267,7 @@
       "vi": "Gargoyle"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -105102,6 +105339,7 @@
       "vi": "Harpy"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -105173,6 +105411,7 @@
       "vi": "Golem"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -105244,6 +105483,7 @@
       "vi": "Orpuss"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -105315,6 +105555,7 @@
       "vi": "LAKIS"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -105544,6 +105785,7 @@
       "vi": "MUSE"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -105746,6 +105988,7 @@
       "vi": "NEURON"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -105921,6 +106164,7 @@
       "vi": "CRANION"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -106123,6 +106367,7 @@
       "vi": "GARZEL"
     },
     "role": "boss",
+    "rosterGroup": "boss",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -106281,6 +106526,7 @@
       "vi": "Lính Garzel"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -106352,6 +106598,7 @@
       "vi": "Quân phản loạn"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -106903,6 +107150,7 @@
       "vi": "Lính Erial"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -107127,6 +107375,7 @@
       "vi": "Dragon Zombie"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -107198,6 +107447,7 @@
       "vi": "NARGADRAGON"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -107330,6 +107580,7 @@
       "vi": "MIRME"
     },
     "role": "npc",
+    "rosterGroup": "npc",
     "isPlayable": false,
     "isFemale": true,
     "rosterOrder": null,
@@ -107437,6 +107688,7 @@
       "vi": "SELENE"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -107508,6 +107760,7 @@
       "vi": "SYLPHIZE"
     },
     "role": "npc",
+    "rosterGroup": "npc",
     "isPlayable": false,
     "isFemale": true,
     "rosterOrder": null,
@@ -107802,6 +108055,7 @@
       "vi": "Thị trưởng Orcus"
     },
     "role": "npc",
+    "rosterGroup": "npc",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -108001,6 +108255,7 @@
       "vi": "Quân Istria"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -108225,6 +108480,7 @@
       "vi": "Vương phi Saria"
     },
     "role": "npc",
+    "rosterGroup": "npc",
     "isPlayable": false,
     "isFemale": true,
     "rosterOrder": null,
@@ -108472,6 +108728,7 @@
       "vi": "Kiếm đấu sĩ"
     },
     "role": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -108579,6 +108836,7 @@
       "vi": "Thuyền hải tặc"
     },
     "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,

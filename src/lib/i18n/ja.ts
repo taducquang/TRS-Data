@@ -111,6 +111,12 @@ const ja: Record<string, string> = {
 
 	'chars.playable': '仲間ユニット',
 	'chars.npcs': 'ボス・NPC',
+	'chars.tabPlayable': '味方ユニット',
+	'chars.tabBoss': 'ボス・指揮官',
+	'chars.tabNpc': 'NPC・重要人物',
+	'chars.tabCommonEnemy': '一般敵ユニット',
+	'chars.tabNamedNoPortrait': '名前のみ（顔なし）',
+	'chars.tabAll': 'すべて',
 	'chars.growths': '成長率',
 	'chars.skills': '習得スキル',
 	'chars.supports': '支援関係',

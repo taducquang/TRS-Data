@@ -10,8 +10,10 @@
 		LayoutGrid,
 		Search,
 		Shield,
+		Skull,
 		Swords,
 		Table as TableIcon,
+		Tag,
 		Users,
 		X
 	} from 'lucide-svelte';
@@ -23,6 +25,7 @@
 	import type {
 		Character,
 		CharacterGrowths,
+		CharacterRosterGroup,
 		DataTableColumn,
 		RelationshipsData,
 		TrsClass,
@@ -30,7 +33,7 @@
 		TrsSkill
 	} from '$lib/types';
 
-	type RoleTab = 'playable' | 'boss' | 'npc' | 'all';
+	type RoleTab = CharacterRosterGroup | 'all';
 	type ViewMode = 'grid' | 'table';
 
 	let characters = $state<Character[]>([]);
@@ -81,28 +84,68 @@
 
 	let selectedChar = $derived(selectedCharId ? (charMap.get(selectedCharId) ?? null) : null);
 
-	function getRole(ch: Character): 'playable' | 'boss' | 'npc' {
-		if (ch.role) return ch.role;
-		return ch.isPlayable ? 'playable' : 'npc';
+	const VALID_ROLE_TABS: readonly RoleTab[] = [
+		'playable',
+		'boss',
+		'npc',
+		'common_enemy',
+		'named_no_portrait',
+		'all'
+	];
+
+	$effect(() => {
+		if (!browser) return;
+		const rawTab = page.url.searchParams.get('tab') ?? page.url.searchParams.get('role');
+		if (rawTab && (VALID_ROLE_TABS as readonly string[]).includes(rawTab)) {
+			roleTab = rawTab as RoleTab;
+		}
+	});
+
+	function selectRoleTab(tab: RoleTab) {
+		roleTab = tab;
+		if (!browser) return;
+		const params = new URLSearchParams(page.url.searchParams);
+		params.delete('role');
+		if (tab === 'playable') {
+			params.delete('tab');
+		} else {
+			params.set('tab', tab);
+		}
+		const qs = params.toString();
+		void goto(qs ? `${base}/characters/?${qs}` : `${base}/characters/`, {
+			replaceState: true,
+			noScroll: true,
+			keepFocus: true
+		});
 	}
 
-	let playableCount = $derived(characters.filter((c) => getRole(c) === 'playable').length);
-	let bossCount = $derived(characters.filter((c) => getRole(c) === 'boss').length);
-	let npcCount = $derived(characters.filter((c) => getRole(c) === 'npc').length);
+	function getRosterGroup(ch: Character): CharacterRosterGroup {
+		if (ch.rosterGroup) return ch.rosterGroup;
+		if (ch.role === 'playable' || ch.isPlayable) return 'playable';
+		if (ch.role === 'boss') return 'boss';
+		return 'npc';
+	}
+
+	let playableCount = $derived(
+		characters.filter((c) => getRosterGroup(c) === 'playable').length
+	);
+	let bossCount = $derived(characters.filter((c) => getRosterGroup(c) === 'boss').length);
+	let npcCount = $derived(characters.filter((c) => getRosterGroup(c) === 'npc').length);
+	let commonEnemyCount = $derived(
+		characters.filter((c) => getRosterGroup(c) === 'common_enemy').length
+	);
+	let namedNoPortraitCount = $derived(
+		characters.filter((c) => getRosterGroup(c) === 'named_no_portrait').length
+	);
 
 	let roleFiltered = $derived.by(() => {
 		if (roleTab === 'playable') {
 			return [...characters]
-				.filter((c) => getRole(c) === 'playable')
+				.filter((c) => getRosterGroup(c) === 'playable')
 				.sort((a, b) => (a.rosterOrder ?? 999) - (b.rosterOrder ?? 999));
 		}
-		if (roleTab === 'boss') {
-			return characters.filter((c) => getRole(c) === 'boss');
-		}
-		if (roleTab === 'npc') {
-			return characters.filter((c) => getRole(c) === 'npc');
-		}
-		return characters;
+		if (roleTab === 'all') return characters;
+		return characters.filter((c) => getRosterGroup(c) === roleTab);
 	});
 
 	let gridFiltered = $derived.by(() => {
@@ -133,32 +176,45 @@
 	}
 
 	function openCharacter(charId: number) {
-		void goto(`${base}/characters/?id=${charId}`, { noScroll: true, keepFocus: true });
+		const params = new URLSearchParams(page.url.searchParams);
+		params.set('id', String(charId));
+		void goto(`${base}/characters/?${params.toString()}`, { noScroll: true, keepFocus: true });
 	}
 
 	function closeCharacter() {
-		void goto(`${base}/characters/`, { replaceState: true, noScroll: true, keepFocus: true });
+		const params = new URLSearchParams(page.url.searchParams);
+		params.delete('id');
+		const qs = params.toString();
+		void goto(qs ? `${base}/characters/?${qs}` : `${base}/characters/`, {
+			replaceState: true,
+			noScroll: true,
+			keepFocus: true
+		});
 	}
 
 	function growthSum(g: CharacterGrowths): number {
 		return g.hp + g.str + g.skl + g.agi + g.luk + g.def + g.wlv + g.mag + g.mov;
 	}
 
-	function roleTone(role: 'playable' | 'boss' | 'npc'): 'ally' | 'boss' | 'gold' {
-		if (role === 'playable') return 'ally';
-		if (role === 'boss') return 'boss';
+	function roleTone(group: CharacterRosterGroup): 'ally' | 'boss' | 'gold' {
+		if (group === 'playable') return 'ally';
+		if (group === 'boss' || group === 'common_enemy') return 'boss';
 		return 'gold';
 	}
 
-	function roleBadgeClasses(role: 'playable' | 'boss' | 'npc'): string {
-		if (role === 'playable') return 'border-emerald-700/35 bg-emerald-100 text-emerald-900';
-		if (role === 'boss') return 'border-rose-700/35 bg-rose-100 text-rose-900';
+	function roleBadgeClasses(group: CharacterRosterGroup): string {
+		if (group === 'playable') return 'border-emerald-700/35 bg-emerald-100 text-emerald-900';
+		if (group === 'boss') return 'border-rose-700/35 bg-rose-100 text-rose-900';
+		if (group === 'common_enemy') return 'border-stone-500/40 bg-stone-100 text-stone-800';
+		if (group === 'named_no_portrait') return 'border-amber-800/35 bg-amber-50 text-amber-900';
 		return 'border-amber-700/35 bg-amber-100 text-amber-900';
 	}
 
-	function roleLabel(role: 'playable' | 'boss' | 'npc'): string {
-		if (role === 'playable') return loc({ en: 'Hero', ja: '味方', vi: 'Đồng minh' });
-		if (role === 'boss') return loc({ en: 'Boss', ja: 'ボス', vi: 'Boss' });
+	function roleLabel(group: CharacterRosterGroup): string {
+		if (group === 'playable') return loc({ en: 'Hero', ja: '味方', vi: 'Đồng minh' });
+		if (group === 'boss') return loc({ en: 'Boss', ja: 'ボス', vi: 'Boss' });
+		if (group === 'common_enemy') return loc({ en: 'Enemy', ja: '一般敵', vi: 'Địch' });
+		if (group === 'named_no_portrait') return loc({ en: 'Named', ja: '名前のみ', vi: 'Không ảnh' });
 		return loc({ en: 'NPC', ja: 'NPC', vi: 'NPC' });
 	}
 
@@ -267,58 +323,98 @@
 
 	<!-- Role Tabs & Search -->
 	<div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-		<div class="flex flex-wrap items-center gap-2">
+		<div class="flex flex-wrap items-center gap-2" role="tablist" aria-label={t('nav.characters')}>
 			<button
 				type="button"
-				onclick={() => (roleTab = 'playable')}
+				role="tab"
+				aria-selected={roleTab === 'playable'}
+				onclick={() => selectRoleTab('playable')}
 				class="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition {roleTab ===
 				'playable'
 					? 'border-[#8f7a3e] bg-[#c89a3c] text-[#2b1e10] shadow-xs'
 					: 'border-trs-border bg-trs-surface text-trs-muted hover:text-trs-ink'}"
 			>
 				<Users class="size-3.5" aria-hidden="true" />
-				<span>{t('chars.playable')}</span>
+				<span>{t('chars.tabPlayable')}</span>
 				<span class="rounded-full bg-trs-surface/80 px-1.5 py-0.5 font-mono text-[10px] text-[#2b1e10]">
 					{playableCount}
 				</span>
 			</button>
 			<button
 				type="button"
-				onclick={() => (roleTab = 'boss')}
+				role="tab"
+				aria-selected={roleTab === 'boss'}
+				onclick={() => selectRoleTab('boss')}
 				class="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition {roleTab ===
 				'boss'
 					? 'border-[#8f7a3e] bg-[#c89a3c] text-[#2b1e10] shadow-xs'
 					: 'border-trs-border bg-trs-surface text-trs-muted hover:text-trs-ink'}"
 			>
 				<Swords class="size-3.5" aria-hidden="true" />
-				<span>{loc({ en: 'Bosses', ja: 'ボス', vi: 'Boss' })}</span>
+				<span>{t('chars.tabBoss')}</span>
 				<span class="rounded-full bg-trs-surface/80 px-1.5 py-0.5 font-mono text-[10px] text-[#2b1e10]">
 					{bossCount}
 				</span>
 			</button>
 			<button
 				type="button"
-				onclick={() => (roleTab = 'npc')}
+				role="tab"
+				aria-selected={roleTab === 'npc'}
+				onclick={() => selectRoleTab('npc')}
 				class="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition {roleTab ===
 				'npc'
 					? 'border-[#8f7a3e] bg-[#c89a3c] text-[#2b1e10] shadow-xs'
 					: 'border-trs-border bg-trs-surface text-trs-muted hover:text-trs-ink'}"
 			>
 				<Shield class="size-3.5" aria-hidden="true" />
-				<span>{loc({ en: 'NPCs / Named', ja: 'NPC・固有', vi: 'NPC' })}</span>
+				<span>{t('chars.tabNpc')}</span>
 				<span class="rounded-full bg-trs-surface/80 px-1.5 py-0.5 font-mono text-[10px] text-[#2b1e10]">
 					{npcCount}
 				</span>
 			</button>
 			<button
 				type="button"
-				onclick={() => (roleTab = 'all')}
+				role="tab"
+				aria-selected={roleTab === 'common_enemy'}
+				onclick={() => selectRoleTab('common_enemy')}
+				class="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition {roleTab ===
+				'common_enemy'
+					? 'border-[#8f7a3e] bg-[#c89a3c] text-[#2b1e10] shadow-xs'
+					: 'border-trs-border bg-trs-surface text-trs-muted hover:text-trs-ink'}"
+			>
+				<Skull class="size-3.5" aria-hidden="true" />
+				<span>{t('chars.tabCommonEnemy')}</span>
+				<span class="rounded-full bg-trs-surface/80 px-1.5 py-0.5 font-mono text-[10px] text-[#2b1e10]">
+					{commonEnemyCount}
+				</span>
+			</button>
+			<button
+				type="button"
+				role="tab"
+				aria-selected={roleTab === 'named_no_portrait'}
+				onclick={() => selectRoleTab('named_no_portrait')}
+				class="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition {roleTab ===
+				'named_no_portrait'
+					? 'border-[#8f7a3e] bg-[#c89a3c] text-[#2b1e10] shadow-xs'
+					: 'border-trs-border bg-trs-surface text-trs-muted hover:text-trs-ink'}"
+			>
+				<Tag class="size-3.5" aria-hidden="true" />
+				<span>{t('chars.tabNamedNoPortrait')}</span>
+				<span class="rounded-full bg-trs-surface/80 px-1.5 py-0.5 font-mono text-[10px] text-[#2b1e10]">
+					{namedNoPortraitCount}
+				</span>
+			</button>
+			<button
+				type="button"
+				role="tab"
+				aria-selected={roleTab === 'all'}
+				onclick={() => selectRoleTab('all')}
 				class="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition {roleTab ===
 				'all'
 					? 'border-[#8f7a3e] bg-[#c89a3c] text-[#2b1e10] shadow-xs'
 					: 'border-trs-border bg-trs-surface text-trs-muted hover:text-trs-ink'}"
 			>
-				<span>{t('app.all')}</span>
+				<span>{t('chars.tabAll')}</span>
 				<span class="rounded-full bg-trs-surface/80 px-1.5 py-0.5 font-mono text-[10px] text-[#2b1e10]">
 					{characters.length}
 				</span>
@@ -368,7 +464,7 @@
 		{:else}
 			<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 				{#each gridFiltered as ch (ch.id)}
-					{@const role = getRole(ch)}
+					{@const role = getRosterGroup(ch)}
 					{@const portraitCount = ch.portraits?.length ?? 0}
 					<button
 						type="button"
@@ -505,7 +601,7 @@
 			onRowClick={(row) => openCharacter(row.id)}
 		>
 			{#snippet cell(row, col)}
-				{@const role = getRole(row)}
+				{@const role = getRosterGroup(row)}
 				{@const portraitCount = row.portraits?.length ?? 0}
 				{#if col.key === 'id'}
 					<span class="font-mono text-xs font-bold text-trs-muted">#{row.id}</span>

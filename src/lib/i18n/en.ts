@@ -111,6 +111,12 @@ const en: Record<string, string> = {
 
 	'chars.playable': 'Playable Heroes',
 	'chars.npcs': 'Bosses & NPCs',
+	'chars.tabPlayable': 'Playable Heroes',
+	'chars.tabBoss': 'Bosses',
+	'chars.tabNpc': 'NPCs',
+	'chars.tabCommonEnemy': 'Common Enemies',
+	'chars.tabNamedNoPortrait': 'Named (No Portrait)',
+	'chars.tabAll': 'All',
 	'chars.growths': 'Growth Rates',
 	'chars.skills': 'Conditional Skills',
 	'chars.supports': 'Supports',

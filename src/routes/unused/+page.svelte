@@ -34,7 +34,7 @@
 		notes: string;
 	}
 
-	const PAGE_SIZE = 48;
+	const PER_PAGE_OPTIONS = [5, 10, 20] as const;
 
 	let report = $state<UnusedReportData | null>(null);
 	let loading = $state(true);
@@ -46,6 +46,7 @@
 	let hideEmptyStubs = $state(true);
 	let onlyWithImages = $state(false);
 	let searchQuery = $state('');
+	let perPage = $state<number>(10);
 	let currentPage = $state(1);
 	let inspectedItem = $state<UnusedItem | null>(null);
 	let showIdGaps = $state(false);
@@ -148,10 +149,11 @@
 		});
 	});
 
-	let totalPages = $derived(Math.max(1, Math.ceil(filteredItems.length / PAGE_SIZE)));
+	let totalPages = $derived(Math.max(1, Math.ceil(filteredItems.length / perPage)));
 
 	$effect(() => {
 		void filteredItems.length;
+		void perPage;
 		if (currentPage > totalPages) currentPage = 1;
 	});
 
@@ -165,7 +167,16 @@
 	});
 
 	let pagedItems = $derived(
-		filteredItems.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE)
+		filteredItems.slice((currentPage - 1) * perPage, currentPage * perPage)
+	);
+
+	let showingFrom = $derived(filteredItems.length === 0 ? 0 : (currentPage - 1) * perPage + 1);
+	let showingTo = $derived(Math.min(filteredItems.length, currentPage * perPage));
+	let showingRangeLabel = $derived(
+		t('db.showingRange')
+			.replace('{from}', showingFrom.toLocaleString())
+			.replace('{to}', showingTo.toLocaleString())
+			.replace('{total}', filteredItems.length.toLocaleString())
 	);
 
 	function statusBadgeClass(it: UnusedItem): string {
@@ -411,9 +422,29 @@
 					</button>
 				{/each}
 
-				<span class="ml-auto text-xs font-semibold text-trs-muted">
-					{filteredItems.length.toLocaleString()} {t('app.results')}
-				</span>
+				<div class="ml-auto flex flex-wrap items-center gap-3">
+					<div class="inline-flex items-center gap-1 rounded-lg border border-trs-border bg-trs-surface-alt p-1 text-xs">
+						<span class="px-1.5 font-semibold text-trs-muted">{t('db.perPage')}:</span>
+						{#each PER_PAGE_OPTIONS as opt (opt)}
+							<button
+								type="button"
+								onclick={() => {
+									perPage = opt;
+									currentPage = 1;
+								}}
+								aria-pressed={perPage === opt}
+								class="rounded px-2 py-0.5 font-semibold transition {perPage === opt
+									? 'bg-[#c89a3c] text-[#2b1e10] shadow-xs'
+									: 'text-trs-muted hover:text-trs-ink'}"
+							>
+								{opt}
+							</button>
+						{/each}
+					</div>
+					<span class="text-xs font-semibold text-trs-muted">
+						{filteredItems.length.toLocaleString()} {t('app.results')}
+					</span>
+				</div>
 			</div>
 		</div>
 
@@ -463,10 +494,47 @@
 			</section>
 		{/if}
 
+		{#snippet paginationBar(scrollToTop: boolean)}
+			<div class="trs-card flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 text-xs text-trs-muted">
+				<span class="font-semibold text-trs-ink">{showingRangeLabel}</span>
+				<div class="flex items-center gap-2">
+					<button
+						type="button"
+						disabled={currentPage <= 1}
+						onclick={() => {
+							currentPage = Math.max(1, currentPage - 1);
+							if (scrollToTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+						}}
+						class="inline-flex items-center gap-1 rounded-lg border border-trs-border bg-trs-surface px-3 py-1.5 font-semibold text-trs-ink hover:border-trs-gold disabled:cursor-not-allowed disabled:opacity-40"
+					>
+						<ChevronLeft class="size-3.5" aria-hidden="true" />
+						<span>{t('db.prev')}</span>
+					</button>
+					<span class="px-1.5 font-semibold text-trs-heading">
+						{t('app.page')} {currentPage} / {totalPages}
+					</span>
+					<button
+						type="button"
+						disabled={currentPage >= totalPages}
+						onclick={() => {
+							currentPage = Math.min(totalPages, currentPage + 1);
+							if (scrollToTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+						}}
+						class="inline-flex items-center gap-1 rounded-lg border border-trs-border bg-trs-surface px-3 py-1.5 font-semibold text-trs-ink hover:border-trs-gold disabled:cursor-not-allowed disabled:opacity-40"
+					>
+						<span>{t('db.next')}</span>
+						<ChevronRight class="size-3.5" aria-hidden="true" />
+					</button>
+				</div>
+			</div>
+		{/snippet}
+
 		<!-- Rich Visual Asset Cards Grid -->
 		{#if pagedItems.length === 0}
 			<div class="trs-card p-10 text-center text-sm text-trs-muted">{t('app.noResults')}</div>
 		{:else}
+			{@render paginationBar(false)}
+
 			<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
 				{#each pagedItems as item, idx (item.id ?? `${item.category}-${idx}`)}
 					{@const dispName = itemName(item)}
@@ -640,41 +708,8 @@
 				{/each}
 			</div>
 
-			<!-- Pagination Bar -->
-			{#if totalPages > 1}
-				<div class="trs-card flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-xs text-trs-muted">
-					<span>
-						{t('app.page')} {currentPage} {t('app.of')} {totalPages}
-						• {filteredItems.length.toLocaleString()} {t('app.results')}
-					</span>
-					<div class="flex items-center gap-2">
-						<button
-							type="button"
-							disabled={currentPage <= 1}
-							onclick={() => {
-								currentPage = Math.max(1, currentPage - 1);
-								window.scrollTo({ top: 0, behavior: 'smooth' });
-							}}
-							class="inline-flex items-center gap-1 rounded-lg border border-trs-border bg-trs-surface px-3 py-1.5 font-semibold text-trs-ink hover:border-trs-gold disabled:cursor-not-allowed disabled:opacity-40"
-						>
-							<ChevronLeft class="size-3.5" aria-hidden="true" />
-							<span>{t('app.prev')}</span>
-						</button>
-						<button
-							type="button"
-							disabled={currentPage >= totalPages}
-							onclick={() => {
-								currentPage = Math.min(totalPages, currentPage + 1);
-								window.scrollTo({ top: 0, behavior: 'smooth' });
-							}}
-							class="inline-flex items-center gap-1 rounded-lg border border-trs-border bg-trs-surface px-3 py-1.5 font-semibold text-trs-ink hover:border-trs-gold disabled:cursor-not-allowed disabled:opacity-40"
-						>
-							<span>{t('app.next')}</span>
-							<ChevronRight class="size-3.5" aria-hidden="true" />
-						</button>
-					</div>
-				</div>
-			{/if}
+			<!-- Bottom Pagination Bar -->
+			{@render paginationBar(true)}
 		{/if}
 	{/if}
 </div>

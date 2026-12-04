@@ -714,7 +714,7 @@ STORY_PORTRAIT_SPEAKERS: dict[int, dict[str, Any]] = {
 CUT_PROTOTYPE_PORTRAITS: dict[int, dict[str, str]] = {
     7: {"en": "Cut Knight Prototype (EF007)", "ja": "未使用騎士プロトタイプ (EF007)", "vi": "Chân dung Kỵ sĩ Thử nghiệm (EF007)"},
     11: {"en": "Cut Noble Prototype (EF011)", "ja": "未使用貴族プロトタイプ (EF011)", "vi": "Chân dung Quý tộc Thử nghiệm (EF011)"},
-    12: {"en": "Runan (Beta Portrait)", "ja": "リュナン（初期案ポートレート）", "vi": "Runan (Chân dung Bản thử nghiệm)"},
+    12: {"en": "Cut Cavalier Prototype (EF012)", "ja": "未使用騎士プロトタイプ (EF012)", "vi": "Kỵ sĩ Thử nghiệm (EF012)"},
     13: {"en": "Cut Youth Prototype (EF013)", "ja": "未使用少年プロトタイプ (EF013)", "vi": "Chân dung Thiếu niên Thử nghiệm (EF013)"},
     15: {"en": "Cut Pegasus Prototype (EF015)", "ja": "未使用天馬騎士プロトタイプ (EF015)", "vi": "Chân dung Thiên mã Thử nghiệm (EF015)"},
     20: {"en": "Beta Noblewoman Prototype (EF020)", "ja": "未使用貴婦人プロトタイプ (EF020)", "vi": "Quý bà Bản thử nghiệm (EF020)"},
@@ -739,7 +739,6 @@ ALT_CHARACTER_PORTRAITS: dict[int, list[tuple[str, int, dict[str, str]]]] = {
         ("ef", 502, {"en": "Beta Portrait (Lord)", "ja": "初期案（ロード）", "vi": "Phác thảo (Lãnh chúa)"}),
         ("ef", 503, {"en": "Beta Portrait (Great Lord)", "ja": "初期案（上級職）", "vi": "Phác thảo (Thăng cấp)"}),
         ("bf", 12, {"en": "Beta Portrait", "ja": "初期案ポートレート", "vi": "Chân dung Bản thử nghiệm"}),
-        ("ef", 12, {"en": "Full Beta Portrait", "ja": "初期案（立ち絵）", "vi": "Chân dung Bản thử nghiệm (Đầy đủ)"}),
     ],
     4: [
         ("bf", 135, {"en": "Story Casual", "ja": "イベント（普段着）", "vi": "Thường phục Sự kiện"}),
@@ -2967,6 +2966,20 @@ def main():
         else:
             role = "npc"
 
+        # Accurate 5-way rosterGroup classification for Characters page tabs
+        STORY_NPC_IDS = {48, 50, 76, 78, 89, 130, 131, 132, 166, 228, 261, 263, 264, 266}
+        NAMED_CLASS_CARD_BOSS_IDS = {105, 251, 252, 253, 254, 255}
+        if wt_row is not None:
+            roster_group = "playable"
+        elif cid in STORY_NPC_IDS:
+            roster_group = "npc"
+        elif (primary_pid is not None and primary_pid < 500) or cid in NAMED_CLASS_CARD_BOSS_IDS:
+            roster_group = "boss"
+        elif primary_portrait is not None:
+            roster_group = "common_enemy"
+        else:
+            roster_group = "named_no_portrait"
+
         starting_weapons = (
             [
                 {
@@ -3111,6 +3124,7 @@ def main():
                 "id": cid,
                 "name": {"en": normalize_en_canonical(en or ja), "ja": ja or en, "vi": vi or normalize_en_canonical(en) or ja},
                 "role": role,
+                "rosterGroup": roster_group,
                 "isPlayable": wt_row is not None,
                 "isFemale": char_is_female,
                 "rosterOrder": wt_row["order"] if wt_row else None,
@@ -5085,11 +5099,11 @@ def main():
                     if (not is_ef_u) and pnum_u in active_bf_nums:
                         continue
                     prefix_p = "EF" if is_ef_u else "BF"
-                    if pnum_u == 12:
+                    if pnum_u == 12 and not is_ef_u:
                         lbl_p = {
-                            "en": f"{prefix_p}012 — Runan ({'Full ' if is_ef_u else ''}Beta Portrait)",
-                            "ja": f"{prefix_p}012 — リュナン（初期案{'立ち絵' if is_ef_u else ''}）",
-                            "vi": f"{prefix_p}012 — Runan (Chân dung Thử nghiệm)",
+                            "en": "BF012 — Runan (Beta Portrait)",
+                            "ja": "BF012 — リュナン（初期案）",
+                            "vi": "BF012 — Runan (Chân dung Thử nghiệm)",
                         }
                         item["name"] = lbl_p["en"]
                         item["localizedName"] = lbl_p
