@@ -863,11 +863,11 @@
 																	src={assetUrl(row.artworkPath)}
 																	alt={loc(row.name)}
 																	loading="lazy"
-																	class="pixelated size-14 shrink-0 rounded-lg border border-trs-border/70 bg-[#efe4c2]/60 object-contain p-1"
+																	class="pixelated size-16 shrink-0 rounded-lg border border-trs-border/70 bg-[#efe4c2]/60 object-contain p-1"
 																/>
 															{:else}
 																<span
-																	class="inline-flex size-14 shrink-0 items-center justify-center rounded-lg border border-trs-border/70 bg-[#efe4c2]/60"
+																	class="inline-flex size-16 shrink-0 items-center justify-center rounded-lg border border-trs-border/70 bg-[#efe4c2]/60"
 																>
 																	<span
 																		class="pixelated inline-block"
@@ -877,10 +877,10 @@
 																</span>
 															{/if}
 															<div class="min-w-0">
-																<div class="flex items-center gap-1.5 font-semibold text-trs-ink">
+																<div class="flex items-center gap-2 font-semibold text-trs-ink">
 																	<span
-																		class="pixelated inline-block shrink-0 rounded-xs border border-trs-border/50 bg-[#efe4c2]/80"
-																		style={spriteIconStyle(itemIconIndex(row), 1)}
+																		class="pixelated inline-block shrink-0 rounded border border-trs-border/60 bg-[#efe4c2]/80"
+																		style={spriteIconStyle(itemIconIndex(row), 2)}
 																		aria-hidden="true"
 																	></span>
 																	<span>{loc(row.name)}</span>
@@ -994,6 +994,16 @@
 									alt={loc(row.name)}
 									size="sm"
 									rounded={false}
+								/>
+							{/if}
+							{#if row.mapSpritePath}
+								<ChibiUnitIcon path={row.mapSpritePath} alt={loc(row.name)} size={40} />
+							{/if}
+							{#if row.altMapSpritePath}
+								<ChibiUnitIcon
+									path={row.altMapSpritePath}
+									alt={`${loc(row.name)} (Alt)`}
+									size={40}
 								/>
 							{/if}
 							<div>
@@ -1445,9 +1455,17 @@
 									<li class="flex items-center justify-between gap-2 rounded-lg border border-trs-border/60 bg-trs-surface px-2.5 py-1.5">
 										<div class="flex min-w-0 items-center gap-2">
 											{#if it}
+												{#if it.artworkPath}
+													<img
+														src={assetUrl(it.artworkPath)}
+														alt={loc(it.name)}
+														loading="lazy"
+														class="pixelated size-10 shrink-0 rounded border border-trs-border/60 bg-[#efe4c2]/60 object-contain p-0.5"
+													/>
+												{/if}
 												<span
-													class="pixelated inline-block shrink-0 rounded-xs border border-trs-border/60 bg-[#efe4c2]/80"
-													style={spriteIconStyle(itemIconIndex(it), 1)}
+													class="pixelated inline-block shrink-0 rounded border border-trs-border/60 bg-[#efe4c2]/80"
+													style={spriteIconStyle(itemIconIndex(it), 2)}
 													aria-hidden="true"
 												></span>
 												<span class="truncate font-semibold text-trs-ink">{loc(it.name)}</span>
@@ -1497,22 +1515,29 @@
 				<img
 					src={assetUrl(hoveredItem.artworkPath)}
 					alt={loc(hoveredItem.name)}
-					class="pixelated size-20 shrink-0 rounded-lg border border-trs-border bg-[#efe4c2]/60 object-contain p-1"
+					class="pixelated size-24 shrink-0 rounded-lg border border-trs-border bg-[#efe4c2]/60 object-contain p-1"
 				/>
 			{:else}
-				<span class="inline-flex size-20 shrink-0 items-center justify-center rounded-lg border border-trs-border bg-[#efe4c2]/60">
+				<span class="inline-flex size-24 shrink-0 items-center justify-center rounded-lg border border-trs-border bg-[#efe4c2]/60">
 					<span
 						class="pixelated inline-block"
-						style={spriteIconStyle(itemIconIndex(hoveredItem), 2)}
+						style={spriteIconStyle(itemIconIndex(hoveredItem), 3)}
 						aria-hidden="true"
 					></span>
 				</span>
 			{/if}
-			<div class="min-w-0 flex-1 space-y-1">
+			<div class="min-w-0 flex-1 space-y-1.5">
 				<div class="flex items-start justify-between gap-2">
-					<h3 class="font-display text-base leading-tight font-bold text-trs-heading">
-						{loc(hoveredItem.name)}
-					</h3>
+					<div class="flex min-w-0 items-center gap-2">
+						<span
+							class="pixelated inline-block shrink-0 rounded border border-trs-border/60 bg-[#efe4c2]/80"
+							style={spriteIconStyle(itemIconIndex(hoveredItem), 2)}
+							aria-hidden="true"
+						></span>
+						<h3 class="font-display text-base leading-tight font-bold text-trs-heading">
+							{loc(hoveredItem.name)}
+						</h3>
+					</div>
 					<span class="shrink-0 font-mono text-[11px] font-semibold text-trs-muted">
 						#{hoveredItem.id}
 					</span>
