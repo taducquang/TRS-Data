@@ -209,7 +209,7 @@ def main() -> int:
         (1, "BF012"), (1, "EF012"), (1, "EF502"), (1, "EF503"),
         (4, "BF135"), (4, "EF135"),
         (5, "BF334"), (5, "EF504"),
-        (10, "EF507"), (10, "EF508"), (10, "EF521"), (10, "BF425"), (10, "BF416"), (10, "BF008"),
+        (10, "EF521"),
         (12, "BF386"), (12, "EF532"), (12, "EF533"),
         (20, "EF501"), (20, "EF527"),
         (21, "BF006"),
@@ -263,6 +263,14 @@ def main() -> int:
     carla_en_lbls = [(pv.get("label") or {}).get("en") for pv in char_by_id.get(162, {}).get("portraits") or []]
     if carla_en_lbls != ["Witch", "Story / Casual", "Dark Witch Cloak"]:
         errors.append(f"characters.json: Carla (#162) expected ['Witch', 'Story / Casual', 'Dark Witch Cloak'], got {carla_en_lbls}")
+    enteh_pvs = char_by_id.get(10, {}).get("portraits") or []
+    enteh_ids = [pv.get("id") for pv in enteh_pvs]
+    for bad_ep in ("BF008", "BF416", "BF425", "EF507", "EF508"):
+        if bad_ep in enteh_ids:
+            errors.append(f"characters.json: Enteh (#10) should not contain {bad_ep}, got {enteh_ids}")
+    ef521_enteh = next((pv for pv in enteh_pvs if pv.get("id") == "EF521"), None)
+    if not ef521_enteh or (ef521_enteh.get("label") or {}) != {"en": "Full Portrait", "ja": "立ち絵（全身）", "vi": "Chân dung toàn thân"}:
+        errors.append(f"characters.json: Enteh (#10) EF521 expected Full Portrait, got {ef521_enteh}")
 
     # 2. Classes
     classes = json.loads((data_dir / "classes.json").read_text("utf-8"))
@@ -605,8 +613,8 @@ def main() -> int:
     for exp_eid, exp_cname in (
         ("EF006", "Mel"), ("EF058", "San"), ("EF334", "Sasha"), ("EF346", "Meriel"),
         ("EF386", "Zieg"), ("EF417", "Tia"), ("EF499", "Runan"), ("EF500", "Sennet"),
-        ("EF504", "Sasha"), ("EF505", "Stephanie"), ("EF506", "Theodora"), ("EF507", "Enteh"),
-        ("EF513", "Holmes"), ("EF525", "Tia"), ("EF533", "Zieg"), ("EF534", "Carla"),
+        ("EF425", "Princess Maeve"), ("EF504", "Sasha"), ("EF505", "Stephanie"), ("EF506", "Theodora"), ("EF507", "Cut Royal Princess Prototype (EF507)"),
+        ("EF513", "Holmes"), ("EF521", "Enteh"), ("EF525", "Tia"), ("EF533", "Zieg"), ("EF534", "Carla"),
     ):
         got_cname = (pa_by_id.get(exp_eid, {}).get("characterName") or {}).get("en")
         if got_cname != exp_cname:
@@ -698,11 +706,11 @@ def main() -> int:
     forbidden_unused_bf = (
         (set(range(501, 800)) - xbox_card_ids)
         | set(range(801, 977))
-        | {214, 499, 6, 8, 48, 52, 56, 58, 100, 170, 331, 333, 334, 344, 346, 364, 386, 414, 416, 417, 425, 426, 430, 431, 432, 498}
+        | {214, 499, 6, 8, 48, 52, 56, 58, 100, 170, 331, 333, 334, 344, 346, 364, 386, 414, 417, 425, 426, 430, 431, 432, 498}
     )
     forbidden_unused_ef = {
-        8, 52, 331, 333, 334, 344, 346, 364, 386, 414, 416, 417, 425, 426, 430, 431, 432, 498,
-        500, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 512, 513, 514, 520, 521, 522, 523,
+        8, 52, 331, 333, 334, 344, 346, 364, 386, 414, 417, 425, 426, 430, 431, 432, 498,
+        500, 501, 502, 503, 504, 505, 506, 509, 510, 512, 513, 514, 520, 521, 522, 523,
         524, 525, 527, 528, 529, 530, 532, 533, 534, 535,
     }
     leaked_active_bf: list[str] = []

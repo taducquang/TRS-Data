@@ -646,7 +646,7 @@ STORY_PORTRAIT_SPEAKERS: dict[int, dict[str, Any]] = {
     506: {"charId": 78},    # Theodora (red wyvern armor)
     19: {"charId": 31},     # Letena (expression)
     97: {"charId": 65},     # Plum (expression)
-    425: {"charId": 10},    # Enteh (Maiden of Water)
+    425: {"charId": None, "name": {"en": "Princess Maeve", "ja": "メーヴ王女", "vi": "Công chúa Maeve"}},  # MB1_MB48, MG1_GEVMSG33, MG1_GEVMSG34
     509: {"charId": 22},    # Meriel (apologetic / story)
     510: {"charId": 156},   # Sierra (wounded expression)
     520: {"charId": 36},    # Lina (prison expression)
@@ -694,19 +694,16 @@ STORY_PORTRAIT_SPEAKERS: dict[int, dict[str, Any]] = {
     214: {"charId": 37},   # Holmes (Promoted)
     243: {"charId": 65},   # Plum Dancer Attire
     386: {"charId": 12},   # Zieg (Zoa Noble Tunic)
-    416: {"charId": 10},   # Enteh shrine variant
     417: {"charId": 49},   # Tia alt outfit
     431: {"charId": 49},   # Tia royal gown
     499: {"charId": 1},    # Runan (Promoted)
     502: {"charId": 1},    # Runan beta Lord (blue hair)
     503: {"charId": 1},    # Runan beta Great Lord (blue hair)
-    507: {"charId": 10},   # Enteh (Royal Gown)
-    508: {"charId": 10},   # Enteh (Shrine / Tearful)
     511: {"charId": 65},   # Plum Full Dancer
     512: {"charId": 23},   # Leonie alt expression
     513: {"charId": 37},   # Holmes (Bandana Variant)
     514: {"charId": 37},   # Holmes (Hero Armor)
-    521: {"charId": 10},   # Enteh (Soft Expression)
+    521: {"charId": 10},   # Enteh Full Portrait
     526: {"charId": 74},   # Raquel Full Portrait
     529: {"charId": 37},   # Holmes (Green Tunic Variant)
     535: {"charId": 37},   # Holmes (Hero Armor Alt)
@@ -729,6 +726,9 @@ CUT_PROTOTYPE_PORTRAITS: dict[int, dict[str, str]] = {
     248: {"en": "Beta Winged Valkyrie Prototype (EF248)", "ja": "未使用翼の天馬騎士プロトタイプ (EF248)", "vi": "Nữ chiến binh Cánh Thử nghiệm (EF248)"},
     317: {"en": "Beta Pegasus Knight Prototype (EF317)", "ja": "未使用天馬騎士プロトタイプ (EF317)", "vi": "Thiên mã Kỵ sĩ Thử nghiệm (EF317)"},
     381: {"en": "Beta Silver General / King Prototype (EF381)", "ja": "未使用将軍・国王プロトタイプ (EF381)", "vi": "Tướng quân / Quốc vương Thử nghiệm (EF381)"},
+    416: {"en": "Cut Maiden Prototype (EF416)", "ja": "未使用巫女プロトタイプ (EF416)", "vi": "Vu nữ Thử nghiệm (EF416)"},
+    507: {"en": "Cut Royal Princess Prototype (EF507)", "ja": "未使用王女正装プロトタイプ (EF507)", "vi": "Lễ phục Công chúa Thử nghiệm (EF507)"},
+    508: {"en": "Cut Tearful Priestess Prototype (EF508)", "ja": "未使用神官・悲しみ差分 (EF508)", "vi": "Biểu cảm Nữ tu Thử nghiệm (EF508)"},
 }
 
 # Verified alternate / casual portraits from /EM1/ (bf) or /IE1/ (ef) to attach to existing characters
@@ -751,12 +751,7 @@ ALT_CHARACTER_PORTRAITS: dict[int, list[tuple[str, int, dict[str, str]]]] = {
         ("ef", 504, {"en": "Pensive / Escape", "ja": "逃避行・憂い", "vi": "Ưu tư / Chạy trốn"}),
     ],
     10: [
-        ("bf", 8, {"en": "Priestess of Mars", "ja": "マルスの神官", "vi": "Nữ tu thần Mars"}),
-        ("bf", 416, {"en": "Shrine Robes", "ja": "神殿衣装", "vi": "Áo choàng Thánh điện"}),
-        ("bf", 425, {"en": "Maiden of Water", "ja": "水の巫女", "vi": "Vu nữ Thủy thần"}),
-        ("ef", 507, {"en": "Royal Gown", "ja": "王女正装", "vi": "Lễ phục Hoàng gia"}),
-        ("ef", 508, {"en": "Shrine / Tearful", "ja": "神殿・悲しみ", "vi": "Thánh điện / Đau buồn"}),
-        ("ef", 521, {"en": "Soft Expression", "ja": "微笑み・差分", "vi": "Biểu cảm Dịu dàng"}),
+        ("ef", 521, {"en": "Full Portrait", "ja": "立ち絵（全身）", "vi": "Chân dung toàn thân"}),
     ],
     12: [
         ("bf", 386, {"en": "Zoa Noble Tunic", "ja": "ゾーア礼服", "vi": "Lễ phục Zoa"}),

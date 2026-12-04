@@ -2469,9 +2469,9 @@
         "fileId": "MG1_GEVMSG33",
         "file": "GEVMSG33.MES",
         "title": {
-          "en": "World Map Interlude 33 — Royal Envoy, Runan, Enteh",
-          "ja": "ワールドマップ幕間 33 — 王室使者・リュナン・エンテ",
-          "vi": "Sự kiện Bản đồ Thế giới 33 — Sứ giả hoàng gia, RUNAN, ENTEH"
+          "en": "World Map Interlude 33 — Royal Envoy, Runan, Princess Maeve",
+          "ja": "ワールドマップ幕間 33 — 王室使者・リュナン・メーヴ王女",
+          "vi": "Sự kiện Bản đồ Thế giới 33 — Sứ giả hoàng gia, RUNAN, Công chúa Maeve"
         },
         "recordId": 330,
         "sceneIndex": 0,
@@ -2481,9 +2481,9 @@
         "fileId": "MG1_GEVMSG33",
         "file": "GEVMSG33.MES",
         "title": {
-          "en": "World Map Interlude 33 — Royal Envoy, Runan, Enteh",
-          "ja": "ワールドマップ幕間 33 — 王室使者・リュナン・エンテ",
-          "vi": "Sự kiện Bản đồ Thế giới 33 — Sứ giả hoàng gia, RUNAN, ENTEH"
+          "en": "World Map Interlude 33 — Royal Envoy, Runan, Princess Maeve",
+          "ja": "ワールドマップ幕間 33 — 王室使者・リュナン・メーヴ王女",
+          "vi": "Sự kiện Bản đồ Thế giới 33 — Sứ giả hoàng gia, RUNAN, Công chúa Maeve"
         },
         "recordId": 333,
         "sceneIndex": 3,
@@ -8627,62 +8627,12 @@
         "source": "EM1"
       },
       {
-        "id": "BF008",
-        "path": "assets/sprites/portraits_bf/BF008.webp",
-        "label": {
-          "en": "Priestess of Mars",
-          "ja": "マルスの神官",
-          "vi": "Nữ tu thần Mars"
-        },
-        "source": "EM1"
-      },
-      {
-        "id": "BF416",
-        "path": "assets/sprites/portraits_bf/BF416.webp",
-        "label": {
-          "en": "Shrine Robes",
-          "ja": "神殿衣装",
-          "vi": "Áo choàng Thánh điện"
-        },
-        "source": "EM1"
-      },
-      {
-        "id": "BF425",
-        "path": "assets/sprites/portraits_bf/BF425.webp",
-        "label": {
-          "en": "Maiden of Water",
-          "ja": "水の巫女",
-          "vi": "Vu nữ Thủy thần"
-        },
-        "source": "EM1"
-      },
-      {
-        "id": "EF507",
-        "path": "assets/sprites/portraits/EF507/portrait.webp",
-        "label": {
-          "en": "Royal Gown",
-          "ja": "王女正装",
-          "vi": "Lễ phục Hoàng gia"
-        },
-        "source": "IE1"
-      },
-      {
-        "id": "EF508",
-        "path": "assets/sprites/portraits/EF508/portrait.webp",
-        "label": {
-          "en": "Shrine / Tearful",
-          "ja": "神殿・悲しみ",
-          "vi": "Thánh điện / Đau buồn"
-        },
-        "source": "IE1"
-      },
-      {
         "id": "EF521",
         "path": "assets/sprites/portraits/EF521/portrait.webp",
         "label": {
-          "en": "Soft Expression",
-          "ja": "微笑み・差分",
-          "vi": "Biểu cảm Dịu dàng"
+          "en": "Full Portrait",
+          "ja": "立ち絵（全身）",
+          "vi": "Chân dung toàn thân"
         },
         "source": "IE1"
       }
@@ -9052,18 +9002,6 @@
         "preview": "A mage's power is meant to be used against the Dark God and his fell creatures. The Master would nev"
       },
       {
-        "fileId": "MB1_MB48",
-        "file": "MB48.MES",
-        "title": {
-          "en": "Story Event 48 (MB48) — Theodora, Eugen, Runan",
-          "ja": "ストーリー会話 48 (MB48) — セオドラ・オイゲン・リュナン",
-          "vi": "Hội thoại Cốt truyện 48 (MB48) — THEODRA, Oigen, RUNAN"
-        },
-        "recordId": 4,
-        "sceneIndex": 3,
-        "preview": "Lord Runan..."
-      },
-      {
         "fileId": "MB1_MB5",
         "file": "MB5.MES",
         "title": {
@@ -9350,78 +9288,6 @@
         "recordId": 305,
         "sceneIndex": 5,
         "preview": "What? Why, Meriel?"
-      },
-      {
-        "fileId": "MG1_GEVMSG33",
-        "file": "GEVMSG33.MES",
-        "title": {
-          "en": "World Map Interlude 33 — Royal Envoy, Runan, Enteh",
-          "ja": "ワールドマップ幕間 33 — 王室使者・リュナン・エンテ",
-          "vi": "Sự kiện Bản đồ Thế giới 33 — Sứ giả hoàng gia, RUNAN, ENTEH"
-        },
-        "recordId": 330,
-        "sceneIndex": 0,
-        "preview": "......"
-      },
-      {
-        "fileId": "MG1_GEVMSG33",
-        "file": "GEVMSG33.MES",
-        "title": {
-          "en": "World Map Interlude 33 — Royal Envoy, Runan, Enteh",
-          "ja": "ワールドマップ幕間 33 — 王室使者・リュナン・エンテ",
-          "vi": "Sự kiện Bản đồ Thế giới 33 — Sứ giả hoàng gia, RUNAN, ENTEH"
-        },
-        "recordId": 333,
-        "sceneIndex": 3,
-        "preview": "I have wished for this for so long... For years, I've dreamed it...  I would love nothing more, Lord"
-      },
-      {
-        "fileId": "MG1_GEVMSG33",
-        "file": "GEVMSG33.MES",
-        "title": {
-          "en": "World Map Interlude 33 — Royal Envoy, Runan, Enteh",
-          "ja": "ワールドマップ幕間 33 — 王室使者・リュナン・エンテ",
-          "vi": "Sự kiện Bản đồ Thế giới 33 — Sứ giả hoàng gia, RUNAN, ENTEH"
-        },
-        "recordId": 334,
-        "sceneIndex": 4,
-        "preview": "Rishel!"
-      },
-      {
-        "fileId": "MG1_GEVMSG33",
-        "file": "GEVMSG33.MES",
-        "title": {
-          "en": "World Map Interlude 33 — Royal Envoy, Runan, Enteh",
-          "ja": "ワールドマップ幕間 33 — 王室使者・リュナン・エンテ",
-          "vi": "Sự kiện Bản đồ Thế giới 33 — Sứ giả hoàng gia, RUNAN, ENTEH"
-        },
-        "recordId": 335,
-        "sceneIndex": 5,
-        "preview": "Rishel!"
-      },
-      {
-        "fileId": "MG1_GEVMSG34",
-        "file": "GEVMSG34.MES",
-        "title": {
-          "en": "World Map Interlude 34 — Holmes, Eugen, Runan",
-          "ja": "ワールドマップ幕間 34 — ホームズ・オイゲン・リュナン",
-          "vi": "Sự kiện Bản đồ Thế giới 34 — HOLMES, Oigen, RUNAN"
-        },
-        "recordId": 345,
-        "sceneIndex": 9,
-        "preview": "Runan..."
-      },
-      {
-        "fileId": "MG1_GEVMSG34",
-        "file": "GEVMSG34.MES",
-        "title": {
-          "en": "World Map Interlude 34 — Holmes, Eugen, Runan",
-          "ja": "ワールドマップ幕間 34 — ホームズ・オイゲン・リュナン",
-          "vi": "Sự kiện Bản đồ Thế giới 34 — HOLMES, Oigen, RUNAN"
-        },
-        "recordId": 346,
-        "sceneIndex": 10,
-        "preview": "Maruj!?"
       },
       {
         "fileId": "MG1_GEVMSG45",
@@ -16996,9 +16862,9 @@
         "fileId": "MG1_GEVMSG33",
         "file": "GEVMSG33.MES",
         "title": {
-          "en": "World Map Interlude 33 — Royal Envoy, Runan, Enteh",
-          "ja": "ワールドマップ幕間 33 — 王室使者・リュナン・エンテ",
-          "vi": "Sự kiện Bản đồ Thế giới 33 — Sứ giả hoàng gia, RUNAN, ENTEH"
+          "en": "World Map Interlude 33 — Royal Envoy, Runan, Princess Maeve",
+          "ja": "ワールドマップ幕間 33 — 王室使者・リュナン・メーヴ王女",
+          "vi": "Sự kiện Bản đồ Thế giới 33 — Sứ giả hoàng gia, RUNAN, Công chúa Maeve"
         },
         "recordId": 335,
         "sceneIndex": 5,
@@ -18448,9 +18314,9 @@
         "fileId": "MG1_GEVMSG33",
         "file": "GEVMSG33.MES",
         "title": {
-          "en": "World Map Interlude 33 — Royal Envoy, Runan, Enteh",
-          "ja": "ワールドマップ幕間 33 — 王室使者・リュナン・エンテ",
-          "vi": "Sự kiện Bản đồ Thế giới 33 — Sứ giả hoàng gia, RUNAN, ENTEH"
+          "en": "World Map Interlude 33 — Royal Envoy, Runan, Princess Maeve",
+          "ja": "ワールドマップ幕間 33 — 王室使者・リュナン・メーヴ王女",
+          "vi": "Sự kiện Bản đồ Thế giới 33 — Sứ giả hoàng gia, RUNAN, Công chúa Maeve"
         },
         "recordId": 332,
         "sceneIndex": 2,
@@ -21397,9 +21263,9 @@
         "fileId": "MG1_GEVMSG33",
         "file": "GEVMSG33.MES",
         "title": {
-          "en": "World Map Interlude 33 — Royal Envoy, Runan, Enteh",
-          "ja": "ワールドマップ幕間 33 — 王室使者・リュナン・エンテ",
-          "vi": "Sự kiện Bản đồ Thế giới 33 — Sứ giả hoàng gia, RUNAN, ENTEH"
+          "en": "World Map Interlude 33 — Royal Envoy, Runan, Princess Maeve",
+          "ja": "ワールドマップ幕間 33 — 王室使者・リュナン・メーヴ王女",
+          "vi": "Sự kiện Bản đồ Thế giới 33 — Sứ giả hoàng gia, RUNAN, Công chúa Maeve"
         },
         "recordId": 65884,
         "sceneIndex": 6,
@@ -22897,9 +22763,9 @@
         "fileId": "MG1_GEVMSG33",
         "file": "GEVMSG33.MES",
         "title": {
-          "en": "World Map Interlude 33 — Royal Envoy, Runan, Enteh",
-          "ja": "ワールドマップ幕間 33 — 王室使者・リュナン・エンテ",
-          "vi": "Sự kiện Bản đồ Thế giới 33 — Sứ giả hoàng gia, RUNAN, ENTEH"
+          "en": "World Map Interlude 33 — Royal Envoy, Runan, Princess Maeve",
+          "ja": "ワールドマップ幕間 33 — 王室使者・リュナン・メーヴ王女",
+          "vi": "Sự kiện Bản đồ Thế giới 33 — Sứ giả hoàng gia, RUNAN, Công chúa Maeve"
         },
         "recordId": 334,
         "sceneIndex": 4,
@@ -22909,9 +22775,9 @@
         "fileId": "MG1_GEVMSG33",
         "file": "GEVMSG33.MES",
         "title": {
-          "en": "World Map Interlude 33 — Royal Envoy, Runan, Enteh",
-          "ja": "ワールドマップ幕間 33 — 王室使者・リュナン・エンテ",
-          "vi": "Sự kiện Bản đồ Thế giới 33 — Sứ giả hoàng gia, RUNAN, ENTEH"
+          "en": "World Map Interlude 33 — Royal Envoy, Runan, Princess Maeve",
+          "ja": "ワールドマップ幕間 33 — 王室使者・リュナン・メーヴ王女",
+          "vi": "Sự kiện Bản đồ Thế giới 33 — Sứ giả hoàng gia, RUNAN, Công chúa Maeve"
         },
         "recordId": 335,
         "sceneIndex": 5,
@@ -22921,9 +22787,9 @@
         "fileId": "MG1_GEVMSG33",
         "file": "GEVMSG33.MES",
         "title": {
-          "en": "World Map Interlude 33 — Royal Envoy, Runan, Enteh",
-          "ja": "ワールドマップ幕間 33 — 王室使者・リュナン・エンテ",
-          "vi": "Sự kiện Bản đồ Thế giới 33 — Sứ giả hoàng gia, RUNAN, ENTEH"
+          "en": "World Map Interlude 33 — Royal Envoy, Runan, Princess Maeve",
+          "ja": "ワールドマップ幕間 33 — 王室使者・リュナン・メーヴ王女",
+          "vi": "Sự kiện Bản đồ Thế giới 33 — Sứ giả hoàng gia, RUNAN, Công chúa Maeve"
         },
         "recordId": 65884,
         "sceneIndex": 6,
@@ -25717,9 +25583,9 @@
         "fileId": "MG1_GEVMSG33",
         "file": "GEVMSG33.MES",
         "title": {
-          "en": "World Map Interlude 33 — Royal Envoy, Runan, Enteh",
-          "ja": "ワールドマップ幕間 33 — 王室使者・リュナン・エンテ",
-          "vi": "Sự kiện Bản đồ Thế giới 33 — Sứ giả hoàng gia, RUNAN, ENTEH"
+          "en": "World Map Interlude 33 — Royal Envoy, Runan, Princess Maeve",
+          "ja": "ワールドマップ幕間 33 — 王室使者・リュナン・メーヴ王女",
+          "vi": "Sự kiện Bản đồ Thế giới 33 — Sứ giả hoàng gia, RUNAN, Công chúa Maeve"
         },
         "recordId": 333,
         "sceneIndex": 3,
@@ -33484,9 +33350,9 @@
         "fileId": "MG1_GEVMSG33",
         "file": "GEVMSG33.MES",
         "title": {
-          "en": "World Map Interlude 33 — Royal Envoy, Runan, Enteh",
-          "ja": "ワールドマップ幕間 33 — 王室使者・リュナン・エンテ",
-          "vi": "Sự kiện Bản đồ Thế giới 33 — Sứ giả hoàng gia, RUNAN, ENTEH"
+          "en": "World Map Interlude 33 — Royal Envoy, Runan, Princess Maeve",
+          "ja": "ワールドマップ幕間 33 — 王室使者・リュナン・メーヴ王女",
+          "vi": "Sự kiện Bản đồ Thế giới 33 — Sứ giả hoàng gia, RUNAN, Công chúa Maeve"
         },
         "recordId": 333,
         "sceneIndex": 3,
@@ -37976,9 +37842,9 @@
         "fileId": "MG1_GEVMSG33",
         "file": "GEVMSG33.MES",
         "title": {
-          "en": "World Map Interlude 33 — Royal Envoy, Runan, Enteh",
-          "ja": "ワールドマップ幕間 33 — 王室使者・リュナン・エンテ",
-          "vi": "Sự kiện Bản đồ Thế giới 33 — Sứ giả hoàng gia, RUNAN, ENTEH"
+          "en": "World Map Interlude 33 — Royal Envoy, Runan, Princess Maeve",
+          "ja": "ワールドマップ幕間 33 — 王室使者・リュナン・メーヴ王女",
+          "vi": "Sự kiện Bản đồ Thế giới 33 — Sứ giả hoàng gia, RUNAN, Công chúa Maeve"
         },
         "recordId": 331,
         "sceneIndex": 1,
@@ -53825,9 +53691,9 @@
         "fileId": "MG1_GEVMSG33",
         "file": "GEVMSG33.MES",
         "title": {
-          "en": "World Map Interlude 33 — Royal Envoy, Runan, Enteh",
-          "ja": "ワールドマップ幕間 33 — 王室使者・リュナン・エンテ",
-          "vi": "Sự kiện Bản đồ Thế giới 33 — Sứ giả hoàng gia, RUNAN, ENTEH"
+          "en": "World Map Interlude 33 — Royal Envoy, Runan, Princess Maeve",
+          "ja": "ワールドマップ幕間 33 — 王室使者・リュナン・メーヴ王女",
+          "vi": "Sự kiện Bản đồ Thế giới 33 — Sứ giả hoàng gia, RUNAN, Công chúa Maeve"
         },
         "recordId": 333,
         "sceneIndex": 3,
