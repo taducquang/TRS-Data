@@ -9,7 +9,6 @@
 		Quote,
 		ScrollText,
 		Shield,
-		Sparkles,
 		Swords,
 		X
 	} from 'lucide-svelte';
@@ -312,8 +311,6 @@
 	let hpMax = $derived(character.maxHpCap ?? cls?.maxHpCap ?? 60);
 	let luckCap = $derived(character.luckCap ?? cls?.luckCap ?? 30);
 	let movCap = $derived(character.movCap ?? cls?.movCap ?? 12);
-
-	let superProofItem = $derived(itemMap.get(201) ?? null);
 
 	const growthRows = $derived(
 		character.growths
@@ -1046,29 +1043,6 @@
 									{/if}
 								</div>
 							</div>
-
-							<!-- Super Proof Eligibility Card -->
-							{#if character.promotion && character.promotion.status !== 'none' && character.promotion.superProofEligible}
-								<div class="flex items-center gap-2.5 rounded-md border border-[#c89a3c] bg-[#fdf8e7] px-3 py-2">
-									{#if superProofItem?.artworkPath}
-										<img
-											src={assetUrl(superProofItem.artworkPath)}
-											alt={loc(superProofItem.name)}
-											class="pixelated size-7 shrink-0 object-contain"
-										/>
-									{:else if superProofItem}
-										<span
-											class="pixelated inline-block shrink-0"
-											style={spriteIconStyle(itemIconIndex(superProofItem), 1.5)}
-										></span>
-									{:else}
-										<Sparkles class="size-4 shrink-0 text-[#c89a3c]" />
-									{/if}
-									<div class="text-xs font-bold text-[#6e440c]">
-										{t('status.superProof')} (#201)
-									</div>
-								</div>
-							{/if}
 
 							<!-- Class Stat Caps 4-col Stat Pill Grid -->
 							{#if cls}
