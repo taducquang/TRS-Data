@@ -58,7 +58,7 @@
 	--color-trs-rail-ink: var(--trs-rail-ink);
 
 	--font-sans: "Inter", "Noto Sans JP", "Segoe UI", system-ui, -apple-system, sans-serif;
-	--font-serif: "Cinzel", "Palatino Linotype", "Noto Serif", "Noto Serif JP", Georgia, "Yu Mincho", serif;
+	--font-serif: "Cinzel", "Noto Serif", "Noto Serif JP", Georgia, "Yu Mincho", serif;
 	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
 	--container-10xl: 120rem;
@@ -82,9 +82,16 @@
 
 	h1,
 	h2,
-	.font-display {
+	.font-display,
+	.font-serif {
 		font-family: var(--font-serif);
 	}
+}
+
+html[lang="vi"] {
+	--font-sans: "Be Vietnam Pro", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+	--font-serif: "Playfair Display", "Noto Serif", Georgia, serif;
+	font-family: var(--font-sans);
 }
 
 .pixelated {
