@@ -221,6 +221,15 @@ def main() -> int:
     rec_en = 0
     rec_vi = 0
     leak_pat = re.compile(r"PaP8PaZ|\bPHey\b|\bPUgh\b")
+    ja_box_leaks = 0
+    ja_g_leaks = 0
+    for c in chars:
+        for ref in c.get("dialogueRefs") or []:
+            prev_s = ref.get("preview") or ""
+            if "□" in prev_s:
+                ja_box_leaks += 1
+            if "[G:" in prev_s:
+                ja_g_leaks += 1
     for item in dlg_idx:
         assert_trilingual_field(item.get("title"), f"dialogues.{item.get('id')}.title", errors)
         fpath = data_dir / "dialogues/files" / f"{item['id']}.json"
@@ -229,6 +238,17 @@ def main() -> int:
             continue
         fjson = json.loads(fpath.read_text("utf-8"))
         for ent in fjson.get("entries", []):
+            ja_s = (ent.get("text") or {}).get("ja") or ""
+            if "□" in ja_s:
+                ja_box_leaks += ja_s.count("□")
+            if "[G:" in ja_s:
+                ja_g_leaks += ja_s.count("[G:")
+            for tr in ent.get("turns") or []:
+                ja_t = (tr.get("text") or {}).get("ja") or ""
+                if "□" in ja_t:
+                    ja_box_leaks += ja_t.count("□")
+                if "[G:" in ja_t:
+                    ja_g_leaks += ja_t.count("[G:")
             if ent.get("isMetadata"):
                 continue
             rec_total += 1
@@ -241,6 +261,8 @@ def main() -> int:
                 rec_en += 1
             if (txt.get("vi") or "").strip():
                 rec_vi += 1
+    if ja_box_leaks or ja_g_leaks:
+        errors.append(f"dialogues: unresolved JA glyphs found (□={ja_box_leaks}, [G:={ja_g_leaks})")
     # Verify MB0 speakers resolve to Runan (498 -> charId 1) and Eugen (132 -> Eugen)
     mb0_json = json.loads((data_dir / "dialogues/files/MB1_MB0.json").read_text("utf-8"))
     mb0_turns = [t for ent in mb0_json.get("entries", []) for t in ent.get("turns", [])]
@@ -342,7 +364,7 @@ def main() -> int:
     print(f"Terrains   : {len(terrains)}")
     print(f"Skills     : {len(skills)}")
     print(f"Walkthrough: {len(chapters)} chapters, {len(wt.get('roster', []))} roster, {len(wt.get('endingSlides', []))} ending slides")
-    print(f"Dialogues  : {total_dlg_files} files (EN={files_en}/{total_dlg_files} {file_en_pct:.1f}%, VI={files_vi}/{total_dlg_files} {file_vi_pct:.1f}%)")
+    print(f"Dialogues  : {total_dlg_files} files (EN={files_en}/{total_dlg_files} {file_en_pct:.1f}%, VI={files_vi}/{total_dlg_files} {file_vi_pct:.1f}%; JA □={ja_box_leaks}, [G:={ja_g_leaks})")
     print(f"Records    : {rec_total} non-meta (JA={rec_ja}, EN={rec_en} {rec_en_pct:.1f}%, VI={rec_vi} {rec_vi_pct:.1f}%)")
     print(f"Relations  : {rel.get('recordCount')} records, {rel.get('edgeCount')} directional edges")
     print(f"Animations : {len(battle)} battle (min frameCount={min((b['frameCount'] for b in battle), default=0)}), {len(anims.get('units', []))} units, {len(anims.get('portraits', []))} portraits, {len(anims.get('battleBackgrounds', []))} BGs")

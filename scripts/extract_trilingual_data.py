@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import hashlib
 import html
 import io
 import json
@@ -454,16 +455,17 @@ def parse_vn_atlas_script(text: str) -> list[dict[str, Any]]:
     return records
 
 
-def clean_ja_mes_text(text: str) -> tuple[str, list[int]]:
-    """Strip JA mes control tags while preserving readable Japanese dialogue."""
-    clean = text.replace("{newbox}", "\n\n").replace("{wait}", "")
+def clean_ja_mes_text(text: str, glyph_map: dict[int, str] | None = None) -> tuple[str, list[int]]:
+    """Strip JA mes control tags while resolving [G:nnn] glyphs to readable Unicode Japanese."""
+    gmap = glyph_map or {}
+    clean = re.sub(r"\[G:(\d+)\]", lambda m: gmap.get(int(m.group(1)), "□"), text)
+    clean = clean.replace("{newbox}", "\n\n").replace("{wait}", "")
     clean = re.sub(r"\{[a-zA-Z0-9_:=]+\}", "", clean)
-    clean = re.sub(r"\[G:\d+\]", "□", clean)
     clean = re.sub(r"\n{3,}", "\n\n", clean).strip()
     return clean, []
 
 
-def decode_ja_mes_turns(j_rec: dict[str, Any]) -> list[tuple[int | None, str]]:
+def decode_ja_mes_turns(j_rec: dict[str, Any], glyph_map: dict[int, str] | None = None) -> list[tuple[int | None, str]]:
     """Split a JA mes record into (speakerPortraitId, text) turns using its events & {newbox}."""
     raw_text = j_rec.get("text", "")
     boxes = raw_text.split("{newbox}")
@@ -478,7 +480,7 @@ def decode_ja_mes_turns(j_rec: dict[str, Any]) -> list[tuple[int | None, str]]:
     turns: list[tuple[int | None, str]] = []
     last_face: int | None = None
     for bi, bx in enumerate(boxes):
-        clean, _ = clean_ja_mes_text(bx)
+        clean, _ = clean_ja_mes_text(bx, glyph_map)
         if not clean:
             continue
         face = box_face.get(bi, last_face)
@@ -2711,10 +2713,38 @@ def main():
     char_dlg_refs: dict[int, list[dict[str, Any]]] = {}
     char_dlg_seen: dict[int, set[tuple[str, int]]] = {}
 
+    # Load MD5 glyph hash map & build per-file [G:nnn] -> Unicode lookup from extracted/base/fonts
+    glyph_map_path = pathlib.Path(__file__).parent / "mes_glyph_map.json"
+    mes_glyph_hashes: dict[str, str] = json.loads(glyph_map_path.read_text("utf-8")) if glyph_map_path.exists() else {}
+    mes_file_glyphs: dict[str, dict[int, str]] = {}
+    fonts_dir = extracted / "fonts"
+    if mes_glyph_hashes and fonts_dir.exists():
+        for fj_path in sorted(fonts_dir.glob("mes_*.json")):
+            fd = json.loads(fj_path.read_text("utf-8"))
+            src_key = str(fd.get("source") or "").upper()
+            png_path = fj_path.with_suffix(".png")
+            if not src_key or not png_path.exists():
+                continue
+            with Image.open(png_path) as im_atlas:
+                im_rgba = im_atlas.convert("RGBA")
+                fmap: dict[int, str] = {}
+                for g_ent in fd.get("glyphs", []):
+                    gi = int(g_ent["index"])
+                    if g_ent.get("unicode"):
+                        fmap[gi] = str(g_ent["unicode"])
+                    else:
+                        ax, ay = int(g_ent["atlasX"]), int(g_ent["atlasY"])
+                        tile_bytes = im_rgba.crop((ax, ay, ax + 16, ay + 16)).tobytes()
+                        h_md5 = hashlib.md5(tile_bytes).hexdigest()
+                        if h_md5 in mes_glyph_hashes:
+                            fmap[gi] = mes_glyph_hashes[h_md5]
+                mes_file_glyphs[src_key] = fmap
+
     for category, ja_bundle in (("MB1", mes_mb1), ("MG1", mes_mg1)):
         for fname, ja_records_dict in sorted(ja_bundle.items()):
             total_files += 1
             stem = fname.split(".")[0]
+            file_glyph_map = mes_file_glyphs.get(fname.upper(), {})
             en_raw = en_mes_files.get(fname.upper(), b"")
             en_recs = parse_esmd_en(en_raw) if en_raw else []
             vn_recs = load_vn_records(fname)
@@ -2745,8 +2775,8 @@ def main():
             for idx in range(len(ja_list)):
                 j_rec = ja_list[idx]
                 rid = j_rec.get("recordId", idx)
-                ja_txt, _ = clean_ja_mes_text(j_rec.get("text", ""))
-                ja_turns = decode_ja_mes_turns(j_rec)
+                ja_txt, _ = clean_ja_mes_text(j_rec.get("text", ""), file_glyph_map)
+                ja_turns = decode_ja_mes_turns(j_rec, file_glyph_map)
 
                 # Match EN by exact index if recordId matches, else next unused with same recordId
                 e_rec = en_by_idx.get(idx)
