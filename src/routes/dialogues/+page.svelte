@@ -488,7 +488,7 @@
 												? loc(turn.speakerName)
 												: char
 													? loc(char.name)
-													: 'Narrator'}
+													: loc({ en: 'Narrator', ja: 'ナレーション', vi: 'Dẫn chuyện' })}
 											{@const isBf = Boolean(portraitPath?.includes('portraits_bf'))}
 											<div
 												class="flex items-start gap-3 {side === 'right'

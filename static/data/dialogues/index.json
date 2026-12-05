@@ -1138,9 +1138,9 @@
     "file": "MB59.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 59 (MB59) — Guenchaos, Eugen, Runan",
-      "ja": "ストーリー会話 59 (MB59) — グエンカオス・オイゲン・リュナン",
-      "vi": "Hội thoại Cốt truyện 59 (MB59) — GUEN CHAOS, Oigen, RUNAN"
+      "en": "Story Event 59 (MB59) — Gerxel, Guenchaos, Runan",
+      "ja": "ストーリー会話 59 (MB59) — ガーゼル・グエンカオス・リュナン",
+      "vi": "Hội thoại Cốt truyện 59 (MB59) — GARZEL, GUEN CHAOS, RUNAN"
     },
     "entryCount": 8,
     "hasEn": true,
@@ -1570,9 +1570,9 @@
     "file": "MB104.MES",
     "category": "MB1",
     "title": {
-      "en": "Island & Location Event 104 (MB104) — Holmes, Tia, Sennet",
-      "ja": "拠点・ダンジョン会話 104 (MB104) — ホームズ・ティーエ・セネト",
-      "vi": "Hội thoại Đảo & Địa điểm 104 (MB104) — HOLMES, TIA, SENETH"
+      "en": "Island & Location Event 104 (MB104) — Gerxel, Holmes, Tia",
+      "ja": "拠点・ダンジョン会話 104 (MB104) — ガーゼル・ホームズ・ティーエ",
+      "vi": "Hội thoại Đảo & Địa điểm 104 (MB104) — GARZEL, HOLMES, TIA"
     },
     "entryCount": 7,
     "hasEn": true,

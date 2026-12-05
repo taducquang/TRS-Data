@@ -314,67 +314,339 @@
         }
       },
       {
-        "fileId": "MB1_MB104",
-        "file": "MB104.MES",
+        "fileId": "MB1_MB2",
+        "file": "MB2.MES",
         "title": {
-          "en": "Island & Location Event 104 (MB104) — Holmes, Tia, Sennet",
-          "ja": "拠点・ダンジョン会話 104 (MB104) — ホームズ・ティーエ・セネト",
-          "vi": "Hội thoại Đảo & Địa điểm 104 (MB104) — HOLMES, TIA, SENETH"
+          "en": "Story Event 2 (MB2) — Welt Elder, Verje Cleric, Julia",
+          "ja": "ストーリー会話 2 (MB2) — ウェルトの老人・ヴェルジェのシスター・ジュリア",
+          "vi": "Hội thoại Cốt truyện 2 (MB2) — Trưởng bối Welt, Nữ tu Verje, JULIA"
         },
-        "recordId": 2,
-        "sceneIndex": 2,
+        "recordId": 3,
+        "sceneIndex": 3,
         "preview": {
-          "en": "Sennet is right! We have to keep trying!",
-          "ja": "弱気になるな！！ それこそ、奴の思うつぼだぞ！！",
-          "vi": "Đừng có bi quan!! Vì như thế lại mắc mưu hắn!!"
+          "en": "How is the village doing?",
+          "ja": "それで開拓村の様子は？",
+          "vi": "Vậy tình hình ruộng vườn thế nào?"
         }
       },
       {
-        "fileId": "MB1_MB104",
-        "file": "MB104.MES",
+        "fileId": "MB1_MB2",
+        "file": "MB2.MES",
         "title": {
-          "en": "Island & Location Event 104 (MB104) — Holmes, Tia, Sennet",
-          "ja": "拠点・ダンジョン会話 104 (MB104) — ホームズ・ティーエ・セネト",
-          "vi": "Hội thoại Đảo & Địa điểm 104 (MB104) — HOLMES, TIA, SENETH"
+          "en": "Story Event 2 (MB2) — Welt Elder, Verje Cleric, Julia",
+          "ja": "ストーリー会話 2 (MB2) — ウェルトの老人・ヴェルジェのシスター・ジュリア",
+          "vi": "Hội thoại Cốt truyện 2 (MB2) — Trưởng bối Welt, Nữ tu Verje, JULIA"
         },
         "recordId": 5,
-        "sceneIndex": 4,
-        "preview": {
-          "en": "This is it, everyone! Let's end to this battle right now!",
-          "ja": "今こそ、長かった戦いに終止符を！！",
-          "vi": "Hãy đặt dấu chấm hết cho cuộc chiến kéo dài đằng đẳng này!!"
-        }
-      },
-      {
-        "fileId": "MB1_MB104",
-        "file": "MB104.MES",
-        "title": {
-          "en": "Island & Location Event 104 (MB104) — Holmes, Tia, Sennet",
-          "ja": "拠点・ダンジョン会話 104 (MB104) — ホームズ・ティーエ・セネト",
-          "vi": "Hội thoại Đảo & Địa điểm 104 (MB104) — HOLMES, TIA, SENETH"
-        },
-        "recordId": 6,
         "sceneIndex": 5,
         "preview": {
-          "en": "The holy swords... They're resonating!",
-          "ja": "これは…… 聖剣がお互いに共鳴しているのか？",
-          "vi": "Đây là... Các Thánh kiếm đang kêu vang cộng hưởng với nhau sao?"
+          "en": "Are you the cleric the villagers were talking about--? Oh...!",
+          "ja": "君が囚われのシスターなのか？",
+          "vi": "Cô chính là nữ tu bị cầm tù à?"
         }
       },
       {
-        "fileId": "MB1_MB105",
-        "file": "MB105.MES",
+        "fileId": "MB1_MB2",
+        "file": "MB2.MES",
         "title": {
-          "en": "Island & Location Event 105 (MB105) — Runan, Kreiss, Arkis",
-          "ja": "拠点・ダンジョン会話 105 (MB105) — リュナン・クライス・アーキス",
-          "vi": "Hội thoại Đảo & Địa điểm 105 (MB105) — RUNAN, CLAISS, ARKIS"
+          "en": "Story Event 2 (MB2) — Welt Elder, Verje Cleric, Julia",
+          "ja": "ストーリー会話 2 (MB2) — ウェルトの老人・ヴェルジェのシスター・ジュリア",
+          "vi": "Hội thoại Cốt truyện 2 (MB2) — Trưởng bối Welt, Nữ tu Verje, JULIA"
+        },
+        "recordId": 65543,
+        "sceneIndex": 6,
+        "preview": {
+          "en": "Are you a mercenary? Were you hired by the villagers?",
+          "ja": "君は傭兵か？ 村に雇われたのか",
+          "vi": "Cô nương là lính đánh thuê cho làng này à?"
+        }
+      },
+      {
+        "fileId": "MB1_MB3",
+        "file": "MB3.MES",
+        "title": {
+          "en": "Story Event 3 (MB3) — Welt Woman, Welt Townsman, Welt Villager",
+          "ja": "ストーリー会話 3 (MB3) — ウェルトの女性・ウェルトの市民・ウェルトの町人",
+          "vi": "Hội thoại Cốt truyện 3 (MB3) — Phụ nữ Welt, Dân thành Welt, Người dân Welt"
+        },
+        "recordId": 5,
+        "sceneIndex": 5,
+        "preview": {
+          "en": "Hold, Raffin! Sasha is right. No matter how strong you are, charging in all on your own is pointless",
+          "ja": "ラフィン、サーシャの言うとおりだ いくら君でも単騎では撃破される 隊列を組んで戦うんだ！",
+          "vi": "Lafin,đúng như Sasha nói! Dù có giỏi đến đâu nhưng đơn thương độc mã thế này thì nguy lắm!  Hãy phối"
+        }
+      },
+      {
+        "fileId": "MB1_MB4",
+        "file": "MB4.MES",
+        "title": {
+          "en": "Story Event 4 (MB4) — Eugen, Runan, Marlon",
+          "ja": "ストーリー会話 4 (MB4) — オイゲン・リュナン・マーロン",
+          "vi": "Hội thoại Cốt truyện 4 (MB4) — Oigen, RUNAN, MARLON"
         },
         "recordId": 0,
         "sceneIndex": 0,
         "preview": {
-          "en": "Our first course of action should be to get a grasp of what exactly the situation is here in Welt.  ",
-          "ja": "……まずは、この国の内情を 把握すべきなのかもしれないな  皆で手分けして 町の人たちの話を聞いてくれ 王宮に向かうのはその後だ",
-          "vi": "...Đầu tiên ta nên tìm hiểu nội tình đất nước này thử xem.  Cứ chia nhau ra,hỏi thăm bá tánh trong p"
+          "en": "Ruffians on horses... Marauding bandits, no doubt.",
+          "ja": "馬を駆る盗賊……馬賊だな……",
+          "vi": "Đạo tặc cưỡi ngựa...  Bọn mã tặc à..."
+        }
+      },
+      {
+        "fileId": "MB1_MB4",
+        "file": "MB4.MES",
+        "title": {
+          "en": "Story Event 4 (MB4) — Eugen, Runan, Marlon",
+          "ja": "ストーリー会話 4 (MB4) — オイゲン・リュナン・マーロン",
+          "vi": "Hội thoại Cốt truyện 4 (MB4) — Oigen, RUNAN, MARLON"
+        },
+        "recordId": 1,
+        "sceneIndex": 1,
+        "preview": {
+          "en": "Victory at last...",
+          "ja": "敵は全滅したか……",
+          "vi": "Địch tan hết rồi..."
+        }
+      },
+      {
+        "fileId": "MB1_MB4",
+        "file": "MB4.MES",
+        "title": {
+          "en": "Story Event 4 (MB4) — Eugen, Runan, Marlon",
+          "ja": "ストーリー会話 4 (MB4) — オイゲン・リュナン・マーロン",
+          "vi": "Hội thoại Cốt truyện 4 (MB4) — Oigen, RUNAN, MARLON"
+        },
+        "recordId": 2,
+        "sceneIndex": 2,
+        "preview": {
+          "en": "...Eugen, something is flying toward us from the west.",
+          "ja": "……オイゲン、西の空から何か来る！",
+          "vi": "Oigen,có cái gì từ phía Tây đang đến!"
+        }
+      },
+      {
+        "fileId": "MB1_MB4",
+        "file": "MB4.MES",
+        "title": {
+          "en": "Story Event 4 (MB4) — Eugen, Runan, Marlon",
+          "ja": "ストーリー会話 4 (MB4) — オイゲン・リュナン・マーロン",
+          "vi": "Hội thoại Cốt truyện 4 (MB4) — Oigen, RUNAN, MARLON"
+        },
+        "recordId": 6,
+        "sceneIndex": 6,
+        "preview": {
+          "en": "Fort Welt? Why? The palace is already plenty defended.",
+          "ja": "王宮に？…… しかし王宮にも守備兵はいるでしょう いったい何のために……",
+          "vi": "Về Vương cung?Nhưng ở đó có nhiều lính bảo vệ mà..."
+        }
+      },
+      {
+        "fileId": "MB1_MB4",
+        "file": "MB4.MES",
+        "title": {
+          "en": "Story Event 4 (MB4) — Eugen, Runan, Marlon",
+          "ja": "ストーリー会話 4 (MB4) — オイゲン・リュナン・マーロン",
+          "vi": "Hội thoại Cốt truyện 4 (MB4) — Oigen, RUNAN, MARLON"
+        },
+        "recordId": 7,
+        "sceneIndex": 7,
+        "preview": {
+          "en": "Fort Welt? Why? The palace is already plenty defended.",
+          "ja": "王宮に？…… しかし王宮にも守備兵はいるでしょう いったい何のために……",
+          "vi": "Về Vương cung?Nhưng ở đó có nhiều lính bảo vệ mà..."
+        }
+      },
+      {
+        "fileId": "MB1_MB5",
+        "file": "MB5.MES",
+        "title": {
+          "en": "Story Event 5 (MB5) — Enteh, Runan, Maruj",
+          "ja": "ストーリー会話 5 (MB5) — エンテ・リュナン・マルジュ",
+          "vi": "Hội thoại Cốt truyện 5 (MB5) — ENTEH, RUNAN, MARUJU"
+        },
+        "recordId": 0,
+        "sceneIndex": 0,
+        "preview": {
+          "en": "Enteh? What's wrong?  ...Wait! Don't rush off on your own!",
+          "ja": "エンテ？……どうしたんだ？  待て！ 一人で行っては危険だ！！",
+          "vi": "Enteh? ...Có chuyện gì vậy?  Đợi đã! Đi một mình nguy hiểm lắm!"
+        }
+      },
+      {
+        "fileId": "MB1_MB5",
+        "file": "MB5.MES",
+        "title": {
+          "en": "Story Event 5 (MB5) — Enteh, Runan, Maruj",
+          "ja": "ストーリー会話 5 (MB5) — エンテ・リュナン・マルジュ",
+          "vi": "Hội thoại Cốt truyện 5 (MB5) — ENTEH, RUNAN, MARUJU"
+        },
+        "recordId": 2,
+        "sceneIndex": 2,
+        "preview": {
+          "en": "That's your secret plan, Eugen?",
+          "ja": "これがオイゲンの秘策なのか？",
+          "vi": "Đây là bí sách của Oigen sao?"
+        }
+      },
+      {
+        "fileId": "MB1_MB5",
+        "file": "MB5.MES",
+        "title": {
+          "en": "Story Event 5 (MB5) — Enteh, Runan, Maruj",
+          "ja": "ストーリー会話 5 (MB5) — エンテ・リュナン・マルジュ",
+          "vi": "Hội thoại Cốt truyện 5 (MB5) — ENTEH, RUNAN, MARUJU"
+        },
+        "recordId": 8,
+        "sceneIndex": 8,
+        "preview": {
+          "en": "Indeed, I am. And you are?",
+          "ja": "君は？",
+          "vi": "Cô nương đây là?"
+        }
+      },
+      {
+        "fileId": "MB1_MB5",
+        "file": "MB5.MES",
+        "title": {
+          "en": "Story Event 5 (MB5) — Enteh, Runan, Maruj",
+          "ja": "ストーリー会話 5 (MB5) — エンテ・リュナン・マルジュ",
+          "vi": "Hội thoại Cốt truyện 5 (MB5) — ENTEH, RUNAN, MARUJU"
+        },
+        "recordId": 9,
+        "sceneIndex": 9,
+        "preview": {
+          "en": "That was a tough battle...",
+          "ja": "苦しい戦いだったな……",
+          "vi": "Đúng là một trận khổ chiến..."
+        }
+      },
+      {
+        "fileId": "MB1_MB5",
+        "file": "MB5.MES",
+        "title": {
+          "en": "Story Event 5 (MB5) — Enteh, Runan, Maruj",
+          "ja": "ストーリー会話 5 (MB5) — エンテ・リュナン・マルジュ",
+          "vi": "Hội thoại Cốt truyện 5 (MB5) — ENTEH, RUNAN, MARUJU"
+        },
+        "recordId": 10,
+        "sceneIndex": 10,
+        "preview": {
+          "en": "Narcus...? What are you hiding there for?",
+          "ja": "ナルサス？…… どうしたんだ、そんなところに隠れて？",
+          "vi": "Narsus?...  Sao vậy?Sao lại trốn ở đây?"
+        }
+      },
+      {
+        "fileId": "MB1_MB5",
+        "file": "MB5.MES",
+        "title": {
+          "en": "Story Event 5 (MB5) — Enteh, Runan, Maruj",
+          "ja": "ストーリー会話 5 (MB5) — エンテ・リュナン・マルジュ",
+          "vi": "Hội thoại Cốt truyện 5 (MB5) — ENTEH, RUNAN, MARUJU"
+        },
+        "recordId": 65547,
+        "sceneIndex": 11,
+        "preview": {
+          "en": "Narcus...? What are you hiding there for?",
+          "ja": "ナルサス？…… どうしたんだ、そんなところに隠れて？",
+          "vi": "Narsus?...  Sao vậy?Sao lại trốn ở đây?"
+        }
+      },
+      {
+        "fileId": "MB1_MB6",
+        "file": "MB6.MES",
+        "title": {
+          "en": "Story Event 6 (MB6) — Mel, Sasha, Norton",
+          "ja": "ストーリー会話 6 (MB6) — メル・サーシャ・ノートン",
+          "vi": "Hội thoại Cốt truyện 6 (MB6) — MEL, SASHA, NORTON"
+        },
+        "recordId": 7,
+        "sceneIndex": 7,
+        "preview": {
+          "en": "Holmes is one of my greatest friends, Eugen. We haven't been able to see each other for for a while,",
+          "ja": "いや、僕が会いたいんだ 彼とはしばらく会えなかったから……",
+          "vi": "Ta muốn gặp hắn vì cũng đã khá lâu rồi mà..."
+        }
+      },
+      {
+        "fileId": "MB1_MB6",
+        "file": "MB6.MES",
+        "title": {
+          "en": "Story Event 6 (MB6) — Mel, Sasha, Norton",
+          "ja": "ストーリー会話 6 (MB6) — メル・サーシャ・ノートン",
+          "vi": "Hội thoại Cốt truyện 6 (MB6) — MEL, SASHA, NORTON"
+        },
+        "recordId": 8,
+        "sceneIndex": 8,
+        "preview": {
+          "en": "I came to visit Holmes. What in the world is going on? Is Holmes safe?",
+          "ja": "ホームズに会いに来たんだけど これはどういう訳なんだ ホームズたちは無事なのか",
+          "vi": "Ta tới vì muốn gặp Holmes. Mà chuyện này là thế nào? Hắn vẫn vô sự chứ?"
+        }
+      },
+      {
+        "fileId": "MB1_MB7",
+        "file": "MB7.MES",
+        "title": {
+          "en": "Story Event 7 (MB7) — Roger, Codha, Berom",
+          "ja": "ストーリー会話 7 (MB7) — ロジャー・コッダ・ベロム",
+          "vi": "Hội thoại Cốt truyện 7 (MB7) — ROGER, CODDA, BEROM"
+        },
+        "recordId": 6,
+        "sceneIndex": 5,
+        "preview": {
+          "en": "Eugen, the squad you dispatched is in danger! We have to go to their aid!",
+          "ja": "オイゲン、別働隊が危ない 僕たちも城内に突入しよう",
+          "vi": "Oigen,đội biệt động đang gặp nguy!Chúng ta cũng hãy thâm nhập vào thành!"
+        }
+      },
+      {
+        "fileId": "MB1_MB8",
+        "file": "MB8.MES",
+        "title": {
+          "en": "Story Event 8 (MB8) — Runan, Holmes, Katri",
+          "ja": "ストーリー会話 8 (MB8) — リュナン・ホームズ・カトリ",
+          "vi": "Hội thoại Cốt truyện 8 (MB8) — RUNAN, HOLMES, KATORI"
+        },
+        "recordId": 0,
+        "sceneIndex": 0,
+        "preview": {
+          "en": "Holmes!",
+          "ja": "ホームズ……",
+          "vi": "Holmes..."
+        }
+      },
+      {
+        "fileId": "MB1_MB8",
+        "file": "MB8.MES",
+        "title": {
+          "en": "Story Event 8 (MB8) — Runan, Holmes, Katri",
+          "ja": "ストーリー会話 8 (MB8) — リュナン・ホームズ・カトリ",
+          "vi": "Hội thoại Cốt truyện 8 (MB8) — RUNAN, HOLMES, KATORI"
+        },
+        "recordId": 65545,
+        "sceneIndex": 9,
+        "preview": {
+          "en": "Are you Roger the Paladin?",
+          "ja": "君が聖騎士ロジャーか？……",
+          "vi": "Tráng sĩ đây là Thánh kỵ sĩ Roger?..."
+        }
+      },
+      {
+        "fileId": "MB1_MB9",
+        "file": "MB9.MES",
+        "title": {
+          "en": "Story Event 9 (MB9) — Runan, Welt Elder, Eugen",
+          "ja": "ストーリー会話 9 (MB9) — リュナン・ウェルトの老人・オイゲン",
+          "vi": "Hội thoại Cốt truyện 9 (MB9) — RUNAN, Trưởng bối Welt, Oigen"
+        },
+        "recordId": 0,
+        "sceneIndex": 0,
+        "preview": {
+          "en": "Sir Mayor, is there really no way we may refurnish our supplies in your city?",
+          "ja": "では市長 どうしてもだめだと言われるのですか？",
+          "vi": "Ngài thị trưởng,ngài bảo thế nào cũng không được à?"
         }
       },
       {
@@ -423,22 +695,6 @@
           "en": "It's so quiet here. I had heard that Mahl had the most active and bustling port of the West Senay Se",
           "ja": "……ずいぶん静かだな ワールの港といえばセネー海でも 一番にぎやかな港だと聞いていたのに",
           "vi": "...Yên ắng quá nhỉ... Ta nghe nói Marl là cảng nhộn nhịp bậc nhất ở biển Sener mà..."
-        }
-      },
-      {
-        "fileId": "MB1_MB142",
-        "file": "MB142.MES",
-        "title": {
-          "en": "Island & Location Event 142 (MB142) — Andrew, Simon, Philip",
-          "ja": "拠点・ダンジョン会話 142 (MB142) — アンデレ・シモン・ピリポ",
-          "vi": "Hội thoại Đảo & Địa điểm 142 (MB142) — ANDELA, SIMON, PIRIPO"
-        },
-        "recordId": 65541,
-        "sceneIndex": 5,
-        "preview": {
-          "en": "Narcus! What happened to you?! And why are you here, of all places?",
-          "ja": "ナルサス！？ どうした、こんなところで？",
-          "vi": "Narsus!? Làm gì ở đây vậy!"
         }
       },
       {
@@ -583,54 +839,6 @@
           "en": "Zemsellia, House 1.",
           "ja": "ゼムセリフ、民家1",
           "vi": "Zemseria 1."
-        }
-      },
-      {
-        "fileId": "MB1_MB2",
-        "file": "MB2.MES",
-        "title": {
-          "en": "Story Event 2 (MB2) — Welt Elder, Verje Cleric, Julia",
-          "ja": "ストーリー会話 2 (MB2) — ウェルトの老人・ヴェルジェのシスター・ジュリア",
-          "vi": "Hội thoại Cốt truyện 2 (MB2) — Trưởng bối Welt, Nữ tu Verje, JULIA"
-        },
-        "recordId": 3,
-        "sceneIndex": 3,
-        "preview": {
-          "en": "How is the village doing?",
-          "ja": "それで開拓村の様子は？",
-          "vi": "Vậy tình hình ruộng vườn thế nào?"
-        }
-      },
-      {
-        "fileId": "MB1_MB2",
-        "file": "MB2.MES",
-        "title": {
-          "en": "Story Event 2 (MB2) — Welt Elder, Verje Cleric, Julia",
-          "ja": "ストーリー会話 2 (MB2) — ウェルトの老人・ヴェルジェのシスター・ジュリア",
-          "vi": "Hội thoại Cốt truyện 2 (MB2) — Trưởng bối Welt, Nữ tu Verje, JULIA"
-        },
-        "recordId": 5,
-        "sceneIndex": 5,
-        "preview": {
-          "en": "Are you the cleric the villagers were talking about--? Oh...!",
-          "ja": "君が囚われのシスターなのか？",
-          "vi": "Cô chính là nữ tu bị cầm tù à?"
-        }
-      },
-      {
-        "fileId": "MB1_MB2",
-        "file": "MB2.MES",
-        "title": {
-          "en": "Story Event 2 (MB2) — Welt Elder, Verje Cleric, Julia",
-          "ja": "ストーリー会話 2 (MB2) — ウェルトの老人・ヴェルジェのシスター・ジュリア",
-          "vi": "Hội thoại Cốt truyện 2 (MB2) — Trưởng bối Welt, Nữ tu Verje, JULIA"
-        },
-        "recordId": 65543,
-        "sceneIndex": 6,
-        "preview": {
-          "en": "Are you a mercenary? Were you hired by the villagers?",
-          "ja": "君は傭兵か？ 村に雇われたのか",
-          "vi": "Cô nương là lính đánh thuê cho làng này à?"
         }
       },
       {
@@ -938,22 +1146,6 @@
         }
       },
       {
-        "fileId": "MB1_MB3",
-        "file": "MB3.MES",
-        "title": {
-          "en": "Story Event 3 (MB3) — Welt Woman, Welt Townsman, Welt Villager",
-          "ja": "ストーリー会話 3 (MB3) — ウェルトの女性・ウェルトの市民・ウェルトの町人",
-          "vi": "Hội thoại Cốt truyện 3 (MB3) — Phụ nữ Welt, Dân thành Welt, Người dân Welt"
-        },
-        "recordId": 5,
-        "sceneIndex": 5,
-        "preview": {
-          "en": "Hold, Raffin! Sasha is right. No matter how strong you are, charging in all on your own is pointless",
-          "ja": "ラフィン、サーシャの言うとおりだ いくら君でも単騎では撃破される 隊列を組んで戦うんだ！",
-          "vi": "Lafin,đúng như Sasha nói! Dù có giỏi đến đâu nhưng đơn thương độc mã thế này thì nguy lắm!  Hãy phối"
-        }
-      },
-      {
         "fileId": "MB1_MB30",
         "file": "MB30.MES",
         "title": {
@@ -983,70 +1175,6 @@
           "en": "No, I'll be fine. But never mind that, Lady Claris... Do you have any idea why the Cult of Gerxel wo",
           "ja": "私は大丈夫です それよりクラリス様 ガーゼル教国はなんのために このような隠れ里を襲うのです クラリス様は何かご存知なのですか？",
           "vi": "Vãn sinh không việc gì. Mà thưa phu nhân Claris,không biết vì cớ gì mà giáo quốc Garzel lại tấn công"
-        }
-      },
-      {
-        "fileId": "MB1_MB300",
-        "file": "MB300.MES",
-        "title": {
-          "en": "Epilogue & Bonus Event 300 (MB300) — Runan, Enteh",
-          "ja": "終盤・特別会話 300 (MB300) — リュナン・エンテ",
-          "vi": "Hội thoại Hậu truyện 300 (MB300) — RUNAN, ENTEH"
-        },
-        "recordId": 1,
-        "sceneIndex": 0,
-        "preview": {
-          "en": "Specific partner event.",
-          "ja": "特定の相手イベント。",
-          "vi": "Event đặc biệt của đối phương."
-        }
-      },
-      {
-        "fileId": "MB1_MB300",
-        "file": "MB300.MES",
-        "title": {
-          "en": "Epilogue & Bonus Event 300 (MB300) — Runan, Enteh",
-          "ja": "終盤・特別会話 300 (MB300) — リュナン・エンテ",
-          "vi": "Hội thoại Hậu truyện 300 (MB300) — RUNAN, ENTEH"
-        },
-        "recordId": 2,
-        "sceneIndex": 1,
-        "preview": {
-          "en": "An event for opposite sexes. Support.",
-          "ja": "異性用イベント。相手は",
-          "vi": "Event dành cho giới tính khác. Đối phương là ."
-        }
-      },
-      {
-        "fileId": "MB1_MB300",
-        "file": "MB300.MES",
-        "title": {
-          "en": "Epilogue & Bonus Event 300 (MB300) — Runan, Enteh",
-          "ja": "終盤・特別会話 300 (MB300) — リュナン・エンテ",
-          "vi": "Hội thoại Hậu truyện 300 (MB300) — RUNAN, ENTEH"
-        },
-        "recordId": 3,
-        "sceneIndex": 2,
-        "preview": {
-          "en": "An event for same sex. Support.",
-          "ja": "同性用イベント。相手は",
-          "vi": "Event dùng cho cùng giới tính. Đối phương là ."
-        }
-      },
-      {
-        "fileId": "MB1_MB300",
-        "file": "MB300.MES",
-        "title": {
-          "en": "Epilogue & Bonus Event 300 (MB300) — Runan, Enteh",
-          "ja": "終盤・特別会話 300 (MB300) — リュナン・エンテ",
-          "vi": "Hội thoại Hậu truyện 300 (MB300) — RUNAN, ENTEH"
-        },
-        "recordId": 65540,
-        "sceneIndex": 3,
-        "preview": {
-          "en": "An event for one person.  See above.",
-          "ja": "一人用イベント  以上",
-          "vi": "Event 1 người. Hết."
         }
       },
       {
@@ -1239,86 +1367,6 @@
           "en": "Our plan remains unchanged. I'd like to save as many hostages as possible, but our first duty here i",
           "ja": "言うまでもないだろう 奴を倒して人質を解放する この場にいる者だけでいい ただちに館へ突入するぞ！",
           "vi": "Hẳn là đâu cần phải nói. Cứ đánh bại hắn rồi giải thoát con tin thôi.  Chỉ cần chừng này người ở đây"
-        }
-      },
-      {
-        "fileId": "MB1_MB4",
-        "file": "MB4.MES",
-        "title": {
-          "en": "Story Event 4 (MB4) — Eugen, Runan, Marlon",
-          "ja": "ストーリー会話 4 (MB4) — オイゲン・リュナン・マーロン",
-          "vi": "Hội thoại Cốt truyện 4 (MB4) — Oigen, RUNAN, MARLON"
-        },
-        "recordId": 0,
-        "sceneIndex": 0,
-        "preview": {
-          "en": "Ruffians on horses... Marauding bandits, no doubt.",
-          "ja": "馬を駆る盗賊……馬賊だな……",
-          "vi": "Đạo tặc cưỡi ngựa...  Bọn mã tặc à..."
-        }
-      },
-      {
-        "fileId": "MB1_MB4",
-        "file": "MB4.MES",
-        "title": {
-          "en": "Story Event 4 (MB4) — Eugen, Runan, Marlon",
-          "ja": "ストーリー会話 4 (MB4) — オイゲン・リュナン・マーロン",
-          "vi": "Hội thoại Cốt truyện 4 (MB4) — Oigen, RUNAN, MARLON"
-        },
-        "recordId": 1,
-        "sceneIndex": 1,
-        "preview": {
-          "en": "Victory at last...",
-          "ja": "敵は全滅したか……",
-          "vi": "Địch tan hết rồi..."
-        }
-      },
-      {
-        "fileId": "MB1_MB4",
-        "file": "MB4.MES",
-        "title": {
-          "en": "Story Event 4 (MB4) — Eugen, Runan, Marlon",
-          "ja": "ストーリー会話 4 (MB4) — オイゲン・リュナン・マーロン",
-          "vi": "Hội thoại Cốt truyện 4 (MB4) — Oigen, RUNAN, MARLON"
-        },
-        "recordId": 2,
-        "sceneIndex": 2,
-        "preview": {
-          "en": "...Eugen, something is flying toward us from the west.",
-          "ja": "……オイゲン、西の空から何か来る！",
-          "vi": "Oigen,có cái gì từ phía Tây đang đến!"
-        }
-      },
-      {
-        "fileId": "MB1_MB4",
-        "file": "MB4.MES",
-        "title": {
-          "en": "Story Event 4 (MB4) — Eugen, Runan, Marlon",
-          "ja": "ストーリー会話 4 (MB4) — オイゲン・リュナン・マーロン",
-          "vi": "Hội thoại Cốt truyện 4 (MB4) — Oigen, RUNAN, MARLON"
-        },
-        "recordId": 6,
-        "sceneIndex": 6,
-        "preview": {
-          "en": "Fort Welt? Why? The palace is already plenty defended.",
-          "ja": "王宮に？…… しかし王宮にも守備兵はいるでしょう いったい何のために……",
-          "vi": "Về Vương cung?Nhưng ở đó có nhiều lính bảo vệ mà..."
-        }
-      },
-      {
-        "fileId": "MB1_MB4",
-        "file": "MB4.MES",
-        "title": {
-          "en": "Story Event 4 (MB4) — Eugen, Runan, Marlon",
-          "ja": "ストーリー会話 4 (MB4) — オイゲン・リュナン・マーロン",
-          "vi": "Hội thoại Cốt truyện 4 (MB4) — Oigen, RUNAN, MARLON"
-        },
-        "recordId": 7,
-        "sceneIndex": 7,
-        "preview": {
-          "en": "Fort Welt? Why? The palace is already plenty defended.",
-          "ja": "王宮に？…… しかし王宮にも守備兵はいるでしょう いったい何のために……",
-          "vi": "Về Vương cung?Nhưng ở đó có nhiều lính bảo vệ mà..."
         }
       },
       {
@@ -1655,102 +1703,6 @@
           "en": "Eugen, who are those warriors?",
           "ja": "……オイゲン、彼らは？",
           "vi": "...Oigen,bọn họ là?"
-        }
-      },
-      {
-        "fileId": "MB1_MB5",
-        "file": "MB5.MES",
-        "title": {
-          "en": "Story Event 5 (MB5) — Enteh, Runan, Maruj",
-          "ja": "ストーリー会話 5 (MB5) — エンテ・リュナン・マルジュ",
-          "vi": "Hội thoại Cốt truyện 5 (MB5) — ENTEH, RUNAN, MARUJU"
-        },
-        "recordId": 0,
-        "sceneIndex": 0,
-        "preview": {
-          "en": "Enteh? What's wrong?  ...Wait! Don't rush off on your own!",
-          "ja": "エンテ？……どうしたんだ？  待て！ 一人で行っては危険だ！！",
-          "vi": "Enteh? ...Có chuyện gì vậy?  Đợi đã! Đi một mình nguy hiểm lắm!"
-        }
-      },
-      {
-        "fileId": "MB1_MB5",
-        "file": "MB5.MES",
-        "title": {
-          "en": "Story Event 5 (MB5) — Enteh, Runan, Maruj",
-          "ja": "ストーリー会話 5 (MB5) — エンテ・リュナン・マルジュ",
-          "vi": "Hội thoại Cốt truyện 5 (MB5) — ENTEH, RUNAN, MARUJU"
-        },
-        "recordId": 2,
-        "sceneIndex": 2,
-        "preview": {
-          "en": "That's your secret plan, Eugen?",
-          "ja": "これがオイゲンの秘策なのか？",
-          "vi": "Đây là bí sách của Oigen sao?"
-        }
-      },
-      {
-        "fileId": "MB1_MB5",
-        "file": "MB5.MES",
-        "title": {
-          "en": "Story Event 5 (MB5) — Enteh, Runan, Maruj",
-          "ja": "ストーリー会話 5 (MB5) — エンテ・リュナン・マルジュ",
-          "vi": "Hội thoại Cốt truyện 5 (MB5) — ENTEH, RUNAN, MARUJU"
-        },
-        "recordId": 8,
-        "sceneIndex": 8,
-        "preview": {
-          "en": "Indeed, I am. And you are?",
-          "ja": "君は？",
-          "vi": "Cô nương đây là?"
-        }
-      },
-      {
-        "fileId": "MB1_MB5",
-        "file": "MB5.MES",
-        "title": {
-          "en": "Story Event 5 (MB5) — Enteh, Runan, Maruj",
-          "ja": "ストーリー会話 5 (MB5) — エンテ・リュナン・マルジュ",
-          "vi": "Hội thoại Cốt truyện 5 (MB5) — ENTEH, RUNAN, MARUJU"
-        },
-        "recordId": 9,
-        "sceneIndex": 9,
-        "preview": {
-          "en": "That was a tough battle...",
-          "ja": "苦しい戦いだったな……",
-          "vi": "Đúng là một trận khổ chiến..."
-        }
-      },
-      {
-        "fileId": "MB1_MB5",
-        "file": "MB5.MES",
-        "title": {
-          "en": "Story Event 5 (MB5) — Enteh, Runan, Maruj",
-          "ja": "ストーリー会話 5 (MB5) — エンテ・リュナン・マルジュ",
-          "vi": "Hội thoại Cốt truyện 5 (MB5) — ENTEH, RUNAN, MARUJU"
-        },
-        "recordId": 10,
-        "sceneIndex": 10,
-        "preview": {
-          "en": "Narcus...? What are you hiding there for?",
-          "ja": "ナルサス？…… どうしたんだ、そんなところに隠れて？",
-          "vi": "Narsus?...  Sao vậy?Sao lại trốn ở đây?"
-        }
-      },
-      {
-        "fileId": "MB1_MB5",
-        "file": "MB5.MES",
-        "title": {
-          "en": "Story Event 5 (MB5) — Enteh, Runan, Maruj",
-          "ja": "ストーリー会話 5 (MB5) — エンテ・リュナン・マルジュ",
-          "vi": "Hội thoại Cốt truyện 5 (MB5) — ENTEH, RUNAN, MARUJU"
-        },
-        "recordId": 65547,
-        "sceneIndex": 11,
-        "preview": {
-          "en": "Narcus...? What are you hiding there for?",
-          "ja": "ナルサス？…… どうしたんだ、そんなところに隠れて？",
-          "vi": "Narsus?...  Sao vậy?Sao lại trốn ở đây?"
         }
       },
       {
@@ -2109,9 +2061,9 @@
         "fileId": "MB1_MB59",
         "file": "MB59.MES",
         "title": {
-          "en": "Story Event 59 (MB59) — Guenchaos, Eugen, Runan",
-          "ja": "ストーリー会話 59 (MB59) — グエンカオス・オイゲン・リュナン",
-          "vi": "Hội thoại Cốt truyện 59 (MB59) — GUEN CHAOS, Oigen, RUNAN"
+          "en": "Story Event 59 (MB59) — Gerxel, Guenchaos, Runan",
+          "ja": "ストーリー会話 59 (MB59) — ガーゼル・グエンカオス・リュナン",
+          "vi": "Hội thoại Cốt truyện 59 (MB59) — GARZEL, GUEN CHAOS, RUNAN"
         },
         "recordId": 4,
         "sceneIndex": 4,
@@ -2119,38 +2071,6 @@
           "en": "Eugen!? No, Eugen...!",
           "ja": "オイゲン！？ どうしたんだ！",
           "vi": "Oigen!?Lão làm sao vậy!"
-        }
-      },
-      {
-        "fileId": "MB1_MB6",
-        "file": "MB6.MES",
-        "title": {
-          "en": "Story Event 6 (MB6) — Mel, Sasha, Norton",
-          "ja": "ストーリー会話 6 (MB6) — メル・サーシャ・ノートン",
-          "vi": "Hội thoại Cốt truyện 6 (MB6) — MEL, SASHA, NORTON"
-        },
-        "recordId": 7,
-        "sceneIndex": 7,
-        "preview": {
-          "en": "Holmes is one of my greatest friends, Eugen. We haven't been able to see each other for for a while,",
-          "ja": "いや、僕が会いたいんだ 彼とはしばらく会えなかったから……",
-          "vi": "Ta muốn gặp hắn vì cũng đã khá lâu rồi mà..."
-        }
-      },
-      {
-        "fileId": "MB1_MB6",
-        "file": "MB6.MES",
-        "title": {
-          "en": "Story Event 6 (MB6) — Mel, Sasha, Norton",
-          "ja": "ストーリー会話 6 (MB6) — メル・サーシャ・ノートン",
-          "vi": "Hội thoại Cốt truyện 6 (MB6) — MEL, SASHA, NORTON"
-        },
-        "recordId": 8,
-        "sceneIndex": 8,
-        "preview": {
-          "en": "I came to visit Holmes. What in the world is going on? Is Holmes safe?",
-          "ja": "ホームズに会いに来たんだけど これはどういう訳なんだ ホームズたちは無事なのか",
-          "vi": "Ta tới vì muốn gặp Holmes. Mà chuyện này là thế nào? Hắn vẫn vô sự chứ?"
         }
       },
       {
@@ -2362,22 +2282,6 @@
         }
       },
       {
-        "fileId": "MB1_MB7",
-        "file": "MB7.MES",
-        "title": {
-          "en": "Story Event 7 (MB7) — Roger, Codha, Berom",
-          "ja": "ストーリー会話 7 (MB7) — ロジャー・コッダ・ベロム",
-          "vi": "Hội thoại Cốt truyện 7 (MB7) — ROGER, CODDA, BEROM"
-        },
-        "recordId": 6,
-        "sceneIndex": 5,
-        "preview": {
-          "en": "Eugen, the squad you dispatched is in danger! We have to go to their aid!",
-          "ja": "オイゲン、別働隊が危ない 僕たちも城内に突入しよう",
-          "vi": "Oigen,đội biệt động đang gặp nguy!Chúng ta cũng hãy thâm nhập vào thành!"
-        }
-      },
-      {
         "fileId": "MB1_MB71",
         "file": "MB71.MES",
         "title": {
@@ -2404,9 +2308,9 @@
         "recordId": 1,
         "sceneIndex": 1,
         "preview": {
-          "en": "My soldiers can hardly contain their joy at seeing Your Majesty alive. You're an inspiration to all ",
-          "ja": "陛下のお姿を拝見して 若い将兵たちは皆喜んでいます どうか未熟な私たちをご指導ください",
-          "vi": "Được thấy long nhan của Bệ hạ, các tướng sĩ ai nấy đều mừng rỡ. Bọn vãn bối hãy còn non kém,xin ngài"
+          "en": "I'm more concerned about His Majesty. Is he all right? Have you seen him?",
+          "ja": "それよりクラリス様 ロファール陛下は……",
+          "vi": "Mà thưa phu nhân Claris, Lofal Bệ hạ..."
         }
       },
       {
@@ -2420,9 +2324,9 @@
         "recordId": 2,
         "sceneIndex": 2,
         "preview": {
-          "en": "My soldiers can hardly contain their joy at seeing Your Majesty alive. You're an inspiration to all ",
-          "ja": "陛下のお姿を拝見して 若い将兵たちは皆喜んでいます どうか未熟な私たちをご指導ください",
-          "vi": "Được thấy long nhan của Bệ hạ, các tướng sĩ ai nấy đều mừng rỡ. Bọn vãn bối hãy còn non kém,xin ngài"
+          "en": "I'm more concerned about His Majesty. Is he all right? Have you seen him?",
+          "ja": "それよりクラリス様 ロファール陛下は……",
+          "vi": "Thưa phu nhân Claris,Lofal Bệ hạ..."
         }
       },
       {
@@ -2436,9 +2340,9 @@
         "recordId": 65539,
         "sceneIndex": 3,
         "preview": {
-          "en": "Naturally. Mousa stole my father from me.",
-          "ja": "はい、もちろんです……",
-          "vi": "Thưa vâng,vãn bối có biết..."
+          "en": "...Lady Claris. Do you have any idea why the Cult of Gerxel would attack such an isolated village as",
+          "ja": "……クラリス様 ガーゼル教国はなんのために このような隠れ里を襲うのです クラリス様は何かご存知なのですか？",
+          "vi": "Trận chiến vất vả quá nhỉ. Công tử có mệt nhọc không?  Vãn sinh không việc gì. Mà thưa phu nhân Clar"
         }
       },
       {
@@ -2554,51 +2458,147 @@
         }
       },
       {
-        "fileId": "MB1_MB8",
-        "file": "MB8.MES",
+        "fileId": "MB1_MB104",
+        "file": "MB104.MES",
         "title": {
-          "en": "Story Event 8 (MB8) — Runan, Holmes, Katri",
-          "ja": "ストーリー会話 8 (MB8) — リュナン・ホームズ・カトリ",
-          "vi": "Hội thoại Cốt truyện 8 (MB8) — RUNAN, HOLMES, KATORI"
+          "en": "Island & Location Event 104 (MB104) — Gerxel, Holmes, Tia",
+          "ja": "拠点・ダンジョン会話 104 (MB104) — ガーゼル・ホームズ・ティーエ",
+          "vi": "Hội thoại Đảo & Địa điểm 104 (MB104) — GARZEL, HOLMES, TIA"
+        },
+        "recordId": 2,
+        "sceneIndex": 2,
+        "preview": {
+          "en": "Sennet is right! We have to keep trying!",
+          "ja": "弱気になるな！！ それこそ、奴の思うつぼだぞ！！",
+          "vi": "Đừng có bi quan!! Vì như thế lại mắc mưu hắn!!"
+        }
+      },
+      {
+        "fileId": "MB1_MB104",
+        "file": "MB104.MES",
+        "title": {
+          "en": "Island & Location Event 104 (MB104) — Gerxel, Holmes, Tia",
+          "ja": "拠点・ダンジョン会話 104 (MB104) — ガーゼル・ホームズ・ティーエ",
+          "vi": "Hội thoại Đảo & Địa điểm 104 (MB104) — GARZEL, HOLMES, TIA"
+        },
+        "recordId": 5,
+        "sceneIndex": 4,
+        "preview": {
+          "en": "This is it, everyone! Let's end to this battle right now!",
+          "ja": "今こそ、長かった戦いに終止符を！！",
+          "vi": "Hãy đặt dấu chấm hết cho cuộc chiến kéo dài đằng đẳng này!!"
+        }
+      },
+      {
+        "fileId": "MB1_MB104",
+        "file": "MB104.MES",
+        "title": {
+          "en": "Island & Location Event 104 (MB104) — Gerxel, Holmes, Tia",
+          "ja": "拠点・ダンジョン会話 104 (MB104) — ガーゼル・ホームズ・ティーエ",
+          "vi": "Hội thoại Đảo & Địa điểm 104 (MB104) — GARZEL, HOLMES, TIA"
+        },
+        "recordId": 6,
+        "sceneIndex": 5,
+        "preview": {
+          "en": "The holy swords... They're resonating!",
+          "ja": "これは…… 聖剣がお互いに共鳴しているのか？",
+          "vi": "Đây là... Các Thánh kiếm đang kêu vang cộng hưởng với nhau sao?"
+        }
+      },
+      {
+        "fileId": "MB1_MB105",
+        "file": "MB105.MES",
+        "title": {
+          "en": "Island & Location Event 105 (MB105) — Runan, Kreiss, Arkis",
+          "ja": "拠点・ダンジョン会話 105 (MB105) — リュナン・クライス・アーキス",
+          "vi": "Hội thoại Đảo & Địa điểm 105 (MB105) — RUNAN, CLAISS, ARKIS"
         },
         "recordId": 0,
         "sceneIndex": 0,
         "preview": {
-          "en": "Holmes!",
-          "ja": "ホームズ……",
-          "vi": "Holmes..."
+          "en": "Our first course of action should be to get a grasp of what exactly the situation is here in Welt.  ",
+          "ja": "……まずは、この国の内情を 把握すべきなのかもしれないな  皆で手分けして 町の人たちの話を聞いてくれ 王宮に向かうのはその後だ",
+          "vi": "...Đầu tiên ta nên tìm hiểu nội tình đất nước này thử xem.  Cứ chia nhau ra,hỏi thăm bá tánh trong p"
         }
       },
       {
-        "fileId": "MB1_MB8",
-        "file": "MB8.MES",
+        "fileId": "MB1_MB142",
+        "file": "MB142.MES",
         "title": {
-          "en": "Story Event 8 (MB8) — Runan, Holmes, Katri",
-          "ja": "ストーリー会話 8 (MB8) — リュナン・ホームズ・カトリ",
-          "vi": "Hội thoại Cốt truyện 8 (MB8) — RUNAN, HOLMES, KATORI"
+          "en": "Island & Location Event 142 (MB142) — Andrew, Simon, Philip",
+          "ja": "拠点・ダンジョン会話 142 (MB142) — アンデレ・シモン・ピリポ",
+          "vi": "Hội thoại Đảo & Địa điểm 142 (MB142) — ANDELA, SIMON, PIRIPO"
         },
-        "recordId": 65545,
-        "sceneIndex": 9,
+        "recordId": 65541,
+        "sceneIndex": 5,
         "preview": {
-          "en": "Are you Roger the Paladin?",
-          "ja": "君が聖騎士ロジャーか？……",
-          "vi": "Tráng sĩ đây là Thánh kỵ sĩ Roger?..."
+          "en": "Narcus! What happened to you?! And why are you here, of all places?",
+          "ja": "ナルサス！？ どうした、こんなところで？",
+          "vi": "Narsus!? Làm gì ở đây vậy!"
         }
       },
       {
-        "fileId": "MB1_MB9",
-        "file": "MB9.MES",
+        "fileId": "MB1_MB300",
+        "file": "MB300.MES",
         "title": {
-          "en": "Story Event 9 (MB9) — Runan, Welt Elder, Eugen",
-          "ja": "ストーリー会話 9 (MB9) — リュナン・ウェルトの老人・オイゲン",
-          "vi": "Hội thoại Cốt truyện 9 (MB9) — RUNAN, Trưởng bối Welt, Oigen"
+          "en": "Epilogue & Bonus Event 300 (MB300) — Runan, Enteh",
+          "ja": "終盤・特別会話 300 (MB300) — リュナン・エンテ",
+          "vi": "Hội thoại Hậu truyện 300 (MB300) — RUNAN, ENTEH"
         },
-        "recordId": 0,
+        "recordId": 1,
         "sceneIndex": 0,
         "preview": {
-          "en": "Sir Mayor, is there really no way we may refurnish our supplies in your city?",
-          "ja": "では市長 どうしてもだめだと言われるのですか？",
-          "vi": "Ngài thị trưởng,ngài bảo thế nào cũng không được à?"
+          "en": "Specific partner event.",
+          "ja": "特定の相手イベント。",
+          "vi": "Event đặc biệt của đối phương."
+        }
+      },
+      {
+        "fileId": "MB1_MB300",
+        "file": "MB300.MES",
+        "title": {
+          "en": "Epilogue & Bonus Event 300 (MB300) — Runan, Enteh",
+          "ja": "終盤・特別会話 300 (MB300) — リュナン・エンテ",
+          "vi": "Hội thoại Hậu truyện 300 (MB300) — RUNAN, ENTEH"
+        },
+        "recordId": 2,
+        "sceneIndex": 1,
+        "preview": {
+          "en": "An event for opposite sexes. Support.",
+          "ja": "異性用イベント。相手は",
+          "vi": "Event dành cho giới tính khác. Đối phương là ."
+        }
+      },
+      {
+        "fileId": "MB1_MB300",
+        "file": "MB300.MES",
+        "title": {
+          "en": "Epilogue & Bonus Event 300 (MB300) — Runan, Enteh",
+          "ja": "終盤・特別会話 300 (MB300) — リュナン・エンテ",
+          "vi": "Hội thoại Hậu truyện 300 (MB300) — RUNAN, ENTEH"
+        },
+        "recordId": 3,
+        "sceneIndex": 2,
+        "preview": {
+          "en": "An event for same sex. Support.",
+          "ja": "同性用イベント。相手は",
+          "vi": "Event dùng cho cùng giới tính. Đối phương là ."
+        }
+      },
+      {
+        "fileId": "MB1_MB300",
+        "file": "MB300.MES",
+        "title": {
+          "en": "Epilogue & Bonus Event 300 (MB300) — Runan, Enteh",
+          "ja": "終盤・特別会話 300 (MB300) — リュナン・エンテ",
+          "vi": "Hội thoại Hậu truyện 300 (MB300) — RUNAN, ENTEH"
+        },
+        "recordId": 65540,
+        "sceneIndex": 3,
+        "preview": {
+          "en": "An event for one person.  See above.",
+          "ja": "一人用イベント  以上",
+          "vi": "Event 1 người. Hết."
         }
       },
       {
@@ -17315,6 +17315,198 @@
         }
       },
       {
+        "fileId": "MB1_MB6",
+        "file": "MB6.MES",
+        "title": {
+          "en": "Story Event 6 (MB6) — Mel, Sasha, Norton",
+          "ja": "ストーリー会話 6 (MB6) — メル・サーシャ・ノートン",
+          "vi": "Hội thoại Cốt truyện 6 (MB6) — MEL, SASHA, NORTON"
+        },
+        "recordId": 5,
+        "sceneIndex": 5,
+        "preview": {
+          "en": "Where am I...? Help me... Xeno...",
+          "ja": "ここはどこなの…… たすけて……ゼノ……",
+          "vi": "Đây là đâu vậy... Cứu với... Xeno ơi...!"
+        }
+      },
+      {
+        "fileId": "MB1_MB6",
+        "file": "MB6.MES",
+        "title": {
+          "en": "Story Event 6 (MB6) — Mel, Sasha, Norton",
+          "ja": "ストーリー会話 6 (MB6) — メル・サーシャ・ノートン",
+          "vi": "Hội thoại Cốt truyện 6 (MB6) — MEL, SASHA, NORTON"
+        },
+        "recordId": 65545,
+        "sceneIndex": 9,
+        "preview": {
+          "en": "Xeno! You came for me!  What... What happened to me, Xeno?",
+          "ja": "ゼノ！？ ……来てくれたのね！  私…… 一体どうなっちやったの…… ゼノ……",
+          "vi": "Xeno!? Đến đây rồi sao...  Mình... Làm sao thế nhỉ...  Xeno..."
+        }
+      },
+      {
+        "fileId": "MB1_MB8",
+        "file": "MB8.MES",
+        "title": {
+          "en": "Story Event 8 (MB8) — Runan, Holmes, Katri",
+          "ja": "ストーリー会話 8 (MB8) — リュナン・ホームズ・カトリ",
+          "vi": "Hội thoại Cốt truyện 8 (MB8) — RUNAN, HOLMES, KATORI"
+        },
+        "recordId": 0,
+        "sceneIndex": 0,
+        "preview": {
+          "en": "Yeah...",
+          "ja": "ええ……",
+          "vi": "Vâng..."
+        }
+      },
+      {
+        "fileId": "MB1_MB8",
+        "file": "MB8.MES",
+        "title": {
+          "en": "Story Event 8 (MB8) — Runan, Holmes, Katri",
+          "ja": "ストーリー会話 8 (MB8) — リュナン・ホームズ・カトリ",
+          "vi": "Hội thoại Cốt truyện 8 (MB8) — RUNAN, HOLMES, KATORI"
+        },
+        "recordId": 6,
+        "sceneIndex": 6,
+        "preview": {
+          "en": "Haah, haah... I can't... go another step... O Goddess Yutona... Please give me strength...",
+          "ja": "ああっ…… もうだめ…… ……ユトナ神よ…… どうか私に力をお与えください……",
+          "vi": "Ahh...Không xong rồi... Nữ thần Yuthna... Xin hãy ban cho con sức mạnh..."
+        }
+      },
+      {
+        "fileId": "MB1_MB8",
+        "file": "MB8.MES",
+        "title": {
+          "en": "Story Event 8 (MB8) — Runan, Holmes, Katri",
+          "ja": "ストーリー会話 8 (MB8) — リュナン・ホームズ・カトリ",
+          "vi": "Hội thoại Cốt truyện 8 (MB8) — RUNAN, HOLMES, KATORI"
+        },
+        "recordId": 8,
+        "sceneIndex": 8,
+        "preview": {
+          "en": "What... What just happened...?",
+          "ja": "ハッ…… な、なに！？…… 何が起こったの……",
+          "vi": "Hả... Chuyện gì vậy!?... Chuyện gì vừa xảy ra..."
+        }
+      },
+      {
+        "fileId": "MB1_MB12",
+        "file": "MB12.MES",
+        "title": {
+          "en": "Story Event 12 (MB12) — Frau, Runan, Eugen",
+          "ja": "ストーリー会話 12 (MB12) — フラウ・リュナン・オイゲン",
+          "vi": "Hội thoại Cốt truyện 12 (MB12) — FRAU, RUNAN, Oigen"
+        },
+        "recordId": 3,
+        "sceneIndex": 3,
+        "preview": {
+          "en": "Holmes... Please, open your eyes...!",
+          "ja": "ホームズ…… お願い、目を開けて……！",
+          "vi": "Holmes... Làm ơn,mở mắt ra đi...!"
+        }
+      },
+      {
+        "fileId": "MB1_MB56",
+        "file": "MB56.MES",
+        "title": {
+          "en": "Story Event 56 (MB56) — Guenchaos, Tia, Neyfa",
+          "ja": "ストーリー会話 56 (MB56) — グエンカオス・ティーエ・ネイファ",
+          "vi": "Hội thoại Cốt truyện 56 (MB56) — GUEN CHAOS, TIA, NEEFA"
+        },
+        "recordId": 7,
+        "sceneIndex": 7,
+        "preview": {
+          "en": "You still won't be happy.",
+          "ja": "そうなのかな……",
+          "vi": "Lẽ nào lại như vậy..."
+        }
+      },
+      {
+        "fileId": "MB1_MB56",
+        "file": "MB56.MES",
+        "title": {
+          "en": "Story Event 56 (MB56) — Guenchaos, Tia, Neyfa",
+          "ja": "ストーリー会話 56 (MB56) — グエンカオス・ティーエ・ネイファ",
+          "vi": "Hội thoại Cốt truyện 56 (MB56) — GUEN CHAOS, TIA, NEEFA"
+        },
+        "recordId": 8,
+        "sceneIndex": 8,
+        "preview": {
+          "en": "You're a human being. Even if you gain immortality, you can't change the fact that you're still huma",
+          "ja": "人間であるあなたが 永遠の生命を得たとしても あなたが人間であることに 変わりはないのでしょう だとしたらあなたの心だって 変わるかもしれないのに どうして永遠だなんて言えるのかしら  限りある人生だ",
+          "vi": "Ngài là con người,cho dù có được thọ mạng vĩnh cửu thì cũng chỉ là con người thôi.  Nhưng nếu đạt đư"
+        }
+      },
+      {
+        "fileId": "MB1_MB56",
+        "file": "MB56.MES",
+        "title": {
+          "en": "Story Event 56 (MB56) — Guenchaos, Tia, Neyfa",
+          "ja": "ストーリー会話 56 (MB56) — グエンカオス・ティーエ・ネイファ",
+          "vi": "Hội thoại Cốt truyện 56 (MB56) — GUEN CHAOS, TIA, NEEFA"
+        },
+        "recordId": 65545,
+        "sceneIndex": 9,
+        "preview": {
+          "en": "Holmes... I wanted to see you one last time...",
+          "ja": "ホームズ…… もう…… 会えないね……",
+          "vi": "Holmes... Ta không gặp lại nhau... được nữa rồi..."
+        }
+      },
+      {
+        "fileId": "MB1_MB57",
+        "file": "MB57.MES",
+        "title": {
+          "en": "Story Event 57 (MB57) — Katri, Carla, Resshea",
+          "ja": "ストーリー会話 57 (MB57) — カトリ・カルラ・レシエ",
+          "vi": "Hội thoại Cốt truyện 57 (MB57) — KATORI, Ca Lâu La, LESHE"
+        },
+        "recordId": 0,
+        "sceneIndex": 0,
+        "preview": {
+          "en": "Aaahh...",
+          "ja": "ああっ……",
+          "vi": "Argh..."
+        }
+      },
+      {
+        "fileId": "MB1_MB75",
+        "file": "MB75.MES",
+        "title": {
+          "en": "Story Event 75 (MB75) — Tia, Runan, Holmes",
+          "ja": "ストーリー会話 75 (MB75) — ティーエ・リュナン・ホームズ",
+          "vi": "Hội thoại Cốt truyện 75 (MB75) — TIA, RUNAN, HOLMES"
+        },
+        "recordId": 4,
+        "sceneIndex": 4,
+        "preview": {
+          "en": "Holmes?",
+          "ja": "ホームズ……",
+          "vi": "...Holmes..."
+        }
+      },
+      {
+        "fileId": "MB1_MB75",
+        "file": "MB75.MES",
+        "title": {
+          "en": "Story Event 75 (MB75) — Tia, Runan, Holmes",
+          "ja": "ストーリー会話 75 (MB75) — ティーエ・リュナン・ホームズ",
+          "vi": "Hội thoại Cốt truyện 75 (MB75) — TIA, RUNAN, HOLMES"
+        },
+        "recordId": 6,
+        "sceneIndex": 6,
+        "preview": {
+          "en": "Holmes, am I... Am I alive...?",
+          "ja": "ホームズ…… 私…… 生きているの？……",
+          "vi": "Holmes... Katori...vẫn còn sống sao...?"
+        }
+      },
+      {
         "fileId": "MB1_MB100",
         "file": "MB100.MES",
         "title": {
@@ -17811,22 +18003,6 @@
         }
       },
       {
-        "fileId": "MB1_MB12",
-        "file": "MB12.MES",
-        "title": {
-          "en": "Story Event 12 (MB12) — Frau, Runan, Eugen",
-          "ja": "ストーリー会話 12 (MB12) — フラウ・リュナン・オイゲン",
-          "vi": "Hội thoại Cốt truyện 12 (MB12) — FRAU, RUNAN, Oigen"
-        },
-        "recordId": 3,
-        "sceneIndex": 3,
-        "preview": {
-          "en": "Holmes... Please, open your eyes...!",
-          "ja": "ホームズ…… お願い、目を開けて……！",
-          "vi": "Holmes... Làm ơn,mở mắt ra đi...!"
-        }
-      },
-      {
         "fileId": "MB1_MB121",
         "file": "MB121.MES",
         "title": {
@@ -18051,182 +18227,6 @@
         }
       },
       {
-        "fileId": "MB1_MB56",
-        "file": "MB56.MES",
-        "title": {
-          "en": "Story Event 56 (MB56) — Guenchaos, Tia, Neyfa",
-          "ja": "ストーリー会話 56 (MB56) — グエンカオス・ティーエ・ネイファ",
-          "vi": "Hội thoại Cốt truyện 56 (MB56) — GUEN CHAOS, TIA, NEEFA"
-        },
-        "recordId": 7,
-        "sceneIndex": 7,
-        "preview": {
-          "en": "You still won't be happy.",
-          "ja": "そうなのかな……",
-          "vi": "Lẽ nào lại như vậy..."
-        }
-      },
-      {
-        "fileId": "MB1_MB56",
-        "file": "MB56.MES",
-        "title": {
-          "en": "Story Event 56 (MB56) — Guenchaos, Tia, Neyfa",
-          "ja": "ストーリー会話 56 (MB56) — グエンカオス・ティーエ・ネイファ",
-          "vi": "Hội thoại Cốt truyện 56 (MB56) — GUEN CHAOS, TIA, NEEFA"
-        },
-        "recordId": 8,
-        "sceneIndex": 8,
-        "preview": {
-          "en": "You're a human being. Even if you gain immortality, you can't change the fact that you're still huma",
-          "ja": "人間であるあなたが 永遠の生命を得たとしても あなたが人間であることに 変わりはないのでしょう だとしたらあなたの心だって 変わるかもしれないのに どうして永遠だなんて言えるのかしら  限りある人生だ",
-          "vi": "Ngài là con người,cho dù có được thọ mạng vĩnh cửu thì cũng chỉ là con người thôi.  Nhưng nếu đạt đư"
-        }
-      },
-      {
-        "fileId": "MB1_MB56",
-        "file": "MB56.MES",
-        "title": {
-          "en": "Story Event 56 (MB56) — Guenchaos, Tia, Neyfa",
-          "ja": "ストーリー会話 56 (MB56) — グエンカオス・ティーエ・ネイファ",
-          "vi": "Hội thoại Cốt truyện 56 (MB56) — GUEN CHAOS, TIA, NEEFA"
-        },
-        "recordId": 65545,
-        "sceneIndex": 9,
-        "preview": {
-          "en": "Holmes... I wanted to see you one last time...",
-          "ja": "ホームズ…… もう…… 会えないね……",
-          "vi": "Holmes... Ta không gặp lại nhau... được nữa rồi..."
-        }
-      },
-      {
-        "fileId": "MB1_MB57",
-        "file": "MB57.MES",
-        "title": {
-          "en": "Story Event 57 (MB57) — Katri, Carla, Resshea",
-          "ja": "ストーリー会話 57 (MB57) — カトリ・カルラ・レシエ",
-          "vi": "Hội thoại Cốt truyện 57 (MB57) — KATORI, Ca Lâu La, LESHE"
-        },
-        "recordId": 0,
-        "sceneIndex": 0,
-        "preview": {
-          "en": "Aaahh...",
-          "ja": "ああっ……",
-          "vi": "Argh..."
-        }
-      },
-      {
-        "fileId": "MB1_MB6",
-        "file": "MB6.MES",
-        "title": {
-          "en": "Story Event 6 (MB6) — Mel, Sasha, Norton",
-          "ja": "ストーリー会話 6 (MB6) — メル・サーシャ・ノートン",
-          "vi": "Hội thoại Cốt truyện 6 (MB6) — MEL, SASHA, NORTON"
-        },
-        "recordId": 5,
-        "sceneIndex": 5,
-        "preview": {
-          "en": "Where am I...? Help me... Xeno...",
-          "ja": "ここはどこなの…… たすけて……ゼノ……",
-          "vi": "Đây là đâu vậy... Cứu với... Xeno ơi...!"
-        }
-      },
-      {
-        "fileId": "MB1_MB6",
-        "file": "MB6.MES",
-        "title": {
-          "en": "Story Event 6 (MB6) — Mel, Sasha, Norton",
-          "ja": "ストーリー会話 6 (MB6) — メル・サーシャ・ノートン",
-          "vi": "Hội thoại Cốt truyện 6 (MB6) — MEL, SASHA, NORTON"
-        },
-        "recordId": 65545,
-        "sceneIndex": 9,
-        "preview": {
-          "en": "Xeno! You came for me!  What... What happened to me, Xeno?",
-          "ja": "ゼノ！？ ……来てくれたのね！  私…… 一体どうなっちやったの…… ゼノ……",
-          "vi": "Xeno!? Đến đây rồi sao...  Mình... Làm sao thế nhỉ...  Xeno..."
-        }
-      },
-      {
-        "fileId": "MB1_MB75",
-        "file": "MB75.MES",
-        "title": {
-          "en": "Story Event 75 (MB75) — Tia, Runan, Holmes",
-          "ja": "ストーリー会話 75 (MB75) — ティーエ・リュナン・ホームズ",
-          "vi": "Hội thoại Cốt truyện 75 (MB75) — TIA, RUNAN, HOLMES"
-        },
-        "recordId": 4,
-        "sceneIndex": 4,
-        "preview": {
-          "en": "Holmes?",
-          "ja": "ホームズ……",
-          "vi": "...Holmes..."
-        }
-      },
-      {
-        "fileId": "MB1_MB75",
-        "file": "MB75.MES",
-        "title": {
-          "en": "Story Event 75 (MB75) — Tia, Runan, Holmes",
-          "ja": "ストーリー会話 75 (MB75) — ティーエ・リュナン・ホームズ",
-          "vi": "Hội thoại Cốt truyện 75 (MB75) — TIA, RUNAN, HOLMES"
-        },
-        "recordId": 6,
-        "sceneIndex": 6,
-        "preview": {
-          "en": "Holmes, am I... Am I alive...?",
-          "ja": "ホームズ…… 私…… 生きているの？……",
-          "vi": "Holmes... Katori...vẫn còn sống sao...?"
-        }
-      },
-      {
-        "fileId": "MB1_MB8",
-        "file": "MB8.MES",
-        "title": {
-          "en": "Story Event 8 (MB8) — Runan, Holmes, Katri",
-          "ja": "ストーリー会話 8 (MB8) — リュナン・ホームズ・カトリ",
-          "vi": "Hội thoại Cốt truyện 8 (MB8) — RUNAN, HOLMES, KATORI"
-        },
-        "recordId": 0,
-        "sceneIndex": 0,
-        "preview": {
-          "en": "Yeah...",
-          "ja": "ええ……",
-          "vi": "Vâng..."
-        }
-      },
-      {
-        "fileId": "MB1_MB8",
-        "file": "MB8.MES",
-        "title": {
-          "en": "Story Event 8 (MB8) — Runan, Holmes, Katri",
-          "ja": "ストーリー会話 8 (MB8) — リュナン・ホームズ・カトリ",
-          "vi": "Hội thoại Cốt truyện 8 (MB8) — RUNAN, HOLMES, KATORI"
-        },
-        "recordId": 6,
-        "sceneIndex": 6,
-        "preview": {
-          "en": "Haah, haah... I can't... go another step... O Goddess Yutona... Please give me strength...",
-          "ja": "ああっ…… もうだめ…… ……ユトナ神よ…… どうか私に力をお与えください……",
-          "vi": "Ahh...Không xong rồi... Nữ thần Yuthna... Xin hãy ban cho con sức mạnh..."
-        }
-      },
-      {
-        "fileId": "MB1_MB8",
-        "file": "MB8.MES",
-        "title": {
-          "en": "Story Event 8 (MB8) — Runan, Holmes, Katri",
-          "ja": "ストーリー会話 8 (MB8) — リュナン・ホームズ・カトリ",
-          "vi": "Hội thoại Cốt truyện 8 (MB8) — RUNAN, HOLMES, KATORI"
-        },
-        "recordId": 8,
-        "sceneIndex": 8,
-        "preview": {
-          "en": "What... What just happened...?",
-          "ja": "ハッ…… な、なに！？…… 何が起こったの……",
-          "vi": "Hả... Chuyện gì vậy!?... Chuyện gì vừa xảy ra..."
-        }
-      },
-      {
         "fileId": "MG1_GEVMSG04",
         "file": "GEVMSG04.MES",
         "title": {
@@ -18365,9 +18365,9 @@
         "recordId": 392,
         "sceneIndex": 20,
         "preview": {
-          "en": "See, Holmes? We don't need your lousy band of pirates around here for anything anymore. Just go and ",
-          "ja": "ホームズ様 ザアリフ将軍もこう申しております あなたは自由に何処へでも行ってください 私はもう大丈夫ですから……",
-          "vi": "Holmes,tướng quân Zacaria đã nói như vậy thì anh cứ tự do mà đi đi. Vì tôi sẽ không sao đâu..."
+          "en": "We'll be just fine here, won't we, Zachariah?",
+          "ja": "ね、ザアリフ将軍 私たちだけで大丈夫ですよね",
+          "vi": "Phải không nhỉ,tướng quân Zacaria? Tôi sẽ không sao đúng không?"
         }
       },
       {
@@ -28186,6 +28186,182 @@
         }
       },
       {
+        "fileId": "MB1_MB6",
+        "file": "MB6.MES",
+        "title": {
+          "en": "Story Event 6 (MB6) — Mel, Sasha, Norton",
+          "ja": "ストーリー会話 6 (MB6) — メル・サーシャ・ノートン",
+          "vi": "Hội thoại Cốt truyện 6 (MB6) — MEL, SASHA, NORTON"
+        },
+        "recordId": 4,
+        "sceneIndex": 4,
+        "preview": {
+          "en": "Katri... How could I have let this happen?!",
+          "ja": "アトリ…… お前を失うなんて……！",
+          "vi": "...Katori...... Sao ta có thể để mất nàng..."
+        }
+      },
+      {
+        "fileId": "MB1_MB8",
+        "file": "MB8.MES",
+        "title": {
+          "en": "Story Event 8 (MB8) — Runan, Holmes, Katri",
+          "ja": "ストーリー会話 8 (MB8) — リュナン・ホームズ・カトリ",
+          "vi": "Hội thoại Cốt truyện 8 (MB8) — RUNAN, HOLMES, KATORI"
+        },
+        "recordId": 0,
+        "sceneIndex": 0,
+        "preview": {
+          "en": "Hey there, Runan. You sure picked the perfect time to come and visit.",
+          "ja": "よお、リュナンか 大変なときに来てしまったな 驚いたろう……",
+          "vi": "Runan đó à.Ngươi tới đúng lúc nguy quá.Có thấy ngạc nhiên không hả..."
+        }
+      },
+      {
+        "fileId": "MB1_MB8",
+        "file": "MB8.MES",
+        "title": {
+          "en": "Story Event 8 (MB8) — Runan, Holmes, Katri",
+          "ja": "ストーリー会話 8 (MB8) — リュナン・ホームズ・カトリ",
+          "vi": "Hội thoại Cốt truyện 8 (MB8) — RUNAN, HOLMES, KATORI"
+        },
+        "recordId": 5,
+        "sceneIndex": 5,
+        "preview": {
+          "en": "Shigen! There you are!",
+          "ja": "おい、シゲン！！",
+          "vi": "Này Shigen!"
+        }
+      },
+      {
+        "fileId": "MB1_MB8",
+        "file": "MB8.MES",
+        "title": {
+          "en": "Story Event 8 (MB8) — Runan, Holmes, Katri",
+          "ja": "ストーリー会話 8 (MB8) — リュナン・ホームズ・カトリ",
+          "vi": "Hội thoại Cốt truyện 8 (MB8) — RUNAN, HOLMES, KATORI"
+        },
+        "recordId": 7,
+        "sceneIndex": 7,
+        "preview": {
+          "en": "Trust me, Shigen... We should definitely wait here for a little bit longer.",
+          "ja": "待てよシゲン、今はまずい もう少し様子を見てからにしよう",
+          "vi": "Khoan đã Shigen,bây giờ thì nguy lắm.Cứ để quan sát tình hình một lát nữa đã."
+        }
+      },
+      {
+        "fileId": "MB1_MB12",
+        "file": "MB12.MES",
+        "title": {
+          "en": "Story Event 12 (MB12) — Frau, Runan, Eugen",
+          "ja": "ストーリー会話 12 (MB12) — フラウ・リュナン・オイゲン",
+          "vi": "Hội thoại Cốt truyện 12 (MB12) — FRAU, RUNAN, Oigen"
+        },
+        "recordId": 2,
+        "sceneIndex": 2,
+        "preview": {
+          "en": "A bunch of those ugly guys are stirring up trouble, huh? Well, I think we'll be fine.  Don't worry, ",
+          "ja": "なるほど、見苦しいヤツが大勢いるな だが、俺たちの相手じやねえ  安心しな、お嬢ちやん お前はもういいから、自分の家に帰りな",
+          "vi": "Quả nhiên toàn là một lũ vô lại. Nhưng chúng chẳng phải là đối thủ của bọn ta.  Cô nương chớ có lo,h"
+        }
+      },
+      {
+        "fileId": "MB1_MB14",
+        "file": "MB14.MES",
+        "title": {
+          "en": "Story Event 14 (MB14) — Shigen, Holmes, Dojo Disciple",
+          "ja": "ストーリー会話 14 (MB14) — シゲン・ホームズ・道場の門下生",
+          "vi": "Hội thoại Cốt truyện 14 (MB14) — SHIGEN, HOLMES, Môn đồ võ đường"
+        },
+        "recordId": 0,
+        "sceneIndex": 0,
+        "preview": {
+          "en": "What, you mean that pirate leader who ran away prancing like a little girl? I can't even remember hi",
+          "ja": "奴ってのは 「覚えてやがれ！」とか言って 逃げてったイスラ海賊のボスのことか？ 俺は顔も思い出せないが どんな奴だった？",
+          "vi": "Hắn là cái tên đầu lãnh của đám hải tặc Isura,buông một câu là nhớ đó bọn kờ hó rồi chuồn thẳng đó h"
+        }
+      },
+      {
+        "fileId": "MB1_MB58",
+        "file": "MB58.MES",
+        "title": {
+          "en": "Story Event 58 (MB58) — Guenchaos, Tia, Richard",
+          "ja": "ストーリー会話 58 (MB58) — グエンカオス・ティーエ・リチャード",
+          "vi": "Hội thoại Cốt truyện 58 (MB58) — GUEN CHAOS, TIA, RICHARD"
+        },
+        "recordId": 8,
+        "sceneIndex": 8,
+        "preview": {
+          "en": "Runan?! Why are you...",
+          "ja": "リュナン……",
+          "vi": "Runan..."
+        }
+      },
+      {
+        "fileId": "MB1_MB75",
+        "file": "MB75.MES",
+        "title": {
+          "en": "Story Event 75 (MB75) — Tia, Runan, Holmes",
+          "ja": "ストーリー会話 75 (MB75) — ティーエ・リュナン・ホームズ",
+          "vi": "Hội thoại Cốt truyện 75 (MB75) — TIA, RUNAN, HOLMES"
+        },
+        "recordId": 0,
+        "sceneIndex": 0,
+        "preview": {
+          "en": "The great Mother Earth... Yutona's mother herself...",
+          "ja": "大地の女神ミラドナ…… 神話では兄妹神である ガーゼルとユトナを生み出した 至高の女神だと言われている……",
+          "vi": "Nữ thần đất mẹ Miradona... Theo thần thoại thì đó là vị nữ thần chí cao đã khai sinh ra hai vị thần "
+        }
+      },
+      {
+        "fileId": "MB1_MB75",
+        "file": "MB75.MES",
+        "title": {
+          "en": "Story Event 75 (MB75) — Tia, Runan, Holmes",
+          "ja": "ストーリー会話 75 (MB75) — ティーエ・リュナン・ホームズ",
+          "vi": "Hội thoại Cốt truyện 75 (MB75) — TIA, RUNAN, HOLMES"
+        },
+        "recordId": 5,
+        "sceneIndex": 5,
+        "preview": {
+          "en": "Katri...!",
+          "ja": "！…… アトリ！？……",
+          "vi": "!...... Katori!?......"
+        }
+      },
+      {
+        "fileId": "MB1_MB75",
+        "file": "MB75.MES",
+        "title": {
+          "en": "Story Event 75 (MB75) — Tia, Runan, Holmes",
+          "ja": "ストーリー会話 75 (MB75) — ティーエ・リュナン・ホームズ",
+          "vi": "Hội thoại Cốt truyện 75 (MB75) — TIA, RUNAN, HOLMES"
+        },
+        "recordId": 6,
+        "sceneIndex": 6,
+        "preview": {
+          "en": "What the hell kind of question is that? Of course you're alive, you idiot!",
+          "ja": "あたりまえだろ！ このバアがっ 心配させやがって！",
+          "vi": "Đương nhiên rồi! Cái đồ ngu ngốc này,làm ta lo lắng muốn chết!"
+        }
+      },
+      {
+        "fileId": "MB1_MB76",
+        "file": "MB76.MES",
+        "title": {
+          "en": "Story Event 76 (MB76) — Tia, Richard, Holmes",
+          "ja": "ストーリー会話 76 (MB76) — ティーエ・リチャード・ホームズ",
+          "vi": "Hội thoại Cốt truyện 76 (MB76) — TIA, RICHARD, HOLMES"
+        },
+        "recordId": 65539,
+        "sceneIndex": 3,
+        "preview": {
+          "en": "Did she have to bring back that guy...? Ugh...",
+          "ja": "けっ…… 余計なヤツまで生き返りやがったぜ",
+          "vi": "Tặc,đến cả cái thằng chết dẫm sống chỉ chật đất cũng đã sống lại mất rồi..."
+        }
+      },
+      {
         "fileId": "MB1_MB100",
         "file": "MB100.MES",
         "title": {
@@ -28349,9 +28525,9 @@
         "fileId": "MB1_MB104",
         "file": "MB104.MES",
         "title": {
-          "en": "Island & Location Event 104 (MB104) — Holmes, Tia, Sennet",
-          "ja": "拠点・ダンジョン会話 104 (MB104) — ホームズ・ティーエ・セネト",
-          "vi": "Hội thoại Đảo & Địa điểm 104 (MB104) — HOLMES, TIA, SENETH"
+          "en": "Island & Location Event 104 (MB104) — Gerxel, Holmes, Tia",
+          "ja": "拠点・ダンジョン会話 104 (MB104) — ガーゼル・ホームズ・ティーエ",
+          "vi": "Hội thoại Đảo & Địa điểm 104 (MB104) — GARZEL, HOLMES, TIA"
         },
         "recordId": 2,
         "sceneIndex": 2,
@@ -28365,9 +28541,9 @@
         "fileId": "MB1_MB104",
         "file": "MB104.MES",
         "title": {
-          "en": "Island & Location Event 104 (MB104) — Holmes, Tia, Sennet",
-          "ja": "拠点・ダンジョン会話 104 (MB104) — ホームズ・ティーエ・セネト",
-          "vi": "Hội thoại Đảo & Địa điểm 104 (MB104) — HOLMES, TIA, SENETH"
+          "en": "Island & Location Event 104 (MB104) — Gerxel, Holmes, Tia",
+          "ja": "拠点・ダンジョン会話 104 (MB104) — ガーゼル・ホームズ・ティーエ",
+          "vi": "Hội thoại Đảo & Địa điểm 104 (MB104) — GARZEL, HOLMES, TIA"
         },
         "recordId": 5,
         "sceneIndex": 4,
@@ -28823,22 +28999,6 @@
           "en": "Hey, thanks for helping out earlier. Too bad things didn't work out with Renee. So, where are you go",
           "ja": "よお、さっきはありがとよ で、お前はこれからどうするんだ",
           "vi": "Này,cám ơn cô đã ra tay lúc nãy.Từ giờ định sẽ ra sao?"
-        }
-      },
-      {
-        "fileId": "MB1_MB12",
-        "file": "MB12.MES",
-        "title": {
-          "en": "Story Event 12 (MB12) — Frau, Runan, Eugen",
-          "ja": "ストーリー会話 12 (MB12) — フラウ・リュナン・オイゲン",
-          "vi": "Hội thoại Cốt truyện 12 (MB12) — FRAU, RUNAN, Oigen"
-        },
-        "recordId": 2,
-        "sceneIndex": 2,
-        "preview": {
-          "en": "A bunch of those ugly guys are stirring up trouble, huh? Well, I think we'll be fine.  Don't worry, ",
-          "ja": "なるほど、見苦しいヤツが大勢いるな だが、俺たちの相手じやねえ  安心しな、お嬢ちやん お前はもういいから、自分の家に帰りな",
-          "vi": "Quả nhiên toàn là một lũ vô lại. Nhưng chúng chẳng phải là đối thủ của bọn ta.  Cô nương chớ có lo,h"
         }
       },
       {
@@ -29706,22 +29866,6 @@
         }
       },
       {
-        "fileId": "MB1_MB14",
-        "file": "MB14.MES",
-        "title": {
-          "en": "Story Event 14 (MB14) — Shigen, Holmes, Dojo Disciple",
-          "ja": "ストーリー会話 14 (MB14) — シゲン・ホームズ・道場の門下生",
-          "vi": "Hội thoại Cốt truyện 14 (MB14) — SHIGEN, HOLMES, Môn đồ võ đường"
-        },
-        "recordId": 0,
-        "sceneIndex": 0,
-        "preview": {
-          "en": "What, you mean that pirate leader who ran away prancing like a little girl? I can't even remember hi",
-          "ja": "奴ってのは 「覚えてやがれ！」とか言って 逃げてったイスラ海賊のボスのことか？ 俺は顔も思い出せないが どんな奴だった？",
-          "vi": "Hắn là cái tên đầu lãnh của đám hải tặc Isura,buông một câu là nhớ đó bọn kờ hó rồi chuồn thẳng đó h"
-        }
-      },
-      {
         "fileId": "MB1_MB140",
         "file": "MB140.MES",
         "title": {
@@ -30212,9 +30356,9 @@
         "recordId": 7,
         "sceneIndex": 6,
         "preview": {
-          "en": "O-Oh, her? I just sent her to do some recon. She should be back in a few hours.",
-          "ja": "あっ……何でもねえよ ちょっと偵察に出てもらってるんだ 夜までには戻るはずだから 何も心配はいらねえよ",
-          "vi": "Ah...Chẳng sao cả. Ta sai nó ra ngoài trinh sát một lát rồi.Chắc đến đêm sẽ trở về thôi, chẳng có gì"
+          "en": "She's supposed to be guarding Sasha! If I ever find that woman, so help me...!",
+          "ja": "くそぅ サーシャの守り役なのになんて女だ 見つけたら生かしちやおかねえぜ！",
+          "vi": "Chó chết!Như vậy mà là người bảo vệ Sasha sao!Phát hiện ra là không để nó sống đâu!"
         }
       },
       {
@@ -30231,150 +30375,6 @@
           "en": "Don't kill that guy! That's that deserter, Zieg! He must've been a spy... Tie him up, and I'll deal ",
           "ja": "そいつは殺すな ガーゼルの暗黒騎士…… ジークとかいったな アトリのことを知ってるかもしれねえ 縛ってそこらに転がしとけ！",
           "vi": "Chớ có giết nó! Tên Hắc kỵ sĩ Garzel... Hẳn là thằng Jeek rồi.  Có lẽ nó biết về Katori,cứ trói gô l"
-        }
-      },
-      {
-        "fileId": "MB1_MB58",
-        "file": "MB58.MES",
-        "title": {
-          "en": "Story Event 58 (MB58) — Guenchaos, Tia, Richard",
-          "ja": "ストーリー会話 58 (MB58) — グエンカオス・ティーエ・リチャード",
-          "vi": "Hội thoại Cốt truyện 58 (MB58) — GUEN CHAOS, TIA, RICHARD"
-        },
-        "recordId": 8,
-        "sceneIndex": 8,
-        "preview": {
-          "en": "Runan?! Why are you...",
-          "ja": "リュナン……",
-          "vi": "Runan..."
-        }
-      },
-      {
-        "fileId": "MB1_MB6",
-        "file": "MB6.MES",
-        "title": {
-          "en": "Story Event 6 (MB6) — Mel, Sasha, Norton",
-          "ja": "ストーリー会話 6 (MB6) — メル・サーシャ・ノートン",
-          "vi": "Hội thoại Cốt truyện 6 (MB6) — MEL, SASHA, NORTON"
-        },
-        "recordId": 4,
-        "sceneIndex": 4,
-        "preview": {
-          "en": "Katri... How could I have let this happen?!",
-          "ja": "アトリ…… お前を失うなんて……！",
-          "vi": "...Katori...... Sao ta có thể để mất nàng..."
-        }
-      },
-      {
-        "fileId": "MB1_MB75",
-        "file": "MB75.MES",
-        "title": {
-          "en": "Story Event 75 (MB75) — Tia, Runan, Holmes",
-          "ja": "ストーリー会話 75 (MB75) — ティーエ・リュナン・ホームズ",
-          "vi": "Hội thoại Cốt truyện 75 (MB75) — TIA, RUNAN, HOLMES"
-        },
-        "recordId": 0,
-        "sceneIndex": 0,
-        "preview": {
-          "en": "The great Mother Earth... Yutona's mother herself...",
-          "ja": "大地の女神ミラドナ…… 神話では兄妹神である ガーゼルとユトナを生み出した 至高の女神だと言われている……",
-          "vi": "Nữ thần đất mẹ Miradona... Theo thần thoại thì đó là vị nữ thần chí cao đã khai sinh ra hai vị thần "
-        }
-      },
-      {
-        "fileId": "MB1_MB75",
-        "file": "MB75.MES",
-        "title": {
-          "en": "Story Event 75 (MB75) — Tia, Runan, Holmes",
-          "ja": "ストーリー会話 75 (MB75) — ティーエ・リュナン・ホームズ",
-          "vi": "Hội thoại Cốt truyện 75 (MB75) — TIA, RUNAN, HOLMES"
-        },
-        "recordId": 5,
-        "sceneIndex": 5,
-        "preview": {
-          "en": "Katri...!",
-          "ja": "！…… アトリ！？……",
-          "vi": "!...... Katori!?......"
-        }
-      },
-      {
-        "fileId": "MB1_MB75",
-        "file": "MB75.MES",
-        "title": {
-          "en": "Story Event 75 (MB75) — Tia, Runan, Holmes",
-          "ja": "ストーリー会話 75 (MB75) — ティーエ・リュナン・ホームズ",
-          "vi": "Hội thoại Cốt truyện 75 (MB75) — TIA, RUNAN, HOLMES"
-        },
-        "recordId": 6,
-        "sceneIndex": 6,
-        "preview": {
-          "en": "What the hell kind of question is that? Of course you're alive, you idiot!",
-          "ja": "あたりまえだろ！ このバアがっ 心配させやがって！",
-          "vi": "Đương nhiên rồi! Cái đồ ngu ngốc này,làm ta lo lắng muốn chết!"
-        }
-      },
-      {
-        "fileId": "MB1_MB76",
-        "file": "MB76.MES",
-        "title": {
-          "en": "Story Event 76 (MB76) — Tia, Richard, Holmes",
-          "ja": "ストーリー会話 76 (MB76) — ティーエ・リチャード・ホームズ",
-          "vi": "Hội thoại Cốt truyện 76 (MB76) — TIA, RICHARD, HOLMES"
-        },
-        "recordId": 65539,
-        "sceneIndex": 3,
-        "preview": {
-          "en": "Did she have to bring back that guy...? Ugh...",
-          "ja": "けっ…… 余計なヤツまで生き返りやがったぜ",
-          "vi": "Tặc,đến cả cái thằng chết dẫm sống chỉ chật đất cũng đã sống lại mất rồi..."
-        }
-      },
-      {
-        "fileId": "MB1_MB8",
-        "file": "MB8.MES",
-        "title": {
-          "en": "Story Event 8 (MB8) — Runan, Holmes, Katri",
-          "ja": "ストーリー会話 8 (MB8) — リュナン・ホームズ・カトリ",
-          "vi": "Hội thoại Cốt truyện 8 (MB8) — RUNAN, HOLMES, KATORI"
-        },
-        "recordId": 0,
-        "sceneIndex": 0,
-        "preview": {
-          "en": "Hey there, Runan. You sure picked the perfect time to come and visit.",
-          "ja": "よお、リュナンか 大変なときに来てしまったな 驚いたろう……",
-          "vi": "Runan đó à.Ngươi tới đúng lúc nguy quá.Có thấy ngạc nhiên không hả..."
-        }
-      },
-      {
-        "fileId": "MB1_MB8",
-        "file": "MB8.MES",
-        "title": {
-          "en": "Story Event 8 (MB8) — Runan, Holmes, Katri",
-          "ja": "ストーリー会話 8 (MB8) — リュナン・ホームズ・カトリ",
-          "vi": "Hội thoại Cốt truyện 8 (MB8) — RUNAN, HOLMES, KATORI"
-        },
-        "recordId": 5,
-        "sceneIndex": 5,
-        "preview": {
-          "en": "Shigen! There you are!",
-          "ja": "おい、シゲン！！",
-          "vi": "Này Shigen!"
-        }
-      },
-      {
-        "fileId": "MB1_MB8",
-        "file": "MB8.MES",
-        "title": {
-          "en": "Story Event 8 (MB8) — Runan, Holmes, Katri",
-          "ja": "ストーリー会話 8 (MB8) — リュナン・ホームズ・カトリ",
-          "vi": "Hội thoại Cốt truyện 8 (MB8) — RUNAN, HOLMES, KATORI"
-        },
-        "recordId": 7,
-        "sceneIndex": 7,
-        "preview": {
-          "en": "Trust me, Shigen... We should definitely wait here for a little bit longer.",
-          "ja": "待てよシゲン、今はまずい もう少し様子を見てからにしよう",
-          "vi": "Khoan đã Shigen,bây giờ thì nguy lắm.Cứ để quan sát tình hình một lát nữa đã."
         }
       },
       {
@@ -32763,6 +32763,150 @@
         }
       },
       {
+        "fileId": "MB1_MB7",
+        "file": "MB7.MES",
+        "title": {
+          "en": "Story Event 7 (MB7) — Roger, Codha, Berom",
+          "ja": "ストーリー会話 7 (MB7) — ロジャー・コッダ・ベロム",
+          "vi": "Hội thoại Cốt truyện 7 (MB7) — ROGER, CODDA, BEROM"
+        },
+        "recordId": 4,
+        "sceneIndex": 4,
+        "preview": {
+          "en": "There you are, Julia!",
+          "ja": "ジュリフ、ここにいたのか……",
+          "vi": "Julia,ra là muội ở đây à..."
+        }
+      },
+      {
+        "fileId": "MB1_MB8",
+        "file": "MB8.MES",
+        "title": {
+          "en": "Story Event 8 (MB8) — Runan, Holmes, Katri",
+          "ja": "ストーリー会話 8 (MB8) — リュナン・ホームズ・カトリ",
+          "vi": "Hội thoại Cốt truyện 8 (MB8) — RUNAN, HOLMES, KATORI"
+        },
+        "recordId": 5,
+        "sceneIndex": 5,
+        "preview": {
+          "en": "What's wrong, Holmes? You're white as a sheet.",
+          "ja": "どうした、ホームズ？ 顔が青いぜ……",
+          "vi": "Sao vậy Holmes? Mặt mày xanh lét kìa..."
+        }
+      },
+      {
+        "fileId": "MB1_MB8",
+        "file": "MB8.MES",
+        "title": {
+          "en": "Story Event 8 (MB8) — Runan, Holmes, Katri",
+          "ja": "ストーリー会話 8 (MB8) — リュナン・ホームズ・カトリ",
+          "vi": "Hội thoại Cốt truyện 8 (MB8) — RUNAN, HOLMES, KATORI"
+        },
+        "recordId": 7,
+        "sceneIndex": 7,
+        "preview": {
+          "en": "W-What the hell? I didn't think this place had earthquakes! Holmes, we've gotta make sure the others",
+          "ja": "な、何なんだ、今の揺れは…… おいホームズ、様子を見に行こうぜ！",
+          "vi": "Cái gì vậy!? Vừa rồi không hiểu nguyên cớ gì mà đại địa rúng động?  Này Holmes,ta ra ngoài xem tình "
+        }
+      },
+      {
+        "fileId": "MB1_MB12",
+        "file": "MB12.MES",
+        "title": {
+          "en": "Story Event 12 (MB12) — Frau, Runan, Eugen",
+          "ja": "ストーリー会話 12 (MB12) — フラウ・リュナン・オイゲン",
+          "vi": "Hội thoại Cốt truyện 12 (MB12) — FRAU, RUNAN, Oigen"
+        },
+        "recordId": 65545,
+        "sceneIndex": 9,
+        "preview": {
+          "en": "Not again, Holmes... What are you doing dead drunk in a place like this?",
+          "ja": "冗談キツイぜ、ホームズ…… お前は、こんなところで くたばるようなヤツじやないだろ……",
+          "vi": "Đừng có đùa chứ,Holmes... Mi đâu phải hạng có thể thăng ngay tại đây được..."
+        }
+      },
+      {
+        "fileId": "MB1_MB14",
+        "file": "MB14.MES",
+        "title": {
+          "en": "Story Event 14 (MB14) — Shigen, Holmes, Dojo Disciple",
+          "ja": "ストーリー会話 14 (MB14) — シゲン・ホームズ・道場の門下生",
+          "vi": "Hội thoại Cốt truyện 14 (MB14) — SHIGEN, HOLMES, Môn đồ võ đường"
+        },
+        "recordId": 0,
+        "sceneIndex": 0,
+        "preview": {
+          "en": "Say, Holmes... We captured Isura, but don't you think that guy will come back and try to take it bac",
+          "ja": "ホームズ イスラ島を奪ったのはいいが 奴はこのまま大人しくしてるかな",
+          "vi": "Holmes,ta đã cướp được đảo Isura rồi.Nhưng từ giờ hắn sẽ không để yên đâu."
+        }
+      },
+      {
+        "fileId": "MB1_MB62",
+        "file": "MB62.MES",
+        "title": {
+          "en": "Story Event 62 (MB62) — Carla, Tia, Richard",
+          "ja": "ストーリー会話 62 (MB62) — カルラ・ティーエ・リチャード",
+          "vi": "Hội thoại Cốt truyện 62 (MB62) — Ca Lâu La, TIA, RICHARD"
+        },
+        "recordId": 7,
+        "sceneIndex": 7,
+        "preview": {
+          "en": "I've waited a long time for this. I finally found you, witch!",
+          "ja": "ようやく見つけたぜ ゾーフの魔女、アルラよ",
+          "vi": "Cuối cùng cũng tìm thấy mụ, hỡi Ca Lâu La,ma nữ xứ Zoa."
+        }
+      },
+      {
+        "fileId": "MB1_MB62",
+        "file": "MB62.MES",
+        "title": {
+          "en": "Story Event 62 (MB62) — Carla, Tia, Richard",
+          "ja": "ストーリー会話 62 (MB62) — カルラ・ティーエ・リチャード",
+          "vi": "Hội thoại Cốt truyện 62 (MB62) — Ca Lâu La, TIA, RICHARD"
+        },
+        "recordId": 65544,
+        "sceneIndex": 8,
+        "preview": {
+          "en": "Carla, do you... Do you know who I am?",
+          "ja": "アルラ……お前は…… 俺を……知っていたのか……",
+          "vi": "Ca Lâu La...Mụ biết ta sao..."
+        }
+      },
+      {
+        "fileId": "MB1_MB75",
+        "file": "MB75.MES",
+        "title": {
+          "en": "Story Event 75 (MB75) — Tia, Runan, Holmes",
+          "ja": "ストーリー会話 75 (MB75) — ティーエ・リュナン・ホームズ",
+          "vi": "Hội thoại Cốt truyện 75 (MB75) — TIA, RUNAN, HOLMES"
+        },
+        "recordId": 6,
+        "sceneIndex": 6,
+        "preview": {
+          "en": "Always full of excuses, huh?",
+          "ja": "ふっ……",
+          "vi": "Hừm......"
+        }
+      },
+      {
+        "fileId": "MB1_MB76",
+        "file": "MB76.MES",
+        "title": {
+          "en": "Story Event 76 (MB76) — Tia, Richard, Holmes",
+          "ja": "ストーリー会話 76 (MB76) — ティーエ・リチャード・ホームズ",
+          "vi": "Hội thoại Cốt truyện 76 (MB76) — TIA, RICHARD, HOLMES"
+        },
+        "recordId": 65539,
+        "sceneIndex": 3,
+        "preview": {
+          "en": "Are you feeling all right, Holmes? You running a fever or something? Where'd you learn a cheesy line",
+          "ja": "おい、ホームズ 熱でもあるんじやねえのか？ 聞いているこっちが恥ずかしくなるぜ",
+          "vi": "Này Holmes,mi không bị ấm đầu đấy chứ.Chỉ nghe mi nói thôi mà ta phát cả ngượng."
+        }
+      },
+      {
         "fileId": "MB1_MB101",
         "file": "MB101.MES",
         "title": {
@@ -32824,22 +32968,6 @@
           "en": "I dunno, Holmes. This broad's a trained killer and a thief. I have a hard time believing she's comin",
           "ja": "俺は感心しねえ こいつは盗賊剣士だ 訳も無く付いてくるはずがねえ なんか企んでいるに違いねえぜ",
           "vi": "Ta không thấy vậy. Cô ả là nữ kiếm sĩ đạo tặc, chẳng đời nào theo ta không vì nguyên cớ gì. Hẳn là ả"
-        }
-      },
-      {
-        "fileId": "MB1_MB12",
-        "file": "MB12.MES",
-        "title": {
-          "en": "Story Event 12 (MB12) — Frau, Runan, Eugen",
-          "ja": "ストーリー会話 12 (MB12) — フラウ・リュナン・オイゲン",
-          "vi": "Hội thoại Cốt truyện 12 (MB12) — FRAU, RUNAN, Oigen"
-        },
-        "recordId": 65545,
-        "sceneIndex": 9,
-        "preview": {
-          "en": "Not again, Holmes... What are you doing dead drunk in a place like this?",
-          "ja": "冗談キツイぜ、ホームズ…… お前は、こんなところで くたばるようなヤツじやないだろ……",
-          "vi": "Đừng có đùa chứ,Holmes... Mi đâu phải hạng có thể thăng ngay tại đây được..."
         }
       },
       {
@@ -33227,22 +33355,6 @@
         }
       },
       {
-        "fileId": "MB1_MB14",
-        "file": "MB14.MES",
-        "title": {
-          "en": "Story Event 14 (MB14) — Shigen, Holmes, Dojo Disciple",
-          "ja": "ストーリー会話 14 (MB14) — シゲン・ホームズ・道場の門下生",
-          "vi": "Hội thoại Cốt truyện 14 (MB14) — SHIGEN, HOLMES, Môn đồ võ đường"
-        },
-        "recordId": 0,
-        "sceneIndex": 0,
-        "preview": {
-          "en": "Say, Holmes... We captured Isura, but don't you think that guy will come back and try to take it bac",
-          "ja": "ホームズ イスラ島を奪ったのはいいが 奴はこのまま大人しくしてるかな",
-          "vi": "Holmes,ta đã cướp được đảo Isura rồi.Nhưng từ giờ hắn sẽ không để yên đâu."
-        }
-      },
-      {
         "fileId": "MB1_MB143",
         "file": "MB143.MES",
         "title": {
@@ -33397,9 +33509,9 @@
         "recordId": 3,
         "sceneIndex": 3,
         "preview": {
-          "en": "What are you sulking about now? Got a grudge against people named Valentinius or something?",
-          "ja": "何をすねているんだ？ ヴァルス父さんじやなくて よかったじやないか",
-          "vi": "Gì mà bực dọc vậy.Chẳng lẽ phụ thân Arus không tốt sao?"
+          "en": "All right, so he's not the best role model. He's still not the wicked man you always make him out to",
+          "ja": "そう言えばフトロムなんかも 親父さんに似てるよな もしかしたら兄弟なのかも知れねえぜ",
+          "vi": "Mà nói vậy ta mới thấy thằng Atrom giống cha mi lắm.Có lẽ bọn mi là huynh đệ cũng nên."
         }
       },
       {
@@ -33512,118 +33624,6 @@
           "en": "What're you getting all pissy about? Lady Claris was obviously just kidding. No one in their right m",
           "ja": "おいホームズ 何をムキになってんだ 神官長のジョークに決まってるだろうが  そんなことより ちょっとまずい事が起こった",
           "vi": "Nè Holmes,sao lại cáu vậy. Trưởng thần quan chỉ nói đùa thôi mà.  Mà bận tâm chuyện đó làm gì, đã xả"
-        }
-      },
-      {
-        "fileId": "MB1_MB62",
-        "file": "MB62.MES",
-        "title": {
-          "en": "Story Event 62 (MB62) — Carla, Tia, Richard",
-          "ja": "ストーリー会話 62 (MB62) — カルラ・ティーエ・リチャード",
-          "vi": "Hội thoại Cốt truyện 62 (MB62) — Ca Lâu La, TIA, RICHARD"
-        },
-        "recordId": 7,
-        "sceneIndex": 7,
-        "preview": {
-          "en": "I've waited a long time for this. I finally found you, witch!",
-          "ja": "ようやく見つけたぜ ゾーフの魔女、アルラよ",
-          "vi": "Cuối cùng cũng tìm thấy mụ, hỡi Ca Lâu La,ma nữ xứ Zoa."
-        }
-      },
-      {
-        "fileId": "MB1_MB62",
-        "file": "MB62.MES",
-        "title": {
-          "en": "Story Event 62 (MB62) — Carla, Tia, Richard",
-          "ja": "ストーリー会話 62 (MB62) — カルラ・ティーエ・リチャード",
-          "vi": "Hội thoại Cốt truyện 62 (MB62) — Ca Lâu La, TIA, RICHARD"
-        },
-        "recordId": 65544,
-        "sceneIndex": 8,
-        "preview": {
-          "en": "Carla, do you... Do you know who I am?",
-          "ja": "アルラ……お前は…… 俺を……知っていたのか……",
-          "vi": "Ca Lâu La...Mụ biết ta sao..."
-        }
-      },
-      {
-        "fileId": "MB1_MB7",
-        "file": "MB7.MES",
-        "title": {
-          "en": "Story Event 7 (MB7) — Roger, Codha, Berom",
-          "ja": "ストーリー会話 7 (MB7) — ロジャー・コッダ・ベロム",
-          "vi": "Hội thoại Cốt truyện 7 (MB7) — ROGER, CODDA, BEROM"
-        },
-        "recordId": 4,
-        "sceneIndex": 4,
-        "preview": {
-          "en": "There you are, Julia!",
-          "ja": "ジュリフ、ここにいたのか……",
-          "vi": "Julia,ra là muội ở đây à..."
-        }
-      },
-      {
-        "fileId": "MB1_MB75",
-        "file": "MB75.MES",
-        "title": {
-          "en": "Story Event 75 (MB75) — Tia, Runan, Holmes",
-          "ja": "ストーリー会話 75 (MB75) — ティーエ・リュナン・ホームズ",
-          "vi": "Hội thoại Cốt truyện 75 (MB75) — TIA, RUNAN, HOLMES"
-        },
-        "recordId": 6,
-        "sceneIndex": 6,
-        "preview": {
-          "en": "Always full of excuses, huh?",
-          "ja": "ふっ……",
-          "vi": "Hừm......"
-        }
-      },
-      {
-        "fileId": "MB1_MB76",
-        "file": "MB76.MES",
-        "title": {
-          "en": "Story Event 76 (MB76) — Tia, Richard, Holmes",
-          "ja": "ストーリー会話 76 (MB76) — ティーエ・リチャード・ホームズ",
-          "vi": "Hội thoại Cốt truyện 76 (MB76) — TIA, RICHARD, HOLMES"
-        },
-        "recordId": 65539,
-        "sceneIndex": 3,
-        "preview": {
-          "en": "Are you feeling all right, Holmes? You running a fever or something? Where'd you learn a cheesy line",
-          "ja": "おい、ホームズ 熱でもあるんじやねえのか？ 聞いているこっちが恥ずかしくなるぜ",
-          "vi": "Này Holmes,mi không bị ấm đầu đấy chứ.Chỉ nghe mi nói thôi mà ta phát cả ngượng."
-        }
-      },
-      {
-        "fileId": "MB1_MB8",
-        "file": "MB8.MES",
-        "title": {
-          "en": "Story Event 8 (MB8) — Runan, Holmes, Katri",
-          "ja": "ストーリー会話 8 (MB8) — リュナン・ホームズ・カトリ",
-          "vi": "Hội thoại Cốt truyện 8 (MB8) — RUNAN, HOLMES, KATORI"
-        },
-        "recordId": 5,
-        "sceneIndex": 5,
-        "preview": {
-          "en": "What's wrong, Holmes? You're white as a sheet.",
-          "ja": "どうした、ホームズ？ 顔が青いぜ……",
-          "vi": "Sao vậy Holmes? Mặt mày xanh lét kìa..."
-        }
-      },
-      {
-        "fileId": "MB1_MB8",
-        "file": "MB8.MES",
-        "title": {
-          "en": "Story Event 8 (MB8) — Runan, Holmes, Katri",
-          "ja": "ストーリー会話 8 (MB8) — リュナン・ホームズ・カトリ",
-          "vi": "Hội thoại Cốt truyện 8 (MB8) — RUNAN, HOLMES, KATORI"
-        },
-        "recordId": 7,
-        "sceneIndex": 7,
-        "preview": {
-          "en": "W-What the hell? I didn't think this place had earthquakes! Holmes, we've gotta make sure the others",
-          "ja": "な、何なんだ、今の揺れは…… おいホームズ、様子を見に行こうぜ！",
-          "vi": "Cái gì vậy!? Vừa rồi không hiểu nguyên cớ gì mà đại địa rúng động?  Này Holmes,ta ra ngoài xem tình "
         }
       },
       {
@@ -37965,9 +37965,9 @@
         "fileId": "MB1_MB104",
         "file": "MB104.MES",
         "title": {
-          "en": "Island & Location Event 104 (MB104) — Holmes, Tia, Sennet",
-          "ja": "拠点・ダンジョン会話 104 (MB104) — ホームズ・ティーエ・セネト",
-          "vi": "Hội thoại Đảo & Địa điểm 104 (MB104) — HOLMES, TIA, SENETH"
+          "en": "Island & Location Event 104 (MB104) — Gerxel, Holmes, Tia",
+          "ja": "拠点・ダンジョン会話 104 (MB104) — ガーゼル・ホームズ・ティーエ",
+          "vi": "Hội thoại Đảo & Địa điểm 104 (MB104) — GARZEL, HOLMES, TIA"
         },
         "recordId": 2,
         "sceneIndex": 2,
@@ -37981,9 +37981,9 @@
         "fileId": "MB1_MB104",
         "file": "MB104.MES",
         "title": {
-          "en": "Island & Location Event 104 (MB104) — Holmes, Tia, Sennet",
-          "ja": "拠点・ダンジョン会話 104 (MB104) — ホームズ・ティーエ・セネト",
-          "vi": "Hội thoại Đảo & Địa điểm 104 (MB104) — HOLMES, TIA, SENETH"
+          "en": "Island & Location Event 104 (MB104) — Gerxel, Holmes, Tia",
+          "ja": "拠点・ダンジョン会話 104 (MB104) — ガーゼル・ホームズ・ティーエ",
+          "vi": "Hội thoại Đảo & Địa điểm 104 (MB104) — GARZEL, HOLMES, TIA"
         },
         "recordId": 5,
         "sceneIndex": 4,
@@ -38941,54 +38941,6 @@
     ],
     "dialogueRefs": [
       {
-        "fileId": "MB1_MB109",
-        "file": "MB109.MES",
-        "title": {
-          "en": "Island & Location Event 109 (MB109) — Richard, Alfred, Sennet",
-          "ja": "拠点・ダンジョン会話 109 (MB109) — リチャード・アフリード・セネト",
-          "vi": "Hội thoại Đảo & Địa điểm 109 (MB109) — RICHARD, AFREED, SENETH"
-        },
-        "recordId": 65550,
-        "sceneIndex": 14,
-        "preview": {
-          "en": "Right. Thank you, Sennet.",
-          "ja": "はい セネト兄様……",
-          "vi": "Vâng,muội hiểu rồi... Huynh trưởng Seneth..."
-        }
-      },
-      {
-        "fileId": "MB1_MB113",
-        "file": "MB113.MES",
-        "title": {
-          "en": "Island & Location Event 113 (MB113) — Holmes, Katri, Guenchaos",
-          "ja": "拠点・ダンジョン会話 113 (MB113) — ホームズ・カトリ・グエンカオス",
-          "vi": "Hội thoại Đảo & Địa điểm 113 (MB113) — HOLMES, KATORI, GUEN CHAOS"
-        },
-        "recordId": 3,
-        "sceneIndex": 3,
-        "preview": {
-          "en": "I won't, Sennet.",
-          "ja": "はい、お兄様",
-          "vi": "Vâng,thưa huynh trưởng."
-        }
-      },
-      {
-        "fileId": "MB1_MB114",
-        "file": "MB114.MES",
-        "title": {
-          "en": "Island & Location Event 114 (MB114) — Richard, Temujin, Alfred",
-          "ja": "拠点・ダンジョン会話 114 (MB114) — リチャード・テムジン・アフリード",
-          "vi": "Hội thoại Đảo & Địa điểm 114 (MB114) — RICHARD, TEMJIN, AFREED"
-        },
-        "recordId": 7,
-        "sceneIndex": 7,
-        "preview": {
-          "en": "Aah... Sennet...",
-          "ja": "ああ…… セネトお兄様……",
-          "vi": "Ahh...Huynh trưởng Seneth..."
-        }
-      },
-      {
         "fileId": "MB1_MB27",
         "file": "MB27.MES",
         "title": {
@@ -39018,6 +38970,22 @@
           "en": "Sennet! You came for me! Ah... *sniff*",
           "ja": "に、にいさま！…… ああっ…… セネトにいさま……",
           "vi": "Hu,huynh à...! Arhh...Huynh trưởng Seneth!"
+        }
+      },
+      {
+        "fileId": "MB1_MB50",
+        "file": "MB50.MES",
+        "title": {
+          "en": "Story Event 50 (MB50) — Eugen, Runan, Sennet",
+          "ja": "ストーリー会話 50 (MB50) — オイゲン・リュナン・セネト",
+          "vi": "Hội thoại Cốt truyện 50 (MB50) — Oigen, RUNAN, SENETH"
+        },
+        "recordId": 9,
+        "sceneIndex": 9,
+        "preview": {
+          "en": "SENNET... HELP... ME...",
+          "ja": "ウウッ…… オニイサワ…… タスケテ……",
+          "vi": "Utt...Huynh trưởng... Cứu muội với..."
         }
       },
       {
@@ -39114,6 +39082,54 @@
           "en": "I'm not dreaming, am I? You're really here, Sennet...?",
           "ja": "私…… 夢を見ていたの？…… セネトお兄様……",
           "vi": "Muội... Có phải vừa nằm chiêm bao không...? Huynh trưởng Seneth..."
+        }
+      },
+      {
+        "fileId": "MB1_MB109",
+        "file": "MB109.MES",
+        "title": {
+          "en": "Island & Location Event 109 (MB109) — Richard, Alfred, Sennet",
+          "ja": "拠点・ダンジョン会話 109 (MB109) — リチャード・アフリード・セネト",
+          "vi": "Hội thoại Đảo & Địa điểm 109 (MB109) — RICHARD, AFREED, SENETH"
+        },
+        "recordId": 65550,
+        "sceneIndex": 14,
+        "preview": {
+          "en": "Right. Thank you, Sennet.",
+          "ja": "はい セネト兄様……",
+          "vi": "Vâng,muội hiểu rồi... Huynh trưởng Seneth..."
+        }
+      },
+      {
+        "fileId": "MB1_MB113",
+        "file": "MB113.MES",
+        "title": {
+          "en": "Island & Location Event 113 (MB113) — Holmes, Katri, Guenchaos",
+          "ja": "拠点・ダンジョン会話 113 (MB113) — ホームズ・カトリ・グエンカオス",
+          "vi": "Hội thoại Đảo & Địa điểm 113 (MB113) — HOLMES, KATORI, GUEN CHAOS"
+        },
+        "recordId": 3,
+        "sceneIndex": 3,
+        "preview": {
+          "en": "I won't, Sennet.",
+          "ja": "はい、お兄様",
+          "vi": "Vâng,thưa huynh trưởng."
+        }
+      },
+      {
+        "fileId": "MB1_MB114",
+        "file": "MB114.MES",
+        "title": {
+          "en": "Island & Location Event 114 (MB114) — Richard, Temujin, Alfred",
+          "ja": "拠点・ダンジョン会話 114 (MB114) — リチャード・テムジン・アフリード",
+          "vi": "Hội thoại Đảo & Địa điểm 114 (MB114) — RICHARD, TEMJIN, AFREED"
+        },
+        "recordId": 7,
+        "sceneIndex": 7,
+        "preview": {
+          "en": "Aah... Sennet...",
+          "ja": "ああ…… セネトお兄様……",
+          "vi": "Ahh...Huynh trưởng Seneth..."
         }
       },
       {
@@ -39562,9 +39578,9 @@
         "fileId": "MB1_MB104",
         "file": "MB104.MES",
         "title": {
-          "en": "Island & Location Event 104 (MB104) — Holmes, Tia, Sennet",
-          "ja": "拠点・ダンジョン会話 104 (MB104) — ホームズ・ティーエ・セネト",
-          "vi": "Hội thoại Đảo & Địa điểm 104 (MB104) — HOLMES, TIA, SENETH"
+          "en": "Island & Location Event 104 (MB104) — Gerxel, Holmes, Tia",
+          "ja": "拠点・ダンジョン会話 104 (MB104) — ガーゼル・ホームズ・ティーエ",
+          "vi": "Hội thoại Đảo & Địa điểm 104 (MB104) — GARZEL, HOLMES, TIA"
         },
         "recordId": 2,
         "sceneIndex": 2,
@@ -39578,9 +39594,9 @@
         "fileId": "MB1_MB104",
         "file": "MB104.MES",
         "title": {
-          "en": "Island & Location Event 104 (MB104) — Holmes, Tia, Sennet",
-          "ja": "拠点・ダンジョン会話 104 (MB104) — ホームズ・ティーエ・セネト",
-          "vi": "Hội thoại Đảo & Địa điểm 104 (MB104) — HOLMES, TIA, SENETH"
+          "en": "Island & Location Event 104 (MB104) — Gerxel, Holmes, Tia",
+          "ja": "拠点・ダンジョン会話 104 (MB104) — ガーゼル・ホームズ・ティーエ",
+          "vi": "Hội thoại Đảo & Địa điểm 104 (MB104) — GARZEL, HOLMES, TIA"
         },
         "recordId": 5,
         "sceneIndex": 4,
@@ -44566,24 +44582,7 @@
         ]
       }
     ],
-    "dialogueRefs": [
-      {
-        "fileId": "MB1_MB126",
-        "file": "MB126.MES",
-        "title": {
-          "en": "Tower of Morse — Floor Cleared",
-          "ja": "モースの塔 — 階層制覇",
-          "vi": "Tháp Morse — Vượt tầng"
-        },
-        "recordId": 1,
-        "sceneIndex": 1,
-        "preview": {
-          "en": "Welcome to the Tower of Morse. I am Sage Morse's apprentice, Mimae. Unfortunately, the Sage is curre",
-          "ja": "私はこのモースの塔の巫女 ミーメと申します 老師様は異世界に旅立たれ しばらくお戻りになられません  あなたたちは悪い方ではないようですが 御用は何なのでしょうか？",
-          "vi": "Tôi là Mirme,vu nữ của tháp Morse. Ngài lão sư đã đi chu di sang thế giới khác,sẽ không về đây trong"
-        }
-      }
-    ],
+    "dialogueRefs": [],
     "growths": {
       "hp": 80,
       "str": 30,
@@ -54795,6 +54794,54 @@
         }
       },
       {
+        "fileId": "MB1_MB13",
+        "file": "MB13.MES",
+        "title": {
+          "en": "Story Event 13 (MB13) — Imperial Captain, Merchant Sailor, Sasha",
+          "ja": "ストーリー会話 13 (MB13) — 帝国軍隊長・船乗り・サーシャ",
+          "vi": "Hội thoại Cốt truyện 13 (MB13) — Đội trưởng Đế quốc, Thủy thủ thương thuyền, SASHA"
+        },
+        "recordId": 10,
+        "sceneIndex": 10,
+        "preview": {
+          "en": "Ooh, is that so? You got sharp eyes there. Here, take it with you!",
+          "ja": "おおっ、そうかい あんた、モノを見る目があるね ほら、もってきな",
+          "vi": "Chà,vậy à. Có con mắt biết nhìn ghê. Được,mang lại đây."
+        }
+      },
+      {
+        "fileId": "MB1_MB13",
+        "file": "MB13.MES",
+        "title": {
+          "en": "Story Event 13 (MB13) — Imperial Captain, Merchant Sailor, Sasha",
+          "ja": "ストーリー会話 13 (MB13) — 帝国軍隊長・船乗り・サーシャ",
+          "vi": "Hội thoại Cốt truyện 13 (MB13) — Đội trưởng Đế quốc, Thủy thủ thương thuyền, SASHA"
+        },
+        "recordId": 11,
+        "sceneIndex": 11,
+        "preview": {
+          "en": "What? No money? At least you got plenty o' bad luck.",
+          "ja": "なんだい 金がねえのか あんた、不運だねえ……",
+          "vi": "Sao,không có tiền hả? Đúng là đồ con rệp..."
+        }
+      },
+      {
+        "fileId": "MB1_MB13",
+        "file": "MB13.MES",
+        "title": {
+          "en": "Story Event 13 (MB13) — Imperial Captain, Merchant Sailor, Sasha",
+          "ja": "ストーリー会話 13 (MB13) — 帝国軍隊長・船乗り・サーシャ",
+          "vi": "Hội thoại Cốt truyện 13 (MB13) — Đội trưởng Đế quốc, Thủy thủ thương thuyền, SASHA"
+        },
+        "recordId": 65548,
+        "sceneIndex": 12,
+        "preview": {
+          "en": "I see. You'll regret it later...",
+          "ja": "そうかい 後で後悔してもしらねえぜ……",
+          "vi": "Vậy à... Sau này đừng có hối đó nghe chưa..."
+        }
+      },
+      {
         "fileId": "MB1_MB14",
         "file": "MB14.MES",
         "title": {
@@ -62006,6 +62053,134 @@
     ],
     "dialogueRefs": [
       {
+        "fileId": "MB1_MB57",
+        "file": "MB57.MES",
+        "title": {
+          "en": "Story Event 57 (MB57) — Katri, Carla, Resshea",
+          "ja": "ストーリー会話 57 (MB57) — カトリ・カルラ・レシエ",
+          "vi": "Hội thoại Cốt truyện 57 (MB57) — KATORI, Ca Lâu La, LESHE"
+        },
+        "recordId": 65545,
+        "sceneIndex": 9,
+        "preview": {
+          "en": "What sort of man would I be if I turned tail after coming so far? Tia and I both knew this gambit co",
+          "ja": "ふっ…… 俺も落ちぶれたものだ あんな小娘一人 どうにでもなれと思ったが 俺の心がいうことを聞かぬ  さあ、フフリード 俺の気が変わらぬうちにやってくれ",
+          "vi": "Quả thật ta là kẻ sa đọa... Ta đã nghĩ rằng con bé kia có ra sao thì cũng mặc kệ,nhưng lòng ta nó ch"
+        }
+      },
+      {
+        "fileId": "MB1_MB58",
+        "file": "MB58.MES",
+        "title": {
+          "en": "Story Event 58 (MB58) — Guenchaos, Tia, Richard",
+          "ja": "ストーリー会話 58 (MB58) — グエンカオス・ティーエ・リチャード",
+          "vi": "Hội thoại Cốt truyện 58 (MB58) — GUEN CHAOS, TIA, RICHARD"
+        },
+        "recordId": 1,
+        "sceneIndex": 1,
+        "preview": {
+          "en": "You'll never lay a finger on her, Guenchaos! Die!",
+          "ja": "そうはいかぬな この女は俺のものだ！",
+          "vi": "Đừng hòng! Nữ nhân này là của ta!"
+        }
+      },
+      {
+        "fileId": "MB1_MB58",
+        "file": "MB58.MES",
+        "title": {
+          "en": "Story Event 58 (MB58) — Guenchaos, Tia, Richard",
+          "ja": "ストーリー会話 58 (MB58) — グエンカオス・ティーエ・リチャード",
+          "vi": "Hội thoại Cốt truyện 58 (MB58) — GUEN CHAOS, TIA, RICHARD"
+        },
+        "recordId": 2,
+        "sceneIndex": 2,
+        "preview": {
+          "en": "Some knight I am, eh, Tia? I can't even protect you properly... But no matter what, I...  Damn it al",
+          "ja": "ふっ、ざまはない…… 惚れた女一人守れんとはな…… だが、これだけはなんとしても……  動け…… 動いてくれ…… 俺の身体よ……",
+          "vi": "Thật là thảm hại... Không thể bảo vệ nữ nhân mà ta say đắm...Thảm hại quá... Nhưng bằng mọi giá ta p"
+        }
+      },
+      {
+        "fileId": "MB1_MB58",
+        "file": "MB58.MES",
+        "title": {
+          "en": "Story Event 58 (MB58) — Guenchaos, Tia, Richard",
+          "ja": "ストーリー会話 58 (MB58) — グエンカオス・ティーエ・リチャード",
+          "vi": "Hội thoại Cốt truyện 58 (MB58) — GUEN CHAOS, TIA, RICHARD"
+        },
+        "recordId": 65545,
+        "sceneIndex": 9,
+        "preview": {
+          "en": "Gaah...",
+          "ja": "ぐっ……",
+          "vi": "Hự..."
+        }
+      },
+      {
+        "fileId": "MB1_MB62",
+        "file": "MB62.MES",
+        "title": {
+          "en": "Story Event 62 (MB62) — Carla, Tia, Richard",
+          "ja": "ストーリー会話 62 (MB62) — カルラ・ティーエ・リチャード",
+          "vi": "Hội thoại Cốt truyện 62 (MB62) — Ca Lâu La, TIA, RICHARD"
+        },
+        "recordId": 1,
+        "sceneIndex": 1,
+        "preview": {
+          "en": "Tia... my love... Fight on... Fight... to the last breath...",
+          "ja": "ティーエ…… お前は…… 俺が惚れた女だ……  戦え…… 最後まで……",
+          "vi": "Tia... Nàng là...nữ nhân mà ta say đắm... Hãy chiến đấu... Chiến đấu đến cuối cùng..."
+        }
+      },
+      {
+        "fileId": "MB1_MB62",
+        "file": "MB62.MES",
+        "title": {
+          "en": "Story Event 62 (MB62) — Carla, Tia, Richard",
+          "ja": "ストーリー会話 62 (MB62) — カルラ・ティーエ・リチャード",
+          "vi": "Hội thoại Cốt truyện 62 (MB62) — Ca Lâu La, TIA, RICHARD"
+        },
+        "recordId": 4,
+        "sceneIndex": 4,
+        "preview": {
+          "en": "Grrraaah! I can't move... my body...! So that's how you... beat the other Sages... You tricky bastar",
+          "ja": "くっ…… 身体が動かぬ…… これが噂に聞く暗黒魔法 ザッハークか……",
+          "vi": "Khốn kiếp... Cơ thể ta không cử động... Đây là hắc ám ma pháp Zahhak sao......"
+        }
+      },
+      {
+        "fileId": "MB1_MB76",
+        "file": "MB76.MES",
+        "title": {
+          "en": "Story Event 76 (MB76) — Tia, Richard, Holmes",
+          "ja": "ストーリー会話 76 (MB76) — ティーエ・リチャード・ホームズ",
+          "vi": "Hội thoại Cốt truyện 76 (MB76) — TIA, RICHARD, HOLMES"
+        },
+        "recordId": 0,
+        "sceneIndex": 0,
+        "preview": {
+          "en": "If you say you love me, that'll be enough.",
+          "ja": "俺を好きだと言えば 許してやってもいいぞ",
+          "vi": "Hãy nói là yêu ta đi,rồi ta sẽ bỏ qua cho nàng."
+        }
+      },
+      {
+        "fileId": "MB1_MB76",
+        "file": "MB76.MES",
+        "title": {
+          "en": "Story Event 76 (MB76) — Tia, Richard, Holmes",
+          "ja": "ストーリー会話 76 (MB76) — ティーエ・リチャード・ホームズ",
+          "vi": "Hội thoại Cốt truyện 76 (MB76) — TIA, RICHARD, HOLMES"
+        },
+        "recordId": 2,
+        "sceneIndex": 2,
+        "preview": {
+          "en": "Indeed... Though even the Goddess couldn't bring back my pride... I should never have lost to a man ",
+          "ja": "女神に命を救われるとは ワールの獅子王子も落ちたものだな もっとも、俺が本気でやれば グエンなどに負けてはいないがな……",
+          "vi": "Được nữ thần cứu mạng,quả là đẹp mặt cho Sư tử Vương tử xứ Marl.Nhưng nếu như lúc đó ta mà làm thật "
+        }
+      },
+      {
         "fileId": "MB1_MB109",
         "file": "MB109.MES",
         "title": {
@@ -62115,118 +62290,6 @@
           "en": "Figures that it'd be a filthy pirate like you who's here to steal Leda's treasures. Were it up to me",
           "ja": "ふっ、それはこちらの言うセリフだ 貴様も盗賊に身を落としたか？ まあ、いい 助けてやるからありがたく思えよ",
           "vi": "Hừm,câu đó phải để ta nói mới đúng.Mà mi cũng đọa lạc thành ra phường trộm cướp rồi sao?  Mà thôi đư"
-        }
-      },
-      {
-        "fileId": "MB1_MB57",
-        "file": "MB57.MES",
-        "title": {
-          "en": "Story Event 57 (MB57) — Katri, Carla, Resshea",
-          "ja": "ストーリー会話 57 (MB57) — カトリ・カルラ・レシエ",
-          "vi": "Hội thoại Cốt truyện 57 (MB57) — KATORI, Ca Lâu La, LESHE"
-        },
-        "recordId": 65545,
-        "sceneIndex": 9,
-        "preview": {
-          "en": "What sort of man would I be if I turned tail after coming so far? Tia and I both knew this gambit co",
-          "ja": "ふっ…… 俺も落ちぶれたものだ あんな小娘一人 どうにでもなれと思ったが 俺の心がいうことを聞かぬ  さあ、フフリード 俺の気が変わらぬうちにやってくれ",
-          "vi": "Quả thật ta là kẻ sa đọa... Ta đã nghĩ rằng con bé kia có ra sao thì cũng mặc kệ,nhưng lòng ta nó ch"
-        }
-      },
-      {
-        "fileId": "MB1_MB58",
-        "file": "MB58.MES",
-        "title": {
-          "en": "Story Event 58 (MB58) — Guenchaos, Tia, Richard",
-          "ja": "ストーリー会話 58 (MB58) — グエンカオス・ティーエ・リチャード",
-          "vi": "Hội thoại Cốt truyện 58 (MB58) — GUEN CHAOS, TIA, RICHARD"
-        },
-        "recordId": 1,
-        "sceneIndex": 1,
-        "preview": {
-          "en": "You'll never lay a finger on her, Guenchaos! Die!",
-          "ja": "そうはいかぬな この女は俺のものだ！",
-          "vi": "Đừng hòng! Nữ nhân này là của ta!"
-        }
-      },
-      {
-        "fileId": "MB1_MB58",
-        "file": "MB58.MES",
-        "title": {
-          "en": "Story Event 58 (MB58) — Guenchaos, Tia, Richard",
-          "ja": "ストーリー会話 58 (MB58) — グエンカオス・ティーエ・リチャード",
-          "vi": "Hội thoại Cốt truyện 58 (MB58) — GUEN CHAOS, TIA, RICHARD"
-        },
-        "recordId": 2,
-        "sceneIndex": 2,
-        "preview": {
-          "en": "Some knight I am, eh, Tia? I can't even protect you properly... But no matter what, I...  Damn it al",
-          "ja": "ふっ、ざまはない…… 惚れた女一人守れんとはな…… だが、これだけはなんとしても……  動け…… 動いてくれ…… 俺の身体よ……",
-          "vi": "Thật là thảm hại... Không thể bảo vệ nữ nhân mà ta say đắm...Thảm hại quá... Nhưng bằng mọi giá ta p"
-        }
-      },
-      {
-        "fileId": "MB1_MB58",
-        "file": "MB58.MES",
-        "title": {
-          "en": "Story Event 58 (MB58) — Guenchaos, Tia, Richard",
-          "ja": "ストーリー会話 58 (MB58) — グエンカオス・ティーエ・リチャード",
-          "vi": "Hội thoại Cốt truyện 58 (MB58) — GUEN CHAOS, TIA, RICHARD"
-        },
-        "recordId": 65545,
-        "sceneIndex": 9,
-        "preview": {
-          "en": "Gaah...",
-          "ja": "ぐっ……",
-          "vi": "Hự..."
-        }
-      },
-      {
-        "fileId": "MB1_MB62",
-        "file": "MB62.MES",
-        "title": {
-          "en": "Story Event 62 (MB62) — Carla, Tia, Richard",
-          "ja": "ストーリー会話 62 (MB62) — カルラ・ティーエ・リチャード",
-          "vi": "Hội thoại Cốt truyện 62 (MB62) — Ca Lâu La, TIA, RICHARD"
-        },
-        "recordId": 1,
-        "sceneIndex": 1,
-        "preview": {
-          "en": "Tia... my love... Fight on... Fight... to the last breath...",
-          "ja": "ティーエ…… お前は…… 俺が惚れた女だ……  戦え…… 最後まで……",
-          "vi": "Tia... Nàng là...nữ nhân mà ta say đắm... Hãy chiến đấu... Chiến đấu đến cuối cùng..."
-        }
-      },
-      {
-        "fileId": "MB1_MB62",
-        "file": "MB62.MES",
-        "title": {
-          "en": "Story Event 62 (MB62) — Carla, Tia, Richard",
-          "ja": "ストーリー会話 62 (MB62) — カルラ・ティーエ・リチャード",
-          "vi": "Hội thoại Cốt truyện 62 (MB62) — Ca Lâu La, TIA, RICHARD"
-        },
-        "recordId": 4,
-        "sceneIndex": 4,
-        "preview": {
-          "en": "Grrraaah! I can't move... my body...! So that's how you... beat the other Sages... You tricky bastar",
-          "ja": "くっ…… 身体が動かぬ…… これが噂に聞く暗黒魔法 ザッハークか……",
-          "vi": "Khốn kiếp... Cơ thể ta không cử động... Đây là hắc ám ma pháp Zahhak sao......"
-        }
-      },
-      {
-        "fileId": "MB1_MB76",
-        "file": "MB76.MES",
-        "title": {
-          "en": "Story Event 76 (MB76) — Tia, Richard, Holmes",
-          "ja": "ストーリー会話 76 (MB76) — ティーエ・リチャード・ホームズ",
-          "vi": "Hội thoại Cốt truyện 76 (MB76) — TIA, RICHARD, HOLMES"
-        },
-        "recordId": 2,
-        "sceneIndex": 2,
-        "preview": {
-          "en": "Indeed... Though even the Goddess couldn't bring back my pride... I should never have lost to a man ",
-          "ja": "女神に命を救われるとは ワールの獅子王子も落ちたものだな もっとも、俺が本気でやれば グエンなどに負けてはいないがな……",
-          "vi": "Được nữ thần cứu mạng,quả là đẹp mặt cho Sư tử Vương tử xứ Marl.Nhưng nếu như lúc đó ta mà làm thật "
         }
       },
       {
@@ -62879,9 +62942,9 @@
         "fileId": "MB1_MB59",
         "file": "MB59.MES",
         "title": {
-          "en": "Story Event 59 (MB59) — Guenchaos, Eugen, Runan",
-          "ja": "ストーリー会話 59 (MB59) — グエンカオス・オイゲン・リュナン",
-          "vi": "Hội thoại Cốt truyện 59 (MB59) — GUEN CHAOS, Oigen, RUNAN"
+          "en": "Story Event 59 (MB59) — Gerxel, Guenchaos, Runan",
+          "ja": "ストーリー会話 59 (MB59) — ガーゼル・グエンカオス・リュナン",
+          "vi": "Hội thoại Cốt truyện 59 (MB59) — GARZEL, GUEN CHAOS, RUNAN"
         },
         "recordId": 4,
         "sceneIndex": 4,
@@ -62895,9 +62958,9 @@
         "fileId": "MB1_MB59",
         "file": "MB59.MES",
         "title": {
-          "en": "Story Event 59 (MB59) — Guenchaos, Eugen, Runan",
-          "ja": "ストーリー会話 59 (MB59) — グエンカオス・オイゲン・リュナン",
-          "vi": "Hội thoại Cốt truyện 59 (MB59) — GUEN CHAOS, Oigen, RUNAN"
+          "en": "Story Event 59 (MB59) — Gerxel, Guenchaos, Runan",
+          "ja": "ストーリー会話 59 (MB59) — ガーゼル・グエンカオス・リュナン",
+          "vi": "Hội thoại Cốt truyện 59 (MB59) — GARZEL, GUEN CHAOS, RUNAN"
         },
         "recordId": 7,
         "sceneIndex": 6,
@@ -62911,9 +62974,9 @@
         "fileId": "MB1_MB59",
         "file": "MB59.MES",
         "title": {
-          "en": "Story Event 59 (MB59) — Guenchaos, Eugen, Runan",
-          "ja": "ストーリー会話 59 (MB59) — グエンカオス・オイゲン・リュナン",
-          "vi": "Hội thoại Cốt truyện 59 (MB59) — GUEN CHAOS, Oigen, RUNAN"
+          "en": "Story Event 59 (MB59) — Gerxel, Guenchaos, Runan",
+          "ja": "ストーリー会話 59 (MB59) — ガーゼル・グエンカオス・リュナン",
+          "vi": "Hội thoại Cốt truyện 59 (MB59) — GARZEL, GUEN CHAOS, RUNAN"
         },
         "recordId": 65544,
         "sceneIndex": 7,
@@ -65921,83 +65984,35 @@
     ],
     "dialogueRefs": [
       {
-        "fileId": "MB1_MB110",
-        "file": "MB110.MES",
+        "fileId": "MB1_MB4",
+        "file": "MB4.MES",
         "title": {
-          "en": "Island & Location Event 110 (MB110) — Katri, Queen of Salia, Guenchaos",
-          "ja": "拠点・ダンジョン会話 110 (MB110) — カトリ・サリア王妃・グエンカオス",
-          "vi": "Hội thoại Đảo & Địa điểm 110 (MB110) — KATORI, Vương phi Saria, GUEN CHAOS"
+          "en": "Story Event 4 (MB4) — Eugen, Runan, Marlon",
+          "ja": "ストーリー会話 4 (MB4) — オイゲン・リュナン・マーロン",
+          "vi": "Hội thoại Cốt truyện 4 (MB4) — Oigen, RUNAN, MARLON"
         },
-        "recordId": 2,
-        "sceneIndex": 2,
+        "recordId": 4,
+        "sceneIndex": 4,
         "preview": {
-          "en": "Come quietly, Fire Shaman, or your mother will die.",
-          "ja": "くっくっく…… 火の巫女アトリよ 大人しくこちらへ来い さもなくばお前の母親が 死ぬことになるぞ",
-          "vi": "Khà khà...Hỡi Hỏa vu nữ Katori,hãy ngoan ngoãn lại đây.Không thì mẹ ngươi chẳng toàn mạng đâu."
+          "en": "Hahaha... Don't make threats you can't keep, Sage of Wind. Let us put an end to this little game. Di",
+          "ja": "クックック…… 大言を吐いておいてその様か…… まあ、よい おぬしの顔も見飽きたわ 遊びは終わりじや 死ね！ エーゼン！",
+          "vi": "Khà khà...Cứ ăn nói đao to búa lớn mà bộ dạng thảm hại vậy sao...  Mà ta đã chán cái mặt ngươi rồi, "
         }
       },
       {
-        "fileId": "MB1_MB110",
-        "file": "MB110.MES",
+        "fileId": "MB1_MB4",
+        "file": "MB4.MES",
         "title": {
-          "en": "Island & Location Event 110 (MB110) — Katri, Queen of Salia, Guenchaos",
-          "ja": "拠点・ダンジョン会話 110 (MB110) — カトリ・サリア王妃・グエンカオス",
-          "vi": "Hội thoại Đảo & Địa điểm 110 (MB110) — KATORI, Vương phi Saria, GUEN CHAOS"
+          "en": "Story Event 4 (MB4) — Eugen, Runan, Marlon",
+          "ja": "ストーリー会話 4 (MB4) — オイゲン・リュナン・マーロン",
+          "vi": "Hội thoại Cốt truyện 4 (MB4) — Oigen, RUNAN, MARLON"
         },
-        "recordId": 5,
-        "sceneIndex": 5,
+        "recordId": 8,
+        "sceneIndex": 8,
         "preview": {
-          "en": "You have chosen wisely. Sleep now, child. There is much work to be done.",
-          "ja": "くっくっく…… なかなか 聞き分けのよい子じやの  さあ、我と共に来い 我が暗黒の神殿に 招待してやろう",
-          "vi": "Khà khà...Quả là đứa con biết nghe lời.Nào,hãy theo ta.Ta sẽ chiêu đãi ngươi ở thần điện hắc ám."
-        }
-      },
-      {
-        "fileId": "MB1_MB113",
-        "file": "MB113.MES",
-        "title": {
-          "en": "Island & Location Event 113 (MB113) — Holmes, Katri, Guenchaos",
-          "ja": "拠点・ダンジョン会話 113 (MB113) — ホームズ・カトリ・グエンカオス",
-          "vi": "Hội thoại Đảo & Địa điểm 113 (MB113) — HOLMES, KATORI, GUEN CHAOS"
-        },
-        "recordId": 1,
-        "sceneIndex": 1,
-        "preview": {
-          "en": "Tita... Shh... Be at ease, Tita.  Come to me, my love. There's no need to be afraid anymore.",
-          "ja": "ティータ…… もうよい もうよいのじや……  さあ、わしの元に来い もう怯えずともよいのじや……",
-          "vi": "Tita... Thôi đủ rồi,đã ổn rồi... Tất cả đã ổn rồi...  Nào,em hãy về bên ta. Không có gì phải sợ..."
-        }
-      },
-      {
-        "fileId": "MB1_MB133",
-        "file": "MB133.MES",
-        "title": {
-          "en": "Island & Location Event 133 (MB133) — Holmes, Shigen, Ezrael",
-          "ja": "拠点・ダンジョン会話 133 (MB133) — ホームズ・シゲン・エズレル",
-          "vi": "Hội thoại Đảo & Địa điểm 133 (MB133) — HOLMES, SHIGEN, ESREL"
-        },
-        "recordId": 5,
-        "sceneIndex": 5,
-        "preview": {
-          "en": "Princess Tia, and Prince Richard... Your little Alliance has been a thorn in my side for far too lon",
-          "ja": "クックック…… レダ同盟のティーエとリチャードか 罠にハワリおったな 兵士どもはみな逃亡したぞ まだわしに歯向かうつもりか",
-          "vi": "Khửa khửa khừa khựa... Ra là Tia và Richard quân đồng minh à.Các ngươi mắc bẫy rồi.Đám lính đã bỏ ch"
-        }
-      },
-      {
-        "fileId": "MB1_MB133",
-        "file": "MB133.MES",
-        "title": {
-          "en": "Island & Location Event 133 (MB133) — Holmes, Shigen, Ezrael",
-          "ja": "拠点・ダンジョン会話 133 (MB133) — ホームズ・シゲン・エズレル",
-          "vi": "Hội thoại Đảo & Địa điểm 133 (MB133) — HOLMES, SHIGEN, ESREL"
-        },
-        "recordId": 6,
-        "sceneIndex": 6,
-        "preview": {
-          "en": "Your darling Richard was nothing but a greedy, manipulative swine, no different than the rest of his",
-          "ja": "クックック…… お前の気高さが裏目に出たというわけか あやつも愚か者じやが お前も不器用なことよの  さあ、わしとともに来い 聖剣を持たぬお前は ただのか弱き女にすぎぬ  土の巫女の衣装をまとい 邪神",
-          "vi": "Khừa khừa khựa khửa... Sự kiêu kỳ của ngươi đã phản tác dụng rồi.Hắn là kẻ ngu xuẩn,nhưng ngươi cũng"
+          "en": "You never fail to amuse, Eisenbach.  Look what has become of the Four Sages! Maios and Octavus have ",
+          "ja": "クックック……ほざきおるわ  白の導師モースの高弟にして リーベリフの4賢者と呼ばれし 我らがうち、光の魔道士ワイオスと 炎の魔道士オクトバスは 我が闇の呪文によってすでに果てた  残るは風の魔道士エ",
+          "vi": "Đều là cao đồ của Bạch đạo sư Morse,  được xưng là 4 hiền giả của Reeveria nhưng trong số đó thì Qua"
         }
       },
       {
@@ -66094,38 +66109,6 @@
           "en": "Prepare to experience the despair of Zahhak, the long-forgotten spell of darkness!",
           "ja": "ほっほっほ…… 封印されし闇の魔法 ザッハークの恐ろしさを味わうがよい",
           "vi": "Khừa khừa khựa khựa... Hãy nếm thử sự lợi hại của hắc ám ma pháp Zahhak đi!"
-        }
-      },
-      {
-        "fileId": "MB1_MB4",
-        "file": "MB4.MES",
-        "title": {
-          "en": "Story Event 4 (MB4) — Eugen, Runan, Marlon",
-          "ja": "ストーリー会話 4 (MB4) — オイゲン・リュナン・マーロン",
-          "vi": "Hội thoại Cốt truyện 4 (MB4) — Oigen, RUNAN, MARLON"
-        },
-        "recordId": 4,
-        "sceneIndex": 4,
-        "preview": {
-          "en": "Hahaha... Don't make threats you can't keep, Sage of Wind. Let us put an end to this little game. Di",
-          "ja": "クックック…… 大言を吐いておいてその様か…… まあ、よい おぬしの顔も見飽きたわ 遊びは終わりじや 死ね！ エーゼン！",
-          "vi": "Khà khà...Cứ ăn nói đao to búa lớn mà bộ dạng thảm hại vậy sao...  Mà ta đã chán cái mặt ngươi rồi, "
-        }
-      },
-      {
-        "fileId": "MB1_MB4",
-        "file": "MB4.MES",
-        "title": {
-          "en": "Story Event 4 (MB4) — Eugen, Runan, Marlon",
-          "ja": "ストーリー会話 4 (MB4) — オイゲン・リュナン・マーロン",
-          "vi": "Hội thoại Cốt truyện 4 (MB4) — Oigen, RUNAN, MARLON"
-        },
-        "recordId": 8,
-        "sceneIndex": 8,
-        "preview": {
-          "en": "You never fail to amuse, Eisenbach.  Look what has become of the Four Sages! Maios and Octavus have ",
-          "ja": "クックック……ほざきおるわ  白の導師モースの高弟にして リーベリフの4賢者と呼ばれし 我らがうち、光の魔道士ワイオスと 炎の魔道士オクトバスは 我が闇の呪文によってすでに果てた  残るは風の魔道士エ",
-          "vi": "Đều là cao đồ của Bạch đạo sư Morse,  được xưng là 4 hiền giả của Reeveria nhưng trong số đó thì Qua"
         }
       },
       {
@@ -66404,9 +66387,9 @@
         "fileId": "MB1_MB59",
         "file": "MB59.MES",
         "title": {
-          "en": "Story Event 59 (MB59) — Guenchaos, Eugen, Runan",
-          "ja": "ストーリー会話 59 (MB59) — グエンカオス・オイゲン・リュナン",
-          "vi": "Hội thoại Cốt truyện 59 (MB59) — GUEN CHAOS, Oigen, RUNAN"
+          "en": "Story Event 59 (MB59) — Gerxel, Guenchaos, Runan",
+          "ja": "ストーリー会話 59 (MB59) — ガーゼル・グエンカオス・リュナン",
+          "vi": "Hội thoại Cốt truyện 59 (MB59) — GARZEL, GUEN CHAOS, RUNAN"
         },
         "recordId": 0,
         "sceneIndex": 0,
@@ -66414,6 +66397,22 @@
           "en": "Such... power... But how...?  Pfah... It matters not. The scratches you've received will suffice. Th",
           "ja": "クッ……わしを傷つけるとは…… これも聖剣の力なのか……  まあよい…… すでに準備は整った 我は邪神とともにあり この世を 煉獄の炎で焼き尽くすであろう  覚えておれ、人間どもよ 我が積年の恨み 今",
           "vi": "Khặc...Gây thương tích cho ta thế này...Đây là sức mạnh của Thánh kiếm sao...  Mà thôi được... Mọi v"
+        }
+      },
+      {
+        "fileId": "MB1_MB59",
+        "file": "MB59.MES",
+        "title": {
+          "en": "Story Event 59 (MB59) — Gerxel, Guenchaos, Runan",
+          "ja": "ストーリー会話 59 (MB59) — ガーゼル・グエンカオス・リュナン",
+          "vi": "Hội thoại Cốt truyện 59 (MB59) — GARZEL, GUEN CHAOS, RUNAN"
+        },
+        "recordId": 5,
+        "sceneIndex": 5,
+        "preview": {
+          "en": "HOW CAN THIS BE...? WHY HAVE YOU FORSAKEN ME... GERXEL...? I AM YOUR... LOYAL SERVANT...",
+          "ja": "グググ……ナゼダ……ナゼ……",
+          "vi": "GrGrGrGr... TạI sAO...tại sAO ..."
         }
       },
       {
@@ -66446,6 +66445,86 @@
           "en": "Gah...! How could you even touch me... without the holy sword...? No matter... I will end this here.",
           "ja": "ほほう、なかなかやるではないか ワールの獅子王子の二つ名は だてではないと言うことだな では、これでどうじやな",
           "vi": "Hà hà,ngươi cũng khá quá. Quả đúng Sư tử Vương tử Marl chẳng phải là hư danh. Vậy thì tiếp theo sẽ t"
+        }
+      },
+      {
+        "fileId": "MB1_MB110",
+        "file": "MB110.MES",
+        "title": {
+          "en": "Island & Location Event 110 (MB110) — Katri, Queen of Salia, Guenchaos",
+          "ja": "拠点・ダンジョン会話 110 (MB110) — カトリ・サリア王妃・グエンカオス",
+          "vi": "Hội thoại Đảo & Địa điểm 110 (MB110) — KATORI, Vương phi Saria, GUEN CHAOS"
+        },
+        "recordId": 2,
+        "sceneIndex": 2,
+        "preview": {
+          "en": "Come quietly, Fire Shaman, or your mother will die.",
+          "ja": "くっくっく…… 火の巫女アトリよ 大人しくこちらへ来い さもなくばお前の母親が 死ぬことになるぞ",
+          "vi": "Khà khà...Hỡi Hỏa vu nữ Katori,hãy ngoan ngoãn lại đây.Không thì mẹ ngươi chẳng toàn mạng đâu."
+        }
+      },
+      {
+        "fileId": "MB1_MB110",
+        "file": "MB110.MES",
+        "title": {
+          "en": "Island & Location Event 110 (MB110) — Katri, Queen of Salia, Guenchaos",
+          "ja": "拠点・ダンジョン会話 110 (MB110) — カトリ・サリア王妃・グエンカオス",
+          "vi": "Hội thoại Đảo & Địa điểm 110 (MB110) — KATORI, Vương phi Saria, GUEN CHAOS"
+        },
+        "recordId": 5,
+        "sceneIndex": 5,
+        "preview": {
+          "en": "You have chosen wisely. Sleep now, child. There is much work to be done.",
+          "ja": "くっくっく…… なかなか 聞き分けのよい子じやの  さあ、我と共に来い 我が暗黒の神殿に 招待してやろう",
+          "vi": "Khà khà...Quả là đứa con biết nghe lời.Nào,hãy theo ta.Ta sẽ chiêu đãi ngươi ở thần điện hắc ám."
+        }
+      },
+      {
+        "fileId": "MB1_MB113",
+        "file": "MB113.MES",
+        "title": {
+          "en": "Island & Location Event 113 (MB113) — Holmes, Katri, Guenchaos",
+          "ja": "拠点・ダンジョン会話 113 (MB113) — ホームズ・カトリ・グエンカオス",
+          "vi": "Hội thoại Đảo & Địa điểm 113 (MB113) — HOLMES, KATORI, GUEN CHAOS"
+        },
+        "recordId": 1,
+        "sceneIndex": 1,
+        "preview": {
+          "en": "Tita... Shh... Be at ease, Tita.  Come to me, my love. There's no need to be afraid anymore.",
+          "ja": "ティータ…… もうよい もうよいのじや……  さあ、わしの元に来い もう怯えずともよいのじや……",
+          "vi": "Tita... Thôi đủ rồi,đã ổn rồi... Tất cả đã ổn rồi...  Nào,em hãy về bên ta. Không có gì phải sợ..."
+        }
+      },
+      {
+        "fileId": "MB1_MB133",
+        "file": "MB133.MES",
+        "title": {
+          "en": "Island & Location Event 133 (MB133) — Holmes, Shigen, Ezrael",
+          "ja": "拠点・ダンジョン会話 133 (MB133) — ホームズ・シゲン・エズレル",
+          "vi": "Hội thoại Đảo & Địa điểm 133 (MB133) — HOLMES, SHIGEN, ESREL"
+        },
+        "recordId": 5,
+        "sceneIndex": 5,
+        "preview": {
+          "en": "Princess Tia, and Prince Richard... Your little Alliance has been a thorn in my side for far too lon",
+          "ja": "クックック…… レダ同盟のティーエとリチャードか 罠にハワリおったな 兵士どもはみな逃亡したぞ まだわしに歯向かうつもりか",
+          "vi": "Khửa khửa khừa khựa... Ra là Tia và Richard quân đồng minh à.Các ngươi mắc bẫy rồi.Đám lính đã bỏ ch"
+        }
+      },
+      {
+        "fileId": "MB1_MB133",
+        "file": "MB133.MES",
+        "title": {
+          "en": "Island & Location Event 133 (MB133) — Holmes, Shigen, Ezrael",
+          "ja": "拠点・ダンジョン会話 133 (MB133) — ホームズ・シゲン・エズレル",
+          "vi": "Hội thoại Đảo & Địa điểm 133 (MB133) — HOLMES, SHIGEN, ESREL"
+        },
+        "recordId": 6,
+        "sceneIndex": 6,
+        "preview": {
+          "en": "Your darling Richard was nothing but a greedy, manipulative swine, no different than the rest of his",
+          "ja": "クックック…… お前の気高さが裏目に出たというわけか あやつも愚か者じやが お前も不器用なことよの  さあ、わしとともに来い 聖剣を持たぬお前は ただのか弱き女にすぎぬ  土の巫女の衣装をまとい 邪神",
+          "vi": "Khừa khừa khựa khửa... Sự kiêu kỳ của ngươi đã phản tác dụng rồi.Hắn là kẻ ngu xuẩn,nhưng ngươi cũng"
         }
       },
       {
@@ -116199,7 +116278,168 @@
         ]
       }
     ],
-    "dialogueRefs": [],
+    "dialogueRefs": [
+      {
+        "fileId": "MB1_MB59",
+        "file": "MB59.MES",
+        "title": {
+          "en": "Story Event 59 (MB59) — Gerxel, Guenchaos, Runan",
+          "ja": "ストーリー会話 59 (MB59) — ガーゼル・グエンカオス・リュナン",
+          "vi": "Hội thoại Cốt truyện 59 (MB59) — GARZEL, GUEN CHAOS, RUNAN"
+        },
+        "recordId": 1,
+        "sceneIndex": 1,
+        "preview": {
+          "en": "WHO DISTURBS... MY SLUMBER...? YOU CANNOT HIDE FROM ME...  WHAT IS THIS... WHY CAN'T I... MOVE...?  ",
+          "ja": "我ガ……眠リヲ妨ゲル者ヨ…… 行ッテハナラ又……  クッ……ナゼダ…… ナゼワシノ邪魔ヲスル  トドワレ……ココニ止ワルノダ……  チアラガ……チアラガタリ又ノア…… ヤハリ4ニン…… 殺スベキダッタ",
+          "vi": "hỡI cẻ Đã đáNH tHứK GIấcH Ngủ KủA tA...Chớ kó bỏ cHạY... TạI sAO...TạI SaO lại qUấY Rầy Ta...DừNG lạ"
+        }
+      },
+      {
+        "fileId": "MB1_MB59",
+        "file": "MB59.MES",
+        "title": {
+          "en": "Story Event 59 (MB59) — Gerxel, Guenchaos, Runan",
+          "ja": "ストーリー会話 59 (MB59) — ガーゼル・グエンカオス・リュナン",
+          "vi": "Hội thoại Cốt truyện 59 (MB59) — GARZEL, GUEN CHAOS, RUNAN"
+        },
+        "recordId": 2,
+        "sceneIndex": 2,
+        "preview": {
+          "en": "FOOLISH MORTALS... YOU STAND BEFORE A GOD! BURN IN THE FLAMES OF MY WRATH!",
+          "ja": "グググ…… 神ニ歯向アウ愚ア者ドモヨ 我ガ怒リノ炎ニ焼アレルガヨイワ",
+          "vi": "Khặc khục khậc khục... Hỡi lũ con người ngu xuẩn dám chống lại thần linh,hãy chết cháy trong ngọn lử"
+        }
+      },
+      {
+        "fileId": "MB1_MB59",
+        "file": "MB59.MES",
+        "title": {
+          "en": "Story Event 59 (MB59) — Gerxel, Guenchaos, Runan",
+          "ja": "ストーリー会話 59 (MB59) — ガーゼル・グエンカオス・リュナン",
+          "vi": "Hội thoại Cốt truyện 59 (MB59) — GARZEL, GUEN CHAOS, RUNAN"
+        },
+        "recordId": 3,
+        "sceneIndex": 3,
+        "preview": {
+          "en": "I WILL NOT... GO QUIETLY... WITH MY DEATH... COMES SUFFERING... AND ENDLESS PAIN... YOU SHALL BE THE",
+          "ja": "クックック……我ハ滅ビ又…… コノ世ニ残サレシモノハ 嘆キト苦シミ…… ワズハオ前アラダ…… 小僧……死又ガヨイ……",
+          "vi": "kHụK Khặc kHụK kHặK... tA kHôNG cHếK ĐâU...  Thứ kòN Lại trêN kõI ĐờI nàY cHỉ là kHổ đAU và tIếNG KH"
+        }
+      },
+      {
+        "fileId": "MB1_MB60",
+        "file": "MB60.MES",
+        "title": {
+          "en": "Story Event 60 (MB60) — Dojo Fighter, Village Mother, Nolzeria Soldier",
+          "ja": "ストーリー会話 60 (MB60) — 道場の戦士・村の母親・ノルゼリア兵",
+          "vi": "Hội thoại Cốt truyện 60 (MB60) — Võ sĩ, Người mẹ, Binh sĩ Nolzeria"
+        },
+        "recordId": 7,
+        "sceneIndex": 7,
+        "preview": {
+          "en": "GWAHAHAHAHA... WITH YOUR MEAGER POWER... YOU FACE A GOD!  PATHETIC INSECTS... BEAR WITNESS TO TRUE P",
+          "ja": "クックック…… ソノ程度ノチアラデ…… 神ニハムアウトハ…… 小ザアシイヤツラヨ……  偉大ナル暗黒神ノ、ホントウノチアラヲ ミセテヤロウ……  甦レ……暗黒ノ雨ヨ…… イキトシ、イケルモノヲ スベテ",
+          "vi": "Khặc khục khậc khịc... Sức mạnh của các ngươi chỉ có như vậy thôi sao...  Dám chống lại cả thần linh"
+        }
+      },
+      {
+        "fileId": "MB1_MB60",
+        "file": "MB60.MES",
+        "title": {
+          "en": "Story Event 60 (MB60) — Dojo Fighter, Village Mother, Nolzeria Soldier",
+          "ja": "ストーリー会話 60 (MB60) — 道場の戦士・村の母親・ノルゼリア兵",
+          "vi": "Hội thoại Cốt truyện 60 (MB60) — Võ sĩ, Người mẹ, Binh sĩ Nolzeria"
+        },
+        "recordId": 8,
+        "sceneIndex": 8,
+        "preview": {
+          "en": "GWAHAHAHAHA... YOU SHALL BE THE LAST, TIA... NOW THEN, HOW SHALL I KILL YOU?",
+          "ja": "クックック……ティーエヨ…… 生キ残ッタノハ、オワエヒトリ サテ、ドウスルノジャ……",
+          "vi": "KHụK khặK kHựP kHặc... hỡi tIA...cHỉ KòN dUy NhứT Một mìNH NàNG sốnG sóT mà thôI... thế NàO,nàNG ĐịN"
+        }
+      },
+      {
+        "fileId": "MB1_MB62",
+        "file": "MB62.MES",
+        "title": {
+          "en": "Story Event 62 (MB62) — Carla, Tia, Richard",
+          "ja": "ストーリー会話 62 (MB62) — カルラ・ティーエ・リチャード",
+          "vi": "Hội thoại Cốt truyện 62 (MB62) — Ca Lâu La, TIA, RICHARD"
+        },
+        "recordId": 6,
+        "sceneIndex": 6,
+        "preview": {
+          "en": "THE DISGUSTING ERA OF MANKIND... SHALL COME TO AN END! NONE SHALL STAND IN MY WAY!",
+          "ja": "イワワシキ、人間ドモノ歴史ハ コレデオワリジャ…… ティーエヨ……ネムルガイイ…… モハヤ、ワレハトメラレ又……",
+          "vi": "lịK Xử kủA LoàI nGười ĐáNG ghéK sẽ ChấM DứK TạI đâY... HỡI tIA hãY Ngủ ĐI... tA kHônG dừNg ĐượK nữa."
+        }
+      },
+      {
+        "fileId": "MB1_MB104",
+        "file": "MB104.MES",
+        "title": {
+          "en": "Island & Location Event 104 (MB104) — Gerxel, Holmes, Tia",
+          "ja": "拠点・ダンジョン会話 104 (MB104) — ガーゼル・ホームズ・ティーエ",
+          "vi": "Hội thoại Đảo & Địa điểm 104 (MB104) — GARZEL, HOLMES, TIA"
+        },
+        "recordId": 0,
+        "sceneIndex": 0,
+        "preview": {
+          "en": "GRRAAAHHHH... I KNOW THIS POWER... CARLUON...! EVEN IN DEATH, YOU RESIST ME?!  NO... THIS TIME, IT'S",
+          "ja": "グ……ググググ…… 聖剣ノチアラトハ コレホドノモノダッタア ………………………………  クックック……  ダガ、タリ又！ タリ又ゾ！！ ワレヲホロボスニハ！！",
+          "vi": "Grừ grừ grừ grừ grừ... Sức MạnH Kủa tHáNH KIếM cHỉ nHư Thế NàY thôI sAo .....................  Khà K"
+        }
+      },
+      {
+        "fileId": "MB1_MB104",
+        "file": "MB104.MES",
+        "title": {
+          "en": "Island & Location Event 104 (MB104) — Gerxel, Holmes, Tia",
+          "ja": "拠点・ダンジョン会話 104 (MB104) — ガーゼル・ホームズ・ティーエ",
+          "vi": "Hội thoại Đảo & Địa điểm 104 (MB104) — GARZEL, HOLMES, TIA"
+        },
+        "recordId": 1,
+        "sceneIndex": 1,
+        "preview": {
+          "en": "GOD HAS BLESSED MY VERY BEING! YOU CANNOT KILL ME!  DIE, FOOLISH HUMANS...!",
+          "ja": "コノテイドノチアラデ ワレヲ、ホロボスコトガデキルナド ホントウニ、オモッテイルノア？  コノ！ オロアモノドモメ！！！",
+          "vi": "cák nGươI NgHĩ Kó tHể Hại ĐượK tA CHỉ bằNg sứK mạNH nHư THế NàY SaO!?  HỡI Lũ ngU XUẩN ĐầN độN!!"
+        }
+      },
+      {
+        "fileId": "MB1_MB104",
+        "file": "MB104.MES",
+        "title": {
+          "en": "Island & Location Event 104 (MB104) — Gerxel, Holmes, Tia",
+          "ja": "拠点・ダンジョン会話 104 (MB104) — ガーゼル・ホームズ・ティーエ",
+          "vi": "Hội thoại Đảo & Địa điểm 104 (MB104) — GARZEL, HOLMES, TIA"
+        },
+        "recordId": 3,
+        "sceneIndex": 3,
+        "preview": {
+          "en": "DO YOU FINALLY UNDERSTAND? IT IS POINTLESS TO RESIST A GOD! YOUR REBELLION IS AT AN END.  BURN, HERE",
+          "ja": "ククククク…… 神ニ逆ラウオロアサヲ、サトリオッタア ツイニフキラメタトミエル  ヨアロウ…… セメテ苦シワセズニ殺シテヤロウ！！！",
+          "vi": "...Khục khục khục...... Đã HiểU rA Sự nGU NgốK kHi CHốNg LạI Thần LInH ChưA Hả lũ nGườI TrầN Thế ĐOả"
+        }
+      },
+      {
+        "fileId": "MB1_MB104",
+        "file": "MB104.MES",
+        "title": {
+          "en": "Island & Location Event 104 (MB104) — Gerxel, Holmes, Tia",
+          "ja": "拠点・ダンジョン会話 104 (MB104) — ガーゼル・ホームズ・ティーエ",
+          "vi": "Hội thoại Đảo & Địa điểm 104 (MB104) — GARZEL, HOLMES, TIA"
+        },
+        "recordId": 65543,
+        "sceneIndex": 6,
+        "preview": {
+          "en": "KEHAHAHAHAHA! IF THAT IS ALL YOU CAN DO... YOU CANNOT HOPE TO DEFEAT ME!",
+          "ja": "クククク…… ヒトノミデ ワレヲタオスナド、アナワ又コト！！",
+          "vi": "Khục khặc khục khặc... lũ nGườI tRần thế đoảN MệNH tHì làM SaO Đủ SứK Để gIếK tA!!"
+        }
+      }
+    ],
     "growths": {
       "hp": 20,
       "str": 20,
@@ -117361,7 +117601,72 @@
         "items": []
       }
     ],
-    "dialogueRefs": [],
+    "dialogueRefs": [
+      {
+        "fileId": "MB1_MB126",
+        "file": "MB126.MES",
+        "title": {
+          "en": "Tower of Morse — Floor Cleared",
+          "ja": "モースの塔 — 階層制覇",
+          "vi": "Tháp Morse — Vượt tầng"
+        },
+        "recordId": 1,
+        "sceneIndex": 1,
+        "preview": {
+          "en": "Welcome to the Tower of Morse. I am Sage Morse's apprentice, Mimae. Unfortunately, the Sage is curre",
+          "ja": "私はこのモースの塔の巫女 ミーメと申します 老師様は異世界に旅立たれ しばらくお戻りになられません  あなたたちは悪い方ではないようですが 御用は何なのでしょうか？",
+          "vi": "Tôi là Mirme,vu nữ của tháp Morse. Ngài lão sư đã đi chu di sang thế giới khác,sẽ không về đây trong"
+        }
+      },
+      {
+        "fileId": "MB1_MB126",
+        "file": "MB126.MES",
+        "title": {
+          "en": "Tower of Morse — Floor Cleared",
+          "ja": "モースの塔 — 階層制覇",
+          "vi": "Tháp Morse — Vượt tầng"
+        },
+        "recordId": 2,
+        "sceneIndex": 2,
+        "preview": {
+          "en": "Oh, you have the crystal of resurrection? I will assist you with the ritual.  ...This crystal is dam",
+          "ja": "えっ？……復活のオーブ ダクリュオンをお持ちなのですか？ わかりました、お手伝いいたします  効果はあと回しかありませんので 誰を呼び戻したいのか よく考えてお決め下さい",
+          "vi": "Sao...Có mang viên ngọc hồi sinh Dagruon à?Tôi hiểu rồi,để giúp quý vị một tay vậy.  Hiệu quả còn lạ"
+        }
+      },
+      {
+        "fileId": "MB1_MB126",
+        "file": "MB126.MES",
+        "title": {
+          "en": "Tower of Morse — Floor Cleared",
+          "ja": "モースの塔 — 階層制覇",
+          "vi": "Tháp Morse — Vượt tầng"
+        },
+        "recordId": 3,
+        "sceneIndex": 3,
+        "preview": {
+          "en": "Are you sure you wish to leave?",
+          "ja": "本当に出られるのですね？",
+          "vi": "Quý vị thật sự muốn ra khỏi đây chứ?"
+        }
+      },
+      {
+        "fileId": "MB1_MB126",
+        "file": "MB126.MES",
+        "title": {
+          "en": "Tower of Morse — Floor Cleared",
+          "ja": "モースの塔 — 階層制覇",
+          "vi": "Tháp Morse — Vượt tầng"
+        },
+        "recordId": 5,
+        "sceneIndex": 5,
+        "preview": {
+          "en": "Take your time, then. If you have any requests of me, please let me know.",
+          "ja": "では、ごゆっくり…… わたくしにご用があれば いつでもお申し付けくださいませ",
+          "vi": "Vậy xin cứ thong thả... Khi cần việc gì xin cứ nói với tôi."
+        }
+      }
+    ],
     "growths": {
       "hp": 20,
       "str": 20,

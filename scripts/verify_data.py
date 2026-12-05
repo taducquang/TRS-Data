@@ -676,6 +676,10 @@ def main() -> int:
                 if has_t_en and any((t.get("text") or {}).get("ja", "").strip() and not (t.get("text") or {}).get("en", "").strip() for t in turns):
                     errors.append(f"dialogues: partial EN turns in {item['id']} record {ent.get('recordId')}")
             for tr in turns:
+                sn_t = tr.get("speakerName")
+                if not isinstance(sn_t, dict) or not str(sn_t.get("en") or "").strip() or not str(sn_t.get("ja") or "").strip() or not str(sn_t.get("vi") or "").strip():
+                    errors.append(f"dialogues: missing tri-lingual speakerName in {item['id']} record {ent.get('recordId')}")
+                    break
                 for l_chk in ("vi", "ja"):
                     t_val = (tr.get("text") or {}).get(l_chk) or ""
                     if len(re.findall(r"\b(?:the|and|with|that|have|for|not|this|are|but|his|her|you|they|from|she|will|would|could|should|sorry|forgive|please)\b", t_val, re.I)) >= 3:
@@ -714,6 +718,34 @@ def main() -> int:
     mb0_names = {(t.get("speakerPortraitId"), (t.get("speakerName") or {}).get("en")) for t in mb0_turns}
     if (498, "Runan") not in mb0_names or (132, "Eugen") not in mb0_names:
         errors.append(f"MB1_MB0.json: expected Runan(498) & Eugen(132) turns, got {sorted(x for x in mb0_names if x[0] in (498, 132))}")
+
+    # Verify contextual boss / NPC speaker attributions (Gerxel, Guenchaos, Mimae)
+    mb104_json = json.loads((data_dir / "dialogues/files/MB1_MB104.json").read_text("utf-8"))
+    for ei_g, rec_g in ((0, 0), (1, 1), (3, 3), (6, 65543)):
+        ent_g = mb104_json["entries"][ei_g]
+        t_g = ent_g["turns"][0]
+        if ent_g.get("recordId") != rec_g or t_g.get("speakerCharId") != 255 or t_g.get("speakerPortraitPath") != "assets/sprites/portraits_bf/BF633.webp":
+            errors.append(f"MB1_MB104.json e[{ei_g}] expected Gerxel (#255) + BF633.webp, got rec={ent_g.get('recordId')} cid={t_g.get('speakerCharId')} path={t_g.get('speakerPortraitPath')!r}")
+    mb59_json = json.loads((data_dir / "dialogues/files/MB1_MB59.json").read_text("utf-8"))
+    for ei_g in (1, 2, 3):
+        if mb59_json["entries"][ei_g]["turns"][0].get("speakerCharId") != 255:
+            errors.append(f"MB1_MB59.json e[{ei_g}] expected Gerxel (#255)")
+    if mb59_json["entries"][5]["turns"][0].get("speakerCharId") != 139:
+        errors.append("MB1_MB59.json e[5] expected Guenchaos (#139)")
+    mb60_json = json.loads((data_dir / "dialogues/files/MB1_MB60.json").read_text("utf-8"))
+    for ei_g in (7, 8):
+        if mb60_json["entries"][ei_g]["turns"][0].get("speakerCharId") != 255:
+            errors.append(f"MB1_MB60.json e[{ei_g}] expected Gerxel (#255)")
+    mb62_json = json.loads((data_dir / "dialogues/files/MB1_MB62.json").read_text("utf-8"))
+    if mb62_json["entries"][6]["turns"][0].get("speakerCharId") != 255:
+        errors.append("MB1_MB62.json e[6] expected Gerxel (#255)")
+    mb126_json = json.loads((data_dir / "dialogues/files/MB1_MB126.json").read_text("utf-8"))
+    if mb126_json["entries"][1]["turns"][0].get("speakerCharId") != 261:
+        errors.append(f"MB1_MB126.json e[1] expected Mimae (#261), got {mb126_json['entries'][1]['turns'][0].get('speakerCharId')}")
+    if len(char_by_id.get(255, {}).get("dialogueRefs") or []) < 10:
+        errors.append(f"characters.json: Gerxel (#255) expected >=10 dialogueRefs, got {len(char_by_id.get(255, {}).get('dialogueRefs') or [])}")
+    if len(char_by_id.get(261, {}).get("dialogueRefs") or []) < 4:
+        errors.append(f"characters.json: Mimae (#261) expected >=4 dialogueRefs, got {len(char_by_id.get(261, {}).get('dialogueRefs') or [])}")
 
     file_en_pct = (files_en * 100.0 / total_dlg_files) if total_dlg_files else 0.0
     file_vi_pct = (files_vi * 100.0 / total_dlg_files) if total_dlg_files else 0.0

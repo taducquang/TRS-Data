@@ -34,6 +34,7 @@ from PIL import Image
 
 from build_item_icons_sheet import build_items_sheet, resolve_item_icon_index
 from character_lore_data import attach_character_lore
+from fix_dialogue_speakers import TITLE_OVERRIDES, apply_contextual_speakers_to_file
 from mechanics_data import build_mechanics_data
 
 
@@ -708,6 +709,8 @@ STORY_PORTRAIT_SPEAKERS: dict[int, dict[str, Any]] = {
     529: {"charId": 37},   # Holmes (Green Tunic Variant)
     535: {"charId": 37},   # Holmes (Hero Armor Alt)
     559: {"charId": 146},  # Maerchen Full Portrait
+    990: {"charId": None, "name": {"en": "Shopkeeper Ally", "ja": "留守番の仲間", "vi": "Đồng đội trông tiệm"}},
+    999: {"charId": None, "name": {"en": "Partner (Debug)", "ja": "パートナー（デバッグ）", "vi": "Đồng hành (Debug)"}},
 }
 
 # Genuine unused/cut prototypes (NOT active NPCs — kept in unused.json, labeled honestly in portraitAnims)
@@ -820,7 +823,7 @@ ALT_CHARACTER_PORTRAITS: dict[int, list[tuple[str, int, dict[str, str]]]] = {
 }
 
 # Active non-unused /IE1/ & /EM1/ portrait IDs referenced by in-game NPCs or dialogues
-ACTIVE_NPC_PORTRAIT_IDS: set[int] = {58, 100, 6, 417} | set(STORY_PORTRAIT_SPEAKERS.keys())
+ACTIVE_NPC_PORTRAIT_IDS: set[int] = {58, 100, 6, 417} | {k for k in STORY_PORTRAIT_SPEAKERS if k < 900}
 
 
 def align_dialogue_turns(
@@ -3997,8 +4000,10 @@ def main():
                     }
                 )
 
-            dlg_title = build_dialogue_title(stem, merged_entries)
             file_id = f"{category}_{stem}"
+            file_payload: dict[str, Any] = {"entries": merged_entries}
+            apply_contextual_speakers_to_file(file_id, file_payload)
+            dlg_title = TITLE_OVERRIDES.get(file_id) or build_dialogue_title(stem, merged_entries)
             dlg_record_ids[file_id] = {int(me["recordId"]) for me in merged_entries if me.get("recordId") is not None}
             dlg_entries_by_fid[file_id] = merged_entries
             out_file = dlg_files_dir / f"{file_id}.json"

@@ -262,6 +262,11 @@
 				{#each renderedTurns as item (item.key)}
 					{@const isHighlight = highlightSet.has(item.recordId)}
 					{@const isRight = item.side === 'right'}
+					{@const modalPortraitPath = item.turn.speakerPortraitPath ?? item.turn.portraitPath ?? null}
+					{@const modalIsBf = Boolean(modalPortraitPath?.includes('portraits_bf'))}
+					{@const modalSpeakerLabel = item.turn.speakerName
+						? loc(item.turn.speakerName)
+						: loc({ en: 'Narrator', ja: 'ナレーション', vi: 'Dẫn chuyện' })}
 					<div
 						data-record-id={item.recordId}
 						class="trs-scroll-inset flex items-start gap-3 p-3 transition {isRight
@@ -274,14 +279,15 @@
 						<div class="flex w-20 shrink-0 flex-col items-center gap-1">
 							<PortraitBox
 								portraitId={item.turn.speakerPortraitId}
-								portraitPath={item.turn.speakerPortraitPath ?? item.turn.portraitPath ?? null}
-								alt={item.turn.speakerName ? loc(item.turn.speakerName) : 'Speaker'}
+								portraitPath={modalPortraitPath}
+								alt={modalSpeakerLabel}
 								size="md"
+								transparentBg={modalIsBf}
 								tone={isHighlight ? 'gold' : 'neutral'}
 							/>
 							{#if item.turn.speakerName}
 								<span class="w-full truncate text-center text-[11px] font-bold text-[#6e440c]">
-									{loc(item.turn.speakerName)}
+									{modalSpeakerLabel}
 								</span>
 							{/if}
 						</div>
