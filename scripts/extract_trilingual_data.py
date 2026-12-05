@@ -3056,7 +3056,7 @@ def main():
             role = "npc"
 
         # Accurate 6-way rosterGroup classification for Characters page tabs
-        STORY_NPC_IDS = {48, 50, 76, 78, 89, 130, 131, 132, 228, 261, 263, 264, 266}
+        STORY_NPC_IDS = {48, 50, 76, 78, 89, 130, 131, 132, 261, 263, 264, 266}
         NAMED_CLASS_CARD_BOSS_IDS = {105, 251, 252, 253, 254, 255}
         is_trial_only = bool(appearances) and all(
             str(a.get("file", "")).startswith(("UDATAT", "UDATAV")) for a in appearances

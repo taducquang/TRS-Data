@@ -330,6 +330,7 @@ STORY_NPCS: list[dict[str, Any]] = [
     {
         "id": 1012,
         "portraitNum": 546,
+        "dialoguePortraitOnly": True,
         "isFemale": True,
         "name": {"en": "Martha", "ja": "マルタ", "vi": "Martha"},
         "origin": {"en": "Border Village (Map 17)", "ja": "国境の村（第17章）", "vi": "Làng biên giới (Chương 17)"},
@@ -530,24 +531,26 @@ def build_npc_record(
     bf_path = f"assets/sprites/portraits_bf/{bf_id}.webp"
     ef_path = f"assets/sprites/portraits/{ef_id}/portrait.webp"
 
-    if not (STATIC_DIR / bf_path).exists():
+    dialogue_only = bool(spec.get("dialoguePortraitOnly"))
+    if not dialogue_only and not (STATIC_DIR / bf_path).exists():
         raise FileNotFoundError(f"Missing portrait: {bf_path}")
     if not (STATIC_DIR / ef_path).exists():
         raise FileNotFoundError(f"Missing talk portrait: {ef_path}")
 
-    return {
-        "id": spec["id"],
-        "name": spec["name"],
-        "role": "npc",
-        "rosterGroup": "npc",
-        "isPlayable": False,
-        "isPortraitOnlyNpc": True,
-        "isFemale": spec["isFemale"],
-        "rosterOrder": None,
-        "portraitId": bf_id,
-        "portraitPath": bf_path,
-        "talkPortraitPath": ef_path,
-        "portraits": [
+    ef_entry = {
+        "id": ef_id,
+        "path": ef_path,
+        "label": {
+            "en": "Dialogue Portrait",
+            "ja": "会話顔グラ",
+            "vi": "Chân dung hội thoại",
+        },
+        "source": "IE1",
+    }
+    portraits = (
+        [ef_entry]
+        if dialogue_only
+        else [
             {
                 "id": bf_id,
                 "path": bf_path,
@@ -558,17 +561,23 @@ def build_npc_record(
                 },
                 "source": "EM1",
             },
-            {
-                "id": ef_id,
-                "path": ef_path,
-                "label": {
-                    "en": "Dialogue Portrait",
-                    "ja": "会話顔グラ",
-                    "vi": "Chân dung hội thoại",
-                },
-                "source": "IE1",
-            },
-        ],
+            ef_entry,
+        ]
+    )
+
+    return {
+        "id": spec["id"],
+        "name": spec["name"],
+        "role": "npc",
+        "rosterGroup": "npc",
+        "isPlayable": False,
+        "isPortraitOnlyNpc": True,
+        "isFemale": spec["isFemale"],
+        "rosterOrder": None,
+        "portraitId": ef_id if dialogue_only else bf_id,
+        "portraitPath": ef_path if dialogue_only else bf_path,
+        "talkPortraitPath": ef_path,
+        "portraits": portraits,
         "mapSpriteId": None,
         "mapSpritePath": None,
         "mapSpriteMetaPath": None,
@@ -777,9 +786,12 @@ def main() -> None:
             json.dumps(anims, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
 
-    # 5. Update static/data/characters.json (strip existing >= 1001, then append 1001..1015)
+    # 5. Update static/data/characters.json (strip existing >= 1001, reclassify #228 Civilian, append 1001..1015)
     chars = json.loads(CHARS_PATH.read_text("utf-8"))
     base_chars = [c for c in chars if int(c["id"]) < 1001]
+    for bc in base_chars:
+        if bc["id"] == 228:
+            bc["rosterGroup"] = "common_enemy"
     new_npcs = [
         build_npc_record(spec, refs_by_npc[spec["id"]], quotes_by_npc.get(spec["id"], []))
         for spec in STORY_NPCS

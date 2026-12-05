@@ -111032,7 +111032,7 @@
       "vi": "Thị dân"
     },
     "role": "npc",
-    "rosterGroup": "npc",
+    "rosterGroup": "common_enemy",
     "isPlayable": false,
     "isFemale": true,
     "rosterOrder": null,
@@ -123362,20 +123362,10 @@
     "isPortraitOnlyNpc": true,
     "isFemale": true,
     "rosterOrder": null,
-    "portraitId": "BF546",
-    "portraitPath": "assets/sprites/portraits_bf/BF546.webp",
+    "portraitId": "EF546",
+    "portraitPath": "assets/sprites/portraits/EF546/portrait.webp",
     "talkPortraitPath": "assets/sprites/portraits/EF546/portrait.webp",
     "portraits": [
-      {
-        "id": "BF546",
-        "path": "assets/sprites/portraits_bf/BF546.webp",
-        "label": {
-          "en": "Status Portrait",
-          "ja": "ステータス顔",
-          "vi": "Chân dung trạng thái"
-        },
-        "source": "EM1"
-      },
       {
         "id": "EF546",
         "path": "assets/sprites/portraits/EF546/portrait.webp",

@@ -365,6 +365,15 @@ def main() -> int:
     carina_files = {d.get("fileId") for d in (char_by_id.get(1010, {}).get("dialogueRefs") or [])}
     if carina_files != {"MB1_MB69"}:
         errors.append(f"characters.json: Carina (#1010) expected dialogueRefs={{'MB1_MB69'}}, got {sorted(carina_files)}")
+    if char_by_id.get(228, {}).get("rosterGroup") != "common_enemy":
+        errors.append(f"characters.json: Civilian (#228) must be removed from npc tab (expected common_enemy), got {char_by_id.get(228, {}).get('rosterGroup')!r}")
+    for npc_chk in (c for c in chars if c.get("rosterGroup") == "npc"):
+        if not npc_chk.get("dialogueRefs"):
+            errors.append(f"characters.json: NPC #{npc_chk.get('id')} has no dialogueRefs")
+    martha = char_by_id.get(1012, {})
+    martha_pids = [p.get("id") for p in (martha.get("portraits") or [])]
+    if martha.get("portraitId") != "EF546" or martha.get("portraitPath") != "assets/sprites/portraits/EF546/portrait.webp" or martha_pids != ["EF546"]:
+        errors.append(f"characters.json: Martha (#1012) expected EF546 dialogue-only portrait, got pid={martha.get('portraitId')!r} path={martha.get('portraitPath')!r} variants={martha_pids}")
     for fid_chk, bad_lbl in (
         ("MB1_MB146", "Elder Woman"),
         ("MG1_GEVMSG40", "Fleet Captain"),
