@@ -2181,20 +2181,25 @@ UDATA_TO_BM_MAP: dict[str, str] = {
     "UDATA00.DAT": "BM00", "UDATA01.DAT": "BM01", "UDATA02.DAT": "BM02", "UDATA03.DAT": "BM03",
     "UDATA04.DAT": "BM04", "UDATA05.DAT": "BM05", "UDATA06.DAT": "BM06", "UDATA07.DAT": "BM07",
     "UDATA08.DAT": "BM08", "UDATA09.DAT": "BM90", "UDATA10.DAT": "BM10", "UDATA11.DAT": "BM11",
-    "UDATA12.DAT": "BM12", "UDATA13.DAT": "BM13", "UDATA14.DAT": "BM28", "UDATA15.DAT": "BM106",
-    "UDATA16.DAT": "BM105", "UDATA17.DAT": "BM92", "UDATA20.DAT": "BM61",
-    "UDATA36.DAT": "BM69", "UDATA37.DAT": "BM65", "UDATA38.DAT": "BM55", "UDATA39.DAT": "BM55",
-    "UDATA40.DAT": "BM104", "UDATA42.DAT": "BM28", "UDATA43.DAT": "BM28", "UDATA44.DAT": "BM17",
-    "UDATA45.DAT": "BM18", "UDATA48.DAT": "BM29", "UDATA49.DAT": "BM19", "UDATA50.DAT": "BM27",
-    "UDATA53.DAT": "BM106", "UDATA54.DAT": "BM102", "UDATA59.DAT": "BM108",
-    "UDATA63.DAT": "BM16", "UDATA64.DAT": "BM107", "UDATA67.DAT": "BM25",
-    "UDATA69.DAT": "BM31", "UDATA70.DAT": "BM32", "UDATA71.DAT": "BM78", "UDATA72.DAT": "BM30",
+    "UDATA12.DAT": "BM12", "UDATA13.DAT": "BM13", "UDATA14.DAT": "BM16", "UDATA15.DAT": "BM103",
+    "UDATA16.DAT": "BM103", "UDATA17.DAT": "BM10", "UDATA19.DAT": "BM04", "UDATA20.DAT": "BM92",
+    "UDATA23.DAT": "BM61", "UDATA24.DAT": "BM65", "UDATA25.DAT": "BM106", "UDATA28.DAT": "BM08",
+    "UDATA36.DAT": "BM69", "UDATA37.DAT": "BM28", "UDATA38.DAT": "BM28", "UDATA39.DAT": "BM55",
+    "UDATA40.DAT": "BM104", "UDATA42.DAT": "BM19", "UDATA43.DAT": "BM19", "UDATA44.DAT": "BM17",
+    "UDATA45.DAT": "BM18", "UDATA46.DAT": "BM29", "UDATA48.DAT": "BM21", "UDATA49.DAT": "BM31",
+    "UDATA50.DAT": "BM27", "UDATA53.DAT": "BM106", "UDATA54.DAT": "BM102", "UDATA56.DAT": "BM25",
+    "UDATA59.DAT": "BM108", "UDATA63.DAT": "BM107", "UDATA64.DAT": "BM112", "UDATA65.DAT": "BM76",
+    "UDATA67.DAT": "BM105", "UDATA69.DAT": "BM79", "UDATA70.DAT": "BM30", "UDATA71.DAT": "BM78",
+    "UDATA72.DAT": "BM32", "UDATA83.DAT": "BM55",
     "UDATAE01.DAT": "BM01", "UDATAE04.DAT": "BM105", "UDATAE07.DAT": "BM07",
     "UDATAE12.DAT": "BM11", "UDATAE15.DAT": "BM13", "UDATAE27.DAT": "BM90",
     "UDATAE35.DAT": "BM04", "UDATAE37.DAT": "BM06", "UDATAE39.DAT": "BM11",
-    "UDATAE40.DAT": "BM12", "UDATAE70.DAT": "BM29", "UDATAE84.DAT": "BM102",
-    "UDATAE94.DAT": "BM32", "UDATAE97.DAT": "BM65", "UDATAS03.DAT": "BM93",
-    "UDATAS04.DAT": "BM102", "UDATAS06.DAT": "BM27",
+    "UDATAE40.DAT": "BM12", "UDATAE41.DAT": "BM10", "UDATAE55.DAT": "BM18",
+    "UDATAE67.DAT": "BM18", "UDATAE68.DAT": "BM76", "UDATAE70.DAT": "BM29",
+    "UDATAE72.DAT": "BM27", "UDATAE83.DAT": "BM27", "UDATAE84.DAT": "BM102",
+    "UDATAE94.DAT": "BM32", "UDATAE97.DAT": "BM65",
+    "UDATAS01.DAT": "BM29", "UDATAS03.DAT": "BM93", "UDATAS04.DAT": "BM102",
+    "UDATAS05.DAT": "BM107", "UDATAS06.DAT": "BM27", "UDATAS08.DAT": "BM16",
 }
 
 DIALOGUE_EXPLICIT_TITLES: dict[str, dict[str, str]] = {
@@ -3028,10 +3033,10 @@ def main():
         if cid == 12 and 533 in ef_ids:
             talk_portrait_path = "assets/sprites/portraits/EF533/portrait.webp"
 
-        appearances = []
+        raw_appearances = []
         for fn_r, idx_r, u_r in raw_recs:
             ap_map_id, ap_ch_title = resolve_udata_chapter(fn_r)
-            appearances.append(
+            raw_appearances.append(
                 {
                     "file": fn_r,
                     "mapId": ap_map_id,
@@ -3047,6 +3052,13 @@ def main():
                     ],
                 }
             )
+        dedup_map: dict[tuple[str, int, int], dict[str, Any]] = {}
+        for ap_entry in raw_appearances:
+            dk = (ap_entry.get("mapId") or ap_entry["file"], ap_entry["classId"], ap_entry["level"])
+            prev = dedup_map.get(dk)
+            if prev is None or len(ap_entry.get("items") or []) > len(prev.get("items") or []):
+                dedup_map[dk] = ap_entry
+        appearances = list(dedup_map.values())
 
         if wt_row is not None:
             role = "playable"

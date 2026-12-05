@@ -383,6 +383,28 @@ def main() -> int:
         if bad_lbl in df_chk:
             errors.append(f"dialogues/files/{fid_chk}.json: still contains mislabeled speaker {bad_lbl!r}")
 
+    # 1c. Appearances deduplication & true UDATA -> BMxx map accuracy
+    for c_ap in chars:
+        seen_ap: set[tuple[str, int, int]] = set()
+        for ap in c_ap.get("appearances") or []:
+            ak = (str(ap.get("mapId") or ap.get("file")), int(ap.get("classId") or 0), int(ap.get("level") or 0))
+            if ak in seen_ap:
+                errors.append(f"characters.json: #{c_ap['id']} duplicate appearance {ak}")
+                break
+            seen_ap.add(ak)
+    golgotha_maps = [a.get("mapId") for a in (char_by_id.get(116, {}).get("appearances") or []) if a.get("mapId")]
+    if golgotha_maps != ["BM19"]:
+        errors.append(f"characters.json: Golgotha (#116) expected mapIds=['BM19'], got {golgotha_maps}")
+    lentz_maps = [a.get("mapId") for a in (char_by_id.get(175, {}).get("appearances") or []) if a.get("mapId")]
+    if lentz_maps != ["BM16", "BM19"]:
+        errors.append(f"characters.json: Lentzenheimer (#175) expected mapIds=['BM16', 'BM19'], got {lentz_maps}")
+    poem_maps = [a.get("mapId") for a in (char_by_id.get(168, {}).get("appearances") or []) if a.get("mapId")]
+    if poem_maps != ["BM11"]:
+        errors.append(f"characters.json: Poem (#168) expected mapIds=['BM11'], got {poem_maps}")
+    zepp_maps = [a.get("mapId") for a in (char_by_id.get(169, {}).get("appearances") or []) if a.get("mapId")]
+    if zepp_maps != ["BM28"]:
+        errors.append(f"characters.json: Zepp (#169) expected mapIds=['BM28'], got {zepp_maps}")
+
     # 2. Classes
     classes = json.loads((data_dir / "classes.json").read_text("utf-8"))
     if len(classes) != 152:

@@ -21,6 +21,34 @@ DLG_DIR = DATA_DIR / "dialogues" / "files"
 DLG_INDEX_PATH = DATA_DIR / "dialogues" / "index.json"
 CHARS_PATH = DATA_DIR / "characters.json"
 ANIMS_PATH = DATA_DIR / "animations.json"
+WALKTHROUGH_PATH = DATA_DIR / "walkthrough.json"
+MAPS_INDEX_PATH = DATA_DIR / "maps" / "index.json"
+
+# Ground-truth UDATA*.DAT -> BMxx mapping (matching EXPLICIT_BM_UDATA in extract_trilingual_data.py)
+UDATA_TO_BM_MAP: dict[str, str] = {
+    "UDATA00.DAT": "BM00", "UDATA01.DAT": "BM01", "UDATA02.DAT": "BM02", "UDATA03.DAT": "BM03",
+    "UDATA04.DAT": "BM04", "UDATA05.DAT": "BM05", "UDATA06.DAT": "BM06", "UDATA07.DAT": "BM07",
+    "UDATA08.DAT": "BM08", "UDATA09.DAT": "BM90", "UDATA10.DAT": "BM10", "UDATA11.DAT": "BM11",
+    "UDATA12.DAT": "BM12", "UDATA13.DAT": "BM13", "UDATA14.DAT": "BM16", "UDATA15.DAT": "BM103",
+    "UDATA16.DAT": "BM103", "UDATA17.DAT": "BM10", "UDATA19.DAT": "BM04", "UDATA20.DAT": "BM92",
+    "UDATA23.DAT": "BM61", "UDATA24.DAT": "BM65", "UDATA25.DAT": "BM106", "UDATA28.DAT": "BM08",
+    "UDATA36.DAT": "BM69", "UDATA37.DAT": "BM28", "UDATA38.DAT": "BM28", "UDATA39.DAT": "BM55",
+    "UDATA40.DAT": "BM104", "UDATA42.DAT": "BM19", "UDATA43.DAT": "BM19", "UDATA44.DAT": "BM17",
+    "UDATA45.DAT": "BM18", "UDATA46.DAT": "BM29", "UDATA48.DAT": "BM21", "UDATA49.DAT": "BM31",
+    "UDATA50.DAT": "BM27", "UDATA53.DAT": "BM106", "UDATA54.DAT": "BM102", "UDATA56.DAT": "BM25",
+    "UDATA59.DAT": "BM108", "UDATA63.DAT": "BM107", "UDATA64.DAT": "BM112", "UDATA65.DAT": "BM76",
+    "UDATA67.DAT": "BM105", "UDATA69.DAT": "BM79", "UDATA70.DAT": "BM30", "UDATA71.DAT": "BM78",
+    "UDATA72.DAT": "BM32", "UDATA83.DAT": "BM55",
+    "UDATAE01.DAT": "BM01", "UDATAE04.DAT": "BM105", "UDATAE07.DAT": "BM07",
+    "UDATAE12.DAT": "BM11", "UDATAE15.DAT": "BM13", "UDATAE27.DAT": "BM90",
+    "UDATAE35.DAT": "BM04", "UDATAE37.DAT": "BM06", "UDATAE39.DAT": "BM11",
+    "UDATAE40.DAT": "BM12", "UDATAE41.DAT": "BM10", "UDATAE55.DAT": "BM18",
+    "UDATAE67.DAT": "BM18", "UDATAE68.DAT": "BM76", "UDATAE70.DAT": "BM29",
+    "UDATAE72.DAT": "BM27", "UDATAE83.DAT": "BM27", "UDATAE84.DAT": "BM102",
+    "UDATAE94.DAT": "BM32", "UDATAE97.DAT": "BM65",
+    "UDATAS01.DAT": "BM29", "UDATAS03.DAT": "BM93", "UDATAS04.DAT": "BM102",
+    "UDATAS05.DAT": "BM107", "UDATAS06.DAT": "BM27", "UDATAS08.DAT": "BM16",
+}
 
 EF_NUM_RE = re.compile(r"EF(\d+)")
 BF_NUM_RE = re.compile(r"BF(\d+)")
@@ -786,12 +814,63 @@ def main() -> None:
             json.dumps(anims, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
 
-    # 5. Update static/data/characters.json (strip existing >= 1001, reclassify #228 Civilian, append 1001..1015)
+    # 5. Update static/data/characters.json:
+    #    - strip existing >= 1001
+    #    - reclassify #228 Civilian out of npc
+    #    - remap UDATA -> BMxx using ground-truth UDATA_TO_BM_MAP & deduplicate appearances
+    #    - append 1001..1015 Story NPCs
+    wt_data = json.loads(WALKTHROUGH_PATH.read_text("utf-8"))
+    wt_title_by_map = {
+        ch["mapId"]: ch["title"]
+        for ch in wt_data.get("chapters", [])
+        if ch.get("mapId") and isinstance(ch.get("title"), dict)
+    }
+    maps_idx = json.loads(MAPS_INDEX_PATH.read_text("utf-8"))
+    bm_order = {
+        m["mapId"]: (m["chapterOrder"] if m.get("chapterOrder") is not None else 999)
+        for m in maps_idx
+        if m.get("mapId")
+    }
+
     chars = json.loads(CHARS_PATH.read_text("utf-8"))
     base_chars = [c for c in chars if int(c["id"]) < 1001]
+    raw_app_total = 0
+    dedup_app_total = 0
     for bc in base_chars:
         if bc["id"] == 228:
             bc["rosterGroup"] = "common_enemy"
+        apps = bc.get("appearances") or []
+        raw_app_total += len(apps)
+        dedup_map: dict[tuple[str, int, int], dict[str, Any]] = {}
+        for ap in apps:
+            uf = str(ap.get("file", "")).upper()
+            ap_copy = dict(ap)
+            new_bm = UDATA_TO_BM_MAP[uf] if uf in UDATA_TO_BM_MAP else ap_copy.get("mapId")
+            ap_copy["mapId"] = new_bm
+            if new_bm and new_bm in wt_title_by_map:
+                ap_copy["chapterTitle"] = wt_title_by_map[new_bm]
+            elif new_bm:
+                ap_copy["chapterTitle"] = {
+                    "en": f"Map {new_bm}",
+                    "ja": f"マップ {new_bm}",
+                    "vi": f"Bản đồ {new_bm}",
+                }
+            dk = (ap_copy.get("mapId") or uf, int(ap_copy.get("classId") or 0), int(ap_copy.get("level") or 0))
+            prev = dedup_map.get(dk)
+            if prev is None or len(ap_copy.get("items") or []) > len(prev.get("items") or []):
+                dedup_map[dk] = ap_copy
+        sorted_apps = sorted(
+            dedup_map.values(),
+            key=lambda a: (
+                0 if a.get("mapId") else 1,
+                bm_order.get(a.get("mapId") or "", 999),
+                str(a.get("file", "")),
+                int(a.get("level") or 0),
+            ),
+        )
+        bc["appearances"] = sorted_apps
+        dedup_app_total += len(sorted_apps)
+    print(f"Appearances remapped & deduplicated across {len(base_chars)} ROM units: {raw_app_total} -> {dedup_app_total}.")
     new_npcs = [
         build_npc_record(spec, refs_by_npc[spec["id"]], quotes_by_npc.get(spec["id"], []))
         for spec in STORY_NPCS
