@@ -531,6 +531,7 @@
 			tone: 'good' | 'warn' | 'danger' | 'neutral';
 			effect: LocalizedText;
 		}>;
+		notice?: LocalizedText;
 		dialogues: Array<{
 			fileId: string;
 			recordIds: number[];
@@ -873,6 +874,11 @@
 					}
 				}
 			],
+			notice: {
+				en: 'Support & Trade-Off Notice (No-Ezekiel Bypass): Kreiss ↔ Letena (+15% mutual Hit/Avo/Crit/Crit-Eva) is a built-in static support bond with no unlock event, so it is NOT lost by Morse Tower revival or skipping Split 3. However, without Ezekiel (#43), Letena misses his +15% incoming sibling support (max support drops from +30% to +15%; Letena → Ezekiel +5% outgoing is also unused). Additionally, this uses 1 of 3 Morse Tower revivals, leaves Letena unavailable for Maps 27–30, and rejoins her into Holmes’s army after Split 3—assign Kreiss to Holmes at Split 3 if you want their +15% support active during Maps 31–39.',
+				ja: '支援・デメリット補足（エゼキエル無し裏技）：クライス⇔レティーナの相互支援+15%（命中・回避・必殺・必殺回避）は上昇イベント不要の固定値のため、モースの塔での蘇生や第3編成スキップで失われることはありません。ただしエゼキエル（#43）不在のため、レティーナが受ける兄からの支援+15%を失い（最大支援+30%→+15%、レティーナ→エゼキエル+5%も不使用）、モースの塔の蘇生回数を1回消費します。また27〜30章は店番で離脱し、復帰先はホームズ隊固定のため、31〜39章でクライス⇔レティーナ支援を活かすには第3編成でクライスもホームズ隊へ配置してください。',
+				vi: 'Lưu ý Hỗ trợ & Đánh đổi (Mẹo không cần Ezekiel): Hỗ trợ hai chiều Kreiss ↔ Letena (+15% Chính xác/Né/Chí mạng/Né chí mạng) là chỉ số hỗ trợ cố định sẵn có, KHÔNG cần sự kiện mở khóa và KHÔNG bị mất khi hồi sinh tại Tháp Morse hay bỏ qua Chia quân 3. Tuy nhiên, vì không có Ezekiel (#43), Letena mất buff hỗ trợ +15% từ anh trai (tổng hỗ trợ nhận tối đa giảm từ +30% xuống +15%, và chiều Letena → Ezekiel +5% cũng không dùng được). Ngoài ra mẹo này tốn 1/3 lượt hồi sinh Tháp Morse, vắng Letena ở C27–C30, và cô tái gia nhập đội Holmes sau Chia quân 3 — nên xếp Kreiss sang đội Holmes ở Chia quân 3 nếu muốn kích hoạt hỗ trợ +15% trong C31–C39.'
+			},
 			dialogues: [
 				{
 					fileId: 'MB1_MB111',
@@ -2672,6 +2678,12 @@
 											</div>
 										{/each}
 									</div>
+
+									{#if dc.notice}
+										<div class="rounded-lg border border-[#c89a3c]/60 bg-[#f6ebd0] px-3 py-2 text-xs leading-relaxed text-[#4a3210]">
+											{loc(dc.notice)}
+										</div>
+									{/if}
 								</div>
 
 								<div class="flex flex-wrap items-center gap-2 border-t border-trs-border/60 pt-2.5">
