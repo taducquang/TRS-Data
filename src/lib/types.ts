@@ -237,12 +237,15 @@ export interface TrsItem {
 	artworkPath?: string | null;
 }
 
+export interface SkillLearnerCharacter {
+	charId: number;
+	level: number | null;
+	requiredClassId: number;
+	source?: 'innate' | 'level' | 'promotion' | 'event';
+}
+
 export interface SkillLearners {
-	characters: Array<{
-		charId: number;
-		level: number;
-		requiredClassId: number;
-	}>;
+	characters: SkillLearnerCharacter[];
 	classes: number[];
 }
 

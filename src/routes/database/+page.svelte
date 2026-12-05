@@ -37,6 +37,7 @@
 	import type {
 		Character,
 		ShopMapRef,
+		SkillLearnerCharacter,
 		TrsClass,
 		TrsItem,
 		TrsSkill,
@@ -422,6 +423,30 @@
 			return hay.includes(q);
 		});
 	});
+
+	function formatSkillLearnerBadge(lr: SkillLearnerCharacter, reqCl: TrsClass | undefined): string {
+		if (lr.source === 'innate' || (lr.level == null && lr.source !== 'promotion' && lr.source !== 'event')) {
+			return loc({ en: 'Innate', ja: '初期', vi: 'Sẵn có' });
+		}
+		if (lr.source === 'promotion') {
+			const baseLabel = loc({ en: 'Promo', ja: '昇格', vi: 'Thăng cấp' });
+			return reqCl ? `${baseLabel} (${loc(reqCl.name)})` : baseLabel;
+		}
+		if (lr.source === 'event') {
+			return loc({ en: 'Event (Map 14)', ja: 'イベント (14章)', vi: 'Sự kiện (C14)' });
+		}
+		return `Lv ${lr.level}${reqCl ? ` (${loc(reqCl.name)})` : ''}`;
+	}
+
+	function skillLearnerBadgeClass(lr: SkillLearnerCharacter): string {
+		if (lr.source === 'innate' || (lr.level == null && lr.source !== 'promotion' && lr.source !== 'event')) {
+			return 'text-emerald-800';
+		}
+		if (lr.source === 'promotion' || lr.source === 'event') {
+			return 'text-[#9a5b13]';
+		}
+		return 'text-trs-heading';
+	}
 
 	let terrainColumns = $derived<DataTableColumn<TrsTerrain>[]>([
 		{ key: 'id', label: 'ID', align: 'center', sortable: true },
@@ -1173,8 +1198,8 @@
 																			size="xs"
 																		/>
 																		<span>{loc(ch.name)}</span>
-																		<span class="font-mono text-[10px] text-trs-heading">
-																			Lv {lr.level}{reqCl ? ` (${loc(reqCl.name)})` : ''}
+																		<span class="font-mono text-[10px] {skillLearnerBadgeClass(lr)}">
+																			{formatSkillLearnerBadge(lr, reqCl)}
 																		</span>
 																	</button>
 																{/if}
@@ -1264,7 +1289,13 @@
 											Character Learners ({sk.learners.characters.length})
 										</span>
 										{#if sk.learners.characters.length === 0}
-											<p class="text-[11px] text-trs-muted">None via character level-up.</p>
+											<p class="text-[11px] text-trs-muted">
+												{loc({
+													en: 'None (no playable learners).',
+													ja: '習得する味方ユニットなし',
+													vi: 'Không có tướng điều khiển sở hữu.'
+												})}
+											</p>
 										{:else}
 											<div class="mt-1 flex flex-wrap gap-1.5">
 												{#each sk.learners.characters as lr}
@@ -1283,8 +1314,8 @@
 																size="xs"
 															/>
 															<span>{loc(ch.name)}</span>
-															<span class="font-mono text-[10px] text-trs-heading">
-																Lv {lr.level}{reqCl ? ` (${loc(reqCl.name)})` : ''}
+															<span class="font-mono text-[10px] {skillLearnerBadgeClass(lr)}">
+																{formatSkillLearnerBadge(lr, reqCl)}
 															</span>
 														</button>
 													{/if}

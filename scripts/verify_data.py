@@ -540,25 +540,55 @@ def main() -> int:
                 blue_px = sum(1 for r, g, b, _ in opaque_px if b > g + 40 and b > r + 40)
                 if not opaque_px or blue_px > len(opaque_px) // 4:
                     errors.append(f"skills_sheet: Charisma tile#26 looks blue instead of olive-green/gold (blue_px={blue_px}/{len(opaque_px)})")
+    skill_by_id_chk: dict[int, dict[str, Any]] = {}
     for sk in skills:
-        assert_trilingual_field(sk.get("name"), f"skill#{sk.get('id')}.name", errors)
-        assert_trilingual_field(sk.get("description"), f"skill#{sk.get('id')}.description", errors)
+        sid = sk.get("id")
+        skill_by_id_chk[sid] = sk
+        assert_trilingual_field(sk.get("name"), f"skill#{sid}.name", errors)
+        assert_trilingual_field(sk.get("description"), f"skill#{sid}.description", errors)
         ic_idx = sk.get("iconIndex")
         if not isinstance(ic_idx, int) or not (0 <= ic_idx <= 255):
-            errors.append(f"skills.json: skill#{sk.get('id')} invalid iconIndex {ic_idx!r}")
+            errors.append(f"skills.json: skill#{sid} invalid iconIndex {ic_idx!r}")
+        seen_lr_cids: set[int] = set()
         for lr in (sk.get("learners") or {}).get("characters") or []:
             l_cid = lr.get("charId")
+            if l_cid in seen_lr_cids:
+                errors.append(f"skills.json: skill#{sid} duplicate learner char#{l_cid}")
+                break
+            seen_lr_cids.add(l_cid)
             l_ch = char_by_id.get(l_cid, {})
             if l_ch.get("role") != "playable" or l_cid in (26, 42):
-                errors.append(f"skills.json: skill#{sk.get('id')} non-playable learner char#{l_cid} ({l_ch.get('name')})")
+                errors.append(f"skills.json: skill#{sid} non-playable learner char#{l_cid} ({l_ch.get('name')})")
                 break
         for l_clsid in (sk.get("learners") or {}).get("classes") or []:
             l_cls = cls_by_id.get(l_clsid, {})
             cl_en = ((l_cls.get("name") or {}).get("en") or "").strip()
             cl_ja = ((l_cls.get("name") or {}).get("ja") or "").strip()
             if cl_en in ("", "-", "—") or cl_ja in ("", "ー", "-", "—"):
-                errors.append(f"skills.json: skill#{sk.get('id')} placeholder/unnamed class#{l_clsid} ({l_cls.get('name')})")
-    arena_skill = next((s for s in skills if s.get("id") == 42), {})
+                errors.append(f"skills.json: skill#{sid} placeholder/unnamed class#{l_clsid} ({l_cls.get('name')})")
+    # Every playable hero's innate, level-up, and promotion skills must appear in skills.json learners
+    for p_ch in char_by_id.values():
+        if not p_ch.get("isPlayable"):
+            continue
+        p_cid = p_ch["id"]
+        expected_sids = set(p_ch.get("innateSkillIds") or [])
+        expected_sids |= {cs["skillId"] for cs in (p_ch.get("conditionalSkills") or [])}
+        expected_sids |= {ps["skillId"] for ps in (p_ch.get("promotionSkills") or []) if ps.get("skillId") is not None}
+        for e_sid in sorted(expected_sids):
+            if e_sid in skill_by_id_chk:
+                listed_cids = {x.get("charId") for x in (skill_by_id_chk[e_sid].get("learners") or {}).get("characters") or []}
+                if p_cid not in listed_cids:
+                    errors.append(f"skills.json: skill#{e_sid} missing playable learner char#{p_cid} ({p_ch.get('name', {}).get('en')})")
+                    break
+    # Spot-check key innate/promotion/event additions (Yoda Dragon Saint, Plum Dance, Runan/Holmes Charisma)
+    if 69 not in {x.get("charId") for x in (skill_by_id_chk.get(1, {}).get("learners") or {}).get("characters") or []}:
+        errors.append("skills.json: Dragon Saint (#1) must include Yoda (#69)")
+    if 65 not in {x.get("charId") for x in (skill_by_id_chk.get(13, {}).get("learners") or {}).get("characters") or []}:
+        errors.append("skills.json: Dance (#13) must include Plum (#65)")
+    charisma_cids = {x.get("charId") for x in (skill_by_id_chk.get(23, {}).get("learners") or {}).get("characters") or []}
+    if not ({1, 37} <= charisma_cids):
+        errors.append(f"skills.json: Charisma (#23) must include Runan (#1) and Holmes (#37), got {sorted(charisma_cids)}")
+    arena_skill = skill_by_id_chk.get(42, {})
     if 86 in ((arena_skill.get("learners") or {}).get("classes") or []):
         errors.append("skills.json: Arena Fighter (#42) must not include unused placeholder class #86")
 

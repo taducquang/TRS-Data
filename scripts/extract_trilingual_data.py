@@ -3287,15 +3287,42 @@ def main():
 
     # Skills (32 skills + reverse learner index strictly limited to playable heroes)
     skill_learners: dict[int, dict[str, list[Any]]] = {s[0]: {"characters": [], "classes": []} for s in SKILLS_META}
+    seen_skill_chars: dict[int, set[int]] = {s[0]: set() for s in SKILLS_META}
+    source_order = {"innate": 0, "level": 1, "promotion": 2, "event": 3}
     for ch in characters:
-        if ch.get("role") != "playable":
+        if ch.get("role") != "playable" and not ch.get("isPlayable"):
             continue
+        cid = ch["id"]
+        for sid in ch.get("innateSkillIds") or []:
+            if sid in skill_learners and cid not in seen_skill_chars[sid]:
+                seen_skill_chars[sid].add(cid)
+                skill_learners[sid]["characters"].append(
+                    {"charId": cid, "level": None, "requiredClassId": 0, "source": "innate"}
+                )
         for cs in ch.get("conditionalSkills") or []:
             sid = cs["skillId"]
-            if sid in skill_learners:
+            if sid in skill_learners and cid not in seen_skill_chars[sid]:
+                seen_skill_chars[sid].add(cid)
                 skill_learners[sid]["characters"].append(
-                    {"charId": ch["id"], "level": cs["level"], "requiredClassId": cs["requiredClassId"]}
+                    {"charId": cid, "level": cs["level"], "requiredClassId": cs["requiredClassId"], "source": "level"}
                 )
+        for ps in ch.get("promotionSkills") or []:
+            sid = ps.get("skillId")
+            if sid in skill_learners and cid not in seen_skill_chars[sid]:
+                seen_skill_chars[sid].add(cid)
+                skill_learners[sid]["characters"].append(
+                    {"charId": cid, "level": None, "requiredClassId": ps.get("classId") or 0, "source": "promotion"}
+                )
+    # Event-learned playable skill: Plum (#65) gains Dance (#13) on Map 14 Dancer Rescue
+    if 13 in skill_learners and 65 in char_by_id and 65 not in seen_skill_chars[13]:
+        seen_skill_chars[13].add(65)
+        skill_learners[13]["characters"].append(
+            {"charId": 65, "level": None, "requiredClassId": 0, "source": "event"}
+        )
+    for sid in skill_learners:
+        skill_learners[sid]["characters"].sort(
+            key=lambda e: (source_order.get(e.get("source") or "level", 9), e.get("level") or 0, e["charId"])
+        )
     for cl in classes:
         cl_en = ((cl.get("name") or {}).get("en") or "").strip()
         cl_ja = ((cl.get("name") or {}).get("ja") or "").strip()

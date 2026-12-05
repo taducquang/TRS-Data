@@ -19,14 +19,28 @@
     "learners": {
       "characters": [
         {
-          "charId": 6,
-          "level": 18,
-          "requiredClassId": 0
+          "charId": 35,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 47,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
         },
         {
           "charId": 15,
           "level": 15,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 6,
+          "level": 18,
+          "requiredClassId": 0,
+          "source": "level"
         }
       ],
       "classes": []
@@ -52,9 +66,16 @@
     "learners": {
       "characters": [
         {
+          "charId": 69,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
           "charId": 32,
           "level": 40,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
         }
       ],
       "classes": []
@@ -80,19 +101,40 @@
     "learners": {
       "characters": [
         {
-          "charId": 7,
-          "level": 20,
-          "requiredClassId": 107
+          "charId": 14,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
         },
         {
-          "charId": 22,
-          "level": 30,
-          "requiredClassId": 0
+          "charId": 25,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 49,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
         },
         {
           "charId": 85,
           "level": 15,
-          "requiredClassId": 93
+          "requiredClassId": 93,
+          "source": "level"
+        },
+        {
+          "charId": 7,
+          "level": 20,
+          "requiredClassId": 107,
+          "source": "level"
+        },
+        {
+          "charId": 22,
+          "level": 30,
+          "requiredClassId": 0,
+          "source": "level"
         }
       ],
       "classes": []
@@ -118,24 +160,28 @@
     "learners": {
       "characters": [
         {
-          "charId": 3,
-          "level": 25,
-          "requiredClassId": 0
-        },
-        {
           "charId": 22,
           "level": 15,
-          "requiredClassId": 107
+          "requiredClassId": 107,
+          "source": "level"
         },
         {
           "charId": 23,
           "level": 19,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 3,
+          "level": 25,
+          "requiredClassId": 0,
+          "source": "level"
         },
         {
           "charId": 33,
           "level": 25,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
         }
       ],
       "classes": []
@@ -161,24 +207,40 @@
     "learners": {
       "characters": [
         {
-          "charId": 4,
-          "level": 16,
-          "requiredClassId": 0
+          "charId": 43,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 69,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
         },
         {
           "charId": 16,
           "level": 12,
-          "requiredClassId": 15
+          "requiredClassId": 15,
+          "source": "level"
         },
         {
           "charId": 29,
           "level": 13,
-          "requiredClassId": 93
+          "requiredClassId": 93,
+          "source": "level"
+        },
+        {
+          "charId": 4,
+          "level": 16,
+          "requiredClassId": 0,
+          "source": "level"
         },
         {
           "charId": 85,
           "level": 26,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
         }
       ],
       "classes": []
@@ -204,49 +266,76 @@
     "learners": {
       "characters": [
         {
-          "charId": 3,
-          "level": 19,
-          "requiredClassId": 0
+          "charId": 15,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 18,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 35,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
         },
         {
           "charId": 5,
           "level": 8,
-          "requiredClassId": 54
-        },
-        {
-          "charId": 13,
-          "level": 25,
-          "requiredClassId": 0
-        },
-        {
-          "charId": 14,
-          "level": 35,
-          "requiredClassId": 0
-        },
-        {
-          "charId": 36,
-          "level": 18,
-          "requiredClassId": 0
-        },
-        {
-          "charId": 38,
-          "level": 38,
-          "requiredClassId": 0
-        },
-        {
-          "charId": 40,
-          "level": 28,
-          "requiredClassId": 0
-        },
-        {
-          "charId": 45,
-          "level": 17,
-          "requiredClassId": 0
+          "requiredClassId": 54,
+          "source": "level"
         },
         {
           "charId": 84,
           "level": 14,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 45,
+          "level": 17,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 36,
+          "level": 18,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 3,
+          "level": 19,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 13,
+          "level": 25,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 40,
+          "level": 28,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 14,
+          "level": 35,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 38,
+          "level": 38,
+          "requiredClassId": 0,
+          "source": "level"
         }
       ],
       "classes": []
@@ -272,19 +361,46 @@
     "learners": {
       "characters": [
         {
-          "charId": 19,
-          "level": 12,
-          "requiredClassId": 27
+          "charId": 18,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 24,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 68,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 88,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
         },
         {
           "charId": 19,
-          "level": 25,
-          "requiredClassId": 0
+          "level": 12,
+          "requiredClassId": 27,
+          "source": "level"
         },
         {
           "charId": 77,
           "level": 18,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 16,
+          "level": null,
+          "requiredClassId": 15,
+          "source": "promotion"
         }
       ],
       "classes": [
@@ -313,49 +429,64 @@
     "learners": {
       "characters": [
         {
-          "charId": 1,
-          "level": 35,
-          "requiredClassId": 0
-        },
-        {
-          "charId": 2,
-          "level": 30,
-          "requiredClassId": 0
-        },
-        {
-          "charId": 3,
-          "level": 37,
-          "requiredClassId": 0
+          "charId": 12,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
         },
         {
           "charId": 11,
           "level": 17,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
         },
         {
           "charId": 13,
           "level": 17,
-          "requiredClassId": 0
-        },
-        {
-          "charId": 24,
-          "level": 26,
-          "requiredClassId": 0
-        },
-        {
-          "charId": 33,
-          "level": 40,
-          "requiredClassId": 0
-        },
-        {
-          "charId": 74,
-          "level": 31,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
         },
         {
           "charId": 84,
           "level": 20,
-          "requiredClassId": 94
+          "requiredClassId": 94,
+          "source": "level"
+        },
+        {
+          "charId": 24,
+          "level": 26,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 2,
+          "level": 30,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 74,
+          "level": 31,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 1,
+          "level": 35,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 3,
+          "level": 37,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 33,
+          "level": 40,
+          "requiredClassId": 0,
+          "source": "level"
         }
       ],
       "classes": []
@@ -381,24 +512,70 @@
     "learners": {
       "characters": [
         {
-          "charId": 2,
-          "level": 28,
-          "requiredClassId": 0
+          "charId": 11,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
         },
         {
-          "charId": 18,
-          "level": 18,
-          "requiredClassId": 0
+          "charId": 12,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
         },
         {
-          "charId": 22,
-          "level": 15,
-          "requiredClassId": 111
+          "charId": 19,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 24,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 28,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 47,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 68,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
         },
         {
           "charId": 40,
           "level": 14,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 22,
+          "level": 15,
+          "requiredClassId": 111,
+          "source": "level"
+        },
+        {
+          "charId": 18,
+          "level": 18,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 2,
+          "level": 28,
+          "requiredClassId": 0,
+          "source": "level"
         }
       ],
       "classes": []
@@ -424,104 +601,172 @@
     "learners": {
       "characters": [
         {
+          "charId": 2,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 6,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 12,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 25,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 38,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 74,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 77,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
           "charId": 1,
           "level": 7,
-          "requiredClassId": 0
-        },
-        {
-          "charId": 4,
-          "level": 25,
-          "requiredClassId": 0
-        },
-        {
-          "charId": 5,
-          "level": 15,
-          "requiredClassId": 0
-        },
-        {
-          "charId": 7,
-          "level": 19,
-          "requiredClassId": 109
+          "requiredClassId": 0,
+          "source": "level"
         },
         {
           "charId": 9,
           "level": 8,
-          "requiredClassId": 0
-        },
-        {
-          "charId": 13,
-          "level": 31,
-          "requiredClassId": 0
-        },
-        {
-          "charId": 15,
-          "level": 25,
-          "requiredClassId": 0
-        },
-        {
-          "charId": 17,
-          "level": 30,
-          "requiredClassId": 0
-        },
-        {
-          "charId": 23,
-          "level": 34,
-          "requiredClassId": 0
-        },
-        {
-          "charId": 24,
-          "level": 31,
-          "requiredClassId": 0
-        },
-        {
-          "charId": 27,
-          "level": 28,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
         },
         {
           "charId": 34,
           "level": 12,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
         },
         {
-          "charId": 35,
-          "level": 32,
-          "requiredClassId": 0
+          "charId": 5,
+          "level": 15,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 7,
+          "level": 19,
+          "requiredClassId": 109,
+          "source": "level"
         },
         {
           "charId": 36,
           "level": 23,
-          "requiredClassId": 0
-        },
-        {
-          "charId": 37,
-          "level": 32,
-          "requiredClassId": 0
-        },
-        {
-          "charId": 44,
-          "level": 30,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
         },
         {
           "charId": 45,
           "level": 24,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 4,
+          "level": 25,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 15,
+          "level": 25,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 27,
+          "level": 28,
+          "requiredClassId": 0,
+          "source": "level"
         },
         {
           "charId": 53,
           "level": 28,
-          "requiredClassId": 0
-        },
-        {
-          "charId": 72,
-          "level": 32,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
         },
         {
           "charId": 84,
           "level": 29,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 17,
+          "level": 30,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 44,
+          "level": 30,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 13,
+          "level": 31,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 24,
+          "level": 31,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 35,
+          "level": 32,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 37,
+          "level": 32,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 72,
+          "level": 32,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 23,
+          "level": 34,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 16,
+          "level": null,
+          "requiredClassId": 15,
+          "source": "promotion"
         }
       ],
       "classes": [
@@ -551,39 +796,58 @@
     "learners": {
       "characters": [
         {
-          "charId": 1,
-          "level": 15,
-          "requiredClassId": 0
+          "charId": 49,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
         },
         {
-          "charId": 9,
-          "level": 18,
-          "requiredClassId": 0
+          "charId": 69,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 1,
+          "level": 15,
+          "requiredClassId": 0,
+          "source": "level"
         },
         {
           "charId": 14,
           "level": 15,
-          "requiredClassId": 0
-        },
-        {
-          "charId": 29,
-          "level": 30,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
         },
         {
           "charId": 37,
           "level": 16,
-          "requiredClassId": 0
-        },
-        {
-          "charId": 38,
-          "level": 28,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
         },
         {
           "charId": 87,
           "level": 17,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 9,
+          "level": 18,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 38,
+          "level": 28,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 29,
+          "level": 30,
+          "requiredClassId": 0,
+          "source": "level"
         }
       ],
       "classes": []
@@ -607,7 +871,32 @@
       "vi": "Đánh cắp vật phẩm chưa trang bị từ mục tiêu liền kề."
     },
     "learners": {
-      "characters": [],
+      "characters": [
+        {
+          "charId": 32,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 53,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 87,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 146,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        }
+      ],
       "classes": []
     }
   },
@@ -629,7 +918,20 @@
       "vi": "Dịch chuyển tức thời tới ô khác trên bản đồ."
     },
     "learners": {
-      "characters": [],
+      "characters": [
+        {
+          "charId": 83,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 156,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        }
+      ],
       "classes": [
         118
       ]
@@ -653,7 +955,14 @@
       "vi": "Giúp một đồng minh liền kề hành động thêm lần nữa."
     },
     "learners": {
-      "characters": [],
+      "characters": [
+        {
+          "charId": 65,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "event"
+        }
+      ],
       "classes": []
     }
   },
@@ -675,7 +984,14 @@
       "vi": "Khôi phục lượt hành động cho đồng minh liền kề bằng tiếng hát."
     },
     "learners": {
-      "characters": [],
+      "characters": [
+        {
+          "charId": 75,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        }
+      ],
       "classes": []
     }
   },
@@ -699,14 +1015,34 @@
     "learners": {
       "characters": [
         {
-          "charId": 10,
-          "level": 30,
-          "requiredClassId": 0
+          "charId": 20,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 30,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 70,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
         },
         {
           "charId": 31,
           "level": 8,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 10,
+          "level": 30,
+          "requiredClassId": 0,
+          "source": "level"
         }
       ],
       "classes": [
@@ -732,7 +1068,14 @@
       "vi": "Biến hình thành một đơn vị đồng minh trong trận chiến."
     },
     "learners": {
-      "characters": [],
+      "characters": [
+        {
+          "charId": 13,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        }
+      ],
       "classes": []
     }
   },
@@ -756,44 +1099,88 @@
     "learners": {
       "characters": [
         {
-          "charId": 4,
-          "level": 38,
-          "requiredClassId": 0
+          "charId": 15,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
         },
         {
-          "charId": 6,
-          "level": 27,
-          "requiredClassId": 0
+          "charId": 25,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
         },
         {
-          "charId": 12,
-          "level": 14,
-          "requiredClassId": 0
+          "charId": 33,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
         },
         {
-          "charId": 16,
-          "level": 16,
-          "requiredClassId": 0
+          "charId": 34,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
         },
         {
-          "charId": 21,
-          "level": 14,
-          "requiredClassId": 0
+          "charId": 45,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
         },
         {
-          "charId": 27,
-          "level": 14,
-          "requiredClassId": 0
+          "charId": 73,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
         },
         {
           "charId": 36,
           "level": 9,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 12,
+          "level": 14,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 21,
+          "level": 14,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 27,
+          "level": 14,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 16,
+          "level": 16,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 6,
+          "level": 27,
+          "requiredClassId": 0,
+          "source": "level"
         },
         {
           "charId": 41,
           "level": 32,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 4,
+          "level": 38,
+          "requiredClassId": 0,
+          "source": "level"
         }
       ],
       "classes": []
@@ -817,7 +1204,14 @@
       "vi": "Cướp đồ khi hạ địch; giảm 50 Chính xác & Né tránh của đồng minh trong phạm vi 3 ô."
     },
     "learners": {
-      "characters": [],
+      "characters": [
+        {
+          "charId": 146,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        }
+      ],
       "classes": [
         104
       ]
@@ -841,7 +1235,20 @@
       "vi": "Mở cửa và rương báu mà không cần chìa khóa."
     },
     "learners": {
-      "characters": [],
+      "characters": [
+        {
+          "charId": 37,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 146,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        }
+      ],
       "classes": [
         96,
         104
@@ -868,49 +1275,70 @@
     "learners": {
       "characters": [
         {
-          "charId": 2,
-          "level": 29,
-          "requiredClassId": 0
-        },
-        {
-          "charId": 7,
-          "level": 39,
-          "requiredClassId": 0
+          "charId": 23,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
         },
         {
           "charId": 8,
           "level": 15,
-          "requiredClassId": 0
-        },
-        {
-          "charId": 24,
-          "level": 38,
-          "requiredClassId": 0
-        },
-        {
-          "charId": 28,
-          "level": 20,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
         },
         {
           "charId": 41,
           "level": 15,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
         },
         {
           "charId": 44,
           "level": 15,
-          "requiredClassId": 0
-        },
-        {
-          "charId": 68,
-          "level": 32,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
         },
         {
           "charId": 72,
           "level": 16,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 28,
+          "level": 20,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 2,
+          "level": 29,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 68,
+          "level": 32,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 24,
+          "level": 38,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 7,
+          "level": 39,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 33,
+          "level": null,
+          "requiredClassId": 17,
+          "source": "promotion"
         }
       ],
       "classes": [
@@ -960,34 +1388,76 @@
     "learners": {
       "characters": [
         {
-          "charId": 5,
-          "level": 10,
-          "requiredClassId": 54
+          "charId": 12,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
         },
         {
-          "charId": 23,
-          "level": 9,
-          "requiredClassId": 0
+          "charId": 16,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
         },
         {
-          "charId": 32,
-          "level": 10,
-          "requiredClassId": 0
+          "charId": 31,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 36,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 74,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 77,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
         },
         {
           "charId": 33,
           "level": 5,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
         },
         {
-          "charId": 40,
-          "level": 20,
-          "requiredClassId": 0
+          "charId": 23,
+          "level": 9,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 5,
+          "level": 10,
+          "requiredClassId": 54,
+          "source": "level"
+        },
+        {
+          "charId": 32,
+          "level": 10,
+          "requiredClassId": 0,
+          "source": "level"
         },
         {
           "charId": 70,
           "level": 16,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 40,
+          "level": 20,
+          "requiredClassId": 0,
+          "source": "level"
         }
       ],
       "classes": []
@@ -1013,14 +1483,34 @@
     "learners": {
       "characters": [
         {
+          "charId": 5,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
           "charId": 53,
           "level": 35,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
         },
         {
           "charId": 70,
           "level": 38,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 1,
+          "level": null,
+          "requiredClassId": 68,
+          "source": "promotion"
+        },
+        {
+          "charId": 37,
+          "level": null,
+          "requiredClassId": 69,
+          "source": "promotion"
         }
       ],
       "classes": [
@@ -1048,7 +1538,20 @@
       "vi": "+10% Chính xác/Né tránh ở địa hình Rừng và Rừng rậm."
     },
     "learners": {
-      "characters": [],
+      "characters": [
+        {
+          "charId": 32,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 74,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        }
+      ],
       "classes": []
     }
   },
@@ -1074,7 +1577,14 @@
         {
           "charId": 43,
           "level": 18,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 27,
+          "level": null,
+          "requiredClassId": 23,
+          "source": "promotion"
         }
       ],
       "classes": [
@@ -1106,9 +1616,16 @@
     "learners": {
       "characters": [
         {
+          "charId": 8,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
           "charId": 43,
           "level": 12,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
         }
       ],
       "classes": [
@@ -1134,7 +1651,26 @@
       "vi": "+10% Chính xác/Né tránh ở địa hình Biển, Sông và Bãi cạn."
     },
     "learners": {
-      "characters": [],
+      "characters": [
+        {
+          "charId": 29,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 37,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 38,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        }
+      ],
       "classes": [
         102
       ]
@@ -1160,14 +1696,40 @@
     "learners": {
       "characters": [
         {
-          "charId": 43,
-          "level": 24,
-          "requiredClassId": 0
+          "charId": 12,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 30,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 69,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 84,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
         },
         {
           "charId": 53,
           "level": 12,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 43,
+          "level": 24,
+          "requiredClassId": 0,
+          "source": "level"
         }
       ],
       "classes": [
@@ -1196,7 +1758,80 @@
       "vi": "+10% Chính xác/Né tránh trong Thành, Phố, Nhà và Pháo đài."
     },
     "learners": {
-      "characters": [],
+      "characters": [
+        {
+          "charId": 1,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 6,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 18,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 19,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 40,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 41,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 68,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 88,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
+        },
+        {
+          "charId": 11,
+          "level": null,
+          "requiredClassId": 51,
+          "source": "promotion"
+        },
+        {
+          "charId": 23,
+          "level": null,
+          "requiredClassId": 52,
+          "source": "promotion"
+        },
+        {
+          "charId": 43,
+          "level": null,
+          "requiredClassId": 51,
+          "source": "promotion"
+        },
+        {
+          "charId": 44,
+          "level": null,
+          "requiredClassId": 52,
+          "source": "promotion"
+        }
+      ],
       "classes": [
         11,
         12,
@@ -1232,39 +1867,58 @@
     "learners": {
       "characters": [
         {
-          "charId": 9,
-          "level": 25,
-          "requiredClassId": 0
+          "charId": 69,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
         },
         {
-          "charId": 25,
-          "level": 22,
-          "requiredClassId": 0
-        },
-        {
-          "charId": 29,
-          "level": 20,
-          "requiredClassId": 0
-        },
-        {
-          "charId": 34,
-          "level": 25,
-          "requiredClassId": 0
+          "charId": 73,
+          "level": null,
+          "requiredClassId": 0,
+          "source": "innate"
         },
         {
           "charId": 35,
           "level": 15,
-          "requiredClassId": 0
-        },
-        {
-          "charId": 68,
-          "level": 37,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
         },
         {
           "charId": 74,
           "level": 16,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 29,
+          "level": 20,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 25,
+          "level": 22,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 9,
+          "level": 25,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 34,
+          "level": 25,
+          "requiredClassId": 0,
+          "source": "level"
+        },
+        {
+          "charId": 68,
+          "level": 37,
+          "requiredClassId": 0,
+          "source": "level"
         }
       ],
       "classes": []
@@ -1292,12 +1946,14 @@
         {
           "charId": 11,
           "level": 21,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
         },
         {
           "charId": 38,
           "level": 21,
-          "requiredClassId": 0
+          "requiredClassId": 0,
+          "source": "level"
         }
       ],
       "classes": []
