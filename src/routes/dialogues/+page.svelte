@@ -3,6 +3,7 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import {
+		Archive,
 		ChevronRight,
 		Columns3,
 		FileText,
@@ -14,9 +15,15 @@
 	import PortraitBox from '$lib/components/PortraitBox.svelte';
 	import { fallbackLangTag, i18n, loc, t } from '$lib/stores/i18n.svelte';
 	import { fetchData } from '$lib/utils/assets';
+	import {
+		getUnusedDialogueInfo,
+		isFullyUnusedDialogue,
+		isInUnusedDialogueTab,
+		isUnusedDialogueScene
+	} from '$lib/utils/unused';
 	import type { Character, DialogueFile, DialogueIndexEntry, DialogueTurn } from '$lib/types';
 
-	type DialogueGroup = 'ALL' | 'story' | 'world' | 'system';
+	type DialogueGroup = 'ALL' | 'story' | 'world' | 'system' | 'unused';
 
 	let loading = $state(true);
 	let fileLoading = $state(false);
@@ -121,6 +128,7 @@
 	}
 
 	function classifyFile(d: DialogueIndexEntry): Exclude<DialogueGroup, 'ALL'> {
+		if (isFullyUnusedDialogue(d.id)) return 'unused';
 		const f = d.file.toUpperCase();
 		if (f.startsWith('DMESP') || f.includes('KANJI') || f.startsWith('GM')) {
 			if (f.startsWith('GMOP')) return 'story';
@@ -134,6 +142,8 @@
 		if (f.startsWith('GEVMSG') || f.startsWith('EV')) return 'world';
 		return 'world';
 	}
+
+	let unusedCount = $derived(dialogueIndex.filter((d) => isInUnusedDialogueTab(d.id)).length);
 
 	const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
 
@@ -155,7 +165,11 @@
 		const q = fileSearch.trim().toLowerCase();
 		return dialogueIndex
 			.filter((d) => {
-				if (groupFilter !== 'ALL' && classifyFile(d) !== groupFilter) return false;
+				if (groupFilter === 'unused') {
+					if (!isInUnusedDialogueTab(d.id)) return false;
+				} else if (groupFilter !== 'ALL' && classifyFile(d) !== groupFilter) {
+					return false;
+				}
 				if (!q) return true;
 				const titleText = d.title ? `${d.title.en} ${d.title.ja} ${d.title.vi}` : '';
 				const prevText =
@@ -180,6 +194,7 @@
 	});
 
 	let activeIndexMeta = $derived(dialogueIndex.find((d) => d.id === activeFileId) ?? null);
+	let activeUnusedInfo = $derived(getUnusedDialogueInfo(activeFileId));
 
 	let visibleEntries = $derived.by(() => {
 		const entries = activeFile?.entries ?? [];
@@ -351,19 +366,22 @@
 								class="block w-full rounded-lg border border-trs-border bg-trs-bg/60 py-1.5 pr-3 pl-9 text-xs text-trs-ink placeholder:text-trs-muted focus:border-trs-gold focus:ring-2 focus:ring-trs-gold/30"
 							/>
 						</div>
-						<div class="grid grid-cols-2 gap-1 text-xs font-bold sm:grid-cols-4 xl:grid-cols-2">
+						<div class="flex flex-wrap gap-1 text-xs font-bold">
 							{#each [
 								{ id: 'ALL', label: `${t('app.all')} (${dialogueIndex.length})` },
 								{ id: 'story', label: loc({ en: 'Story Chapters', ja: '本編会話', vi: 'Cốt truyện' }) },
 								{ id: 'world', label: loc({ en: 'World & Events', ja: 'ワールド・イベント', vi: 'Thế giới & Sự kiện' }) },
-								{ id: 'system', label: loc({ en: 'Death & System', ja: '死亡・システム', vi: 'Hệ thống & Khác' }) }
+								{ id: 'system', label: loc({ en: 'Death & System', ja: '死亡・システム', vi: 'Hệ thống & Khác' }) },
+								{ id: 'unused', label: loc({ en: `Unused (${unusedCount})`, ja: `未使用 (${unusedCount})`, vi: `Chưa dùng (${unusedCount})` }) }
 							] as grp}
 								<button
 									type="button"
 									onclick={() => (groupFilter = grp.id as DialogueGroup)}
 									class="rounded-md border px-2 py-1 transition-colors {groupFilter === grp.id
 										? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
-										: 'border-trs-border bg-trs-surface-alt text-trs-muted hover:text-trs-ink'}"
+										: grp.id === 'unused'
+											? 'border-amber-700/40 bg-amber-50/75 text-amber-900 hover:border-amber-800'
+											: 'border-trs-border bg-trs-surface-alt text-trs-muted hover:text-trs-ink'}"
 								>
 									{grp.label}
 								</button>
@@ -374,6 +392,7 @@
 					<div class="trs-card-inner max-h-[640px] xl:max-h-[calc(100vh-14rem)] divide-y divide-trs-border/60 overflow-x-hidden overflow-y-auto overscroll-contain">
 						{#each filteredFiles as df}
 							{@const isActive = df.id === activeFileId}
+							{@const dfUnused = getUnusedDialogueInfo(df.id)}
 							<button
 								type="button"
 								onclick={() => selectFile(df.id)}
@@ -392,6 +411,13 @@
 								<div class="flex items-center justify-between gap-2 text-[10px] font-semibold">
 									<span class="truncate text-trs-muted">{loc(df.preview) || `${df.entryCount} scenes`}</span>
 									<div class="flex shrink-0 items-center gap-1">
+										{#if dfUnused}
+											<span class="rounded border border-amber-700/40 bg-amber-100 px-1.5 py-0.5 text-amber-900">
+												{dfUnused.scope === 'partial'
+													? loc({ en: 'Partial Cut', ja: '一部未使用', vi: '1 phần cắt' })
+													: loc({ en: 'Unused', ja: '未使用', vi: 'Chưa dùng' })}
+											</span>
+										{/if}
 										<span class="rounded bg-trs-surface-alt px-1.5 py-0.5 text-trs-muted">
 											{df.entryCount}
 										</span>
@@ -446,6 +472,28 @@
 					</div>
 				</div>
 
+				{#if activeUnusedInfo}
+					<div class="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-amber-700/45 bg-amber-50/90 px-4 py-3 text-xs text-amber-950">
+						<div class="flex min-w-0 flex-1 items-start gap-2.5">
+							<Archive class="mt-0.5 size-4 shrink-0 text-amber-800" aria-hidden="true" />
+							<div class="space-y-0.5">
+								<div class="font-display font-bold text-amber-900">
+									{loc(activeUnusedInfo.badge)}
+								</div>
+								<p class="leading-relaxed">
+									{loc(activeUnusedInfo.reason)}
+								</p>
+							</div>
+						</div>
+						<a
+							href="{base}/unused/"
+							class="shrink-0 rounded-lg border border-amber-700/40 bg-[#efe4c2] px-2.5 py-1 text-[11px] font-bold text-[#2b1e10] transition hover:border-[#6e440c] hover:bg-[#c89a3c]"
+						>
+							{t('nav.unused')} →
+						</a>
+					</div>
+				{/if}
+
 				{#if fileLoading}
 					<div class="trs-card p-10 text-center text-sm text-trs-muted">{t('app.loading')}</div>
 				{:else if visibleEntries.length === 0}
@@ -464,9 +512,16 @@
 										: ''}"
 								>
 									<div class="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-trs-border pb-2">
-										<span class="font-display text-xs font-bold tracking-wide text-trs-heading uppercase">
-											Scene #{entry.index + 1}
-										</span>
+										<div class="flex flex-wrap items-center gap-2">
+											<span class="font-display text-xs font-bold tracking-wide text-trs-heading uppercase">
+												Scene #{entry.index + 1}
+											</span>
+											{#if isUnusedDialogueScene(activeFileId, entry.recordId)}
+												<span class="rounded-full border border-amber-700/45 bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">
+													{loc({ en: 'Unused / Cut Scene', ja: '未使用・没シーン', vi: 'Cảnh bị cắt / Chưa dùng' })}
+												</span>
+											{/if}
+										</div>
 										<div class="flex items-center gap-1.5 font-mono text-[11px] text-trs-muted">
 											<span>Record {entry.recordId}</span>
 											<span>·</span>

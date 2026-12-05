@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { base } from '$app/paths';
 	import {
+		AlertTriangle,
 		ArrowDown,
 		BookOpen,
 		HeartHandshake,
@@ -18,6 +19,10 @@
 	import SkillBadge from './SkillBadge.svelte';
 	import { i18n, loc, t } from '$lib/stores/i18n.svelte';
 	import { assetUrl, fetchData } from '$lib/utils/assets';
+	import {
+		describeNonMapEncounter,
+		isUnusedDialogueScene
+	} from '$lib/utils/unused';
 	import {
 		UNIT_TYPE_LABELS,
 		WEAPON_FLAG_ICONS,
@@ -321,6 +326,16 @@
 
 	let dialogueRefs = $derived(character.dialogueRefs ?? []);
 	let notableQuotes = $derived(character.lore?.notableQuotes ?? []);
+	let allDialoguesUnused = $derived(
+		dialogueRefs.length > 0 &&
+			dialogueRefs.every((d) => isUnusedDialogueScene(d.fileId, d.recordId))
+	);
+	let allAppearancesUnreferenced = $derived(
+		character.appearances.length > 0 &&
+			character.appearances.every(
+				(a) => !a.mapId && describeNonMapEncounter(a.file).isUnreferenced
+			)
+	);
 
 	let roleBadge = $derived.by(() => {
 		const r = character.role ?? (character.isPlayable ? 'playable' : 'npc');
@@ -1314,28 +1329,93 @@
 							{/if}
 						</div>
 					{:else if activeTab === 'appearances' && !isPlayableHero}
+						{#if allAppearancesUnreferenced || allDialoguesUnused}
+							<div class="mb-2.5 flex items-start gap-2 rounded-md border border-amber-700/45 bg-amber-50/90 p-2.5 text-[11px] leading-relaxed text-amber-950">
+								<AlertTriangle class="mt-0.5 size-3.5 shrink-0 text-amber-800" aria-hidden="true" />
+								<div class="space-y-1">
+									{#if allAppearancesUnreferenced}
+										<p>
+											{loc({
+												en: 'Unreferenced Roster Notice: This character does not appear on any playable campaign map. Their encounter data comes from an unused/cut unit roster on the PS1 disc.',
+												ja: '未使用データの注意：このキャラクターは本編の攻略マップには登場しません。記載されている配置データ（例：UDATAA03等）はディスク内の未参照・没部隊データ由来のものです。',
+												vi: 'Lưu ý dữ liệu ẩn: Nhân vật này không xuất hiện trên bất kỳ bản đồ chiến dịch nào. Dữ liệu chạm trán bên dưới lấy từ tệp đội hình bị cắt/chưa dùng trên đĩa PS1.'
+											})}
+										</p>
+									{/if}
+									{#if allDialoguesUnused}
+										<p>
+											{loc({
+												en: 'Unused Dialogues Notice: All dialogues linked to this character are unused/cut scripts not triggered in normal gameplay (archived under Dialogues → Unused).',
+												ja: '未使用台詞の注意：このキャラクターに紐付く会話シーンはすべて通常プレイ未発生の没・未使用スクリプトです（「会話集 → 未使用」に収録）。',
+												vi: 'Lưu ý hội thoại: Toàn bộ các cảnh hội thoại gắn với nhân vật này đều là kịch bản bị cắt / chưa từng xuất hiện trong game (lưu tại mục Hội thoại → Chưa dùng).'
+											})}
+										</p>
+									{/if}
+									<div class="flex flex-wrap gap-2 pt-0.5 font-bold">
+										{#if allAppearancesUnreferenced}
+											<a href="{base}/unused/" class="text-amber-900 underline hover:text-[#6e440c]">
+												{t('nav.unused')} →
+											</a>
+										{/if}
+										{#if allDialoguesUnused}
+											<a href="{base}/dialogues/" class="text-amber-900 underline hover:text-[#6e440c]">
+												{t('nav.dialogues')} →
+											</a>
+										{/if}
+									</div>
+								</div>
+							</div>
+						{/if}
+
 						{#if character.appearances.length > 0}
 							{@const shownAppearances = showAllAppearances ? character.appearances : character.appearances.slice(0, 6)}
 							<div class="space-y-1.5">
 								{#each shownAppearances as app, idx (app.file + '-' + idx)}
 									{@const appCls = clsMap.get(app.classId)}
-									<div class="flex flex-wrap items-center justify-between gap-2 rounded border border-[#d5c59b] bg-[#f6efd9] px-2.5 py-1.5">
-										<div class="min-w-0 flex-1">
-											<div class="truncate font-semibold text-[#2b1e10]">
-												{app.chapterTitle ? loc(app.chapterTitle) : app.file}
+									{@const nonMapInfo = !app.mapId ? describeNonMapEncounter(app.file) : null}
+									<div class="rounded border border-[#d5c59b] bg-[#f6efd9] px-2.5 py-1.5">
+										<div class="flex flex-wrap items-center justify-between gap-2">
+											<div class="min-w-0 flex-1">
+												<div class="truncate font-semibold text-[#2b1e10]">
+													{app.chapterTitle ? loc(app.chapterTitle) : app.file}
+												</div>
+												<div class="text-[11px] text-trs-muted">
+													{appCls ? loc(appCls.name) : `Class #${app.classId}`} • Lv {app.level}
+												</div>
 											</div>
-											<div class="text-[11px] text-trs-muted">
-												{appCls ? loc(appCls.name) : `Class #${app.classId}`} • Lv {app.level}
-											</div>
+											{#if app.mapId}
+												<a
+													href="{base}/maps/?id={app.mapId}"
+													class="inline-flex shrink-0 items-center gap-1 rounded border border-[#b8a567] bg-[#eee4c4] px-2 py-0.5 text-[11px] font-bold text-[#6e440c] transition hover:border-[#2c2010] hover:bg-[#c89a3c] hover:text-[#2b1e10]"
+												>
+													<MapPin class="size-3" />
+													<span>{app.mapId}</span>
+												</a>
+											{:else if nonMapInfo}
+												{#if nonMapInfo.isUnreferenced}
+													<a
+														href="{base}/unused/"
+														class="inline-flex shrink-0 items-center gap-1 rounded border border-amber-700/45 bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900 transition hover:border-[#6e440c] hover:bg-[#c89a3c] hover:text-[#2b1e10]"
+													>
+														<span>{loc(nonMapInfo.badge)}</span>
+													</a>
+												{:else}
+													<span
+														class="inline-flex shrink-0 items-center rounded border px-2 py-0.5 text-[10px] font-bold {nonMapInfo.category === 'trial'
+															? 'border-indigo-700/35 bg-indigo-50 text-indigo-900'
+															: nonMapInfo.category === 'vs'
+																? 'border-sky-700/35 bg-sky-50 text-sky-900'
+																: 'border-[#b8a567] bg-[#eee4c4] text-[#6e440c]'}"
+													>
+														{loc(nonMapInfo.badge)}
+													</span>
+												{/if}
+											{/if}
 										</div>
-										{#if app.mapId}
-											<a
-												href="{base}/maps/?id={app.mapId}"
-												class="inline-flex shrink-0 items-center gap-1 rounded border border-[#b8a567] bg-[#eee4c4] px-2 py-0.5 text-[11px] font-bold text-[#6e440c] transition hover:border-[#2c2010] hover:bg-[#c89a3c] hover:text-[#2b1e10]"
-											>
-												<MapPin class="size-3" />
-												<span>{app.mapId}</span>
-											</a>
+										{#if nonMapInfo}
+											<p class="mt-1 border-t border-[#d8c8a0]/70 pt-1 text-[10px] leading-snug text-trs-muted">
+												{loc(nonMapInfo.explanation)}
+											</p>
 										{/if}
 									</div>
 								{/each}
@@ -1356,7 +1436,13 @@
 								{/if}
 							</div>
 						{:else}
-							<p class="text-trs-muted">No map encounters recorded.</p>
+							<p class="text-trs-muted">
+								{loc({
+									en: 'No map encounters recorded.',
+									ja: 'マップ配置データは記録されていません。',
+									vi: 'Không có dữ liệu xuất hiện trên bản đồ.'
+								})}
+							</p>
 						{/if}
 					{:else if activeTab === 'quotes'}
 						<!-- Notable ROM Quotes Tab -->
@@ -1396,10 +1482,32 @@
 						{/if}
 					{:else}
 						<!-- Dialogues Tab -->
+						{#if allDialoguesUnused}
+							<div class="mb-2.5 flex items-start gap-2 rounded-md border border-amber-700/45 bg-amber-50/90 p-2.5 text-[11px] leading-relaxed text-amber-950">
+								<AlertTriangle class="mt-0.5 size-3.5 shrink-0 text-amber-800" aria-hidden="true" />
+								<p>
+									{loc({
+										en: 'All dialogue scenes listed here are unused/cut ROM scripts not reachable in normal gameplay (archived under Dialogues → Unused).',
+										ja: 'このキャラクターに紐付く会話はすべて本編未発生の未使用／没スクリプトです（「会話集 → 未使用」にも分類されています）。',
+										vi: 'Tất cả các cảnh thoại bên dưới đều là kịch bản bị cắt / chưa dùng trong bản chính thức (được lưu ở mục Hội thoại → Chưa dùng).'
+									})}
+									{#if character.id === 111}
+										{' '}
+										{loc({
+											en: 'Note: #111 Felip is only linked here because he shares portrait ID 16 (EF016) with the cut character Flit.',
+											ja: '※#111フィリップは没キャラ「フリッツ」と顔グラID 16（EF016）を共有しているため紐付いています。',
+											vi: 'Lưu ý: #111 Felip chỉ được liên kết do dùng chung mã chân dung 16 (EF016) với nhân vật bị cắt Flit.'
+										})}
+									{/if}
+								</p>
+							</div>
+						{/if}
+
 						{#if dialogueRefs.length > 0}
 							<div class="max-h-[340px] space-y-1.5 overflow-y-auto overscroll-contain pr-1">
 								{#each dialogueRefs as dref, idx (dref.fileId + '-' + dref.recordId + '-' + idx)}
 									{@const previewText = loc(dref.preview)}
+									{@const isCutScene = isUnusedDialogueScene(dref.fileId, dref.recordId)}
 									<button
 										type="button"
 										onclick={() =>
@@ -1417,6 +1525,11 @@
 												<span class="truncate font-semibold text-[#2b1e10]">
 													{loc(dref.title)}
 												</span>
+												{#if isCutScene}
+													<span class="shrink-0 rounded-full border border-amber-700/40 bg-amber-100 px-1.5 py-0.5 text-[9px] font-bold text-amber-900">
+														{loc({ en: 'Unused', ja: '未使用', vi: 'Chưa dùng' })}
+													</span>
+												{/if}
 											</div>
 											{#if previewText}
 												<p class="mt-0.5 truncate text-[11px] text-trs-muted">
