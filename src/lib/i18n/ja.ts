@@ -84,7 +84,7 @@ const ja: Record<string, string> = {
 	'home.openMaps': 'マップビューアを開く',
 	'home.campaignFlow': 'ルート分岐フロー',
 	'home.modules': 'アーカイブ一覧',
-	'home.creditsTitle': '翻訳パッチクレジット',
+	'home.creditsTitle': 'クレジット',
 	'home.creditsEn': '英語版パッチ (v1.04)',
 	'home.creditsVi': 'ベトナム語版パッチ',
 

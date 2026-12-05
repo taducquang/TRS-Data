@@ -84,7 +84,7 @@ const en: Record<string, string> = {
 	'home.openMaps': 'Open Map Inspector',
 	'home.campaignFlow': 'Campaign Route Flow',
 	'home.modules': 'Archive Modules',
-	'home.creditsTitle': 'Translation Credits',
+	'home.creditsTitle': 'Credits',
 	'home.creditsEn': 'English Patch (v1.04)',
 	'home.creditsVi': 'Vietnamese Patch',
 

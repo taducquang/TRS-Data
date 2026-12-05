@@ -873,7 +873,7 @@
 		</div>
 	</section>
 
-	<!-- Translation Credits -->
+	<!-- Credits -->
 	<section class="trs-scroll-frame p-5 sm:p-6">
 		<div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-trs-border pb-3">
 			<div class="flex items-center gap-2">
@@ -943,6 +943,41 @@
 				</div>
 				<div class="mt-3 font-mono text-[11px] text-trs-heading underline decoration-trs-border underline-offset-2 group-hover:decoration-[#c89a3c]">
 					facebook.com/SuperFamicom65816
+				</div>
+			</a>
+		</div>
+
+		<div class="mt-4 border-t border-trs-border/70 pt-4">
+			<a
+				href="https://www.facebook.com/nam.nguyen.731430/"
+				target="_blank"
+				rel="noopener noreferrer"
+				class="group flex flex-col justify-between rounded-xl border border-trs-border bg-trs-surface p-4 transition hover:border-[#c89a3c]"
+			>
+				<div>
+					<div class="flex items-center justify-between gap-2">
+						<span class="rounded-full border border-amber-700/35 bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">
+							{loc({
+								en: 'Community Contributor & Fact-Checker',
+								ja: 'コミュニティ協力・攻略検証',
+								vi: 'Đóng góp Cộng đồng & Hiệu đính'
+							})}
+						</span>
+						<ArrowRight class="size-4 text-trs-muted transition-transform group-hover:translate-x-0.5 group-hover:text-trs-heading" aria-hidden="true" />
+					</div>
+					<h3 class="mt-2 font-display text-base font-bold text-trs-heading">
+						Nam Nguyen
+					</h3>
+					<p class="mt-1 text-xs leading-relaxed text-trs-muted">
+						{loc({
+							en: 'Helped verify and correct key Secrets & Events guides: Party Split 2 item routing (Meriel/Rishel *Aura Rain, Vega *Lukuud), Shigen’s Sierra rescue & White Star mechanics, sequential Weapon/Item Crafting houses, Fort Ligria shopkeeper rejoin & the no-Ezekiel Letena + Kreiss bypass trick, and the Julia & Garo by the Sea choice (After Map 3).',
+							ja: '隠し要素・イベント攻略の検証と修正に協力：第2編成の推奨配置（メリエル＆リシェル／ヴェガ）、シゲンのシエラ救出・白星仕様、武器・道具合成屋の順番条件、リグリア砦の店番復帰およびエゼキエル無しレティーナ＆クライス残留技、第3章後のジュリア＆ガロ会話分岐など。',
+							vi: 'Hỗ trợ kiểm chứng và hiệu đính các hướng dẫn Bí mật & Sự kiện: Chia quân 2 (Meriel/Rishel lấy phép *Aura Rain, Vega lấy kiếm *Lukuud), cơ chế hồi sinh Shigen (Sierra & sao trắng), thứ tự ghép đồ 2 nhà chế tạo, sự kiện trông tiệm Fort Ligria & mẹo giữ Letena + Kreiss không cần Ezekiel, và hội thoại lựa chọn Julia & Garo bên bờ biển (Sau Chương 3).'
+						})}
+					</p>
+				</div>
+				<div class="mt-3 font-mono text-[11px] text-trs-heading underline decoration-trs-border underline-offset-2 group-hover:decoration-[#c89a3c]">
+					facebook.com/nam.nguyen.731430
 				</div>
 			</a>
 		</div>

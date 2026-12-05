@@ -84,7 +84,7 @@ const vi: Record<string, string> = {
 	'home.openMaps': 'Mở Trình Xem Bản Đồ',
 	'home.campaignFlow': 'Sơ Đồ Nhánh Chiến Dịch',
 	'home.modules': 'Các Phân Hệ Lưu Trữ',
-	'home.creditsTitle': 'Ghi Nhận Bản Dịch',
+	'home.creditsTitle': 'Ghi Nhận & Đóng Góp',
 	'home.creditsEn': 'Bản dịch Tiếng Anh (v1.04)',
 	'home.creditsVi': 'Bản dịch Tiếng Việt',
 
