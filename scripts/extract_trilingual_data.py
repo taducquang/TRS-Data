@@ -597,6 +597,7 @@ STORY_PORTRAIT_SPEAKERS: dict[int, dict[str, Any]] = {
     118: {"charId": None, "name": {"en": "Razelian Citizen", "ja": "ラゼリアの市民", "vi": "Cư dân Razelia"}},
     147: {"charId": None, "name": {"en": "Village Mother", "ja": "村の母親", "vi": "Người mẹ"}},
     158: {"charId": None, "name": {"en": "Temple Sister", "ja": "シスター", "vi": "Nữ tu"}},
+    123: {"charId": None, "name": {"en": "Ocus Villager", "ja": "オクスの村娘", "vi": "Cô gái làng Ocus"}},  # MB12, GEVMSG56 (not Miradona; UDATAE83 dummy imgId)
     176: {"charId": None, "name": {"en": "Imperial Officer", "ja": "帝国将校", "vi": "Sĩ quan Đế quốc"}},
     177: {"charId": 139},   # Guenchaos (hooded/story)
     178: {"charId": None, "name": {"en": "Village Mother", "ja": "母親", "vi": "Người mẹ"}},
@@ -805,7 +806,10 @@ ALT_CHARACTER_PORTRAITS: dict[int, list[tuple[str, int, dict[str, str]]]] = {
         ("bf", 202, {"en": "Throne Portrait", "ja": "玉座ポートレート", "vi": "Chân dung Ngai vàng"}),
         ("ef", 202, {"en": "Full Throne Portrait", "ja": "玉座（立ち絵）", "vi": "Chân dung Ngai vàng (Đầy đủ)"}),
     ],
-    132: [("bf", 430, {"en": "Saint Yutona / Epilogue", "ja": "ユトナ・エピローグ", "vi": "Thánh Yutona / Hậu truyện"})],
+    132: [
+        ("bf", 430, {"en": "Goddess Miradona", "ja": "女神ミラドナ", "vi": "Nữ thần Miradona"}),
+        ("ef", 430, {"en": "Epilogue Dialogue", "ja": "エピローグ会話", "vi": "Hội thoại Hậu truyện"}),
+    ],
     146: [
         ("ef", 559, {"en": "Full Portrait", "ja": "立ち絵（全身）", "vi": "Chân dung Đầy đủ"}),
     ],
@@ -2822,6 +2826,8 @@ def main():
         ordered_recs = ([canon] + [r for r in raw_recs if r is not canon]) if canon else raw_recs
         for fname_r, _idx_r, u_r in ordered_recs:
             for pid in (int(u_r.get("imgId", 0)), int(u_r.get("bfId", 0))):
+                if cid == 132 and pid == 123:
+                    continue  # UDATAE83 dummy imgId=123 belongs to Ocus Villager, not Miradona (BF430/EF430)
                 if pid > 0 and pid not in seen_pid_set:
                     if resolve_portrait_asset(pid, prefer="bf"):
                         seen_pid_set.add(pid)
@@ -3742,6 +3748,8 @@ def main():
     for cid_u, recs_u in char_udata_raw.items():
         for _fn_u, _ix_u, u_u in recs_u:
             for pid_u in (int(u_u.get("imgId", 0)), int(u_u.get("bfId", 0))):
+                if cid_u == 132 and pid_u == 123:
+                    continue
                 if pid_u > 0:
                     img_candidates.setdefault(pid_u, []).append(cid_u)
 

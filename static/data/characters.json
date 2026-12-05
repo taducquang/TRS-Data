@@ -55050,29 +55050,29 @@
     "isPlayable": false,
     "isFemale": true,
     "rosterOrder": null,
-    "portraitId": "BF123",
-    "portraitPath": "assets/sprites/portraits_bf/BF123.webp",
-    "talkPortraitPath": "assets/sprites/portraits/EF123/portrait.webp",
+    "portraitId": "BF430",
+    "portraitPath": "assets/sprites/portraits_bf/BF430.webp",
+    "talkPortraitPath": "assets/sprites/portraits/EF430/portrait.webp",
     "portraits": [
-      {
-        "id": "BF123",
-        "path": "assets/sprites/portraits_bf/BF123.webp",
-        "label": {
-          "en": "Goddess",
-          "ja": "女神",
-          "vi": "Vu nữ"
-        },
-        "source": "EM1"
-      },
       {
         "id": "BF430",
         "path": "assets/sprites/portraits_bf/BF430.webp",
         "label": {
-          "en": "Saint Yutona / Epilogue",
-          "ja": "ユトナ・エピローグ",
-          "vi": "Thánh Yutona / Hậu truyện"
+          "en": "Goddess Miradona",
+          "ja": "女神ミラドナ",
+          "vi": "Nữ thần Miradona"
         },
         "source": "EM1"
+      },
+      {
+        "id": "EF430",
+        "path": "assets/sprites/portraits/EF430/portrait.webp",
+        "label": {
+          "en": "Epilogue Dialogue",
+          "ja": "エピローグ会話",
+          "vi": "Hội thoại Hậu truyện"
+        },
+        "source": "IE1"
       }
     ],
     "mapSpriteId": "U144",
@@ -55117,18 +55117,6 @@
     ],
     "dialogueRefs": [
       {
-        "fileId": "MB1_MB12",
-        "file": "MB12.MES",
-        "title": {
-          "en": "Story Event 12 (MB12) — Frau, Runan, Eugen",
-          "ja": "ストーリー会話 12 (MB12) — フラウ・リュナン・オイゲン",
-          "vi": "Hội thoại Cốt truyện 12 (MB12) — FRAU, RUNAN, Oigen"
-        },
-        "recordId": 2,
-        "sceneIndex": 2,
-        "preview": "I will! Please, Mr. Hero! Take back the town for us!"
-      },
-      {
         "fileId": "MB1_MB74",
         "file": "MB74.MES",
         "title": {
@@ -55139,54 +55127,6 @@
         "recordId": 65536,
         "sceneIndex": 0,
         "preview": "Thank you, Champions of Yutona. Thanks to you, everything can be set right again.  I am Miradona. Lo"
-      },
-      {
-        "fileId": "MG1_GEVMSG56",
-        "file": "GEVMSG56.MES",
-        "title": {
-          "en": "Holmes Route Interlude 56 — Silva, Lionheart, Frau",
-          "ja": "ホームズ編 幕間イベント 56 — シルヴァ・レオンハート・フラウ",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 56 — SILVA, LEONHART, FRAU"
-        },
-        "recordId": 147,
-        "sceneIndex": 1,
-        "preview": "You... monster!"
-      },
-      {
-        "fileId": "MG1_GEVMSG56",
-        "file": "GEVMSG56.MES",
-        "title": {
-          "en": "Holmes Route Interlude 56 — Silva, Lionheart, Frau",
-          "ja": "ホームズ編 幕間イベント 56 — シルヴァ・レオンハート・フラウ",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 56 — SILVA, LEONHART, FRAU"
-        },
-        "recordId": 148,
-        "sceneIndex": 2,
-        "preview": "You... monster!"
-      },
-      {
-        "fileId": "MG1_GEVMSG56",
-        "file": "GEVMSG56.MES",
-        "title": {
-          "en": "Holmes Route Interlude 56 — Silva, Lionheart, Frau",
-          "ja": "ホームズ編 幕間イベント 56 — シルヴァ・レオンハート・フラウ",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 56 — SILVA, LEONHART, FRAU"
-        },
-        "recordId": 149,
-        "sceneIndex": 3,
-        "preview": "You... monster!"
-      },
-      {
-        "fileId": "MG1_GEVMSG56",
-        "file": "GEVMSG56.MES",
-        "title": {
-          "en": "Holmes Route Interlude 56 — Silva, Lionheart, Frau",
-          "ja": "ホームズ編 幕間イベント 56 — シルヴァ・レオンハート・フラウ",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 56 — SILVA, LEONHART, FRAU"
-        },
-        "recordId": 65686,
-        "sceneIndex": 4,
-        "preview": "You... monster!"
       }
     ],
     "growths": {
@@ -55228,45 +55168,17 @@
       "endingNote": null,
       "notableQuotes": [
         {
-          "fileId": "MB1_MB12",
-          "sceneId": 2,
+          "fileId": "MB1_MB74",
+          "sceneId": 65536,
           "context": {
-            "en": "Story Event 12 (MB12) — Frau, Runan, Eugen — Scene #2",
-            "ja": "ストーリー会話 12 (MB12) — フラウ・リュナン・オイゲン — シーン #2",
-            "vi": "Hội thoại Cốt truyện 12 (MB12) — FRAU, RUNAN, Oigen — Cảnh #2"
+            "en": "Story Event 74 (MB74) — Miradona — Scene #65536",
+            "ja": "ストーリー会話 74 (MB74) — ミラドナ — シーン #65536",
+            "vi": "Hội thoại Cốt truyện 74 (MB74) — MIRADONA — Cảnh #65536"
           },
           "text": {
-            "en": "I will! Please, Mr. Hero! Take back the town for us!",
-            "ja": "はい、お願いします、勇者様！ どうか街を取り戻してくださいませ",
-            "vi": "Vâng,xin cảm tạ đại hiệp! Hãy dành lại thành phố từ tay bọn chúng nhé!!"
-          }
-        },
-        {
-          "fileId": "MG1_GEVMSG56",
-          "sceneId": 147,
-          "context": {
-            "en": "Holmes Route Interlude 56 — Silva, Lionheart, Frau — Scene #147",
-            "ja": "ホームズ編 幕間イベント 56 — シルヴァ・レオンハート・フラウ — シーン #147",
-            "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 56 — SILVA, LEONHART, FRAU — Cảnh #147"
-          },
-          "text": {
-            "en": "Thank you very much, good sirs.",
-            "ja": "あの…… ありがとうございました",
-            "vi": "Xin lỗi... Xin đa tạ đại hiệp đã ra tay..."
-          }
-        },
-        {
-          "fileId": "MG1_GEVMSG56",
-          "sceneId": 148,
-          "context": {
-            "en": "Holmes Route Interlude 56 — Silva, Lionheart, Frau — Scene #148",
-            "ja": "ホームズ編 幕間イベント 56 — シルヴァ・レオンハート・フラウ — シーン #148",
-            "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 56 — SILVA, LEONHART, FRAU — Cảnh #148"
-          },
-          "text": {
-            "en": "Thank you very much, good sirs.",
-            "ja": "あの…… ありがとうございました",
-            "vi": "Xin lỗi... Xin đa tạ đại hiệp đã ra tay..."
+            "en": "Thank you, Champions of Yutona.\nThanks to you, everything can be set right again.\nI am Miradona. Long have I slept beneath this earth, as all emiyu must.",
+            "ja": "ありがとう……ユトナの戦士たち\nあなたたちのおかげで 目覚めることが出来ました\n私はミラドナ\n滅び行くエミユの運命に従い この大地に 永遠の眠りをさだめられしもの……",
+            "vi": "Xin đa tạ... Hỡi các chiến sĩ Yuthna.\nNhờ có các con mà ta đã tỉnh giấc.\nTa là Miradona, đã chìm đắm vào giấc ngủ vĩnh viễn ở vùng đất này theo định mệnh diệt vong của Emiyu..."
           }
         }
       ]

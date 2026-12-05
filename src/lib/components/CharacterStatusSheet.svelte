@@ -65,7 +65,6 @@
 
 	let activePortraitIdx = $state(0);
 	let selectedWeaponSlotIdx = $state(0);
-	let showAllDialogues = $state(false);
 	let showAllAppearances = $state(false);
 	let activeTab = $state<'lore' | 'promotion' | 'growths' | 'supports' | 'appearances' | 'quotes' | 'dialogues'>('lore');
 	let activeDialogue = $state<{
@@ -81,7 +80,6 @@
 		void character.id;
 		activePortraitIdx = 0;
 		selectedWeaponSlotIdx = 0;
-		showAllDialogues = false;
 		showAllAppearances = false;
 		activeDialogue = null;
 		activeTab = 'lore';
@@ -1328,9 +1326,8 @@
 					{:else}
 						<!-- Dialogues Tab -->
 						{#if dialogueRefs.length > 0}
-							{@const shownDialogues = showAllDialogues ? dialogueRefs : dialogueRefs.slice(0, 6)}
-							<div class="space-y-1.5">
-								{#each shownDialogues as dref, idx (dref.fileId + '-' + dref.recordId + '-' + idx)}
+							<div class="max-h-[340px] space-y-1.5 overflow-y-auto overscroll-contain pr-1">
+								{#each dialogueRefs as dref, idx (dref.fileId + '-' + dref.recordId + '-' + idx)}
 									<button
 										type="button"
 										onclick={() =>
@@ -1362,21 +1359,6 @@
 										</span>
 									</button>
 								{/each}
-								{#if dialogueRefs.length > 6}
-									<button
-										type="button"
-										onclick={() => (showAllDialogues = !showAllDialogues)}
-										class="w-full rounded border border-[#b8a567] bg-[#eee4c4]/80 py-1 text-center text-[11px] font-bold text-[#6e440c] transition hover:border-[#2c2010] hover:bg-[#c89a3c] hover:text-[#2b1e10]"
-									>
-										{showAllDialogues
-											? loc({ en: 'Show less', ja: '折りたたむ', vi: 'Thu gọn' })
-											: loc({
-													en: `Show all (${dialogueRefs.length})`,
-													ja: `すべて表示 (${dialogueRefs.length})`,
-													vi: `Xem tất cả (${dialogueRefs.length})`
-												})}
-									</button>
-								{/if}
 							</div>
 						{:else}
 							<p class="text-trs-muted">{t('status.noDialogues')}</p>

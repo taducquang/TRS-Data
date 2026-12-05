@@ -236,6 +236,15 @@ def main() -> int:
     for bad_plum_pid in ("BF243", "EF243", "EF511"):
         if bad_plum_pid in plum_pids:
             errors.append(f"characters.json: Plum (#65) should NOT contain cut Dancer portrait {bad_plum_pid}")
+    miradona = char_by_id.get(132, {})
+    miradona_pids = {p.get("id") for p in miradona.get("portraits") or []}
+    if miradona.get("portraitId") != "BF430" or miradona.get("talkPortraitPath") != "assets/sprites/portraits/EF430/portrait.webp":
+        errors.append(f"characters.json: Miradona (#132) expected BF430/EF430, got {miradona.get('portraitId')!r} / {miradona.get('talkPortraitPath')!r}")
+    if "BF123" in miradona_pids or "EF123" in miradona_pids:
+        errors.append(f"characters.json: Miradona (#132) must NOT carry Ocus Villager portrait BF123/EF123")
+    miradona_dfiles = {d.get("fileId") for d in miradona.get("dialogueRefs") or []}
+    if "MB1_MB74" not in miradona_dfiles or "MG1_GEVMSG56" in miradona_dfiles or "MB1_MB12" in miradona_dfiles:
+        errors.append(f"characters.json: Miradona (#132) unexpected dialogueRefs={sorted(miradona_dfiles)}")
     for ch_u in chars:
         msp = ch_u.get("mapSpritePath")
         msmp = ch_u.get("mapSpriteMetaPath")
@@ -680,6 +689,9 @@ def main() -> int:
         fd = json.loads((data_dir / "dialogues/files" / fn_en).read_text("utf-8"))
         if any(not e["text"].get("en", "").strip() for e in fd.get("entries", []) if not e.get("isMetadata")):
             errors.append(f"{fn_en}: found empty EN entry")
+    gev56 = json.loads((data_dir / "dialogues/files/MG1_GEVMSG56.json").read_text("utf-8"))
+    if any(t.get("speakerCharId") == 132 for ent in gev56.get("entries", []) for t in ent.get("turns", [])):
+        errors.append("MG1_GEVMSG56.json: Ocus Villager (pid=123) must NOT be attributed to Miradona (charId=132)")
     # Verify MB0 speakers resolve to Runan (498 -> charId 1) and Eugen (132 -> Eugen)
     mb0_json = json.loads((data_dir / "dialogues/files/MB1_MB0.json").read_text("utf-8"))
     mb0_turns = [t for ent in mb0_json.get("entries", []) for t in ent.get("turns", [])]

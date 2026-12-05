@@ -25270,11 +25270,11 @@
     },
     {
       "id": "EF123",
-      "charId": 132,
+      "charId": null,
       "characterName": {
-        "en": "Miradona",
-        "ja": "ミラドナ",
-        "vi": "MIRADONA"
+        "en": "Ocus Villager",
+        "ja": "オクスの村娘",
+        "vi": "Cô gái làng Ocus"
       },
       "portraitPath": "assets/sprites/portraits/EF123/portrait.webp"
     },
