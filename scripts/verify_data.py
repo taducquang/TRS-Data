@@ -552,6 +552,15 @@ def main() -> int:
             if l_ch.get("role") != "playable" or l_cid in (26, 42):
                 errors.append(f"skills.json: skill#{sk.get('id')} non-playable learner char#{l_cid} ({l_ch.get('name')})")
                 break
+        for l_clsid in (sk.get("learners") or {}).get("classes") or []:
+            l_cls = cls_by_id.get(l_clsid, {})
+            cl_en = ((l_cls.get("name") or {}).get("en") or "").strip()
+            cl_ja = ((l_cls.get("name") or {}).get("ja") or "").strip()
+            if cl_en in ("", "-", "—") or cl_ja in ("", "ー", "-", "—"):
+                errors.append(f"skills.json: skill#{sk.get('id')} placeholder/unnamed class#{l_clsid} ({l_cls.get('name')})")
+    arena_skill = next((s for s in skills if s.get("id") == 42), {})
+    if 86 in ((arena_skill.get("learners") or {}).get("classes") or []):
+        errors.append("skills.json: Arena Fighter (#42) must not include unused placeholder class #86")
 
     # 5b. Shops & map/town location refs
     shops_data = json.loads((data_dir / "shops.json").read_text("utf-8"))

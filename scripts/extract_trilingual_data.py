@@ -3297,6 +3297,10 @@ def main():
                     {"charId": ch["id"], "level": cs["level"], "requiredClassId": cs["requiredClassId"]}
                 )
     for cl in classes:
+        cl_en = ((cl.get("name") or {}).get("en") or "").strip()
+        cl_ja = ((cl.get("name") or {}).get("ja") or "").strip()
+        if cl_en in ("", "-", "—") or cl_ja in ("", "ー", "-", "—"):
+            continue
         for sid in cl.get("skillIds") or []:
             if sid in skill_learners:
                 skill_learners[sid]["classes"].append(cl["id"])
