@@ -10550,6 +10550,16 @@
           "vi": "Chân dung toàn thân"
         },
         "source": "IE1"
+      },
+      {
+        "id": "EF425",
+        "path": "assets/sprites/portraits/EF425/portrait.webp",
+        "label": {
+          "en": "Princess Maeve",
+          "ja": "メーヴ王女",
+          "vi": "Công chúa Maeve"
+        },
+        "source": "IE1"
       }
     ],
     "mapSpriteId": "U148",
@@ -10986,6 +10996,22 @@
         }
       },
       {
+        "fileId": "MB1_MB48",
+        "file": "MB48.MES",
+        "title": {
+          "en": "Story Event 48 (MB48) — Theodora, Eugen, Runan",
+          "ja": "ストーリー会話 48 (MB48) — セオドラ・オイゲン・リュナン",
+          "vi": "Hội thoại Cốt truyện 48 (MB48) — THEODRA, Oigen, RUNAN"
+        },
+        "recordId": 4,
+        "sceneIndex": 3,
+        "preview": {
+          "en": "Lord Runan...",
+          "ja": "リュナン様……",
+          "vi": "Công tử Runan..."
+        }
+      },
+      {
         "fileId": "MB1_MB5",
         "file": "MB5.MES",
         "title": {
@@ -11367,6 +11393,102 @@
           "en": "What? Why, Meriel?",
           "ja": "えっ？ どうしてなの、メリエル",
           "vi": "Hả?Tại sao vậy,Meriel?"
+        }
+      },
+      {
+        "fileId": "MG1_GEVMSG33",
+        "file": "GEVMSG33.MES",
+        "title": {
+          "en": "World Map Interlude 33 — Count Tatus, Runan, Princess Maeve",
+          "ja": "ワールドマップ幕間 33 — タトゥス公爵・リュナン・メーヴ王女",
+          "vi": "Sự kiện Bản đồ Thế giới 33 — Công tước Tatous, RUNAN, Công chúa Maeve"
+        },
+        "recordId": 330,
+        "sceneIndex": 0,
+        "preview": {
+          "en": "......",
+          "ja": "……",
+          "vi": "......"
+        }
+      },
+      {
+        "fileId": "MG1_GEVMSG33",
+        "file": "GEVMSG33.MES",
+        "title": {
+          "en": "World Map Interlude 33 — Count Tatus, Runan, Princess Maeve",
+          "ja": "ワールドマップ幕間 33 — タトゥス公爵・リュナン・メーヴ王女",
+          "vi": "Sự kiện Bản đồ Thế giới 33 — Công tước Tatous, RUNAN, Công chúa Maeve"
+        },
+        "recordId": 333,
+        "sceneIndex": 3,
+        "preview": {
+          "en": "I have wished for this for so long... For years, I've dreamed it... I would love nothing more, Lord ",
+          "ja": "幼い頃の夢…… ずっと…… 想い続けていました…… リュナン様が……好きです 今までも……これからも…… あなただけを…… 信じて生きて行きます……",
+          "vi": "Giấc mơ thuở bé... Từ thời ấu thơ,em vẫn không ngừng mơ về cái ngày này... Runan...Em yêu chàng... T"
+        }
+      },
+      {
+        "fileId": "MG1_GEVMSG33",
+        "file": "GEVMSG33.MES",
+        "title": {
+          "en": "World Map Interlude 33 — Count Tatus, Runan, Princess Maeve",
+          "ja": "ワールドマップ幕間 33 — タトゥス公爵・リュナン・メーヴ王女",
+          "vi": "Sự kiện Bản đồ Thế giới 33 — Công tước Tatous, RUNAN, Công chúa Maeve"
+        },
+        "recordId": 334,
+        "sceneIndex": 4,
+        "preview": {
+          "en": "Rishel!",
+          "ja": "リシュエル……",
+          "vi": "Rishuel..."
+        }
+      },
+      {
+        "fileId": "MG1_GEVMSG33",
+        "file": "GEVMSG33.MES",
+        "title": {
+          "en": "World Map Interlude 33 — Count Tatus, Runan, Princess Maeve",
+          "ja": "ワールドマップ幕間 33 — タトゥス公爵・リュナン・メーヴ王女",
+          "vi": "Sự kiện Bản đồ Thế giới 33 — Công tước Tatous, RUNAN, Công chúa Maeve"
+        },
+        "recordId": 335,
+        "sceneIndex": 5,
+        "preview": {
+          "en": "Rishel!",
+          "ja": "リシュエル……",
+          "vi": "Rishuel..."
+        }
+      },
+      {
+        "fileId": "MG1_GEVMSG34",
+        "file": "GEVMSG34.MES",
+        "title": {
+          "en": "World Map Interlude 34 — Holmes, Eugen, Runan",
+          "ja": "ワールドマップ幕間 34 — ホームズ・オイゲン・リュナン",
+          "vi": "Sự kiện Bản đồ Thế giới 34 — HOLMES, Oigen, RUNAN"
+        },
+        "recordId": 345,
+        "sceneIndex": 9,
+        "preview": {
+          "en": "Runan...",
+          "ja": "リュナン様……",
+          "vi": "Công tử Runan..."
+        }
+      },
+      {
+        "fileId": "MG1_GEVMSG34",
+        "file": "GEVMSG34.MES",
+        "title": {
+          "en": "World Map Interlude 34 — Holmes, Eugen, Runan",
+          "ja": "ワールドマップ幕間 34 — ホームズ・オイゲン・リュナン",
+          "vi": "Sự kiện Bản đồ Thế giới 34 — HOLMES, Oigen, RUNAN"
+        },
+        "recordId": 346,
+        "sceneIndex": 10,
+        "preview": {
+          "en": "Maruj!?",
+          "ja": "ワルジュ！？……",
+          "vi": "Maruju!?..."
         }
       },
       {
@@ -109184,250 +109306,6 @@
             "en": "Good day, Lord Runan.\nOn behalf of the royal family, I wish to thank\nand congratulate you on liberating the palace.\nWe are all in awe of your valor.",
             "ja": "リュナン殿\n王城の奪回、ご苦労であった\n王家を代表して礼を言うぞ",
             "vi": "Công tử Runan,lần này giành lại\nđược Vương thành,chàng thật vất vả.\n\nThay mặt Vương gia,ta xin nói lời\ncảm tạ chàng."
-          }
-        }
-      ]
-    }
-  },
-  {
-    "id": 1007,
-    "name": {
-      "en": "Princess Maeve",
-      "ja": "メーヴ王女",
-      "vi": "Công chúa Maeve"
-    },
-    "role": "npc",
-    "rosterGroup": "npc",
-    "isPlayable": false,
-    "isPortraitOnlyNpc": true,
-    "isFemale": true,
-    "rosterOrder": null,
-    "portraitId": "BF425",
-    "portraitPath": "assets/sprites/portraits_bf/BF425.webp",
-    "talkPortraitPath": "assets/sprites/portraits/EF425/portrait.webp",
-    "portraits": [
-      {
-        "id": "BF425",
-        "path": "assets/sprites/portraits_bf/BF425.webp",
-        "label": {
-          "en": "Status Portrait",
-          "ja": "ステータス顔",
-          "vi": "Chân dung trạng thái"
-        },
-        "source": "EM1"
-      },
-      {
-        "id": "EF425",
-        "path": "assets/sprites/portraits/EF425/portrait.webp",
-        "label": {
-          "en": "Dialogue Portrait",
-          "ja": "会話顔グラ",
-          "vi": "Chân dung hội thoại"
-        },
-        "source": "IE1"
-      }
-    ],
-    "mapSpriteId": null,
-    "mapSpritePath": null,
-    "mapSpriteMetaPath": null,
-    "titles": [],
-    "defaultClassId": null,
-    "baseLevel": null,
-    "baseStats": null,
-    "maxHpCap": 60,
-    "luckCap": 30,
-    "movCap": 12,
-    "innateSkillIds": [],
-    "promotionSkills": [],
-    "startingWeapons": [],
-    "startingItems": [],
-    "appearances": [],
-    "dialogueRefs": [
-      {
-        "fileId": "MB1_MB48",
-        "file": "MB48.MES",
-        "title": {
-          "en": "Story Event 48 (MB48) — Theodora, Eugen, Runan",
-          "ja": "ストーリー会話 48 (MB48) — セオドラ・オイゲン・リュナン",
-          "vi": "Hội thoại Cốt truyện 48 (MB48) — THEODRA, Oigen, RUNAN"
-        },
-        "recordId": 4,
-        "sceneIndex": 3,
-        "preview": {
-          "en": "Lord Runan...",
-          "ja": "リュナン様……",
-          "vi": "Công tử Runan..."
-        }
-      },
-      {
-        "fileId": "MG1_GEVMSG33",
-        "file": "GEVMSG33.MES",
-        "title": {
-          "en": "World Map Interlude 33 — Count Tatus, Runan, Princess Maeve",
-          "ja": "ワールドマップ幕間 33 — タトゥス公爵・リュナン・メーヴ王女",
-          "vi": "Sự kiện Bản đồ Thế giới 33 — Công tước Tatous, RUNAN, Công chúa Maeve"
-        },
-        "recordId": 330,
-        "sceneIndex": 0,
-        "preview": {
-          "en": "......",
-          "ja": "……",
-          "vi": "......"
-        }
-      },
-      {
-        "fileId": "MG1_GEVMSG33",
-        "file": "GEVMSG33.MES",
-        "title": {
-          "en": "World Map Interlude 33 — Count Tatus, Runan, Princess Maeve",
-          "ja": "ワールドマップ幕間 33 — タトゥス公爵・リュナン・メーヴ王女",
-          "vi": "Sự kiện Bản đồ Thế giới 33 — Công tước Tatous, RUNAN, Công chúa Maeve"
-        },
-        "recordId": 333,
-        "sceneIndex": 3,
-        "preview": {
-          "en": "I have wished for this for so long... For years, I've dreamed it... I would love nothing more, Lord ",
-          "ja": "幼い頃の夢…… ずっと…… 想い続けていました…… リュナン様が……好きです 今までも……これからも…… あなただけを…… 信じて生きて行きます……",
-          "vi": "Giấc mơ thuở bé... Từ thời ấu thơ,em vẫn không ngừng mơ về cái ngày này... Runan...Em yêu chàng... T"
-        }
-      },
-      {
-        "fileId": "MG1_GEVMSG33",
-        "file": "GEVMSG33.MES",
-        "title": {
-          "en": "World Map Interlude 33 — Count Tatus, Runan, Princess Maeve",
-          "ja": "ワールドマップ幕間 33 — タトゥス公爵・リュナン・メーヴ王女",
-          "vi": "Sự kiện Bản đồ Thế giới 33 — Công tước Tatous, RUNAN, Công chúa Maeve"
-        },
-        "recordId": 334,
-        "sceneIndex": 4,
-        "preview": {
-          "en": "Rishel!",
-          "ja": "リシュエル……",
-          "vi": "Rishuel..."
-        }
-      },
-      {
-        "fileId": "MG1_GEVMSG33",
-        "file": "GEVMSG33.MES",
-        "title": {
-          "en": "World Map Interlude 33 — Count Tatus, Runan, Princess Maeve",
-          "ja": "ワールドマップ幕間 33 — タトゥス公爵・リュナン・メーヴ王女",
-          "vi": "Sự kiện Bản đồ Thế giới 33 — Công tước Tatous, RUNAN, Công chúa Maeve"
-        },
-        "recordId": 335,
-        "sceneIndex": 5,
-        "preview": {
-          "en": "Rishel!",
-          "ja": "リシュエル……",
-          "vi": "Rishuel..."
-        }
-      },
-      {
-        "fileId": "MG1_GEVMSG34",
-        "file": "GEVMSG34.MES",
-        "title": {
-          "en": "World Map Interlude 34 — Holmes, Eugen, Runan",
-          "ja": "ワールドマップ幕間 34 — ホームズ・オイゲン・リュナン",
-          "vi": "Sự kiện Bản đồ Thế giới 34 — HOLMES, Oigen, RUNAN"
-        },
-        "recordId": 345,
-        "sceneIndex": 9,
-        "preview": {
-          "en": "Runan...",
-          "ja": "リュナン様……",
-          "vi": "Công tử Runan..."
-        }
-      },
-      {
-        "fileId": "MG1_GEVMSG34",
-        "file": "GEVMSG34.MES",
-        "title": {
-          "en": "World Map Interlude 34 — Holmes, Eugen, Runan",
-          "ja": "ワールドマップ幕間 34 — ホームズ・オイゲン・リュナン",
-          "vi": "Sự kiện Bản đồ Thế giới 34 — HOLMES, Oigen, RUNAN"
-        },
-        "recordId": 346,
-        "sceneIndex": 10,
-        "preview": {
-          "en": "Maruj!?",
-          "ja": "ワルジュ！？……",
-          "vi": "Maruju!?..."
-        }
-      }
-    ],
-    "growths": null,
-    "conditionalSkills": [],
-    "promotion": null,
-    "joinInfo": null,
-    "walkthrough": null,
-    "lore": {
-      "origin": {
-        "en": "Kingdom of Reeve",
-        "ja": "リーヴェ王国",
-        "vi": "Vương quốc Reeve"
-      },
-      "roleSummary": {
-        "en": "Royal Princess of Reeve & Maiden of the Water Shrine",
-        "ja": "リーヴェ王国の王女・水の神殿の巫女姫",
-        "vi": "Công chúa Vương quốc Reeve & Người giữ Thánh điện Nước"
-      },
-      "biography": {
-        "en": "Gentle princess of House Reeve sheltered by loyal retainers during the empire's occupation. Bound by sacred duty to the Water Shrine, she slips away toward the ruins despite Runan's pleas, triggering the battle to save her.",
-        "ja": "滅びたリーヴェ王家の遺児である王女。一時は安全な場所へ保護されたものの、水の神殿への使命感から単身神殿へ向かい、リュナン軍が急行することになる。",
-        "vi": "Công chúa dòng dõi hoàng gia Reeve sống sót sau biến cố diệt vong. Mang trong mình trọng trách với Thánh điện Nước, nàng một mình tìm đường đến tàn tích khiến quân đoàn Runan phải gấp rút đuổi theo bảo vệ."
-      },
-      "storyArc": {
-        "en": "Appears in Story Event 48 (MB48) and World Map Interludes 33 & 34 (MG1_GEVMSG33/34).",
-        "ja": "ストーリー会話48（MB48）およびワールドマップ幕間33・34（GEVMSG33/34）に登場。",
-        "vi": "Xuất hiện trong Hội thoại 48 (MB48) cùng hai Sự kiện chuyển tiếp 33 và 34 (MG1_GEVMSG33/34)."
-      },
-      "endingNote": {
-        "en": "Honors the memory of Reeve's royal line as peace returns to the southern heartlands.",
-        "ja": "平和を取り戻したリーヴェの地で、王家の記憶と祈りを守り続けた。",
-        "vi": "Tiếp tục gìn giữ truyền thống hoàng tộc Reeve khi hòa bình trở lại trên toàn cõi Lieberia."
-      },
-      "notableQuotes": [
-        {
-          "fileId": "MG1_GEVMSG33",
-          "sceneId": 333,
-          "context": {
-            "en": "World Map Interlude 33 — Count Tatus, Runan, Princess Maeve — Scene #333",
-            "ja": "ワールドマップ幕間 33 — タトゥス公爵・リュナン・メーヴ王女 — シーン #333",
-            "vi": "Sự kiện Bản đồ Thế giới 33 — Công tước Tatous, RUNAN, Công chúa Maeve — Cảnh #333"
-          },
-          "text": {
-            "en": "I have wished for this for so long...\nFor years, I've dreamed it...\n\nI would love nothing more, Lord Runan.\nI love you, now and forever.\nI will stand by your side for all time.",
-            "ja": "幼い頃の夢……\nずっと……\n想い続けていました……\n\nリュナン様が……好きです\n今までも……これからも……\nあなただけを……\n信じて生きて行きます……",
-            "vi": "Giấc mơ thuở bé...\n\nTừ thời ấu thơ,em vẫn không ngừng\nmơ về cái ngày này...\nRunan...Em yêu chàng...\nTừ trước đến giờ...và sau này cũng...\nEm chỉ tin ở mỗi mình chàng mà\nsống đến giờ..."
-          }
-        },
-        {
-          "fileId": "MG1_GEVMSG34",
-          "sceneId": 345,
-          "context": {
-            "en": "World Map Interlude 34 — Holmes, Eugen, Runan — Scene #345",
-            "ja": "ワールドマップ幕間 34 — ホームズ・オイゲン・リュナン — シーン #345",
-            "vi": "Sự kiện Bản đồ Thế giới 34 — HOLMES, Oigen, RUNAN — Cảnh #345"
-          },
-          "text": {
-            "en": "I'll be waiting for you, Runan.\nTake care on your journey.",
-            "ja": "はい、リュナン様のお帰りを\nこのリーヴェでお待ちしています……",
-            "vi": "Vâng,em sẽ đợi ở Reeve này cho\nđến khi chàng trở về..."
-          }
-        },
-        {
-          "fileId": "MB1_MB48",
-          "sceneId": 4,
-          "context": {
-            "en": "Story Event 48 (MB48) — Theodora, Eugen, Runan — Scene #4",
-            "ja": "ストーリー会話 48 (MB48) — セオドラ・オイゲン・リュナン — シーン #4",
-            "vi": "Hội thoại Cốt truyện 48 (MB48) — THEODRA, Oigen, RUNAN — Cảnh #4"
-          },
-          "text": {
-            "en": "That's enough, Count Tatus.\n\nI understand your plight, Lord Runan.\nBut Count Tatus is the only surviving\nmember of the branch families, and thus\nthe only eligible candidate...\nIf you will not espouse the kingship\nyourself, this is my only choice.\nThe people of Reeve already await the day\nyou will become their king, Lord Runan.",
-            "ja": "……\nお心はわかりました\nこのお話は\nなかったことにいたしましょう\n\nですがリュナン様\nリーヴェの民は\nあなたが国王となられる日を\n心待ちにしております\nどうか人々のために\nリーヴェ国王とおなりください",
-            "vi": "......\nLòng chàng ta đã hiểu.\nVậy hãy xem như chưa từng có\nchuyện này.\n\nNhưng Runan,quốc dân Reeve đều\nmong mỏi ngày chàng trở thành vị\nvua cai trị đất nước này.\n\nXin hãy vì trăm họ bá tánh mà trở\nthành Quốc vương Reeve."
           }
         }
       ]

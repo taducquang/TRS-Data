@@ -27180,11 +27180,11 @@
     },
     {
       "id": "EF425",
-      "charId": 1007,
+      "charId": 10,
       "characterName": {
-        "en": "Princess Maeve",
-        "ja": "メーヴ王女",
-        "vi": "Công chúa Maeve"
+        "en": "Enteh (Princess Maeve)",
+        "ja": "エンテ（メーヴ王女）",
+        "vi": "Enteh (Công chúa Maeve)"
       },
       "portraitPath": "assets/sprites/portraits/EF425/portrait.webp"
     },

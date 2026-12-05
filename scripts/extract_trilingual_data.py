@@ -649,7 +649,7 @@ STORY_PORTRAIT_SPEAKERS: dict[int, dict[str, Any]] = {
     506: {"charId": 78},    # Theodora (red wyvern armor)
     19: {"charId": None, "name": {"en": "Ellet", "ja": "エレット", "vi": "Ellet"}},     # Ezekiel's wife (Letena's sister-in-law)
     97: {"charId": None, "name": {"en": "Village Boy", "ja": "村の少年", "vi": "Cậu bé làng"}},     # MB1_MB10 (Leonie's brother), MB1_MB37, MB1_MB60
-    425: {"charId": None, "name": {"en": "Princess Maeve", "ja": "メーヴ王女", "vi": "Công chúa Maeve"}},  # MB1_MB48, MG1_GEVMSG33, MG1_GEVMSG34
+    425: {"charId": 10, "name": {"en": "Princess Maeve", "ja": "メーヴ王女", "vi": "Công chúa Maeve"}},  # Enteh as Princess Maeve (MB1_MB48, MG1_GEVMSG33, MG1_GEVMSG34)
     509: {"charId": 22},    # Meriel (apologetic / story)
     510: {"charId": 156},   # Sierra (wounded expression)
     520: {"charId": 36},    # Lina (prison expression)
@@ -756,6 +756,7 @@ ALT_CHARACTER_PORTRAITS: dict[int, list[tuple[str, int, dict[str, str]]]] = {
     ],
     10: [
         ("ef", 521, {"en": "Full Portrait", "ja": "立ち絵（全身）", "vi": "Chân dung toàn thân"}),
+        ("ef", 425, {"en": "Princess Maeve", "ja": "メーヴ王女", "vi": "Công chúa Maeve"}),
     ],
     12: [
         ("bf", 386, {"en": "Zoa Noble Tunic", "ja": "ゾーア礼服", "vi": "Lễ phục Zoa"}),

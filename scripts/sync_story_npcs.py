@@ -221,33 +221,6 @@ STORY_NPCS: list[dict[str, Any]] = [
         },
     },
     {
-        "id": 1007,
-        "portraitNum": 425,
-        "isFemale": True,
-        "name": {"en": "Princess Maeve", "ja": "メーヴ王女", "vi": "Công chúa Maeve"},
-        "origin": {"en": "Kingdom of Reeve", "ja": "リーヴェ王国", "vi": "Vương quốc Reeve"},
-        "roleSummary": {
-            "en": "Royal Princess of Reeve & Maiden of the Water Shrine",
-            "ja": "リーヴェ王国の王女・水の神殿の巫女姫",
-            "vi": "Công chúa Vương quốc Reeve & Người giữ Thánh điện Nước",
-        },
-        "biography": {
-            "en": "Gentle princess of House Reeve sheltered by loyal retainers during the empire's occupation. Bound by sacred duty to the Water Shrine, she slips away toward the ruins despite Runan's pleas, triggering the battle to save her.",
-            "ja": "滅びたリーヴェ王家の遺児である王女。一時は安全な場所へ保護されたものの、水の神殿への使命感から単身神殿へ向かい、リュナン軍が急行することになる。",
-            "vi": "Công chúa dòng dõi hoàng gia Reeve sống sót sau biến cố diệt vong. Mang trong mình trọng trách với Thánh điện Nước, nàng một mình tìm đường đến tàn tích khiến quân đoàn Runan phải gấp rút đuổi theo bảo vệ.",
-        },
-        "storyArc": {
-            "en": "Appears in Story Event 48 (MB48) and World Map Interludes 33 & 34 (MG1_GEVMSG33/34).",
-            "ja": "ストーリー会話48（MB48）およびワールドマップ幕間33・34（GEVMSG33/34）に登場。",
-            "vi": "Xuất hiện trong Hội thoại 48 (MB48) cùng hai Sự kiện chuyển tiếp 33 và 34 (MG1_GEVMSG33/34).",
-        },
-        "endingNote": {
-            "en": "Honors the memory of Reeve's royal line as peace returns to the southern heartlands.",
-            "ja": "平和を取り戻したリーヴェの地で、王家の記憶と祈りを守り続けた。",
-            "vi": "Tiếp tục gìn giữ truyền thống hoàng tộc Reeve khi hòa bình trở lại trên toàn cõi Lieberia.",
-        },
-    },
-    {
         "id": 1008,
         "portraitNum": 385,
         "isFemale": False,

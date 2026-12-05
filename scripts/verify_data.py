@@ -329,14 +329,22 @@ def main() -> int:
     ef521_enteh = next((pv for pv in enteh_pvs if pv.get("id") == "EF521"), None)
     if not ef521_enteh or (ef521_enteh.get("label") or {}) != {"en": "Full Portrait", "ja": "立ち絵（全身）", "vi": "Chân dung toàn thân"}:
         errors.append(f"characters.json: Enteh (#10) EF521 expected Full Portrait, got {ef521_enteh}")
+    ef425_enteh = next((pv for pv in enteh_pvs if pv.get("id") == "EF425"), None)
+    if not ef425_enteh or (ef425_enteh.get("label") or {}).get("en") != "Princess Maeve":
+        errors.append(f"characters.json: Enteh (#10) expected EF425 Princess Maeve portrait, got {ef425_enteh}")
+    enteh_ref_files = {d.get("fileId") for d in (char_by_id.get(10, {}).get("dialogueRefs") or [])}
+    if not {"MB1_MB48", "MG1_GEVMSG33"}.issubset(enteh_ref_files):
+        errors.append(f"characters.json: Enteh (#10) dialogueRefs missing MB1_MB48/MG1_GEVMSG33, got {sorted(enteh_ref_files)}")
+    if 1007 in char_by_id:
+        errors.append("characters.json: duplicate Story NPC #1007 (Princess Maeve) must be merged into Enteh (#10)")
 
-    # 1b. Portrait-Only Story NPCs (#1001..#1015) & corrected dialogue speaker names
+    # 1b. Portrait-Only Story NPCs (#1001..#1015, excluding merged #1007) & corrected dialogue speaker names
     rom_chars = [c for c in chars if not c.get("isPortraitOnlyNpc")]
     if len(rom_chars) != 268:
         errors.append(f"characters.json: expected 268 ROM unit records, got {len(rom_chars)}")
     story_npcs = [c for c in chars if c.get("isPortraitOnlyNpc")]
-    if len(story_npcs) != 15:
-        errors.append(f"characters.json: expected 15 portrait-only Story NPCs, got {len(story_npcs)}")
+    if len(story_npcs) != 14:
+        errors.append(f"characters.json: expected 14 portrait-only Story NPCs, got {len(story_npcs)}")
     for snpc in story_npcs:
         if snpc.get("rosterGroup") != "npc" or snpc.get("role") != "npc" or snpc.get("isPlayable"):
             errors.append(f"characters.json: Story NPC #{snpc.get('id')} invalid rosterGroup/role/isPlayable")
@@ -355,7 +363,6 @@ def main() -> int:
         (1004, "Bishop Law", "BF367", 8),
         (1005, "Ellet", "BF019", 2),
         (1006, "Count Tatus", "BF383", 2),
-        (1007, "Princess Maeve", "BF425", 3),
     ):
         got_sn = char_by_id.get(sn_id, {})
         if (got_sn.get("name") or {}).get("en") != exp_en or got_sn.get("portraitId") != exp_bf:
@@ -758,6 +765,8 @@ def main() -> int:
             if "[G:" in ja_s:
                 ja_g_leaks += ja_s.count("[G:")
             for tr in ent.get("turns") or []:
+                if tr.get("speakerCharId") == 1007:
+                    errors.append(f"dialogues.{item['id']}: recordId={ent.get('recordId')} still references merged #1007")
                 ja_t = (tr.get("text") or {}).get("ja") or ""
                 if "□" in ja_t:
                     ja_box_leaks += ja_t.count("□")
@@ -944,12 +953,14 @@ def main() -> int:
     for exp_eid, exp_cname in (
         ("EF006", "Mel"), ("EF012", "Cut Cavalier Prototype (EF012)"), ("EF058", "San"), ("EF334", "Sasha"), ("EF346", "Meriel"),
         ("EF386", "Zieg"), ("EF417", "Tia"), ("EF499", "Runan"), ("EF500", "Sennet"),
-        ("EF425", "Princess Maeve"), ("EF504", "Sasha"), ("EF505", "Stephanie"), ("EF506", "Theodora"), ("EF507", "Cut Royal Princess Prototype (EF507)"),
+        ("EF425", "Enteh (Princess Maeve)"), ("EF504", "Sasha"), ("EF505", "Stephanie"), ("EF506", "Theodora"), ("EF507", "Cut Royal Princess Prototype (EF507)"),
         ("EF513", "Holmes"), ("EF521", "Enteh"), ("EF525", "Tia"), ("EF533", "Zieg"), ("EF534", "Carla"),
     ):
         got_cname = (pa_by_id.get(exp_eid, {}).get("characterName") or {}).get("en")
         if got_cname != exp_cname:
             errors.append(f"animations.json: {exp_eid} expected characterName={exp_cname!r}, got {got_cname!r}")
+    if pa_by_id.get("EF425", {}).get("charId") != 10:
+        errors.append(f"animations.json: EF425 expected charId=10 (Enteh), got {pa_by_id.get('EF425', {}).get('charId')!r}")
     for grp in battle_groups:
         gp = grp.get("portraitPath")
         if gp and xbox_md5s:
