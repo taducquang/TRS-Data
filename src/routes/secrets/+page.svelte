@@ -5,6 +5,7 @@
 	import {
 		AlertTriangle,
 		Award,
+		BookOpen,
 		ChevronRight,
 		Compass,
 		ExternalLink,
@@ -13,7 +14,6 @@
 		KeyRound,
 		MapPin,
 		MessageSquareText,
-		ShieldAlert,
 		ShoppingBag,
 		Sparkles,
 		Swords,
@@ -40,7 +40,7 @@
 		WalkthroughData
 	} from '$lib/types';
 
-	type SecretTab = 'secrets' | 'treasures' | 'skills' | 'shops' | 'morse' | 'audit';
+	type SecretTab = 'secrets' | 'treasures' | 'skills' | 'shops' | 'morse' | 'others';
 	type OcusFilter = 'all' | 'top' | 'good' | 'avoid';
 
 	interface ShopsData {
@@ -1008,6 +1008,328 @@
 		}
 	];
 
+	interface OtherSecretGuide {
+		id: string;
+		category: 'combat' | 'glitch' | 'trick' | 'unlock';
+		badge: LocalizedText;
+		title: LocalizedText;
+		summary: LocalizedText;
+		charIds: number[];
+		itemIds?: number[];
+		steps: LocalizedText[];
+		warning?: LocalizedText;
+		creditName: string;
+		creditUrl: string;
+	}
+
+	const otherSecrets: OtherSecretGuide[] = [
+		{
+			id: 'triangle-attack',
+			category: 'combat',
+			badge: { en: 'Hidden Combat Art', ja: '隠し必殺技', vi: 'Tuyệt chiêu ẩn' },
+			title: {
+				en: 'Pegasus Sisters — Triangle Attack',
+				ja: 'ペガサス三姉妹 — トライアングルアタック',
+				vi: 'Tam Muội Pegasus — Đòn Tấn Công Tam Giác (Triangle Attack)'
+			},
+			summary: {
+				en: 'Although TearRing Saga omits any cut-in animation or skill name for legal reasons, the three Pegasus Sisters preserve the classic hidden Triangle Attack mechanic: surrounding a target guarantees a 100% Critical Hit.',
+				ja: '作中に専用演出や技名の表記はありませんが、ペガサス三姉妹（マーテル・フラウ・ヴェーヌ）が敵を囲むと伝統のトライアングルアタックが発動し、確定必殺となります。',
+				vi: 'Dù TearRing Saga không hiện tên kỹ năng hay hoạt cảnh riêng, ba chị em Kỵ sĩ Thiên mã (Martel, Frau, Verna) vẫn giữ cơ chế Đòn Tam Giác kinh điển: vây quanh mục tiêu để tung đòn Chí mạng 100%.'
+			},
+			charIds: [15, 34, 73],
+			steps: [
+				{
+					en: 'Recruit all three sisters: Martel (#15), Frau (#34), and eldest sister Verna (#73, joins on Holmes’s route).',
+					ja: 'マーテル・フラウ・ヴェーヌ（ホームズ軍）の3人全員を仲間にする。',
+					vi: 'Thu phục đủ cả 3 chị em: Martel (#15), Frau (#34) và chị cả Verna (#73 bên tuyến Holmes).'
+				},
+				{
+					en: 'Move two of the sisters into tiles adjacent to the target enemy so all three form a surrounding triangle around it (opposite or 3 orthogonal sides).',
+					ja: '先に2人のペガサス姉妹を敵の隣接マスへ配置し、3人目でその敵を囲む三角形になる位置から攻撃を仕掛ける。',
+					vi: 'Đặt 2 chị em đứng áp sát kẻ địch theo thế kẹp, rồi cho người thứ 3 bay vào ô còn lại tạo thế tam giác xung quanh mục tiêu.'
+				},
+				{
+					en: 'Initiate the attack with the 3rd sister to trigger a guaranteed Critical Hit (only nullified if the target possesses Crit Immunity / Awareness).',
+					ja: '3人目の攻撃は「必殺無効（見切り）」を持たない敵に対して100%必殺になる。',
+					vi: 'Đòn đánh của người thứ 3 tự động kích hoạt Chí mạng chắc chắn 100% (trừ khi địch có Miễn Chí mạng / Awareness).'
+				}
+			],
+			creditName: 'Fire Emblem WoD / RRPG.jp',
+			creditUrl: 'https://www.fireemblemwod.com/trs/ENG_trucos.htm'
+		},
+		{
+			id: 'krisheena-duplication',
+			category: 'glitch',
+			badge: { en: 'Famous Glitch', ja: '有名バグ・増殖', vi: 'Lỗi kinh điển' },
+			title: {
+				en: 'Krisheena Clone & Infinite Item Duplication Glitch',
+				ja: 'クリシーヌ増殖＆アイテム無限増殖バグ',
+				vi: 'Nhân bản Krishna & Nhân đôi Vật phẩm Vô hạn'
+			},
+			summary: {
+				en: 'One of TearRing Saga’s most famous PS1 exploits creates a duplicate Krisheena whose inventory pointer mirrors the original, allowing unlimited duplication of weapons, staves, and stat boosters.',
+				ja: '特定手順でクリシーヌを復活・会話させることで2人目のクリシーヌが出現し、編成画面を経由してアイテム・能力上昇薬・☆武器を無限複製できる有名なバグ技です。',
+				vi: 'Lỗi nổi tiếng nhất bản PS1: tạo ra một bản sao Krishna dùng chung vùng nhớ túi đồ với bản gốc, giúp nhân bản vô hạn vũ khí sao, trượng và thuốc tăng chỉ số.'
+			},
+			charIds: [87, 38, 14, 37],
+			itemIds: [171],
+			steps: [
+				{
+					en: 'Place Krisheena (#87), Shigen (#38), and Vega (#14) in Holmes’s party at Split 1 and trigger the Shigen–Vega event.',
+					ja: '第1編成でクリシーヌ・シゲン・ヴェガをホームズ隊へ入れ、シゲン＆ヴェガのイベントを見る。',
+					vi: 'Ở Chia quân 1, xếp Krishna (#87), Shigen (#38) và Vega (#14) vào đội Holmes và kích hoạt sự kiện Shigen – Vega.'
+				},
+				{
+					en: 'Have Krisheena fall in battle before clearing Map 29, then enter Morse Tower 6F and revive her with *Dakruon.',
+					ja: '29章以前にクリシーヌを一度戦闘不能（死亡）にし、モースの塔6Fで☆ダクリュオンを使って蘇生する。',
+					vi: 'Để Krishna tử trận trước Chương 29, sau đó vào Đền Hồi Sinh tầng 6 Tháp Morse và hồi sinh cô bằng *Dakruon.'
+				},
+				{
+					en: 'Re-enter Morse Tower, climb to 5F with revived Krisheena deployed, and have Shigen (or Holmes) talk to her — a duplicate Krisheena appears at the bottom of your party roster.',
+					ja: '再びモースの塔5Fへ進み、復活させたクリシーヌにシゲン（またはホームズ）で話しかけると部隊末尾に2人目が出現する。',
+					vi: 'Vào lại Tháp Morse lên tầng 5 cùng Krishna vừa hồi sinh và cho Shigen (hoặc Holmes) nói chuyện — một bản sao Krishna sẽ xuất hiện ở cuối danh sách quân.'
+				},
+				{
+					en: 'To duplicate items safely: put items into the CLONE’s inventory, exit the prep/inventory screen, and pull the items out from the ORIGINAL Krisheena.',
+					ja: '複製手順：増殖したいアイテムを「コピー（末尾側）」に預けて編成画面を閉じ、「オリジナル」側から引き出すと両方に残る。',
+					vi: 'Cách nhân đồ an toàn: cất đồ vào túi BẢN SAO ở cuối danh sách, thoát màn hình chuẩn bị, rồi rút đồ đó ra từ túi Krishna BẢN GỐC.'
+				}
+			],
+			warning: {
+				en: 'Caution: NEVER place items in the original and pull from the clone, and save in a separate slot before trying — reversing the direction can overwrite or erase items.',
+				ja: '注意：オリジナルに預けてコピーから引き出す逆手順はデータ上書き・アイテム消失の恐れがあるため厳禁です。必ず別セーブを残して実行してください。',
+				vi: 'Cảnh báo: TUYỆT ĐỐI không bỏ vào bản gốc rồi rút từ bản sao (ngược chiều sẽ ghi đè làm mất vật phẩm!). Luôn lưu riêng một file dự phòng trước khi thử.'
+			},
+			creditName: 'Fire Emblem WoD / Urawaza.in',
+			creditUrl: 'https://www.fireemblemwod.com/trs/ENG_trucos.htm'
+		},
+		{
+			id: 'star-weapon-50-kills',
+			category: 'combat',
+			badge: { en: 'Hidden Mechanic', ja: '隠し成長・呪い', vi: 'Cơ chế ẩn' },
+			title: {
+				en: '50-Kill Critical Weapons & Red-Star Curse Mechanic',
+				ja: '武器50キル「青★必殺覚醒」＆100キル「赤★呪い」仕様',
+				vi: 'Thức tỉnh Sao Xanh 50 mạng & Lời nguyền Sao Đỏ 100 mạng'
+			},
+			summary: {
+				en: 'Inherited from Genealogy of the Holy War, standard weapons track total enemy kills: passing 50 kills awakens a Blue Star that grants up to +50% Crit, while high kills risk turning into a cursed Red Star.',
+				ja: '通常武器は撃破数50を超えると青い★が付き、以降の撃破数に応じて最大+50%の必殺補正を得ます。一方100キル付近では使用者に反動を与える赤い呪い★へ変化することがあります。',
+				vi: 'Kế thừa từ Mộc Đế 4, vũ khí thường tự đếm số địch hạ gục: vượt mốc 50 mạng sẽ hiện Sao Xanh cộng tối đa +50% Chí mạng, nhưng lên 100 mạng có nguy cơ hóa Sao Đỏ phản dame.'
+			},
+			charIds: [12],
+			steps: [
+				{
+					en: '50–100 Kills (Blue Star): Once a weapon reaches 50 kills, every additional kill adds +1% Critical Rate (capping at +50% Crit at 100 kills).',
+					ja: '青★ボーナス：撃破50以降、1キルごとに必殺+1%（100キルで最大+50%）。アイコンが水色の間は安全。',
+					vi: 'Sao Xanh (50–100 mạng): Mỗi mạng hạ thêm từ mốc 50 trở đi cộng +1% Chí mạng (tối đa +50% ở 100 mạng).'
+				},
+				{
+					en: 'Red Star Curse: Upon hitting 100 kills, there is a (50 − Holder’s LUK)% chance the star turns Red (Cursed). In combat, a Red Star weapon has a (31 − LUK)% chance to backfire and damage its wielder.',
+					ja: '赤★（呪い）：100キル達成時に (50 - 所持者LUK)% で呪い状態になり、戦闘時 (31 - LUK)% で自傷ダメージが発生する。',
+					vi: 'Lời nguyền Sao Đỏ: Đạt 100 mạng có tỷ lệ (50 − LUK)% bị hóa Sao Đỏ; khi đánh có xác suất (31 − LUK)% tự làm bị thương chủ nhân.'
+				},
+				{
+					en: 'Immunity & Tip: Zieg (#12) is immune to Red Star self-damage, and equipping a high-LUK unit (or Miracle Charm) minimizes curse chance.',
+					ja: 'ジークは呪い効果を無効化できるほか、高LUKキャラに持たせることで赤★化や自傷率を大幅に抑えられます。',
+					vi: 'Mẹo: Zieg (#12) miễn nhiễm phản dame Sao Đỏ; ngoài ra hãy đưa vũ khí chạm mốc 100 cho nhân vật có LUK cao.'
+				}
+			],
+			creditName: 'Fire Emblem Wiki / Community Guides',
+			creditUrl: 'https://www.fireemblemwod.com/trs/ENG_trucos.htm'
+		},
+		{
+			id: 'double-magic-staff',
+			category: 'trick',
+			badge: { en: 'Item Trick', ja: '2本入手小ネタ', vi: 'Mẹo nhận đồ đôi' },
+			title: {
+				en: 'Obtain Two Copies of *Ensorcel (Magic Staff)',
+				ja: '☆まりょくの杖（Magic Staff）を2本入手する小ネタ',
+				vi: 'Mẹo nhận 2 cây trượng *Ensorcel (Tăng Ma lực +7)'
+			},
+			summary: {
+				en: 'During the Mars Temple event on Holmes’s route after Split 1, filling Mel’s inventory triggers an overflow quirk that deposits TWO copies of *Ensorcel (+7 MAG boost) into your Item Bank.',
+				ja: '第1編成後のホームズ隊マルス神殿イベントで、メルの持ち物を8個すべて埋めておくと、アイテムバンクに☆まりょくの杖がなぜか2本送られます。',
+				vi: 'Khi đến Đền Mars bên tuyến Holmes sau Chia quân 1, nếu túi đồ của Mel đã chật kín 8 ô thì kho đồ (Item Bank) sẽ tự động nhận được tận 2 cây trượng *Ensorcel.'
+			},
+			charIds: [21, 37],
+			itemIds: [121],
+			steps: [
+				{
+					en: 'Place Mel (#21) into Holmes’s squad during Split 1 so she attends the Mars Temple scene.',
+					ja: '第1編成でメルをホームズ隊側へ編成しておく。',
+					vi: 'Chuyển Mel (#21) sang đội Holmes ở Chia quân 1 để cô tham gia sự kiện Đền Mars.'
+				},
+				{
+					en: 'Before triggering the Mars Temple event, fill all 8 inventory slots on Mel with cheap items or staves.',
+					ja: 'マルス神殿のイベントに入る前に、メルのアイテム欄8枠をすべて埋めて満杯にしておく。',
+					vi: 'Trước khi vào Đền Mars, nhét đầy cả 8 ô hành trang của Mel bằng bất kỳ vật phẩm nào.'
+				},
+				{
+					en: 'View the Mars Temple cutscene — unable to add to Mel’s hands, the script overflows and stores 2 copies of *Ensorcel in your convoy.',
+					ja: 'イベント後、手持ちに入らない処理が重複してバンクに「☆まりょくの杖」が2本格納される。',
+					vi: 'Sau đoạn hội thoại, hệ thống xử lý tràn ô túi đồ sẽ gửi hẳn 2 cây *Ensorcel vào kho chung.'
+				}
+			],
+			creditName: 'RRPG.jp TearRing Saga Guide',
+			creditUrl: 'https://www.fireemblemwod.com/trs/ENG_trucos.htm'
+		},
+		{
+			id: 'dullahan-revive-arena',
+			category: 'trick',
+			badge: { en: 'Personal Weapon Secret', ja: '専用武器の隠し効果', vi: 'Hiệu ứng ẩn vũ khí' },
+			title: {
+				en: 'Shigen’s *Dullahan Auto-Revive & Arena Block',
+				ja: 'シゲン専用剣☆デュラハン：自動復活と闘技場の法則',
+				vi: 'Kiếm *Dullahan của Shigen: Tự Hồi Sinh & Cấm Đấu Trường'
+			},
+			summary: {
+				en: 'Shigen’s signature sword *Dullahan acts like an extra-charge Miracle Charm: if Shigen takes lethal damage while carrying it, it spends 1 durability to immediately restore him to full HP.',
+				ja: 'シゲン専用剣☆デュラハンは所持中に致死ダメージを受けても耐久を1消費してHP全快で即復活する隠し効果があります（エリクサー所持時はそちらを優先消費）。',
+				vi: 'Thanh kiếm riêng *Dullahan của Shigen có hiệu ứng ẩn tự động hồi đầy HP ngay khi anh bị hạ gục (tốn 1 độ bền; ưu tiên tiêu thụ Elixir nếu đang mang).'
+			},
+			charIds: [38],
+			itemIds: [23, 131, 132],
+			steps: [
+				{
+					en: 'Priority order: If Shigen also carries an Elixir (131), the game consumes the Elixir instead of a *Dullahan durability point — store spare Elixirs elsewhere if you want *Dullahan to trigger.',
+					ja: '消費優先順位：手持ちにエリクサーがある場合はエリクサーが先に消費されます。',
+					vi: 'Thứ tự ưu tiên: Nếu Shigen cầm Elixir, game sẽ dùng Elixir trước khi trừ độ bền kiếm.'
+				},
+				{
+					en: 'Arena restriction: Because *Dullahan grants auto-revive, Shigen is blocked from entering any Arena while *Dullahan is in his inventory (deposit it in the supply bank first).',
+					ja: '闘技場制限：☆デュラハンを手持ちに入れたままでは闘技場に入場できないため、利用時はバンク等へ預ける必要があります。',
+					vi: 'Lưu ý Đấu trường: Khi trong người đang cầm *Dullahan, Shigen không thể bước vào Đấu trường — hãy cất kiếm vào kho trước.'
+				}
+			],
+			creditName: 'Fire Emblem Wiki / Community Mechanics Notes',
+			creditUrl: 'https://www.fireemblemwod.com/trs/ENG_trucos.htm'
+		},
+		{
+			id: 'narcus-gold-dodge',
+			category: 'trick',
+			badge: { en: 'Gold Saver', ja: '資金防衛テクニック', vi: 'Mẹo giữ tiền' },
+			title: {
+				en: 'Map 9 (BM90): Dodging Narcus’s Half-Gold Tax & Guild Key Tile',
+				ja: '第9章 ナルサスの所持金半減対策＆ギルドのカギ拾い',
+				vi: 'Chương 9 (BM90): Né Thuế Cướp 50% Vàng của Narcus'
+			},
+			summary: {
+				en: 'Recruiting Narcus on Map 9 triggers a scripted end-of-map cutscene where he steals half of Runan’s liquid gold. Plan ahead before finishing the map so you lose almost nothing.',
+				ja: '第9章でナルサスを仲間にすると、クリア時にリュナン軍の手持ち資金を半分盗んでいきます。事前に資金を使い切るか換金袋のまま残して被害を防ぎましょう。',
+				vi: 'Thu phục Narcus ở Chương 9 sẽ kích hoạt cảnh cuối màn tên trộm này cuỗm mất một nửa tiền mặt của Runan. Hãy tiêu bớt tiền hoặc giữ nguyên Túi vàng trước khi qua màn!'
+			},
+			charIds: [13, 1],
+			itemIds: [138],
+			steps: [
+				{
+					en: 'Before seizing Map 9, spend Runan’s pooled Gold at the Map 9 shop / Secret House (4, 2) or leave Gold Bags unsold in unit inventories.',
+					ja: 'クリア前に第9章の武器屋や秘密の店（要カギ）で買い物を済ませ、金塊系アイテムは売らずに保持しておく。',
+					vi: 'Trước khi kết thúc Chương 9, tiêu hết tiền tại cửa hàng hoặc giữ nguyên Túi vàng trong rương chưa bán.'
+				},
+				{
+					en: 'Move Narcus 2 tiles east of his starting position to (22, 13) to pick up the hidden *Member Key, then send a unit to NW house (4, 2) for Map 9’s Secret Shop.',
+					ja: 'ナルサス加入地点から東へ2マスの砂地 (22, 13) で「☆ギルドのカギ」を拾い、すぐ北西の民家 (4, 2) の秘密の店で所持金を投資する。',
+					vi: 'Cho Narcus đi 2 ô về đông tới (22, 13) để nhặt *Member Key (Guild Key), rồi vào ngay ngôi nhà tây bắc (4, 2) mua hàng hiếm.'
+				}
+			],
+			creditName: 'GameFAQs / Fire Emblem WoD',
+			creditUrl: 'https://www.fireemblemwod.com/trs/ENG_trucos.htm'
+		},
+		{
+			id: 'skill-cap-dakruon-transfer',
+			category: 'trick',
+			badge: { en: 'Advanced Routing', ja: '上級テクニック', vi: 'Kỹ thuật nâng cao' },
+			title: {
+				en: '6-Skill Dojo Cap Bypass & *Dakruon Route Transfer',
+				ja: 'スキル6枠上限回避（下馬/変身）＆☆ダクリュオン移籍技',
+				vi: 'Vượt giới hạn 6 Kỹ năng ở Võ đường & Chuyển quân bằng *Dakruon'
+			},
+			summary: {
+				en: 'Two clever engine quirks: temporarily hiding class-bound skills so 6/6 units can learn Dojo skills, and reviving fallen Runan-route allies to shift them into Holmes’s free-roam squad.',
+				ja: '訓練所では「現在表示されているスキル数」のみを参照するため、下馬や変身で空きを作って習得できます。また第3編成前に☆ダクリュオンを使うとリュナン軍キャラもホームズ隊に合流できます。',
+				vi: 'Hai mẹo cực hay từ cơ chế game: xuống ngựa/biến hình để tạm ẩn kỹ năng nghề giúp học thêm kỹ năng ở Võ đường, và dùng *Dakruon để chuyển tướng nhánh Runan sang đội Holmes luyện cấp.'
+			},
+			charIds: [13, 37],
+			itemIds: [171],
+			steps: [
+				{
+					en: '6-Skill Bypass: Mounted knights or Narcus when disguised lose innate class skills while transformed/dismounted — freeing a temporary slot to buy a skill at Brahd or learn a Map 30 Dojo art.',
+					ja: 'スキル枠圧縮：騎乗系は下馬する、ナルサスは別兵種へ変身することで一時的に個人スキル枠を空け、7つ目のスキルを習得可能。',
+					vi: 'Vượt mốc 6 kỹ năng: Kỵ sĩ xuống ngựa (hoặc Narcus hóa thân sang nghề khác) sẽ tạm ẩn kỹ năng mặc định của nghề, tạo ô trống tạm thời để học thêm kỹ năng mới ở Võ đường.'
+				},
+				{
+					en: '*Dakruon Route Transfer: Letting an ally on Runan’s route fall before Map 29 and reviving them at Morse Tower 6F places them in Holmes’s party (enabling World Map & Arena grinding before Split 3).',
+					ja: 'ダクリュオン移籍：リュナン軍の育成したいキャラを24〜26章で一度倒れさせ、第3編成前にモースの塔6Fで蘇生するとホームズ隊に加わり、遭遇戦・闘技場で自由に鍛えられる。',
+					vi: 'Chuyển nhánh bằng *Dakruon: Để một tướng nhánh Runan tử trận trước Chia quân 3 rồi hồi sinh tại tầng 6 Tháp Morse sẽ đưa họ về đội Holmes để cày cấp tự do.'
+				}
+			],
+			creditName: 'RRPG.jp / Community Walkthroughs',
+			creditUrl: 'https://www.fireemblemwod.com/trs/ENG_trucos.htm'
+		},
+		{
+			id: 'true-ending-sound-room',
+			category: 'unlock',
+			badge: { en: 'Post-Game & Secrets', ja: '隠しセリフ・特典', vi: 'Mở khóa & Hậu truyện' },
+			title: {
+				en: '“True Genesis of Lieberia” All-Alive Epilogue & Extras',
+				ja: '全員生存隠しイベント「真実のリーベリア創世記」＆特典仕様',
+				vi: 'Lời thoại ẩn Kết thúc “Khởi nguyên Lieberia” & Tính năng phụ'
+			},
+			summary: {
+				en: 'Clear Map 40 with every recruited playable ally alive (including revived units) to unlock extra world-lore epilogue dialogue from Holmes at West Senay Sea, alongside Clear Data & Sound Room rules.',
+				ja: '仲間を1人も失わず（モースの塔での蘇生込みで）最終章をクリアすると、セネー海西のエピローグでホームズが世界の真実を語る追加セリフが解放されます。',
+				vi: 'Hoàn thành Chương 40 với toàn bộ đồng minh đã thu phục đều còn sống (tính cả người được hồi sinh bằng *Dakruon) để mở khóa đoạn thoại bí mật của Holmes về nguồn gốc thế giới.'
+			},
+			charIds: [37, 1, 10, 20],
+			steps: [
+				{
+					en: 'All-Alive Epilogue: Keep all recruited allies alive (any fallen unit revived via *Dakruon counts as alive!). Holmes delivers extra lore dialogue on the continent’s true creation.',
+					ja: '隠しエピローグ条件：クリア時点で仲間全員生存（未加入NGだが、蘇生済みならOK）。ホームズの追加セリフが発生。',
+					vi: 'Điều kiện mở thoại ẩn: Giữ toàn bộ nhân vật đã thu phục đều còn sống lúc qua Chương 40 (người được hồi sinh bằng *Dakruon vẫn được tính!).'
+				},
+				{
+					en: 'Clear Save & Sound Room: TearRing Saga has no New Game+ stat carry-over, but saving Clear Data unlocks 2-Player VS Mode squads, while Sound Room tracks unlock as you hear them and save.',
+					ja: '周回・サウンドテスト：強くてニューゲームは非搭載ですが、クリアデータから2P対戦モード用データを保存でき、サウンドルームは再生後にセーブすることで順次解放されます。',
+					vi: 'Clear Save & Sound Room: Game không có chế độ chơi lại giữ cấp (New Game+), nhưng Clear Data dùng để đấu 2P VS Arena và Phòng Nhạc sẽ mở khóa các bản nhạc bạn đã nghe qua rồi lưu game.'
+				}
+			],
+			creditName: 'RRPG.jp / Fire Emblem WoD',
+			creditUrl: 'https://www.fireemblemwod.com/trs/ENG_trucos.htm'
+		}
+	];
+
+	const communitySources = [
+		{
+			name: 'Fire Emblem WoD — TearRing Saga Tricks & Secrets (ENG_trucos.htm)',
+			note: {
+				en: 'Source reference for the Pegasus Triangle Attack, Krisheena cloning exploit, Letena & Raquel chains, and secret maps.',
+				ja: 'トライアングルアタック、クリシーヌ増殖技、レティーナ＆ラケル関連の攻略情報元。',
+				vi: 'Nguồn tham khảo Đòn Tam Giác Pegasus, lỗi nhân bản Krishna, chuỗi Letena & Raquel và các mẹo bí mật.'
+			},
+			url: 'https://www.fireemblemwod.com/trs/ENG_trucos.htm'
+		},
+		{
+			name: 'RRPG.jp — TearRing Saga (PS1) Strategy & Secrets Archive',
+			note: {
+				en: 'Japanese community documentation covering Double Magic Staff overflow, 6-skill bypass, *Dakruon transfers, and the All-Alive epilogue.',
+				ja: '☆まりょくの杖2本入手、スキル枠圧縮、☆ダクリュオン移籍、全員生存エンディング等の詳細情報元。',
+				vi: 'Tư liệu cộng đồng Nhật Bản về mẹo 2 trượng Ma lực, vượt giới hạn 6 kỹ năng, chuyển nhánh *Dakruon và thoại kết thúc ẩn.'
+			},
+			url: 'https://rrpg.jp/'
+		},
+		{
+			name: 'Fire Emblem Wiki & GameFAQs Community Guides',
+			note: {
+				en: 'Detailed formulas and notes for 50/100-kill Star Weapons, Red-Star curses, *Dullahan priority rules, and Sound Room unlocks.',
+				ja: '50キル青★＆100キル赤★の確率計算、☆デュラハン優先仕様、サウンドルーム解放条件の解説元。',
+				vi: 'Tổng hợp công thức vũ khí 50/100 mạng, cơ chế tự hồi sinh *Dullahan, mẹo giữ tiền Chương 9 và Phòng Nhạc.'
+			},
+			url: 'https://fireemblemwiki.org/'
+		}
+	];
+
 	let wtData = $state<WalkthroughData | null>(null);
 	let items = $state<TrsItem[]>([]);
 	let characters = $state<Character[]>([]);
@@ -1045,7 +1367,7 @@
 
 	onMount(async () => {
 		const qTab = page.url.searchParams.get('tab');
-		if (qTab && ['secrets', 'treasures', 'skills', 'shops', 'morse', 'audit'].includes(qTab)) {
+		if (qTab && ['secrets', 'treasures', 'skills', 'shops', 'morse', 'others'].includes(qTab)) {
 			activeTab = qTab as SecretTab;
 		}
 		try {
@@ -1138,29 +1460,6 @@
 		if (!shopsData) return [];
 		return shopsData.entries.filter((e) => Number(e.kind) === 3 || Number(e.sub) === 4);
 	});
-
-	function rewriteAssetUrlsInHtml(htmlStr: string, isAudit = false): string {
-		let out = htmlStr
-			.replace(/<div class="section-head">[\s\S]*?<\/div>/, '')
-			.replace(/\bWellt\b/g, 'Welt')
-			.replace(/\bKodda\s*\(Codha\)/gi, 'Codha')
-			.replace(/\bCodha\s*\(Kodda\)/gi, 'Codha')
-			.replace(/src="assets\/([^"]+)"/g, (_, p1) => `src="${assetUrl(`assets/${p1}`)}"`);
-
-		if (!isAudit) {
-			out = out
-				.replace(/<details[^>]*id="sec-m25-treasures"[^>]*>[\s\S]*?<\/details>/, '')
-				.replace(
-					/<div class="vis-box">\s*<h3>Morse Tower 1F[\s\S]*?<\/h3>[\s\S]*?<\/figure>\s*<\/div>\s*<\/div>/,
-					''
-				)
-				.replace(
-					/<div class="vis-box">\s*<h3>Holmes[\s\S]*?Key Nodes[\s\S]*?<\/h3>[\s\S]*?<\/figure>\s*<\/div>\s*<\/div>/,
-					''
-				);
-		}
-		return out;
-	}
 </script>
 
 <svelte:head>
@@ -1308,9 +1607,9 @@
 			</h1>
 			<p class="max-w-3xl text-sm text-trs-muted">
 				{loc({
-					en: 'Missable recruitment chains (Letena vs. Rebecca, Plum, Raffin), Dialogue Choices affecting characters, Party Splits 1–3, Ocus Mayor’s Treasury & Map 25 buried treasures, Skill Houses, Secret Shops & Arenas, and Morse Tower 1F–6F.',
-					ja: '限定加入ルート（レティーナ／リベカ・プラム・ラフィン）、部隊編成1〜3、オーカス宝物庫＆25章砂漠の財宝、スキル道場、秘密の店＆闘技場、モースの塔を網羅。',
-					vi: 'Chuỗi thu phục ẩn (Letena vs. Rebecca, Plum, Raffin), Chia quân 1–3, Kho báu Ocus & Sa mạc Chương 25, Nhà học Kỹ năng, Cửa hàng Bí mật & Đấu trường và Tháp Morse.'
+					en: 'Missable recruitment chains (Letena vs. Rebecca, Plum, Raffin), Dialogue Choices affecting characters, Party Splits 1–3, Ocus Mayor’s Treasury & Map 25 buried treasures, Skill Houses, Secret Shops & Arenas, Morse Tower 1F–6F, and community-discovered tricks.',
+					ja: '限定加入ルート（レティーナ／リベカ・プラム・ラフィン）、キャラクター運命分岐会話、部隊編成1〜3、オーカス宝物庫＆25章砂漠の財宝、スキル道場、秘密の店＆闘技場、モースの塔、各種裏技・小ネタを網羅。',
+					vi: 'Chuỗi thu phục ẩn (Letena vs. Rebecca, Plum, Raffin), Lựa chọn hội thoại, Chia quân 1–3, Kho báu Ocus & Sa mạc Chương 25, Nhà học Kỹ năng, Cửa hàng Bí mật & Đấu trường, Tháp Morse và các mẹo bí mật cộng đồng.'
 				})}
 			</p>
 		</div>
@@ -1371,18 +1670,18 @@
 				: 'border-transparent text-trs-muted hover:border-trs-border-strong hover:text-trs-ink'}"
 		>
 			<TowerControl class="size-4" aria-hidden="true" />
-			<span>{loc({ en: 'Morse Tower 1F–6F & Skirmishes', ja: 'モースの塔・遭遇戦', vi: 'Tháp Morse 1F–6F' })}</span>
+			<span>{loc({ en: 'Morse Tower 1F–6F & Skirmishes', ja: 'モースの塔・遭遇戦', vi: 'Tháp Morse 1F–6F & Tái chiến' })}</span>
 		</button>
 		<button
 			type="button"
-			onclick={() => (activeTab = 'audit')}
+			onclick={() => (activeTab = 'others')}
 			class="-mb-px flex items-center gap-2 border-b-2 px-4 py-3 font-semibold transition {activeTab ===
-			'audit'
+			'others'
 				? 'border-trs-gold text-trs-heading'
 				: 'border-transparent text-trs-muted hover:border-trs-border-strong hover:text-trs-ink'}"
 		>
-			<ShieldAlert class="size-4" aria-hidden="true" />
-			<span>{loc({ en: 'ROM & Ghidra Audit', ja: 'ROM・Ghidra監査', vi: 'Kiểm toán ROM & Ghidra' })}</span>
+			<Sparkles class="size-4" aria-hidden="true" />
+			<span>{loc({ en: 'Others', ja: 'その他・裏技', vi: 'Khác & Mẹo ẩn' })}</span>
 		</button>
 	</div>
 
@@ -3112,7 +3411,11 @@
 								<div class="flex items-center justify-between gap-2 p-3">
 									<div>
 										<div class="font-display text-sm font-bold text-trs-heading">
-											Morse Tower {fl.floor}
+											{loc({
+												en: `Morse Tower ${fl.floor}`,
+												ja: `モースの塔 ${fl.floor}`,
+												vi: `Tháp Morse ${fl.floor}`
+											})}
 										</div>
 										<div class="text-xs text-trs-muted">{loc(fl.note)}</div>
 									</div>
@@ -3125,21 +3428,275 @@
 					</div>
 				</section>
 
-				<!-- World Map / Skirmishes / Morse Notes -->
-				<section class="trs-card p-5 sm:p-6">
-					<div class="prose-trs overflow-x-auto">
-						{@html rewriteAssetUrlsInHtml(wtData.worldHtml)}
-					</div>
-				</section>
+				<!-- Localized World Map / Skirmishes / Morse Notes -->
+				<div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
+					<!-- World Map Travel & Skirmishes -->
+					<section class="trs-card space-y-3 p-5">
+						<h3 class="border-b border-trs-border pb-2 font-display text-base font-bold text-trs-heading">
+							{loc({
+								en: 'World Map Travel & Skirmishes (Chapters 1–10 vs. 11+)',
+								ja: '大陸マップ移動＆遭遇戦（1〜10章 vs 11章以降）',
+								vi: 'Di chuyển Bản đồ Thế giới & Tái chiến (Chương 1–10 vs. 11+)'
+							})}
+						</h3>
+						<ul class="space-y-2 text-xs leading-relaxed text-trs-ink">
+							<li>
+								<strong>{loc({ en: 'Chapters 1–10:', ja: '第1〜10章:', vi: 'Chương 1–10:' })}</strong>
+								{loc({
+									en: 'Strictly linear progression along Runan’s route, punctuated only by scripted palace/harbor stops (Welt Palace after Map 1, Port Torus between Maps 8 and 9).',
+									ja: 'リュナン軍のみの一本道進行。第1章後のウェルト王宮や第8〜9章間のトルス港など定型拠点のみ立ち寄ります。',
+									vi: 'Hành trình tuyến tính theo đội Runan, chỉ dừng tại các trạm cốt truyện (Hoàng cung Welt sau Chương 1, Cảng Torus giữa Chương 8–9).'
+								})}
+							</li>
+							<li>
+								<strong>{loc({ en: 'Chapter 11+:', ja: '第11章以降:', vi: 'Chương 11+:' })}</strong>
+								{loc({
+									en: 'Holmes unlocks free World Map backtracking between Isla, Brahd, Taurus Coast, and monster caves, enabling repeatable training skirmishes and forge/skill shop visits.',
+									ja: '第1編成以降、ホームズ隊はイスラ島・ブラード・トーラス海岸・各地の洞窟を自由に行き来でき、遭遇戦での経験値稼ぎや鍛冶・スキル習得が可能です。',
+									vi: 'Từ Chia quân 1 trở đi, quân Holmes được tự do quay lại các thị trấn, đánh quái tái chiến ở đầm lầy/hang động để luyện cấp, rèn đồ và mua kỹ năng.'
+								})}
+							</li>
+						</ul>
+					</section>
+
+					<!-- Holmes's Skirmishes & Caves -->
+					<section class="trs-card space-y-3 p-5">
+						<h3 class="border-b border-trs-border pb-2 font-display text-base font-bold text-trs-heading">
+							{loc({
+								en: 'Holmes’s Repeatable Skirmishes & Treasure Caves',
+								ja: 'ホームズ隊の主な遭遇戦スポット・洞窟',
+								vi: 'Các bãi Tái chiến & Hang kho báu của Holmes'
+							})}
+						</h3>
+						<ul class="space-y-2 text-xs leading-relaxed text-trs-ink">
+							<li>
+								<strong>{loc({ en: 'Taurus Coast & Plains:', ja: 'トーラス海岸・草原:', vi: 'Bờ biển & Thảo nguyên Taurus:' })}</strong>
+								{loc({
+									en: 'Roaming Taurus bandits and mercenaries carrying Gold Bags and early weapons.',
+									ja: '金貨の袋や序盤武器を落とす山賊・傭兵との遭遇戦スポット。',
+									vi: 'Lũ cướp và lính đánh thuê mang Túi vàng cùng vũ khí cơ bản.'
+								})}
+							</li>
+							<li>
+								<strong>{loc({ en: 'Isla Swamp & Ruined Shrine:', ja: 'イスラ沼地・廃神殿:', vi: 'Đầm lầy Isla & Phế tích:' })}</strong>
+								{loc({
+									en: 'Repeatable Zombies, Grey Mummies, Skeletons, Harpies, and Gargoyles — the classic EXP and class-training farm on Holmes’s route.',
+									ja: 'ゾンビ・マミー・スケルトン・ガーゴイルが繰り返し出現する定番のレベル上げ聖地。',
+									vi: 'Bãi luyện cấp kinh điển với Zombie, Xác ướp, Bộ xương, Harpy và Gargoyle.'
+								})}
+							</li>
+							<li>
+								<strong>{loc({ en: 'Granite, Mermel & Erial Caves:', ja: 'グラニット／メルメル／エリアール洞窟:', vi: 'Hang Granite, Mermel & Erial:' })}</strong>
+								<span class="mr-1">
+									{loc({
+										en: 'High-level Savages, Dragon Zombies, Arch Ogres, Witches, and Dark Mages; treasure caves contain',
+										ja: '上級魔物が出現し、お宝部屋では重要装備を入手可能：',
+										vi: 'Quái vật cấp cao (Dragon Zombie, Arch Ogre, Dark Mage); hang kho báu chứa:'
+									})}
+								</span>
+								<span class="inline-flex flex-wrap items-center gap-1.5 align-middle">
+									{@render itemChip(155, '*Goddess Shield')}
+									{@render itemChip(115, '*Save')}
+								</span>
+							</li>
+							<li>
+								<strong>{loc({ en: 'Ligria Bridge & Desert Oasis:', ja: 'リグリア跳ね橋・砂漠のオアシス:', vi: 'Cầu Ligria & Ốc đảo Sa mạc:' })}</strong>
+								<span class="mr-1">
+									{loc({
+										en: 'Optional late-route stops; clearing Desert Oasis unlocks chests with',
+										ja: '終盤の寄り道スポット。オアシス制圧で貴重な聖書などを入手：',
+										vi: 'Các điểm phụ cuối tuyến; quét sạch Ốc đảo Sa mạc mở rương chứa:'
+									})}
+								</span>
+								<span class="inline-flex flex-wrap items-center gap-1.5 align-middle">
+									{@render itemChip(157, '*Reeve Codex')}
+								</span>
+							</li>
+						</ul>
+					</section>
+
+					<!-- Morse Tower 1F-6F Mechanics -->
+					<section class="trs-scroll-frame space-y-3 p-5 lg:col-span-2">
+						<h3 class="border-b border-trs-border pb-2 font-display text-base font-bold text-trs-heading">
+							{loc({
+								en: 'Morse Tower 1F–5F Chest Rules & 6F Revival Shrine',
+								ja: 'モースの塔 1F〜5Fの仕様 ＆ 6F蘇生の神殿ガイド',
+								vi: 'Quy tắc Rương 1F–5F Tháp Morse & Đền Hồi Sinh Tầng 6'
+							})}
+						</h3>
+						<ul class="grid grid-cols-1 gap-3 text-xs leading-relaxed text-trs-ink md:grid-cols-2">
+							<li class="rounded-lg border border-trs-border bg-trs-surface p-3">
+								<strong class="text-trs-heading">{loc({ en: 'Unlock & Floor Progression:', ja: '解放時期と進み方:', vi: 'Thời điểm mở & Cách leo tháp:' })}</strong>
+								<p class="mt-1">
+									{loc({
+										en: 'Unlocks on Holmes’s route after Map 30. Clearing each floor opens the exit stairs to advance upward or retreat to the World Map.',
+										ja: '第30章クリア後にホームズ軍で解放。各階の敵を全滅させると階段が開き、次階層または大陸マップへの帰還を選べます。',
+										vi: 'Mở khóa bên nhánh Holmes sau Chương 30. Tiêu diệt hết địch mỗi tầng sẽ mở cầu thang lên tầng tiếp theo hoặc rút về Bản đồ Thế giới.'
+									})}
+								</p>
+							</li>
+							<li class="rounded-lg border border-trs-border bg-trs-surface p-3">
+								<strong class="text-trs-heading">{loc({ en: 'Chest RNG & 10-Climb Limit:', ja: '宝箱のランダム抽選＆10回上限:', vi: 'Cơ chế Rương ngẫu nhiên & Giới hạn 10 lần:' })}</strong>
+								<p class="mt-1">
+									{loc({
+										en: 'Chests on 1F–5F roll random rare drops (stat boosters, elemental shields, Occult Books, Dragon Flutes, and rare Swift Potion on 5F). Save on the World Map before entering; chests stop refilling after 10 climbs.',
+										ja: '1F〜5Fの宝箱は入塔時に中身（各種ドーピング薬・5FのMOVプラス等）が抽選されます。入る前にセーブ必須。また攻略10回目以降は中身が補充されなくなります。',
+										vi: 'Rương 1F–5F quay thưởng ngẫu nhiên đồ hiếm (thuốc chỉ số, khiên nguyên tố, Swift Potion / MOV+ ở 5F). Hãy Save ngoài bản đồ trước khi vào; sau 10 lần leo rương sẽ ngừng làm mới.'
+									})}
+								</p>
+								<div class="mt-1.5 flex flex-wrap gap-1.5">
+									{@render itemChip(154, 'Swift Potion')}
+								</div>
+							</li>
+							<li class="rounded-lg border border-trs-border bg-trs-surface p-3">
+								<strong class="text-trs-heading">{loc({ en: '1F–5F Hazards & Thief Warning:', ja: '1F〜5Fの危険エネミー＆盗賊注意:', vi: 'Mối nguy 1F–5F & Cảnh báo Đạo tặc:' })}</strong>
+								<p class="mt-1">
+									{loc({
+										en: 'Watch for Thieves wielding Thief’s Dagger stealing valuables on 1F–3F/5F, Lv 30 Arch Ogres on 4F, and Lv 30 Priests casting Bolganone on 5F. Talk to Krisheena (#87) on 5F if she took *Dakruon earlier.',
+										ja: '1F〜3F・5Fの「シーフソード」持ちによる盗難と、5Fの「ボルガノン」持ち高レベル司祭に警戒。もしクリシーヌが☆ダクリュオンを持って離脱していた場合、5Fでシゲン／ホームズで話しかけて回収できます。',
+										vi: 'Cẩn thận trộm cầm Thief’s Dagger giật đồ quý ở 1F–3F/5F và tu sĩ Lv 30 dùng Bolganone ở 5F. Nếu Krishna từng mang *Dakruon bỏ đi, hãy nói chuyện với cô ở 5F bằng Shigen hoặc Holmes để lấy lại.'
+									})}
+								</p>
+								<div class="mt-1.5 flex flex-wrap gap-1.5">
+									{@render itemChip(17, "Thief's Dagger")}
+									{@render itemChip(82, 'Bolganone')}
+									{@render itemChip(171, '*Dakruon')}
+								</div>
+							</li>
+							<li class="rounded-lg border border-trs-border bg-trs-surface p-3">
+								<strong class="text-trs-heading">{loc({ en: '6F Revival Shrine (Altar) & Fixed Chests:', ja: '6F 蘇生の神殿＆固定宝箱:', vi: 'Tầng 6: Đền Hồi Sinh & Hai rương cố định:' })}</strong>
+								<p class="mt-1">
+									{loc({
+										en: 'Bring *Dakruon to revive up to 3 fallen allies (also transfers dead Runan-route allies to Holmes if done before Split 3). Two fixed chests contain *Goddess Shield and *Canticle.',
+										ja: '「☆ダクリュオン」を持ち込むと死亡した仲間を最大3人まで蘇生可能。奥の固定宝箱2つから「☆めがみのたて」と「☆プレリュード」を確定入手できます。',
+										vi: 'Mang *Dakruon lên bàn thờ tầng 6 để hồi sinh tối đa 3 đồng minh đã tử trận. Hai rương cố định chắc chắn cho *Goddess Shield và sách phép *Canticle.'
+									})}
+								</p>
+								<div class="mt-1.5 flex flex-wrap gap-1.5">
+									{@render itemChip(171, '*Dakruon')}
+									{@render itemChip(155, '*Goddess Shield')}
+									{@render itemChip(98, '*Canticle')}
+								</div>
+							</li>
+						</ul>
+					</section>
+				</div>
 			</div>
 
 		{:else}
-			<!-- ROM & Ghidra Audit -->
-			<section class="trs-card p-5 sm:p-6">
-				<div class="prose-trs overflow-x-auto">
-					{@html rewriteAssetUrlsInHtml(wtData.auditHtml, true)}
+			<!-- Tab: Others (Researched Secrets, Tricks, Glitches & Community Credits) -->
+			<div class="space-y-6">
+				<div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-trs-border bg-trs-surface-alt/80 px-4 py-2.5 text-xs text-trs-muted">
+					<span class="flex items-center gap-2 font-semibold text-trs-heading">
+						<Sparkles class="size-4 text-trs-gold-strong" aria-hidden="true" />
+						<span>
+							{loc({
+								en: 'Community-discovered combat tricks, glitches, and hidden mechanics — click any portrait or item badge for full details.',
+								ja: 'コミュニティで発見された隠し仕様・裏技・小ネタ集。顔アイコンやアイテムバッジをクリックして詳細を確認できます。',
+								vi: 'Tổng hợp tuyệt chiêu ẩn, lỗi kinh điển và mẹo chơi được cộng đồng khám phá — nhấn vào chân dung hoặc vật phẩm để xem chi tiết.'
+							})}
+						</span>
+					</span>
 				</div>
-			</section>
+
+				<div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
+					{#each otherSecrets as sec (sec.id)}
+						<article class="trs-scroll-frame flex flex-col justify-between space-y-3 p-5">
+							<div class="space-y-3">
+								<div class="flex flex-wrap items-center justify-between gap-2">
+									<span
+										class="rounded-full border px-2.5 py-0.5 text-[11px] font-bold {sec.category === 'glitch'
+											? 'border-[#9e2a2b]/35 bg-[#fdf2f0] text-[#9e2a2b]'
+											: sec.category === 'combat'
+												? 'border-[#1d754e]/35 bg-[#eff8f3] text-[#1d754e]'
+												: sec.category === 'unlock'
+													? 'border-[#26497a]/35 bg-[#f0f5fc] text-[#26497a]'
+													: 'border-[#8f7a3e] bg-[#c89a3c]/20 text-trs-heading'}"
+									>
+										{loc(sec.badge)}
+									</span>
+									<a
+										href={sec.creditUrl}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="inline-flex items-center gap-1 rounded border border-trs-border bg-trs-surface-alt px-2 py-0.5 text-[10px] font-semibold text-trs-muted hover:border-trs-gold hover:text-trs-heading"
+									>
+										<span>{sec.creditName}</span>
+										<ExternalLink class="size-3" aria-hidden="true" />
+									</a>
+								</div>
+
+								<h2 class="font-display text-lg font-bold text-trs-heading">
+									{loc(sec.title)}
+								</h2>
+
+								<p class="text-xs leading-relaxed text-trs-ink">
+									{loc(sec.summary)}
+								</p>
+
+								<!-- Character Portraits & Related Items -->
+								<div class="flex flex-wrap items-center gap-1.5 rounded-lg border border-trs-border/70 bg-trs-surface-alt/60 p-2.5">
+									{#each sec.charIds as cid (`sec-${sec.id}-c-${cid}`)}
+										{@render charChip(cid, `#${cid}`)}
+									{/each}
+									{#if sec.itemIds && sec.itemIds.length > 0}
+										{#each sec.itemIds as iid (`sec-${sec.id}-i-${iid}`)}
+											{@render itemChip(iid, `#${iid}`)}
+										{/each}
+									{/if}
+								</div>
+
+								<!-- Step-by-step Instructions -->
+								<ol class="list-decimal space-y-1.5 pl-4 text-xs leading-relaxed text-trs-ink">
+									{#each sec.steps as step, sidx (`${sec.id}-s-${sidx}`)}
+										<li>{loc(step)}</li>
+									{/each}
+								</ol>
+
+								{#if sec.warning}
+									<div class="flex items-start gap-2 rounded-lg border border-[#9e2a2b]/35 bg-[#fdf2f0] px-3 py-2 text-xs text-[#7b1e1f]">
+										<AlertTriangle class="mt-0.5 size-4 shrink-0 text-[#9e2a2b]" aria-hidden="true" />
+										<span>{loc(sec.warning)}</span>
+									</div>
+								{/if}
+							</div>
+						</article>
+					{/each}
+				</div>
+
+				<!-- Community Sources & Credits Footer Card -->
+				<section class="trs-card space-y-3 p-5">
+					<div class="flex items-center gap-2 border-b border-trs-border pb-2.5">
+						<BookOpen class="size-4 text-trs-gold-strong" aria-hidden="true" />
+						<h2 class="font-display text-base font-bold text-trs-heading">
+							{loc({
+								en: 'Community Sources & Credits',
+								ja: '情報元・コミュニティクレジット',
+								vi: 'Nguồn tham khảo & Ghi công Cộng đồng'
+							})}
+						</h2>
+					</div>
+					<div class="grid grid-cols-1 gap-3 md:grid-cols-3">
+						{#each communitySources as src (src.url)}
+							<a
+								href={src.url}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="flex flex-col justify-between gap-2 rounded-xl border border-trs-border bg-trs-surface p-3.5 transition hover:border-trs-gold hover:bg-trs-surface-alt"
+							>
+								<div>
+									<div class="flex items-start justify-between gap-2 font-display text-xs font-bold text-trs-heading">
+										<span>{src.name}</span>
+										<ExternalLink class="size-3.5 shrink-0 text-trs-gold-strong" aria-hidden="true" />
+									</div>
+									<p class="mt-1 text-[11px] leading-relaxed text-trs-muted">{loc(src.note)}</p>
+								</div>
+								<span class="truncate font-mono text-[10px] text-[#6e440c] underline">{src.url}</span>
+							</a>
+						{/each}
+					</div>
+				</section>
+			</div>
 		{/if}
 	{/if}
 </div>
@@ -3187,64 +3744,3 @@
 		onClose={() => (dialogueModalState = null)}
 	/>
 {/if}
-
-<style>
-	:global(.prose-trs details.card) {
-		background-color: var(--trs-surface-alt);
-		border: 1px solid var(--trs-border);
-		border-radius: 0.75rem;
-		margin: 0.85rem 0;
-		overflow: hidden;
-	}
-	:global(.prose-trs details.card > summary) {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.75rem;
-		padding: 0.75rem 1rem;
-		cursor: pointer;
-		font-weight: 700;
-		background-color: var(--trs-surface);
-		border-bottom: 1px solid var(--trs-border);
-	}
-	:global(.prose-trs details.card > .cb) {
-		padding: 1rem;
-	}
-	:global(.prose-trs .badge),
-	:global(.prose-trs .tag) {
-		display: inline-block;
-		border-radius: 9999px;
-		padding: 0.125rem 0.55rem;
-		font-size: 0.7rem;
-		font-weight: 700;
-		background-color: var(--trs-gold-soft);
-		color: var(--trs-heading);
-		border: 1px solid var(--trs-border);
-	}
-	:global(.prose-trs tr.mismatch td) {
-		background-color: var(--trs-boss-bg);
-	}
-	:global(.prose-trs .vis-box),
-	:global(.prose-trs .morse-strip) {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-		gap: 0.65rem;
-		margin: 0.75rem 0;
-	}
-	:global(.prose-trs .vis-box h3) {
-		grid-column: 1 / -1;
-		margin: 0.25rem 0;
-	}
-	:global(.prose-trs figure.mapfig) {
-		margin: 0;
-	}
-	:global(.prose-trs figure.mapfig img) {
-		width: 100%;
-		border-radius: 0.5rem;
-		border: 1px solid var(--trs-border);
-		image-rendering: pixelated;
-	}
-	:global(.prose-trs .map-pins) {
-		display: none;
-	}
-</style>
