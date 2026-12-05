@@ -1018,8 +1018,7 @@
 		itemIds?: number[];
 		steps: LocalizedText[];
 		warning?: LocalizedText;
-		creditName: string;
-		creditUrl: string;
+		credits: Array<{ name: string; url: string }>;
 	}
 
 	const otherSecrets: OtherSecretGuide[] = [
@@ -1055,8 +1054,11 @@
 					vi: 'Đòn đánh của người thứ 3 tự động kích hoạt Chí mạng chắc chắn 100% (trừ khi địch có Miễn Chí mạng / Awareness).'
 				}
 			],
-			creditName: 'Fire Emblem WoD / RRPG.jp',
-			creditUrl: 'https://www.fireemblemwod.com/trs/ENG_trucos.htm'
+			credits: [
+				{ name: 'Fire Emblem WoD', url: 'https://www.fireemblemwod.com/trs/ENG_trucos.htm' },
+				{ name: 'Fire Emblem Wiki', url: 'https://fireemblemwiki.org/wiki/Triangle_Attack' },
+				{ name: 'RRPG.jp', url: 'https://rrpg.jp/trs/etc/ugoha.html' }
+			]
 		},
 		{
 			id: 'krisheena-duplication',
@@ -1101,8 +1103,11 @@
 				ja: '注意：オリジナルに預けてコピーから引き出す逆手順はデータ上書き・アイテム消失の恐れがあるため厳禁です。必ず別セーブを残して実行してください。',
 				vi: 'Cảnh báo: TUYỆT ĐỐI không bỏ vào bản gốc rồi rút từ bản sao (ngược chiều sẽ ghi đè làm mất vật phẩm!). Luôn lưu riêng một file dự phòng trước khi thử.'
 			},
-			creditName: 'Fire Emblem WoD / Urawaza.in',
-			creditUrl: 'https://www.fireemblemwod.com/trs/ENG_trucos.htm'
+			credits: [
+				{ name: 'Fire Emblem WoD', url: 'https://www.fireemblemwod.com/trs/ENG_trucos.htm' },
+				{ name: 'RRPG.jp', url: 'https://rrpg.jp/trs/etc/ugoha.html' },
+				{ name: 'GameFAQs', url: 'https://gamefaqs.gamespot.com/ps/476124-tearring-saga-yutona-eiyuu-senki/faqs' }
+			]
 		},
 		{
 			id: 'star-weapon-50-kills',
@@ -1136,8 +1141,10 @@
 					vi: 'Mẹo: Zieg (#12) miễn nhiễm phản dame Sao Đỏ; ngoài ra hãy đưa vũ khí chạm mốc 100 cho nhân vật có LUK cao.'
 				}
 			],
-			creditName: 'Fire Emblem Wiki / Community Guides',
-			creditUrl: 'https://www.fireemblemwod.com/trs/ENG_trucos.htm'
+			credits: [
+				{ name: 'Fire Emblem Wiki', url: 'https://fireemblemwiki.org/wiki/TearRing_Saga:_Utna_Heroes_Saga' },
+				{ name: 'Fire Emblem WoD', url: 'https://www.fireemblemwod.com/trs/' }
+			]
 		},
 		{
 			id: 'double-magic-staff',
@@ -1172,8 +1179,7 @@
 					vi: 'Sau đoạn hội thoại, hệ thống xử lý tràn ô túi đồ sẽ gửi hẳn 2 cây *Ensorcel vào kho chung.'
 				}
 			],
-			creditName: 'RRPG.jp TearRing Saga Guide',
-			creditUrl: 'https://www.fireemblemwod.com/trs/ENG_trucos.htm'
+			credits: [{ name: 'RRPG.jp', url: 'https://rrpg.jp/trs/etc/ugoha.html' }]
 		},
 		{
 			id: 'dullahan-revive-arena',
@@ -1203,8 +1209,7 @@
 					vi: 'Lưu ý Đấu trường: Khi trong người đang cầm *Dullahan, Shigen không thể bước vào Đấu trường — hãy cất kiếm vào kho trước.'
 				}
 			],
-			creditName: 'Fire Emblem Wiki / Community Mechanics Notes',
-			creditUrl: 'https://www.fireemblemwod.com/trs/ENG_trucos.htm'
+			credits: [{ name: 'Fire Emblem Wiki', url: 'https://fireemblemwiki.org/wiki/Dullahan' }]
 		},
 		{
 			id: 'narcus-gold-dodge',
@@ -1234,8 +1239,10 @@
 					vi: 'Cho Narcus đi 2 ô về đông tới (22, 13) để nhặt *Member Key (Guild Key), rồi vào ngay ngôi nhà tây bắc (4, 2) mua hàng hiếm.'
 				}
 			],
-			creditName: 'GameFAQs / Fire Emblem WoD',
-			creditUrl: 'https://www.fireemblemwod.com/trs/ENG_trucos.htm'
+			credits: [
+				{ name: 'GameFAQs', url: 'https://gamefaqs.gamespot.com/ps/476124-tearring-saga-yutona-eiyuu-senki/faqs' },
+				{ name: 'Fire Emblem WoD', url: 'https://www.fireemblemwod.com/trs/' }
+			]
 		},
 		{
 			id: 'skill-cap-dakruon-transfer',
@@ -1265,8 +1272,7 @@
 					vi: 'Chuyển nhánh bằng *Dakruon: Để một tướng nhánh Runan tử trận trước Chia quân 3 rồi hồi sinh tại tầng 6 Tháp Morse sẽ đưa họ về đội Holmes để cày cấp tự do.'
 				}
 			],
-			creditName: 'RRPG.jp / Community Walkthroughs',
-			creditUrl: 'https://www.fireemblemwod.com/trs/ENG_trucos.htm'
+			credits: [{ name: 'RRPG.jp', url: 'https://rrpg.jp/trs/etc/ugoha.html' }]
 		},
 		{
 			id: 'true-ending-sound-room',
@@ -1295,8 +1301,10 @@
 					vi: 'Clear Save & Sound Room: Game không có chế độ chơi lại giữ cấp (New Game+), nhưng Clear Data dùng để đấu 2P VS Arena và Phòng Nhạc sẽ mở khóa các bản nhạc bạn đã nghe qua rồi lưu game.'
 				}
 			],
-			creditName: 'RRPG.jp / Fire Emblem WoD',
-			creditUrl: 'https://www.fireemblemwod.com/trs/ENG_trucos.htm'
+			credits: [
+				{ name: 'RRPG.jp', url: 'https://rrpg.jp/trs/etc/ugoha.html' },
+				{ name: 'Fire Emblem WoD', url: 'https://www.fireemblemwod.com/trs/ENG_trucos.htm' }
+			]
 		}
 	];
 
@@ -1311,22 +1319,31 @@
 			url: 'https://www.fireemblemwod.com/trs/ENG_trucos.htm'
 		},
 		{
-			name: 'RRPG.jp — TearRing Saga (PS1) Strategy & Secrets Archive',
+			name: 'RRPG.jp — 裏技・小ネタ (TearRing Saga Secrets)',
 			note: {
-				en: 'Japanese community documentation covering Double Magic Staff overflow, 6-skill bypass, *Dakruon transfers, and the All-Alive epilogue.',
+				en: 'Japanese community archive covering Double Magic Staff overflow, 6-skill bypass, *Dakruon transfers, and the All-Alive epilogue.',
 				ja: '☆まりょくの杖2本入手、スキル枠圧縮、☆ダクリュオン移籍、全員生存エンディング等の詳細情報元。',
 				vi: 'Tư liệu cộng đồng Nhật Bản về mẹo 2 trượng Ma lực, vượt giới hạn 6 kỹ năng, chuyển nhánh *Dakruon và thoại kết thúc ẩn.'
 			},
-			url: 'https://rrpg.jp/'
+			url: 'https://rrpg.jp/trs/etc/ugoha.html'
 		},
 		{
-			name: 'Fire Emblem Wiki & GameFAQs Community Guides',
+			name: 'Fire Emblem Wiki — TearRing Saga Mechanics & Items',
 			note: {
-				en: 'Detailed formulas and notes for 50/100-kill Star Weapons, Red-Star curses, *Dullahan priority rules, and Sound Room unlocks.',
-				ja: '50キル青★＆100キル赤★の確率計算、☆デュラハン優先仕様、サウンドルーム解放条件の解説元。',
-				vi: 'Tổng hợp công thức vũ khí 50/100 mạng, cơ chế tự hồi sinh *Dullahan, mẹo giữ tiền Chương 9 và Phòng Nhạc.'
+				en: 'Wiki documentation for *Dullahan auto-revive priority rules, Triangle Attack mechanics, and Star Weapon crit/curse formulas.',
+				ja: '☆デュラハン自動復活の優先仕様、トライアングルアタック、撃破数★仕様の解説元。',
+				vi: 'Tài liệu chi tiết về cơ chế tự hồi sinh *Dullahan, Đòn Tam Giác và công thức vũ khí 50/100 mạng.'
 			},
-			url: 'https://fireemblemwiki.org/'
+			url: 'https://fireemblemwiki.org/wiki/TearRing_Saga:_Utna_Heroes_Saga'
+		},
+		{
+			name: 'GameFAQs — TearRing Saga FAQs & Community Guides',
+			note: {
+				en: 'English community walkthroughs covering Map 9 Narcus tax tricks, Arena tips, and item duplication notes.',
+				ja: '第9章ナルサスの所持金対策や闘技場・アイテム関連の海外攻略FAQ。',
+				vi: 'Hướng dẫn cộng đồng về mẹo né thuế Narcus Chương 9, đấu trường và các mẹo nhân đồ.'
+			},
+			url: 'https://gamefaqs.gamespot.com/ps/476124-tearring-saga-yutona-eiyuu-senki/faqs'
 		}
 	];
 
@@ -1999,7 +2016,7 @@
 						</h2>
 					</div>
 
-					<div class="grid grid-cols-1 gap-3 md:grid-cols-3">
+					<div class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
 						<div class="space-y-2 rounded-xl border border-trs-border bg-trs-surface p-3.5 text-xs">
 							<div class="font-display text-sm font-bold text-trs-heading">
 								{loc({ en: '1. Map 2 (BM02) Houses', ja: '1. 第2章 (BM02) の民家', vi: '1. Nhà dân Chương 2 (BM02)' })}
@@ -3615,15 +3632,19 @@
 									>
 										{loc(sec.badge)}
 									</span>
-									<a
-										href={sec.creditUrl}
-										target="_blank"
-										rel="noopener noreferrer"
-										class="inline-flex items-center gap-1 rounded border border-trs-border bg-trs-surface-alt px-2 py-0.5 text-[10px] font-semibold text-trs-muted hover:border-trs-gold hover:text-trs-heading"
-									>
-										<span>{sec.creditName}</span>
-										<ExternalLink class="size-3" aria-hidden="true" />
-									</a>
+									<div class="flex flex-wrap items-center gap-1.5">
+										{#each sec.credits as cr (cr.url + '-' + cr.name)}
+											<a
+												href={cr.url}
+												target="_blank"
+												rel="noopener noreferrer"
+												class="inline-flex items-center gap-1 rounded border border-trs-border bg-trs-surface-alt px-2 py-0.5 text-[10px] font-semibold text-trs-muted hover:border-trs-gold hover:text-trs-heading"
+											>
+												<span>{cr.name}</span>
+												<ExternalLink class="size-3" aria-hidden="true" />
+											</a>
+										{/each}
+									</div>
 								</div>
 
 								<h2 class="font-display text-lg font-bold text-trs-heading">
@@ -3676,7 +3697,7 @@
 							})}
 						</h2>
 					</div>
-					<div class="grid grid-cols-1 gap-3 md:grid-cols-3">
+					<div class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
 						{#each communitySources as src (src.url)}
 							<a
 								href={src.url}
