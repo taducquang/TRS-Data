@@ -551,7 +551,7 @@
 				<div class="trs-card-inner flex items-center justify-between border border-trs-border/60 p-4 shadow-xs">
 					<dl>
 						<dt class="text-2xl font-bold text-trs-heading">
-							{wtData ? wtData.chapters.filter((c) => c.kind === 'map').length : 41}
+							{wtData ? wtData.chapters.filter((c) => c.kind === 'map').length : 42}
 						</dt>
 						<dd class="text-xs font-medium text-trs-muted">
 							{loc({
