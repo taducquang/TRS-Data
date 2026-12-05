@@ -329,10 +329,15 @@
 			const clean = name.trim();
 			if (clean.length < minLen || clean === 'C7') return;
 			if (!map.has(clean)) map.set(clean, style);
-			if (clean.startsWith('*') || clean.startsWith('☆') || clean.startsWith('★')) {
+			if (
+				clean.startsWith('*') ||
+				clean.startsWith('☆') ||
+				clean.startsWith('★') ||
+				clean.startsWith('@')
+			) {
 				const bare = clean.slice(1).trim();
 				if (bare.length >= minLen) {
-					for (const star of ['★', '☆', '*']) {
+					for (const star of ['★', '☆', '*', '@']) {
 						const variant = `${star}${bare}`;
 						if (!map.has(variant)) map.set(variant, style);
 					}
@@ -351,12 +356,90 @@
 		// Common fan-translation & alternate EN/VI aliases mapped to ROM item IDs
 		if (lang === 'en') {
 			const enAliases: Array<[string, number]> = [
+				['Dagger', 1],
+				['Iron Greatsword', 7],
+				['Steel Greatsword', 8],
+				['Kill Blade', 9],
+				['Master Sword', 11],
+				['Shield Sword', 12],
+				['Thunder Sword', 13],
+				['Sword Breaker', 14],
+				['Armor Killer', 16],
+				['Thief Sword', 17],
+				['Holy Sword', 19],
+				['Mainstar', 21],
+				['Sol Sword', 24],
+				['Luna Sword', 25],
+				['Stella Sword', 26],
+				['Reeve Sword', 27],
+				['Canaan Sword', 28],
+				['Salia Sword', 29],
+				['Leda Sword', 30],
+				['Master Spear', 36],
+				['Needle Spear', 38],
+				['Devil Spear', 43],
+				['Dragon Spear', 44],
+				['Scissor Axe', 51],
+				['Hatchet', 52],
 				['Pole Axe', 54],
+				['Devil Claw', 55],
+				['Devil Hand', 58],
+				['Shield Axe', 60],
+				['Dragon Axe', 61],
+				['Master Axe', 62],
+				['Shortbow', 64],
+				['Short Bow', 64],
+				['Dragon Arrow', 68],
+				['Harpy Rod', 69],
+				['Master Bow', 70],
+				['Long Bow', 71],
+				['Repeater Bow', 73],
+				['Repeating Bow', 73],
+				['Arbanrest', 74],
+				['Spinning Bow', 75],
+				['Gatling Bow', 76],
+				['Quin Krane', 77],
+				['Quin Crane', 77],
+				['Stone Hedge', 78],
+				['Hellfire', 81],
+				['Bolganon', 82],
+				['Lightning', 86],
+				['Brenthunder', 87],
+				['God Hand', 88],
+				['Evil Thunder', 89],
+				['Windergust', 92],
+				['Sonnenblume', 95],
+				['Prelude', 98],
+				['Evil Worm', 100],
+				['Janura', 101],
+				['Tomaharn', 104],
+				['Bau Crash', 109],
+				['Bow Crash', 109],
+				['Dark Breath', 111],
+				['Heal Staff', 113],
+				['Healing Staff', 113],
+				['Physic Staff', 114],
+				['Save Staff', 115],
+				['Memory Staff', 115],
+				['Repair Staff', 116],
+				['Shield Staff', 117],
+				['Anti-Evil Staff', 118],
+				['Silence Staff', 119],
+				['Power Staff', 120],
+				['Magic Staff', 121],
+				['Warp Staff', 128],
 				['Healing Fruit', 130],
 				['Healing Drop', 131],
 				['Amulet', 132],
+				['Amulets', 132],
 				['Knight Proof', 133],
 				['Hero Proof', 134],
+				['Saint Proof', 135],
+				['Sage Proof', 135],
+				['Dagon Key', 137],
+				['Guild Key', 138],
+				['☆Guild Key', 138],
+				['★Guild Key', 138],
 				['POW Plus', 147],
 				['SKL Plus', 148],
 				['AGI Plus', 149],
@@ -365,9 +448,17 @@
 				['MAG Plus', 152],
 				['MHP Plus', 153],
 				['MOV Plus', 154],
+				['Dragon Mail', 158],
+				['Dragon Scale', 159],
 				['Gold Bag', 169],
-				['Heal Staff', 113],
-				['Healing Staff', 113],
+				['Repair Hammer', 170],
+				['★Elixir', 172],
+				['☆Elixir', 172],
+				['Pegasus Flute', 174],
+				['Guilty Heart', 188],
+				['Move Again Scroll', 191],
+				['Move Again Book', 191],
+				['Super Proof', 201],
 				["Lan's Mirror", 202],
 				["Ran's Mirror", 202],
 				['WLV Plus', 203],
@@ -376,6 +467,15 @@
 			for (const [alias, iid] of enAliases) {
 				const it = itemByIdLocal.get(iid);
 				if (it) registerName(alias, spriteIconStyle(itemIconIndex(it), 1), 3);
+			}
+			const enSkillAliases: Array<[string, number]> = [
+				['Locktouch', 19],
+				['Move Again', 17],
+				['Re-Move', 17]
+			];
+			for (const [alias, sid] of enSkillAliases) {
+				const sk = skills.find((s) => s.id === sid);
+				if (sk) registerName(alias, skillIconStyle(sk.iconIndex ?? 208, 1), 3);
 			}
 		} else if (lang === 'ja') {
 			const seaSkill = skills.find((s) => s.id === 35);

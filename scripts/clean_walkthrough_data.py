@@ -99,7 +99,7 @@ def clean_text_or_html(text: str, *, is_prose: bool = False) -> str:
     s = re.sub(r"—\s*confirm\s*with[^<)]*", "", s, flags=re.I)
 
     # 3. Clean headings & slps.* / interactiveSpots=[] / Gaps notes
-    s = re.sub(r"(?:,\s*)*(?:<code>)?\bslps\.[A-Za-z_]+(?:</code>)?\)?", "", s, flags=re.I)
+    s = re.sub(r"(?:,\s*)*(?:<code>)?\bslps(?:_tables|\.[A-Za-z_]+)(?:</code>)?\)?", "", s, flags=re.I)
     s = re.sub(
         r"\s*\(\s*(?:<code>)?slps\[['\"]shops['\"]\][^)<]*(?:</code>)?(?:\s*<code>[^)<]*</code>)*\s*(?:,[^)]*)?\)",
         "",
@@ -107,17 +107,18 @@ def clean_text_or_html(text: str, *, is_prose: bool = False) -> str:
         flags=re.I,
     )
     s = re.sub(r"(?:<code>)?slps\[['\"]shops['\"]\](?:\[\d+\])?(?:</code>)?\s*(?:key=\d+\s*(?:-|&gt;|→)+\s*)?", "", s, flags=re.I)
-    s = re.sub(r",?\s*(?:<code>)?shop/\[\d+\](?:</code>)?\s*(?:<code>)?key=[\d/]+(?:</code>)?", "", s, flags=re.I)
+    s = re.sub(r",?\s*(?:<code>)?shop/?(?:\[\d+\])?(?:</code>)?\s*(?:<code>)?key=[\d/]+(?:</code>)?", "", s, flags=re.I)
     s = s.replace("WeaponShop", "Weapon Shop").replace("ItemShop", "Item Shop").replace("SecretShop", "Secret Shop")
     s = re.sub(r"<strong>None</strong>\s*(?:<code>)?interactiveSpots=\[\](?:</code>)?\s*\)?\.", "None on this map.", s, flags=re.I)
+    s = re.sub(r"\s*\(\s*(?:<code>)?(?:ev|tmj)\.spots=\[\](?:</code>)?[^)]*\)", "", s, flags=re.I)
     s = re.sub(r"\s*\(\s*(?:<code>)?interactiveSpots(?:</code>)?\s*\)", "", s, flags=re.I)
     s = re.sub(r"\s*[-—–]?\s*see\s*(?:<strong>)?Gaps(?:</strong>)?[^<\.]*", "", s, flags=re.I)
     s = re.sub(r";\s*see\s*(?:<strong>)?Gaps(?:</strong>)?\)", ")", s, flags=re.I)
     s = re.sub(r"Zero Houses, zero Chests, zero Shops[^.<]*\.", "No Houses, Chests, or Shops on this map.", s, flags=re.I)
     s = re.sub(r"<strong>\s*ROM\s*(?:&amp;|&)?\s*:?\s*</strong>", "<strong>Reinforcements:</strong>", s, flags=re.I)
 
-    # 4. Collapse `Seize_6_12 ((6,12))`, `Weapon Shop_12_2 ((12,2),)` & standalone `House_10_15`
-    spot_kinds = r"Seize|Weapon\s*Shop|Item\s*Shop|Secret\s*Shop|House|Chest|Arena|Event|Shop|Village|Church|Guild|Armory"
+    # 4. Collapse `Seize_6_12 ((6,12))`, `Weapon Shop_12_2 ((12,2),)` & standalone `House_10_15` / `Door_10_11`
+    spot_kinds = r"Seize|Weapon\s*Shop|Item\s*Shop|Secret\s*Shop|House|Chest|Arena|Event|Shop|Village|Church|Guild|Armory|Door"
     s = re.sub(
         rf"(?:<code>)?({spot_kinds})_(\d+)_(\d+)(?:</code>)?\s*\(\s*(?:<code>)?\(\2,\s*\3\)(?:</code>)?\s*,?\s*\)",
         r"<strong>\1</strong> <code>(\2,\3)</code>",
@@ -128,13 +129,14 @@ def clean_text_or_html(text: str, *, is_prose: bool = False) -> str:
         r"<strong>\1</strong> <code>(\2,\3)</code>",
         s,
     )
-    # Collapse `ROM (24,1) / (24,22)` dual coordinates in Maps 24 & 30 to just `(24,1)`
+    # Collapse `ROM (24,1) / (24,22)` dual coordinates in Maps 24 & 30 to just `(24,1)` and bare `ROM (x,y)`
     s = re.sub(
         r"\(\s*(?:<code>)?ROM\s*\((\d+,\s*\d+)\)(?:</code>)?\s*/\s*(?:<code>)?\(\d+,\s*\d+\)(?:</code>)?\s*\)",
         r"(<code>(\1)</code>)",
         s,
         flags=re.I,
     )
+    s = re.sub(r"(?:<code>)?ROM\s*\((\d+,\s*\d+)\)(?:</code>)?", r"<code>(\1)</code>", s, flags=re.I)
 
     # 5. Clean turnEvents / placementGroups / tuple dumps into plain-English labels
     s = re.sub(
@@ -198,7 +200,13 @@ def clean_text_or_html(text: str, *, is_prose: bool = False) -> str:
     s = re.sub(r"—\s*ROM\s*<code>spotCode</code>\s*\+\s*Web WoD", "", s, flags=re.I)
     s = re.sub(r"\b(?:evType|evScene|chKey|chId|typeNibble)\s*=\s*-?\d+", "", s, flags=re.I)
     s = re.sub(r",?\s*\b(?:sub|kind)\s*=\s*\d+", "", s, flags=re.I)
-    s = re.sub(r"\s*\(\s*(?:<code>)?code=\d+(?:</code>)?\s*\)", "", s, flags=re.I)
+    s = re.sub(r"\s*(?:<code>)?(?:sc|spot|code)=\d+(?:</code>)?", "", s, flags=re.I)
+    s = re.sub(r"\(\s*(?:<code>)?spot\s+\d+(?:\s*(?:-|&gt;|→)+\s*)?(?:</code>)?\s*\)", "", s, flags=re.I)
+    s = re.sub(r"\(\s*(?:<code>)?code\s+\d+(?:</code>)?\s*\)", "", s, flags=re.I)
+    s = re.sub(r"\s*(?:<code>)?Sk=\d+(?:</code>)?", "", s, flags=re.I)
+    s = re.sub(r"\s*(?:<code>)?msg=[\d,\s]+(?:</code>)?", "", s, flags=re.I)
+    s = re.sub(r"(?:,\s*)*<code>\.\.\d+</code>", "", s)
+    s = re.sub(r"\btm\s*j\.|\btmj\.", "", s, flags=re.I)
 
     # Map DIALOGUE / msg / opcodes / item idNN
     s = re.sub(
