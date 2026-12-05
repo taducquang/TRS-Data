@@ -270,6 +270,77 @@ def clean_text_or_html(text: str, *, is_prose: bool = False) -> str:
     s = re.sub(r"\b(?:<code>)?C\d{1,3}(?:</code>)?", "", s)
     s = re.sub(r"\(\s*\d+,\s*\d+,\s*100\s*\)", "", s)
 
+    # 7. Strip leftover internal `..` ROM/scene/flag debug notes & convert coordinate ranges
+    s = re.sub(r"\(\s*<code>Marlon</code>,\s*<code>\.\.</code>\s*in\)", "(Marlon)", s, flags=re.I)
+    s = re.sub(r"\(\s*<code>\.\.</code>\s*\)", "", s)
+    s = re.sub(r"\(\s*1,\s*1\.\.15\s*\)", "", s)
+    s = re.sub(r"\(\s*Note\s*/\s*/\s*\.\.\d+\s+are dispatched onto Brahd's town houses\s*(?=</li>)", "", s, flags=re.I)
+    s = re.sub(r"(?:,\s*<code>,?\s*\.\.\d+</code>)+", "", s)
+    s = re.sub(r"\(\s*(?:<code>)?Scenes\s+\d+\.\.[^)]*\)", "", s, flags=re.I)
+    s = re.sub(r"\(\s*Note:\s*Battle/talk\s+Scenes\s+\d+\.\.[^)]*\)", "", s, flags=re.I)
+    s = re.sub(r"\(\s*Exact per-coordinate\s+<code>\d+\.\.\d+</code>[^)]*\)", "", s, flags=re.I)
+    s = re.sub(r"\(leaves the map\s+\d+\.\.\d+\)", "(leaves the map)", s, flags=re.I)
+    s = re.sub(r"\(\s*clears flags\s+\d+\.\.\d+[^)]*\)", "", s, flags=re.I)
+    s = re.sub(r"\(\s*<code>\d+\.\.\d+</code>\s*\)", "", s)
+    s = re.sub(r"\(\s*(?:<code>)?BM\d+(?:</code>)?\s*\+\s*<code>Scenes\s+\d+\.\.\d+</code>[^)]*\)", "", s, flags=re.I)
+    s = re.sub(r"\(\s*(?:<code>)?Scenes\s+\d+\.\.\d+(?:</code>)?[^)]*\)", "", s, flags=re.I)
+    s = re.sub(r"\(\s*(?:<code>)?FLAG\s+\d+\.\.\d+[^)]*\)", "", s, flags=re.I)
+    s = re.sub(r"\(\s*100% ROM Verified\.\.[^)]*\)", "(ROM verified)", s, flags=re.I)
+    s = re.sub(
+        r"(?:<code>)?weaponFlags(?:</code>)?\s*Sword/Lance/Axe\?\s*Actually\s+Lance/Axe;\s*Wait\s*(?:<code>)?\[[^\]]*\](?:</code>)?",
+        "Lance/Axe",
+        s,
+        flags=re.I,
+    )
+    s = re.sub(r"\(\s*<code>700</code>\s*\)\s*\[\s*,\s*<code>spot\s+\d+\.\.\d+</code>\s*\]", "", s, flags=re.I)
+    s = re.sub(r"from\s*\(\s*12\.\.15,\s*16\.(?!\d)", "from (12,16)–(15,21).", s)
+
+    # Convert special axis/level ranges
+    s = re.sub(
+        r"(?:<code>)?x\s*=\s*(\d+)\.\.(\d+),\s*y\s*=\s*(\d+)\.\.(\d+)(?:</code>)?",
+        r"<code>(\1,\3)–(\2,\4)</code>",
+        s,
+    )
+    s = re.sub(
+        r"\(\s*(?:<code>)?x\s*=\s*11,\s*16,\s*y\s*=\s*7\.\.8(?:</code>)?\s*\)",
+        "<code>(11,7)–(11,8)</code> &amp; <code>(16,7)–(16,8)</code>",
+        s,
+    )
+    s = re.sub(
+        r"\(\s*(?:<code>)?x\s*=\s*24,\s*y\s*=\s*7\.\.9,\s*13\.\.15(?:</code>)?\s*\)",
+        "<code>(24,7)–(24,9)</code> &amp; <code>(24,13)–(24,15)</code>",
+        s,
+    )
+    s = re.sub(r"\(\s*(?:<code>)?x\s*=\s*(\d+)\.\.(\d+)(?:</code>)?\s*\)", r"(columns \1–\2)", s)
+    s = re.sub(r"\(\s*(?:<code>)?y\s*=\s*(\d+)\.\.(\d+)(?:</code>)?\s*\)", r"(rows \1–\2)", s)
+    s = re.sub(r"Lv\s*(\d+)\.\.(\d+)", r"Lv \1–\2", s)
+
+    # Convert coordinate range notations into clear rectangular `(x1,y1)–(x2,y2)` ranges
+    # Format A: `(x1..x2, y1..y2)` -> `(x1,y1)–(x2,y2)`
+    s = re.sub(
+        r"\(\s*(\d{1,2})\.\.(\d{1,2})\s*,\s*(\d{1,2})\.\.(\d{1,2})\s*\)",
+        r"(\1,\3)–(\2,\4)",
+        s,
+    )
+    # Format B: `(x1..x2, y)` -> `(x1,y)–(x2,y)`
+    s = re.sub(
+        r"\(\s*(\d{1,2})\.\.(\d{1,2})\s*,\s*(\d{1,2})\s*\)",
+        r"(\1,\3)–(\2,\3)",
+        s,
+    )
+    # Format C: `(x, y1..y2)` -> `(x,y1)–(x,y2)`
+    s = re.sub(
+        r"\(\s*(\d{1,2})\s*,\s*(\d{1,2})\.\.(\d{1,2})\s*\)",
+        r"(\1,\2)–(\1,\3)",
+        s,
+    )
+    # Format D: `(x1, y1)..(x2, y2)` -> `(x1,y1)–(x2,y2)`
+    s = re.sub(
+        r"\(\s*(\d{1,2})\s*,\s*(\d{1,2})\s*\)\s*\.\.\s*\(\s*(\d{1,2})\s*,\s*(\d{1,2})\s*\)",
+        r"(\1,\2)–(\3,\4)",
+        s,
+    )
+
     # Clean empty/broken punctuation left after removals
     for _ in range(2):
         s = re.sub(r"<code>\s*,*\s*</code>", "", s)

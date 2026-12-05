@@ -622,7 +622,7 @@ def main() -> int:
     if len(wt.get("roster", [])) != 62:
         errors.append(f"walkthrough.json: expected 62 roster entries, got {len(wt.get('roster', []))}")
     jargon_pat = re.compile(
-        r"sk=\[|team=|OP_2D|MasterCatalog\.cs|dropFlag=|blk-rom|ROM\s*/\s*Notes|terrainId=|eventSceneId=|Skills:\s*\[\]|\(\(\d+\s+uses\)\)|Baal\s*\(Baal\)|event\s*&amp;\)|slps\['shops'\]|\bslps\.[A-Za-z_]+|evType=|evScene=|\.(?:meta\.json|events\.json|tmj)\b|DIALOGUE\s+msg=|ghidra-mini|Item #205|M[BG]1?\d*\.MES|Web WoD|Web Guides|\b(?:Seize|Weapon ?Shop|Item ?Shop|Secret ?Shop|House|Chest|Arena|Event|Shop|Village|Church|Guild|Armory)_\d+_\d+\b|\b(?:turnEvents|spotEvents|placementGroups|PlacementGroup|interactiveSpots)\b|\[\(\d+,\s*\d+\)|\b(?:MOVE_UNIT_16|SPAWN_UNIT|IF_COND|char-triggered)\b|\(u\d+\)"
+        r"sk=\[|team=|OP_2D|MasterCatalog\.cs|dropFlag=|blk-rom|ROM\s*/\s*Notes|terrainId=|eventSceneId=|Skills:\s*\[\]|\(\(\d+\s+uses\)\)|Baal\s*\(Baal\)|event\s*&amp;\)|slps\['shops'\]|\bslps\.[A-Za-z_]+|evType=|evScene=|\.(?:meta\.json|events\.json|tmj)\b|DIALOGUE\s+msg=|ghidra-mini|Item #205|M[BG]1?\d*\.MES|Web WoD|Web Guides|\b(?:Seize|Weapon ?Shop|Item ?Shop|Secret ?Shop|House|Chest|Arena|Event|Shop|Village|Church|Guild|Armory)_\d+_\d+\b|\b(?:turnEvents|spotEvents|placementGroups|PlacementGroup|interactiveSpots)\b|\[\(\d+,\s*\d+\)|\b(?:MOVE_UNIT_16|SPAWN_UNIT|IF_COND|char-triggered)\b|\(u\d+\)|\d\.\.\d|weaponFlags|Scenes\s+\d+\.\."
     )
     stale_en_pat = re.compile(r"\b(?:Wellt|Kodda|Roose|Ruka|Domes|Dolk|Dorm|Ellis|Andere|Karla|Gwenchaos)\b|\(Codha\)|Pegasus Knight\s+Pegasus Knight")
     map_rosters_cache: dict[str, set[int]] = {}

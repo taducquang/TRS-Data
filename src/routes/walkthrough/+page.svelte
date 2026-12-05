@@ -52,6 +52,7 @@
 		title: string;
 		from: CoordPoint;
 		to: CoordPoint | null;
+		area?: { x1: number; y1: number; x2: number; y2: number } | null;
 		label: string;
 	}
 
@@ -432,17 +433,22 @@
 			const meta = mapIndexMap.get(ch.mapId.toUpperCase());
 			const maxX = meta?.tilesX ?? 64;
 			const maxY = meta?.tilesY ?? 64;
-			const unwrapped = out.replace(
-				/<code>\s*(\(\s*\d{1,2}\s*,\s*\d{1,2}\s*\)(?:\s*(?:-|&gt;|→)+\s*\(\s*\d{1,2}\s*,\s*\d{1,2}\s*\))?)\s*<\/code>/gi,
-				'$1'
-			);
+			const unwrapped = out
+				.replace(
+					/<code>\s*(\(\s*\d{1,2}\s*,\s*\d{1,2}\s*\)(?:\s*(?:-|&gt;|→|–)+\s*\(\s*\d{1,2}\s*,\s*\d{1,2}\s*\))?)\s*<\/code>/gi,
+					'$1'
+				)
+				.replace(
+					/<code>\s*(\(\s*\d{1,2}\s*,\s*\d{1,2}\s*\))\s*<\/code>\s*–\s*<code>\s*(\(\s*\d{1,2}\s*,\s*\d{1,2}\s*\))\s*<\/code>/gi,
+					'$1–$2'
+				);
 			const coordRe =
-				/\(\s*(\d{1,2})\s*,\s*(\d{1,2})\s*\)(?:\s*(?:-|&gt;|→)+\s*\(\s*(\d{1,2})\s*,\s*(\d{1,2})\s*\))?/g;
+				/\(\s*(\d{1,2})\s*,\s*(\d{1,2})\s*\)(?:\s*((?:-|&gt;|→)+|–)\s*\(\s*(\d{1,2})\s*,\s*(\d{1,2})\s*\))?/g;
 			out = unwrapped
 				.split(/(<[^>]*>)/g)
 				.map((part, idx) => {
 					if (idx % 2 === 1) return part;
-					return part.replace(coordRe, (full, sx1, sy1, sx2, sy2) => {
+					return part.replace(coordRe, (full, sx1, sy1, sep, sx2, sy2) => {
 						const x1 = Number(sx1);
 						const y1 = Number(sy1);
 						if (x1 < 0 || y1 < 0 || x1 >= maxX || y1 >= maxY) return full;
@@ -450,6 +456,13 @@
 							const x2 = Number(sx2);
 							const y2 = Number(sy2);
 							if (x2 < 0 || y2 < 0 || x2 >= maxX || y2 >= maxY) return full;
+							if (sep === '–') {
+								const minX = Math.min(x1, x2);
+								const maxAreaX = Math.max(x1, x2);
+								const minY = Math.min(y1, y2);
+								const maxAreaY = Math.max(y1, y2);
+								return `<button type="button" class="wt-coord-btn" data-chapter-id="${ch.id}" data-map-id="${ch.mapId}" data-coord="${minX},${minY}" data-area="${minX},${minY},${maxAreaX},${maxAreaY}">🗺️ (${x1},${y1})–(${x2},${y2})</button>`;
+							}
 							return `<button type="button" class="wt-coord-btn" data-chapter-id="${ch.id}" data-map-id="${ch.mapId}" data-coord="${x1},${y1}" data-from="${x1},${y1}" data-to="${x2},${y2}">📍 (${x1},${y1}) → (${x2},${y2})</button>`;
 						}
 						return `<button type="button" class="wt-coord-btn" data-chapter-id="${ch.id}" data-map-id="${ch.mapId}" data-coord="${x1},${y1}">📍 (${x1},${y1})</button>`;
@@ -484,6 +497,26 @@
 	function parseCoordBtn(btn: HTMLElement, ch: WalkthroughChapter): CoordHighlight | null {
 		const mapId = btn.dataset.mapId || ch.mapId;
 		if (!mapId) return null;
+		if (btn.dataset.area) {
+			const [ax1, ay1, ax2, ay2] = btn.dataset.area.split(',').map(Number);
+			if ([ax1, ay1, ax2, ay2].every(Number.isFinite)) {
+				const area = {
+					x1: Math.min(ax1, ax2),
+					y1: Math.min(ay1, ay2),
+					x2: Math.max(ax1, ax2),
+					y2: Math.max(ay1, ay2)
+				};
+				return {
+					chapterId: ch.id,
+					mapId,
+					title: loc(ch.title),
+					from: { x: area.x1, y: area.y1 },
+					to: null,
+					area,
+					label: `(${area.x1},${area.y1})–(${area.x2},${area.y2})`
+				};
+			}
+		}
 		const rawFrom = btn.dataset.from || btn.dataset.coord || '';
 		const [fx, fy] = rawFrom.split(',').map(Number);
 		if (!Number.isFinite(fx) || !Number.isFinite(fy)) return null;
@@ -499,6 +532,7 @@
 			title: loc(ch.title),
 			from: { x: fx, y: fy },
 			to,
+			area: null,
 			label
 		};
 	}
@@ -665,7 +699,29 @@
 				<path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" stroke="#2b1e10" stroke-width="1" />
 			</marker>
 		</defs>
-		{#if hl.to}
+		{#if hl.area}
+			<rect
+				x={hl.area.x1 - 0.12}
+				y={hl.area.y1 - 0.12}
+				width={hl.area.x2 - hl.area.x1 + 1.24}
+				height={hl.area.y2 - hl.area.y1 + 1.24}
+				rx="0.2"
+				fill="none"
+				stroke="#fde047"
+				stroke-width="2.5"
+				vector-effect="non-scaling-stroke"
+			/>
+			<rect
+				x={hl.area.x1}
+				y={hl.area.y1}
+				width={hl.area.x2 - hl.area.x1 + 1}
+				height={hl.area.y2 - hl.area.y1 + 1}
+				fill="rgba(220, 38, 38, 0.28)"
+				stroke="#ef4444"
+				stroke-width="2.5"
+				vector-effect="non-scaling-stroke"
+			/>
+		{:else if hl.to}
 			<rect
 				x={hl.from.x}
 				y={hl.from.y}
@@ -1149,7 +1205,11 @@
 										{@const hasDualPin = unitPins.some((p) => p.kind === 'both')}
 										{@const chHighlight =
 											activeHighlight && activeHighlight.chapterId === ch.id ? activeHighlight : null}
-										{@const pinTarget = chHighlight ? (chHighlight.to ?? chHighlight.from) : null}
+										{@const pinTarget = chHighlight
+											? chHighlight.area
+												? { x: (chHighlight.area.x1 + chHighlight.area.x2) / 2, y: chHighlight.area.y1 }
+												: (chHighlight.to ?? chHighlight.from)
+											: null}
 										<figure
 											id="map-banner-{ch.id}"
 											class="scroll-mt-24 overflow-hidden rounded-xl border border-trs-border bg-[#dfd3ae]"
@@ -1489,9 +1549,14 @@
 <!-- Floating Corner Mini-Map Pin Card (shown when highlighted chapter map is scrolled out of view) -->
 {#if activeHighlight && activeMapOutOfView}
 	{@const miniMeta = mapIndexMap.get(activeHighlight.mapId.toUpperCase()) ?? null}
-	{@const focusPt = activeHighlight.to
-		? { x: (activeHighlight.from.x + activeHighlight.to.x) / 2, y: (activeHighlight.from.y + activeHighlight.to.y) / 2 }
-		: activeHighlight.from}
+	{@const focusPt = activeHighlight.area
+		? {
+				x: (activeHighlight.area.x1 + activeHighlight.area.x2) / 2,
+				y: (activeHighlight.area.y1 + activeHighlight.area.y2) / 2
+			}
+		: activeHighlight.to
+			? { x: (activeHighlight.from.x + activeHighlight.to.x) / 2, y: (activeHighlight.from.y + activeHighlight.to.y) / 2 }
+			: activeHighlight.from}
 	{@const originX = miniMeta ? ((focusPt.x + 0.5) / miniMeta.tilesX) * 100 : 50}
 	{@const originY = miniMeta ? ((focusPt.y + 0.5) / miniMeta.tilesY) * 100 : 50}
 	<aside
