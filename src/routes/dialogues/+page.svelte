@@ -379,9 +379,7 @@
 									onclick={() => (groupFilter = grp.id as DialogueGroup)}
 									class="rounded-md border px-2 py-1 transition-colors {groupFilter === grp.id
 										? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
-										: grp.id === 'unused'
-											? 'border-amber-700/40 bg-amber-50/75 text-amber-900 hover:border-amber-800'
-											: 'border-trs-border bg-trs-surface-alt text-trs-muted hover:text-trs-ink'}"
+										: 'border-trs-border bg-trs-surface-alt text-trs-muted hover:text-trs-ink'}"
 								>
 									{grp.label}
 								</button>
