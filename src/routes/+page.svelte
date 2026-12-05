@@ -62,9 +62,9 @@
 			subtitle: { en: '1 of 4 Recruits', ja: '4人から1人選択', vi: 'Chọn 1 trong 4' },
 			maps: 'First Pick',
 			highlights: {
-				en: 'Choose 1: Narron (Elite meta), Lee (unlocks Defense Staff for Plum), Ezekiel (required for Leteena), or Ruka.',
+				en: 'Choose 1: Narron (Elite meta), Lee (unlocks Defense Staff for Plum), Ezekiel (required for Letena), or Luca.',
 				ja: 'ナロン（エリート）、リー（プラムの守りの杖）、エゼキエル（レティーナ必須）、ルカから1名を選択。',
-				vi: 'Chọn 1: Narron (Elite), Lee (mở Trượng Phòng Thủ cho Plum), Ezekiel (bắt buộc cho Leteena) hoặc Ruka.'
+				vi: 'Chọn 1: Narron (Elite), Lee (mở Trượng Phòng Thủ cho Plum), Ezekiel (bắt buộc cho Letena) hoặc Luca.'
 			}
 		},
 		{
@@ -75,9 +75,9 @@
 			subtitle: { en: 'Unified Army', ja: '本隊統一編', vi: 'Quân đoàn thống nhất' },
 			maps: 'BM02 → BM08',
 			highlights: {
-				en: "Plum + Lan's Mirror (M2), Raquel & Vega (M4), Zeek & Maruju (M5), Mel + Pegasus Flute (M6), Thomas & Roger (M7), Katri/Xeno/Yuni (M8).",
+				en: "Plum + Lan's Mirror (M2), Raquel & Vega (M4), Zieg & Maruj (M5), Mel + Pegasus Flute (M6), Tom & Roger (M7), Katri/Xeno/Juni (M8).",
 				ja: 'プラム（2章）、ラケル＆ベガ（4章）、ジーク＆マルジュ（5章）、メル（6章）、トマス＆ロジャー（7章）、カトリ達（8章）が加入。',
-				vi: 'Plum + Gương Lan (C2), Raquel & Vega (C4), Zeek & Maruju (C5), Mel (C6), Thomas & Roger (C7), Katri/Xeno/Yuni (C8).'
+				vi: 'Plum + Gương Lan (C2), Raquel & Vega (C4), Zieg & Maruj (C5), Mel (C6), Tom & Roger (C7), Katri/Xeno/Juni (C8).'
 			}
 		},
 		{
@@ -88,9 +88,9 @@
 			subtitle: { en: 'Port Torus', ja: '港町トーラス', vi: 'Cảng Torus' },
 			maps: 'Post-Map 8',
 			highlights: {
-				en: 'Send Raffin to Runan (Map 10 Dragon Knight promo) and both Kreiss + Arkis to Holmes (Verje visits for Leteena).',
+				en: 'Send Raffin to Runan (Map 10 Dragon Knight promo) and both Kreiss + Arkis to Holmes (Verje visits for Letena).',
 				ja: 'ラフィンはリュナン隊（10章でドラゴンナイト昇格）、クライスとアーキスはホームズ隊（ヴェルジェ訪問）へ編成。',
-				vi: 'Đưa Raffin theo Runan (thăng cấp Dragon Knight ở C10) và Kreiss + Arkis theo Holmes (thăm Verje cho chuỗi Leteena).'
+				vi: 'Đưa Raffin theo Runan (thăng cấp Dragon Knight ở C10) và Kreiss + Arkis theo Holmes (thăm Verje cho chuỗi Letena).'
 			}
 		},
 		{
@@ -101,9 +101,9 @@
 			subtitle: { en: 'Runan Route', ja: 'リュナン隊', vi: 'Tuyến Runan' },
 			maps: 'BM90 → BM10',
 			highlights: {
-				en: 'True Map 9 is BM90 (not BM09): recruit Narsus & grab Guild Key on sand; Map 10 spares Sharon/Mintz/Billford & promotes Raffin.',
+				en: 'True Map 9 is BM90 (not BM09): recruit Narcus & grab Guild Key on sand; Map 10 spares Sharon/Mintz/Billford & promotes Raffin.',
 				ja: '真の第9章はBM90（ナルサス加入・砂地のギルドの鍵）。第10章ではシャロン・ミンツ・ビルフォード仲間化＆ラフィン昇格。',
-				vi: 'Bản đồ thật Chương 9 là BM90 (Narsus & Chìa khóa Hội); Chương 10 thu phục Sharon/Mintz/Billford và thăng cấp Raffin.'
+				vi: 'Bản đồ thật Chương 9 là BM90 (Narcus & Chìa khóa Hội); Chương 10 thu phục Sharon/Mintz/Billford và thăng cấp Raffin.'
 			}
 		},
 		{
@@ -114,9 +114,9 @@
 			subtitle: { en: 'Holmes & Brahd', ja: 'ホームズ隊・ブラード', vi: 'Holmes & Brahd' },
 			maps: 'BM61 → BM69',
 			highlights: {
-				en: 'Free World Map skirmishes unlock! Samson/Alicia (M11), Attrom (M12), Krisheena/Maerhen (M13), Plum Dancer rescue (M14), Brahd Forge (M15).',
+				en: 'Free World Map skirmishes unlock! Samson/Alicia (M11), Attrom (M12), Krishna/Maerchen (M13), Plum Dancer rescue (M14), Brahd Forge (M15).',
 				ja: 'フリーマップ遭遇戦が解禁。サムソン/アリシア(11章)、アトロム(12章)、クリシーヌ(13章)、プラム踊り子化(14章)、ブラード鍛冶(15章)。',
-				vi: 'Mở khóa giao chiến tự do! Samson/Alicia (C11), Attrom (C12), Krisheena (C13), giải cứu Plum thành Dancer (C14), Lò rèn Brahd (C15).'
+				vi: 'Mở khóa giao chiến tự do! Samson/Alicia (C11), Attrom (C12), Krishna (C13), giải cứu Plum thành Dancer (C14), Lò rèn Brahd (C15).'
 			}
 		},
 		{
@@ -127,9 +127,9 @@
 			subtitle: { en: 'Selba & Black Forest', ja: 'セルバ平原・黒の森', vi: 'Selba & Hắc Lâm' },
 			maps: 'BM11 → BM92',
 			highlights: {
-				en: 'Recruit Rennie (M17), defeat General Barbarossa in Black Forest (M18, BM12), and rescue King Loffaru (M19, BM92).',
+				en: 'Recruit Rennie (M17), defeat General Barbarossa in Black Forest (M18, BM12), and rescue King Lofal (M19, BM92).',
 				ja: 'レニー加入（17章）、黒の森のバルバロッサ戦（18章 BM12）、ロファール王救出（19章 BM92）。',
-				vi: 'Thu phục Rennie (C17), hạ tướng Barbarossa tại Hắc Lâm (C18, BM12), giải cứu Vua Loffaru (C19, BM92).'
+				vi: 'Thu phục Rennie (C17), hạ tướng Barbarossa tại Hắc Lâm (C18, BM12), giải cứu Vua Lofal (C19, BM92).'
 			}
 		},
 		{
@@ -153,9 +153,9 @@
 			subtitle: { en: 'Brahd Reunion', ja: 'ブラード合流', vi: 'Hội quân Brahd' },
 			maps: 'Post-Map 23',
 			highlights: {
-				en: 'Assign Kreiss to Runan (Map 25 Leteena) and Arkis to Runan if taking 26B for Rina. Keep Attrom, Shigen, Yuni, Julia with Holmes.',
+				en: 'Assign Kreiss to Runan (Map 25 Letena) and Arkis to Runan if taking 26B for Lina. Keep Attrom, Shigen, Juni, Julia with Holmes.',
 				ja: 'クライスはリュナン隊（25章レティーナ）、26Bへ行くならアーキスもリュナン隊へ。アトロムやシゲンはホームズ隊。',
-				vi: 'Chuyển Kreiss sang Runan (Leteena ở C25) và Arkis nếu đi 26B lấy Rina. Giữ Attrom, Shigen, Yuni, Julia ở đội Holmes.'
+				vi: 'Chuyển Kreiss sang Runan (Letena ở C25) và Arkis nếu đi 26B lấy Lina. Giữ Attrom, Shigen, Juni, Julia ở đội Holmes.'
 			}
 		},
 		{
@@ -166,9 +166,9 @@
 			subtitle: { en: 'Desert & Branch', ja: '砂漠・南北分岐', vi: 'Sa mạc & Phân nhánh' },
 			maps: 'BM13, BM28, BM16/19',
 			highlights: {
-				en: 'Unearth all 10 buried treasures & Leteena in Map 25 (BM28). North seize → 26A (Secret Shop); South seize → 26B (MOV Plus, Rina). Runan promotes to Lord.',
+				en: 'Unearth all 10 buried treasures & Letena in Map 25 (BM28). North seize → 26A (Secret Shop); South seize → 26B (MOV Plus, Lina). Runan promotes to Lord.',
 				ja: '25章砂漠で埋蔵品10種＆レティーナ加入。北制圧で26A（秘密の店）、南制圧で26B（移動+1・リナ）。クリア後リュナン昇格。',
-				vi: 'Đào đủ 10 kho báu sa mạc & thu Leteena ở C25. Chiếm Bắc → 26A (Shop bí mật); chiếm Nam → 26B (MOV Plus, Rina). Runan thăng Lord.'
+				vi: 'Đào đủ 10 kho báu sa mạc & thu Letena ở C25. Chiếm Bắc → 26A (Shop bí mật); chiếm Nam → 26B (MOV Plus, Lina). Runan thăng Lord.'
 			}
 		},
 		{
@@ -192,9 +192,9 @@
 			subtitle: { en: 'Point of No Return', ja: '最終決戦までの固定編成', vi: 'Không thể hoàn tác' },
 			maps: 'Post-Map 30',
 			highlights: {
-				en: 'Locked until Map 40! Pair Sasha + Kate in the same army, send Mintz to Runan (Map 34 Hagaru), and keep Ezekiel alive to prevent desertion.',
+				en: 'Locked until Map 40! Pair Sasha + Kate in the same army, send Mintz to Runan (Map 34 Hagar), and keep Ezekiel alive to prevent desertion.',
 				ja: '最終章まで変更不可！サーシャ＆ケイトは同隊、ミンツはリュナン隊(34章ハガル加入)へ。エゼキエル生存で離脱を阻止。',
-				vi: 'Cố định tới Chương 40! Giữ Sasha + Kate cùng đội, đưa Mintz cho Runan (thu Hagaru C34), giữ Ezekiel sống để tránh rời đội.'
+				vi: 'Cố định tới Chương 40! Giữ Sasha + Kate cùng đội, đưa Mintz cho Runan (thu Hagar C34), giữ Ezekiel sống để tránh rời đội.'
 			}
 		},
 		{
@@ -213,13 +213,14 @@
 	];
 
 	let wtData = $state<WalkthroughData | null>(null);
-	let charsCount = $state(268);
+	let charsCount = $state(282);
 	let playableCount = $state(62);
 	let mapsCount = $state(130);
 	let supportPairsCount = $state(127);
 	let supportRecordsCount = $state(59);
 	let dialoguesCount = $state(227);
-	let unusedCount = $state(527);
+	let unusedCount = $state(534);
+	let unusedGapsCount = $state(12);
 	let selectedFlowId = $state('pre-1');
 
 	let selectedFlow = $derived(flowNodes.find((n) => n.id === selectedFlowId) ?? flowNodes[0]);
@@ -244,7 +245,10 @@
 			supportRecordsCount = relRes.value.recordCount;
 		}
 		if (dlgRes.status === 'fulfilled') dialoguesCount = dlgRes.value.length;
-		if (unRes.status === 'fulfilled') unusedCount = unRes.value.items.length;
+		if (unRes.status === 'fulfilled') {
+			unusedCount = unRes.value.items.length;
+			unusedGapsCount = unRes.value.idGaps?.length ?? 12;
+		}
 	});
 
 	function armyBadgeClasses(army: FlowNode['army']): string {
@@ -285,9 +289,9 @@
 			title: () => t('nav.walkthrough'),
 			badge: '40 Maps',
 			desc: {
-				en: 'Full campaign chronicle with route/act filters, featured recruits & bosses with status sheets, script popups, and ending slides.',
-				ja: '全40章の攻略チャート、分岐条件、味方・ボスのステータス確認、台詞モーダル、エンディングスライドを網羅。',
-				vi: 'Hướng dẫn toàn bộ 40 chương theo từng tuyến, mục tiêu, boss/tướng thu phục, thoại và ảnh kết thúc.'
+				en: 'Full campaign chronicle with route/act filters, map unit pins, zone highlights, inline item/skill icons, house dialogue popups, and ending slides.',
+				ja: '全40章の攻略チャート、マップ上の仲間・ボス位置、範囲ハイライト、アイテム・スキルアイコン、民家会話ポップアップ、EDスライドを網羅。',
+				vi: 'Hướng dẫn 40 chương kèm vị trí boss/tướng, tô sáng khu vực, biểu tượng vật phẩm/kỹ năng, hội thoại nhà dân và ảnh kết thúc.'
 			}
 		},
 		{
@@ -296,20 +300,20 @@
 			title: () => t('nav.maps'),
 			badge: '130 Maps',
 			desc: {
-				en: 'Interactive pixel-crisp map inspector with unit spawns, interactive spots, chests, turn events, and terrain grid.',
-				ja: '敵味方配置、訪問・宝箱・ショップ地点、ターンイベント、地形グリッドを調べるマップビューア。',
-				vi: 'Trình xem bản đồ tương tác kèm vị trí quân, nhà dân/rương báu, sự kiện lượt và ô địa hình.'
+				en: 'Interactive pixel-crisp map inspector with unit spawns, shops & house dialogues, chests, turn events, and terrain grid.',
+				ja: '敵味方配置、ショップ・民家会話ポップアップ、宝箱、ターンイベント、地形グリッドを調べるマップビューア。',
+				vi: 'Trình xem bản đồ tương tác kèm vị trí quân, cửa hàng & hội thoại nhà dân, rương báu, sự kiện lượt và ô địa hình.'
 			}
 		},
 		{
 			href: '/characters',
 			icon: Users,
 			title: () => t('nav.characters'),
-			badge: '62 + 206',
+			badge: '282 Chars',
 			desc: {
-				en: 'All 62 playable heroes plus 206 bosses & NPCs with transparent BFxxx portraits, PS1 status sheets, base stats, growths, and skills.',
-				ja: '味方62名＋ボス・NPC 206名の透過BFxxx顔グラ、PS1準拠ステータス画面、基礎能力、成長率、習得スキルを収録。',
-				vi: '62 nhân vật điều khiển cùng 206 boss/NPC kèm chân dung BFxxx, bảng chỉ số chuẩn PS1 và kỹ năng.'
+				en: '62 playable heroes plus 220 bosses, Trial units, story NPCs & enemies with transparent BFxxx/EFxxx portraits, PS1 status sheets, growths, lore, and dialogue quotes.',
+				ja: '味方62名＋ボス・トライアル・NPC・一般敵220名の透過BFxxx/EFxxx顔グラ、PS1準拠ステータス、成長率、人物伝・名台詞を収録。',
+				vi: '62 nhân vật điều khiển cùng 220 boss, nhân vật thử thách, NPC cốt truyện & quân địch kèm chân dung, chỉ số PS1, tiểu sử và trích dẫn.'
 			}
 		},
 		{
@@ -393,7 +397,7 @@
 			href: '/unused',
 			icon: Sparkles,
 			title: () => t('nav.unused'),
-			badge: '527 Cut/Stub',
+			badge: '534 Cut/Stub',
 			desc: {
 				en: 'Rich visual explorer of unused portraits, beta items, cut maps, unreferenced UDATA formations, scripts, and battle VFX.',
 				ja: '未使用顔グラ・没アイテム・未採用マップ・未使用部隊編成・スクリプト・VFXのビジュアルカタログ。',
@@ -575,9 +579,9 @@
 						<dt class="text-2xl font-bold text-trs-heading">{playableCount}</dt>
 						<dd class="text-xs font-medium text-trs-muted">
 							{loc({
-								en: `Playable Heroes (${charsCount} ROM entries)`,
-								ja: `味方ユニット（全${charsCount}件）`,
-								vi: `Tướng điều khiển (${charsCount} mục ROM)`
+								en: `Playable Heroes (${charsCount} total entries)`,
+								ja: `味方ユニット（全${charsCount}名）`,
+								vi: `Tướng điều khiển (${charsCount} nhân vật)`
 							})}
 						</dd>
 					</dl>
@@ -623,9 +627,9 @@
 						<dt class="text-2xl font-bold text-trs-heading">{dialoguesCount}</dt>
 						<dd class="text-xs font-medium text-trs-muted">
 							{loc({
-								en: `Scripts • ${unusedCount.toLocaleString()} unused/stub items`,
-								ja: `台詞ファイル • 未使用・欠番${unusedCount.toLocaleString()}件`,
-								vi: `Tệp thoại • ${unusedCount.toLocaleString()} mục ẩn/rỗng`
+								en: `Scripts • ${unusedCount.toLocaleString()} unused/stub + ${unusedGapsCount} ID gaps`,
+								ja: `台詞ファイル • 未使用・欠番${unusedCount.toLocaleString()}件＋ID欠番${unusedGapsCount}件`,
+								vi: `Tệp thoại • ${unusedCount.toLocaleString()} mục ẩn/rỗng + ${unusedGapsCount} khoảng trống ID`
 							})}
 						</dd>
 					</dl>
@@ -770,7 +774,11 @@
 							<span
 								class="rounded-full border border-trs-border bg-trs-surface-alt px-2 py-0.5 font-mono text-[11px] font-semibold text-trs-muted"
 							>
-								{mod.href === '/unused' ? `${unusedCount} Cut/Stub` : mod.badge}
+								{mod.href === '/characters'
+									? `${charsCount} Chars`
+									: mod.href === '/unused'
+										? `${unusedCount} Cut/Stub`
+										: mod.badge}
 							</span>
 						</div>
 						<p class="mt-3 text-sm leading-relaxed text-trs-muted">{loc(mod.desc)}</p>
