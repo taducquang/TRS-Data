@@ -384,6 +384,8 @@
 				['☆Leda', 30],
 				['Master Spear', 36],
 				['Needle Spear', 38],
+				['Lance', 39],
+				['Canaan Lance', 40],
 				['Devil Spear', 43],
 				['Dragon Spear', 44],
 				['Scissor Axe', 51],

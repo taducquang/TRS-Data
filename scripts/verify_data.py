@@ -622,7 +622,7 @@ def main() -> int:
     if len(wt.get("roster", [])) != 62:
         errors.append(f"walkthrough.json: expected 62 roster entries, got {len(wt.get('roster', []))}")
     jargon_pat = re.compile(
-        r"sk=\[|team=|OP_2D|MasterCatalog\.cs|dropFlag=|blk-rom|ROM\s*/\s*Notes|terrainId=|eventSceneId=|Skills:\s*\[\]|\(\(\d+\s+uses\)\)|Baal\s*\(Baal\)|event\s*&amp;\)|slps\['shops'\]|\bslps\.[A-Za-z_]+|evType=|evScene=|\.(?:meta\.json|events\.json|tmj)\b|DIALOGUE\s+msg=|ghidra-mini|Item #205|M[BG]1?\d*\.MES|Web WoD|Web Guides|\b(?:Seize|Weapon ?Shop|Item ?Shop|Secret ?Shop|House|Chest|Arena|Event|Shop|Village|Church|Guild|Armory)_\d+_\d+\b|\b(?:turnEvents|spotEvents|placementGroups|PlacementGroup|interactiveSpots)\b|\[\(\d+,\s*\d+\)|\b(?:MOVE_UNIT_16|SPAWN_UNIT|IF_COND|char-triggered)\b|\(u\d+\)|\d\.\.\d|weaponFlags|Scenes\s+\d+\.\."
+        r"sk=\[|team=|OP_2D|MasterCatalog\.cs|dropFlag=|blk-rom|ROM\s*/\s*Notes|terrainId=|eventSceneId=|Skills:\s*\[\]|\(\(\d+\s+uses\)\)|Baal\s*\(Baal\)|event\s*&amp;\)|slps\['shops'\]|\bslps\.[A-Za-z_]+|evType=|evScene=|\.(?:meta\.json|events\.json|tmj)\b|DIALOGUE\s+msg=|ghidra-mini|Item #205|M[BG]1?\d*\.MES|Web WoD|FE\s*WoD|Web Guides|\bRRPG\b|\b(?:Seize|Weapon ?Shop|Item ?Shop|Secret ?Shop|House|Chest|Arena|Event|Shop|Village|Church|Guild|Armory)_\d+_\d+\b|\b(?:turnEvents|spotEvents|placementGroups|PlacementGroup|interactiveSpots)\b|\[\(\d+,\s*\d+\)|\b(?:MOVE_UNIT_16|SPAWN_UNIT|IF_COND|char-triggered|ADD_ALLY|REQ_FLAG|tempFlag)\b|\(u\d+\)|\d\.\.\d|weaponFlags|Scenes\s+\d+|Nonehas|interactive spots|\bai=\d+|\baiTarget=|\bFLAG\s*\d+|CL144|\bid10[014]\b|\bDROP\b|<code>|</code>"
     )
     stale_en_pat = re.compile(r"\b(?:Wellt|Kodda|Roose|Ruka|Domes|Dolk|Dorm|Ellis|Andere|Karla|Gwenchaos)\b|\(Codha\)|Pegasus Knight\s+Pegasus Knight")
     map_rosters_cache: dict[str, set[int]] = {}
@@ -635,6 +635,7 @@ def main() -> int:
         assert_trilingual_field(ch.get("tactics"), f"walkthrough.{cid}.tactics", errors)
         assert_trilingual_field(ch.get("prose"), f"walkthrough.{cid}.prose", errors)
         prose_obj = ch.get("prose") or {}
+        tactics_obj = ch.get("tactics") or {}
         if prose_obj.get("ja") == prose_obj.get("en") or prose_obj.get("vi") == prose_obj.get("en"):
             errors.append(f"walkthrough.{cid}: prose ja/vi identical to en")
         ph = ch.get("proseHtml") or ""
@@ -646,6 +647,9 @@ def main() -> int:
             p_txt = prose_obj.get(p_lang) or ""
             if jargon_pat.search(p_txt):
                 errors.append(f"walkthrough.{cid}: raw developer jargon found in prose.{p_lang} ({jargon_pat.search(p_txt).group(0)!r})")
+            t_txt = tactics_obj.get(p_lang) or ""
+            if jargon_pat.search(t_txt):
+                errors.append(f"walkthrough.{cid}: raw developer jargon found in tactics.{p_lang} ({jargon_pat.search(t_txt).group(0)!r})")
         if stale_en_pat.search(ph):
             errors.append(f"walkthrough.{cid}: stale/duplicate EN naming in proseHtml")
         for r_idx, rec in enumerate(ch.get("recruits") or []):
