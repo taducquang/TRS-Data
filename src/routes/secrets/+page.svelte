@@ -1888,7 +1888,7 @@
 						</div>
 					</div>
 
-					<!-- 8 Clean Steps -->
+					<!-- 9 Clean Steps -->
 					<div class="grid grid-cols-1 gap-3 md:grid-cols-2">
 						{#each [
 							{
@@ -1897,9 +1897,9 @@
 								cids: [43],
 								items: [],
 								body: {
-									en: 'Recruit Ezekiel at Welt Palace (Pick 1 or Pick 2) and keep him alive. He is required at Split 3 to stop Kreiss and Letena from deserting.',
-									ja: '選択加入でエゼキエルを迎え、生存させる（第3次編成時の離脱防止イベントに必須）。',
-									vi: 'Chiêu mộ Ezekiel ở Hoàng cung Welt (Lượt 1 hoặc 2) và giữ anh sống sót để ngăn Kreiss & Letena bỏ đi ở Chia quân 3.'
+									en: 'Recruit Ezekiel at Verje / Welt Palace (Pick 1 or Pick 2) and keep him alive. He can also visit Verje with Holmes for an optional family intro scene with Ellet & Letena, and he is required at Split 3 to stop Kreiss and Letena from deserting.',
+									ja: '選択加入でエゼキエルを迎え、生存させる（第3次編成時の離脱防止イベントに必須）。ホームズ隊でヴェルジェを訪れるとエレット＆レティーナとの家族会話も見られる。',
+									vi: 'Chiêu mộ Ezekiel ở Lượt 1 hoặc 2 và giữ anh sống sót. Ezekiel thăm Verje cùng Holmes cũng có đoạn hội thoại gia đình với Ellet & Letena, và anh bắt buộc phải có mặt ở Chia quân 3 để giữ cả Kreiss lẫn Letena.'
 								},
 								dialogues: [
 									{
@@ -1923,7 +1923,7 @@
 							},
 							{
 								step: 3,
-								title: { en: 'Verje Visit #1 (Before Map 13)', ja: 'ヴェルジェ訪問 1回目（13章前）', vi: 'Ghé Verje lần 1 (Trước Chương 13)' },
+								title: { en: 'Verje Visit #1 (After Map 10, Before Map 13)', ja: 'ヴェルジェ訪問 1回目（10章後〜13章前）', vi: 'Ghé Verje lần 1 (Sau Ch.10, trước Ch.13)' },
 								cids: [37, 3, 4],
 								items: [],
 								body: {
@@ -1959,29 +1959,42 @@
 							},
 							{
 								step: 5,
-								title: { en: 'Verje Visit #3 (After Map 15, Before Erial)', ja: 'ヴェルジェ訪問 3回目（15章後）', vi: 'Ghé Verje lần 3 (Sau Chương 15)' },
+								title: { en: 'Verje Visit #3 (After Map 15, Before Map 16 / Erial)', ja: 'ヴェルジェ訪問 3回目（15章後〜16章前）', vi: 'Ghé Verje lần 3 (Sau Ch.15, trước Ch.16)' },
 								cids: [3],
 								items: [132],
 								body: {
-									en: 'Enter Verje with Kreiss carrying a Miracle Charm / Amulet (consumed in the event).',
-									ja: 'クライスに「おまもり」を持たせてヴェルジェに入る（イベントで消費）。',
-									vi: 'Để Kreiss mang theo Miracle Charm / Amulet (おまもり) vào Verje (sẽ bị tiêu hao).'
+									en: 'Enter Verje with Kreiss carrying a Miracle Charm / Amulet (consumed in the event alongside the wildflowers).',
+									ja: 'クライスに「おまもり」を持たせてヴェルジェに入る（花束と共にイベントで消費）。',
+									vi: 'Để Kreiss mang theo Miracle Charm / Amulet (おまもり) vào Verje (sẽ bị tiêu hao cùng bó hoa dại).'
 								},
 								dialogues: [
 									{
 										fileId: 'MG1_GEVMSG19',
 										recordIds: [82],
-										label: { en: 'Verje Visit #3: Flowers (GEVMSG19)', ja: 'ヴェルジェ訪問3回目：花束 (GEVMSG19)', vi: 'Ghé Verje lần 3: Tặng hoa (GEVMSG19)' }
-									},
-									{
-										fileId: 'MG1_GEVMSG19',
-										recordIds: [83],
-										label: { en: 'Follow-Up: Letena Leaves for Kreiss (GEVMSG19)', ja: '後日談：レティーナ旅立ち (GEVMSG19)', vi: 'Hậu sự kiện: Letena đi tìm Kreiss (GEVMSG19)' }
+										label: { en: 'Verje Visit #3: Flowers & Charm (GEVMSG19)', ja: 'ヴェルジェ訪問3回目：花束とおまもり (GEVMSG19)', vi: 'Ghé Verje lần 3: Tặng hoa & Bùa (GEVMSG19)' }
 									}
 								]
 							},
 							{
 								step: 6,
+								title: { en: 'Verje Visit #4 (After Map 19, Before Map 22)', ja: 'ヴェルジェ訪問 4回目（19章後〜22章前）', vi: 'Ghé Verje lần 4 (Sau Ch.19, trước Ch.22)' },
+								cids: [3, 37],
+								items: [],
+								body: {
+									en: 'Return to Verje a fourth time with Kreiss in Holmes’s army (no item needed). Ellet warns Kreiss that Letena set out to search for him, and Kreiss vows to find her — required before Split 2 or Letena will not appear on Map 25!',
+									ja: '19章クリア後〜22章前に、クライスが同行するホームズ隊で4回目のヴェルジェ訪問を行う（アイテム不要）。エレットからレティーナが旅立ったと聞き、クライスが捜索を決意する必須イベント。',
+									vi: 'Quay lại Verje lần thứ 4 khi Kreiss vẫn ở trong quân Holmes (không cần mang vật phẩm). Ellet báo tin Letena đã rời làng đi tìm Kreiss và anh thề sẽ tìm ra cô — bắt buộc kích hoạt trước Chia quân 2 nếu không Letena sẽ không xuất hiện ở Chương 25!'
+								},
+								dialogues: [
+									{
+										fileId: 'MG1_GEVMSG19',
+										recordIds: [83],
+										label: { en: 'Verje Visit #4: Letena Sets Out (GEVMSG19)', ja: 'ヴェルジェ訪問4回目：レティーナ旅立ち (GEVMSG19)', vi: 'Ghé Verje lần 4: Letena lên đường (GEVMSG19)' }
+									}
+								]
+							},
+							{
+								step: 7,
 								title: { en: 'Party Split 2 (After Map 23)', ja: '第2次部隊編成（23章クリア後）', vi: 'Chia quân 2 (Sau Chương 23)' },
 								cids: [3, 1],
 								items: [],
@@ -1993,7 +2006,7 @@
 								dialogues: []
 							},
 							{
-								step: 7,
+								step: 8,
 								title: { en: 'Map 25 (BM28) — Defeat Mark & Visit (7, 22)', ja: '第25章 (BM28) — ボス「マルコ」撃破＆民家(7,22)', vi: 'Chương 25 (BM28) — Hạ Boss Mark & Thăm nhà (7, 22)' },
 								cids: [3, 174, 31, 70],
 								items: [],
@@ -2026,7 +2039,7 @@
 								]
 							},
 							{
-								step: 8,
+								step: 9,
 								title: { en: 'Party Split 3 (After Map 30)', ja: '第3次部隊編成（30章クリア後）', vi: 'Chia quân 3 (Sau Chương 30)' },
 								cids: [31, 3, 43],
 								items: [],
