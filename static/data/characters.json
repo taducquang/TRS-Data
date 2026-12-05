@@ -9669,9 +9669,9 @@
       "mapId": "BM02",
       "chapterId": "map-2-bm02-subduing-the-bandits",
       "text": {
-        "en": "Map 2 — Joins from village event alongside Plum.",
-        "ja": "第2章 — 民家イベントでプラムと共に加入。",
-        "vi": "Chương 2 — Gia nhập từ sự kiện làng cùng Plum."
+        "en": "Map 2 — Auto-joins Runan's army at the start of Map 2 alongside Enteh.",
+        "ja": "第2章 — 2章開始時にエンテと共にリュナン軍へ自動加入。",
+        "vi": "Chương 2 — Tự động gia nhập quân Runan ngay đầu Chương 2 cùng Enteh."
       }
     },
     "walkthrough": {
@@ -11543,12 +11543,12 @@
       }
     },
     "joinInfo": {
-      "mapId": "BM01",
-      "chapterId": "map-1-bm01-arrival-at-wellt",
+      "mapId": "BM02",
+      "chapterId": "map-2-bm02-subduing-the-bandits",
       "text": {
-        "en": "Map 1 / Map 3 — Joins Runan's army at Welt.",
-        "ja": "第1〜3章 — ウェルト編序盤でリュナン軍に加入。",
-        "vi": "Chương 1–3 — Gia nhập quân Runan tại Welt."
+        "en": "Map 2 — Auto-joins Runan's army at the start of Map 2 alongside Bartz.",
+        "ja": "第2章 — 2章開始時にバーツと共にリュナン軍へ自動加入。",
+        "vi": "Chương 2 — Tự động gia nhập quân Runan ngay đầu Chương 2 cùng Bartz."
       }
     },
     "walkthrough": {

@@ -658,6 +658,18 @@ def main() -> int:
     map2_bosses = [(b.get("name") or {}).get("en") for b in (wt_by_cid.get("map-2-bm02-subduing-the-bandits", {}).get("bosses") or [])]
     if map2_bosses != ["Yazam"]:
         errors.append(f"walkthrough: Map 2 bosses expected ['Yazam'], got {map2_bosses}")
+    bm01_rec_ids = [r.get("charId") for r in (wt_by_cid.get("map-1-bm01-arrival-at-wellt", {}).get("recruits") or [])]
+    if 10 in bm01_rec_ids:
+        errors.append(f"walkthrough: Map 1 must not list Enteh (#10) as a recruit, got {bm01_rec_ids}")
+    bm02_rec_xy = {
+        r.get("charId"): (r.get("mapX"), r.get("mapY"))
+        for r in (wt_by_cid.get("map-2-bm02-subduing-the-bandits", {}).get("recruits") or [])
+    }
+    if not all(isinstance(v, int) for pair in (bm02_rec_xy.get(8), bm02_rec_xy.get(10)) if pair for v in pair) or 8 not in bm02_rec_xy or 10 not in bm02_rec_xy:
+        errors.append(f"walkthrough: Map 2 must pin both Bartz (#8) and Enteh (#10), got Bartz={bm02_rec_xy.get(8)} Enteh={bm02_rec_xy.get(10)}")
+    enteh_ji = (char_by_id.get(10) or {}).get("joinInfo") or {}
+    if enteh_ji.get("mapId") != "BM02" or enteh_ji.get("chapterId") != "map-2-bm02-subduing-the-bandits":
+        errors.append(f"characters.json: Enteh (#10) joinInfo expected BM02 / map-2-bm02-subduing-the-bandits, got {enteh_ji!r}")
     bm19_boss_xy = {b.get("charId"): (b.get("mapX"), b.get("mapY")) for b in (wt_by_cid.get("map-26b-the-black-scion", {}).get("bosses") or [])}
     if bm19_boss_xy.get(116) != (7, 3):
         errors.append(f"walkthrough: Map 26B Golgotha (#116) expected (7, 3), got {bm19_boss_xy.get(116)}")

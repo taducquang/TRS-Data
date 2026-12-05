@@ -23,12 +23,22 @@ MAPS_DIR = DATA_DIR / "maps"
 # Verified documented house/script spawn or throne coordinates for units whose
 # map placement is governed by house visit / reinforcement / phase-2 event scripts.
 VERIFIED_MAP_COORDS: dict[tuple[str, int], tuple[int, int]] = {
+    ("BM02", 8): (20, 2),     # Bartz — Auto-deploys at NE pg0 Ally slot 8 (Scene 6)
+    ("BM02", 10): (21, 2),    # Enteh — Auto-deploys at NE pg0 Ally slot 7 (Scene 6)
     ("BM02", 65): (23, 22),   # Plum — Visit House (23,22) with Enteh
     ("BM04", 74): (2, 2),     # Raquel — Visit NW House (2,2)
     ("BM05", 7): (12, 4),     # Maruj — NPC spawns at (12,4) toward Enteh
+    ("BM08", 20): (8, 19),    # Katri — Starts at pg0 Ally slot 0 (Scene 22)
+    ("BM08", 29): (7, 19),    # Xeno — Starts at pg0 Ally slot 1 (Scene 22)
+    ("BM08", 53): (6, 17),    # Juni — Starts at pg0 Ally slot 2
     ("BM90", 13): (20, 13),   # Narcus — Spawns/recruited at (20,13)
+    ("BM10", 24): (10, 16),   # Billford — Moves to (10,16) in Scene 26 (UDATA17.DAT)
+    ("BM10", 41): (11, 16),   # Sharon — Moves to (11,16) in Scene 26 (UDATA17.DAT)
+    ("BM104", 75): (8, 15),   # Lyria — Brahd Church/House event spawn at (8,15)
     ("BM61", 84): (2, 1),     # Samson — Starts near (2,1) in Taurus Caves
     ("BM61", 72): (2, 3),     # Alicia — Starts beside Samson at (2,3)
+    ("BM11", 25): (23, 4),    # Lionheart — Green NPC pg6 slot 0 (Scene 31)
+    ("BM11", 27): (24, 5),    # Shirou — Green NPC pg6 slot 1
     ("BM65", 85): (7, 9),     # Attrom — Starting vanguard position (7,9)
     ("BM28", 169): (24, 2),   # Zepp — Guards North Castle (24,2)
     ("BM28", 170): (22, 21),  # Simon — Condor Commander guarding South Castle (22,21)

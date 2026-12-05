@@ -415,54 +415,6 @@
           },
           "mapX": 0,
           "mapY": 9
-        },
-        {
-          "charId": 10,
-          "portraitPath": "assets/sprites/portraits_bf/BF426.webp",
-          "name": {
-            "en": "Enteh",
-            "ja": "エンテ",
-            "vi": "ENTEH"
-          },
-          "classId": 148,
-          "className": {
-            "en": "Shaman",
-            "ja": "シスター",
-            "vi": "Nữ tu"
-          },
-          "level": 1,
-          "skills": [],
-          "items": [
-            {
-              "id": 113,
-              "name": {
-                "en": "Heal",
-                "ja": "いやしの杖",
-                "vi": "Hoa Đà"
-              },
-              "uses": 22,
-              "drop": false
-            },
-            {
-              "id": 115,
-              "name": {
-                "en": "*Save",
-                "ja": "☆きおくの杖",
-                "vi": "Bảo lưu"
-              },
-              "uses": 18,
-              "drop": false
-            }
-          ],
-          "drops": [],
-          "note": "",
-          "isNewRecruit": true,
-          "recruitLevel": 1,
-          "notes": {
-            "en": "Map 1 / Map 3 — Joins Runan's army at Welt.",
-            "ja": "第1〜3章 — ウェルト編序盤でリュナン軍に加入。",
-            "vi": "Chương 1–3 — Gia nhập quân Runan tại Welt."
-          }
         }
       ],
       "bosses": [
@@ -1007,7 +959,9 @@
             "en": "Enteh (Shaman Sister Lv2, Heal (22), ★Save (18)) & Bartz (Fighter Axe Fighter Lv 3): Join at start of Map 2 with Runan's group (already tracked in // & Web WoD).",
             "ja": "第1〜3章 — ウェルト編序盤でリュナン軍に加入。",
             "vi": "Chương 1–3 — Gia nhập quân Runan tại Welt."
-          }
+          },
+          "mapX": 21,
+          "mapY": 2
         },
         {
           "charId": 8,
@@ -1054,7 +1008,9 @@
             "en": "Enteh (Shaman Sister Lv2, Heal (22), ★Save (18)) & Bartz (Fighter Axe Fighter Lv 3): Join at start of Map 2 with Runan's group (already tracked in // & Web WoD).",
             "ja": "第2章 — 民家イベントでプラムと共に加入。",
             "vi": "Chương 2 — Gia nhập từ sự kiện làng cùng Plum."
-          }
+          },
+          "mapX": 20,
+          "mapY": 2
         },
         {
           "charId": 9,
@@ -3044,7 +3000,9 @@
             "en": "Katri (Shaman Sister Lv1.",
             "ja": "第11章（ホームズ編）— イベントでホームズ隊に自動加入。",
             "vi": "Chương 11 (Tuyến Holmes) — Tự động gia nhập đội Holmes."
-          }
+          },
+          "mapX": 8,
+          "mapY": 19
         },
         {
           "charId": 29,
@@ -3091,7 +3049,9 @@
             "en": "Katri (Shaman Sister Lv1.",
             "ja": "第11章（ホームズ編）— 牢獄脱出イベントで自動加入。",
             "vi": "Chương 11 (Tuyến Holmes) — Tự động gia nhập khi thoát ngục."
-          }
+          },
+          "mapX": 7,
+          "mapY": 19
         },
         {
           "charId": 53,
@@ -3138,7 +3098,9 @@
             "en": "Katri (Shaman Sister Lv1",
             "ja": "第11章（ホームズ編）— ゼノと共に自動加入。",
             "vi": "Chương 11 (Tuyến Holmes) — Tự động gia nhập cùng Xeno."
-          }
+          },
+          "mapX": 6,
+          "mapY": 17
         }
       ],
       "bosses": [],
@@ -3731,7 +3693,9 @@
             "en": "Sharon ([00] , Lady Knight Lv6",
             "ja": "第10章 — 会話または生存状態でクリアすると加入。",
             "vi": "Chương 10 — Nói chuyện hoặc giữ sống sót đến cuối Chương 10."
-          }
+          },
+          "mapX": 10,
+          "mapY": 16
         },
         {
           "charId": 28,
@@ -3867,7 +3831,9 @@
             "en": "Sharon ([00] , Lady Knight Lv6",
             "ja": "第10章 — 生存させた状態で城を制圧すると加入。",
             "vi": "Chương 10 — Giữ sống sót tới khi chiếm thành (21,21)."
-          }
+          },
+          "mapX": 11,
+          "mapY": 16
         }
       ],
       "bosses": [
@@ -5250,7 +5216,9 @@
             "en": "Lyria (Priest Lv 1, Healing Staff): (Brahd Church/House event): If Attrom (0x55) is present/flagged , spawns Lyria at (8,15) (/join). Otherwise, if you lack Attrom, visiting gives 3,000G ((3000)). (Note / / ..330 are dispatched onto Brahd's town houses — see Gaps!)",
             "ja": "第29章 — マップ解放後にホームズ隊へ自動加入。",
             "vi": "Chương 29 — Tự động gia nhập đội Holmes sau khi giải phóng Chương 29."
-          }
+          },
+          "mapX": 8,
+          "mapY": 15
         }
       ],
       "bosses": [],
@@ -5614,7 +5582,9 @@
             "en": "Lionheart (Mameluke Lv 12, Shamshir, Iron Bow, Herb) & Shirou (Horseman Lv 5, Hand Bow, Leather Shield, Herb): Spawn at Turn 1 as green Civilians (east at (23,4)-(24,7)); join automatically on Seize (: (25) , (27)) if kept alive (or if Sennet/Neyfa conditions handled).",
             "ja": "第16章（ホームズ編）— セルバ・メルメル攻略イベントで加入。",
             "vi": "Chương 16 (Tuyến Holmes) — Gia nhập sau sự kiện Selba."
-          }
+          },
+          "mapX": 23,
+          "mapY": 4
         },
         {
           "charId": 27,
@@ -5672,7 +5642,9 @@
             "en": "Lionheart (Mameluke Lv 12, Shamshir, Iron Bow, Herb) & Shirou (Horseman Lv 5, Hand Bow, Leather Shield, Herb): Spawn at Turn 1 as green Civilians (east at (23,4)-(24,7)); join automatically on Seize (: (25) , (27)) if kept alive (or if Sennet/Neyfa conditions handled).",
             "ja": "第16章（ホームズ編）— ライオンハートと共に加入。",
             "vi": "Chương 16 (Tuyến Holmes) — Gia nhập cùng lúc với Lionheart."
-          }
+          },
+          "mapX": 24,
+          "mapY": 5
         }
       ],
       "bosses": [],
