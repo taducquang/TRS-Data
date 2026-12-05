@@ -466,43 +466,20 @@
 
 	const brahdPaidGuildSkillIds = [33, 32, 36, 35, 34, 38, 42, 41];
 
-	const forgeRecipes = [
-		{
-			town: { en: 'Brahd (Map 15 / 22)', ja: 'ブラード (15/22章)', vi: 'Brahd (Chương 15 / 22)' },
-			ingA: 6,
-			ingB: 164,
-			out: 12
-		},
-		{
-			town: { en: 'Brahd (Map 15 / 22)', ja: 'ブラード (15/22章)', vi: 'Brahd (Chương 15 / 22)' },
-			ingA: 1,
-			ingB: 168,
-			out: 19
-		},
-		{
-			town: { en: 'Brahd (Map 15 / 22)', ja: 'ブラード (15/22章)', vi: 'Brahd (Chương 15 / 22)' },
-			ingA: 14,
-			ingB: 169,
-			out: 17
-		},
-		{
-			town: { en: 'Brahd (Map 15 / 22)', ja: 'ブラード (15/22章)', vi: 'Brahd (Chương 15 / 22)' },
-			ingA: 71,
-			ingB: 172,
-			out: 68
-		},
-		{
-			town: { en: 'Brahd (Map 15 / 22)', ja: 'ブラード (15/22章)', vi: 'Brahd (Chương 15 / 22)' },
-			ingA: 113,
-			ingB: 170,
-			out: 116
-		},
-		{
-			town: { en: 'Ligria (Holmes Route)', ja: 'リグリア鍛冶屋', vi: 'Thợ rèn Ligria' },
-			ingA: 17,
-			ingB: 173,
-			out: 138
-		}
+	const blacksmithRecipes = [
+		{ tier: 1, ingA: 6, ingB: 164, out: 12 },
+		{ tier: 2, ingA: 1, ingB: 168, out: 19 },
+		{ tier: 3, ingA: 14, ingB: 169, out: 17 },
+		{ tier: 4, ingA: 71, ingB: 172, out: 68 },
+		{ tier: 5, ingA: 113, ingB: 170, out: 116 }
+	];
+
+	const alchemistRecipes = [
+		{ tier: 1, ingA: 203, ingB: 167, out: 151 },
+		{ tier: 2, ingA: 4, ingB: 166, out: 164 },
+		{ tier: 3, ingA: 11, ingB: 169, out: 134 },
+		{ tier: 4, ingA: 131, ingB: 132, out: 172 },
+		{ tier: 5, ingA: 17, ingB: 173, out: 138 }
 	];
 
 	const fourMaidensRows: Array<{
@@ -637,6 +614,57 @@
 					fileId: 'MB1_MB135',
 					recordIds: [0, 1, 2, 3, 4, 5, 6, 65543],
 					label: { en: 'Second Pick (MB1_MB135)', ja: '2回目 (MB1_MB135)', vi: 'Lần 2 (MB1_MB135)' }
+				}
+			]
+		},
+		{
+			id: 'julia-garo-sea-breeze',
+			title: {
+				en: 'Julia & Garo by the Sea (After Map 3)',
+				ja: 'ジュリアとガロの海辺の会話（3章後）',
+				vi: 'Hội thoại Julia & Garo bên bờ biển (Sau Chương 3)'
+			},
+			when: {
+				en: 'After Map 3 (Welt Coast — Runan Route)',
+				ja: '第3章クリア後（リュナン軍）',
+				vi: 'Sau Chương 3 (Nhánh Runan)'
+			},
+			charIds: [9, 2],
+			prereq: {
+				en: 'Keep both Julia (#9) and Garo (#2) alive through Map 3.',
+				ja: '3章クリア時点でジュリアとガロが生存していること。',
+				vi: 'Cả Julia (#9) và Garo (#2) còn sống sau Chương 3.'
+			},
+			prompt: {
+				en: 'Julia approaches Garo by the coast: “Such a nice sea breeze… Mind if I talk to you for a bit?”',
+				ja: '「潮風が気持ちいいわね。少し話をしてもいいかしら？」',
+				vi: 'Julia bắt chuyện với Garo bên bờ biển: “Gió biển dễ chịu quá… Em nói chuyện với anh một chút được không?”'
+			},
+			options: [
+				{
+					label: { en: 'Listen to Julia (“…”)', ja: '話を聞く', vi: 'Nghe Julia kể chuyện (Lựa chọn 1)' },
+					tone: 'good',
+					effect: {
+						en: 'Julia recounts how a scarred sailor from Admiral Vals’s fleet saved her from pirates on Yr 15 years ago, uncovering the Julia ↔ Garo connection.',
+						ja: 'イル島で海賊に襲われた際、ヴァルス提督配下の男に救われた過去が語られ、ジュリアとガロの繋がりが明らかになる。',
+						vi: 'Julia kể lại chuyện được thủy thủ có vết sẹo dưới trướng Đô đốc Vals cứu khỏi hải tặc ở đảo Yr 15 năm trước — xác nhận mối liên hệ giữa Julia và Garo.'
+					}
+				},
+				{
+					label: { en: 'Turn away / Decline', ja: '断る・立ち去る', vi: 'Từ chối / Không trò chuyện (Lựa chọn 2)' },
+					tone: 'neutral',
+					effect: {
+						en: 'Julia apologizes (“I understand… Sorry to bother you”) and walks away — the Yr rescue story and connection between them are skipped.',
+						ja: 'ジュリアが「そう、わかったわ……」と引き下がり、過去の因縁イベントは発生しない。',
+						vi: 'Julia xin lỗi (“Hiểu rồi… Xin lỗi đã làm phiền anh”) rồi rời đi — không mở khóa câu chuyện liên hệ giữa hai người.'
+					}
+				}
+			],
+			dialogues: [
+				{
+					fileId: 'MG1_GEVMSG18',
+					recordIds: [70, 71, 65608],
+					label: { en: 'Julia & Garo Talk (MG1_GEVMSG18)', ja: 'ジュリア＆ガロ会話 (MG1_GEVMSG18)', vi: 'Hội thoại Julia & Garo (MG1_GEVMSG18)' }
 				}
 			]
 		},
@@ -801,16 +829,16 @@
 		{
 			id: 'ligria-shop-clerk',
 			title: {
-				en: 'Fort Ligria Shopkeeper Offer (Permanent Departure!)',
-				ja: 'リグリア砦の店員勧誘（選んだキャラが永久離脱！）',
-				vi: 'Đề nghị Trông Cửa Hàng tại Fort Ligria (MẤT TƯỚNG VĨNH VIỄN!)'
+				en: 'Fort Ligria Shopkeeper Offer (Temporary Leave & 50% Discount)',
+				ja: 'リグリア砦の店員勧誘（一時離脱＆半額セール）',
+				vi: 'Đề nghị Trông Cửa Hàng tại Fort Ligria (Tạm rời đội & Giảm giá 50%)'
 			},
 			when: {
 				en: 'Fort Ligria Armory / Item Shop (Holmes Route)',
 				ja: 'リグリア砦・武器屋／道具屋',
 				vi: 'Cửa hàng Vũ khí / Vật phẩm Fort Ligria'
 			},
-			charIds: [37, 20, 38],
+			charIds: [37, 20, 38, 31, 3],
 			prompt: {
 				en: 'The old Armory owner (to male visitors) or Item Shop girl (to female visitors) asks: “How about you work for me here?”',
 				ja: '「キミ、ここで店番をやってくれないか？（代わりに仲間には半額で売るよ）」',
@@ -818,21 +846,30 @@
 			},
 			options: [
 				{
-					label: { en: 'Accept / Stay Behind', ja: '店番を引き受ける', vi: 'Đồng ý ở lại trông tiệm' },
-					tone: 'danger',
+					label: { en: 'Accept / Stay Behind (up to 2 units: 1 Armory + 1 Item Shop)', ja: '店番を引き受ける（武器屋1名＋道具屋1名まで）', vi: 'Đồng ý trông tiệm (tối đa 2 người: 1 Vũ khí + 1 Vật phẩm)' },
+					tone: 'warn',
 					effect: {
-						en: 'TRAP: The visiting character PERMANENTLY LEAVES your playable army in exchange for a 50% discount at that shop! (Holmes, Katri, and Shigen automatically refuse.)',
-						ja: '注意：承諾した味方ユニットはその場で永久離脱！見返りは該当店の半額セールのみ（ホームズ・カトリ・シゲンは拒否）。',
-						vi: 'CẢNH BÁO: Nhân vật vào nhà sẽ RỜI ĐỘI VĨNH VIỄN để đổi lấy giảm giá 50% tại đúng cửa hàng đó! (Holmes, Katri, Shigen tự từ chối.)'
+						en: 'Both chosen characters temporarily leave to grant a 50% discount at those shops, then AUTOMATICALLY REJOIN Holmes in the extra Gargoyle skirmish after Split 3 (MB1_MB128)! (Holmes, Katri, Shigen, and Zieg refuse.)',
+						ja: '店番を引き受けた最大2名が一時離脱し各店が半額になるが、第3編成後のリグリア外伝（ガーゴイル遭遇戦 / MB1_MB128）で自動的にホームズ隊へ復帰する！（ホームズ・カトリ・シゲン・ジークは拒否）',
+						vi: 'Tối đa 2 nhân vật (1 nam trông tiệm vũ khí, 1 nữ trông tiệm đạo cụ) sẽ tạm rời đội để giảm giá 50%, rồi TỰ ĐỘNG QUAY LẠI đội Holmes ở trận phụ đánh Gargoyle tại Ligria sau Chia quân 3 (MB1_MB128)! (Holmes, Katri, Shigen, Zieg sẽ từ chối.)'
+					}
+				},
+				{
+					label: { en: 'Trick: Keep Letena & Kreiss WITHOUT Ezekiel!', ja: '裏技：エゼキエル無しでレティーナ＆クライスを両方残す', vi: 'Mẹo lách luật: Giữ cả Letena & Kreiss KHÔNG CẦN Ezekiel!' },
+					tone: 'good',
+					effect: {
+						en: 'If you recruited Letena without Ezekiel: let Letena die before clearing Map 26, revive her at Morse Tower 6F (*Dakruon), then assign her to tend the Fort Ligria Item Shop. Because she is tending the shop during Split 3, the Kreiss/Letena desertion event is skipped and she rejoins Holmes afterward in the post-Split-3 Gargoyle skirmish — keeping BOTH Kreiss & Letena!',
+						ja: 'エゼキエル不在でレティーナを仲間にした場合：26章クリア前にレティーナを一度倒れさせ、モースの塔6Fで蘇生した後にリグリア道具屋の店番にする。第3編成時点で部隊外のため離脱イベントを回避でき、その後のガーゴイル戦でそのまま復帰する！',
+						vi: 'Nếu không có Ezekiel mà vẫn muốn giữ cả hai: sau khi thu phục Letena ở C25, hãy để Letena chết trước khi hết C26, hồi sinh tại Tháp Morse tầng 6 (*Dakruon), rồi cho cô vào bán hàng ở Fort Ligria. Do đang trông tiệm lúc Chia quân 3, sự kiện bỏ đi bị bỏ qua và cô tự quay lại đội Holmes ở trận Gargoyle sau Chia quân 3 — giữ trọn cả hai!'
 					}
 				},
 				{
 					label: { en: 'Decline (“No thanks”)', ja: '断る', vi: 'Từ chối' },
-					tone: 'good',
+					tone: 'neutral',
 					effect: {
-						en: 'Recommended — keep your playable character and avoid permanent unit loss.',
-						ja: '推奨：仲間を失わずにそのまま冒険を続けられる。',
-						vi: 'Khuyên dùng — giữ nguyên nhân vật trong đội hình.'
+						en: 'Keep full roster immediately and skip the 50% shop discount.',
+						ja: '離脱させず手元に戦力を残す（割引は無し）。',
+						vi: 'Giữ nguyên quân số ngay lập tức (không có giảm giá 50%).'
 					}
 				}
 			],
@@ -841,6 +878,11 @@
 					fileId: 'MB1_MB111',
 					recordIds: [8, 9, 10, 15, 16, 17, 18, 19, 20],
 					label: { en: 'Shopkeeper Offers (MB1_MB111)', ja: '店番勧誘 (MB1_MB111)', vi: 'Lời mời trông tiệm (MB1_MB111)' }
+				},
+				{
+					fileId: 'MB1_MB128',
+					recordIds: [2, 3],
+					label: { en: 'Shopkeepers Rejoin Holmes (MB1_MB128)', ja: '店員キャラ復帰会話 (MB1_MB128)', vi: 'Nhân vật trông tiệm trở lại (MB1_MB128)' }
 				}
 			]
 		},
@@ -2264,11 +2306,48 @@
 							<p class="leading-relaxed text-trs-ink">
 								<strong>{loc({ en: 'Runan:', ja: 'リュナン隊:', vi: 'Quân Runan:' })}</strong>
 								{loc({
-									en: 'Send Kreiss (Map 25 Letena!), a Thief (Narcus/Juni) for Map 25 buried desert treasures, and Arkis (if taking Map 26B to recruit Lina).',
-									ja: 'クライス（25章レティーナ加入）、盗賊（25章砂漠の財宝）、アーキス（26章Bリィナ加入時）をリュナン隊へ。',
-									vi: 'Chuyển Kreiss (thu phục Letena ở Ch.25), một Đạo chích (đào 10 kho báu sa mạc Ch.25) và Arkis (nếu đi Ch.26B thu phục Lina).'
+									en: 'Send Meriel & Rishel together so Rishel gifts Meriel the star light tome *Aura Rain before Map 24; send Vega to defeat Map 26 boss Lentzenheimer and claim *Lukuud (+80 Crit star sword); also send Kreiss (Map 25 Letena!), a Thief (Narcus/Juni) for Map 25 buried desert treasures, and Arkis (if taking Map 26B to recruit Lina).',
+									ja: 'メリエル＆リシュエル（24章前に「☆オーラレイン」授与イベント）、ヴェガ（26章でレンツェンハイマー撃破により必殺+80の星剣「☆ルクード」獲得！）、クライス（25章レティーナ加入）、盗賊（25章砂漠の財宝）、アーキス（26章Bリィナ加入時）をリュナン隊へ。',
+									vi: 'Đưa cả Meriel và Rishel sang Runan để lấy phép sao *Aura Rain (phép cầu vồng) cho Meriel trước C24; đưa Vega sang hạ boss C26 Lentzenheimer để lấy kiếm sao *Lukuud (+80 CRT); kèm theo Kreiss (thu phục Letena ở C25), một Đạo chích (đào 10 kho báu sa mạc C25) và Arkis (nếu đi C26B thu phục Lina).'
 								})}
 							</p>
+							<div class="flex flex-wrap items-center gap-1 pt-0.5">
+								{@render charChip(22, 'Meriel')}
+								{@render charChip(35, 'Rishel')}
+								{@render itemChip(99, '*Aura Rain')}
+								{@render charChip(14, 'Vega')}
+								{@render itemChip(22, '*Lukuud')}
+							</div>
+							<div class="flex flex-wrap items-center gap-1.5 pt-1">
+								<button
+									type="button"
+									onclick={() =>
+										(dialogueModalState = {
+											fileId: 'MG1_GEVMSG24',
+											highlightRecordId: 207,
+											highlightRecordIds: [207],
+											title: loc({ en: 'Rishel Gifts *Aura Rain to Meriel (GEVMSG24)', ja: 'リシュエル→メリエル「☆オーラレイン」(GEVMSG24)', vi: 'Rishel tặng *Aura Rain cho Meriel (GEVMSG24)' })
+										})}
+									class="inline-flex items-center gap-1 rounded border border-[#8f7a3e] bg-[#efe4c2] px-2 py-1 text-[10px] font-bold text-[#2b1e10] transition hover:border-[#6e440c]"
+								>
+									<MessageSquareText class="size-3 text-trs-gold-strong" aria-hidden="true" />
+									<span>{loc({ en: '*Aura Rain Event', ja: '☆オーラレイン会話', vi: 'Thoại *Aura Rain' })}</span>
+								</button>
+								<button
+									type="button"
+									onclick={() =>
+										(dialogueModalState = {
+											fileId: 'MB1_MB43',
+											highlightRecordId: 7,
+											highlightRecordIds: [7],
+											title: loc({ en: 'Vega vs. Lentzenheimer (*Lukuud)', ja: 'ヴェガ vs レンツェンハイマー (MB43)', vi: 'Vega đấu Lentzenheimer (*Lukuud)' })
+										})}
+									class="inline-flex items-center gap-1 rounded border border-[#8f7a3e] bg-[#efe4c2] px-2 py-1 text-[10px] font-bold text-[#2b1e10] transition hover:border-[#6e440c]"
+								>
+									<MessageSquareText class="size-3 text-trs-gold-strong" aria-hidden="true" />
+									<span>{loc({ en: 'Vega (*Lukuud)', ja: 'ヴェガ (☆ルクード)', vi: 'Vega (*Lukuud)' })}</span>
+								</button>
+							</div>
 						</div>
 
 						<!-- Split 3 -->
@@ -2392,56 +2471,132 @@
 					</div>
 				</section>
 
-				<!-- F. Sierra/Shigen Revival & Forge Recipes -->
+				<!-- F. Early Sierra (Shigen) & Sequential Crafting Houses -->
 				<section class="trs-scroll-frame space-y-4 p-5 sm:p-6">
 					<div class="border-b border-trs-border pb-3">
 						<span class="rounded-full border border-[#8f7a3e] bg-[#c89a3c]/20 px-2.5 py-0.5 text-[11px] font-bold text-trs-heading">
-							{loc({ en: 'Section F', ja: 'F. シエラ・鍛冶レシピ', vi: 'Mục F' })}
+							{loc({ en: 'Section F', ja: 'F. シエラ早期加入・合成屋', vi: 'Mục F' })}
 						</span>
 						<h2 class="mt-1 font-display text-lg font-bold text-trs-heading sm:text-xl">
 							{loc({
-								en: 'Early Sierra / Shigen Revival & Brahd / Ligria Forge Recipes',
-								ja: 'シエラ早期加入・シゲン蘇生 ＆ 鍛冶合成レシピ',
-								vi: 'Thu phục Sierra sớm / Hồi sinh Shigen & Công thức Rèn Brahd / Ligria'
+								en: 'Early Sierra via Shigen & Sequential Crafting Houses',
+								ja: 'シエラ早期加入（シゲン救出）＆ 武器・道具合成屋',
+								vi: 'Thu phục Sierra sớm (Cứu Shigen) & 2 Nhà Ghép Đồ Theo Thứ Tự'
 							})}
 						</h2>
 					</div>
 
 					<div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
-						<div class="space-y-2.5 rounded-xl border border-trs-border bg-trs-surface p-4 text-xs lg:col-span-5">
+						<div class="space-y-2.5 rounded-xl border border-trs-border bg-trs-surface p-4 text-xs lg:col-span-4">
 							<div class="flex flex-wrap items-center gap-2">
 								{@render charChip(38, 'Shigen')}
 								{@render charChip(156, 'Sierra')}
 								{@render itemChip(23, '*Dullahan')}
-								{@render itemChip(171, '*Dakruon')}
 							</div>
 							<p class="leading-relaxed text-trs-ink">
 								{loc({
-									en: 'Shigen joins holding *Dullahan (revives him once on fatal hit). If Shigen actually dies on Holmes’s route (after *Dullahan breaks), Sierra joins early as a Lv8 Witch with Warp! You can then revive Shigen at Morse Tower 6F using *Dakruon (Star of Life). Otherwise, Sierra joins normally on Map 31 (BM79).',
-									ja: 'シゲンは「☆デュラハン」を所持（1度だけ致死攻撃を耐える）。破壊後にホームズ隊でシゲンが倒れるとシエラが早期加入！その後モースの塔6Fで「☆ダクリュオン」を使えばシゲンも蘇生可能。生存時は31章 (BM79) で加入。',
-									vi: 'Shigen mang theo *Dullahan (chống chết 1 lần). Nếu Shigen tử trận trên nhánh Holmes sau khi *Dullahan vỡ, Sierra (Phù thủy có Warp) sẽ gia nhập sớm! Sau đó bạn có thể hồi sinh Shigen tại Tầng 6 Tháp Morse bằng *Dakruon. Nếu không, Sierra sẽ gia nhập ở Chương 31 (BM79).'
+									en: 'Shigen joins holding *Dullahan (revives him once on a fatal hit). If Shigen falls in battle BEFORE Split 2 (after *Dullahan breaks), Sierra rescues him and BOTH Shigen & Sierra join/rejoin Holmes together at Split 2 (instead of Map 31). After Split 2, Shigen becomes a mandatory plot-critical unit (white star — his death triggers an instant Game Over), so reviving Shigen at Morse Tower with *Dakruon is impossible in normal gameplay.',
+									ja: 'シゲンは「☆デュラハン」を所持（1度だけ致死攻撃で自動復活）。破壊後に第2次編成前でシゲンが倒れるとシエラが救出し、第2次編成時にシゲンとシエラが揃って早期合流する（通常は31章加入）。なお第2次編成以降のシゲンは白星（強制出撃・死亡＝即ゲームオーバー）となるため、モースの塔の「☆ダクリュオン」でシゲンを蘇生することは通常プレイでは起こらない。',
+									vi: 'Shigen mang theo *Dullahan (chống chết 1 lần). Nếu Shigen tử trận TRƯỚC Chia quân 2 (sau khi *Dullahan vỡ), Sierra sẽ cứu anh và cả Shigen lẫn Sierra cùng quay lại gia nhập ở Chia quân 2 (thay vì đợi Chương 31). SAU Chia quân 2, Shigen thành nhân vật cốt truyện có sao trắng (chết là Game Over ngay lập tức), nên việc hồi sinh Shigen tại Tháp Morse bằng *Dakruon là không bao giờ xảy ra trong game.'
 								})}
 							</p>
 						</div>
 
-						<div class="rounded-xl border border-trs-border bg-trs-surface p-4 lg:col-span-7">
-							<div class="mb-2.5 flex items-center gap-2 font-display text-sm font-bold text-trs-heading">
-								<Hammer class="size-4 text-trs-gold-strong" aria-hidden="true" />
-								<span>{loc({ en: 'Forge Recipes (1× each per town)', ja: '鍛冶屋 合成レシピ（各1回限り）', vi: 'Công thức Rèn (1 lần mỗi công thức)' })}</span>
+						<div class="space-y-3 rounded-xl border border-trs-border bg-trs-surface p-4 lg:col-span-8">
+							<div class="rounded-lg border border-amber-700/35 bg-amber-50/75 px-3 py-2 text-xs font-medium text-amber-950">
+								<div class="flex items-center gap-1.5 font-bold">
+									<Hammer class="size-4 shrink-0 text-trs-gold-strong" aria-hidden="true" />
+									<span>
+										{loc({
+											en: '2 Separate Crafting Houses — 5 Sequential Tiers Each (Strict Order 1 → 5)',
+											ja: '武器屋・道具屋の2軒（各5段階・順番厳守 1 → 5）',
+											vi: '2 Nhà Ghép Riêng (1 Nhà Vũ Khí + 1 Nhà Vật Phẩm) — Bắt buộc ghép đúng thứ tự 1 → 5'
+										})}
+									</span>
+								</div>
+								<p class="mt-0.5 opacity-95">
+									{loc({
+										en: 'Each craftsman only unlocks the next recipe after you craft his current request in exact order (1 → 2 → 3 → 4 → 5).',
+										ja: '各職人とも、現在提示されている依頼を順番通りに完成させないと次の合成レシピへ進めない。',
+										vi: 'Chỉ khi mang đúng cặp nguyên liệu chủ nhà đang yêu cầu để hoàn tất bước hiện tại thì mới mở tiếp lần ghép tiếp theo!'
+									})}
+								</p>
 							</div>
-							<div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
-								{#each forgeRecipes as rec (rec.out)}
-									<div class="flex flex-wrap items-center justify-between gap-1.5 rounded-lg border border-trs-border/70 bg-trs-surface-alt/60 p-2 text-xs">
-										<div class="flex flex-wrap items-center gap-1">
-											{@render itemChip(rec.ingA, `#${rec.ingA}`)}
-											<span class="font-bold text-trs-muted">+</span>
-											{@render itemChip(rec.ingB, `#${rec.ingB}`)}
-											<span class="font-bold text-trs-heading">→</span>
-											{@render itemChip(rec.out, `#${rec.out}`)}
-										</div>
-										<span class="text-[10px] font-semibold text-trs-muted">{loc(rec.town)}</span>
+
+							<div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+								<!-- House 1: Weapon Blacksmith -->
+								<div class="space-y-2 rounded-lg border border-trs-border/80 bg-trs-surface-alt/45 p-3">
+									<div class="flex flex-wrap items-center justify-between gap-2 border-b border-trs-border/60 pb-1.5">
+										<span class="font-display text-xs font-bold text-trs-heading uppercase">
+											{loc({ en: 'Weapon Forge (MB116)', ja: '武器鍛冶屋 (MB116)', vi: 'Nhà Ghép Vũ Khí (MB116)' })}
+										</span>
+										<button
+											type="button"
+											onclick={() =>
+												(dialogueModalState = {
+													fileId: 'MB1_MB116',
+													highlightRecordId: 4,
+													highlightRecordIds: [4, 5, 6, 7, 8],
+													title: loc({ en: 'Weapon Forge Dialogues (MB1_MB116)', ja: '武器鍛冶屋の会話 (MB1_MB116)', vi: 'Hội thoại Thợ rèn Vũ khí (MB1_MB116)' })
+												})}
+											class="inline-flex items-center gap-1 rounded border border-[#8f7a3e] bg-[#efe4c2] px-2 py-0.5 text-[10px] font-bold text-[#2b1e10] hover:border-[#6e440c]"
+										>
+											<MessageSquareText class="size-3 text-trs-gold-strong" aria-hidden="true" />
+											<span>{loc({ en: 'Dialogues', ja: '会話', vi: 'Thoại' })}</span>
+										</button>
 									</div>
-								{/each}
+									<div class="space-y-1.5">
+										{#each blacksmithRecipes as rec (rec.tier)}
+											<div class="flex flex-wrap items-center gap-1 rounded border border-trs-border/60 bg-trs-surface p-1.5 text-xs">
+												<span class="flex size-5 shrink-0 items-center justify-center rounded-full bg-[#c89a3c] font-mono text-[10px] font-extrabold text-[#2b1e10]">
+													{rec.tier}
+												</span>
+												{@render itemChip(rec.ingA, `#${rec.ingA}`)}
+												<span class="font-bold text-trs-muted">+</span>
+												{@render itemChip(rec.ingB, `#${rec.ingB}`)}
+												<span class="font-bold text-trs-heading">→</span>
+												{@render itemChip(rec.out, `#${rec.out}`)}
+											</div>
+										{/each}
+									</div>
+								</div>
+
+								<!-- House 2: Item Alchemist -->
+								<div class="space-y-2 rounded-lg border border-trs-border/80 bg-trs-surface-alt/45 p-3">
+									<div class="flex flex-wrap items-center justify-between gap-2 border-b border-trs-border/60 pb-1.5">
+										<span class="font-display text-xs font-bold text-trs-heading uppercase">
+											{loc({ en: 'Item Alchemist (MB134)', ja: '道具錬金屋 (MB134)', vi: 'Nhà Ghép Vật Phẩm (MB134)' })}
+										</span>
+										<button
+											type="button"
+											onclick={() =>
+												(dialogueModalState = {
+													fileId: 'MB1_MB134',
+													highlightRecordId: 4,
+													highlightRecordIds: [4, 5, 6, 7, 8],
+													title: loc({ en: 'Item Alchemist Dialogues (MB1_MB134)', ja: '道具技師の会話 (MB1_MB134)', vi: 'Hội thoại Nhà Giả kim Vật phẩm (MB1_MB134)' })
+												})}
+											class="inline-flex items-center gap-1 rounded border border-[#8f7a3e] bg-[#efe4c2] px-2 py-0.5 text-[10px] font-bold text-[#2b1e10] hover:border-[#6e440c]"
+										>
+											<MessageSquareText class="size-3 text-trs-gold-strong" aria-hidden="true" />
+											<span>{loc({ en: 'Dialogues', ja: '会話', vi: 'Thoại' })}</span>
+										</button>
+									</div>
+									<div class="space-y-1.5">
+										{#each alchemistRecipes as rec (rec.tier)}
+											<div class="flex flex-wrap items-center gap-1 rounded border border-trs-border/60 bg-trs-surface p-1.5 text-xs">
+												<span class="flex size-5 shrink-0 items-center justify-center rounded-full bg-[#c89a3c] font-mono text-[10px] font-extrabold text-[#2b1e10]">
+													{rec.tier}
+												</span>
+												{@render itemChip(rec.ingA, `#${rec.ingA}`)}
+												<span class="font-bold text-trs-muted">+</span>
+												{@render itemChip(rec.ingB, `#${rec.ingB}`)}
+												<span class="font-bold text-trs-heading">→</span>
+												{@render itemChip(rec.out, `#${rec.out}`)}
+											</div>
+										{/each}
+									</div>
+								</div>
 							</div>
 						</div>
 					</div>
