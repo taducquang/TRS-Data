@@ -612,7 +612,9 @@ def main() -> int:
         errors.append(f"walkthrough.json: expected 46 chapters, got {len(chapters)}")
     if len(wt.get("roster", [])) != 62:
         errors.append(f"walkthrough.json: expected 62 roster entries, got {len(wt.get('roster', []))}")
-    jargon_pat = re.compile(r"sk=\[|team=|OP_2D|MasterCatalog\.cs|dropFlag=|blk-rom|ROM\s*/\s*Notes|terrainId=|eventSceneId=|Skills:\s*\[\]|\(\(\d+\s+uses\)\)|Baal\s*\(Baal\)|event\s*&amp;\)")
+    jargon_pat = re.compile(
+        r"sk=\[|team=|OP_2D|MasterCatalog\.cs|dropFlag=|blk-rom|ROM\s*/\s*Notes|terrainId=|eventSceneId=|Skills:\s*\[\]|\(\(\d+\s+uses\)\)|Baal\s*\(Baal\)|event\s*&amp;\)|slps\['shops'\]|evType=|evScene=|\.meta\.json|DIALOGUE\s+msg=|ghidra-mini|Item #205|M[BG]1?\d*\.MES|Web WoD|Web Guides"
+    )
     stale_en_pat = re.compile(r"\b(?:Wellt|Kodda|Roose|Ruka|Domes|Dolk|Dorm|Ellis|Andere|Karla|Gwenchaos)\b|\(Codha\)|Pegasus Knight\s+Pegasus Knight")
     map_rosters_cache: dict[str, set[int]] = {}
     map_meta_wh: dict[str, tuple[int, int]] = {}
@@ -630,7 +632,11 @@ def main() -> int:
         if not ph.strip():
             errors.append(f"walkthrough.{cid}: empty proseHtml")
         if jargon_pat.search(ph):
-            errors.append(f"walkthrough.{cid}: raw developer jargon or blk-rom found in proseHtml")
+            errors.append(f"walkthrough.{cid}: raw developer jargon or blk-rom found in proseHtml ({jargon_pat.search(ph).group(0)!r})")
+        for p_lang in ("en", "ja", "vi"):
+            p_txt = prose_obj.get(p_lang) or ""
+            if jargon_pat.search(p_txt):
+                errors.append(f"walkthrough.{cid}: raw developer jargon found in prose.{p_lang} ({jargon_pat.search(p_txt).group(0)!r})")
         if stale_en_pat.search(ph):
             errors.append(f"walkthrough.{cid}: stale/duplicate EN naming in proseHtml")
         for r_idx, rec in enumerate(ch.get("recruits") or []):
@@ -677,6 +683,12 @@ def main() -> int:
     enteh_ji = (char_by_id.get(10) or {}).get("joinInfo") or {}
     if enteh_ji.get("mapId") != "BM02" or enteh_ji.get("chapterId") != "map-2-bm02-subduing-the-bandits":
         errors.append(f"characters.json: Enteh (#10) joinInfo expected BM02 / map-2-bm02-subduing-the-bandits, got {enteh_ji!r}")
+    bm01_sd = wt_by_cid.get("map-1-bm01-arrival-at-wellt", {}).get("spotDialogues") or {}
+    if "16,7" not in bm01_sd or "16,10" not in bm01_sd:
+        errors.append(f"walkthrough: Map 1 expected spotDialogues keys '16,7' & '16,10', got {sorted(bm01_sd.keys())}")
+    bm02_sd = wt_by_cid.get("map-2-bm02-subduing-the-bandits", {}).get("spotDialogues") or {}
+    if "23,22" not in bm02_sd or "24,20" not in bm02_sd:
+        errors.append(f"walkthrough: Map 2 expected spotDialogues keys '23,22' & '24,20', got {sorted(bm02_sd.keys())}")
     bm19_boss_xy = {b.get("charId"): (b.get("mapX"), b.get("mapY")) for b in (wt_by_cid.get("map-26b-the-black-scion", {}).get("bosses") or [])}
     if bm19_boss_xy.get(116) != (7, 3):
         errors.append(f"walkthrough: Map 26B Golgotha (#116) expected (7, 3), got {bm19_boss_xy.get(116)}")
@@ -1001,6 +1013,13 @@ def main() -> int:
     bm01_houses = [sp for sp in bm01.get("interactiveSpots", []) if sp.get("kind") == "House"]
     if not bm01_houses or any(sp.get("verifiedSceneId") is None for sp in bm01_houses):
         errors.append(f"maps/BM01.json: House spots must have non-null verifiedSceneId ({[(sp.get('x'), sp.get('y'), sp.get('verifiedSceneId')) for sp in bm01_houses]})")
+    bm01_academy = next((sp for sp in bm01_houses if sp.get("x") == 16 and sp.get("y") == 7), {})
+    if (bm01_academy.get("itemName") or {}).get("en") == "Item #205":
+        errors.append("maps/BM01.json: (16,7) House must not still have placeholder 'Item #205'")
+    bm02 = json.loads((data_dir / "maps/BM02.json").read_text("utf-8"))
+    bm02_players = {int(r["charId"]) for r in bm02.get("rosters", []) if r.get("faction") == "player"}
+    if not ({8, 9, 10, 65}.issubset(bm02_players)):
+        errors.append(f"maps/BM02.json: expected Bartz(#8), Julia(#9), Enteh(#10), Plum(#65) with faction=='player', got {sorted(bm02_players)}")
     bm04 = json.loads((data_dir / "maps/BM04.json").read_text("utf-8"))
     bm04_houses = [sp for sp in bm04.get("interactiveSpots", []) if sp.get("x") == 2 and sp.get("y") == 2]
     if not bm04_houses or bm04_houses[0].get("dialogueFileId") != "MB1_MB4":

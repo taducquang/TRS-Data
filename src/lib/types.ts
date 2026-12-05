@@ -410,6 +410,7 @@ export interface WalkthroughChapter {
 	portraits: string[];
 	recruits?: ChapterUnitEntry[];
 	bosses?: ChapterUnitEntry[];
+	spotDialogues?: Record<string, { fileId: string; sceneIds: number[]; kind?: string }>;
 	proseHtml: string;
 }
 

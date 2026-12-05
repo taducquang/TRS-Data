@@ -4240,7 +4240,7 @@ def main():
     }
     VERIFIED_HOUSE_DIALOGUES: dict[tuple[str, int, int], tuple[str, list[int]]] = {
         ("BM01", 20, 7): ("MB1_MB1", [0]),
-        ("BM01", 16, 7): ("MB1_MB1", [1, 11]),
+        ("BM01", 16, 7): ("MB1_MB1", [1, 10, 11, 12, 13]),
         ("BM01", 19, 7): ("MB1_MB1", [2]),
         ("BM01", 17, 5): ("MB1_MB1", [3]),
         ("BM01", 17, 7): ("MB1_MB1", [5]),

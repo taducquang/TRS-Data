@@ -22,8 +22,9 @@
 	import CharacterHoverCard from '$lib/components/CharacterHoverCard.svelte';
 	import CharacterStatusSheet from '$lib/components/CharacterStatusSheet.svelte';
 	import DialogueModal from '$lib/components/DialogueModal.svelte';
-	import { loc, t } from '$lib/stores/i18n.svelte';
+	import { i18n, loc, t } from '$lib/stores/i18n.svelte';
 	import { assetUrl, fetchData } from '$lib/utils/assets';
+	import { itemIconIndex, skillIconStyle, spriteIconStyle } from '$lib/utils/icons';
 	import type {
 		Character,
 		DialogueIndexEntry,
@@ -145,7 +146,13 @@
 		new Set(['prologue-bm00-opening-narrative', 'map-1-bm01-arrival-at-wellt'])
 	);
 	let inspectedChar = $state<Character | null>(null);
-	let activeDialogue = $state<DialogueIndexEntry | null>(null);
+	let activeDialogue = $state<{
+		fileId: string;
+		title?: LocalizedText | string;
+		highlightRecordId?: number | null;
+		highlightRecordIds?: number[] | null;
+		singleSceneOnly?: boolean;
+	} | null>(null);
 	let lightboxSrc = $state<string | null>(null);
 	let lightboxCaption = $state('');
 	let pinnedHighlight = $state<CoordHighlight | null>(null);
@@ -306,36 +313,172 @@
 			.replace(/src="assets\/([^"]+)"/g, (_, p1) => `src="${assetUrl(`assets/${p1}`)}"`);
 	}
 
-	function enhanceProseCoords(htmlStr: string, ch: WalkthroughChapter): string {
-		const cleaned = rewriteAssetUrlsInHtml(htmlStr);
-		if (!ch.mapId) return cleaned;
-		const meta = mapIndexMap.get(ch.mapId.toUpperCase());
-		const maxX = meta?.tilesX ?? 64;
-		const maxY = meta?.tilesY ?? 64;
-		const unwrapped = cleaned.replace(
-			/<code>\s*(\(\s*\d{1,2}\s*,\s*\d{1,2}\s*\)(?:\s*(?:-|&gt;|→)+\s*\(\s*\d{1,2}\s*,\s*\d{1,2}\s*\))?)\s*<\/code>/gi,
-			'$1'
-		);
-		const coordRe =
-			/\(\s*(\d{1,2})\s*,\s*(\d{1,2})\s*\)(?:\s*(?:-|&gt;|→)+\s*\(\s*(\d{1,2})\s*,\s*(\d{1,2})\s*\))?/g;
-		return unwrapped
+	function escapeRegex(s: string): string {
+		return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+	}
+
+	let entityIconLookup = $derived.by(() => {
+		const lang = i18n.lang;
+		const map = new Map<string, string>();
+		const activeItems = items.filter((it) => it.id >= 1 && it.id <= 204);
+		const itemByIdLocal = new Map(activeItems.map((it) => [it.id, it]));
+
+		const registerName = (name: string | undefined | null, style: string, minLen = 2) => {
+			if (!name) return;
+			const clean = name.trim();
+			if (clean.length < minLen || clean === 'C7') return;
+			if (!map.has(clean)) map.set(clean, style);
+			if (clean.startsWith('*') || clean.startsWith('☆') || clean.startsWith('★')) {
+				const bare = clean.slice(1).trim();
+				if (bare.length >= minLen) {
+					for (const star of ['★', '☆', '*']) {
+						const variant = `${star}${bare}`;
+						if (!map.has(variant)) map.set(variant, style);
+					}
+					if (bare !== 'Save' && !map.has(bare)) {
+						map.set(bare, style);
+					}
+				}
+			}
+		};
+
+		for (const it of activeItems) {
+			const style = spriteIconStyle(itemIconIndex(it), 1);
+			registerName(it.name[lang], style, lang === 'ja' ? 2 : 3);
+		}
+
+		// Common fan-translation & alternate EN/VI aliases mapped to ROM item IDs
+		if (lang === 'en') {
+			const enAliases: Array<[string, number]> = [
+				['Pole Axe', 54],
+				['Healing Fruit', 130],
+				['Healing Drop', 131],
+				['Amulet', 132],
+				['Knight Proof', 133],
+				['Hero Proof', 134],
+				['POW Plus', 147],
+				['SKL Plus', 148],
+				['AGI Plus', 149],
+				['LUK Plus', 150],
+				['DEF Plus', 151],
+				['MAG Plus', 152],
+				['MHP Plus', 153],
+				['MOV Plus', 154],
+				['Gold Bag', 169],
+				['Heal Staff', 113],
+				['Healing Staff', 113],
+				["Lan's Mirror", 202],
+				["Ran's Mirror", 202],
+				['WLV Plus', 203],
+				['Dragon Flute', 204]
+			];
+			for (const [alias, iid] of enAliases) {
+				const it = itemByIdLocal.get(iid);
+				if (it) registerName(alias, spriteIconStyle(itemIconIndex(it), 1), 3);
+			}
+		} else if (lang === 'ja') {
+			const seaSkill = skills.find((s) => s.id === 35);
+			if (seaSkill) registerName('海戦士', skillIconStyle(seaSkill.iconIndex ?? 16, 1), 2);
+		} else if (lang === 'vi') {
+			const seaSkill = skills.find((s) => s.id === 35);
+			if (seaSkill) registerName('Chiến binh biển', skillIconStyle(seaSkill.iconIndex ?? 16, 1), 3);
+		}
+
+		for (const sk of skills) {
+			const style = skillIconStyle(sk.iconIndex ?? 208, 1);
+			registerName(sk.name[lang], style, lang === 'ja' ? 2 : 3);
+		}
+
+		const keys = [...map.keys()].sort((a, b) => b.length - a.length);
+		if (keys.length === 0) return { map, regex: null as RegExp | null };
+		const body = keys.map(escapeRegex).join('|');
+		const regex =
+			lang === 'ja'
+				? new RegExp(body, 'g')
+				: new RegExp(`(?<![A-Za-zÀ-ỹ0-9_])(?:${body})(?![A-Za-zÀ-ỹ0-9_])`, 'g');
+		return { map, regex };
+	});
+
+	function injectEntityIcons(htmlStr: string): string {
+		const { map, regex } = entityIconLookup;
+		if (!regex || map.size === 0) return htmlStr;
+		// Unwrap redundant <code>ItemName</code> when the whole code span is a single known item/skill
+		const normalized = htmlStr.replace(/<code>([^<]{2,40})<\/code>/g, (full, inner) => {
+			return map.has(inner.trim()) ? inner.trim() : full;
+		});
+		let insideButton = 0;
+		return normalized
 			.split(/(<[^>]*>)/g)
 			.map((part, idx) => {
-				if (idx % 2 === 1) return part;
-				return part.replace(coordRe, (full, sx1, sy1, sx2, sy2) => {
-					const x1 = Number(sx1);
-					const y1 = Number(sy1);
-					if (x1 < 0 || y1 < 0 || x1 >= maxX || y1 >= maxY) return full;
-					if (sx2 !== undefined && sy2 !== undefined) {
-						const x2 = Number(sx2);
-						const y2 = Number(sy2);
-						if (x2 < 0 || y2 < 0 || x2 >= maxX || y2 >= maxY) return full;
-						return `<button type="button" class="wt-coord-btn" data-chapter-id="${ch.id}" data-map-id="${ch.mapId}" data-coord="${x1},${y1}" data-from="${x1},${y1}" data-to="${x2},${y2}">📍 (${x1},${y1}) → (${x2},${y2})</button>`;
-					}
-					return `<button type="button" class="wt-coord-btn" data-chapter-id="${ch.id}" data-map-id="${ch.mapId}" data-coord="${x1},${y1}">📍 (${x1},${y1})</button>`;
+				if (idx % 2 === 1) {
+					if (/^<button\b/i.test(part)) insideButton++;
+					else if (/^<\/button>/i.test(part) && insideButton > 0) insideButton--;
+					return part;
+				}
+				if (insideButton > 0 || !part.trim()) return part;
+				regex.lastIndex = 0;
+				return part.replace(regex, (m) => {
+					const style = map.get(m);
+					if (!style) return m;
+					return `<span class="wt-entity-chip"><span class="wt-entity-icon pixelated" style="${style}" aria-hidden="true"></span><span>${m}</span></span>`;
 				});
 			})
 			.join('');
+	}
+
+	function enhanceProseHtml(htmlStr: string, ch: WalkthroughChapter): string {
+		let out = rewriteAssetUrlsInHtml(htmlStr);
+		if (ch.mapId) {
+			const meta = mapIndexMap.get(ch.mapId.toUpperCase());
+			const maxX = meta?.tilesX ?? 64;
+			const maxY = meta?.tilesY ?? 64;
+			const unwrapped = out.replace(
+				/<code>\s*(\(\s*\d{1,2}\s*,\s*\d{1,2}\s*\)(?:\s*(?:-|&gt;|→)+\s*\(\s*\d{1,2}\s*,\s*\d{1,2}\s*\))?)\s*<\/code>/gi,
+				'$1'
+			);
+			const coordRe =
+				/\(\s*(\d{1,2})\s*,\s*(\d{1,2})\s*\)(?:\s*(?:-|&gt;|→)+\s*\(\s*(\d{1,2})\s*,\s*(\d{1,2})\s*\))?/g;
+			out = unwrapped
+				.split(/(<[^>]*>)/g)
+				.map((part, idx) => {
+					if (idx % 2 === 1) return part;
+					return part.replace(coordRe, (full, sx1, sy1, sx2, sy2) => {
+						const x1 = Number(sx1);
+						const y1 = Number(sy1);
+						if (x1 < 0 || y1 < 0 || x1 >= maxX || y1 >= maxY) return full;
+						if (sx2 !== undefined && sy2 !== undefined) {
+							const x2 = Number(sx2);
+							const y2 = Number(sy2);
+							if (x2 < 0 || y2 < 0 || x2 >= maxX || y2 >= maxY) return full;
+							return `<button type="button" class="wt-coord-btn" data-chapter-id="${ch.id}" data-map-id="${ch.mapId}" data-coord="${x1},${y1}" data-from="${x1},${y1}" data-to="${x2},${y2}">📍 (${x1},${y1}) → (${x2},${y2})</button>`;
+						}
+						return `<button type="button" class="wt-coord-btn" data-chapter-id="${ch.id}" data-map-id="${ch.mapId}" data-coord="${x1},${y1}">📍 (${x1},${y1})</button>`;
+					});
+				})
+				.join('');
+		}
+
+		// Attach interactive House / Event Dialogue pop-up button on spot <li> rows
+		const spotDlgs = ch.spotDialogues;
+		if (spotDlgs && Object.keys(spotDlgs).length > 0) {
+			const dlgLabel = loc({ en: 'Dialogue', ja: '会話', vi: 'Hội thoại' });
+			out = out.replace(/<li>([\s\S]*?)<\/li>/g, (full, inner) => {
+				if (inner.includes('wt-dlg-btn')) return full;
+				const coordMatches = [...inner.matchAll(/data-coord="(\d+,\d+)"/g)];
+				for (const cm of coordMatches) {
+					const coord = cm[1];
+					const sd = spotDlgs[coord];
+					if (sd && sd.fileId && sd.sceneIds?.length) {
+						const kindAttr = (sd.kind ?? 'Event').replace(/"/g, '&quot;');
+						const btn = ` <button type="button" class="wt-dlg-btn" data-dlg-file="${sd.fileId}" data-dlg-scenes="${sd.sceneIds.join(',')}" data-dlg-coord="${coord}" data-dlg-kind="${kindAttr}">💬 ${dlgLabel}</button>`;
+						return `<li>${inner}${btn}</li>`;
+					}
+				}
+				return full;
+			});
+		}
+
+		return injectEntityIcons(out);
 	}
 
 	function parseCoordBtn(btn: HTMLElement, ch: WalkthroughChapter): CoordHighlight | null {
@@ -378,6 +521,29 @@
 	}
 
 	function handleProseClick(e: MouseEvent, ch: WalkthroughChapter) {
+		const dlgBtn = (e.target as HTMLElement | null)?.closest('button.wt-dlg-btn') as HTMLElement | null;
+		if (dlgBtn) {
+			e.preventDefault();
+			e.stopPropagation();
+			const fileId = dlgBtn.dataset.dlgFile;
+			if (!fileId) return;
+			const scenes = (dlgBtn.dataset.dlgScenes ?? '')
+				.split(',')
+				.map((s) => Number(s.trim()))
+				.filter((n) => Number.isFinite(n));
+			const coord = dlgBtn.dataset.dlgCoord ?? '';
+			const kind = dlgBtn.dataset.dlgKind ?? 'Event';
+			const idxEntry = dialogueMap.get(fileId);
+			const baseTitle = idxEntry?.title ? loc(idxEntry.title) : fileId;
+			activeDialogue = {
+				fileId,
+				highlightRecordId: scenes[0] ?? null,
+				highlightRecordIds: scenes,
+				singleSceneOnly: scenes.length > 0,
+				title: coord ? `${baseTitle} — ${kind} (${coord})` : baseTitle
+			};
+			return;
+		}
 		const btn = (e.target as HTMLElement | null)?.closest('button.wt-coord-btn') as HTMLElement | null;
 		if (!btn) return;
 		e.preventDefault();
@@ -849,7 +1015,12 @@
 										{#if dlgEntry}
 											<button
 												type="button"
-												onclick={() => (activeDialogue = dlgEntry)}
+												onclick={() =>
+													(activeDialogue = {
+														fileId: dlgEntry.id,
+														title: dlgEntry.title,
+														singleSceneOnly: false
+													})}
 												class="inline-flex items-center gap-1.5 rounded-lg border border-[#8f7a3e] bg-trs-surface-alt px-3 py-1.5 text-xs font-semibold text-trs-heading transition hover:bg-[#c89a3c]/25"
 											>
 												<MessageSquareText class="size-3.5 text-[#8a5710]" aria-hidden="true" />
@@ -1174,7 +1345,7 @@
 										onfocusout={handleProseMouseOut}
 										onclick={(e) => handleProseClick(e, ch)}
 									>
-										{@html enhanceProseCoords(ch.prose ? loc(ch.prose) : ch.proseHtml, ch)}
+										{@html enhanceProseHtml(ch.prose ? loc(ch.prose) : ch.proseHtml, ch)}
 									</div>
 								</div>
 							</div>
@@ -1273,7 +1444,10 @@
 <!-- In-Place Dialogue Script Popup -->
 {#if activeDialogue}
 	<DialogueModal
-		fileId={activeDialogue.id}
+		fileId={activeDialogue.fileId}
+		highlightRecordId={activeDialogue.highlightRecordId ?? null}
+		highlightRecordIds={activeDialogue.highlightRecordIds ?? null}
+		singleSceneOnly={activeDialogue.singleSceneOnly}
 		title={activeDialogue.title}
 		onClose={() => (activeDialogue = null)}
 	/>
@@ -1394,6 +1568,47 @@
 	:global(.prose-trs .wt-coord-btn:focus-visible) {
 		border-color: #9e2a2b;
 		background-color: #fde68a;
+		color: #2b1e10;
+		outline: none;
+	}
+	:global(.prose-trs .wt-entity-chip) {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+		border-radius: 0.3rem;
+		border: 1px solid #d5c593;
+		background-color: #faf5e8;
+		padding: 0.02rem 0.35rem;
+		font-weight: 600;
+		line-height: 1.35;
+		color: #2b1e10;
+		vertical-align: baseline;
+	}
+	:global(.prose-trs .wt-entity-icon) {
+		display: inline-block;
+		flex-shrink: 0;
+		background-repeat: no-repeat;
+	}
+	:global(.prose-trs .wt-dlg-btn) {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.2rem;
+		margin-left: 0.35rem;
+		border-radius: 0.375rem;
+		border: 1px solid #8f7a3e;
+		background-color: #eee4c4;
+		padding: 0.05rem 0.45rem;
+		font-size: 0.72rem;
+		font-weight: 700;
+		line-height: 1.35;
+		color: #6e440c;
+		cursor: pointer;
+		transition: background-color 120ms ease, border-color 120ms ease;
+	}
+	:global(.prose-trs .wt-dlg-btn:hover),
+	:global(.prose-trs .wt-dlg-btn:focus-visible) {
+		border-color: #6e440c;
+		background-color: #e2cfa0;
 		color: #2b1e10;
 		outline: none;
 	}
