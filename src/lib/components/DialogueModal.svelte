@@ -2,7 +2,7 @@
 	import { base } from '$app/paths';
 	import { Columns3, ExternalLink, MessageSquareText, ScrollText, X } from 'lucide-svelte';
 	import PortraitBox from './PortraitBox.svelte';
-	import { i18n, loc, t } from '$lib/stores/i18n.svelte';
+	import { fallbackLangTag, i18n, loc, t } from '$lib/stores/i18n.svelte';
 	import { fetchData } from '$lib/utils/assets';
 	import type { DialogueFile, DialogueTurn, LocalizedInput } from '$lib/types';
 
@@ -316,6 +316,19 @@
 									</div>
 								</div>
 							{:else}
+								{@const fbTag = fallbackLangTag(item.turn.text)}
+								{#if fbTag}
+									<span
+										title={loc({
+											en: `Original ${fbTag} text shown (not translated in ROM/patch)`,
+											ja: `未翻訳のため ${fbTag} 原文を表示しています`,
+											vi: `Hiển thị bản ${fbTag} do ROM/bản dịch không có nội dung cho mục này`
+										})}
+										class="inline-block rounded border border-[#b8a567] bg-[#efe4c2] px-1.5 py-0.5 text-[10px] font-bold tracking-wider text-[#6e440c]"
+									>
+										{fbTag}
+									</span>
+								{/if}
 								<p class="whitespace-pre-line text-sm leading-relaxed text-[#2b1e10]">
 									{loc(item.turn.text) || '—'}
 								</p>

@@ -99,3 +99,18 @@ export function loc(val: LocalizedInput): string {
 	const current = i18n.lang;
 	return val[current] || val.en || val.ja || val.vi || '';
 }
+
+/**
+ * Return the fallback language code (`'EN'` | `'JP'` | `'VN'`) when `val`
+ * lacks text for the active `i18n.lang` and falls back to another language,
+ * or `null` when the active language has its own non-empty text (or all are empty).
+ */
+export function fallbackLangTag(val: LocalizedInput): string | null {
+	if (val == null || typeof val === 'string') return null;
+	const current = i18n.lang;
+	if (val[current]?.trim()) return null;
+	if (val.en?.trim()) return 'EN';
+	if (val.ja?.trim()) return 'JP';
+	if (val.vi?.trim()) return 'VN';
+	return null;
+}

@@ -639,8 +639,47 @@ def main() -> int:
                 rec_en += 1
             if (txt.get("vi") or "").strip():
                 rec_vi += 1
+            turns = ent.get("turns") or []
+            if len(turns) > 1:
+                has_t_vi = any((t.get("text") or {}).get("vi", "").strip() for t in turns)
+                has_t_ja = any((t.get("text") or {}).get("ja", "").strip() for t in turns)
+                has_t_en = any((t.get("text") or {}).get("en", "").strip() for t in turns)
+                if has_t_vi and any((t.get("text") or {}).get("en", "").strip() and not (t.get("text") or {}).get("vi", "").strip() for t in turns):
+                    errors.append(f"dialogues: partial VI turns in {item['id']} record {ent.get('recordId')}")
+                if has_t_ja and any((t.get("text") or {}).get("en", "").strip() and not (t.get("text") or {}).get("ja", "").strip() for t in turns):
+                    errors.append(f"dialogues: partial JA turns in {item['id']} record {ent.get('recordId')}")
+                if has_t_en and any((t.get("text") or {}).get("ja", "").strip() and not (t.get("text") or {}).get("en", "").strip() for t in turns):
+                    errors.append(f"dialogues: partial EN turns in {item['id']} record {ent.get('recordId')}")
+            for tr in turns:
+                for l_chk in ("vi", "ja"):
+                    t_val = (tr.get("text") or {}).get(l_chk) or ""
+                    if len(re.findall(r"\b(?:the|and|with|that|have|for|not|this|are|but|his|her|you|they|from|she|will|would|could|should|sorry|forgive|please)\b", t_val, re.I)) >= 3:
+                        errors.append(f"dialogues: untranslated EN prose inside {l_chk} turn in {item['id']} record {ent.get('recordId')}")
     if ja_box_leaks or ja_g_leaks:
         errors.append(f"dialogues: unresolved JA glyphs found (□={ja_box_leaks}, [G:={ja_g_leaks})")
+
+    # Spot-checks for dialogue turn alignment & newly filled EN/VI entries
+    gev66 = json.loads((data_dir / "dialogues/files/MG1_GEVMSG66.json").read_text("utf-8"))
+    e66_3_turns = gev66["entries"][3]["turns"]
+    if len(e66_3_turns) != 19 or any(not (t["text"].get("en", "").strip() and t["text"].get("ja", "").strip() and t["text"].get("vi", "").strip()) for t in e66_3_turns):
+        errors.append("MG1_GEVMSG66.json idx=3: expected 19 fully tri-lingual turns")
+    elif "Muội xin lỗi" not in e66_3_turns[15]["text"]["vi"] or "Claiss" not in e66_3_turns[15]["text"]["vi"]:
+        errors.append(f"MG1_GEVMSG66.json idx=3 T15 mismatch: {e66_3_turns[15]['text']['vi']!r}")
+    gev10 = json.loads((data_dir / "dialogues/files/MG1_GEVMSG10.json").read_text("utf-8"))
+    if len(gev10["entries"][1]["turns"]) != 22 or any(not t["text"].get("vi", "").strip() for t in gev10["entries"][1]["turns"]):
+        errors.append("MG1_GEVMSG10.json idx=1: expected 22 non-empty VI turns")
+    mb70 = json.loads((data_dir / "dialogues/files/MB1_MB70.json").read_text("utf-8"))
+    e70_4_turns = mb70["entries"][4]["turns"]
+    if len(e70_4_turns) != 5 or any(t["text"].get("en", "").strip() == "," for t in e70_4_turns) or any(not (t["text"].get("en", "").strip() and t["text"].get("ja", "").strip() and t["text"].get("vi", "").strip()) for t in e70_4_turns):
+        errors.append("MB1_MB70.json idx=4: expected 5 clean tri-lingual turns without spurious ','")
+    for fn_vi in ("MG1_GMBGM.json", "MG1_GMCHAP01.json", "MG1_GMGUIDE.json", "MG1_GMPVP.json"):
+        fd = json.loads((data_dir / "dialogues/files" / fn_vi).read_text("utf-8"))
+        if any(not e["text"].get("vi", "").strip() for e in fd.get("entries", []) if not e.get("isMetadata")):
+            errors.append(f"{fn_vi}: found empty VI entry")
+    for fn_en in ("MB1_MB53.json", "MB1_MBSHOP00.json"):
+        fd = json.loads((data_dir / "dialogues/files" / fn_en).read_text("utf-8"))
+        if any(not e["text"].get("en", "").strip() for e in fd.get("entries", []) if not e.get("isMetadata")):
+            errors.append(f"{fn_en}: found empty EN entry")
     # Verify MB0 speakers resolve to Runan (498 -> charId 1) and Eugen (132 -> Eugen)
     mb0_json = json.loads((data_dir / "dialogues/files/MB1_MB0.json").read_text("utf-8"))
     mb0_turns = [t for ent in mb0_json.get("entries", []) for t in ent.get("turns", [])]

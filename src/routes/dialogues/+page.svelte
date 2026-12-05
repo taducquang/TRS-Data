@@ -12,7 +12,7 @@
 	} from 'lucide-svelte';
 	import CharacterStatusSheet from '$lib/components/CharacterStatusSheet.svelte';
 	import PortraitBox from '$lib/components/PortraitBox.svelte';
-	import { i18n, loc, t } from '$lib/stores/i18n.svelte';
+	import { fallbackLangTag, i18n, loc, t } from '$lib/stores/i18n.svelte';
 	import { fetchData } from '$lib/utils/assets';
 	import type { Character, DialogueFile, DialogueIndexEntry, DialogueTurn } from '$lib/types';
 
@@ -528,6 +528,19 @@
 												<!-- Speech Bubble -->
 												<div class="trs-scroll-inset min-w-0 flex-1 p-3">
 													{#if viewMode === 'single'}
+														{@const fbTag = fallbackLangTag(turn.text)}
+														{#if fbTag}
+															<span
+																title={loc({
+																	en: `Original ${fbTag} text shown (not translated in ROM/patch)`,
+																	ja: `未翻訳のため ${fbTag} 原文を表示しています`,
+																	vi: `Hiển thị bản ${fbTag} do ROM/bản dịch không có nội dung cho mục này`
+																})}
+																class="mb-1 inline-block rounded border border-[#b8a567] bg-[#efe4c2] px-1.5 py-0.5 text-[10px] font-bold tracking-wider text-[#6e440c]"
+															>
+																{fbTag}
+															</span>
+														{/if}
 														<p class="text-[15px] leading-relaxed whitespace-pre-line text-trs-ink">
 															{loc(turn.text) || '—'}
 														</p>

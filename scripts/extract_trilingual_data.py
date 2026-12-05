@@ -825,41 +825,122 @@ def align_dialogue_turns(
     vn_turns: list[tuple[int | None, str]],
     resolve_speaker,
 ) -> list[dict[str, Any]]:
-    """Align EN, JA, and VN turns by speaker portrait ID and order without dropping text."""
+    """Globally align EN, JA, and VN turns by speaker portrait ID and proportional length."""
     ref = en_turns or ja_turns or vn_turns
     if not ref:
         return []
 
+    def _is_dots(s: str) -> bool:
+        return len(re.sub(r"[\s.…・,、。!?！？\-]+", "", s)) == 0
+
     def align_other(other: list[tuple[int | None, str]]) -> list[str]:
         n = len(ref)
+        m = len(other)
         out = [""] * n
         if not other:
             return out
-        if len(other) == n:
+        if m == n:
             return [t for _, t in other]
-        if len(other) == 1:
+        if m == 1:
             out[0] = other[0][1]
             return out
-        j = 0
-        m = len(other)
-        for i in range(n):
-            ref_pid = ref[i][0]
-            next_pid = ref[i + 1][0] if i + 1 < n else None
-            buf: list[str] = []
-            while j < m:
-                o_pid, o_txt = other[j]
-                if buf and next_pid is not None and o_pid == next_pid and o_pid != ref_pid:
-                    break
-                if not buf and i + 1 < n and o_pid == next_pid and o_pid != ref_pid and ref_pid is not None:
-                    break
-                buf.append(o_txt)
-                j += 1
-                if o_pid == ref_pid and (j >= m or other[j][0] != ref_pid):
-                    break
-            out[i] = "\n\n".join(buf)
-        if j < m:
-            tail = "\n\n".join(t for _, t in other[j:])
-            out[-1] = (out[-1] + "\n\n" + tail).strip() if out[-1] else tail
+        if n == 1:
+            out[0] = "\n\n".join(t for _, t in other)
+            return out
+
+        ref_lens = [max(1, len(re.sub(r"\s+", "", t))) for _, t in ref]
+        total_ref = sum(ref_lens) or 1
+        ref_fracs = [x / total_ref for x in ref_lens]
+
+        o_lens = [max(1, len(re.sub(r"\s+", "", t))) for _, t in other]
+        total_o = sum(o_lens) or 1
+        pref = [0] * (m + 1)
+        for k in range(m):
+            pref[k + 1] = pref[k] + o_lens[k]
+
+        INF = 1e18
+        if m > n:
+            # Partition m items into n non-empty contiguous slices [a..b)
+            dp = [[INF] * (m + 1) for _ in range(n + 1)]
+            parent = [[-1] * (m + 1) for _ in range(n + 1)]
+            dp[0][0] = 0.0
+            for i in range(1, n + 1):
+                ref_pid, ref_txt = ref[i - 1]
+                r_frac = ref_fracs[i - 1]
+                r_dots = _is_dots(ref_txt)
+                for b in range(i, m - (n - i) + 1):
+                    best_c = INF
+                    best_a = -1
+                    for a in range(i - 1, b):
+                        if dp[i - 1][a] >= INF * 0.5:
+                            continue
+                        seg_len = pref[b] - pref[a]
+                        cost = 20.0 * abs(seg_len / total_o - r_frac) + 1.5 * ((b - a) - 1)
+                        # Reward matching speaker portrait IDs
+                        pids = {other[k][0] for k in range(a, b) if other[k][0] is not None}
+                        if ref_pid is not None and ref_pid in pids:
+                            cost -= 4.0
+                        elif ref_pid is not None and pids and ref_pid not in pids:
+                            cost += 4.5
+                        seg_txt = "\n\n".join(other[k][1] for k in range(a, b))
+                        s_dots = _is_dots(seg_txt)
+                        if r_dots and s_dots:
+                            cost -= 7.0
+                        elif r_dots != s_dots:
+                            cost += 9.0
+                        tot = dp[i - 1][a] + cost
+                        if tot < best_c:
+                            best_c = tot
+                            best_a = a
+                    dp[i][b] = best_c
+                    parent[i][b] = best_a
+            cur = m
+            bounds: list[tuple[int, int]] = []
+            for i in range(n, 0, -1):
+                prev = parent[i][cur]
+                bounds.append((prev, cur))
+                cur = prev
+            bounds.reverse()
+            return ["\n\n".join(other[k][1] for k in range(a, b)) for a, b in bounds]
+
+        # m < n: injectively assign m items to m increasing turns in 0..n-1
+        dp_s = [[INF] * (n + 1) for _ in range(m + 1)]
+        parent_s = [[-1] * (n + 1) for _ in range(m + 1)]
+        for j in range(n + 1):
+            dp_s[0][j] = 0.0
+        for k in range(1, m + 1):
+            o_pid, o_txt = other[k - 1]
+            o_frac = o_lens[k - 1] / total_o
+            o_dots = _is_dots(o_txt)
+            for i in range(k, n - (m - k) + 1):
+                ref_pid, ref_txt = ref[i - 1]
+                cost = 20.0 * abs(o_frac - ref_fracs[i - 1])
+                if o_pid is not None and ref_pid is not None:
+                    cost += -4.0 if o_pid == ref_pid else 4.5
+                r_dots = _is_dots(ref_txt)
+                if o_dots and r_dots:
+                    cost -= 7.0
+                elif o_dots != r_dots:
+                    cost += 9.0
+                # Best previous slot p in [k-1 .. i-1]
+                best_c = INF
+                best_p = -1
+                for p in range(k - 1, i):
+                    if dp_s[k - 1][p] < best_c:
+                        best_c = dp_s[k - 1][p]
+                        best_p = p
+                dp_s[k][i] = best_c + cost
+                parent_s[k][i] = best_p
+        # Backtrack best terminal turn in [m .. n]
+        best_end = min(range(m, n + 1), key=lambda idx: dp_s[m][idx])
+        slots = []
+        cur_i = best_end
+        for k in range(m, 0, -1):
+            slots.append(cur_i - 1)
+            cur_i = parent_s[k][cur_i]
+        slots.reverse()
+        for k, slot in enumerate(slots):
+            out[slot] = other[k][1]
         return out
 
     en_texts = align_other(en_turns) if ref is not en_turns else [t for _, t in ref]
