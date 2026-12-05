@@ -131,8 +131,19 @@ def main() -> int:
 
     runan = char_by_id.get(1, {})
     runan_pids = [p.get("id") for p in runan.get("portraits") or []]
-    if "BF499" not in runan_pids or not runan.get("talkPortraitPath") or not runan.get("dialogueRefs") or not (runan["dialogueRefs"][0].get("preview") or "").strip():
-        errors.append(f"characters.json: Runan expected BF499 portrait, talkPortraitPath & non-empty dialogueRefs preview; got portraits={runan_pids}, talk={runan.get('talkPortraitPath')}, refs={runan.get('dialogueRefs')[:1]}")
+    runan_prev = runan["dialogueRefs"][0].get("preview") if runan.get("dialogueRefs") else None
+    if (
+        "BF499" not in runan_pids
+        or not runan.get("talkPortraitPath")
+        or not runan.get("dialogueRefs")
+        or not isinstance(runan_prev, dict)
+        or not all((runan_prev.get(l) or "").strip() for l in ("en", "ja", "vi"))
+    ):
+        errors.append(f"characters.json: Runan expected BF499 portrait, talkPortraitPath & tri-lingual dialogueRefs preview; got portraits={runan_pids}, talk={runan.get('talkPortraitPath')}, prev={runan_prev!r}")
+    katri = char_by_id.get(20, {})
+    katri_prev = katri["dialogueRefs"][0].get("preview") if katri.get("dialogueRefs") else None
+    if not isinstance(katri_prev, dict) or not all((katri_prev.get(l) or "").strip() for l in ("en", "ja", "vi")):
+        errors.append(f"characters.json: Katri expected tri-lingual dialogueRefs preview, got {katri_prev!r}")
 
     holmes = char_by_id.get(37, {})
     holmes_pids = [p.get("id") for p in holmes.get("portraits") or []]
@@ -593,11 +604,16 @@ def main() -> int:
     ja_g_leaks = 0
     for c in chars:
         for ref in c.get("dialogueRefs") or []:
-            prev_s = ref.get("preview") or ""
-            if "□" in prev_s:
-                ja_box_leaks += 1
-            if "[G:" in prev_s:
-                ja_g_leaks += 1
+            prev_obj = ref.get("preview")
+            if not isinstance(prev_obj, dict):
+                errors.append(f"characters.json: char#{c['id']} dialogueRef {ref.get('fileId')} preview is not LocalizedText dict")
+                break
+            for prev_s in prev_obj.values():
+                prev_s = prev_s or ""
+                if "□" in prev_s:
+                    ja_box_leaks += 1
+                if "[G:" in prev_s:
+                    ja_g_leaks += 1
     # Verify natural numeric sort in dialogues/index.json (MB2 precedes MB10, MB9 precedes MB10)
     mb_files = [d["file"].upper() for d in dlg_idx if d.get("category") == "MB1"]
     if "MB2.MES" in mb_files and "MB10.MES" in mb_files and mb_files.index("MB2.MES") > mb_files.index("MB10.MES"):

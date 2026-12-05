@@ -1328,6 +1328,7 @@
 						{#if dialogueRefs.length > 0}
 							<div class="max-h-[340px] space-y-1.5 overflow-y-auto overscroll-contain pr-1">
 								{#each dialogueRefs as dref, idx (dref.fileId + '-' + dref.recordId + '-' + idx)}
+									{@const previewText = loc(dref.preview)}
 									<button
 										type="button"
 										onclick={() =>
@@ -1346,9 +1347,9 @@
 													{loc(dref.title)}
 												</span>
 											</div>
-											{#if dref.preview}
+											{#if previewText}
 												<p class="mt-0.5 truncate text-[11px] text-trs-muted">
-													"{dref.preview}"
+													"{previewText}"
 												</p>
 											{/if}
 										</div>

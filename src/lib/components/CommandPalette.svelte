@@ -290,13 +290,20 @@
 			const tEn = d.title?.en ?? '';
 			const tJa = d.title?.ja ?? '';
 			const tVi = d.title?.vi ?? '';
-			const hay = `${d.id} ${d.file} ${tEn} ${tJa} ${tVi} ${d.preview}`.toLowerCase();
+			const prevAll =
+				typeof d.preview === 'string'
+					? d.preview
+					: d.preview
+						? `${d.preview.en} ${d.preview.ja} ${d.preview.vi}`
+						: '';
+			const hay = `${d.id} ${d.file} ${tEn} ${tJa} ${tVi} ${prevAll}`.toLowerCase();
 			if (hay.includes(q)) {
+				const prevLoc = loc(d.preview);
 				matched.push({
 					id: `dlg-${d.id}`,
 					group: t('cmd.dialogues'),
 					label: d.title ? loc(d.title) : d.file,
-					sublabel: `${d.file} • ${d.preview}`,
+					sublabel: prevLoc ? `${d.file} • ${prevLoc}` : d.file,
 					searchText: hay,
 					href: `/dialogues?file=${encodeURIComponent(d.id)}`,
 					badge: d.category

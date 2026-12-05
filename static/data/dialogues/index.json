@@ -11,7 +11,11 @@
     "entryCount": 97,
     "hasEn": true,
     "hasVi": true,
-    "preview": "...Gaah...\nSo this is how my journey ends..."
+    "preview": {
+      "en": "...Gaah... So this is how my journey ends...",
+      "ja": "……くっ…… これまでか……",
+      "vi": "Tặc...... Mạng ta tới đây sao..."
+    }
   },
   {
     "id": "MB1_DMESPLH",
@@ -25,7 +29,11 @@
     "entryCount": 94,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Captain... I'm sorry..."
+    "preview": {
+      "en": "Captain... I'm sorry...",
+      "ja": "若……すまねえ……",
+      "vi": "Cậu trẻ... Xin thứ lỗi..."
+    }
   },
   {
     "id": "MB1_DMESPLJ",
@@ -39,7 +47,11 @@
     "entryCount": 0,
     "hasEn": true,
     "hasVi": false,
-    "preview": ""
+    "preview": {
+      "en": "",
+      "ja": "",
+      "vi": ""
+    }
   },
   {
     "id": "MB1_KANJI",
@@ -53,7 +65,11 @@
     "entryCount": 1,
     "hasEn": true,
     "hasVi": false,
-    "preview": "rstuvwxyz{|}~"
+    "preview": {
+      "en": "rstuvwxyz{|}~",
+      "ja": "妾毛乳産痕忌迂却愉檄翼携般釈U浴凌勤症",
+      "vi": "rstuvwxyz{|}~"
+    }
   },
   {
     "id": "MB1_MB0",
@@ -67,7 +83,11 @@
     "entryCount": 9,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Eugen, do you believe that the Kingdom\nof Welt will be sympathetic to our cause?\n\nIt's hard to say, milord.\nThe last tim"
+    "preview": {
+      "en": "Eugen, do you believe that the Kingdom of Welt will be sympathetic to our cause?  It's hard to say, milord. The last tim",
+      "ja": "……オイゲン ウエルト王国は我々と共に 戦ってくれるだろうか？  先のバルト戦役で ロファール王は消息を断たれ 主力騎士団もそのほとんどが 壊滅したと聞きます  いかに帝国の 横暴と脅威を訴えたとしても 説得するのは 容易なことではあります",
+      "vi": "Này Oigen,liệu Vương quốc Welt có chiến đấu cùng chúng ta không nhỉ?  Lão thần nghe nói Quốc vương Lofal đã biệt tăm tro"
+    }
   },
   {
     "id": "MB1_MB1",
@@ -81,7 +101,11 @@
     "entryCount": 15,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Oh!\nSo you're one of those heroes\nof Granada, are you?\n\nI'd been wondering what kind\nof fearsome men had managed\nto hold"
+    "preview": {
+      "en": "Oh! So you're one of those heroes of Granada, are you?  I'd been wondering what kind of fearsome men had managed to hold",
+      "ja": "へえー あんたたちがグラナダの 勇者なのかい  帝国相手に1年も 戦ったって言うから どんなにすごい男たちかと 思ってたけど、なんだ 可愛いボウヤじやないか  まあいいさ せっかく来てくれたんだ この薬草を持って行きな",
+      "vi": "Hể,các vị là dũng giả Granada phải không?  Cứ tưởng đánh nhau với Đế quốc cả năm trời là những người ghê gớm nào chứ... "
+    }
   },
   {
     "id": "MB1_MB2",
@@ -95,7 +119,11 @@
     "entryCount": 7,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Bandits have recently moved\ninto the old fort to the west.\n\nThey wouldn't be able to\ndo much harm if they didn't\nhave th"
+    "preview": {
+      "en": "Bandits have recently moved into the old fort to the west.  They wouldn't be able to do much harm if they didn't have th",
+      "ja": "最近になって 西にある古い砦に 山賊どもが住み着いてな  あそこさえなければ やつらも悪さは できないだろうに  わしの秘蔵の薬をやるから 連中を追っ払ってくれんか",
+      "vi": "Gần đây,cái đồn cũ phía Tây đã trở thành sào huyệt của bọn sơn tặc. Nếu không có cái đồn đó thì chúng đâu lộng hành được"
+    }
   },
   {
     "id": "MB1_MB3",
@@ -109,7 +137,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "I heard that Count Marlon of\nVerje has begun dispatching\nhis troops.\n\nBut not as the Verje Army--\nthe Welt Liberation Ar"
+    "preview": {
+      "en": "I heard that Count Marlon of Verje has begun dispatching his troops.  But not as the Verje Army-- the Welt Liberation Ar",
+      "ja": "ヴェルジェの領主 ワーロン伯爵様が とうとう 軍を動かすそうですね  ヴェルジェ軍としてではなく ウエルト解放軍として……  正しき理は 確かに解放軍の方に あるのでしょう  でも……この戦いで どれだけの人が、命を落とす ことになるのでし",
+      "vi": "Cuối cùng ngài Bá tước Marlon,lãnh chúa Verge cũng đã xuất binh giải phóng Welt. Hẳn là quân giải phóng có lý do chính đ"
+    }
   },
   {
     "id": "MB1_MB4",
@@ -123,7 +155,11 @@
     "entryCount": 11,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Lord Runan, it appears we have \nadditional company.\n\nRuffians on horses...\nMarauding bandits, no doubt.\n\nThey appear to "
+    "preview": {
+      "en": "Lord Runan, it appears we have  additional company.  Ruffians on horses... Marauding bandits, no doubt.  They appear to ",
+      "ja": "リュナン様、厄介な奴らが現れましたな  馬を駆る盗賊……馬賊だな……  ソラの街を狙っているのでしょう 我々を襲ってくる気はないようですが 街は守らねばなりません  ……わかっている  オイゲン、兵士たちに 港を守るよう伝えてくれ！",
+      "vi": "Công tử,bọn phiền phức xuất hiện rồi...  Đạo tặc cưỡi ngựa...  Bọn mã tặc à...  Hẳn là chúng nhắm vào thành phố Sola. Ch"
+    }
   },
   {
     "id": "MB1_MB5",
@@ -137,7 +173,11 @@
     "entryCount": 12,
     "hasEn": true,
     "hasVi": true,
-    "preview": "T-This feeling...\n\nNo... Master Eisenbach!\n\nEnteh? What's wrong?\n\n...Wait!\nDon't rush off on your own!"
+    "preview": {
+      "en": "T-This feeling...  No... Master Eisenbach!  Enteh? What's wrong?  ...Wait! Don't rush off on your own!",
+      "ja": "こ、この気配は！？……  ま、まさか…… エーゼン老師様が！！  エンテ？……どうしたんだ？  待て！ 一人で行っては危険だ！！",
+      "vi": "Bầu không khí này là...!? Lẽ nào...Lão sư đã!!  Enteh? ...Có chuyện gì vậy?  Đợi đã! Đi một mình nguy hiểm lắm!"
+    }
   },
   {
     "id": "MB1_MB6",
@@ -151,7 +191,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Princess Sasha, I've been looking for you.\nPlease take this.\n\nThis is my mother's pegasus flute!\n\nBut where did you get "
+    "preview": {
+      "en": "Princess Sasha, I've been looking for you. Please take this.  This is my mother's pegasus flute!  But where did you get ",
+      "ja": "サーシャ王女、お探ししていました どうぞこれを……  これは…… お母様が大事にされていた 天馬の笛？…… でも、どうして？……  王妃様は、もしサーシャ様が 天馬を操る騎士になりたいなら その笛を迷うようにと おっしやられたそうです  そ",
+      "vi": "Vương nữ Sasha,tiện nữ đã tìm người suốt để trao lại vật này...  Đây là... Là cây sáo Thiên mã mà mẫu thân ta cất giữ rấ"
+    }
   },
   {
     "id": "MB1_MB7",
@@ -165,7 +209,11 @@
     "entryCount": 7,
     "hasEn": true,
     "hasVi": true,
-    "preview": "The battle has begun...\nTroops! After me!\nDon't let the enemy approach the palace!\n\nMel...\nPlease be safe..."
+    "preview": {
+      "en": "The battle has begun... Troops! After me! Don't let the enemy approach the palace!  Mel... Please be safe...",
+      "ja": "すでに戦いが始まっていたか…… よし！ 私に続け！ 敵を王宮に近づけるな！  …… メル……無事でいてくれ……",
+      "vi": "Trận chiến đã bắt đầu rồi sao... Được!Hãy theo ta! Đừng để địch lại gần Vương cung!  ...... Mel...Nàng hãy bình yên nhé."
+    }
   },
   {
     "id": "MB1_MB8",
@@ -179,7 +227,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Holmes!\n\nHey there, Runan.\nYou sure picked the perfect time to\ncome and visit.\n\nWhat's going on, Holmes?\nThat red dragon"
+    "preview": {
+      "en": "Holmes!  Hey there, Runan. You sure picked the perfect time to come and visit.  What's going on, Holmes? That red dragon",
+      "ja": "ホームズ……  よお、リュナンか 大変なときに来てしまったな 驚いたろう……  一体どういうことなんだ さっきの巨大なドラゴンは 伝説の火竜ネウロンだろう どうしてこの島にネウロンが？  まあ待ってくれ お前よりもっと驚いている奴がいる  ",
+      "vi": "Holmes...  Runan đó à.Ngươi tới đúng lúc nguy quá.Có thấy ngạc nhiên không hả...  Không hiểu là chuyện gì vậy. Con long "
+    }
   },
   {
     "id": "MB1_MB9",
@@ -193,7 +245,11 @@
     "entryCount": 11,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Sir Mayor, is there really no way we may\nrefurnish our supplies in your city?\n\nAs I have said multiple times, the Empire"
+    "preview": {
+      "en": "Sir Mayor, is there really no way we may refurnish our supplies in your city?  As I have said multiple times, the Empire",
+      "ja": "では市長 どうしてもだめだと言われるのですか？  何度も申しておりますように このセネー市は中立を条件に 帝国より自治を許されておるのです  軍隊の立ち入りは 絶対に許可できませんな  しかし市長 北には帝国の大軍が 集結中というではないか",
+      "vi": "Ngài thị trưởng,ngài bảo thế nào cũng không được à?  Tôi đã nói nhiều lần rồi,thành phố Sener này được Đế quốc cho phép "
+    }
   },
   {
     "id": "MB1_MB10",
@@ -207,7 +263,11 @@
     "entryCount": 15,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Welcome home, Sis!\nYou haven't been home for a while,\nso I was worried something had happened.\nWhere've you been?\n\nUm..."
+    "preview": {
+      "en": "Welcome home, Sis! You haven't been home for a while, so I was worried something had happened. Where've you been?  Um...",
+      "ja": "おねえちやん、おかえりなさい！ ずっと帰ってこなかったから 心配してたんだよ！ どこへ行ってたの？  うん……ちょっとね 私が留守の間 ちやんといい子にしてた？  ……うん！  おねえちやん…… また……いっちやうの？  ごめんね…… いつ",
+      "vi": "Chị ơi,đã về rồi à!Mãi mà chị không về làm em lo lắm!Mà chị đi tận đâu vậy?  Khi ta đi vắng,em có ngoan không?  Có...!  "
+    }
   },
   {
     "id": "MB1_MB11",
@@ -221,7 +281,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Don't get separated from us, Lady Sasha.\nI wouldn't want a stray arrow to hit you.\n\nI wish I could ride a pegasus like y"
+    "preview": {
+      "en": "Don't get separated from us, Lady Sasha. I wouldn't want a stray arrow to hit you.  I wish I could ride a pegasus like y",
+      "ja": "サーシャ あまり前に出てはだめよ 流れ矢に当たるかもしれないから  ワーテルはいいなぁ 空を自由に飛べるんですもの  サーシャもペガサスに乗りたい？  ええ、もちろんよ 大空を自由に飛びまわれるなんて 考えただけでもわくわくするわ ワーテル",
+      "vi": "Sasha đừng xông pha ra trước, không chừng lại trúng hòn tên mũi đạn thì phiền.  Như Martel thích nhỉ,tự do bay lượn trên"
+    }
   },
   {
     "id": "MB1_MB12",
@@ -235,7 +299,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Theo!!\n\nHow dare you...!\nI'll never forgive you!"
+    "preview": {
+      "en": "Theo!!  How dare you...! I'll never forgive you!",
+      "ja": "ああっ、テオ！  ……よくもテオを……許さないっ！",
+      "vi": "Arghhh....Teo! ...Sao dám làm hại Teo... Đừng tưởng sẽ xong dễ dàng vậy!"
+    }
   },
   {
     "id": "MB1_MB13",
@@ -249,7 +317,11 @@
     "entryCount": 13,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Hmph, how cowardly.\nLuring you over the bridge,\nthen raising it to trap you...\nSounds just like something that\nCodha wou"
+    "preview": {
+      "en": "Hmph, how cowardly. Luring you over the bridge, then raising it to trap you... Sounds just like something that Codha wou",
+      "ja": "解放軍をおびき寄せて 跳ね橋を上げるなんざ コッダめ、相変わらず ずる賢い奴だぜ  でも、この戦いの結果で ウエルトの未来は決まる あんたたちには何としても 勝ってもらわなくちやな  これを迷ってくれ これで跳ね橋が降りるはずだ！",
+      "vi": "Dụ quân giải phóng tới rồi nâng cầu treo,tên Codda vẫn lọc lõi như ngày nào.  Nhưng kết quả trận đánh này sẽ quyết định "
+    }
   },
   {
     "id": "MB1_MB14",
@@ -263,7 +335,11 @@
     "entryCount": 9,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Say, Holmes... We captured Isura, but don't\nyou think that guy will come back and try\nto take it back from us?\n\nWhat, yo"
+    "preview": {
+      "en": "Say, Holmes... We captured Isura, but don't you think that guy will come back and try to take it back from us?  What, yo",
+      "ja": "ホームズ イスラ島を奪ったのはいいが 奴はこのまま大人しくしてるかな  奴ってのは 「覚えてやがれ！」とか言って 逃げてったイスラ海賊のボスのことか？ 俺は顔も思い出せないが どんな奴だった？  ブサイクな 大男だったような気がするが…… ",
+      "vi": "Holmes,ta đã cướp được đảo Isura rồi.Nhưng từ giờ hắn sẽ không để yên đâu.  Hắn là cái tên đầu lãnh của đám hải tặc Isur"
+    }
   },
   {
     "id": "MB1_MB15",
@@ -277,7 +353,11 @@
     "entryCount": 15,
     "hasEn": true,
     "hasVi": true,
-    "preview": "I received this brooch from the\nprevious king of Mahl back when\nI was still young.\n\nBut look at me now...\nI'm just a wea"
+    "preview": {
+      "en": "I received this brooch from the previous king of Mahl back when I was still young.  But look at me now... I'm just a wea",
+      "ja": "この勲章はわしが若い頃 先代ワール王から いただいたものじや  だが、老いさらばえた 今のわしに このようなものは無用の長物  むしろ、勇者と呼ばれるべき お前さんたちにこそ ふさわしかろう 持っていっておくれ",
+      "vi": "Huân chương này ta nhận được từ tiên vương Marl năm xưa.  Nhưng giờ đã già rồi, chằng còn ích gì nên tặng lại cho các vị"
+    }
   },
   {
     "id": "MB1_MB16",
@@ -291,7 +371,11 @@
     "entryCount": 9,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Hmph, fallen already?\nI had expected better.\nDagon, clean this mess up.\nDispose of the other clerics while you're at it."
+    "preview": {
+      "en": "Hmph, fallen already? I had expected better. Dagon, clean this mess up. Dispose of the other clerics while you're at it.",
+      "ja": "ふん、老いぼれめ、果ておったか ダゴンよ、後はお前に任せる 神官どもを皆殺しにするのだ  ……はっ、お任せを",
+      "vi": "Thằng già tòi rồi sao.  Dagon,ta giao cho ngươi xử lý hết đám thần quan đó.  Rõ..."
+    }
   },
   {
     "id": "MB1_MB17",
@@ -305,7 +389,11 @@
     "entryCount": 15,
     "hasEn": true,
     "hasVi": true,
-    "preview": "The enemy has entered the fields?!\n\nThose fools! Don't they realize they\nare riding to their deaths?\n\nGeneral Ernst! A m"
+    "preview": {
+      "en": "The enemy has entered the fields?!  Those fools! Don't they realize they are riding to their deaths?  General Ernst! A m",
+      "ja": "なんだと！？ 敵が草原に迂回してきただと！  愚かな……わざわざ 死地に入らずともよかろうに……  エルンスト閣下 バルア様より迷者が参っております 至急、リーヴェ王宮まで ご帰還願いたいとの事です  なんだと！ 今は無理だと言え 戦いを前",
+      "vi": "Cái gì!? Quân địch đã đi vòng vào thảo nguyên rồi sao!? Thật ngu xuẩn... Chúng đâu cần phải đâm đầu vào tử địa như thế c"
+    }
   },
   {
     "id": "MB1_MB18",
@@ -319,7 +407,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Your highness,\nif I may...\nis Marquis Dhorme truly trustworthy?\n\nThat fellow is shifty as a fox,\nand could seriously hin"
+    "preview": {
+      "en": "Your highness, if I may... is Marquis Dhorme truly trustworthy?  That fellow is shifty as a fox, and could seriously hin",
+      "ja": "ジュリフス殿下 ドルム侯爵を 信用してよいのでしょうか？  奴は油断ならぬ男 もし我らが不利と見れば 裏切るに違いありません どうして人質だった侯爵の娘を 返してしまったのです？  もし侯爵が裏切れば セレー又を殺すのか？ 私にはそんなこと",
+      "vi": "Julius điện hạ,ta tin Hầu tước Dloom được chăng?Hắn là kẻ không thể lơ là. Nếu thấy bất lợi thì sẽ phản bội ta ngay.Sao "
+    }
   },
   {
     "id": "MB1_MB19",
@@ -333,7 +425,11 @@
     "entryCount": 9,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Zemsellia, House 2."
+    "preview": {
+      "en": "Zemsellia, House 2.",
+      "ja": "ゼムセリフ、民家2",
+      "vi": "Zemseria,nhà dân 2."
+    }
   },
   {
     "id": "MB1_MB20",
@@ -347,7 +443,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Opening: Erwin."
+    "preview": {
+      "en": "Opening: Erwin.",
+      "ja": "オープニング、エルヴィン",
+      "vi": "Opening Elvin"
+    }
   },
   {
     "id": "MB1_MB21",
@@ -361,7 +461,11 @@
     "entryCount": 3,
     "hasEn": true,
     "hasVi": true,
-    "preview": "No... Not yet...\nI cannot... let you... pass...\nFor Prince Barker... For Prince... Julius...\nFor the myriad souls of... "
+    "preview": {
+      "en": "No... Not yet... I cannot... let you... pass... For Prince Barker... For Prince... Julius... For the myriad souls of... ",
+      "ja": "……まだだ…… まだ、ここを通すわけにはゆかぬ…… バルア様の苦渋の決断が…… 倒れていった幾万の将兵たちの魂が…… そして、アナンの未来が…… ……戦え！ 戦え！……と…… ……………… ゆえに！ このエルンスト 断じて！ 断じて！ 引か",
+      "vi": "...Vẫn chưa đâu...Ta không thể để các ngươi qua được... Quyết tâm lao khổ của ngài Balca... Linh hồn của bao chiến sĩ đã"
+    }
   },
   {
     "id": "MB1_MB22",
@@ -375,7 +479,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Is he your choice?"
+    "preview": {
+      "en": "Is he your choice?",
+      "ja": "その者でよろしいですか？",
+      "vi": "Công tử chọn người này?"
+    }
   },
   {
     "id": "MB1_MB23",
@@ -389,7 +497,11 @@
     "entryCount": 3,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Lord Runan, the soldiers are turning tail.\n\nGood.\nWhere's that girl we found?\n\nShe is safe and sound with us.\nAh, there "
+    "preview": {
+      "en": "Lord Runan, the soldiers are turning tail.  Good. Where's that girl we found?  She is safe and sound with us. Ah, there ",
+      "ja": "リュナン様 兵士たちは逃げてゆきましたぞ  ……あの少女は？  無事、保護いたしました こちらに……  大丈夫か？  はい…… ありがとうございました  彼らはウエルトの兵士たちのようだが なぜ君たちを追っていたんだ？ それに君は高貴な家柄",
+      "vi": "Công tử Runan,bọn lính đã bỏ chạy hết cả rồi.  ...Thiếu nữ lúc nãy đâu?  Cô nương ấy vẫn an toàn. Và đây......  Cô nương"
+    }
   },
   {
     "id": "MB1_MB24",
@@ -403,7 +515,11 @@
     "entryCount": 6,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Master Eisenbach!\nNo... This can't be happening!\n\nEnteh...\nI'm glad... to see that you are safe...\n\nI'm sorry, Master..."
+    "preview": {
+      "en": "Master Eisenbach! No... This can't be happening!  Enteh... I'm glad... to see that you are safe...  I'm sorry, Master...",
+      "ja": "老師様！！…… ……どうしてこんな……  エンテか…… よく……もどったの……  ……老師様…… ごめんなさい…… わたしの為に……  よい…… わしはもう長く生きた  エンテ…… 惑わされてはならぬ…… 勇気をもって……生きるのじや…… ",
+      "vi": "Lão sư!!...  Tại sao lại ra nông nỗi này...  Enteh đó à...  Con đã trở về bình an...  ...Lão sư...  Xin thứ lỗi... Chỉ t"
+    }
   },
   {
     "id": "MB1_MB25",
@@ -417,7 +533,11 @@
     "entryCount": 9,
     "hasEn": true,
     "hasVi": true,
-    "preview": "A swordswoman with bright red hair...\nAre you Julia?\n\nW-What?!\nWho are you? What do you want?\n\nI am Vega, a sword for hi"
+    "preview": {
+      "en": "A swordswoman with bright red hair... Are you Julia?  W-What?! Who are you? What do you want?  I am Vega, a sword for hi",
+      "ja": "赤い髪の傭兵…… ジュリフか……  な、なに！？ あなたは誰！  人は俺をシュラムの死神と呼ぶ……  シュラムの死神……剣士ヴェガ！？  お前は罪をあがなわねばならぬ 冥土へは、俺が送ってやろう……",
+      "vi": "Dong binh tóc đỏ... Là Julia à...  Sao!? Đại hiệp là ai!  Thiên hạ gọi ta là tử thần Muramasa...  Tử thần Muramasa... Ki"
+    }
   },
   {
     "id": "MB1_MB26",
@@ -431,7 +551,11 @@
     "entryCount": 6,
     "hasEn": true,
     "hasVi": true,
-    "preview": "So, Fort Senay has fallen...\n\nAll soldiers of the 15th Corps,\nfall back to Fort Balt immediately!\n\nWorry not, I shall as"
+    "preview": {
+      "en": "So, Fort Senay has fallen...  All soldiers of the 15th Corps, fall back to Fort Balt immediately!  Worry not, I shall as",
+      "ja": "セネー砦が陥落したか……  15兵団の将兵に バルト要塞への退却を命令せよ！  かまわん！！ 責任は、このわしが全て引き受ける！",
+      "vi": "Trại Sener thất thủ rồi sao... Hãy truyền lệnh cho binh tướng của quân đoàn 15 rút về quan ải Balt! Không cần phải lo!! "
+    }
   },
   {
     "id": "MB1_MB27",
@@ -445,7 +569,11 @@
     "entryCount": 8,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Let's go, girlie!\nTime to show 'em what you're made of!\n\nNo way!\nI'm not attacking anyone!\n\nThen you'll be sold as a sla"
+    "preview": {
+      "en": "Let's go, girlie! Time to show 'em what you're made of!  No way! I'm not attacking anyone!  Then you'll be sold as a sla",
+      "ja": "おい、小娘 言ったとおり奴らをやっちまいな！  いや！！ そんなことは出来ません！！  じやあ、お前は奴隷に売られて 一生フニキに会えなくなるぜ それでもいいのか  そんな…… にいさまに会いたい…… お願いです 私をエリフルに帰してくださ",
+      "vi": "Này con bé,hãy xử hết bọn kia như tao nói đi!  Không được!! Tôi không thể làm vậy!!  Vậy tao sẽ bán mày làm nô lệ, suốt "
+    }
   },
   {
     "id": "MB1_MB28",
@@ -459,7 +587,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "You will not stand in my way!"
+    "preview": {
+      "en": "You will not stand in my way!",
+      "ja": "……邪魔だては許さぬ！",
+      "vi": "...Chớ có làm càn nếu muốn giữ được cái mạng thối kia!"
+    }
   },
   {
     "id": "MB1_MB29",
@@ -473,7 +605,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "No more excuses... No more lies...\nI shall fight to the death on my\nhonor as a knight!"
+    "preview": {
+      "en": "No more excuses... No more lies... I shall fight to the death on my honor as a knight!",
+      "ja": "もはやいうべきことは何もない！ 騎士の名誉にかけて 全力を尽くすまでだ！",
+      "vi": "Chẳng còn gì để nói nữa! Nhân danh Thánh kỵ sĩ,ta sẽ dốc toàn lực!"
+    }
   },
   {
     "id": "MB1_MB30",
@@ -487,7 +623,11 @@
     "entryCount": 5,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Something...\nSomething has happened in the village!\n\nWhat is it, Lady Claris?\n\nI can feel something...\nIt's the village."
+    "preview": {
+      "en": "Something... Something has happened in the village!  What is it, Lady Claris?  I can feel something... It's the village.",
+      "ja": "こ、これは、まさか……  いかがなされた？ クラリス殿  邪悪な気配が満ちています 村が…… サリフ村が襲われたのです！  わかりました クラリス様はお下がりください 僕たちが様子を見てきます  どうかお願いします 村には大切な方が あなた",
+      "vi": "Chuyện này... Lẽ nào...  Thưa phu nhân Claris,chẳng hay là có chuyện gì vậy?  Tà khí đang lan tràn... Làng...Làng Saria "
+    }
   },
   {
     "id": "MB1_MB31",
@@ -501,7 +641,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Sierra, if we keep waiting around like this,\nour prey will all run away!\n\nMy apologies.\nThe rest of the Sonnenblume shou"
+    "preview": {
+      "en": "Sierra, if we keep waiting around like this, our prey will all run away!  My apologies. The rest of the Sonnenblume shou",
+      "ja": "シェラ ゾーネンブルメはまだなのか グズグズしていては 獲物がなくなってしまうぞえ  申し訳ありません 間もなく到着いたしましょう 部下たちも必死でワープしていますが 漆黒の魔女たる アルラ皇后様のお供をするのは 容易なことではありません ",
+      "vi": "Này Sherra,Zornen Brume vẫn chưa tới à?Lề mề là mất con mồi đó!  Xin thứ lỗi,chắc họ sẽ đến ngay thôi.Đang dùng thuật Wa"
+    }
   },
   {
     "id": "MB1_MB32",
@@ -515,7 +659,11 @@
     "entryCount": 8,
     "hasEn": true,
     "hasVi": true,
-    "preview": "The clerics of of Gerxel are\npractitioners of black magic.\nIf you fight against them, you\nwon't make it out unscathed.\n\n"
+    "preview": {
+      "en": "The clerics of of Gerxel are practitioners of black magic. If you fight against them, you won't make it out unscathed.  ",
+      "ja": "ガーゼルの魔道士たちは 恐るべき暗黒魔法の迷い手 あの者たちと戦うならば 決して無傷では済みますまい  この杖を迷えば、遠くにいる お仲間の傷も癒せましょう どうぞお役に立ててくだされ",
+      "vi": "Đám ma đạo sĩ của của Garzel sử dụng Hắc ám ma pháp rất đáng sợ.  Đánh nhau với bọn đó thì khó mà lành lặn được lắm.  Ch"
+    }
   },
   {
     "id": "MB1_MB33",
@@ -529,7 +677,11 @@
     "entryCount": 4,
     "hasEn": true,
     "hasVi": true,
-    "preview": "..."
+    "preview": {
+      "en": "...",
+      "ja": "……",
+      "vi": "........."
+    }
   },
   {
     "id": "MB1_MB34",
@@ -543,7 +695,11 @@
     "entryCount": 5,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Ah, the great Reeve River...\nFinally, we're returning to our homeland...\n\nI can see the city of Zemsellia\noff in the dis"
+    "preview": {
+      "en": "Ah, the great Reeve River... Finally, we're returning to our homeland...  I can see the city of Zemsellia off in the dis",
+      "ja": "リュナン様 ようやくリーヴェ河に たどり着きました 河を越えれば我らが祖国 リーヴェラントです  むこうに見えるのが ゼムセリフの街だな  さようです ゼムセリフは リーヴェ王国の西の玄関口として 古来より栄えてきた大都市  太守であるドル",
+      "vi": "Công tử Runan,cuối cùng chúng ta cũng đã đến được sông Reeve. Chỉ cần vượt qua con sông này là về tổ quốc Reevelant của "
+    }
   },
   {
     "id": "MB1_MB35",
@@ -557,7 +713,11 @@
     "entryCount": 5,
     "hasEn": true,
     "hasVi": true,
-    "preview": "You're from Lord Runan's army,\naren't you?\nWe've all waited so long for\nthis day to come!\n\nPlease, take this charm\nwith "
+    "preview": {
+      "en": "You're from Lord Runan's army, aren't you? We've all waited so long for this day to come!  Please, take this charm with ",
+      "ja": "ああっ リュナン様の軍がようやく 来てくださったのですね 私たちはこの日をどれほど お待ちしていたことか……  どうかこのおまもりを お持ちください ゼムセリフ市民はみんな あなたたちの勝利を 願っています",
+      "vi": "Cuối cùng đạo quân của ngài Runan cũng đã tới. Chúng tôi đã đợi cái ngày này bao lâu rồi...  Xin hãy nhận lấy lá bùa này"
+    }
   },
   {
     "id": "MB1_MB36",
@@ -571,7 +731,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Look at these fortifications!\nI'm amazed that the Empire constructed\nsuch massive walls in such a short time.\n\nWhat a bo"
+    "preview": {
+      "en": "Look at these fortifications! I'm amazed that the Empire constructed such massive walls in such a short time.  What a bo",
+      "ja": "オイゲン 帝国はいつの間に こんな城壁を築いたんだ  私も初めて知りました ハルファ峠は砂漠の要地 そこにこれだけ 堅固な城壁を築かれては 並たいていのことでは落とせませぬ  正面からぶつかるか、砂漠に迂回して 南方の砦を制圧するか 方法は",
+      "vi": "Oigen,từ bao giờ mà Đế quốc xây nên tường thành thế kia?  Lần đầu tiên lão được biết đấy. Đèo Halfa là yếu địa nơi sa mạ"
+    }
   },
   {
     "id": "MB1_MB37",
@@ -585,7 +749,11 @@
     "entryCount": 16,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Sorry, but Sis told me not to let\nany strangers in the house."
+    "preview": {
+      "en": "Sorry, but Sis told me not to let any strangers in the house.",
+      "ja": "ごめんね おねえちやんに 知らない人は、中に入れちや ダメだって言われてるから……",
+      "vi": "Xin lỗi nhé.Đại tỷ dặn là không được để người lạ vào trong..."
+    }
   },
   {
     "id": "MB1_MB38",
@@ -599,7 +767,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "I don't have anything against you...\nThis is just my job."
+    "preview": {
+      "en": "I don't have anything against you... This is just my job.",
+      "ja": "お前たちに恨みはないが これも仕事なんでな……",
+      "vi": "Ta chẳng thù oán gì với các ngươi cả.Nhưng đây là cái nghiệp, đành phải chịu vậy..."
+    }
   },
   {
     "id": "MB1_MB39",
@@ -613,7 +785,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "What in the...\nThe Zemsellian army--they're not here!\n\nNo, that can't be possible...\nLentzenheimer may be a devious litt"
+    "preview": {
+      "en": "What in the... The Zemsellian army--they're not here!  No, that can't be possible... Lentzenheimer may be a devious litt",
+      "ja": "こ、これは一体！？  リュナン様、街中に敵がおりませぬ！  まさか！ オイゲン、どういうことなんだ？  とにかく市民に事情を聞きましょう 何にしても用心にこしたことは ありませぬ！",
+      "vi": "Thế,thế này là sao!?  Công tử Runan,trong thành phố không thấy có địch!  Lẽ nào!  Oigen,chuyện này nghĩa là sao!?  Ta cứ"
+    }
   },
   {
     "id": "MB1_MB40",
@@ -627,7 +803,11 @@
     "entryCount": 7,
     "hasEn": true,
     "hasVi": true,
-    "preview": "It's wonderful, Lina!\nLord Runan has returned, leading the\nChampions of Yutona to liberate Reeve!\nEveryone's celebrating"
+    "preview": {
+      "en": "It's wonderful, Lina! Lord Runan has returned, leading the Champions of Yutona to liberate Reeve! Everyone's celebrating",
+      "ja": "リィナ リュナン公子が軍勢を引き連れて 戻って来られたそうじや 市民たちもお手伝いしたいと 皆張り切っておるぞ  ええっ、ほんとうなの！ じや、あたしも行きます！  何を言っておるか お前はまだ子供じや ここで大人しく待っていなさい  あた",
+      "vi": "Reena,nghe đâu Công tử Runan dẫn đại quân trở lại rồi.Các thị dân cũng hết lòng muốn giúp đỡ họ.  Sao,thật không ạ!?  Vậ"
+    }
   },
   {
     "id": "MB1_MB41",
@@ -641,7 +821,11 @@
     "entryCount": 9,
     "hasEn": true,
     "hasVi": true,
-    "preview": "This isn't much, but it's\nall I can really do to help.\nPlease, take it with you."
+    "preview": {
+      "en": "This isn't much, but it's all I can really do to help. Please, take it with you.",
+      "ja": "こんな つまらないもので悪いが わしらにできることは こんなことしかないでのぉ どうか遠慮せずに 持っていってくだされ",
+      "vi": "Chỉ được cái thứ vớ vẩn như thế này thôi.Thành thật xin lỗi.  Nhưng những gì chúng tôi làm được chỉ có chừng này nên đừn"
+    }
   },
   {
     "id": "MB1_MB42",
@@ -655,7 +839,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "I'm afraid I have bad news, milord!\nRunan's army has taken a detour through\nthe desert and is approaching the castle\nfro"
+    "preview": {
+      "en": "I'm afraid I have bad news, milord! Runan's army has taken a detour through the desert and is approaching the castle fro",
+      "ja": "レンツェン様、大変でございます！ リュナン軍は砂漠を迂回して 後方の城門から城内に侵入しました！  すでに城内は制圧され 館は包囲されております！  なんだとっ！ リュナンめ！ 俺の裏をかくとは なんという卑怯な奴だ！！  まあいい、心配す",
+      "vi": "Thưa ngài Lentchen,nguy to rồi! Quân Runan đã đi vòng qua sa mạc,  từ cổng thành phía sau mà xâm nhập vào trong thành rồ"
+    }
   },
   {
     "id": "MB1_MB43",
@@ -669,7 +857,11 @@
     "entryCount": 11,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Razelia...\nFinally, I'm home...\n\nHard to believe it's been two years since\nwe fled to Admiral Vals's in Granada...\n\nInde"
+    "preview": {
+      "en": "Razelia... Finally, I'm home...  Hard to believe it's been two years since we fled to Admiral Vals's in Granada...  Inde",
+      "ja": "ラゼリフ…… ようやく帰ってきたな……  そうです、この館から逃れて 早2年にもなりましょうか  2年……か……",
+      "vi": "Lazeria... Cuối cùng ta cũng trở về...  Đúng vậy.Cũng trạc 2 năm kể từ khi ta chạy khỏi dinh này.  2 năm...à..."
+    }
   },
   {
     "id": "MB1_MB44",
@@ -683,7 +875,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "O brave soldiers...\nYou have faced unspeakable dangers\nand obtained many proud victories...\n\nBut despite your magnificen"
+    "preview": {
+      "en": "O brave soldiers... You have faced unspeakable dangers and obtained many proud victories...  But despite your magnificen",
+      "ja": "勇敢な兵士諸君よ 君たちにはこれまで 言い尽くせないほどの苦労をかけてきた 街で、荒野で、草原で 君たちは勇敢に戦い勝利を重ねてきた  にもかかわらず 今日のこの困難な状況は 全てこのバルアの責任である 私が無能であるがゆえに 諸君らの血も",
+      "vi": "Hỡi các binh sĩ quả cảm,từ trước giờ ta đã khiến anh em lao khổ không sao kể xiết. Trong thành phố,trên đồng hoang,  trê"
+    }
   },
   {
     "id": "MB1_MB45",
@@ -697,7 +893,11 @@
     "entryCount": 5,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Lord Runan, a knight on a pegasus is flying\ntoward our position.\nNo doubt a messenger from Lady Claris.\n\nI see.\nI certai"
+    "preview": {
+      "en": "Lord Runan, a knight on a pegasus is flying toward our position. No doubt a messenger from Lady Claris.  I see. I certai",
+      "ja": "リュナン様 西の空にペガサスが見えます こちらに来るようですぞ  ペガサスならサリフの騎士か クラリス様の迷者かもしれないな こちらに通してくれ",
+      "vi": "Công tử Runan,thấy có Thiên mã Pegasus từ trời Tây đang tiến về đây.  Pegasus thì hẳn là kỵ sĩ Saria rồi. Có lẽ là sứ gi"
+    }
   },
   {
     "id": "MB1_MB46",
@@ -711,7 +911,11 @@
     "entryCount": 15,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Have you informed the soldiers yet?\n\nYes, Your Highness.\nThey were extremely disappointed, but I\npersuaded them to follo"
+    "preview": {
+      "en": "Have you informed the soldiers yet?  Yes, Your Highness. They were extremely disappointed, but I persuaded them to follo",
+      "ja": "兵士たちに命令を伝えたか  はい みんな不満のようでしたが ジュリフス様に考えがあるのだと 説得いたしました  城下にはまだ 少数の兵士が残っていますが まもなく兵舎に戻りましょう  そうか…… 先の戦いで我が軍の主力は壊滅し 生き残った者",
+      "vi": "Đã truyền lệnh cho binh sĩ chưa?  Vâng,mọi người có vẻ bất mãn nhưng tiểu nữ đã thuyết phục là ngài Julius có chủ ý riên"
+    }
   },
   {
     "id": "MB1_MB47",
@@ -725,7 +929,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "This church also serves as an orphanage.\nWe take care of children whose parents\nhave been lost in the war.\n\nPrince Barke"
+    "preview": {
+      "en": "This church also serves as an orphanage. We take care of children whose parents have been lost in the war.  Prince Barke",
+      "ja": "ここは教会ですが 戦争で親を亡くした子供たちを 世話しています  今まではバルア様に守っていただき なんとか生き延びてきましたが 帝国軍の敗北を知った市民たちは 皆で押しかけてきて 食料を奪って行きました  子供たちは昨日から 何も食べてい",
+      "vi": "Đây là giáo đường chăm sóc bọn trẻ mất cha mẹ trong chiến tranh.  Từ trước giờ được ngài Balca bảo hộ, nhưng biết quân Đ"
+    }
   },
   {
     "id": "MB1_MB48",
@@ -739,7 +947,11 @@
     "entryCount": 8,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Are you Lord Runan of Razelia?\nMy name is Theodora.\nI am a wyvern knight of Canaan.\n\nBe careful, Lord Runan!\nThis woman "
+    "preview": {
+      "en": "Are you Lord Runan of Razelia? My name is Theodora. I am a wyvern knight of Canaan.  Be careful, Lord Runan! This woman ",
+      "ja": "リュナン様ですね 私はアナンの竜騎士、セオドラと申します  リュナン様、ご用心をなされませ この女はジュリフスの腹心 剣を隠しているやも知れませぬ  いや、私にはそのような人に見えない セオドラ、私に何か用なのか？  ジュリフス様の亡骸を ",
+      "vi": "Chàng đây là Công tử Runan nhỉ. Tôi là nữ Long kỵ sĩ Canaan,tên gọi Theodra.  Công tử hãy dụng tâm! Con ả này là tâm phú"
+    }
   },
   {
     "id": "MB1_MB49",
@@ -753,7 +965,11 @@
     "entryCount": 52,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Gwaaah...\nBarker... you..."
+    "preview": {
+      "en": "Gwaaah... Barker... you...",
+      "ja": "くうぅ…… バルア……きさま……",
+      "vi": "Khốn kiếp...... Tên khốn Balca......"
+    }
   },
   {
     "id": "MB1_MB50",
@@ -767,7 +983,11 @@
     "entryCount": 12,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Be careful, Lord Runan.\nThere are still swarms of monsters about\nthe city, no doubt summoned by those\nrotten Gerxel Cult"
+    "preview": {
+      "en": "Be careful, Lord Runan. There are still swarms of monsters about the city, no doubt summoned by those rotten Gerxel Cult",
+      "ja": "リュナン様 この街はいまだ ガーゼルの支配下にあります 油断をなされぬように  セネト王子との会見場所は 領主館だったな  はい 街の中央にある館跡ですが 王子はもう到着されておるようです  うん？ リュナン様 あちらにおられるのは エンテ",
+      "vi": "Công tử Runan,thành phố này vẫn còn nằm dưới sự chi phối của Garzel.Ta không nên lơ là.  Địa điểm hội kiến với Vương tử "
+    }
   },
   {
     "id": "MB1_MB51",
@@ -781,7 +1001,11 @@
     "entryCount": 4,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Neyfa!\nYou're all right...\n\nSennet...\nTake this...\n\nThe Ring of Canaan!?\nBut you...\n\nIt's not safe... with me...\n\nWhat?!"
+    "preview": {
+      "en": "Neyfa! You're all right...  Sennet... Take this...  The Ring of Canaan!? But you...  It's not safe... with me...  What?!",
+      "ja": "ネイファ！ どうして……  セネト……兄様…… これを……  これはリングオブアナン！？ だけどこれは……  私は……もう…… ダメだから……  くっくっくっ…… ネイファよ 我が手の中に戻るのじや！  フフッ……",
+      "vi": "Neefa!Tại sao...  Seneth...huynh trưởng...Hãy nhận lấy cái này...  Đây là chiếc vòng Canaan mà! Tại sao lại...  Muội đã."
+    }
   },
   {
     "id": "MB1_MB52",
@@ -795,7 +1019,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Pontiff,\nthey have arrived.\n\nHmph, bring them here immediately.\nI have captured the Priestess of Water\nand shall bring h"
+    "preview": {
+      "en": "Pontiff, they have arrived.  Hmph, bring them here immediately. I have captured the Priestess of Water and shall bring h",
+      "ja": "教皇様 きやつらがまいりましたぞ  ふっ、さっそく来おったか わしは水の巫女を捕らえて 邪神の祭壇にもどるゆえ ソドンとゴランよ お前たちは奴らを足止めせよ 水の神殿に近づけてはならぬ ここで奴らを討ち果たすのだ！  はっ、おまかせください",
+      "vi": "Ngài Giáo hoàng,bọn chúng tới rồi.  Hmm,chúng đến sớm vậy sao. Vì ta bắt Thủy vu nữ rồi trở về tế đàn Tà thần nên Sodon "
+    }
   },
   {
     "id": "MB1_MB53",
@@ -809,7 +1037,11 @@
     "entryCount": 2,
     "hasEn": true,
     "hasVi": true,
-    "preview": "くっくっくっ\n我らが悲願は間もなく果たされる\nうぬらに邪魔だてはさせぬ！"
+    "preview": {
+      "en": "Heh heh heh... Our long-cherished wish will soon be fulfilled. I won't let the likes of you get in our way!",
+      "ja": "くっくっくっ 我らが悲願は間もなく果たされる うぬらに邪魔だてはさせぬ！",
+      "vi": "Khừa khừa khựa khựa... Hãy nếm thử sự lợi hại của hắc ám ma pháp Zahhak đi!"
+    }
   },
   {
     "id": "MB1_MB54",
@@ -823,7 +1055,11 @@
     "entryCount": 6,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Your Excellency, I have brought the\nWater Shaman for you.\n\nI trust you didn't kill her...\n\nOf course, Your Excellency.\nS"
+    "preview": {
+      "en": "Your Excellency, I have brought the Water Shaman for you.  I trust you didn't kill her...  Of course, Your Excellency. S",
+      "ja": "教皇様 水の巫女を捕らえてまいりました  まさか殺したのではあるまいな  気を失っておるだけでございます 命に別状はございません  そうか ならばわしが邪神の祭壇へ連れて行く これで全ての準備が 整ったというわけじや  御意…… 神殿に侵入",
+      "vi": "Thưa Giáo hoàng,đã bắt được Thủy vu nữ rồi.  Ngươi không giết ả rồi chứ.  Tuy là có bất tỉnh nhưng không ảnh hưởng gì tớ"
+    }
   },
   {
     "id": "MB1_MB55",
@@ -837,7 +1073,11 @@
     "entryCount": 9,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Kate, why are you here!?\n\nLady Sasha...?\nNo, I can't...\n\nPlease don't run away, Kate!\nI know you never would've done wha"
+    "preview": {
+      "en": "Kate, why are you here!?  Lady Sasha...? No, I can't...  Please don't run away, Kate! I know you never would've done wha",
+      "ja": "ケイト、どうしてこんな！  サーシャ様！？  逃げないで、ケイト！ ケイトは優しすぎるから こんな辛いめにあってしまう…… 私、あの人が許せない……  サーシャ様…… 私が愚かだったのです…… こんな過ちを犯して もう生きては行けません……",
+      "vi": "Kate!Tại sao lại thế này...?  Vương nữ Sasha!?  Đừng trốn chạy,Kate! Vì Kate quá tử tế,hiền lành mà gặp phải khổ cảnh nà"
+    }
   },
   {
     "id": "MB1_MB56",
@@ -851,7 +1091,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Now, daughters of Yutona...\nThe preparations are complete.\n\nBy the power of your blood, the seal\nshall be undone, and th"
+    "preview": {
+      "en": "Now, daughters of Yutona... The preparations are complete.  By the power of your blood, the seal shall be undone, and th",
+      "ja": "クックック…… 汚れ無きユトナの巫女たちよ すでに準備は整った  お前たちの嘆きを糧として これより我が魂は邪神に宿る 八百年の時を経て 暗黒の王が復活するのだ",
+      "vi": "Khà khà khà khà... Hỡi các vu nữ vô cấu trong sạch, ta đã chuẩn bị xong mọi thứ rồi.  Từ giờ linh hồn của ta sẽ trú ngụ "
+    }
   },
   {
     "id": "MB1_MB57",
@@ -865,7 +1109,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Aaahh..."
+    "preview": {
+      "en": "Aaahh...",
+      "ja": "ああっ……",
+      "vi": "Argh..."
+    }
   },
   {
     "id": "MB1_MB58",
@@ -879,7 +1127,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "And lastly, you, daughter of Leda.\nI will hear any final words.\n\nGuenchaos...\nWhen I was a child, my grandmother showed\n"
+    "preview": {
+      "en": "And lastly, you, daughter of Leda. I will hear any final words.  Guenchaos... When I was a child, my grandmother showed ",
+      "ja": "土の巫女ティーエ…… いよいよお前で最後だ 何か言い残すことがあれば 聞いてやるが、どうじやな  グエン教皇…… 私は幼い頃に見た 一枚の絵を忘れることができません その絵には優しげな青年神官と 彼に寄り添うようにして微笑む 一人の美しい少",
+      "vi": "Thổ vu nữ Tia... Cuối cùng cũng đến lượt ngươi đó.Nếu có gì trăng trối thì cứ nói,ta sẽ nghe. Sao hả?  Giáo hoàng Guen.."
+    }
   },
   {
     "id": "MB1_MB59",
@@ -893,7 +1145,11 @@
     "entryCount": 8,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Such... power...\nBut how...?\n\nPfah... It matters not.\nThe scratches you've received will suffice.\nThe dark god and I, to"
+    "preview": {
+      "en": "Such... power... But how...?  Pfah... It matters not. The scratches you've received will suffice. The dark god and I, to",
+      "ja": "クッ……わしを傷つけるとは…… これも聖剣の力なのか……  まあよい…… すでに準備は整った 我は邪神とともにあり この世を 煉獄の炎で焼き尽くすであろう  覚えておれ、人間どもよ 我が積年の恨み 今こそ晴らしてくれようぞ",
+      "vi": "Khặc...Gây thương tích cho ta thế này...Đây là sức mạnh của Thánh kiếm sao...  Mà thôi được... Mọi việc đã chuẩn bị xong"
+    }
   },
   {
     "id": "MB1_MB60",
@@ -907,7 +1163,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "D-Damn you!\nI won't forget this!\n\nThank you very much...\nMy son... Is my son safe!?\n\nNo way...\nHe came to save me...?"
+    "preview": {
+      "en": "D-Damn you! I won't forget this!  Thank you very much... My son... Is my son safe!?  No way... He came to save me...?",
+      "ja": "く、くそう！ おぼえていやがれ！  ありがとうございました…… 息子は、息子は無事でしょうか！？  ！…… そんな…… あの子は私を助けるために……",
+      "vi": "Khốn kiếp! Hãy nhớ đó!  Xin đa tạ... Chẳng hay con trai có bằng an chăng!?  !...! Không thể nào! Chỉ vì cứu tôi mà nó đã"
+    }
   },
   {
     "id": "MB1_MB61",
@@ -921,7 +1181,11 @@
     "entryCount": 2,
     "hasEn": true,
     "hasVi": true,
-    "preview": "You are Lord Lionheart, I presume?\n\nAh, Lord Runan!\nHmm... Perhaps you hear this often,\nbut you are the spitting image o"
+    "preview": {
+      "en": "You are Lord Lionheart, I presume?  Ah, Lord Runan! Hmm... Perhaps you hear this often, but you are the spitting image o",
+      "ja": "あなたがレオンハート公か？  リュナン殿だな いい目をしている さすがはグラムド殿の息子だな  あなたは父を知っているのですか？  若かりし日に世話になった 大公には命を救われた事もある  命を？……  公子はレダ解放戦争のことを 知ってい",
+      "vi": "Ngài là Leonhart?  Thiếu hiệp là Runan nhỉ.Đôi mắt đẹp quá.Quả nhiên là con trai ngài Glamdo.  Ngài biết thân phụ vãn bố"
+    }
   },
   {
     "id": "MB1_MB62",
@@ -935,7 +1199,11 @@
     "entryCount": 9,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Ha ha ha...\nI'll make you my final prey!"
+    "preview": {
+      "en": "Ha ha ha... I'll make you my final prey!",
+      "ja": "ふふっ…… 最後の獲物は、あなたに決めたわ……",
+      "vi": "Hà hà... Mi sẽ là con mồi cuối cùng của ta..."
+    }
   },
   {
     "id": "MB1_MB63",
@@ -949,7 +1217,11 @@
     "entryCount": 7,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Hey, lady! Is dinner finished yet?\nYou're not trying to starve me, are you?\n\nOf course not.\nI can't have someone starvin"
+    "preview": {
+      "en": "Hey, lady! Is dinner finished yet? You're not trying to starve me, are you?  Of course not. I can't have someone starvin",
+      "ja": "おばちやん、メシはまだかよ まさか俺を餓死させようって ハラじやないだろうな  人聞きの悪い事は言わないでおくれよ 宿屋で餓死されたんじや 商売にならないじやないか  ほら、あんたの好きな タルタルのスープだよ これ食べてさっさと出て行って",
+      "vi": "Cô ơi,vẫn chưa dọn cơm à?  Bộ tính để tui chết đói hay sao hả?  Đừng có nói lời khó nghe như vậy.  Nhà trọ mà để khách c"
+    }
   },
   {
     "id": "MB1_MB64",
@@ -963,7 +1235,11 @@
     "entryCount": 9,
     "hasEn": true,
     "hasVi": true,
-    "preview": "I'm sorry.\nThere's nothing I can do to help you..."
+    "preview": {
+      "en": "I'm sorry. There's nothing I can do to help you...",
+      "ja": "ごめんなさい 私は役にたてないわ……",
+      "vi": "Xin thứ lỗi. Tôi chẳng giúp gì được..."
+    }
   },
   {
     "id": "MB1_MB65",
@@ -977,7 +1253,11 @@
     "entryCount": 4,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Finally, we've secured the castle town!\n'Twas a harder battle than I had\nanticipated.\n\nNow only Codha and his guards rem"
+    "preview": {
+      "en": "Finally, we've secured the castle town! 'Twas a harder battle than I had anticipated.  Now only Codha and his guards rem",
+      "ja": "なんとか城下は抑えましたな なかなか厳しい戦いでした  コッダは王宮の中か 王妃を人質にとられては戦い辛いな  その心配はないぜ 城内は俺たちが制圧した コッダの兵も全員降伏したし ほら、こいつもこの通り……  うぐぐ…… 離せ、この反逆者",
+      "vi": "Vậy là ta chiếm được khu phố dưới thành rồi.Trận chiến cam go quá.  Codda đang ở trong Vương cung à. Vương phi mà bị bắt"
+    }
   },
   {
     "id": "MB1_MB66",
@@ -991,7 +1271,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Sharon! It's been too long.\nAt first I thought I was seeing things,\nbut it really is you.\n\nRaffin...!\nI never would've t"
+    "preview": {
+      "en": "Sharon! It's been too long. At first I thought I was seeing things, but it really is you.  Raffin...! I never would've t",
+      "ja": "久しぶりだな、シャロン まさかとは思ったが やはり君だったか  ラフィン…… こんなところで 会えるとは思わなかったわ  アナンの街以来だな…… 元気そうでなによりだ  もう5年ね あの約束の日から……  戻れなくてすまなかった 帝国の勢力",
+      "vi": "Lâu lắm không gặp,Sharon. Ta cứ thấy ngờ ngợ,nào ngờ lại là cô.  Lafin...Không ngờ lại được gặp anh ở đây.  Cũng từ khi "
+    }
   },
   {
     "id": "MB1_MB67",
@@ -1005,7 +1289,11 @@
     "entryCount": 3,
     "hasEn": true,
     "hasVi": true,
-    "preview": "We have gained complete control of the city.\nThe citizens are flooding the streets\nto celebrate our victory.\n\nThe city's"
+    "preview": {
+      "en": "We have gained complete control of the city. The citizens are flooding the streets to celebrate our victory.  The city's",
+      "ja": "リュナン様 市内は全て制圧いたしましたぞ 市民らは町中にあふれて 我らの勝利を祝っております  市長がお礼を申し上げたいと 参っておりますが いかがいたしましょう？  お会いする お通ししてくれ  リュナン公子様 街を解放していただき あり",
+      "vi": "Công tử Runan,ta đã áp chế toàn thành phố rồi.Các thị dân từ khắp phố đang đổ ra chúc tụng thắng lợi của chúng ta.  Ngài"
+    }
   },
   {
     "id": "MB1_MB68",
@@ -1019,7 +1307,11 @@
     "entryCount": 7,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Plum, what's all that baggage for?\n\nI'm sorry, Grandfather...\nI've decided to leave the village\nwith Sister Enteh.\n\nI se"
+    "preview": {
+      "en": "Plum, what's all that baggage for?  I'm sorry, Grandfather... I've decided to leave the village with Sister Enteh.  I se",
+      "ja": "プラム その旅支度は、一体……  ごめんなさい…… あたし、エンテ様と一緒に行きます  そうか…… やはりのぉ…… 運命には逆らえぬのか……  えっ？……  プラム、この手鏡を持っておいき プラムが旅立つ時がきたら 渡して欲しいと、お前の母",
+      "vi": "Plum,cháu ăn vận như vậy là định đi đâu...  Cháu xin lỗi, cháu sẽ đi cùng nữ tu Enteh.  Vậy à...  Hóa ra chẳng ai có thể"
+    }
   },
   {
     "id": "MB1_MB69",
@@ -1033,7 +1325,11 @@
     "entryCount": 1,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Carina...\nI'm glad... you are safe...\n\nFlit...\nI heard the story.\nThe Liberation Army saved you\nfrom Pyron's executioner"
+    "preview": {
+      "en": "Carina... I'm glad... you are safe...  Flit... I heard the story. The Liberation Army saved you from Pyron's executioner",
+      "ja": "アリーナ…… よかった……無事で……  フリッツ…… 話は聞いたわ パイロンに処刑されるところを 解放軍に助けられたって  どうしてそんな無茶をするの…… あなたにもしものことがあったら わたし……どうすればいいの……  アリーナ 僕はリュ",
+      "vi": "Careena...May quá,nàng vẫn vô sự...  Flitz...Em nghe chuyện rồi. Chàng được quân giải phóng cứu khi sắp bị Pairon hành h"
+    }
   },
   {
     "id": "MB1_MB70",
@@ -1047,7 +1343,11 @@
     "entryCount": 9,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Urgh...\nD-Damn you...\n\n...\n\nWhy do you hesitate, Raquel?\nThat man has not lost the will to fight.\nIf you don't finish th"
+    "preview": {
+      "en": "Urgh... D-Damn you...  ...  Why do you hesitate, Raquel? That man has not lost the will to fight. If you don't finish th",
+      "ja": "うぐぐぐ…… お、おのれ……  ……  ラケル殿、何をためらっている？ その男は戦意を失っていない 止めを刺さねば危険だぞ！  ……  戦う気が無いなら立ち去れ！ ここは戦場だ お前のようなものがいては 皆が迷惑する！",
+      "vi": "Hựựự... Khốn.khốn kiếp...  .........  Cô nương Laquel,hà cớ lại do dự? Gã đó vẫn chưa mất đi chiến ý. Nếu không mau kết "
+    }
   },
   {
     "id": "MB1_MB71",
@@ -1061,7 +1361,11 @@
     "entryCount": 4,
     "hasEn": true,
     "hasVi": true,
-    "preview": "That was quite a grueling battle.\nYou must be exhausted, Lord Runan.\n\nNo, I'll be fine."
+    "preview": {
+      "en": "That was quite a grueling battle. You must be exhausted, Lord Runan.  No, I'll be fine.",
+      "ja": "大変な戦いでしたね お疲れではありませんか？  私は大丈夫です",
+      "vi": "Trận chiến gay go quá nhỉ. Hẳn là Công tử mệt mỏi rồi chăng.  Vãn bối không việc gì."
+    }
   },
   {
     "id": "MB1_MB72",
@@ -1075,7 +1379,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Lord Runan, in celebration of your valiant\ndeparture on the morrow, we of the nobility\nof Welt have prepared a banquet f"
+    "preview": {
+      "en": "Lord Runan, in celebration of your valiant departure on the morrow, we of the nobility of Welt have prepared a banquet f",
+      "ja": "リュナン殿、明日の出陣を祝して 我らウエルトの諸侯より 心ばかりの宴を用意いたしました ぜひ皆様とご一緒に ひと時の歓談をお楽しみください  ほぉー、これは素晴らしいご馳走ですな 若い騎士たちも喜ぶことでしょう  ありがとうございます、ワー",
+      "vi": "Công tử Runan,để ăn mừng xuất trận thì các chư hầu Welt chúng tôi đã tổ chức một buổi tiểu yến.  Mời Công tử đến tham dự"
+    }
   },
   {
     "id": "MB1_MB73",
@@ -1089,7 +1397,11 @@
     "entryCount": 3,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Hear me, soldiers of Canaan!\nEveryone is to retreat immediately!\nThis is an order from Prince Julius!"
+    "preview": {
+      "en": "Hear me, soldiers of Canaan! Everyone is to retreat immediately! This is an order from Prince Julius!",
+      "ja": "アナン兵に告ぐ！ 全員祖国に撤退せよ！ これはジュリフス様のご命令です！！",
+      "vi": "Ta thông báo đến toàn quân Canaan! Tất cả hãy rút lui về tổ quốc!Đây là mệnh lệnh của ngài Julius!"
+    }
   },
   {
     "id": "MB1_MB74",
@@ -1103,7 +1415,11 @@
     "entryCount": 1,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Thank you, Champions of Yutona.\nThanks to you, everything can be\nset right again.\n\nI am Miradona.\nLong have I slept bene"
+    "preview": {
+      "en": "Thank you, Champions of Yutona. Thanks to you, everything can be set right again.  I am Miradona. Long have I slept bene",
+      "ja": "ありがとう……ユトナの戦士たち あなたたちのおかげで 目覚めることが出来ました  私はミラドナ 滅び行くエミユの運命に従い この大地に 永遠の眠りをさだめられしもの……  数百年の昔に、私の血がもたらした 大いなる悲劇…… それが今もなお ",
+      "vi": "Xin đa tạ... Hỡi các chiến sĩ Yuthna. Nhờ có các con mà ta đã tỉnh giấc.  Ta là Miradona, đã chìm đắm vào giấc ngủ vĩnh "
+    }
   },
   {
     "id": "MB1_MB75",
@@ -1117,7 +1433,11 @@
     "entryCount": 11,
     "hasEn": true,
     "hasVi": true,
-    "preview": "The great Mother Earth Miradona...?\nI-It can't be...\nI must be seeing things...\n\nNo, I feel it too...\nIt's light...\nLigh"
+    "preview": {
+      "en": "The great Mother Earth Miradona...? I-It can't be... I must be seeing things...  No, I feel it too... It's light... Ligh",
+      "ja": "大地母神ミラドナ？…… ま、まさか…… これは幻なの……  光が…… 光が満ちてくる…… この暖かい光は…… ああっ……  大地の女神ミラドナ…… 神話では兄妹神である ガーゼルとユトナを生み出した 至高の女神だと言われている……  至高の",
+      "vi": "Đại địa mẫu thần Miradona...? Lẽ,lẽ nào... Đây là ảo giác sao...  Đây là ánh sáng... Tràn ngập ánh sáng... Nguồn sáng ấm"
+    }
   },
   {
     "id": "MB1_MB76",
@@ -1131,7 +1451,11 @@
     "entryCount": 4,
     "hasEn": true,
     "hasVi": true,
-    "preview": "If you say you love me,\nthat'll be enough."
+    "preview": {
+      "en": "If you say you love me, that'll be enough.",
+      "ja": "俺を好きだと言えば 許してやってもいいぞ",
+      "vi": "Hãy nói là yêu ta đi,rồi ta sẽ bỏ qua cho nàng."
+    }
   },
   {
     "id": "MB1_MB77",
@@ -1145,7 +1469,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Hey, Kreiss! I finally found a place here\nin Senay that sells some good liquor!\nDon't drink it all at once, got it?\n\nThe"
+    "preview": {
+      "en": "Hey, Kreiss! I finally found a place here in Senay that sells some good liquor! Don't drink it all at once, got it?  The",
+      "ja": "クライス、久しぶりの酒は はらわたに染み渡るな この街は戦争中の割に いい酒をため込んでいるぜ  セネーは自由都市の中でも 豊かな方だからな  北にあるオークス市などは 脱走兵やならず者たちに占領されて ひどい有り様だという話だ  俺たちも",
+      "vi": "Claiss,lâu rồi mới uống nên rượu thấm cả vào ruột nhỉ. Thành phố này đang có biến mà nhiều rượu ngon thật.  Sener là nơi"
+    }
   },
   {
     "id": "MB1_MB80",
@@ -1159,7 +1487,11 @@
     "entryCount": 2,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Ergh... I'm not finished...\nNot by a long shot...\nI've still got one last fight left in me...\n\nLook well, soldiers of Ra"
+    "preview": {
+      "en": "Ergh... I'm not finished... Not by a long shot... I've still got one last fight left in me...  Look well, soldiers of Ra",
+      "ja": "ぐ……もはやこれまでか…… だが、まだ倒れるわけにはゆかぬ…… とくと見よ！ このバルバロッサの最後を！",
+      "vi": "Hự...Mạng ta tới đây thôi sao... Nhưng ta chưa thể ngả xuống được... Hãy xem đây!Phút cuối đời của Balbarossa này!"
+    }
   },
   {
     "id": "MB1_MB100",
@@ -1173,7 +1505,11 @@
     "entryCount": 8,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Hey, aren't we going the wrong way?\nThis is just the corridor to the cell.\n\nThe cell is where we're goin', idiot!\nBoss s"
+    "preview": {
+      "en": "Hey, aren't we going the wrong way? This is just the corridor to the cell.  The cell is where we're goin', idiot! Boss s",
+      "ja": "おい、待て 一体どうするつもりだ  だからよぉ おかしらが娘を連れて来いって 言ってんだよ それから先の事は聞いてねえ まあ、想像はできるがよ ぐひひひ……  けっ なんて奴らだ……  おい、お前らのアシラに言っておけ この娘は俺が預かる ",
+      "vi": "Khoan đã,mi định làm gì?  Thì thủ lãnh nói là hãy dẫn con bé tới,chuyện sau đó thì có nói gì đâu.Nhưng mà tưởng tượng ra"
+    }
   },
   {
     "id": "MB1_MB101",
@@ -1187,7 +1523,11 @@
     "entryCount": 3,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Ugh, what a terrible smell!\nMy nose is killing me!\n\nIt's so awful...\nIs this really where the mogall queen is?\n\nYeah, th"
+    "preview": {
+      "en": "Ugh, what a terrible smell! My nose is killing me!  It's so awful... Is this really where the mogall queen is?  Yeah, th",
+      "ja": "ひでえニオイだな 鼻が曲がっちまいそうだ  うん ひどいニオイ…… この先にオープスの親がいるの？  ああ、フークオープスって言ってな 沼に糟む魔獣だが、人の精気を食らって 生きているって話だぜ  ホームズ……  まあ、心配するな フークオ",
+      "vi": "Cái mùi kinh tởm quá. Điếc cả mũi mất rồi.  Uhn,mùi xú khí ghê quá... Vậy là phía trước đây có con Orpuss chúa?  Đúng rồ"
+    }
   },
   {
     "id": "MB1_MB102",
@@ -1201,7 +1541,11 @@
     "entryCount": 6,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Release my sister, Maerchen!\nI know you're the ones who took her!\n\nYour sister?\nOh, you must mean that girl.\n\nHey, Renee"
+    "preview": {
+      "en": "Release my sister, Maerchen! I know you're the ones who took her!  Your sister? Oh, you must mean that girl.  Hey, Renee",
+      "ja": "メルヘン！ 姉さんを返せ お前たちのところにいるのは わかっているんだ！  姉さんだと？ ああ、あの女のことか  おい、レネ こいつはお前の弟なのか  フトロム！？ どうしてこんなところに……  探してたんだ 姉さんがいなくなってからずっと",
+      "vi": "Melhen!Mau trả đại tỷ lại cho ta!Ta biết thừa là đang ở chỗ mi!  Đại tỷ hả? Là nữ nhân đó sao.  Nè Lene! Cái thằng oắt c"
+    }
   },
   {
     "id": "MB1_MB103",
@@ -1215,7 +1559,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "This is the renowned treasury of Ocus!\nWell, not exactly renowned, but we're\nrather proud of it nonetheless.\nYou may tak"
+    "preview": {
+      "en": "This is the renowned treasury of Ocus! Well, not exactly renowned, but we're rather proud of it nonetheless. You may tak",
+      "ja": "ここが、我がオークス市の誇る 貴重な財宝が納められた宝物庫です これらの宝箱のうち 5つをあなた様に差し上げましょう お好きなものをお選びください ただし、宝箱をお開けになられたら その中身は必ず お受け取りいただきますぞ",
+      "vi": "Đây là kho bảo vật cất chứa tài bảo quý trọng đầy tự hào của thành phố Orcus chúng tôi.  Trong số này xin tặng lại 5 món"
+    }
   },
   {
     "id": "MB1_MB104",
@@ -1229,7 +1577,11 @@
     "entryCount": 7,
     "hasEn": true,
     "hasVi": true,
-    "preview": "GRRAAAHHHH...\nI KNOW THIS POWER...\nCARLUON...!\nEVEN IN DEATH, YOU RESIST ME?!\n\nNO...\nTHIS TIME, IT'S DIFFERENT...\n\nTHIS "
+    "preview": {
+      "en": "GRRAAAHHHH... I KNOW THIS POWER... CARLUON...! EVEN IN DEATH, YOU RESIST ME?!  NO... THIS TIME, IT'S DIFFERENT...  THIS ",
+      "ja": "グ……ググググ…… 聖剣ノチアラトハ コレホドノモノダッタア ………………………………  クックック……  ダガ、タリ又！ タリ又ゾ！！ ワレヲホロボスニハ！！",
+      "vi": "Grừ grừ grừ grừ grừ... Sức MạnH Kủa tHáNH KIếM cHỉ nHư Thế NàY thôI sAo .....................  Khà KHà kHà kHà...  nHưNG"
+    }
   },
   {
     "id": "MB1_MB105",
@@ -1243,7 +1595,11 @@
     "entryCount": 5,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Our first course of action should be\nto get a grasp of what exactly the\nsituation is here in Welt.\n\nI want all troops to"
+    "preview": {
+      "en": "Our first course of action should be to get a grasp of what exactly the situation is here in Welt.  I want all troops to",
+      "ja": "……まずは、この国の内情を 把握すべきなのかもしれないな  皆で手分けして 町の人たちの話を聞いてくれ 王宮に向かうのはその後だ  はっ  お任せを、リュナン様  承知しましたぜ",
+      "vi": "...Đầu tiên ta nên tìm hiểu nội tình đất nước này thử xem.  Cứ chia nhau ra,hỏi thăm bá tánh trong phố xem thế nào. Sau "
+    }
   },
   {
     "id": "MB1_MB106",
@@ -1257,7 +1613,11 @@
     "entryCount": 7,
     "hasEn": true,
     "hasVi": true,
-    "preview": "You... You idiots!\nAfter her!\nDon't let her escape!"
+    "preview": {
+      "en": "You... You idiots! After her! Don't let her escape!",
+      "ja": "バ、バアヤロ 追いかけろ！ 逃がすんじやねぇ！",
+      "vi": "Đồ ngu! Nhanh rượt theo! Đừng để nó chạy!"
+    }
   },
   {
     "id": "MB1_MB107",
@@ -1271,7 +1631,11 @@
     "entryCount": 9,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Thank goodness...\nIt's finally over..."
+    "preview": {
+      "en": "Thank goodness... It's finally over...",
+      "ja": "これでいい…… もう、何もかも……",
+      "vi": "Vậy là tốt rồi... Tất cả mọi thứ..."
+    }
   },
   {
     "id": "MB1_MB108",
@@ -1285,7 +1649,11 @@
     "entryCount": 8,
     "hasEn": true,
     "hasVi": true,
-    "preview": "These are training grounds for those\nwho want to learn to fight in open fields.\n\nI'm happy you came, but you look like\ny"
+    "preview": {
+      "en": "These are training grounds for those who want to learn to fight in open fields.  I'm happy you came, but you look like y",
+      "ja": "ここは有料の草原の戦士訓練所  来てくれたのは嬉しいが 君はもう十分に、いろいろなスキルを 身につけているようだ 努力を忘れない気持ちは大切だが 無理はしちやいかんぞ",
+      "vi": "Đây là nơi đào tạo chiến sĩ thảo nguyên không miễn phí.  Các hạ đến ta rất vui.Nhưng đã biết nhiều rồi,có học nữa cũng p"
+    }
   },
   {
     "id": "MB1_MB109",
@@ -1299,7 +1667,11 @@
     "entryCount": 15,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Is this all the legions of Gerxel can do?\nHow in the world did anyone ever get\nconquered by these imbeciles?"
+    "preview": {
+      "en": "Is this all the legions of Gerxel can do? How in the world did anyone ever get conquered by these imbeciles?",
+      "ja": "ガーゼル軍もこの程度か 弱すぎて相手にもならん",
+      "vi": "Quân Garzel chỉ như thế này thôi sao.Quá yếu,chẳng đáng là đối thủ của ta."
+    }
   },
   {
     "id": "MB1_MB110",
@@ -1313,7 +1685,11 @@
     "entryCount": 9,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Mother? Are you out here?"
+    "preview": {
+      "en": "Mother? Are you out here?",
+      "ja": "お母様！？",
+      "vi": "Mẫu thân!?"
+    }
   },
   {
     "id": "MB1_MB111",
@@ -1327,7 +1703,11 @@
     "entryCount": 22,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Monsters, huh?\nWhat a pain in the neck...\nAll right, everyone! Protect the fort!"
+    "preview": {
+      "en": "Monsters, huh? What a pain in the neck... All right, everyone! Protect the fort!",
+      "ja": "魔獣か…… 面倒だがしかたねえ みんな、砦を守る手助けをしてやれ！",
+      "vi": "Lũ ma thú à... Phiền phức thật,nhưng đành phải dọn dẹp chúng thôi. Nào mọi người,hãy giúp họ bảo vệ đồn!"
+    }
   },
   {
     "id": "MB1_MB112",
@@ -1341,7 +1721,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Holmes...\n\nIt's all right, don't worry.\nJust don't leave my side, got it?"
+    "preview": {
+      "en": "Holmes...  It's all right, don't worry. Just don't leave my side, got it?",
+      "ja": "ホームズ……  大丈夫だ、心配するな だが俺の側から離れるんじやねえぜ",
+      "vi": "Holmes...  Không sao đâu,đừng lo. Nhưng mà đừng có rời xa ta là được."
+    }
   },
   {
     "id": "MB1_MB113",
@@ -1355,7 +1739,11 @@
     "entryCount": 7,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Damn...\nToday is not our lucky day.\n\nHolmes, what is that...?\n\nThat is the Guardian Dragon of Earth\nand the former defen"
+    "preview": {
+      "en": "Damn... Today is not our lucky day.  Holmes, what is that...?  That is the Guardian Dragon of Earth and the former defen",
+      "ja": "ちぃ…… 最悪だぜ  ホームズ……  あれが…… レダの守護聖竜クラニオンだ  ！……  だがアトリ、ヤツはお前とは違う この40年の間 レダ古城を根城として暴れ回り 破壊と殺戮の限りを尽くしている 狂った魔獣なんだ  狂った魔獣…… でも",
+      "vi": "Tặc,tệ rồi đây...  Holmes...  Kia là... Thánh long Cranion,thần thủ hộ của Vương quốc Leda.  !......  Nhưng Katori,nó kh"
+    }
   },
   {
     "id": "MB1_MB114",
@@ -1369,7 +1757,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Kuh...\nI'm going to have to\nwithdraw for the time being."
+    "preview": {
+      "en": "Kuh... I'm going to have to withdraw for the time being.",
+      "ja": "くっ…… やむをえぬ ここは一先ず引き上げだ",
+      "vi": "Chết tiệt... Thôi đành tạm rút khỏi đây vậy."
+    }
   },
   {
     "id": "MB1_MB115",
@@ -1383,7 +1775,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Listen up, everyone!\nWe're going for a pincer attack here,\nso we're splitting into two groups:\none for the fore end, and"
+    "preview": {
+      "en": "Listen up, everyone! We're going for a pincer attack here, so we're splitting into two groups: one for the fore end, and",
+      "ja": "よし、みんな 一気に乗り込むぞ！ あのふざけた名前の男…… …… ……  …………  …… 今度こそ生かして帰すんじやないぜ！",
+      "vi": "Nào mọi người! Nhất tề xông lên,dạy cho cái gã có tên quái đản là...  ......  Lần này đừng để hắn sống sót!"
+    }
   },
   {
     "id": "MB1_MB116",
@@ -1397,7 +1793,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "This region used to be a part of the\nKingdom of Salia.\nNominally, it still is, but the kingdom's\nauthority in its furthe"
+    "preview": {
+      "en": "This region used to be a part of the Kingdom of Salia. Nominally, it still is, but the kingdom's authority in its furthe",
+      "ja": "このあたりはもともと サリフ王国の領土だったが 50年前のレダとの戦争で 王国の権威は衰えたのだ その上14年前に起こった内紛で サリフ王国は完全に滅亡した  内紛の理由が聞きたいのか？ いいだろう、話してやろう  14年前、長らく子供に恵",
+      "vi": "Vùng này vốn là lãnh thổ của Vương quốc Saria,nhưng vì cuộc chiến với Leda 50 năm trước mà quyền uy của Saria đã suy giả"
+    }
   },
   {
     "id": "MB1_MB117",
@@ -1411,7 +1811,11 @@
     "entryCount": 12,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Hey, you! Yes, I mean you!\nLet's have a little bet.\nWe'll flip a coin, and you\nguess heads or tails.\nWinner has to pay t"
+    "preview": {
+      "en": "Hey, you! Yes, I mean you! Let's have a little bet. We'll flip a coin, and you guess heads or tails. Winner has to pay t",
+      "ja": "よう、あんた 俺と賭けをしねえか このコインを飛ばして 裏か表かで勝ち負けをきめる 一回1000Gだがどうだ？",
+      "vi": "Này,cá cược với ta một ván không? Tung đồng xu lên,đoán xem mặt trơn hay lúa để phân thắng bại. Mỗi lần 1000 Gil,chơi kh"
+    }
   },
   {
     "id": "MB1_MB118",
@@ -1425,7 +1829,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "This is a grasslands training ground.\nFor 7000G, I will teach you how to fight\neffectively in grasslands."
+    "preview": {
+      "en": "This is a grasslands training ground. For 7000G, I will teach you how to fight effectively in grasslands.",
+      "ja": "ここは有料の草原の戦士訓練所 授業料7000Gで 草原での戦い方を教えてやろう",
+      "vi": "Đây là sở huấn luyện chiến sĩ thảo nguyên.Học phí là 7000G,đồng ý thì ta dạy cho cách chiến đấu trên thảo nguyên."
+    }
   },
   {
     "id": "MB1_MB119",
@@ -1439,7 +1847,11 @@
     "entryCount": 9,
     "hasEn": true,
     "hasVi": true,
-    "preview": "This is a training center for marines.\nWe charge 7000G.\nPay it, and I'll teach you how to fight at sea."
+    "preview": {
+      "en": "This is a training center for marines. We charge 7000G. Pay it, and I'll teach you how to fight at sea.",
+      "ja": "ここは有料の海の戦士訓練所 授業料7000Gで 海や川での戦い方を教えてやろう",
+      "vi": "Đây là sở đào tạo chiến sĩ đánh trên biển.Trả 7000G,ta sẽ dạy cho yếu quyết hải chiến."
+    }
   },
   {
     "id": "MB1_MB120",
@@ -1453,7 +1865,11 @@
     "entryCount": 15,
     "hasEn": true,
     "hasVi": true,
-    "preview": "These are gladiator training grounds.\nFor a small fee of 7000 gold,\nI'll teach you the tricks of the trade."
+    "preview": {
+      "en": "These are gladiator training grounds. For a small fee of 7000 gold, I'll teach you the tricks of the trade.",
+      "ja": "ここは有料の剣闘士訓練所 授業料7000Gで 闘技場での戦い方を教えてやろう",
+      "vi": "Đây là sở huấn luyện kiếm đấu sĩ có thu phí.Để ta chỉ cho khẩu quyết dùng trong đấu trường,phí là 7000Gil."
+    }
   },
   {
     "id": "MB1_MB121",
@@ -1467,7 +1883,11 @@
     "entryCount": 13,
     "hasEn": true,
     "hasVi": true,
-    "preview": "General Zachariah, an unrecognized group\nof soldiers is approaching the city.\n\nI see.\nHave we determined their intention"
+    "preview": {
+      "en": "General Zachariah, an unrecognized group of soldiers is approaching the city.  I see. Have we determined their intention",
+      "ja": "ザアリフ将軍 見慣れぬ者どもが 街に侵入してまいりました  何者だ？  たぶん盗賊団だと思われますが 詳しい事はわかりません  まあよい 何者であろうと 街に侵入する者は撃破せよ  はっ、承知いたしました！",
+      "vi": "Thưa tướng quân Zacaria,có một toán người ta không quen biết đã lọt vào thành phố.  Chúng là kẻ nào?  Có lẽ là phường đạ"
+    }
   },
   {
     "id": "MB1_MB122",
@@ -1481,7 +1901,11 @@
     "entryCount": 14,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Zachariah... has fallen?!\nThat blasted old man..."
+    "preview": {
+      "en": "Zachariah... has fallen?! That blasted old man...",
+      "ja": "なんだと ザアリフが裏切っただと くっ…… あの恥知らずめ！",
+      "vi": "Cái gì,Zacharia phản bội rồi sao! Khốn kiếp...Cái tên trơ trẽn~"
+    }
   },
   {
     "id": "MB1_MB123",
@@ -1495,7 +1919,11 @@
     "entryCount": 9,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Holmes, we've engaged the Imperial ship.\n\nI see that, you idiot.\nPrepare to board the enemy vessel!\n\nLet's show them the"
+    "preview": {
+      "en": "Holmes, we've engaged the Imperial ship.  I see that, you idiot. Prepare to board the enemy vessel!  Let's show them the",
+      "ja": "ホームズ 帝国海軍のお出ましだぜ  フンッ このセネー海で俺たちシーライオンに 出くわすとは不幸な奴らだぜ  シゲン、グラナダ私掠艦隊の本領発揮だ 奴らの積み荷を頂戴しようぜ！",
+      "vi": "Holmes,phát hiện hải quân Đế quốc rồi.  Hừm,đụng độ Hải sư bọn ta trên biển Sener thì quả là đồ bất hạnh.  Shigen,tới lú"
+    }
   },
   {
     "id": "MB1_MB124",
@@ -1509,7 +1937,11 @@
     "entryCount": 9,
     "hasEn": true,
     "hasVi": true,
-    "preview": "What's the matter, Shigen?\nYou look worried.\n\nIt's the Guardians...\nThey've broken out of the tower!\n\nWhat kind of Guard"
+    "preview": {
+      "en": "What's the matter, Shigen? You look worried.  It's the Guardians... They've broken out of the tower!  What kind of Guard",
+      "ja": "おいシゲン なんか様子が変なんじやねえか  ははーん……ガーディフンだな また迷い出てきやがったか……  なんだ、そりや？……  俺もよくは知らねえんだが イル村の奥にかつて監獄だったという 5層の塔があってよ、そこには モースとかいう偉い",
+      "vi": "Này Shigen,tình hình có vẻ lạ quá.  Hàizz... Là bọn Guardian... Chúng lại xổng ra mất rồi...  Bọn chúng là cái thứ quỷ s"
+    }
   },
   {
     "id": "MB1_MB125",
@@ -1523,7 +1955,11 @@
     "entryCount": 7,
     "hasEn": true,
     "hasVi": true,
-    "preview": "So this is the Tower of Morse, huh?\n\nPretty impressive, isn't it?\nThis is the first time I've ever\nbeen inside, myself.\n"
+    "preview": {
+      "en": "So this is the Tower of Morse, huh?  Pretty impressive, isn't it? This is the first time I've ever been inside, myself. ",
+      "ja": "ここがモースの塔か？  ああ、俺も中に入ったことはねえが 盗賊よけの魔獣がうようよいるって話だ モースも不在らしいってのに ホントに上がるつもりなのか？  いいじやねえか ここにはいろいろと珍しい財宝も あるって話だし、せっかく来たんだ 頂",
+      "vi": "Đây là tháp Morse?  Đúng.Ta chưa từng vào trong nhưng nghe nói lũ ma thú lởn vởn trong này để ngăn lũ đạo tặc.Mà Morse đ"
+    }
   },
   {
     "id": "MB1_MB126",
@@ -1537,7 +1973,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "That takes care of this floor.\nLet's keep going up!"
+    "preview": {
+      "en": "That takes care of this floor. Let's keep going up!",
+      "ja": "ここはもういい、上に行くぜ！",
+      "vi": "Kiếm đủ ở đây rồi.  Lên tầng trên thôi!"
+    }
   },
   {
     "id": "MB1_MB127",
@@ -1551,7 +1991,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Resfinne, the pirates are landing.\nYou must leave at once.\n\nI can't do that.\nI want to stay at your side, Sir Xyon.\n\nDon"
+    "preview": {
+      "en": "Resfinne, the pirates are landing. You must leave at once.  I can't do that. I want to stay at your side, Sir Xyon.  Don",
+      "ja": "レスフィー又 海賊たちが襲ってきた お前はこの街から立ち去れ  いえ、私はシオン様のお側に……  バアを言うな お前を巻き込む訳にはいかない！  シオン様、敵が上陸してきます  よし、俺が出る！ お前たちはレスフィー又を守ってくれ  はっ、",
+      "vi": "Lesfinu,bọn hải tặc đã tấn công tới rồi.Cô hãy rời khỏi thành phố này đi.  Không,tôi sẽ ở bên ngài Sion...  Đừng có nói "
+    }
   },
   {
     "id": "MB1_MB128",
@@ -1565,7 +2009,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "All right, now that the bridge is back,\nwe can go on to the Fire Shrine!\n\nAfter we take care of these\ngargoyles, of cour"
+    "preview": {
+      "en": "All right, now that the bridge is back, we can go on to the Fire Shrine!  After we take care of these gargoyles, of cour",
+      "ja": "なるほど、確かに橋はかかってる これなら先へ行けそうだ  その話は ガーゴイルを倒してからにしようぜ",
+      "vi": "Quả nhiên có cây cầu.Vậy là tiến lên được rồi.  Chuyện đó để sau khi hạ lũ Gargoile rồi tính."
+    }
   },
   {
     "id": "MB1_MB129",
@@ -1579,7 +2027,11 @@
     "entryCount": 30,
     "hasEn": true,
     "hasVi": true,
-    "preview": "This is my dojo, a place for those who seek\ntrue mastery of the art of war.\nFor years, I have searched for students\ncapa"
+    "preview": {
+      "en": "This is my dojo, a place for those who seek true mastery of the art of war. For years, I have searched for students capa",
+      "ja": "ここは武の求道者のための道場 我が地聖の技を 受け継いでくれる者を待っておった",
+      "vi": "Đây là đạo tràng của các võ nghệ giả cầu đạo.Đạo tràng,hay còn gọi là võ đường,trong tiếng Nhật đọc là Dôjô.  Ta đã đợi "
+    }
   },
   {
     "id": "MB1_MB130",
@@ -1593,7 +2045,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Bah...\nI tire of waiting.\nZieg, take care of the rest of this."
+    "preview": {
+      "en": "Bah... I tire of waiting. Zieg, take care of the rest of this.",
+      "ja": "くくく…… クズどものお遊びも見飽きたわ ぼちぼち持ち場に戻るとしようか……",
+      "vi": "Khửa khửa khừa khừa khựa... Đã chán xem bọn rác rưởi chơi đùa rồi.Ta trở về vị trí thôi..."
+    }
   },
   {
     "id": "MB1_MB131",
@@ -1607,7 +2063,11 @@
     "entryCount": 7,
     "hasEn": true,
     "hasVi": true,
-    "preview": "What's a nice cloak like this doing\nin such an awful-looking place?\nWell, I won't question it."
+    "preview": {
+      "en": "What's a nice cloak like this doing in such an awful-looking place? Well, I won't question it.",
+      "ja": "ほほう、こんなところに 聖者の証が…… 今更って気もするが、まあいいや もらっておこう",
+      "vi": "Hà hà...Không ngờ ở đây lại có món đồ Class change cho các thần quan.  Bây giờ cũng thấy lăn tăn một tí, nhưng thôi cứ n"
+    }
   },
   {
     "id": "MB1_MB132",
@@ -1621,7 +2081,11 @@
     "entryCount": 9,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Lady Claris, is the Sword of Carluon\nreally here in this shrine?\n\nA piece of it, yes.\nIt is called Agneyastra.\nWe cleric"
+    "preview": {
+      "en": "Lady Claris, is the Sword of Carluon really here in this shrine?  A piece of it, yes. It is called Agneyastra. We cleric",
+      "ja": "クラリス神官長 さっきサリフの聖剣って言ってたよな  ええ サリフ王国に伝わる聖なる剣が この神殿内に隠されています  グエンアオスの暗黒魔法 ザッハークを破るためには どうしても聖剣が必要なのです  だがよ、俺たちも昔 聖剣を求めてここま",
+      "vi": "Trưởng thần quan Claris,lúc nãy phu nhân nói đến Thánh kiếm Saria nhỉ?  Vâng,Thánh kiếm truyền đời của Vương gia Saria đ"
+    }
   },
   {
     "id": "MB1_MB133",
@@ -1635,7 +2099,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "It's too damn dark in here...\nMake sure you don't get separated!\n\nYou sure we're going the right way?\nWe haven't run int"
+    "preview": {
+      "en": "It's too damn dark in here... Make sure you don't get separated!  You sure we're going the right way? We haven't run int",
+      "ja": "どうやら着いたようだな みんなは無事か  はぐれたヤツもいるみたいだぜ まあそのうちに出会うだろうがな  仲間に出会うのはいいが ガーゼル神官や魔獣は 遠慮したいもんだな  ここは奴らの本拠地だからな いても不思議はないだろう  いくか……",
+      "vi": "Có vẻ như tới nơi rồi.Không biết mọi người ổn cả chứ?  Hình như cũng có kẻ lạc bầy.Nhưng rồi sẽ gặp lại thôi.  Gặp lại c"
+    }
   },
   {
     "id": "MB1_MB134",
@@ -1649,7 +2117,11 @@
     "entryCount": 6,
     "hasEn": true,
     "hasVi": true,
-    "preview": "I'm an alchemist of sorts.\nIf you bring me a potion of mastery\nand a shield made of animal hide,\nI can make you a protec"
+    "preview": {
+      "en": "I'm an alchemist of sorts. If you bring me a potion of mastery and a shield made of animal hide, I can make you a protec",
+      "ja": "私はフイテム技師だが WLVプラスと 革の盾を持ってくれば DEFプラスにしてあげよう",
+      "vi": "Tôi là kỹ sư chế Item.Nếu có bình WLV Plus và cái khiên da \"Bì\" thì tôi sẽ chế thành DEF Plus cho."
+    }
   },
   {
     "id": "MB1_MB135",
@@ -1663,7 +2135,11 @@
     "entryCount": 8,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Is that the man you've chosen?"
+    "preview": {
+      "en": "Is that the man you've chosen?",
+      "ja": "その者でよろしいかな？",
+      "vi": "Đồng ý chọn người này?"
+    }
   },
   {
     "id": "MB1_MB136",
@@ -1677,7 +2153,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Sorry, pal, but you'll need some proof\nof membership to come in here."
+    "preview": {
+      "en": "Sorry, pal, but you'll need some proof of membership to come in here.",
+      "ja": "すまねえな ここは会員制なんだ おまえさんは入れられねえな",
+      "vi": "Xin lỗi nhưng đây là hội kín, giới hạn thành viên."
+    }
   },
   {
     "id": "MB1_MB137",
@@ -1691,7 +2171,11 @@
     "entryCount": 7,
     "hasEn": true,
     "hasVi": true,
-    "preview": "So this is Blaad, the famous\n\"city in the plains\"...\n\nThe breeze is so nice...\n\nWe should go talk to whoever's in charge"
+    "preview": {
+      "en": "So this is Blaad, the famous \"city in the plains\"...  The breeze is so nice...  We should go talk to whoever's in charge",
+      "ja": "ここが草原の街ブラードか……  風がすごく気持ちいいね  まずは領主館に挨拶しに行くか 盗賊団と思われては面倒だからな  空も透き通ってるし 鳥さんたちも楽しそう……  そういえばフトロムは この街に住んでいたって言ってたよな  うん…… ",
+      "vi": "Đây là thành phố thảo nguyên Blado sao...  Gió mát dễ chịu quá nhỉ.  Hay là đầu tiên ta nên đến dinh lãnh chúa để chào h"
+    }
   },
   {
     "id": "MB1_MB138",
@@ -1705,7 +2189,11 @@
     "entryCount": 4,
     "hasEn": true,
     "hasVi": true,
-    "preview": "I have brought the guests, Lord Lionheart.\n\nThank you, Shirou. That will be all.\n\nAre you the commander of this group?\nP"
+    "preview": {
+      "en": "I have brought the guests, Lord Lionheart.  Thank you, Shirou. That will be all.  Are you the commander of this group? P",
+      "ja": "レオンハート様 客人をお連れいたしました  お前が戦士団の隊長か 部下が失礼したそうだな 許してくれ  いや、たいしたことじやねえ 気にするな あんたがこの街の太守か  この街に太守はいない 以前はフハブという男の領地だったが 圧政に耐えか",
+      "vi": "Thưa ngài Leon,thuộc hạ đã dẫn khách nhân đến rồi.  Đại hiệp là đội trưởng của nhóm chiến sĩ à.Xin bỏ qua vì thuộc hạ củ"
+    }
   },
   {
     "id": "MB1_MB139",
@@ -1719,7 +2207,11 @@
     "entryCount": 7,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Noble Yutona, please forgive me...\nI am...\nAah..."
+    "preview": {
+      "en": "Noble Yutona, please forgive me... I am... Aah...",
+      "ja": "ユトナ様、お許しください…… わたくしは…… ああ……",
+      "vi": "Nữ thần Yuthna... Hãy cứu rỗi con..."
+    }
   },
   {
     "id": "MB1_MB140",
@@ -1733,7 +2225,11 @@
     "entryCount": 7,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Hey, you! Have we met before?\nYour face looks kind of familiar...\n\nSorry, but I'm kind of busy.\nI can't talk right now!\n"
+    "preview": {
+      "en": "Hey, you! Have we met before? Your face looks kind of familiar...  Sorry, but I'm kind of busy. I can't talk right now! ",
+      "ja": "……お前、前に一度会ってねえか？ どこかで見たような気がするんだが……  ごめんなさい、今は急いでいます お話をしている余裕はありません！  ちっ……",
+      "vi": "Này cô nương. Ta gặp nhau bao giờ chưa nhỉ? Sao ta có cảm giác như đã từng gặp cô ở đâu đó rồi...  Xin lỗi,nhưng bây giờ"
+    }
   },
   {
     "id": "MB1_MB141",
@@ -1747,7 +2243,11 @@
     "entryCount": 6,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Push on, men!\nLionheart may be powerful, but it's only\nhim and his men guarding the castle!\nWe have numbers on our side!"
+    "preview": {
+      "en": "Push on, men! Lionheart may be powerful, but it's only him and his men guarding the castle! We have numbers on our side!",
+      "ja": "おい、館はまだ制圧できぬのか！ いくらレオンハートと言えども 敵はたった一人ではないか！ 何をグズグズしているのだ！！  ザアリフ将軍 北西方面より新たな敵が現れました！  なに！？ セルバからの援軍がもうやってきたのか！？  いえ、そうで",
+      "vi": "Vẫn chưa chiếm được dinh hả!? Dù Leonhart có là thần thánh phương nào đi nữa thì địch vẫn chỉ có một mình thôi!  Cớ sao "
+    }
   },
   {
     "id": "MB1_MB142",
@@ -1761,7 +2261,11 @@
     "entryCount": 6,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Welcome back, Captain Simon.\nWhat were Sir Zepp's orders?\n\nRidiculous, that's what.\nHe's been itching to see combat agai"
+    "preview": {
+      "en": "Welcome back, Captain Simon. What were Sir Zepp's orders?  Ridiculous, that's what. He's been itching to see combat agai",
+      "ja": "シモン、戻ったのか ゼップは何と言っていた？  話にならん 功に焦って自滅したいらしい  いいじやねえか、勝手にやらせとけば 両軍が消耗したところで 俺たちが出ればいい  まあ、そういうことだな ところでトワス ワルコの姿が見えないようだが",
+      "vi": "Simon,về rồi sao? Tên Zepp nói gì vậy?  Chẳng nói chuyện gì được. Có vẻ hắn muốn tranh công và sẽ tự diệt mình thôi.  Vậ"
+    }
   },
   {
     "id": "MB1_MB143",
@@ -1775,7 +2279,11 @@
     "entryCount": 12,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Welcome back, Sir Holmes!\nAll of Blaad's citizens are celebrating the\nrestoration of our beloved kingdom, and the\nreturn"
+    "preview": {
+      "en": "Welcome back, Sir Holmes! All of Blaad's citizens are celebrating the restoration of our beloved kingdom, and the return",
+      "ja": "ホームズ殿、よくお戻り下されました サリフ王国の再興と 両陛下、ならびに王女殿下のご無事を ブラード市民一同 心よりお祝い申し上げます  つきましては我が館で祝賀会を ご用意いたしております 大したおもてなしはできませぬが ぜひ皆様とご一緒",
+      "vi": "Holmes đại hiệp đã trở về. Vương quốc Saria được tái thiết, nhị vị Bệ hạ cùng Vương nữ được vô sự khiến thị dân Blado hế"
+    }
   },
   {
     "id": "MB1_MB144",
@@ -1789,7 +2297,11 @@
     "entryCount": 16,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Can you at least make this quick, Plum?\nThis is uncomfortable enough as it is..."
+    "preview": {
+      "en": "Can you at least make this quick, Plum? This is uncomfortable enough as it is...",
+      "ja": "ううっ……プラムよお、頼むから みんなの前で踊るのはやめてくれ！",
+      "vi": "Trời ơi...Làm ơn đi Plum,đừng có nhảy múa trước mặt mọi người!"
+    }
   },
   {
     "id": "MB1_MB145",
@@ -1803,7 +2315,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "General Xyon, the pirates have landed.\n\nSo it begins...\nAll right, return to your post, soldier.\n\nTell your men to stay "
+    "preview": {
+      "en": "General Xyon, the pirates have landed.  So it begins... All right, return to your post, soldier.  Tell your men to stay ",
+      "ja": "シオン様、海賊が上陸してきます  よし、俺が出る！ お前たちは持ち場に戻れ  隊形を崩さず連携して戦うのだ 深追いはするな 右翼軍が敵の側面を突くまで 持ちこたえるのだ！",
+      "vi": "Thưa ngài Sion,bọn hải tặc sẽ đổ bộ lên bờ ít lâu nữa.  Được!Ta sẽ xuất trận! Các ngươi hãy trở về vị trí!  Đừng để trận"
+    }
   },
   {
     "id": "MB1_MB146",
@@ -1817,7 +2333,11 @@
     "entryCount": 7,
     "hasEn": true,
     "hasVi": true,
-    "preview": "......\n\nYou look like you're in a bad mood.\n\nI just don't get it, Shigen.\nAll those soldiers we killed today...\nWhat the"
+    "preview": {
+      "en": "......  You look like you're in a bad mood.  I just don't get it, Shigen. All those soldiers we killed today... What the",
+      "ja": "……  なんだか機嫌が悪そうだな  嫌な戦いだ 奴ら、いったい何だってんだ 何のために戦ってんだ！  まあ、人それぞれだろ 戦争をしている兵士に 良いも悪いもないと思うぜ  奴らは別に悪人じやねえ 一人一人は結構いいやつなのに いろんなしが",
+      "vi": "......  Sao mặt mày bi thảm vậy?  Trận chiến thật phi nghĩa! Bọn chúng là ai,vì lẽ gì mà chiến đấu!  Người thì cũng có k"
+    }
   },
   {
     "id": "MB1_MB147",
@@ -1831,7 +2351,11 @@
     "entryCount": 3,
     "hasEn": true,
     "hasVi": true,
-    "preview": "I'm not used to talking so much...\nIt's so exhausting...\n\nThat was the worst speech I'd ever heard.\nBut I guess it made "
+    "preview": {
+      "en": "I'm not used to talking so much... It's so exhausting...  That was the worst speech I'd ever heard. But I guess it made ",
+      "ja": "あーあ、やりなれないことをしたんで 疲れちまったぜ  ふっ……まあ、いいじやねえか 街のみんなは喜んでいたんだからよ  あの…… ヴァルス提督がこのワインを ホームズ様にお渡しするようにと……  ほぉー、提督から差し入れとはありがたい  い",
+      "vi": "Trời,sao ta lại làm cái chuyện mà ta chẳng quen chút nào.Mệt quá~  Hừm...Vậy chẳng tốt sao. Người trong phố rất vui mừng"
+    }
   },
   {
     "id": "MB1_MB148",
@@ -1845,7 +2369,11 @@
     "entryCount": 8,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Don't kill that guy!\nThat's that deserter, Zieg!\nHe must've been a spy...\nTie him up, and I'll deal with him later.\n\nZie"
+    "preview": {
+      "en": "Don't kill that guy! That's that deserter, Zieg! He must've been a spy... Tie him up, and I'll deal with him later.  Zie",
+      "ja": "そいつは殺すな ジークとかいう裏切り者…… いや、スパイだったかな 捕らえてたっぷりといたぶってやる 縛ってそこらに転がしとけ！  可哀想なジーク…… またガーゼルに囚われて 無理やり働かされているのね…… 待っていて、私が助けてあげるから",
+      "vi": "Chớ có giết hắn! Jeek là kẻ phản bội...Không,là gián điệp!Cứ bắt lấy rồi cho nó biết tay! Trói lại rồi lăn nó xuống chỗ "
+    }
   },
   {
     "id": "MB1_MB149",
@@ -1859,7 +2387,11 @@
     "entryCount": 6,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Captain Samson, are you rejoining us?\n\nNo, I'm just saying hello.\nKeep up the good work, and don't get\ndone in by some m"
+    "preview": {
+      "en": "Captain Samson, are you rejoining us?  No, I'm just saying hello. Keep up the good work, and don't get done in by some m",
+      "ja": "隊長、戻られたのですか  ああ、ちょっとな お前たちも勤めご苦労だな 心配はないと思うが 魔獣なんかにやられるなよ  はい、サムソン隊長！",
+      "vi": "Đội trưởng đã về rồi à?  Các anh cũng vất vả nhỉ. Đừng để bị lũ ma thú thịt nhé.  Vâng,thưa đội trưởng Samson!"
+    }
   },
   {
     "id": "MB1_MB150",
@@ -1873,7 +2405,11 @@
     "entryCount": 4,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Using magic for this purpose...\nForgive me, Grandfather..."
+    "preview": {
+      "en": "Using magic for this purpose... Forgive me, Grandfather...",
+      "ja": "このような事に魔道の力を…… お許しください、ワイオス老師……",
+      "vi": "Lão sư Mios,xin thứ lỗi cho con vì đã dùng sức mạnh ma đạo vào việc này..."
+    }
   },
   {
     "id": "MB1_MB199",
@@ -1887,7 +2423,11 @@
     "entryCount": 1,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Finish."
+    "preview": {
+      "en": "Finish.",
+      "ja": "終了です",
+      "vi": "Hết."
+    }
   },
   {
     "id": "MB1_MB200",
@@ -1901,7 +2441,11 @@
     "entryCount": 5,
     "hasEn": true,
     "hasVi": true,
-    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a nice, flat map.\nPeople used to fighting on flat\nland may have "
+    "preview": {
+      "en": "I'll explain the specifics of this map to you.  This is a nice, flat map. People used to fighting on flat land may have ",
+      "ja": "このワップの対戦情報の説明をするわね  このワップの属性は平地 特に平地で経験をつんだ人は ちょっぴり有利かもね  プレイヤーの拠点は、",
+      "vi": "Tôi sẽ giải thích về thông tin đối chiến ở Map này.  Thuộc tính của Map này là bình địa.Nên có thể sẽ có lợi cho những a"
+    }
   },
   {
     "id": "MB1_MB201",
@@ -1915,7 +2459,11 @@
     "entryCount": 4,
     "hasEn": true,
     "hasVi": true,
-    "preview": "I'll explain the specifics\nof this map to you.\n\nThis map is on the frontier.\nPeople used to fighting in\nswamps and stuff"
+    "preview": {
+      "en": "I'll explain the specifics of this map to you.  This map is on the frontier. People used to fighting in swamps and stuff",
+      "ja": "このワップの対戦情報の説明をするわね  このワップの属性は辺境 特に辺境で経験をつんだ人は ちょっぴり有利かもね 辺境の戦士なら毒の沼地も へっちやらよ  プレイヤーの拠点は、",
+      "vi": "Tôi sẽ giải thích về thông tin đối chiến ở Map này.  Thuộc tính của Map này là biên cảnh.Nên có thể sẽ có lợi cho những "
+    }
   },
   {
     "id": "MB1_MB202",
@@ -1929,7 +2477,11 @@
     "entryCount": 5,
     "hasEn": true,
     "hasVi": true,
-    "preview": "I'll explain the specifics\nof this map to you.\n\nThis map is on the frontier.\nPeople used to fighting out\nin the wild sho"
+    "preview": {
+      "en": "I'll explain the specifics of this map to you.  This map is on the frontier. People used to fighting out in the wild sho",
+      "ja": "このワップの対戦情報の説明をするわね  このワップの属性は辺境 特に辺境で経験をつんだ人は ちょっぴり有利かもね  プレイヤーの拠点は、",
+      "vi": "Tôi sẽ giải thích về thông tin đối chiến ở Map này.  Thuộc tính của Map này là biên cảnh nên có thể sẽ có lợi cho những "
+    }
   },
   {
     "id": "MB1_MB203",
@@ -1943,7 +2495,11 @@
     "entryCount": 5,
     "hasEn": true,
     "hasVi": true,
-    "preview": "I'll explain the specifics\nof this map to you.\n\nThis map is a castle.\nPeople used to fighting in\ncastles will have the a"
+    "preview": {
+      "en": "I'll explain the specifics of this map to you.  This map is a castle. People used to fighting in castles will have the a",
+      "ja": "このワップの対戦情報の説明をするわね  このワップの属性は城砦 特に城砦で経験をつんだ人は ちょっぴり有利かもね  プレイヤーの拠点は",
+      "vi": "Tôi sẽ giải thích về thông tin đối chiến ở Map này.  Thuộc tính của Map này là thành trại nên có thể sẽ có lợi cho những"
+    }
   },
   {
     "id": "MB1_MB204",
@@ -1957,7 +2513,11 @@
     "entryCount": 5,
     "hasEn": true,
     "hasVi": true,
-    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a water-based map.\nPeople used to fighting on\nwater will have an"
+    "preview": {
+      "en": "I'll explain the specifics of this map to you.  This is a water-based map. People used to fighting on water will have an",
+      "ja": "このワップの対戦情報の説明をするわね  このワップの属性は海川 特に海川で経験をつんだ人は ちょっぴり有利かもね  プレイヤーの拠点は",
+      "vi": "Tôi sẽ giải thích về thông tin đối chiến ở Map này.  Thuộc tính của Map này là sông biển.Nên có thể sẽ có lợi cho những "
+    }
   },
   {
     "id": "MB1_MB205",
@@ -1971,7 +2531,11 @@
     "entryCount": 5,
     "hasEn": true,
     "hasVi": true,
-    "preview": "I'll explain the specifics\nof this map to you.\n\nThis map is in the plains.\nPeople used to fighting in\nplains will have t"
+    "preview": {
+      "en": "I'll explain the specifics of this map to you.  This map is in the plains. People used to fighting in plains will have t",
+      "ja": "このワップの対戦情報の説明をするわね  このワップの属性は草原 特に草原で経験をつんだ人は ちょっぴり有利かもね  プレイヤーの拠点は",
+      "vi": "Tôi sẽ giải thích về thông tin đối chiến ở Map này.  Thuộc tính của Map này là thảo nguyên.Nên có thể sẽ có lợi cho nhữn"
+    }
   },
   {
     "id": "MB1_MB206",
@@ -1985,7 +2549,11 @@
     "entryCount": 5,
     "hasEn": true,
     "hasVi": true,
-    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a mountainous region.\nPeople used to fighting in hills\nand peaks"
+    "preview": {
+      "en": "I'll explain the specifics of this map to you.  This is a mountainous region. People used to fighting in hills and peaks",
+      "ja": "このワップの対戦情報の説明をするわね  このワップの属性は山岳 特に山岳で経験をつんだ人は ちょっぴり有利かもね  プレイヤーの拠点は",
+      "vi": "Tôi sẽ giải thích về thông tin đối chiến ở Map này.  Thuộc tính của Map này là đồi núi.Nên có thể sẽ có lợi cho những ai"
+    }
   },
   {
     "id": "MB1_MB207",
@@ -1999,7 +2567,11 @@
     "entryCount": 5,
     "hasEn": true,
     "hasVi": true,
-    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a wooded map.\nPeople used to fighting in the\nforest will have th"
+    "preview": {
+      "en": "I'll explain the specifics of this map to you.  This is a wooded map. People used to fighting in the forest will have th",
+      "ja": "このワップの対戦情報の説明をするわね  このワップの属性は森林 特に森林で経験をつんだ人は ちょっぴり有利かもね  プレイヤーの拠点は",
+      "vi": "Tôi sẽ giải thích về thông tin đối chiến ở Map này.  Thuộc tính của Map này là rừng rậm nên có thể sẽ có lợi cho những a"
+    }
   },
   {
     "id": "MB1_MB208",
@@ -2013,7 +2585,11 @@
     "entryCount": 5,
     "hasEn": true,
     "hasVi": true,
-    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a nice, flat map.\nPeople used to fighting on flat\nland may have "
+    "preview": {
+      "en": "I'll explain the specifics of this map to you.  This is a nice, flat map. People used to fighting on flat land may have ",
+      "ja": "このワップの対戦情報の説明をするわね  このワップの属性は平地 特に平地で経験をつんだ人は ちょっぴり有利かもね  プレイヤーの拠点は",
+      "vi": "Tôi sẽ giải thích về thông tin đối chiến ở Map này.  Thuộc tính của Map này là bình địa.Nên có thể sẽ có lợi cho những a"
+    }
   },
   {
     "id": "MB1_MB209",
@@ -2027,7 +2603,11 @@
     "entryCount": 5,
     "hasEn": true,
     "hasVi": true,
-    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a fortress map.\nPeople who are good at fighting\non paved streets"
+    "preview": {
+      "en": "I'll explain the specifics of this map to you.  This is a fortress map. People who are good at fighting on paved streets",
+      "ja": "このワップの対戦情報の説明をするわね  このワップの属性は城砦 特に城砦で経験をつんだ人は ちょっぴり有利かもね  プレイヤーの拠点は",
+      "vi": "Tôi sẽ giải thích về thông tin đối chiến ở Map này. Thuộc tính của Map này là thành trại.Nên có thể sẽ có lợi cho những "
+    }
   },
   {
     "id": "MB1_MB210",
@@ -2041,7 +2621,11 @@
     "entryCount": 5,
     "hasEn": true,
     "hasVi": true,
-    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a mountainous region.\nPeople used to fighting in hills\nand peaks"
+    "preview": {
+      "en": "I'll explain the specifics of this map to you.  This is a mountainous region. People used to fighting in hills and peaks",
+      "ja": "このワップの対戦情報の説明をするわね  このワップの属性は山岳 特に山岳で経験をつんだ人は ちょっぴり有利かもね  プレイヤーの拠点は",
+      "vi": "Tôi sẽ giải thích về thông tin đối chiến ở Map này. Thuộc tính của Map này là đồi núi.Nên có thể sẽ có lợi cho những ai "
+    }
   },
   {
     "id": "MB1_MB211",
@@ -2055,7 +2639,11 @@
     "entryCount": 5,
     "hasEn": true,
     "hasVi": true,
-    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a wooded map.\nPeople used to fighting in the\nforest will have th"
+    "preview": {
+      "en": "I'll explain the specifics of this map to you.  This is a wooded map. People used to fighting in the forest will have th",
+      "ja": "このワップの対戦情報の説明をするわね  このワップの属性は森林 特に森林で経験をつんだ人は ちょっぴり有利かもね  プレイヤーの拠点は",
+      "vi": "Tôi sẽ giải thích về thông tin đối chiến ở Map này. Thuộc tính của Map này là rừng núi.Nên có thể sẽ có lợi cho những ai"
+    }
   },
   {
     "id": "MB1_MB212",
@@ -2069,7 +2657,11 @@
     "entryCount": 5,
     "hasEn": true,
     "hasVi": true,
-    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a castle interior map.\nIf you're good at fighting\nindoors, then "
+    "preview": {
+      "en": "I'll explain the specifics of this map to you.  This is a castle interior map. If you're good at fighting indoors, then ",
+      "ja": "このワップの対戦情報の説明をするわね  このワップの属性は城内 特に城内で経験をつんだ人は ちょっぴり有利かもね  プレイヤーの拠点は",
+      "vi": "Tôi sẽ giải thích về thông tin đối chiến ở Map này. Thuộc tính của Map này là thành nội.Nên có thể sẽ có lợi cho những a"
+    }
   },
   {
     "id": "MB1_MB213",
@@ -2083,7 +2675,11 @@
     "entryCount": 5,
     "hasEn": true,
     "hasVi": true,
-    "preview": "I'll explain the specifics\nof this map to you.\n\nThis map is in the plains.\nPeople used to fighting in\nplains will have t"
+    "preview": {
+      "en": "I'll explain the specifics of this map to you.  This map is in the plains. People used to fighting in plains will have t",
+      "ja": "このワップの対戦情報の説明をするわね  このワップの属性は草原 特に草原で経験をつんだ人は ちょっぴり有利かもね  プレイヤーの拠点は",
+      "vi": "Tôi sẽ giải thích về thông tin đối chiến ở Map này. Thuộc tính của Map này là thảo nguyên.Nên có thể sẽ có lợi cho những"
+    }
   },
   {
     "id": "MB1_MB214",
@@ -2097,7 +2693,11 @@
     "entryCount": 5,
     "hasEn": true,
     "hasVi": true,
-    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a water-based map.\nPeople used to fighting on\nwater will have an"
+    "preview": {
+      "en": "I'll explain the specifics of this map to you.  This is a water-based map. People used to fighting on water will have an",
+      "ja": "このワップの対戦情報の説明をするわね  このワップの属性は海川 特に海川で経験をつんだ人は ちょっぴり有利かもね  プレイヤーの拠点は",
+      "vi": "Tôi sẽ giải thích về thông tin đối chiến ở Map này. Thuộc tính của Map này là sông biển.Nên có thể sẽ có lợi cho những a"
+    }
   },
   {
     "id": "MB1_MB215",
@@ -2111,7 +2711,11 @@
     "entryCount": 5,
     "hasEn": true,
     "hasVi": true,
-    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a castle interior map.\nIf you're good at fighting\nindoors, then "
+    "preview": {
+      "en": "I'll explain the specifics of this map to you.  This is a castle interior map. If you're good at fighting indoors, then ",
+      "ja": "このワップの対戦情報の説明をするわね  このワップの属性は城内 特に城内で経験をつんだ人は ちょっぴり有利かもね  プレイヤーの拠点は",
+      "vi": "Tôi sẽ giải thích về thông tin đối chiến ở Map này. Thuộc tính của Map này là thành nội.Nên có thể sẽ có lợi cho những a"
+    }
   },
   {
     "id": "MB1_MB216",
@@ -2125,7 +2729,11 @@
     "entryCount": 1,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Oh hey, you're here.\nThis is an arena.\nLet me explain the rules.\n\nFirst, each side is gonna\nchoose five representatives."
+    "preview": {
+      "en": "Oh hey, you're here. This is an arena. Let me explain the rules.  First, each side is gonna choose five representatives.",
+      "ja": "よくきたな、ここは闘技場だ ここのルールの説明をするからよく聞きな  まず、双方から5人の代表者を出してもらう その5人が一対一で戦い、勝ち抜く方式だ 早い話が先に5人倒したほうが勝ちって寸法だ ただし、10ターン以内に勝負がつかなかった場",
+      "vi": "Đây là đấu kỹ trường. Để ta giải thích về luật ở đây. Đầu tiên cả 2 bên,mỗi bên chọn ra 5 người tiêu biểu. Rồi 5 người đ"
+    }
   },
   {
     "id": "MB1_MB217",
@@ -2139,7 +2747,11 @@
     "entryCount": 1,
     "hasEn": true,
     "hasVi": true,
-    "preview": "I'll explain the specifics\nof this map to you.\n\nThis is a water-based map.\nPeople used to fighting on\nwater will have an"
+    "preview": {
+      "en": "I'll explain the specifics of this map to you.  This is a water-based map. People used to fighting on water will have an",
+      "ja": "このワップの対戦情報の説明をするわね  このワップの属性は海川 特に海川で経験をつんだ人は ちょっぴり有利かもね  このワップは プレイヤーの拠点がないので 先にリーダーが やられた方が負けになります  それじや行くわよ！ レディ……………",
+      "vi": "Tôi sẽ giải thích về thông tin đối chiến ở Map này. Thuộc tính của Map này là sông biển.Nên có thể sẽ có lợi cho những a"
+    }
   },
   {
     "id": "MB1_MB218",
@@ -2153,7 +2765,11 @@
     "entryCount": 1,
     "hasEn": true,
     "hasVi": true,
-    "preview": "I will explain fighting information\nin this map.\n\nThis is a nice, flat map.\nPeople used to fighting on flat\nland may hav"
+    "preview": {
+      "en": "I will explain fighting information in this map.  This is a nice, flat map. People used to fighting on flat land may hav",
+      "ja": "このワップの対戦情報の説明をするわね  このワップの属性は平地 特に平地で経験をつんだ人は ちょっぴり有利かもね  このワップはプレイヤーの拠点がないので 先にリーダーがやられた方が負けになります  それじや行くわよ！ レディ……………GO",
+      "vi": "Tôi sẽ giải thích về thông tin đối chiến ở Map này. Thuộc tính của Map này là bình địa.Nên có thể sẽ có lợi cho những ai"
+    }
   },
   {
     "id": "MB1_MB300",
@@ -2167,7 +2783,11 @@
     "entryCount": 4,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Specific partner event.\n\nSee above."
+    "preview": {
+      "en": "Specific partner event.  See above.",
+      "ja": "特定の相手イベント。  以上",
+      "vi": "Event đặc biệt của đối phương.  Hết."
+    }
   },
   {
     "id": "MB1_MBSHOP00",
@@ -2181,7 +2801,11 @@
     "entryCount": 103,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Welcome to the armory."
+    "preview": {
+      "en": "Welcome to the armory.",
+      "ja": "いらっしやい ウチは武器の店だよ",
+      "vi": "Xin chào khách quan. Đây là hiệu bán vũ khí."
+    }
   },
   {
     "id": "MG1_GEVMSG01",
@@ -2195,7 +2819,11 @@
     "entryCount": 3,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Princess Sasha, we have been\nexpecting you.\n\nRaffin!\nWhy didn't you come to my aid?\nI barely escaped from the palace wit"
+    "preview": {
+      "en": "Princess Sasha, we have been expecting you.  Raffin! Why didn't you come to my aid? I barely escaped from the palace wit",
+      "ja": "サーシャ王女、お待ちしていました  ラフィン！！ どうして迎えに来てくれなかったの ラフィンが迎えに来てくれると信じて 脱出したのに、放っておくなんて酷い！  申し訳ありません 王女脱出の知らせが入ったのは昨夜 急なことゆえ準備に手間取り ",
+      "vi": "Vương nữ Sasha,thần đã đợi người lâu rồi.  Lafin!!Tại sao không đến đón ta?  Ta vì tin rằng Lafin sẽ đến đón nên mới trố"
+    }
   },
   {
     "id": "MG1_GEVMSG02",
@@ -2209,7 +2837,11 @@
     "entryCount": 3,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Codha's realm, Gram, lies to the\nsouthwest of Port Saura.\n\nIts main line of defense, Fort Gram,\nwill be a challenging po"
+    "preview": {
+      "en": "Codha's realm, Gram, lies to the southwest of Port Saura.  Its main line of defense, Fort Gram, will be a challenging po",
+      "ja": "港を越えれば コッダの領地、グラムに入ります  要衝・グラム砦は うっそうたる森に覆われた 攻めにくい場所です 戦いは厳しいものとなりましょう  せめて、ワルス神殿の大神官 エーゼンバッハ老師のご助力が 得られればよかったのですが……  ワ",
+      "vi": "Nếu qua khỏi cảng thì ta sẽ vào Gram,lãnh địa của Codda. Quan ải Gram được bao phủ trong rừng dày đặc và rất khó tấn côn"
+    }
   },
   {
     "id": "MG1_GEVMSG03",
@@ -2223,7 +2855,11 @@
     "entryCount": 7,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Hey there.\n\nW-Who are you!?\n\nCalm down, lady. I'm on your side.\nThe Liberation Army asked me to come\nand make sure you w"
+    "preview": {
+      "en": "Hey there.  W-Who are you!?  Calm down, lady. I'm on your side. The Liberation Army asked me to come and make sure you w",
+      "ja": "こんちわ  ！…… だ、誰なの！？  あ、オレ、味方 解放軍に頼まれて様子を見にきたんだ 心配はいらねえよ  解放軍？……  ウエルト解放の軍隊だってさ オレにはよくわからないけど サーシャって小娘が 盟主だってんだから笑っちやう  ああっ",
+      "vi": "Xin chào.  !!...... Ai vậy!?  Tui là bạn,hổng phải thù. Được quân giải phóng nhờ nên tới đây thăm dò tình hình,phu nhơn "
+    }
   },
   {
     "id": "MG1_GEVMSG04",
@@ -2237,7 +2873,11 @@
     "entryCount": 4,
     "hasEn": true,
     "hasVi": true,
-    "preview": "That idiot, where'd she go?\n\nShe ran out in tears after you\nfinished yelling at her.\nXeno and Juni went out to look for "
+    "preview": {
+      "en": "That idiot, where'd she go?  She ran out in tears after you finished yelling at her. Xeno and Juni went out to look for ",
+      "ja": "あのバア どこへ行っちまったんだ？  お前が怒るから泣いて出て行ったぜ ゼノとユニが探しに行ったがな  奴らもお人よしだな ほっときや少しは クスリになるだろうに……  俺たちも行くか？  いいさ、ゼノたちに任せときや  ほんとにいいのか ",
+      "vi": "Cái đồ ngu xuẩn kia biến đâu mất rồi?  Vì mi nổi đóa nên nàng khóc rồi bỏ chạy mất.Xeno và Yuni đi tìm rồi.  Bọn chúng b"
+    }
   },
   {
     "id": "MG1_GEVMSG05",
@@ -2251,7 +2891,11 @@
     "entryCount": 2,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Lord Pyron, I beg of you.\nPlease give me back my Carina...\nWe were only just married today!\n\nCarina?\nAh, you mean that g"
+    "preview": {
+      "en": "Lord Pyron, I beg of you. Please give me back my Carina... We were only just married today!  Carina? Ah, you mean that g",
+      "ja": "パイロン様、お願いです どうかアリーナをお返しください 私たちは今日結婚したばかりなのです！  アリーナ？ ……ああ、あの娘のことか 農夫、お前は この街のおきてを知らぬのか！  領主権のことなら聞きました でもそれはあまりにむごい……  ",
+      "vi": "Thưa ngài Pairon,cầu xin ngài hãy thả Careena.Chúng tôi chỉ vừa mới kết hôn thôi.  Careena? Là con bé đó à? Này nông phu"
+    }
   },
   {
     "id": "MG1_GEVMSG06",
@@ -2265,7 +2909,11 @@
     "entryCount": 3,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Sylphis, has Enteh not yet returned?\n\nShe is currently in Saura with under\nthe protection of Verje's knights.\nShe should"
+    "preview": {
+      "en": "Sylphis, has Enteh not yet returned?  She is currently in Saura with under the protection of Verje's knights. She should",
+      "ja": "シルフィーゼ…… エンテはまだ戻らぬのか？  ヴェルジェの解放軍と共に ソラの港におられるそうです まもなく戻ってまいられましょう  うむ……  父上？ お顔の色がすぐれませんが 何か気がかりなことでも？  ……悪しき気配が近づいておる……",
+      "vi": "Sylphize... Enteh vẫn chưa trở về à?  Hình như là đang ở cùng với quân giải phóng Verge ở cảng Sola.Hẳn không bao lâu nữ"
+    }
   },
   {
     "id": "MG1_GEVMSG07",
@@ -2279,7 +2927,11 @@
     "entryCount": 1,
     "hasEn": true,
     "hasVi": true,
-    "preview": "What?\nThe princess still walks free!?\n\nYes, I'm afraid so, milord...\n\nGrr...\nYou useless idiots! You let her\nescape to V"
+    "preview": {
+      "en": "What? The princess still walks free!?  Yes, I'm afraid so, milord...  Grr... You useless idiots! You let her escape to V",
+      "ja": "なんだと！ 王女を取り逃がしただと！  はっ、どうやらそのようで……  くっ…… みすみすヴェルジェに逃げ込まれるとは どいつもこいつも役立たずめ！  この上はやむをえん 先手を打って兵をあげる！ おい、エリッツ将軍を呼んで来い  コッダ伯",
+      "vi": "Cái gì!?Đã để Vương nữ chạy thoát rồi sao!?  Vâng,có vẻ là như vậy...  Không ngờ lại để nó chạy đến tận Verge.Lũ chúng b"
+    }
   },
   {
     "id": "MG1_GEVMSG08",
@@ -2293,7 +2945,11 @@
     "entryCount": 3,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Where is the Ring of Reeve?\nWhere have you hidden it?\n\nI-I don't know anything!\nPlease, let me go!\n\nYou cannot hide the "
+    "preview": {
+      "en": "Where is the Ring of Reeve? Where have you hidden it?  I-I don't know anything! Please, let me go!  You cannot hide the ",
+      "ja": "どこだ？ どこに隠したのだ？  わ、わしらは何も知らぬ 許してくれ……  そうか…… ならば死ね！  ううっ……  グエン様 これだけ探しても見つからぬとなると やはりオクトバスの娘が 持っておるのでございましょう  そうであろうな……  ",
+      "vi": "Đâu rồi!? Giấu ở đâu rồi!?  Bọn ta chẳng biết gì hết... Hãy bỏ qua cho ta...  Vậy hả... Vậy thì chết đi!  Uhh hự......  "
+    }
   },
   {
     "id": "MG1_GEVMSG09",
@@ -2307,7 +2963,11 @@
     "entryCount": 2,
     "hasEn": true,
     "hasVi": true,
-    "preview": "This is Port Saura?\nFor the doorway to a large kingdom\nlike Welt, it's very quiet.\n\nWell, milord, we cannot blame them f"
+    "preview": {
+      "en": "This is Port Saura? For the doorway to a large kingdom like Welt, it's very quiet.  Well, milord, we cannot blame them f",
+      "ja": "ここが、ソラの港町か…… 大国ウエルトの海の玄関口にしては やけに静かなところだな  いきなりこんな海賊船が現れては 怯えるのも当然でしょう  ホームズ、お前たちは早々に立ち去れ わしらまで海賊と思われては かなわんからな  ちっ あいかわ",
+      "vi": "Đây là thành phố cảng Sola à... Không ngờ cửa khẩu biển của đại quốc Welt lại là nơi yên tĩnh thế này...  Đột nhiên có c"
+    }
   },
   {
     "id": "MG1_GEVMSG10",
@@ -2321,7 +2981,11 @@
     "entryCount": 5,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Welcome back, Lord Runan!\n\nSasha?\nWere you waiting out here for us?\n\nYes.\nCount Marlon assured me that you would be\nall "
+    "preview": {
+      "en": "Welcome back, Lord Runan!  Sasha? Were you waiting out here for us?  Yes. Count Marlon assured me that you would be all ",
+      "ja": "リュナン様、おかえりなさい！  サーシャ？ 待っていてくれたのか  ええ、ワーロン伯は 大丈夫だと言ってくれたけど やっぱりお顔を見るまでは安心できなくて  私めも無事帰ってまいりましたぞ  オイゲン将軍も お元気そうでなによりだわ  あり",
+      "vi": "Mừng Công tử đã trở về!  Sasha đợi ta à?  Vâng,Bá tước Marlon nói sẽ ổn thôi nhưng ta không thể nào an tâm được cho đến "
+    }
   },
   {
     "id": "MG1_GEVMSG11",
@@ -2335,7 +2999,11 @@
     "entryCount": 4,
     "hasEn": true,
     "hasVi": true,
-    "preview": "S"
+    "preview": {
+      "en": "S",
+      "ja": "S",
+      "vi": "S"
+    }
   },
   {
     "id": "MG1_GEVMSG12",
@@ -2349,7 +3017,11 @@
     "entryCount": 2,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Lord Pavlov, regarding the taxes due for\nthis month...\nOur people are pressed for money, and I have\nbeen unable to colle"
+    "preview": {
+      "en": "Lord Pavlov, regarding the taxes due for this month... Our people are pressed for money, and I have been unable to colle",
+      "ja": "パブロフ様 今月分の税金でございますが 市民も苦しんでおり 思うように集まりません どうかもう少し お待ち願えないでしょうか  何だと！？ 貴様、我が帝国をなめておるのか！  バルア王子は今までどおり セネー市の自治は認めはされたが リーヴ",
+      "vi": "Thưa ngài Pablof,đây là chỗ thuế tháng này.Nhưng thị dân khổ sở quá nên không thu được như mong muốn. Liệu ngài có thể đ"
+    }
   },
   {
     "id": "MG1_GEVMSG13",
@@ -2363,7 +3035,11 @@
     "entryCount": 4,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Fort Senay has been captured?!\nThis is bad...\nThis is really, really bad...!\n\nLionheart to the north and the Champions\no"
+    "preview": {
+      "en": "Fort Senay has been captured?! This is bad... This is really, really bad...!  Lionheart to the north and the Champions o",
+      "ja": "なんだと！ セネー砦が奪われただと！？ まずい…… まずいではないか……  このままでは 敵中に孤立してしまう…… くっ…… わしは一体どうすればいいのだ……",
+      "vi": "Sao!?Đồn Sener thất thủ rồi à!? Dở quá...Gay quá rồi! Cứ cái đà này thì bị cô lập giữa quân địch mất!Chết tiệt,ta phải l"
+    }
   },
   {
     "id": "MG1_GEVMSG14",
@@ -2377,7 +3053,11 @@
     "entryCount": 3,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Ah, Claris!\nDo you have a moment?\n\nOf course, Raphael.\nHow are you feeling?\n\nFantastic, actually!\nMy wounds are almost c"
+    "preview": {
+      "en": "Ah, Claris! Do you have a moment?  Of course, Raphael. How are you feeling?  Fantastic, actually! My wounds are almost c",
+      "ja": "クラリス殿 失礼してよろしいですか？  これはロファール様 お身体の方はもうよろしいのですか？  おかげで傷はかなり癒えました ここまで回復できたのは クラリス殿のお力によるもの さすがはオクトバス殿のご令嬢と 深く感謝いたしております  ",
+      "vi": "Phu nhân Claris,tôi xin phép thất lễ.  Ngài Lofal,chẳng hay thân thể thế nào rồi?  Nhờ phu nhân mà thương thế cũng đã là"
+    }
   },
   {
     "id": "MG1_GEVMSG15",
@@ -2391,7 +3071,11 @@
     "entryCount": 2,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Lord Lentzenheimer, it's terrible!\nRunan's Army is approaching Halpha Pass!\n\nDon't you think I know that, you idiot?!\nCa"
+    "preview": {
+      "en": "Lord Lentzenheimer, it's terrible! Runan's Army is approaching Halpha Pass!  Don't you think I know that, you idiot?! Ca",
+      "ja": "レンツェン公子、大変です！ リュナン軍がハルファ峠まで 迫っております！  ふんっ そんなことは知っている おろおろするな みっともない  しかし我らが兵力は 金で集めた傭兵だけです リュナン軍の精鋭には とてもかないませぬ  だから心配す",
+      "vi": "Công tử Lentchen,nguy to rồi! Đại quân Runan đã kéo tới đèo Halfa rồi!  Hừm.Chuyện đó thì ta biết rồi. Đừng có luống cuố"
+    }
   },
   {
     "id": "MG1_GEVMSG16",
@@ -2405,7 +3089,11 @@
     "entryCount": 1,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Your Highnesses, I have come with\nPrincess Resshea of Sophia.\n\nPrince Barker, Prince Julius.\nIt's an honor to see you ag"
+    "preview": {
+      "en": "Your Highnesses, I have come with Princess Resshea of Sophia.  Prince Barker, Prince Julius. It's an honor to see you ag",
+      "ja": "ソフィフ大公国のレシエ姫を お連れいたしました  バルア様、ジュリフス様 お久しぶりでございます  レシエ、待っていたぞ 挨拶などはいいから経緯を話してくれ  はい、少し長くなりますが 私がこれまでに知ったことを 順を追ってお話しいたします",
+      "vi": "Thần đã dẫn Công nương Leshe từ Công quốc Sophia đến đây rồi.  Ngài Balca,ngài Julius. Lâu lắm không gặp các ngài.  Lesh"
+    }
   },
   {
     "id": "MG1_GEVMSG17",
@@ -2419,7 +3107,11 @@
     "entryCount": 5,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Even Ernst has fallen...\n\nYes, Your Highness.\nThe Reevans have breached the southern gate\nand have begun to capture the "
+    "preview": {
+      "en": "Even Ernst has fallen...  Yes, Your Highness. The Reevans have breached the southern gate and have begun to capture the ",
+      "ja": "エルンストも敗れたか……  王宮はラゼリフ軍に包囲されました 城門を破られるのも時間の問題かと……  バルア兄上から まだ何も連絡はないのか  はい……  エストファーネはどうだ まだ行方がわからないのか  敵の方に走って行かれるのを 見た",
+      "vi": "Erunsth cũng đã bại rồi sao...  Vương cung đã bị quân Lazeria bao vây rồi.Cổng thành bị phá chỉ còn là vấn đề thời gian."
+    }
   },
   {
     "id": "MG1_GEVMSG18",
@@ -2433,7 +3125,11 @@
     "entryCount": 5,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Preparations are complete, Father.\nWe will be departing shortly.\n\nHold, Raffin.\nI just received a report from Port Saura"
+    "preview": {
+      "en": "Preparations are complete, Father. We will be departing shortly.  Hold, Raffin. I just received a report from Port Saura",
+      "ja": "父上、準備が整いました これより出発いたします  まて、ラフィン ソラの港から連絡が入った サーシャ王女は無事 こちらに向かっておられるそうだ  どういうことです？ コッダの追手が迫っていると 聞いていましたが……  ソラの港に上陸した騎士",
+      "vi": "Phụ thân,con đã chuẩn bị xong rồi. Từ bây giờ sẽ xuất phát.  Khoan đã Lafin.Ta nghe tin báo từ cảng Sola rằng Vương nữ S"
+    }
   },
   {
     "id": "MG1_GEVMSG19",
@@ -2447,7 +3143,11 @@
     "entryCount": 7,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Huh...\nSo Lord Runan has offered to\njoin forces with us, has he?\n\nYes.\nHe has already found support\nin the Free City of "
+    "preview": {
+      "en": "Huh... So Lord Runan has offered to join forces with us, has he?  Yes. He has already found support in the Free City of ",
+      "ja": "ほう…… リュナン公子から 共同戦線の申し入れだと？  ええ リュナン軍はすでに セネー市を攻略したとのこと  兵力の半数を率いて北上するから 共にセルバを攻略しようと 申し入れてきました  リュナンとは信用できる男なのか まだ17歳の若者",
+      "vi": "Sao... Công tử Runan muốn cộng đồng chiến tuyến với ta à?  Thưa vâng,quân Runan đã tấn công đô thị Sener rồi.  Vì một nử"
+    }
   },
   {
     "id": "MG1_GEVMSG20",
@@ -2461,7 +3161,11 @@
     "entryCount": 4,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Eugen, do you think we'll be able to reach\nMahl Harbor safely?\n\nMahl's lands have fallen under the rule\nof the Kingdom o"
+    "preview": {
+      "en": "Eugen, do you think we'll be able to reach Mahl Harbor safely?  Mahl's lands have fallen under the rule of the Kingdom o",
+      "ja": "オイゲン、ワール港へは 無事に上陸できるだろうか  ワール王国はバルトの敗戦以降 イストリフ王国の占領下にあります ギュネス国王はバルト戦の最中に 帝国へ寝返った卑劣な男 我らを快く迎えるとは考えられませぬ  とは言うものの、帝国との戦いを",
+      "vi": "Này Oigen,liệu ta có đổ bộ lên cảng Marl bình yên được không?  Từ sau lần bại chiến trong chiến dịch Balt,Vương quốc Mar"
+    }
   },
   {
     "id": "MG1_GEVMSG21",
@@ -2475,7 +3179,11 @@
     "entryCount": 5,
     "hasEn": true,
     "hasVi": true,
-    "preview": "I'm sorry...\nI have to go.\nI can't be sitting here doing nothing!\n\nAll right.\nI won't try to stop you any more.\nBut just"
+    "preview": {
+      "en": "I'm sorry... I have to go. I can't be sitting here doing nothing!  All right. I won't try to stop you any more. But just",
+      "ja": "おばさん、ごめんなさい…… わたし、やっぱり行きます！  いいよ、もう止めはしないさ でも一つだけ覚えておいて  フタシの亭主と息子は イストリフの侵略から 女や子供たちを守るために戦った フタシはね バアな男たちだと言ったけど それでもや",
+      "vi": "Cô ơi,cháu xin lỗi... Nhưng cháu phải đi!  Được thôi,ta cũng không cản nữa. Nhưng cháu hãy nhớ lấy một điều.  Thằng con "
+    }
   },
   {
     "id": "MG1_GEVMSG22",
@@ -2489,7 +3197,11 @@
     "entryCount": 4,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Eugen, calm down!\nWhat in the world is going on with you?!\n\nIt's Zieg, milord! He's simply vanished!\nSurely he hasn't de"
+    "preview": {
+      "en": "Eugen, calm down! What in the world is going on with you?!  It's Zieg, milord! He's simply vanished! Surely he hasn't de",
+      "ja": "オイゲン、どうかしたのか？  リュナン様、ジークの姿が見えぬのです！ まさか脱走したのでは……  ……  公子はあまり驚かれぬようですが 何かお気づきの点でもございましたか？  嫌な予感はしていた あの男、何か信用しきれなかった……  リュ",
+      "vi": "Này Oigen,có chuyện gì mà xao động vậy?  Công tử Runan,không thấy bóng dáng tên Jeek đâu cả!Không ngờ nó bỏ trốn rồi...!"
+    }
   },
   {
     "id": "MG1_GEVMSG23",
@@ -2503,7 +3215,11 @@
     "entryCount": 5,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Come on, Lina!\nWe have to keep running!\n\nHaah, haah, haah...\nArkis... I can't do it...\nI can't run... any further...\n\nSt"
+    "preview": {
+      "en": "Come on, Lina! We have to keep running!  Haah, haah, haah... Arkis... I can't do it... I can't run... any further...  St",
+      "ja": "リィナ、もっと早く走れ！ 奴らに追いつかれてしまう！  はぁはぁはぁ…… フーキス様、もうだめ…… これ以上……走れない……  ふっ……そこまでだな おとなしく降参しろ  レンツェンハイワー！？  おい、たかが騎士風情に 呼び捨てにされる覚",
+      "vi": "Reena,chạy nhanh lên! Bọn chúng đuổi kịp mất!  Hộc hộc... Arkis,không xong rồi... Em không thể chạy được nữa...  Hừm...D"
+    }
   },
   {
     "id": "MG1_GEVMSG24",
@@ -2517,7 +3233,11 @@
     "entryCount": 12,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Master Runan, the mayor of Rimne\nis here to pay his respects.\n\nMaster Runan, it's a pleasure to meet you.\n\nAfter the fal"
+    "preview": {
+      "en": "Master Runan, the mayor of Rimne is here to pay his respects.  Master Runan, it's a pleasure to meet you.  After the fal",
+      "ja": "リュナン様、リムネーの市長が ご挨拶したいとお見えです  リュナン様、よく来てくだされました  リーヴェ王国が滅亡して以来 リムネー市も帝国軍によって 占領されておりましたが 同盟軍の勝利によって リムネーの街も解放されました  これもすべ",
+      "vi": "Công tử Runan,có thị trưởng Rimner muốn gặp để chào hỏi ngài.  Công tử Runan,ngài đến đúng lúc lắm.Kể từ khi Vương quốc "
+    }
   },
   {
     "id": "MG1_GEVMSG25",
@@ -2531,7 +3251,11 @@
     "entryCount": 1,
     "hasEn": true,
     "hasVi": true,
-    "preview": "I will make my own way from here.\nThank you for your kindness, Sir Holmes.\n\nYou aren't coming with us?\n\nI'm afraid not.\n"
+    "preview": {
+      "en": "I will make my own way from here. Thank you for your kindness, Sir Holmes.  You aren't coming with us?  I'm afraid not. ",
+      "ja": "では、ホームズ殿 ここでお別れいたしましょう 私はワール教会に戻らねばなりません  やはりサリフへは行かないのか？……  はい……  いいさ あんたは白き賢者だ いくら力があったって 戦えねえんじやしかたねえ……  …… では、わたくしはこ",
+      "vi": "Holmes đại hiệp,xin bái biệt. Ta chia tay từ nơi này thôi.  Tôi phải trở về thánh đường Marl.  Vậy là ngài tư tế không đ"
+    }
   },
   {
     "id": "MG1_GEVMSG30",
@@ -2545,7 +3269,11 @@
     "entryCount": 7,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Ah... It's nice to be outside.\nI love the fresh air."
+    "preview": {
+      "en": "Ah... It's nice to be outside. I love the fresh air.",
+      "ja": "ふー、やっと出られたな やっぱり外の空気はうまいぜ",
+      "vi": "Phù~Cuối cùng cũng ra ngoài được. Không khí ngoài này dễ thở quá."
+    }
   },
   {
     "id": "MG1_GEVMSG31",
@@ -2559,7 +3287,11 @@
     "entryCount": 14,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Lord Runan.\nWe're going to Canaan from here.\n\nGeneral Theodora and General Silva,\nyou will lead the advance guard.\n\nYes,"
+    "preview": {
+      "en": "Lord Runan. We're going to Canaan from here.  General Theodora and General Silva, you will lead the advance guard.  Yes,",
+      "ja": "リュナン公子 私たちはここからアナンに向かいます  セオドラ、シルヴァ両将軍は 軍団を率いて先発してくれ  承知いたしました アナン王城でお待ちいたします！  フーレス黒騎士団、先発いたします！",
+      "vi": "Công tử Runan,từ đây bọn ta sẽ tiến đến Canaan.  Hai vị tướng quân Theodra,Silva hãy thống lãnh quân đoàn xuất phát trướ"
+    }
   },
   {
     "id": "MG1_GEVMSG32",
@@ -2573,7 +3305,11 @@
     "entryCount": 9,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Lady Sharon...\nIt brings me unending joy to see just how\nfar our cause has gotten thanks to you!\n\nThough I suppose from "
+    "preview": {
+      "en": "Lady Sharon... It brings me unending joy to see just how far our cause has gotten thanks to you!  Though I suppose from ",
+      "ja": "シャロンお嬢様 願いが叶って よろしゅうございましたな  これからはラフィン殿が お嬢様を守ってくれましょう 私も肩の荷が下りたというものです  ありがとう、ビル 私が今日まで生きてこれたのは みんなあなたのおかげね 本当に感謝しています…",
+      "vi": "Cô nương Sharon,ước nguyện đã thành, thật là tốt quá nhỉ.Từ bây giờ Lafin đại hiệp sẽ bảo vệ cô,vai tôi trút được một gá"
+    }
   },
   {
     "id": "MG1_GEVMSG33",
@@ -2587,7 +3323,11 @@
     "entryCount": 7,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Congratulations on your victory, Lord Runan.\nI am told that it has been quite the struggle.\n\nCount Tatus...\nYou're still"
+    "preview": {
+      "en": "Congratulations on your victory, Lord Runan. I am told that it has been quite the struggle.  Count Tatus... You're still",
+      "ja": "おお、戻ってきたか リュナン殿、ご苦労であったな  タトゥス公爵……  ついては貴公にも 聞いてもらいたい事がある  リーヴェ王族、貴族の合議により メーヴェ王女は 我が妃となることに決まった むろん貴公にも異存はあるまいな  ！……  早",
+      "vi": "Đã trở lại rồi sao,Công tử Runan?  Công tước Tatous...  Và ta cũng có chuyện muốn nói cho cậu nghe.  Theo kết quả hội ng"
+    }
   },
   {
     "id": "MG1_GEVMSG34",
@@ -2601,7 +3341,11 @@
     "entryCount": 12,
     "hasEn": true,
     "hasVi": true,
-    "preview": "It's about time I left, I think.\nAll this lovey-dovey business is\nmaking me sick, anyway.\n\nYou'll understand when you fi"
+    "preview": {
+      "en": "It's about time I left, I think. All this lovey-dovey business is making me sick, anyway.  You'll understand when you fi",
+      "ja": "ふーっ、やたらと暑苦しかったな こんなところは俺には似合わねえ  ホームズももう少し大人にならねば 立派な領主にはなれぬぞ  ふん、大きなお世話だぜ じやあ、じいさん、俺たちは行くぜ リュナンにはあんたから よろしく言っといてくれ  もし困",
+      "vi": "Phù~Thiệt là nóng bức khó chịu quá đi.Ta chẳng hợp với cái chỗ như này tí nào cả.  Holmes,nếu mi không chịu trưởng thành"
+    }
   },
   {
     "id": "MG1_GEVMSG35",
@@ -2615,7 +3359,11 @@
     "entryCount": 20,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Runan, do you want to stop and talk to\nthe elders here while we're in town?\n\nNo, I'll take care of that on the return tr"
+    "preview": {
+      "en": "Runan, do you want to stop and talk to the elders here while we're in town?  No, I'll take care of that on the return tr",
+      "ja": "リュナン、ラゼリフに着いたが 長老には挨拶をしてゆくのか？  いや、先を急ごう 街の者たちにはオイゲンが 話をしてくれるだろう  そうだな  シゲンたちはどうするんだ フルアナ砂漠は通れるって話だぜ  俺は一度イル村に戻るぜ お前の顔も見飽",
+      "vi": "Runan,ta đến Lazeria rồi. Có muốn chào hỏi trưởng lão không?  Không,cần phải vội đi mà. Hẳn là Oigen sẽ nói chuyện với n"
+    }
   },
   {
     "id": "MG1_GEVMSG36",
@@ -2629,7 +3377,11 @@
     "entryCount": 2,
     "hasEn": true,
     "hasVi": true,
-    "preview": "What were you chatting with the bishop\nabout back at Mahl, Holmes?\nYou were talking for quite some time.\n\nWell, you reme"
+    "preview": {
+      "en": "What were you chatting with the bishop about back at Mahl, Holmes? You were talking for quite some time.  Well, you reme",
+      "ja": "ホームズ 地下神殿のことだけど 僕にはまだ信じられない あれは現実の出来事だったのか？  俺もモースの話を聞いていなけりや 我が目を疑っただろうな  エミユ神話については 俺もいろいろと調べていたが まさか事実だとは思わなかった……  どう",
+      "vi": "Holmes,ta vẫn chưa tin chuyện ở thần điện dưới lòng đất.Liệu đó có phải là hiện thực?  Nếu ta chưa nghe câu chuyện của M"
+    }
   },
   {
     "id": "MG1_GEVMSG37",
@@ -2643,7 +3395,11 @@
     "entryCount": 3,
     "hasEn": true,
     "hasVi": true,
-    "preview": "You're Lord Alfred, right?\n...Do you know who I am?\n\nOf course I do.\nI could never forget that beautiful\nface of yours.."
+    "preview": {
+      "en": "You're Lord Alfred, right? ...Do you know who I am?  Of course I do. I could never forget that beautiful face of yours..",
+      "ja": "……フフリード様 私が誰だかわかりますか？  ……無論わかっている 君は私の記憶の中の シルフィーゼと同じだ……  メル…… 久しぶりだな……  ！…… 知っていながらどうして 何も仰って下さらなかったのです！  私は母から、お父様は戦死さ",
+      "vi": "...Ngài Afreed,có biết con là ai không?  Dĩ nhiên là ta biết... Trong ký ức của ta thì con giống hệt Sylphize...  Mel..."
+    }
   },
   {
     "id": "MG1_GEVMSG38",
@@ -2657,7 +3413,11 @@
     "entryCount": 22,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Katri!\nOh, thank goodness you're safe!\n\nMother!\n\nOh, my little girl...\nWe've been so worried about you!\nCome here, let m"
+    "preview": {
+      "en": "Katri! Oh, thank goodness you're safe!  Mother!  Oh, my little girl... We've been so worried about you! Come here, let m",
+      "ja": "アトリ！……  お母様！？……  ああ……アトリ…… よかった…… あなたのことが心配で 無事と聞いたときには涙が出ました……  さあ、もっと側に来て あなたを抱きしめさせて欲しいの……  お母様……  ……陛下、わざわざお迎えいただき あ",
+      "vi": "Katori...!  Mẫu thân!?  Trời ơi Katori...May quá đi... Ta lo cho con quá,khi hay tin con vẫn vô sự thì mừng đến phát khó"
+    }
   },
   {
     "id": "MG1_GEVMSG39",
@@ -2671,7 +3431,11 @@
     "entryCount": 6,
     "hasEn": true,
     "hasVi": true,
-    "preview": "We'll be headed north from here.\nIt was good to meet you, Lord Runan.\n\nHeaded back to Erial, I take it?\n\nYes. I know the"
+    "preview": {
+      "en": "We'll be headed north from here. It was good to meet you, Lord Runan.  Headed back to Erial, I take it?  Yes. I know the",
+      "ja": "ではリュナン様 私たちはここで失礼いたします  エリフル国に戻られるのですね……  ええ、エリフルの人々も 父の帰りを待ちわびていると思います 建国してまだ20年にもならぬ小国ですが 私たちの祖国には違いありません  エリフルはもともとレダ",
+      "vi": "Công tử Runan,chúng tôi xin phép chia tay tại đây.  Các vị trở về xứ Erial à...  Vâng,trăm họ Erial đều đang mong mỏi ch"
+    }
   },
   {
     "id": "MG1_GEVMSG40",
@@ -2685,7 +3449,11 @@
     "entryCount": 11,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Finally, we're back in my country.\nRunan, Holmes, would you care to pay a\nvisit to my royal palace?\nThis is a special in"
+    "preview": {
+      "en": "Finally, we're back in my country. Runan, Holmes, would you care to pay a visit to my royal palace? This is a special in",
+      "ja": "ようやく俺の国についたな ホームズ、リュナン 王宮に寄って行くか？ 今回に限っては 特別に招待してやってもよいぞ  いらねえよ 俺たちは先を急ぐんだ お前たちだけで帰りやがれ！  ふっ…… では次に顔を合わせるのは 俺とティーエの挙式の時だ",
+      "vi": "Cuối cùng cũng tới xứ ta. Holmes và Runan,bây có ghé qua Vương cung không? Từ lần này ta sẽ chiêu đãi các ngươi đặc biệt"
+    }
   },
   {
     "id": "MG1_GEVMSG41",
@@ -2699,7 +3467,11 @@
     "entryCount": 4,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Lord Runan, I will also return to\nSalia with the others.\n\nLord Lionheart dreamed of seeing Salia\nrestored, so as his lie"
+    "preview": {
+      "en": "Lord Runan, I will also return to Salia with the others.  Lord Lionheart dreamed of seeing Salia restored, so as his lie",
+      "ja": "リュナン様、私も皆様と共に サリフへ戻ります  レオンハート様の遺志を継ぎ 豊かなサリフ王国の再建を目指して 私も全力を尽くす覚悟でおります  シロウ…… レオン大公は誰よりも君を信頼されていた 大公が夢見ておられたサリフの再興を 君の手で",
+      "vi": "Công tử Runan,tiểu sinh cùng mọi người trở về Saria đây.  Tiểu sinh sẽ kế tục ý muốn của ngài Leonhart,dốc hết toàn lực "
+    }
   },
   {
     "id": "MG1_GEVMSG42",
@@ -2713,7 +3485,11 @@
     "entryCount": 23,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Port Saura...\nThis is where it all started.\n\nYep, the birth of the rebellion.\nHard to think it's only been a year, huh?\n"
+    "preview": {
+      "en": "Port Saura... This is where it all started.  Yep, the birth of the rebellion. Hard to think it's only been a year, huh? ",
+      "ja": "ソラの港…… あの日からもう一年にもなるのか……  俺たちの旅はこの港から始まったんだ…… リュナンも俺も よく生き延びて来れたと思うぜ  そうだな……多くの人たちに助けられて 僕たちは帰ってきた 彼らへの感謝の気持ちを、僕たちは決して 忘",
+      "vi": "Cảng Sola... Vậy đã 1 năm trôi qua kể từ cái ngày đó rồi sao...  Chuyến phiêu lưu của chúng ta đã bắt đầu từ nơi này... "
+    }
   },
   {
     "id": "MG1_GEVMSG43",
@@ -2727,7 +3503,11 @@
     "entryCount": 14,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Finally, Fort Welt is in sight!\nWhat a trek to get here, though...\nThis is why port towns are better;\nyou don't have to "
+    "preview": {
+      "en": "Finally, Fort Welt is in sight! What a trek to get here, though... This is why port towns are better; you don't have to ",
+      "ja": "ふぅ…… どうやらウエルト王宮に たどり着いたようだな まったく、大変な旅だったぜ",
+      "vi": "Phù...Cuối cùng cũng tới được Vương cung xứ Welt rồi. Chuyến đi vất vả quá."
+    }
   },
   {
     "id": "MG1_GEVMSG44",
@@ -2741,7 +3521,11 @@
     "entryCount": 12,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Runan, you go on by yourself.\nI've got to do... something else.\n\nYou're being very evasive...\nC'mon, Holmes, what's the "
+    "preview": {
+      "en": "Runan, you go on by yourself. I've got to do... something else.  You're being very evasive... C'mon, Holmes, what's the ",
+      "ja": "リュナン、俺はちょっと用があるんだ 王宮へはお前たちだけで行ってくれ  用がある？…… 僕にも言えないことなのか？  ああ…… それに俺が王宮に行く理由もないだろう めんどくさい場所は苦手なんだよ  わかった…… ホームズがそこまで言うのな",
+      "vi": "Runan,ta có chút việc. Mi cứ vào Vương cung một mình đi.  Có việc? Không nói với ta được sao?  Ta chẳng có lý do gì để v"
+    }
   },
   {
     "id": "MG1_GEVMSG45",
@@ -2755,7 +3539,11 @@
     "entryCount": 5,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Finally, it's just the two of us,\njust like old times.\n\nYeah...\nI guess there's nothing left for me\nto do but just retur"
+    "preview": {
+      "en": "Finally, it's just the two of us, just like old times.  Yeah... I guess there's nothing left for me to do but just retur",
+      "ja": "リュナン ついに俺たち二人になっちまったな  ああ、リーザ様にもお会いしたし もう遣り残したことはない  そうだな……  ホームズはこれからどうするんだ グラナダに帰るのか？ それともサリフに行くのか？  グラナダに帰ったら 親父は本気で引",
+      "vi": "Runan,cuối cùng chỉ còn lại mỗi 2 ta thôi nhỉ.  Uhn,cũng đã gặp phu nhân Liza. Nên chẳng còn chuyện gì nữa.  Vậy à...  H"
+    }
   },
   {
     "id": "MG1_GEVMSG50",
@@ -2769,7 +3557,11 @@
     "entryCount": 14,
     "hasEn": true,
     "hasVi": true,
-    "preview": "All right, we're goin' back to the hideout\nat Port Mars!"
+    "preview": {
+      "en": "All right, we're goin' back to the hideout at Port Mars!",
+      "ja": "よし、ワルス港のフジトヘ 引き上げるぜ！",
+      "vi": "Được,rút dìa sào quyệt ở cảng Marusu thui!"
+    }
   },
   {
     "id": "MG1_GEVMSG51",
@@ -2783,7 +3575,11 @@
     "entryCount": 3,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Katri, we're heading out.\n\nAll right...\n\nSo, you're staying here with your parents?\n\nYes...\nI'm sorry...\n\nWhy are you ap"
+    "preview": {
+      "en": "Katri, we're heading out.  All right...  So, you're staying here with your parents?  Yes... I'm sorry...  Why are you ap",
+      "ja": "アトリ、俺たちはもう行くぜ  うん……  お前は両親とここに残りたいんだろ  ごめんなさい……  なぜ謝るんだ 俺は何も怒っちやいねえぜ 夢にまで見た両親とやっと会えたんだ 側にいたいと思うのは当然だろ  ホームズは私がいなくても平気なの ",
+      "vi": "Katori,bọn ta đi đây.  Uhn...  Cô muốn ở lại đây với song thân phải không?  Tôi xin lỗi...  Sao phải xin lỗi.Ta có bực đ"
+    }
   },
   {
     "id": "MG1_GEVMSG52",
@@ -2797,7 +3593,11 @@
     "entryCount": 4,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Lady Renee, how are you feeling?\n\nVery well, thank you.\nI wouldn't have made it without you.\nThank you ever so much, Sir"
+    "preview": {
+      "en": "Lady Renee, how are you feeling?  Very well, thank you. I wouldn't have made it without you. Thank you ever so much, Sir",
+      "ja": "シスターレネ、気分はどうだ？  はい、もうすっかりよくなりました これもみんなあなたのおかげです 感謝いたします、シオン様  いや、俺はただビスワルクから 君を預かっただけだ  輸送艦隊のビスワルク将軍……  彼の部下に聞いた話だが 将軍は",
+      "vi": "Nữ tu Lene,cô cảm thấy thế nào?  Vâng,đã khỏi nhiều rồi. Tất cả cũng đều là nhờ ơn đại hiệp.Xin đa tạ Sion đại hiệp.  Kh"
+    }
   },
   {
     "id": "MG1_GEVMSG53",
@@ -2811,7 +3611,11 @@
     "entryCount": 12,
     "hasEn": true,
     "hasVi": true,
-    "preview": "So, are you the bandits of Taurus,\nor the pirates of Isura?\nEither way, you will not pass here!\nLeave at once!"
+    "preview": {
+      "en": "So, are you the bandits of Taurus, or the pirates of Isura? Either way, you will not pass here! Leave at once!",
+      "ja": "貴様らはトーラスの山賊か それともイスラの海賊か いずれにしてもここは通さん！ 早々に立ち去れ！",
+      "vi": "Lũ các ngươi là phường sơn tặc Thorax,hay phường hải tặc Isura! Mà dù thế nào đi nữa thì cũng đừng hòng qua chỗ này! Mau"
+    }
   },
   {
     "id": "MG1_GEVMSG54",
@@ -2825,7 +3629,11 @@
     "entryCount": 2,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Holmes, do you have a minute?\n\nWhat do you want, Sasha?\nI'm busy, so make it snappy.\nI can't waste my time dealing with "
+    "preview": {
+      "en": "Holmes, do you have a minute?  What do you want, Sasha? I'm busy, so make it snappy. I can't waste my time dealing with ",
+      "ja": "ホームズ、ちょっといい？  なんだ、サーシャか 俺は忙しい ガキの相手をしている暇はねえな  ふふっ、そう言うと思った 最初の頃は、本気だと思って 泣いた事もあったけど シゲンが、あれはホームズの 挨拶みたいなものだから 気にするなって教え",
+      "vi": "Này Holmes,ta nhờ chút được không?  Cái gì vậy?Sasha đó à. Ta bận lắm,không có thời gian chơi đùa với con nít đâu.  Hì h"
+    }
   },
   {
     "id": "MG1_GEVMSG55",
@@ -2839,7 +3647,11 @@
     "entryCount": 6,
     "hasEn": true,
     "hasVi": true,
-    "preview": "This is the Royal Palace of Mahl.\nI'm not about to let pirates like you\nwalk through the front gates!\n\nReally? You're go"
+    "preview": {
+      "en": "This is the Royal Palace of Mahl. I'm not about to let pirates like you walk through the front gates!  Really? You're go",
+      "ja": "ここはワール王宮だ お前たちが来るような場所ではない 早々に立ち去れ！  おい、リチャードは 帰ってきているんだろ グラナダのホームズが来たと伝えてくれ  はっ！？ リチャード様のご友人なのですか？ これは失礼いたしました 少々お待ちくださ",
+      "vi": "Đây là Vương cung Marl,chẳng phải chốn để các ngươi đến. Mau lui đi!  Này,hẳn là tên Richard đã về rồi phải không.Hãy tr"
+    }
   },
   {
     "id": "MG1_GEVMSG56",
@@ -2853,7 +3665,11 @@
     "entryCount": 5,
     "hasEn": true,
     "hasVi": true,
-    "preview": "I leave my daughter in your capable\nhands, Lord Lionheart.\n\nJust know that Blaad is going to become\na battlefield soon, "
+    "preview": {
+      "en": "I leave my daughter in your capable hands, Lord Lionheart.  Just know that Blaad is going to become a battlefield soon, ",
+      "ja": "ではレオン様 サンをよろしくお願いします  うむ…… 預かるだけならたやすい事だが このブラードも戦場になるやもしれぬ それでもよいのならかまわぬが……  はい、サンにも騎士としての心得は 教えてあります 足手まといにはならぬでしょう  エ",
+      "vi": "Ngài Leon,xin hãy chiếu cố đến con bé Sun.  Uhm...Việc gửi nhờ thì đơn giản thôi.Nhưng sắp tới Blado này có thể sẽ trở t"
+    }
   },
   {
     "id": "MG1_GEVMSG57",
@@ -2867,7 +3683,11 @@
     "entryCount": 6,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Holmes, do you have a minute?\n\nI know what this is about...\nYou want to go to Castle Salia, right?\n\nWe don't even know i"
+    "preview": {
+      "en": "Holmes, do you have a minute?  I know what this is about... You want to go to Castle Salia, right?  We don't even know i",
+      "ja": "ホームズ……  ああ、わかっているって サリフ古城に行きたいんだろ  だけどザアリフの話が本当かどうかは まだわからねえ あまり期待しすぎないようにしろよ  うん でもね、私はザアリフ将軍を信じてるの ずっと夢に見ていたことだから 嬉しくて",
+      "vi": "Holmes...  Biết rồi,khổ lắm nói mãi. Muốn đến thành cổ Saria chứ gì.  Nhưng ta còn chưa biết câu chuyện của Zacaria có t"
+    }
   },
   {
     "id": "MG1_GEVMSG58",
@@ -2881,7 +3701,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Hey there, Bud.\nYou look energetic today.\n\nHi, Narcus!\nWelcome back!\n\nHow's that red-haired kid doing?\nIs he feeling any"
+    "preview": {
+      "en": "Hey there, Bud. You look energetic today.  Hi, Narcus! Welcome back!  How's that red-haired kid doing? Is he feeling any",
+      "ja": "よお、バド 元気そうだな  あっ、フニキ おかえんなさい！  あの男、少しはよくなったか？  うん、もう大丈夫みたいだよ 今も散歩に行くって出かけたし  そりや、よかったな あいつがリーヴェ河に浮いていたときや まさか生きているなんて 思わ",
+      "vi": "Nè Bado,coi bộ mạnh giỏi hỷ.  Ah anh chai!Dìa rùi à?  Cái tên đó có khá lên chút nào không?  Uhm,có vẻ ngon lành rồi. Bâ"
+    }
   },
   {
     "id": "MG1_GEVMSG59",
@@ -2895,7 +3719,11 @@
     "entryCount": 6,
     "hasEn": true,
     "hasVi": true,
-    "preview": "It must've been damn boring, sitting in\na cell for fifteen years.\n\nIt's been bearable, thanks to Zachariah.\nHe's risked "
+    "preview": {
+      "en": "It must've been damn boring, sitting in a cell for fifteen years.  It's been bearable, thanks to Zachariah. He's risked ",
+      "ja": "しかしよく15年も地下牢で 無事でいられたものだな……  それも皆ザアリフ将軍のおかげだ 彼が牢番に言い聞かせて 私たちを気遣ってくれたのだ  国王陛下、姉上…… 申し訳ございません 臣下である我らが至らなかったゆえ 長らくご不自由をおかけ",
+      "vi": "Nhưng mà bị giam cầm suốt 15 năm dưới lòng đất mà vẫn bình an vô sự nhỉ...  Tất cả cũng là nhờ tướng quân Zacaria cả.Nhờ"
+    }
   },
   {
     "id": "MG1_GEVMSG60",
@@ -2909,7 +3737,11 @@
     "entryCount": 6,
     "hasEn": true,
     "hasVi": true,
-    "preview": "There's quite a commotion outside...\nHas something happened?\n\nLady Claris, it's wonderful!\nKing Dagnell and Queen Maria,"
+    "preview": {
+      "en": "There's quite a commotion outside... Has something happened?  Lady Claris, it's wonderful! King Dagnell and Queen Maria,",
+      "ja": "外が騒がしいようですが 何かあったのですか  クラリス様、大変でございます 行方がわからなかった王家の方々が このサリフの村においで下さいました  ま、まさか！？…… 長老、それは本当ですか！  はい、まもなくこちらに おいでになられます ",
+      "vi": "Bên ngoài ồn ào quá,chẳng hay là có chuyện gì vậy nhỉ?  Nguy rồi,thưa phu nhân Claris! Những người trong Vương gia không"
+    }
   },
   {
     "id": "MG1_GEVMSG61",
@@ -2923,7 +3755,11 @@
     "entryCount": 1,
     "hasEn": true,
     "hasVi": true,
-    "preview": "So, gramps, I'm pretty familiar with the\npost-Carluon era of history, but could you\ntell me about before then?\nRecords a"
+    "preview": {
+      "en": "So, gramps, I'm pretty familiar with the post-Carluon era of history, but could you tell me about before then? Records a",
+      "ja": "ロウ司祭 俺にもまだわからない事が多いんだが この大陸の歴史について もう少し詳しく教えてくれねえか  そうですね どこまでが神話でどこからが歴史なのかは 私にもよくわからないのですが 一応事実だと思われることだけを お話いたしましょう  ",
+      "vi": "Tư tế Law,vẫn còn rất nhiều điều mà ta chưa hiểu.Ngài có thể cho ta biết rõ thêm về lịch sử của đại lục này được không? "
+    }
   },
   {
     "id": "MG1_GEVMSG62",
@@ -2937,7 +3773,11 @@
     "entryCount": 1,
     "hasEn": true,
     "hasVi": true,
-    "preview": "So with Kalbazan dead, Carluon established\nthe Holy Empire of Reeve, right?\n\nThe myths say Yutona became incarnate as\na "
+    "preview": {
+      "en": "So with Kalbazan dead, Carluon established the Holy Empire of Reeve, right?  The myths say Yutona became incarnate as a ",
+      "ja": "それでロウ司祭 暗黒帝国を滅ぼした後に アーリュオンとユトナは結婚したんだよな  神話ではユトナは人間の女に 生まれ変わって、アーリュオンの 后となったと言われているが 実際の歴史ではどうなんだ？  ゾーフ帝国が崩壊した後 リーヴェ共和国が",
+      "vi": "Tư tế Law,sau khi tiêu diệt Đế quốc Tà thần thì Caruon và Yuthna kết hôn với nhau nhỉ.  Theo thần thoại thì Yuthna là 1 "
+    }
   },
   {
     "id": "MG1_GEVMSG63",
@@ -2951,7 +3791,11 @@
     "entryCount": 1,
     "hasEn": true,
     "hasVi": true,
-    "preview": "So the stories are true, that King Grauss\nhimself was the one who summoned Kranion?\n\nIndeed he was.\nBut he could not hop"
+    "preview": {
+      "en": "So the stories are true, that King Grauss himself was the one who summoned Kranion?  Indeed he was. But he could not hop",
+      "ja": "で、レダ王がクラニオンを呼び出して サリフ王国を襲わせたのが 40年前のことか？  はい、絶大な力を持つ聖竜クラニオンは サリフ王国を破壊した後も暴走を止めず 結局、レダ王国をも滅亡に追いやりました  ……クラニオンはグエン教皇の意思に そ",
+      "vi": "Và,Quốc vương Leda gọi Cranion ra để tập kích Vương quốc Saria vào 40 năm trước nhỉ.  Vâng,Thánh long Cranion với sức mạ"
+    }
   },
   {
     "id": "MG1_GEVMSG64",
@@ -2965,7 +3809,11 @@
     "entryCount": 6,
     "hasEn": true,
     "hasVi": true,
-    "preview": "This sure is a weird place...\n\nWhat is this, a stage?\nWhat do they do here, I wonder...?\n\nAre you lost, little lady?\n\nWa"
+    "preview": {
+      "en": "This sure is a weird place...  What is this, a stage? What do they do here, I wonder...?  Are you lost, little lady?  Wa",
+      "ja": "あーあ…… もう何もかも嫌になっちやった……  あれ？……ここはどこだろ へんなところにきちやった……  おじょうちやん、道に迷ったのかね……  わっ、びっくりした！ おじさん、誰なのよ！  わしか？ わしはこのあたりに住むただの市民だよ ",
+      "vi": "Trời ơi...Sao mà ghét quá... Hể...?Đây là đâu vậy... Sao lại tới chỗ nào lạ vậy...  Cô bé đi lạc tới đây à...  Trời!Hết "
+    }
   },
   {
     "id": "MG1_GEVMSG65",
@@ -2979,7 +3827,11 @@
     "entryCount": 3,
     "hasEn": true,
     "hasVi": true,
-    "preview": "How are you feeling, Rishel?\nI hope you're not overexerting yourself.\n\nMartel?! Wow, have you grown up!\nIt's been years "
+    "preview": {
+      "en": "How are you feeling, Rishel? I hope you're not overexerting yourself.  Martel?! Wow, have you grown up! It's been years ",
+      "ja": "リシュエル、身体の具合はどう？ あまり無理はしないでね  ワーテルか…… もうすっかりよくなった 心配をかけてすまなかったな  水の神殿が襲われたと聞いて オクトバス老師はとても心配されていたわ あなたは火の神官家にとっても 大切な人だから",
+      "vi": "Rishuel,tình hình cơ thể thế nào? Đừng cố sức quá nhé.  Martel à... Đã khỏi hẳn rồi. Xin lỗi vì đã gây lo lắng.  Nghe nó"
+    }
   },
   {
     "id": "MG1_GEVMSG66",
@@ -2993,7 +3845,11 @@
     "entryCount": 5,
     "hasEn": true,
     "hasVi": true,
-    "preview": "What's the matter, Enteh?\nWhy are you here all by yourself?\n\nAh, I'm sorry!\n\nNo, you don't have to apologize.\nBut why ar"
+    "preview": {
+      "en": "What's the matter, Enteh? Why are you here all by yourself?  Ah, I'm sorry!  No, you don't have to apologize. But why ar",
+      "ja": "どうしたんだエンテ こんなところで一人……  あっ…… ごめんなさい 勝手に入り込んでしまって……  いや、そんなことはいいんだ でも、どうしてここに？  この部屋は リュナン様のお部屋でしょう  うん、子供の頃に迷っていた部屋だ 母上が作",
+      "vi": "Làm sao vậy Enteh? Sao cô lại ở một mình nơi này...  Ah...Xin lỗi... Tôi tự tiện vào...  Không,chuyện đó không sao cả. N"
+    }
   },
   {
     "id": "MG1_GEVMSG67",
@@ -3007,7 +3863,11 @@
     "entryCount": 10,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Ha ha ha...!\nNow this is more like it!\n\nYou never change, do you, Holmes?\n\nIt's good to hear Katri is happy now.\nI was a"
+    "preview": {
+      "en": "Ha ha ha...! Now this is more like it!  You never change, do you, Holmes?  It's good to hear Katri is happy now. I was a",
+      "ja": "はっはっはっ まあそーゆーことだな  ホームズは相変わらずだな  でもアトリが幸せになってよかったよ 彼女は大人しいから ホームズに苛められないかと 心配してたんだ  よせやい あんなガキを苛めてどーすんだよ",
+      "vi": "Haha,quả là như vậy nhỉ.  Holmes vẫn như vậy nhỉ.  Nhưng Katori hạnh phúc thì tốt rồi. Ta cứ lo là Holmes lại chịu đựng "
+    }
   },
   {
     "id": "MG1_GEVMSG68",
@@ -3021,7 +3881,11 @@
     "entryCount": 5,
     "hasEn": true,
     "hasVi": true,
-    "preview": "It's quite unusual for Arcana to have\nsuch clear weather as this, isn't it?\n\nIt happens, but not very often.\nAll the roa"
+    "preview": {
+      "en": "It's quite unusual for Arcana to have such clear weather as this, isn't it?  It happens, but not very often. All the roa",
+      "ja": "フルアナ砂漠が晴れているとは めずらしいことですね  ああ、この砂漠があるために、グラナダは リーヴェ王国の離れ小島みたいなものだ 年中砂嵐が吹き荒れてラゼリフへの道が 開くのは年に数回のことだからな  もっとも、そんな事情だから グラナダ",
+      "vi": "Sa mạc Alcana trời trong nắng đẹp, quả là hiếm có,hiếm có.  Uhm,chỉ vì có cái sa mạc này mà Granada giống như một hòn đả"
+    }
   },
   {
     "id": "MG1_GMARL1",
@@ -3035,7 +3899,11 @@
     "entryCount": 1,
     "hasEn": true,
     "hasVi": false,
-    "preview": "。"
+    "preview": {
+      "en": "。",
+      "ja": "。",
+      "vi": "。"
+    }
   },
   {
     "id": "MG1_GMBGM",
@@ -3049,7 +3917,11 @@
     "entryCount": 100,
     "hasEn": true,
     "hasVi": false,
-    "preview": "Default map"
+    "preview": {
+      "en": "Default map",
+      "ja": "ワップデフォルト",
+      "vi": "Bản đồ mặc định"
+    }
   },
   {
     "id": "MG1_GMCHAP01",
@@ -3063,7 +3935,11 @@
     "entryCount": 20,
     "hasEn": true,
     "hasVi": false,
-    "preview": "Chapter 1 - Runan's Tale"
+    "preview": {
+      "en": "Chapter 1 - Runan's Tale",
+      "ja": "1章 リュナン編1章",
+      "vi": "Chương 1 - Truyện của Runan"
+    }
   },
   {
     "id": "MG1_GMCONF",
@@ -3077,7 +3953,11 @@
     "entryCount": 91,
     "hasEn": true,
     "hasVi": true,
-    "preview": "自軍のすべてのユニットの戦闘を\nリフル戦闘で表示します\n（標準設定）"
+    "preview": {
+      "en": "自軍のすべてのユニットの戦闘を リフル戦闘で表示します （標準設定）",
+      "ja": "自軍のすべてのユニットの戦闘を リフル戦闘で表示します （標準設定）",
+      "vi": "Real Anime cho cảnh chiến đấu của tất cả Unit."
+    }
   },
   {
     "id": "MG1_GMGUIDE",
@@ -3091,7 +3971,11 @@
     "entryCount": 1,
     "hasEn": true,
     "hasVi": false,
-    "preview": "Organize the other party?"
+    "preview": {
+      "en": "Organize the other party?",
+      "ja": "第2部隊を編賊しますか？",
+      "vi": "Tổ chức lại đội hình bên kia?"
+    }
   },
   {
     "id": "MG1_GMOP1",
@@ -3105,7 +3989,11 @@
     "entryCount": 1,
     "hasEn": true,
     "hasVi": false,
-    "preview": "・・・吟遊詩人レヴィンは謳う・・・。\n\n神の眠りし大地、フォーセリフ・・・\nかの地もまた、戦乱の宿命を逃れ得ず・・・\nそれは、人がヒトであるが故に、\n繰り返される罪の歴史・・・\n\nかつて、\n島大陸フォーセリフにおいて\n古の時代から続いていた"
+    "preview": {
+      "en": "・・・吟遊詩人レヴィンは謳う・・・。  神の眠りし大地、フォーセリフ・・・ かの地もまた、戦乱の宿命を逃れ得ず・・・ それは、人がヒトであるが故に、 繰り返される罪の歴史・・・  かつて、 島大陸フォーセリフにおいて 古の時代から続いていた",
+      "ja": "・・・吟遊詩人レヴィンは謳う・・・。  神の眠りし大地、フォーセリフ・・・ かの地もまた、戦乱の宿命を逃れ得ず・・・ それは、人がヒトであるが故に、 繰り返される罪の歴史・・・  かつて、 島大陸フォーセリフにおいて 古の時代から続いていた",
+      "vi": "・・・吟遊詩人レヴィンは謳う・・・。  神の眠りし大地、フォーセリフ・・・ かの地もまた、戦乱の宿命を逃れ得ず・・・ それは、人がヒトであるが故に、 繰り返される罪の歴史・・・  かつて、 島大陸フォーセリフにおいて 古の時代から続いていた"
+    }
   },
   {
     "id": "MG1_GMOP2",
@@ -3119,7 +4007,11 @@
     "entryCount": 1,
     "hasEn": true,
     "hasVi": false,
-    "preview": "ラゼリフの公子リュナンが\nヴァルト戦役で消息不明となった\nウエルト王ロファールの捜索のため\nリュナン遠征軍を結賊し、\nウエルト王国を出陣した頃・・・。\n\nウエルト半島からセネー湾を越えた北方、\n肥沃なる中原地域を擁する\nブラード王国では、欲"
+    "preview": {
+      "en": "ラゼリフの公子リュナンが ヴァルト戦役で消息不明となった ウエルト王ロファールの捜索のため リュナン遠征軍を結賊し、 ウエルト王国を出陣した頃・・・。  ウエルト半島からセネー湾を越えた北方、 肥沃なる中原地域を擁する ブラード王国では、欲",
+      "ja": "ラゼリフの公子リュナンが ヴァルト戦役で消息不明となった ウエルト王ロファールの捜索のため リュナン遠征軍を結賊し、 ウエルト王国を出陣した頃・・・。  ウエルト半島からセネー湾を越えた北方、 肥沃なる中原地域を擁する ブラード王国では、欲",
+      "vi": "ラゼリフの公子リュナンが ヴァルト戦役で消息不明となった ウエルト王ロファールの捜索のため リュナン遠征軍を結賊し、 ウエルト王国を出陣した頃・・・。  ウエルト半島からセネー湾を越えた北方、 肥沃なる中原地域を擁する ブラード王国では、欲"
+    }
   },
   {
     "id": "MG1_GMOP4",
@@ -3133,7 +4025,11 @@
     "entryCount": 1,
     "hasEn": true,
     "hasVi": false,
-    "preview": "フォーセリフ大陸の北西部、\nハルク川以北の棲せた大地。\nそこには英雄アーリュオンの\n子孫によって築かれた\n4大王家のひとつ、レダ王国が存在した。\n\n数百年前のサリフ王国との戦争で\n野心に走るあまりレダ王家は滅び去り、\nいまやロワーナの地に、"
+    "preview": {
+      "en": "フォーセリフ大陸の北西部、 ハルク川以北の棲せた大地。 そこには英雄アーリュオンの 子孫によって築かれた 4大王家のひとつ、レダ王国が存在した。  数百年前のサリフ王国との戦争で 野心に走るあまりレダ王家は滅び去り、 いまやロワーナの地に、",
+      "ja": "フォーセリフ大陸の北西部、 ハルク川以北の棲せた大地。 そこには英雄アーリュオンの 子孫によって築かれた 4大王家のひとつ、レダ王国が存在した。  数百年前のサリフ王国との戦争で 野心に走るあまりレダ王家は滅び去り、 いまやロワーナの地に、",
+      "vi": "フォーセリフ大陸の北西部、 ハルク川以北の棲せた大地。 そこには英雄アーリュオンの 子孫によって築かれた 4大王家のひとつ、レダ王国が存在した。  数百年前のサリフ王国との戦争で 野心に走るあまりレダ王家は滅び去り、 いまやロワーナの地に、"
+    }
   },
   {
     "id": "MG1_GMPVP",
@@ -3147,7 +4043,11 @@
     "entryCount": 29,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Please make a selection."
+    "preview": {
+      "en": "Please make a selection.",
+      "ja": "メニューをえらんでください",
+      "vi": "Vui lòng chọn một mục."
+    }
   },
   {
     "id": "MG1_GMSAVE",
@@ -3161,7 +4061,11 @@
     "entryCount": 20,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Slot []: Checking Memory Card..."
+    "preview": {
+      "en": "Slot []: Checking Memory Card...",
+      "ja": "メモリーアード差込口のメモリーアードを調べています",
+      "vi": "Kiểm tra Memory Card ô"
+    }
   },
   {
     "id": "MG1_GMSAVEC",
@@ -3175,6 +4079,10 @@
     "entryCount": 20,
     "hasEn": true,
     "hasVi": true,
-    "preview": "Slot []: Checking Memory Card..."
+    "preview": {
+      "en": "Slot []: Checking Memory Card...",
+      "ja": "メモリーアード差込口のメモリーアードを調べています",
+      "vi": "Kiểm tra Memory Card ô"
+    }
   }
 ]

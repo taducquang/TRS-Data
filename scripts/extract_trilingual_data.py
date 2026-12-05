@@ -4009,10 +4009,20 @@ def main():
                 ),
                 "utf-8",
             )
-            preview = ""
+            def _loc_snip(t_obj: dict[str, Any], max_len: int) -> dict[str, str]:
+                s_en = str(t_obj.get("en") or "").replace("\n", " ").strip()
+                s_ja = str(t_obj.get("ja") or "").replace("\n", " ").strip()
+                s_vi = str(t_obj.get("vi") or "").replace("\n", " ").strip()
+                return {
+                    "en": (s_en or s_ja or s_vi)[:max_len],
+                    "ja": (s_ja or s_en or s_vi)[:max_len],
+                    "vi": (s_vi or s_en or s_ja)[:max_len],
+                }
+
+            preview = {"en": "", "ja": "", "vi": ""}
             for me in merged_entries:
-                if not me["isMetadata"] and (me["text"]["en"] or me["text"]["ja"]):
-                    preview = (me["text"]["en"] or me["text"]["ja"])[:120]
+                if not me["isMetadata"] and (me["text"]["en"] or me["text"]["ja"] or me["text"]["vi"]):
+                    preview = _loc_snip(me["text"], 120)
                     break
             # Cross-index speaker portraits and character dialogueRefs
             for me in merged_entries:
@@ -4029,8 +4039,7 @@ def main():
                         seen_set = char_dlg_seen.setdefault(scid, set())
                         if key_ref not in seen_set:
                             seen_set.add(key_ref)
-                            tr_txt = tr.get("text") or {}
-                            snip = (tr_txt.get("en") or tr_txt.get("ja") or tr_txt.get("vi") or "").replace("\n", " ").strip()[:100]
+                            snip = _loc_snip(tr.get("text") or {}, 100)
                             char_dlg_refs.setdefault(scid, []).append(
                                 {
                                     "fileId": file_id,

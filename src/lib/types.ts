@@ -61,7 +61,7 @@ export interface CharacterDialogueRef {
 	title: LocalizedText;
 	recordId: number;
 	sceneIndex: number;
-	preview: string;
+	preview: LocalizedText | string;
 }
 
 export interface PromotionStep {
@@ -513,7 +513,7 @@ export interface DialogueIndexEntry {
 	entryCount: number;
 	hasEn: boolean;
 	hasVi: boolean;
-	preview: string;
+	preview: LocalizedText | string;
 }
 
 export interface DialogueTurn {

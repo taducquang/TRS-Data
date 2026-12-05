@@ -158,11 +158,17 @@
 				if (groupFilter !== 'ALL' && classifyFile(d) !== groupFilter) return false;
 				if (!q) return true;
 				const titleText = d.title ? `${d.title.en} ${d.title.ja} ${d.title.vi}` : '';
+				const prevText =
+					typeof d.preview === 'string'
+						? d.preview
+						: d.preview
+							? `${d.preview.en} ${d.preview.ja} ${d.preview.vi}`
+							: '';
 				return (
 					d.id.toLowerCase().includes(q) ||
 					d.file.toLowerCase().includes(q) ||
 					titleText.toLowerCase().includes(q) ||
-					d.preview.toLowerCase().includes(q)
+					prevText.toLowerCase().includes(q)
 				);
 			})
 			.sort((a, b) => {
@@ -384,7 +390,7 @@
 									</span>
 								</div>
 								<div class="flex items-center justify-between gap-2 text-[10px] font-semibold">
-									<span class="truncate text-trs-muted">{df.preview || `${df.entryCount} scenes`}</span>
+									<span class="truncate text-trs-muted">{loc(df.preview) || `${df.entryCount} scenes`}</span>
 									<div class="flex shrink-0 items-center gap-1">
 										<span class="rounded bg-trs-surface-alt px-1.5 py-0.5 text-trs-muted">
 											{df.entryCount}
