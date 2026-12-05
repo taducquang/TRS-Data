@@ -579,7 +579,7 @@ STORY_PORTRAIT_SPEAKERS: dict[int, dict[str, Any]] = {
     51: {"charId": None, "name": {"en": "Elder Villager", "ja": "村の長老", "vi": "Trưởng lão"}},
     52: {"charId": 266},    # Queen of Salia
     53: {"charId": None, "name": {"en": "Pirate", "ja": "海賊", "vi": "Hải tặc"}},
-    61: {"charId": None, "name": {"en": "Silva's Daughter", "ja": "シルヴァの娘", "vi": "Con gái Silva"}},
+    61: {"charId": 33},     # San (childhood / flashback portrait)
     62: {"charId": None, "name": {"en": "Silva's Daughter (Alt)", "ja": "シルヴァの娘（差分）", "vi": "Con gái Silva (Khác)"}},
     73: {"charId": None, "name": {"en": "Allied Soldier", "ja": "味方兵士", "vi": "Binh sĩ"}},
     80: {"charId": None, "name": {"en": "Dojo Disciple", "ja": "道場の門下生", "vi": "Môn đồ võ đường"}},
@@ -600,7 +600,7 @@ STORY_PORTRAIT_SPEAKERS: dict[int, dict[str, Any]] = {
     158: {"charId": None, "name": {"en": "Temple Sister", "ja": "シスター", "vi": "Nữ tu"}},
     123: {"charId": None, "name": {"en": "Ocus Villager", "ja": "オクスの村娘", "vi": "Cô gái làng Ocus"}},  # MB12, GEVMSG56 (not Miradona; UDATAE83 dummy imgId)
     176: {"charId": None, "name": {"en": "Imperial Officer", "ja": "帝国将校", "vi": "Sĩ quan Đế quốc"}},
-    177: {"charId": 139},   # Guenchaos (hooded/story)
+    177: {"charId": 162},   # Empress Carla (hooded / story witch)
     178: {"charId": None, "name": {"en": "Village Mother", "ja": "母親", "vi": "Người mẹ"}},
     188: {"charId": None, "name": {"en": "Mayor", "ja": "町長", "vi": "Thị trưởng"}},
     189: {"charId": None, "name": {"en": "Town Elder", "ja": "長老", "vi": "Trưởng lão"}},
@@ -633,9 +633,9 @@ STORY_PORTRAIT_SPEAKERS: dict[int, dict[str, Any]] = {
     364: {"charId": 89},    # King Dagnell of Salia
     365: {"charId": None, "name": {"en": "Dojo Master", "ja": "道場師範", "vi": "Chưởng môn võ đường"}},
     367: {"charId": None, "name": {"en": "Fleet Captain", "ja": "船長", "vi": "Thuyền trưởng"}},
-    370: {"charId": None, "name": {"en": "Canaan Officer", "ja": "カナン将校", "vi": "Sĩ quan Canaan"}},
+    370: {"charId": None, "name": {"en": "Prince Ronald", "ja": "ロナルド王子", "vi": "Hoàng tử Ronald"}},
     383: {"charId": None, "name": {"en": "Royal Envoy", "ja": "王室使者", "vi": "Sứ giả hoàng gia"}},
-    385: {"charId": None, "name": {"en": "King Albert", "ja": "アルバート王", "vi": "Vua Albert"}},
+    385: {"charId": None, "name": {"en": "Sir Albert", "ja": "騎士アルバート", "vi": "Hiệp sĩ Albert"}},
     390: {"charId": None, "name": {"en": "Port Lookout", "ja": "港の見張り", "vi": "Lính gác cảng"}},
     393: {"charId": None, "name": {"en": "Royal Advisor", "ja": "王室参謀", "vi": "Cố vấn hoàng gia"}},
     430: {"charId": 132},   # Miradona (Saint Yutona epilogue)
@@ -647,8 +647,8 @@ STORY_PORTRAIT_SPEAKERS: dict[int, dict[str, Any]] = {
     501: {"charId": 20},    # Katri (tearful / shawl)
     505: {"charId": 76},    # Stephanie (tearful expression)
     506: {"charId": 78},    # Theodora (red wyvern armor)
-    19: {"charId": 31},     # Letena (expression)
-    97: {"charId": 65},     # Plum (expression)
+    19: {"charId": None, "name": {"en": "Ellet", "ja": "エレット", "vi": "Ellet"}},     # Ezekiel's wife (Letena's sister-in-law)
+    97: {"charId": None, "name": {"en": "Village Boy", "ja": "村の少年", "vi": "Cậu bé làng"}},     # MB1_MB10 (Leonie's brother), MB1_MB37, MB1_MB60
     425: {"charId": None, "name": {"en": "Princess Maeve", "ja": "メーヴ王女", "vi": "Công chúa Maeve"}},  # MB1_MB48, MG1_GEVMSG33, MG1_GEVMSG34
     509: {"charId": 22},    # Meriel (apologetic / story)
     510: {"charId": 156},   # Sierra (wounded expression)
@@ -3746,24 +3746,26 @@ def main():
             return []
         return parse_vn_atlas_script(p.read_text("utf-8-sig", errors="ignore"))
 
-    # Build imgId -> charId map from UDATA*.json (prefer playable > boss > lowest charId) + STORY_PORTRAIT_SPEAKERS
-    img_candidates: dict[int, list[int]] = {}
+    # Build imgId -> charId map from UDATA*.json (prefer campaign over Trial/VS rosters, playable > boss > lowest charId) + STORY_PORTRAIT_SPEAKERS
+    img_candidates: dict[int, list[tuple[int, int]]] = {}
     for cid_u, recs_u in char_udata_raw.items():
-        for _fn_u, _ix_u, u_u in recs_u:
+        for fn_u, _ix_u, u_u in recs_u:
+            is_trial_or_vs = 1 if fn_u.upper().startswith(("UDATAT", "UDATAV")) else 0
             for pid_u in (int(u_u.get("imgId", 0)), int(u_u.get("bfId", 0))):
                 if cid_u == 132 and pid_u == 123:
                     continue
                 if pid_u > 0:
-                    img_candidates.setdefault(pid_u, []).append(cid_u)
+                    img_candidates.setdefault(pid_u, []).append((is_trial_or_vs, cid_u))
 
     img_to_char_id: dict[int, int] = {}
-    for pid_u, cids_u in img_candidates.items():
-        best_cid = min(
-            set(cids_u),
-            key=lambda c: (
-                0 if char_by_id.get(c, {}).get("isPlayable") else 1,
-                0 if char_by_id.get(c, {}).get("role") == "boss" else 1,
-                c,
+    for pid_u, pairs_u in img_candidates.items():
+        _t_best, best_cid = min(
+            set(pairs_u),
+            key=lambda tc: (
+                tc[0],
+                0 if char_by_id.get(tc[1], {}).get("isPlayable") else 1,
+                0 if char_by_id.get(tc[1], {}).get("role") == "boss" else 1,
+                tc[1],
             ),
         )
         img_to_char_id[pid_u] = best_cid
@@ -4002,7 +4004,11 @@ def main():
 
             file_id = f"{category}_{stem}"
             file_payload: dict[str, Any] = {"entries": merged_entries}
-            apply_contextual_speakers_to_file(file_id, file_payload)
+            apply_contextual_speakers_to_file(
+                file_id,
+                file_payload,
+                {c["id"]: c["name"] for c in characters},
+            )
             dlg_title = TITLE_OVERRIDES.get(file_id) or build_dialogue_title(stem, merged_entries)
             dlg_record_ids[file_id] = {int(me["recordId"]) for me in merged_entries if me.get("recordId") is not None}
             dlg_entries_by_fid[file_id] = merged_entries

@@ -747,6 +747,48 @@ def main() -> int:
     if len(char_by_id.get(261, {}).get("dialogueRefs") or []) < 4:
         errors.append(f"characters.json: Mimae (#261) expected >=4 dialogueRefs, got {len(char_by_id.get(261, {}).get('dialogueRefs') or [])}")
 
+    # Verify Ellet (pid=19), Village Boy (pid=97), Empress Carla (pid=177), San (pid=61), Marshall (pid=43), Pike (pid=267), Shadow Bishop split (pid=156), Celine (pid=5), Sir Albert (pid=385), Prince Ronald (pid=370)
+    for fn_el in ("MG1_GEVMSG10.json", "MG1_GEVMSG19.json"):
+        fd_el = json.loads((data_dir / "dialogues/files" / fn_el).read_text("utf-8"))
+        for ent_el in fd_el.get("entries", []):
+            for tr_el in ent_el.get("turns") or []:
+                if tr_el.get("speakerPortraitId") == 19:
+                    if tr_el.get("speakerCharId") is not None or (tr_el.get("speakerName") or {}).get("en") != "Ellet":
+                        errors.append(f"{fn_el}: pid=19 must be Ellet (cid=None), got cid={tr_el.get('speakerCharId')} name={tr_el.get('speakerName')!r}")
+                        break
+    mb10_json = json.loads((data_dir / "dialogues/files/MB1_MB10.json").read_text("utf-8"))
+    for tr_10 in (t for ent in mb10_json.get("entries", []) for t in ent.get("turns", [])):
+        if tr_10.get("speakerPortraitId") == 97 and tr_10.get("speakerCharId") == 65:
+            errors.append("MB1_MB10.json: pid=97 must NOT be Plum (#65)")
+        if tr_10.get("speakerPortraitId") == 43 and tr_10.get("speakerCharId") != 151:
+            errors.append(f"MB1_MB10.json: pid=43 expected Marshall (#151), got {tr_10.get('speakerCharId')}")
+    mb31_json = json.loads((data_dir / "dialogues/files/MB1_MB31.json").read_text("utf-8"))
+    for tr_31 in (t for ent in mb31_json.get("entries", []) for t in ent.get("turns", [])):
+        if tr_31.get("speakerPortraitId") == 177 and tr_31.get("speakerCharId") != 162:
+            errors.append(f"MB1_MB31.json: pid=177 expected Carla (#162), got {tr_31.get('speakerCharId')}")
+    mb145_json = json.loads((data_dir / "dialogues/files/MB1_MB145.json").read_text("utf-8"))
+    for tr_145 in (t for ent in mb145_json.get("entries", []) for t in ent.get("turns", [])):
+        if tr_145.get("speakerPortraitId") == 267 and tr_145.get("speakerCharId") != 148:
+            errors.append(f"MB1_MB145.json: pid=267 expected Pike (#148), got {tr_145.get('speakerCharId')}")
+    for fn_sb, exp_sb in (("MB1_MB102.json", 167), ("MB1_MB131.json", 101), ("MB1_MB132.json", 238), ("MB1_MB133.json", 100)):
+        fd_sb = json.loads((data_dir / "dialogues/files" / fn_sb).read_text("utf-8"))
+        for tr_sb in (t for ent in fd_sb.get("entries", []) for t in ent.get("turns", [])):
+            if tr_sb.get("speakerPortraitId") == 156 and tr_sb.get("speakerCharId") != exp_sb:
+                errors.append(f"{fn_sb}: pid=156 expected charId={exp_sb}, got {tr_sb.get('speakerCharId')}")
+                break
+    mb140_json = json.loads((data_dir / "dialogues/files/MB1_MB140.json").read_text("utf-8"))
+    if not any(t.get("speakerPortraitId") == 61 and t.get("speakerCharId") == 33 for ent in mb140_json.get("entries", []) for t in ent.get("turns", [])):
+        errors.append("MB1_MB140.json: expected pid=61 -> San (#33)")
+    gev20_json = json.loads((data_dir / "dialogues/files/MG1_GEVMSG20.json").read_text("utf-8"))
+    gev20_turns = [t for ent in gev20_json.get("entries", []) for t in ent.get("turns", [])]
+    if any(t.get("speakerPortraitId") == 385 and (t.get("speakerName") or {}).get("en") != "Sir Albert" for t in gev20_turns):
+        errors.append("MG1_GEVMSG20.json: pid=385 expected 'Sir Albert'")
+    if any(t.get("speakerPortraitId") == 370 and (t.get("speakerName") or {}).get("en") != "Prince Ronald" for t in gev20_turns):
+        errors.append("MG1_GEVMSG20.json: pid=370 expected 'Prince Ronald'")
+    mb19_json = json.loads((data_dir / "dialogues/files/MB1_MB19.json").read_text("utf-8"))
+    if not any(t.get("speakerPortraitId") == 5 and t.get("speakerCharId") == 262 for ent in mb19_json.get("entries", []) for t in ent.get("turns", [])):
+        errors.append("MB1_MB19.json: expected pid=5 -> Celine (#262)")
+
     file_en_pct = (files_en * 100.0 / total_dlg_files) if total_dlg_files else 0.0
     file_vi_pct = (files_vi * 100.0 / total_dlg_files) if total_dlg_files else 0.0
     rec_en_pct = (rec_en * 100.0 / rec_total) if rec_total else 0.0

@@ -1900,7 +1900,14 @@
 									en: 'Recruit Ezekiel at Welt Palace (Pick 1 or Pick 2) and keep him alive. He is required at Split 3 to stop Kreiss and Letena from deserting.',
 									ja: '選択加入でエゼキエルを迎え、生存させる（第3次編成時の離脱防止イベントに必須）。',
 									vi: 'Chiêu mộ Ezekiel ở Hoàng cung Welt (Lượt 1 hoặc 2) và giữ anh sống sót để ngăn Kreiss & Letena bỏ đi ở Chia quân 3.'
-								}
+								},
+								dialogues: [
+									{
+										fileId: 'MG1_GEVMSG10',
+										recordIds: [78],
+										label: { en: 'Ezekiel Visits Ellet & Letena (GEVMSG10)', ja: 'エゼキエル帰郷会話 (GEVMSG10)', vi: 'Ezekiel thăm Ellet & Letena (GEVMSG10)' }
+									}
+								]
 							},
 							{
 								step: 2,
@@ -1911,7 +1918,8 @@
 									en: 'Assign BOTH Kreiss and Arkis to Holmes’s army so they can visit Verje together.',
 									ja: 'クライスとアーキスの両方をホームズ隊に編入する。',
 									vi: 'Xếp CẢ HAI Kreiss và Arkis vào đội của Holmes để kích hoạt các sự kiện ở Verje.'
-								}
+								},
+								dialogues: []
 							},
 							{
 								step: 3,
@@ -1922,7 +1930,14 @@
 									en: 'Enter Verje Town with Holmes while both Kreiss and Arkis are alive to trigger the first Letena cutscene.',
 									ja: 'クライス＆アーキス生存状態でホームズ隊がヴェルジェに入ると最初のイベントが発生。',
 									vi: 'Đưa Holmes vào thị trấn Verje khi Kreiss và Arkis đều còn sống để mở đoạn hội thoại đầu tiên.'
-								}
+								},
+								dialogues: [
+									{
+										fileId: 'MG1_GEVMSG10',
+										recordIds: [79],
+										label: { en: 'Verje Visit #1: Brooch & Meeting (GEVMSG10)', ja: 'ヴェルジェ訪問1回目 (GEVMSG10)', vi: 'Ghé Verje lần 1: Trâm cài & Gặp gỡ (GEVMSG10)' }
+									}
+								]
 							},
 							{
 								step: 4,
@@ -1933,7 +1948,14 @@
 									en: 'Enter Verje with Kreiss carrying an Elixir (consumed in the event).',
 									ja: 'クライスに「いやしのしずく」を持たせてヴェルジェに入る（イベントで消費）。',
 									vi: 'Để Kreiss mang theo bình Elixir (いやしのしずく) vào Verje (vật phẩm sẽ bị tiêu hao).'
-								}
+								},
+								dialogues: [
+									{
+										fileId: 'MG1_GEVMSG19',
+										recordIds: [81],
+										label: { en: 'Verje Visit #2: Elixir Gift (GEVMSG19)', ja: 'ヴェルジェ訪問2回目：いやしのしずく (GEVMSG19)', vi: 'Ghé Verje lần 2: Tặng Elixir (GEVMSG19)' }
+									}
+								]
 							},
 							{
 								step: 5,
@@ -1944,7 +1966,19 @@
 									en: 'Enter Verje with Kreiss carrying a Miracle Charm / Amulet (consumed in the event).',
 									ja: 'クライスに「おまもり」を持たせてヴェルジェに入る（イベントで消費）。',
 									vi: 'Để Kreiss mang theo Miracle Charm / Amulet (おまもり) vào Verje (sẽ bị tiêu hao).'
-								}
+								},
+								dialogues: [
+									{
+										fileId: 'MG1_GEVMSG19',
+										recordIds: [82],
+										label: { en: 'Verje Visit #3: Flowers (GEVMSG19)', ja: 'ヴェルジェ訪問3回目：花束 (GEVMSG19)', vi: 'Ghé Verje lần 3: Tặng hoa (GEVMSG19)' }
+									},
+									{
+										fileId: 'MG1_GEVMSG19',
+										recordIds: [83],
+										label: { en: 'Follow-Up: Letena Leaves for Kreiss (GEVMSG19)', ja: '後日談：レティーナ旅立ち (GEVMSG19)', vi: 'Hậu sự kiện: Letena đi tìm Kreiss (GEVMSG19)' }
+									}
+								]
 							},
 							{
 								step: 6,
@@ -1955,7 +1989,8 @@
 									en: 'Move Kreiss back to Runan’s army so he can deploy on Map 25 (BM28).',
 									ja: 'クライスをリュナン隊へ移籍させ、第25章 (BM28) に出撃できるようにする。',
 									vi: 'Chuyển Kreiss sang quân của Runan để anh có thể xuất trận ở Chương 25 (BM28).'
-								}
+								},
+								dialogues: []
 							},
 							{
 								step: 7,
@@ -1966,7 +2001,29 @@
 									en: 'Have Kreiss defeat boss Mark (マルコ, shown in some fan notes as "Marco"), then have Kreiss visit the bottom-left house at (7, 22) — Letena joins! (If any step was missed, Rebecca joins instead.)',
 									ja: 'クライスでボス「マルコ」を撃破し、南西の民家 (7, 22) をクライスで訪問するとレティーナが加入！',
 									vi: 'Cho Kreiss hạ boss Mark (マルコ / Marco), sau đó cho Kreiss vào ngôi nhà góc dưới bên trái (7, 22) — Letena sẽ gia nhập! (Nếu thiếu bước nào, Rebecca sẽ vào thay.)'
-								}
+								},
+								dialogues: [
+									{
+										fileId: 'MB1_MB142',
+										recordIds: [1],
+										label: { en: 'Mark Leaves Letena at Village (MB142)', ja: 'マルコとレティーナ (MB142)', vi: 'Mark gửi Letena ở làng (MB142)' }
+									},
+									{
+										fileId: 'MB1_MB37',
+										recordIds: [6, 7],
+										label: { en: 'Kreiss vs. Mark Duel (MB37)', ja: 'クライス vs マルコ (MB37)', vi: 'Kreiss đấu Mark (MB37)' }
+									},
+									{
+										fileId: 'MB1_MB37',
+										recordIds: [8],
+										label: { en: 'House (7, 22): Letena Joins (MB37)', ja: '民家(7,22)：レティーナ加入 (MB37)', vi: 'Nhà (7, 22): Thu phục Letena (MB37)' }
+									},
+									{
+										fileId: 'MB1_MB37',
+										recordIds: [5],
+										label: { en: 'House (7, 22) Alt: Rebecca Joins (MB37)', ja: '民家(7,22)分岐：リベカ加入 (MB37)', vi: 'Nhà (7, 22) Nhánh khác: Thu phục Rebecca (MB37)' }
+									}
+								]
 							},
 							{
 								step: 8,
@@ -1977,25 +2034,59 @@
 									en: 'Letena asks Kreiss to leave with her. Because you recruited Ezekiel, he intervenes and both Kreiss & Letena stay in your army.',
 									ja: 'レティーナがクライスに離脱を誘うが、エゼキエルが仲間にいれば説得して二人とも残留する。',
 									vi: 'Letena rủ Kreiss rời quân ngũ. Nhờ có Ezekiel trong đội, anh sẽ can ngăn và giữ cả Kreiss lẫn Letena ở lại.'
-								}
+								},
+								dialogues: [
+									{
+										fileId: 'MG1_GEVMSG66',
+										recordIds: [187, 188, 189, 65726],
+										label: { en: 'Split 3 Plea & All 3 Outcomes (GEVMSG66)', ja: '第3編成：離脱分岐イベント (GEVMSG66)', vi: 'Chia quân 3: Lời cầu xin & 3 kết cục (GEVMSG66)' }
+									},
+									{
+										fileId: 'MG1_GEVMSG42',
+										recordIds: [465, 466],
+										label: { en: 'Epilogue: Return to Verje (GEVMSG42)', ja: '後日談：ヴェルジェ帰還 (GEVMSG42)', vi: 'Hậu truyện: Trở về Verje (GEVMSG42)' }
+									}
+								]
 							}
 						] as st (st.step)}
-							<div class="rounded-xl border border-trs-border bg-trs-surface p-3.5">
-								<div class="mb-2 flex items-center gap-2">
-									<span class="flex size-6 shrink-0 items-center justify-center rounded-full border border-[#2b1e10] bg-[#c89a3c] font-mono text-xs font-extrabold text-[#2b1e10]">
-										{st.step}
-									</span>
-									<h3 class="font-display text-sm font-bold text-trs-heading">{loc(st.title)}</h3>
+							<div class="trs-scroll-inset flex flex-col justify-between gap-2.5 p-3.5">
+								<div>
+									<div class="mb-2 flex items-center gap-2">
+										<span class="flex size-6 shrink-0 items-center justify-center rounded-full border border-[#2b1e10] bg-[#c89a3c] font-mono text-xs font-extrabold text-[#2b1e10]">
+											{st.step}
+										</span>
+										<h3 class="font-display text-sm font-bold text-trs-heading">{loc(st.title)}</h3>
+									</div>
+									<p class="mb-2.5 text-xs leading-relaxed text-trs-ink">{loc(st.body)}</p>
+									<div class="flex flex-wrap items-center gap-1.5">
+										{#each st.cids as cid (cid)}
+											{@render charChip(cid, `#${cid}`)}
+										{/each}
+										{#each st.items as iid (iid)}
+											{@render itemChip(iid, `#${iid}`)}
+										{/each}
+									</div>
 								</div>
-								<p class="mb-2.5 text-xs leading-relaxed text-trs-ink">{loc(st.body)}</p>
-								<div class="flex flex-wrap items-center gap-1.5">
-									{#each st.cids as cid (cid)}
-										{@render charChip(cid, `#${cid}`)}
-									{/each}
-									{#each st.items as iid (iid)}
-										{@render itemChip(iid, `#${iid}`)}
-									{/each}
-								</div>
+								{#if st.dialogues.length > 0}
+									<div class="flex flex-wrap items-center gap-1.5 border-t border-trs-border/60 pt-2">
+										{#each st.dialogues as dlg (`step-${st.step}-${dlg.fileId}-${dlg.recordIds.join('-')}`)}
+											<button
+												type="button"
+												onclick={() =>
+													(dialogueModalState = {
+														fileId: dlg.fileId,
+														highlightRecordId: dlg.recordIds[0] ?? null,
+														highlightRecordIds: dlg.recordIds,
+														title: loc(dlg.label)
+													})}
+												class="inline-flex items-center gap-1.5 rounded-lg border border-[#8f7a3e] bg-[#efe4c2] px-2.5 py-1 text-[11px] font-bold text-[#2b1e10] transition hover:border-[#6e440c] hover:bg-[#e5d5a7]"
+											>
+												<MessageSquareText class="size-3.5 shrink-0 text-trs-gold-strong" aria-hidden="true" />
+												<span>{loc(dlg.label)}</span>
+											</button>
+										{/each}
+									</div>
+								{/if}
 							</div>
 						{/each}
 					</div>

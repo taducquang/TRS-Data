@@ -1181,9 +1181,9 @@
         "fileId": "MB1_MB31",
         "file": "MB31.MES",
         "title": {
-          "en": "Story Event 31 (MB31) — Guenchaos, Sierra, Meriel",
-          "ja": "ストーリー会話 31 (MB31) — グエンカオス・シエラ・メリエル",
-          "vi": "Hội thoại Cốt truyện 31 (MB31) — GUEN CHAOS, SHERRA, MERIEL"
+          "en": "Story Event 31 (MB31) — Carla, Sierra, Meriel",
+          "ja": "ストーリー会話 31 (MB31) — カルラ・シエラ・メリエル",
+          "vi": "Hội thoại Cốt truyện 31 (MB31) — Ca Lâu La, SHERRA, MERIEL"
         },
         "recordId": 5,
         "sceneIndex": 5,
@@ -1197,9 +1197,9 @@
         "fileId": "MB1_MB31",
         "file": "MB31.MES",
         "title": {
-          "en": "Story Event 31 (MB31) — Guenchaos, Sierra, Meriel",
-          "ja": "ストーリー会話 31 (MB31) — グエンカオス・シエラ・メリエル",
-          "vi": "Hội thoại Cốt truyện 31 (MB31) — GUEN CHAOS, SHERRA, MERIEL"
+          "en": "Story Event 31 (MB31) — Carla, Sierra, Meriel",
+          "ja": "ストーリー会話 31 (MB31) — カルラ・シエラ・メリエル",
+          "vi": "Hội thoại Cốt truyện 31 (MB31) — Ca Lâu La, SHERRA, MERIEL"
         },
         "recordId": 6,
         "sceneIndex": 6,
@@ -1213,9 +1213,9 @@
         "fileId": "MB1_MB31",
         "file": "MB31.MES",
         "title": {
-          "en": "Story Event 31 (MB31) — Guenchaos, Sierra, Meriel",
-          "ja": "ストーリー会話 31 (MB31) — グエンカオス・シエラ・メリエル",
-          "vi": "Hội thoại Cốt truyện 31 (MB31) — GUEN CHAOS, SHERRA, MERIEL"
+          "en": "Story Event 31 (MB31) — Carla, Sierra, Meriel",
+          "ja": "ストーリー会話 31 (MB31) — カルラ・シエラ・メリエル",
+          "vi": "Hội thoại Cốt truyện 31 (MB31) — Ca Lâu La, SHERRA, MERIEL"
         },
         "recordId": 8,
         "sceneIndex": 8,
@@ -1309,9 +1309,9 @@
         "fileId": "MB1_MB37",
         "file": "MB37.MES",
         "title": {
-          "en": "Story Event 37 (MB37) — Plum, Naval Instructor, Zepp",
-          "ja": "ストーリー会話 37 (MB37) — プラム・海軍教官・ゼップ",
-          "vi": "Hội thoại Cốt truyện 37 (MB37) — PLUM, Giáo quan hải quân, ZEPP"
+          "en": "Story Event 37 (MB37) — Village Boy, Skill Instructor, Zepp",
+          "ja": "ストーリー会話 37 (MB37) — 村の少年・スキル教官・ゼップ",
+          "vi": "Hội thoại Cốt truyện 37 (MB37) — Cậu bé làng, Giáo quan kỹ năng, ZEPP"
         },
         "recordId": 9,
         "sceneIndex": 9,
@@ -1325,9 +1325,9 @@
         "fileId": "MB1_MB37",
         "file": "MB37.MES",
         "title": {
-          "en": "Story Event 37 (MB37) — Plum, Naval Instructor, Zepp",
-          "ja": "ストーリー会話 37 (MB37) — プラム・海軍教官・ゼップ",
-          "vi": "Hội thoại Cốt truyện 37 (MB37) — PLUM, Giáo quan hải quân, ZEPP"
+          "en": "Story Event 37 (MB37) — Village Boy, Skill Instructor, Zepp",
+          "ja": "ストーリー会話 37 (MB37) — 村の少年・スキル教官・ゼップ",
+          "vi": "Hội thoại Cốt truyện 37 (MB37) — Cậu bé làng, Giáo quan kỹ năng, ZEPP"
         },
         "recordId": 65551,
         "sceneIndex": 15,
@@ -2269,9 +2269,9 @@
         "fileId": "MB1_MB69",
         "file": "MB69.MES",
         "title": {
-          "en": "Story Event 69 (MB69) — Felip, Noble Lady, Eugen",
-          "ja": "ストーリー会話 69 (MB69) — フィリップ・貴族の娘・オイゲン",
-          "vi": "Hội thoại Cốt truyện 69 (MB69) — PHILIP, Tiểu thư quý tộc, Oigen"
+          "en": "Story Event 69 (MB69) — Felip, Carina, Eugen",
+          "ja": "ストーリー会話 69 (MB69) — フィリップ・カリーナ・オイゲン",
+          "vi": "Hội thoại Cốt truyện 69 (MB69) — PHILIP, Carina, Oigen"
         },
         "recordId": 65536,
         "sceneIndex": 0,
@@ -2429,9 +2429,9 @@
         "fileId": "MB1_MB76",
         "file": "MB76.MES",
         "title": {
-          "en": "Story Event 76 (MB76) — Tia, Richard, Holmes",
-          "ja": "ストーリー会話 76 (MB76) — ティーエ・リチャード・ホームズ",
-          "vi": "Hội thoại Cốt truyện 76 (MB76) — TIA, RICHARD, HOLMES"
+          "en": "Story Event 76 (MB76) — Richard, Tia, Holmes",
+          "ja": "ストーリー会話 76 (MB76) — リチャード・ティーエ・ホームズ",
+          "vi": "Hội thoại Cốt truyện 76 (MB76) — RICHARD, TIA, HOLMES"
         },
         "recordId": 65539,
         "sceneIndex": 3,
@@ -2541,9 +2541,9 @@
         "fileId": "MB1_MB300",
         "file": "MB300.MES",
         "title": {
-          "en": "Epilogue & Bonus Event 300 (MB300) — Runan, Enteh",
-          "ja": "終盤・特別会話 300 (MB300) — リュナン・エンテ",
-          "vi": "Hội thoại Hậu truyện 300 (MB300) — RUNAN, ENTEH"
+          "en": "Epilogue & Bonus Event 300 (MB300) — Runan, Enteh, Partner (Debug)",
+          "ja": "終盤・特別会話 300 (MB300) — リュナン・エンテ・パートナー（デバッグ）",
+          "vi": "Hội thoại Hậu truyện 300 (MB300) — RUNAN, ENTEH, Đồng hành (Debug)"
         },
         "recordId": 1,
         "sceneIndex": 0,
@@ -2557,9 +2557,9 @@
         "fileId": "MB1_MB300",
         "file": "MB300.MES",
         "title": {
-          "en": "Epilogue & Bonus Event 300 (MB300) — Runan, Enteh",
-          "ja": "終盤・特別会話 300 (MB300) — リュナン・エンテ",
-          "vi": "Hội thoại Hậu truyện 300 (MB300) — RUNAN, ENTEH"
+          "en": "Epilogue & Bonus Event 300 (MB300) — Runan, Enteh, Partner (Debug)",
+          "ja": "終盤・特別会話 300 (MB300) — リュナン・エンテ・パートナー（デバッグ）",
+          "vi": "Hội thoại Hậu truyện 300 (MB300) — RUNAN, ENTEH, Đồng hành (Debug)"
         },
         "recordId": 2,
         "sceneIndex": 1,
@@ -2573,9 +2573,9 @@
         "fileId": "MB1_MB300",
         "file": "MB300.MES",
         "title": {
-          "en": "Epilogue & Bonus Event 300 (MB300) — Runan, Enteh",
-          "ja": "終盤・特別会話 300 (MB300) — リュナン・エンテ",
-          "vi": "Hội thoại Hậu truyện 300 (MB300) — RUNAN, ENTEH"
+          "en": "Epilogue & Bonus Event 300 (MB300) — Runan, Enteh, Partner (Debug)",
+          "ja": "終盤・特別会話 300 (MB300) — リュナン・エンテ・パートナー（デバッグ）",
+          "vi": "Hội thoại Hậu truyện 300 (MB300) — RUNAN, ENTEH, Đồng hành (Debug)"
         },
         "recordId": 3,
         "sceneIndex": 2,
@@ -2589,9 +2589,9 @@
         "fileId": "MB1_MB300",
         "file": "MB300.MES",
         "title": {
-          "en": "Epilogue & Bonus Event 300 (MB300) — Runan, Enteh",
-          "ja": "終盤・特別会話 300 (MB300) — リュナン・エンテ",
-          "vi": "Hội thoại Hậu truyện 300 (MB300) — RUNAN, ENTEH"
+          "en": "Epilogue & Bonus Event 300 (MB300) — Runan, Enteh, Partner (Debug)",
+          "ja": "終盤・特別会話 300 (MB300) — リュナン・エンテ・パートナー（デバッグ）",
+          "vi": "Hội thoại Hậu truyện 300 (MB300) — RUNAN, ENTEH, Đồng hành (Debug)"
         },
         "recordId": 65540,
         "sceneIndex": 3,
@@ -2733,9 +2733,9 @@
         "fileId": "MG1_GEVMSG11",
         "file": "GEVMSG11.MES",
         "title": {
-          "en": "Runan Route Interlude 11 — Richard, Tia, Runan",
-          "ja": "リュナン編 幕間イベント 11 — リチャード・ティーエ・リュナン",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Runan 11 — RICHARD, TIA, RUNAN"
+          "en": "Runan Route Interlude 11 — System (Debug), Richard, Tia",
+          "ja": "リュナン編 幕間イベント 11 — システム（デバッグ）・リチャード・ティーエ",
+          "vi": "Sự kiện Chuyển tiếp Tuyến Runan 11 — Hệ thống (Debug), RICHARD, TIA"
         },
         "recordId": 16,
         "sceneIndex": 2,
@@ -2749,9 +2749,9 @@
         "fileId": "MG1_GEVMSG11",
         "file": "GEVMSG11.MES",
         "title": {
-          "en": "Runan Route Interlude 11 — Richard, Tia, Runan",
-          "ja": "リュナン編 幕間イベント 11 — リチャード・ティーエ・リュナン",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Runan 11 — RICHARD, TIA, RUNAN"
+          "en": "Runan Route Interlude 11 — System (Debug), Richard, Tia",
+          "ja": "リュナン編 幕間イベント 11 — システム（デバッグ）・リチャード・ティーエ",
+          "vi": "Sự kiện Chuyển tiếp Tuyến Runan 11 — Hệ thống (Debug), RICHARD, TIA"
         },
         "recordId": 65554,
         "sceneIndex": 3,
@@ -2877,9 +2877,9 @@
         "fileId": "MG1_GEVMSG20",
         "file": "GEVMSG20.MES",
         "title": {
-          "en": "Runan Route Interlude 20 — Runan, Eugen, King Albert",
-          "ja": "リュナン編 幕間イベント 20 — リュナン・オイゲン・アルバート王",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Runan 20 — RUNAN, Oigen, Vua Albert"
+          "en": "Runan Route Interlude 20 — Runan, Eugen, Sir Albert",
+          "ja": "リュナン編 幕間イベント 20 — リュナン・オイゲン・騎士アルバート",
+          "vi": "Sự kiện Chuyển tiếp Tuyến Runan 20 — RUNAN, Oigen, Hiệp sĩ Albert"
         },
         "recordId": 85,
         "sceneIndex": 0,
@@ -5190,9 +5190,9 @@
         "fileId": "MB1_MB37",
         "file": "MB37.MES",
         "title": {
-          "en": "Story Event 37 (MB37) — Plum, Naval Instructor, Zepp",
-          "ja": "ストーリー会話 37 (MB37) — プラム・海軍教官・ゼップ",
-          "vi": "Hội thoại Cốt truyện 37 (MB37) — PLUM, Giáo quan hải quân, ZEPP"
+          "en": "Story Event 37 (MB37) — Village Boy, Skill Instructor, Zepp",
+          "ja": "ストーリー会話 37 (MB37) — 村の少年・スキル教官・ゼップ",
+          "vi": "Hội thoại Cốt truyện 37 (MB37) — Cậu bé làng, Giáo quan kỹ năng, ZEPP"
         },
         "recordId": 6,
         "sceneIndex": 6,
@@ -5206,9 +5206,9 @@
         "fileId": "MB1_MB37",
         "file": "MB37.MES",
         "title": {
-          "en": "Story Event 37 (MB37) — Plum, Naval Instructor, Zepp",
-          "ja": "ストーリー会話 37 (MB37) — プラム・海軍教官・ゼップ",
-          "vi": "Hội thoại Cốt truyện 37 (MB37) — PLUM, Giáo quan hải quân, ZEPP"
+          "en": "Story Event 37 (MB37) — Village Boy, Skill Instructor, Zepp",
+          "ja": "ストーリー会話 37 (MB37) — 村の少年・スキル教官・ゼップ",
+          "vi": "Hội thoại Cốt truyện 37 (MB37) — Cậu bé làng, Giáo quan kỹ năng, ZEPP"
         },
         "recordId": 7,
         "sceneIndex": 7,
@@ -5222,9 +5222,9 @@
         "fileId": "MB1_MB37",
         "file": "MB37.MES",
         "title": {
-          "en": "Story Event 37 (MB37) — Plum, Naval Instructor, Zepp",
-          "ja": "ストーリー会話 37 (MB37) — プラム・海軍教官・ゼップ",
-          "vi": "Hội thoại Cốt truyện 37 (MB37) — PLUM, Giáo quan hải quân, ZEPP"
+          "en": "Story Event 37 (MB37) — Village Boy, Skill Instructor, Zepp",
+          "ja": "ストーリー会話 37 (MB37) — 村の少年・スキル教官・ゼップ",
+          "vi": "Hội thoại Cốt truyện 37 (MB37) — Cậu bé làng, Giáo quan kỹ năng, ZEPP"
         },
         "recordId": 8,
         "sceneIndex": 8,
@@ -6046,9 +6046,9 @@
         "fileId": "MB1_MB37",
         "file": "MB37.MES",
         "title": {
-          "en": "Story Event 37 (MB37) — Plum, Naval Instructor, Zepp",
-          "ja": "ストーリー会話 37 (MB37) — プラム・海軍教官・ゼップ",
-          "vi": "Hội thoại Cốt truyện 37 (MB37) — PLUM, Giáo quan hải quân, ZEPP"
+          "en": "Story Event 37 (MB37) — Village Boy, Skill Instructor, Zepp",
+          "ja": "ストーリー会話 37 (MB37) — 村の少年・スキル教官・ゼップ",
+          "vi": "Hội thoại Cốt truyện 37 (MB37) — Cậu bé làng, Giáo quan kỹ năng, ZEPP"
         },
         "recordId": 65551,
         "sceneIndex": 15,
@@ -6936,9 +6936,9 @@
         "fileId": "MB1_MB31",
         "file": "MB31.MES",
         "title": {
-          "en": "Story Event 31 (MB31) — Guenchaos, Sierra, Meriel",
-          "ja": "ストーリー会話 31 (MB31) — グエンカオス・シエラ・メリエル",
-          "vi": "Hội thoại Cốt truyện 31 (MB31) — GUEN CHAOS, SHERRA, MERIEL"
+          "en": "Story Event 31 (MB31) — Carla, Sierra, Meriel",
+          "ja": "ストーリー会話 31 (MB31) — カルラ・シエラ・メリエル",
+          "vi": "Hội thoại Cốt truyện 31 (MB31) — Ca Lâu La, SHERRA, MERIEL"
         },
         "recordId": 7,
         "sceneIndex": 7,
@@ -10925,9 +10925,9 @@
         "fileId": "MB1_MB300",
         "file": "MB300.MES",
         "title": {
-          "en": "Epilogue & Bonus Event 300 (MB300) — Runan, Enteh",
-          "ja": "終盤・特別会話 300 (MB300) — リュナン・エンテ",
-          "vi": "Hội thoại Hậu truyện 300 (MB300) — RUNAN, ENTEH"
+          "en": "Epilogue & Bonus Event 300 (MB300) — Runan, Enteh, Partner (Debug)",
+          "ja": "終盤・特別会話 300 (MB300) — リュナン・エンテ・パートナー（デバッグ）",
+          "vi": "Hội thoại Hậu truyện 300 (MB300) — RUNAN, ENTEH, Đồng hành (Debug)"
         },
         "recordId": 1,
         "sceneIndex": 0,
@@ -12593,9 +12593,9 @@
         "fileId": "MB1_MB130",
         "file": "MB130.MES",
         "title": {
-          "en": "Island & Location Event 130 (MB130) — Nevkha, Ezrael, Imperial Officer",
-          "ja": "拠点・ダンジョン会話 130 (MB130) — ネブカ・エズレル・帝国将校",
-          "vi": "Hội thoại Đảo & Địa điểm 130 (MB130) — NEBUKA, ESREL, Sĩ quan Đế quốc"
+          "en": "Island & Location Event 130 (MB130) — Nevkha, Shadow Bishop, Imperial Officer",
+          "ja": "拠点・ダンジョン会話 130 (MB130) — ネブカ・暗黒司祭・帝国将校",
+          "vi": "Hội thoại Đảo & Địa điểm 130 (MB130) — NEBUKA, Tư tế Hắc ám, Sĩ quan Đế quốc"
         },
         "recordId": 2,
         "sceneIndex": 2,
@@ -12609,9 +12609,9 @@
         "fileId": "MB1_MB130",
         "file": "MB130.MES",
         "title": {
-          "en": "Island & Location Event 130 (MB130) — Nevkha, Ezrael, Imperial Officer",
-          "ja": "拠点・ダンジョン会話 130 (MB130) — ネブカ・エズレル・帝国将校",
-          "vi": "Hội thoại Đảo & Địa điểm 130 (MB130) — NEBUKA, ESREL, Sĩ quan Đế quốc"
+          "en": "Island & Location Event 130 (MB130) — Nevkha, Shadow Bishop, Imperial Officer",
+          "ja": "拠点・ダンジョン会話 130 (MB130) — ネブカ・暗黒司祭・帝国将校",
+          "vi": "Hội thoại Đảo & Địa điểm 130 (MB130) — NEBUKA, Tư tế Hắc ám, Sĩ quan Đế quốc"
         },
         "recordId": 6,
         "sceneIndex": 6,
@@ -12625,9 +12625,9 @@
         "fileId": "MB1_MB130",
         "file": "MB130.MES",
         "title": {
-          "en": "Island & Location Event 130 (MB130) — Nevkha, Ezrael, Imperial Officer",
-          "ja": "拠点・ダンジョン会話 130 (MB130) — ネブカ・エズレル・帝国将校",
-          "vi": "Hội thoại Đảo & Địa điểm 130 (MB130) — NEBUKA, ESREL, Sĩ quan Đế quốc"
+          "en": "Island & Location Event 130 (MB130) — Nevkha, Shadow Bishop, Imperial Officer",
+          "ja": "拠点・ダンジョン会話 130 (MB130) — ネブカ・暗黒司祭・帝国将校",
+          "vi": "Hội thoại Đảo & Địa điểm 130 (MB130) — NEBUKA, Tư tế Hắc ám, Sĩ quan Đế quốc"
         },
         "recordId": 65545,
         "sceneIndex": 9,
@@ -14020,9 +14020,9 @@
         "fileId": "MB1_MB31",
         "file": "MB31.MES",
         "title": {
-          "en": "Story Event 31 (MB31) — Guenchaos, Sierra, Meriel",
-          "ja": "ストーリー会話 31 (MB31) — グエンカオス・シエラ・メリエル",
-          "vi": "Hội thoại Cốt truyện 31 (MB31) — GUEN CHAOS, SHERRA, MERIEL"
+          "en": "Story Event 31 (MB31) — Carla, Sierra, Meriel",
+          "ja": "ストーリー会話 31 (MB31) — カルラ・シエラ・メリエル",
+          "vi": "Hội thoại Cốt truyện 31 (MB31) — Ca Lâu La, SHERRA, MERIEL"
         },
         "recordId": 65545,
         "sceneIndex": 9,
@@ -14132,9 +14132,9 @@
         "fileId": "MG1_GEVMSG55",
         "file": "GEVMSG55.MES",
         "title": {
-          "en": "Holmes Route Interlude 55 — Alteran, Holmes, Richard",
-          "ja": "ホームズ編 幕間イベント 55 — アルトラン・ホームズ・リチャード",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 55 — ALTORAN, HOLMES, RICHARD"
+          "en": "Holmes Route Interlude 55 — Mahl Palace Guard, Holmes, Richard",
+          "ja": "ホームズ編 幕間イベント 55 — マール王宮衛兵・ホームズ・リチャード",
+          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 55 — Vệ binh Hoàng cung Mahl, HOLMES, RICHARD"
         },
         "recordId": 142,
         "sceneIndex": 2,
@@ -15936,9 +15936,9 @@
         "fileId": "MB1_MB19",
         "file": "MB19.MES",
         "title": {
-          "en": "Story Event 19 (MB19) — Roger, Julius, Noble Lady",
-          "ja": "ストーリー会話 19 (MB19) — ロジャー・ジュリアス・貴族の娘",
-          "vi": "Hội thoại Cốt truyện 19 (MB19) — ROGER, JULIUS, Tiểu thư quý tộc"
+          "en": "Story Event 19 (MB19) — System (Debug), Roger, Julius",
+          "ja": "ストーリー会話 19 (MB19) — システム（デバッグ）・ロジャー・ジュリアス",
+          "vi": "Hội thoại Cốt truyện 19 (MB19) — Hệ thống (Debug), ROGER, JULIUS"
         },
         "recordId": 1,
         "sceneIndex": 1,
@@ -20016,9 +20016,9 @@
         "fileId": "MB1_MB31",
         "file": "MB31.MES",
         "title": {
-          "en": "Story Event 31 (MB31) — Guenchaos, Sierra, Meriel",
-          "ja": "ストーリー会話 31 (MB31) — グエンカオス・シエラ・メリエル",
-          "vi": "Hội thoại Cốt truyện 31 (MB31) — GUEN CHAOS, SHERRA, MERIEL"
+          "en": "Story Event 31 (MB31) — Carla, Sierra, Meriel",
+          "ja": "ストーリー会話 31 (MB31) — カルラ・シエラ・メリエル",
+          "vi": "Hội thoại Cốt truyện 31 (MB31) — Ca Lâu La, SHERRA, MERIEL"
         },
         "recordId": 2,
         "sceneIndex": 2,
@@ -20032,9 +20032,9 @@
         "fileId": "MB1_MB31",
         "file": "MB31.MES",
         "title": {
-          "en": "Story Event 31 (MB31) — Guenchaos, Sierra, Meriel",
-          "ja": "ストーリー会話 31 (MB31) — グエンカオス・シエラ・メリエル",
-          "vi": "Hội thoại Cốt truyện 31 (MB31) — GUEN CHAOS, SHERRA, MERIEL"
+          "en": "Story Event 31 (MB31) — Carla, Sierra, Meriel",
+          "ja": "ストーリー会話 31 (MB31) — カルラ・シエラ・メリエル",
+          "vi": "Hội thoại Cốt truyện 31 (MB31) — Ca Lâu La, SHERRA, MERIEL"
         },
         "recordId": 3,
         "sceneIndex": 3,
@@ -20096,9 +20096,9 @@
         "fileId": "MG1_GEVMSG20",
         "file": "GEVMSG20.MES",
         "title": {
-          "en": "Runan Route Interlude 20 — Runan, Eugen, King Albert",
-          "ja": "リュナン編 幕間イベント 20 — リュナン・オイゲン・アルバート王",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Runan 20 — RUNAN, Oigen, Vua Albert"
+          "en": "Runan Route Interlude 20 — Runan, Eugen, Sir Albert",
+          "ja": "リュナン編 幕間イベント 20 — リュナン・オイゲン・騎士アルバート",
+          "vi": "Sự kiện Chuyển tiếp Tuyến Runan 20 — RUNAN, Oigen, Hiệp sĩ Albert"
         },
         "recordId": 87,
         "sceneIndex": 2,
@@ -20610,9 +20610,9 @@
         "fileId": "MB1_MB10",
         "file": "MB10.MES",
         "title": {
-          "en": "Story Event 10 (MB10) — Plum, Leonie, Mintz",
-          "ja": "ストーリー会話 10 (MB10) — プラム・レニー・ミンツ",
-          "vi": "Hội thoại Cốt truyện 10 (MB10) — PLUM, LENY, MINTZ"
+          "en": "Story Event 10 (MB10) — Leonie's Brother, Leonie, Mintz",
+          "ja": "ストーリー会話 10 (MB10) — レニーの弟・レニー・ミンツ",
+          "vi": "Hội thoại Cốt truyện 10 (MB10) — Em trai Leonie, LENY, MINTZ"
         },
         "recordId": 0,
         "sceneIndex": 0,
@@ -20626,9 +20626,9 @@
         "fileId": "MB1_MB10",
         "file": "MB10.MES",
         "title": {
-          "en": "Story Event 10 (MB10) — Plum, Leonie, Mintz",
-          "ja": "ストーリー会話 10 (MB10) — プラム・レニー・ミンツ",
-          "vi": "Hội thoại Cốt truyện 10 (MB10) — PLUM, LENY, MINTZ"
+          "en": "Story Event 10 (MB10) — Leonie's Brother, Leonie, Mintz",
+          "ja": "ストーリー会話 10 (MB10) — レニーの弟・レニー・ミンツ",
+          "vi": "Hội thoại Cốt truyện 10 (MB10) — Em trai Leonie, LENY, MINTZ"
         },
         "recordId": 1,
         "sceneIndex": 1,
@@ -20642,9 +20642,9 @@
         "fileId": "MB1_MB10",
         "file": "MB10.MES",
         "title": {
-          "en": "Story Event 10 (MB10) — Plum, Leonie, Mintz",
-          "ja": "ストーリー会話 10 (MB10) — プラム・レニー・ミンツ",
-          "vi": "Hội thoại Cốt truyện 10 (MB10) — PLUM, LENY, MINTZ"
+          "en": "Story Event 10 (MB10) — Leonie's Brother, Leonie, Mintz",
+          "ja": "ストーリー会話 10 (MB10) — レニーの弟・レニー・ミンツ",
+          "vi": "Hội thoại Cốt truyện 10 (MB10) — Em trai Leonie, LENY, MINTZ"
         },
         "recordId": 9,
         "sceneIndex": 9,
@@ -21118,9 +21118,9 @@
         "fileId": "MB1_MB17",
         "file": "MB17.MES",
         "title": {
-          "en": "Story Event 17 (MB17) — Ernst, Walker, Innkeeper",
-          "ja": "ストーリー会話 17 (MB17) — エルンスト・ウォッカ・宿屋の女将",
-          "vi": "Hội thoại Cốt truyện 17 (MB17) — ERUNSTH, WACKA, Chủ quán trọ"
+          "en": "Story Event 17 (MB17) — Ernst, Canaan Officer, Innkeeper",
+          "ja": "ストーリー会話 17 (MB17) — エルンスト・カナン将校・宿屋の女将",
+          "vi": "Hội thoại Cốt truyện 17 (MB17) — ERUNSTH, Sĩ quan Canaan, Chủ quán trọ"
         },
         "recordId": 2,
         "sceneIndex": 2,
@@ -21652,9 +21652,9 @@
         "fileId": "MB1_MB10",
         "file": "MB10.MES",
         "title": {
-          "en": "Story Event 10 (MB10) — Plum, Leonie, Mintz",
-          "ja": "ストーリー会話 10 (MB10) — プラム・レニー・ミンツ",
-          "vi": "Hội thoại Cốt truyện 10 (MB10) — PLUM, LENY, MINTZ"
+          "en": "Story Event 10 (MB10) — Leonie's Brother, Leonie, Mintz",
+          "ja": "ストーリー会話 10 (MB10) — レニーの弟・レニー・ミンツ",
+          "vi": "Hội thoại Cốt truyện 10 (MB10) — Em trai Leonie, LENY, MINTZ"
         },
         "recordId": 2,
         "sceneIndex": 2,
@@ -21668,9 +21668,9 @@
         "fileId": "MB1_MB10",
         "file": "MB10.MES",
         "title": {
-          "en": "Story Event 10 (MB10) — Plum, Leonie, Mintz",
-          "ja": "ストーリー会話 10 (MB10) — プラム・レニー・ミンツ",
-          "vi": "Hội thoại Cốt truyện 10 (MB10) — PLUM, LENY, MINTZ"
+          "en": "Story Event 10 (MB10) — Leonie's Brother, Leonie, Mintz",
+          "ja": "ストーリー会話 10 (MB10) — レニーの弟・レニー・ミンツ",
+          "vi": "Hội thoại Cốt truyện 10 (MB10) — Em trai Leonie, LENY, MINTZ"
         },
         "recordId": 9,
         "sceneIndex": 9,
@@ -22541,9 +22541,9 @@
         "fileId": "MB1_MB10",
         "file": "MB10.MES",
         "title": {
-          "en": "Story Event 10 (MB10) — Plum, Leonie, Mintz",
-          "ja": "ストーリー会話 10 (MB10) — プラム・レニー・ミンツ",
-          "vi": "Hội thoại Cốt truyện 10 (MB10) — PLUM, LENY, MINTZ"
+          "en": "Story Event 10 (MB10) — Leonie's Brother, Leonie, Mintz",
+          "ja": "ストーリー会話 10 (MB10) — レニーの弟・レニー・ミンツ",
+          "vi": "Hội thoại Cốt truyện 10 (MB10) — Em trai Leonie, LENY, MINTZ"
         },
         "recordId": 2,
         "sceneIndex": 2,
@@ -23052,9 +23052,9 @@
         "fileId": "MB1_MB10",
         "file": "MB10.MES",
         "title": {
-          "en": "Story Event 10 (MB10) — Plum, Leonie, Mintz",
-          "ja": "ストーリー会話 10 (MB10) — プラム・レニー・ミンツ",
-          "vi": "Hội thoại Cốt truyện 10 (MB10) — PLUM, LENY, MINTZ"
+          "en": "Story Event 10 (MB10) — Leonie's Brother, Leonie, Mintz",
+          "ja": "ストーリー会話 10 (MB10) — レニーの弟・レニー・ミンツ",
+          "vi": "Hội thoại Cốt truyện 10 (MB10) — Em trai Leonie, LENY, MINTZ"
         },
         "recordId": 1,
         "sceneIndex": 1,
@@ -23068,9 +23068,9 @@
         "fileId": "MB1_MB17",
         "file": "MB17.MES",
         "title": {
-          "en": "Story Event 17 (MB17) — Ernst, Walker, Innkeeper",
-          "ja": "ストーリー会話 17 (MB17) — エルンスト・ウォッカ・宿屋の女将",
-          "vi": "Hội thoại Cốt truyện 17 (MB17) — ERUNSTH, WACKA, Chủ quán trọ"
+          "en": "Story Event 17 (MB17) — Ernst, Canaan Officer, Innkeeper",
+          "ja": "ストーリー会話 17 (MB17) — エルンスト・カナン将校・宿屋の女将",
+          "vi": "Hội thoại Cốt truyện 17 (MB17) — ERUNSTH, Sĩ quan Canaan, Chủ quán trọ"
         },
         "recordId": 6,
         "sceneIndex": 6,
@@ -23797,9 +23797,9 @@
         "fileId": "MG1_GEVMSG55",
         "file": "GEVMSG55.MES",
         "title": {
-          "en": "Holmes Route Interlude 55 — Alteran, Holmes, Richard",
-          "ja": "ホームズ編 幕間イベント 55 — アルトラン・ホームズ・リチャード",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 55 — ALTORAN, HOLMES, RICHARD"
+          "en": "Holmes Route Interlude 55 — Mahl Palace Guard, Holmes, Richard",
+          "ja": "ホームズ編 幕間イベント 55 — マール王宮衛兵・ホームズ・リチャード",
+          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 55 — Vệ binh Hoàng cung Mahl, HOLMES, RICHARD"
         },
         "recordId": 141,
         "sceneIndex": 1,
@@ -24473,9 +24473,9 @@
         "fileId": "MG1_GEVMSG52",
         "file": "GEVMSG52.MES",
         "title": {
-          "en": "Holmes Route Interlude 52 — Xyon, Renee, Morton",
-          "ja": "ホームズ編 幕間イベント 52 — シオン・レネ・モートン",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 52 — SION, LENE, MORTON"
+          "en": "Holmes Route Interlude 52 — Xyon, Renee, Pike",
+          "ja": "ホームズ編 幕間イベント 52 — シオン・レネ・パイク",
+          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 52 — SION, LENE, PIKE"
         },
         "recordId": 120,
         "sceneIndex": 0,
@@ -24765,6 +24765,22 @@
         }
       },
       {
+        "fileId": "MB1_MB37",
+        "file": "MB37.MES",
+        "title": {
+          "en": "Story Event 37 (MB37) — Village Boy, Skill Instructor, Zepp",
+          "ja": "ストーリー会話 37 (MB37) — 村の少年・スキル教官・ゼップ",
+          "vi": "Hội thoại Cốt truyện 37 (MB37) — Cậu bé làng, Giáo quan kỹ năng, ZEPP"
+        },
+        "recordId": 8,
+        "sceneIndex": 8,
+        "preview": {
+          "en": "Sir Kreiss! I thought I'd never find you!",
+          "ja": "え……クライス様！？ ああっ…… まさか本当にお会いできるなんて……",
+          "vi": "Ah...Claiss đại hiệp?  Trời...Thật không ngờ là còn có thể gặp lại đại hiệp được sao..."
+        }
+      },
+      {
         "fileId": "MB1_MB142",
         "file": "MB142.MES",
         "title": {
@@ -24781,22 +24797,6 @@
         }
       },
       {
-        "fileId": "MB1_MB37",
-        "file": "MB37.MES",
-        "title": {
-          "en": "Story Event 37 (MB37) — Plum, Naval Instructor, Zepp",
-          "ja": "ストーリー会話 37 (MB37) — プラム・海軍教官・ゼップ",
-          "vi": "Hội thoại Cốt truyện 37 (MB37) — PLUM, Giáo quan hải quân, ZEPP"
-        },
-        "recordId": 8,
-        "sceneIndex": 8,
-        "preview": {
-          "en": "Sir Kreiss! I thought I'd never find you!",
-          "ja": "え……クライス様！？ ああっ…… まさか本当にお会いできるなんて……",
-          "vi": "Ah...Claiss đại hiệp?  Trời...Thật không ngờ là còn có thể gặp lại đại hiệp được sao..."
-        }
-      },
-      {
         "fileId": "MG1_GEVMSG10",
         "file": "GEVMSG10.MES",
         "title": {
@@ -24807,9 +24807,9 @@
         "recordId": 78,
         "sceneIndex": 2,
         "preview": {
-          "en": "Ezekiel, darling! You've returned from campaign!",
-          "ja": "あっ、あなた！？ 帰っていらっしやったの！",
-          "vi": "Chàng đã về đấy à!?"
+          "en": "Lord Brother?",
+          "ja": "お兄様？……",
+          "vi": "Huynh đấy ư?..."
         }
       },
       {
@@ -24839,9 +24839,9 @@
         "recordId": 81,
         "sceneIndex": 3,
         "preview": {
-          "en": "Ah, hello again. Your name was...",
-          "ja": "あら、あなたは……",
-          "vi": "Đại hiệp đây là..."
+          "en": "He's trying too hard to be helpful. I'm tired of all the sympathy.",
+          "ja": "同情されるのは嫌なの…… 我が侭を言ってごめんなさい……",
+          "vi": "Muội ghét bị thương hại... Xin thứ lỗi..."
         }
       },
       {
@@ -24855,25 +24855,9 @@
         "recordId": 82,
         "sceneIndex": 4,
         "preview": {
-          "en": "Hello again, Sir Kreiss. Letena is away again today, I'm afraid.",
-          "ja": "あら、またいらしたのね レティーナは今日も留守なの ごめんなさいね",
-          "vi": "Ah,đại hiệp lại đến nhỉ. Xin lỗi,nhưng hôm nay Letina lại đi vắng rồi."
-        }
-      },
-      {
-        "fileId": "MG1_GEVMSG19",
-        "file": "GEVMSG19.MES",
-        "title": {
-          "en": "Runan Route Interlude 19 — Lionheart, Shirou, Holmes",
-          "ja": "リュナン編 幕間イベント 19 — レオンハート・シロウ・ホームズ",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Runan 19 — LEONHART, SHIROU, HOLMES"
-        },
-        "recordId": 83,
-        "sceneIndex": 5,
-        "preview": {
-          "en": "Sir Kreiss? You are alone...?",
-          "ja": "えっ！？…… クライスさん……あなた一人なの？……",
-          "vi": "Hể!?... Claiss đại hiệp... Chỉ một mình sao..."
+          "en": "Ellet, I...",
+          "ja": "お姉さま……",
+          "vi": "Đại tẩu..."
         }
       },
       {
@@ -25771,6 +25755,38 @@
         }
       },
       {
+        "fileId": "MB1_MB22",
+        "file": "MB22.MES",
+        "title": {
+          "en": "Story Event 22 (MB22) — Marlon, Arkis, Esther",
+          "ja": "ストーリー会話 22 (MB22) — マーロン・アーキス・エステル",
+          "vi": "Hội thoại Cốt truyện 22 (MB22) — MARLON, ARKIS, ESTEL"
+        },
+        "recordId": 2,
+        "sceneIndex": 2,
+        "preview": {
+          "en": "I am honored to meet you, Lord Runan. I have yet to experience real fighting, but I have confidence ",
+          "ja": "お目にかかれて光栄です、リュナン様 実戦経験はまだありませんが 馬の扱いには自信があります ぜひ、私にお供を！",
+          "vi": "Rất vinh hạnh được ra mắt Công tử.  Dù chưa có nhiều kinh nghiệm thực chiến nhưng tôi có ít nhiều tự"
+        }
+      },
+      {
+        "fileId": "MB1_MB125",
+        "file": "MB125.MES",
+        "title": {
+          "en": "Tower of Morse — Upper Floors",
+          "ja": "モースの塔 — 上層階イベント",
+          "vi": "Tháp Morse — Các tầng trên"
+        },
+        "recordId": 5,
+        "sceneIndex": 5,
+        "preview": {
+          "en": "I'm coming, too!",
+          "ja": "サン、行きます！",
+          "vi": "Sun đi đây!"
+        }
+      },
+      {
         "fileId": "MB1_MB137",
         "file": "MB137.MES",
         "title": {
@@ -25781,9 +25797,9 @@
         "recordId": 3,
         "sceneIndex": 3,
         "preview": {
-          "en": "I'm already taller than Frau, so I'm not worried about that. Hee hee!",
-          "ja": "でもおばさん、あたし フラウには負けてないでしょ？",
-          "vi": "Mà này bà chủ,bà thấy bổn cô nương đâu có thua con bé Frau này đúng không?"
+          "en": "Madam! One glass of milk, please!",
+          "ja": "おばさん、ミルクください！",
+          "vi": "Bà chủ,cho cốc sữa!"
         }
       },
       {
@@ -25835,6 +25851,22 @@
         }
       },
       {
+        "fileId": "MB1_MB140",
+        "file": "MB140.MES",
+        "title": {
+          "en": "Island & Location Event 140 (MB140) — Holmes, Tia, Richard",
+          "ja": "拠点・ダンジョン会話 140 (MB140) — ホームズ・ティーエ・リチャード",
+          "vi": "Hội thoại Đảo & Địa điểm 140 (MB140) — HOLMES, TIA, RICHARD"
+        },
+        "recordId": 2,
+        "sceneIndex": 2,
+        "preview": {
+          "en": "Mother! Mother, it's me! I'm so happy to see you!",
+          "ja": "お母様！？ シルヴァお母様でしょ お元気だったのですね",
+          "vi": "Mẫu thân? Mẫu thân Silvia phải không ạ? Vậy ra người vẫn bình an vô sự,thế là con vui rồi."
+        }
+      },
+      {
         "fileId": "MB1_MB150",
         "file": "MB150.MES",
         "title": {
@@ -25848,22 +25880,6 @@
           "en": "Thieves will not be tolerated!",
           "ja": "盗賊は許さないわ！",
           "vi": "Phường trộm cướp chớ có làm càn!"
-        }
-      },
-      {
-        "fileId": "MB1_MB22",
-        "file": "MB22.MES",
-        "title": {
-          "en": "Story Event 22 (MB22) — Marlon, Arkis, Esther",
-          "ja": "ストーリー会話 22 (MB22) — マーロン・アーキス・エステル",
-          "vi": "Hội thoại Cốt truyện 22 (MB22) — MARLON, ARKIS, ESTEL"
-        },
-        "recordId": 2,
-        "sceneIndex": 2,
-        "preview": {
-          "en": "I am honored to meet you, Lord Runan. I have yet to experience real fighting, but I have confidence ",
-          "ja": "お目にかかれて光栄です、リュナン様 実戦経験はまだありませんが 馬の扱いには自信があります ぜひ、私にお供を！",
-          "vi": "Rất vinh hạnh được ra mắt Công tử.  Dù chưa có nhiều kinh nghiệm thực chiến nhưng tôi có ít nhiều tự"
         }
       },
       {
@@ -28349,9 +28365,9 @@
         "fileId": "MB1_MB76",
         "file": "MB76.MES",
         "title": {
-          "en": "Story Event 76 (MB76) — Tia, Richard, Holmes",
-          "ja": "ストーリー会話 76 (MB76) — ティーエ・リチャード・ホームズ",
-          "vi": "Hội thoại Cốt truyện 76 (MB76) — TIA, RICHARD, HOLMES"
+          "en": "Story Event 76 (MB76) — Richard, Tia, Holmes",
+          "ja": "ストーリー会話 76 (MB76) — リチャード・ティーエ・ホームズ",
+          "vi": "Hội thoại Cốt truyện 76 (MB76) — RICHARD, TIA, HOLMES"
         },
         "recordId": 65539,
         "sceneIndex": 3,
@@ -29325,9 +29341,9 @@
         "fileId": "MB1_MB130",
         "file": "MB130.MES",
         "title": {
-          "en": "Island & Location Event 130 (MB130) — Nevkha, Ezrael, Imperial Officer",
-          "ja": "拠点・ダンジョン会話 130 (MB130) — ネブカ・エズレル・帝国将校",
-          "vi": "Hội thoại Đảo & Địa điểm 130 (MB130) — NEBUKA, ESREL, Sĩ quan Đế quốc"
+          "en": "Island & Location Event 130 (MB130) — Nevkha, Shadow Bishop, Imperial Officer",
+          "ja": "拠点・ダンジョン会話 130 (MB130) — ネブカ・暗黒司祭・帝国将校",
+          "vi": "Hội thoại Đảo & Địa điểm 130 (MB130) — NEBUKA, Tư tế Hắc ám, Sĩ quan Đế quốc"
         },
         "recordId": 3,
         "sceneIndex": 3,
@@ -29341,9 +29357,9 @@
         "fileId": "MB1_MB130",
         "file": "MB130.MES",
         "title": {
-          "en": "Island & Location Event 130 (MB130) — Nevkha, Ezrael, Imperial Officer",
-          "ja": "拠点・ダンジョン会話 130 (MB130) — ネブカ・エズレル・帝国将校",
-          "vi": "Hội thoại Đảo & Địa điểm 130 (MB130) — NEBUKA, ESREL, Sĩ quan Đế quốc"
+          "en": "Island & Location Event 130 (MB130) — Nevkha, Shadow Bishop, Imperial Officer",
+          "ja": "拠点・ダンジョン会話 130 (MB130) — ネブカ・暗黒司祭・帝国将校",
+          "vi": "Hội thoại Đảo & Địa điểm 130 (MB130) — NEBUKA, Tư tế Hắc ám, Sĩ quan Đế quốc"
         },
         "recordId": 4,
         "sceneIndex": 4,
@@ -31725,9 +31741,9 @@
         "fileId": "MG1_GEVMSG52",
         "file": "GEVMSG52.MES",
         "title": {
-          "en": "Holmes Route Interlude 52 — Xyon, Renee, Morton",
-          "ja": "ホームズ編 幕間イベント 52 — シオン・レネ・モートン",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 52 — SION, LENE, MORTON"
+          "en": "Holmes Route Interlude 52 — Xyon, Renee, Pike",
+          "ja": "ホームズ編 幕間イベント 52 — シオン・レネ・パイク",
+          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 52 — SION, LENE, PIKE"
         },
         "recordId": 121,
         "sceneIndex": 1,
@@ -31741,9 +31757,9 @@
         "fileId": "MG1_GEVMSG52",
         "file": "GEVMSG52.MES",
         "title": {
-          "en": "Holmes Route Interlude 52 — Xyon, Renee, Morton",
-          "ja": "ホームズ編 幕間イベント 52 — シオン・レネ・モートン",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 52 — SION, LENE, MORTON"
+          "en": "Holmes Route Interlude 52 — Xyon, Renee, Pike",
+          "ja": "ホームズ編 幕間イベント 52 — シオン・レネ・パイク",
+          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 52 — SION, LENE, PIKE"
         },
         "recordId": 122,
         "sceneIndex": 2,
@@ -31757,9 +31773,9 @@
         "fileId": "MG1_GEVMSG52",
         "file": "GEVMSG52.MES",
         "title": {
-          "en": "Holmes Route Interlude 52 — Xyon, Renee, Morton",
-          "ja": "ホームズ編 幕間イベント 52 — シオン・レネ・モートン",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 52 — SION, LENE, MORTON"
+          "en": "Holmes Route Interlude 52 — Xyon, Renee, Pike",
+          "ja": "ホームズ編 幕間イベント 52 — シオン・レネ・パイク",
+          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 52 — SION, LENE, PIKE"
         },
         "recordId": 65660,
         "sceneIndex": 3,
@@ -31821,9 +31837,9 @@
         "fileId": "MG1_GEVMSG55",
         "file": "GEVMSG55.MES",
         "title": {
-          "en": "Holmes Route Interlude 55 — Alteran, Holmes, Richard",
-          "ja": "ホームズ編 幕間イベント 55 — アルトラン・ホームズ・リチャード",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 55 — ALTORAN, HOLMES, RICHARD"
+          "en": "Holmes Route Interlude 55 — Mahl Palace Guard, Holmes, Richard",
+          "ja": "ホームズ編 幕間イベント 55 — マール王宮衛兵・ホームズ・リチャード",
+          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 55 — Vệ binh Hoàng cung Mahl, HOLMES, RICHARD"
         },
         "recordId": 125,
         "sceneIndex": 0,
@@ -31837,9 +31853,9 @@
         "fileId": "MG1_GEVMSG55",
         "file": "GEVMSG55.MES",
         "title": {
-          "en": "Holmes Route Interlude 55 — Alteran, Holmes, Richard",
-          "ja": "ホームズ編 幕間イベント 55 — アルトラン・ホームズ・リチャード",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 55 — ALTORAN, HOLMES, RICHARD"
+          "en": "Holmes Route Interlude 55 — Mahl Palace Guard, Holmes, Richard",
+          "ja": "ホームズ編 幕間イベント 55 — マール王宮衛兵・ホームズ・リチャード",
+          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 55 — Vệ binh Hoàng cung Mahl, HOLMES, RICHARD"
         },
         "recordId": 141,
         "sceneIndex": 1,
@@ -32894,9 +32910,9 @@
         "fileId": "MB1_MB76",
         "file": "MB76.MES",
         "title": {
-          "en": "Story Event 76 (MB76) — Tia, Richard, Holmes",
-          "ja": "ストーリー会話 76 (MB76) — ティーエ・リチャード・ホームズ",
-          "vi": "Hội thoại Cốt truyện 76 (MB76) — TIA, RICHARD, HOLMES"
+          "en": "Story Event 76 (MB76) — Richard, Tia, Holmes",
+          "ja": "ストーリー会話 76 (MB76) — リチャード・ティーエ・ホームズ",
+          "vi": "Hội thoại Cốt truyện 76 (MB76) — RICHARD, TIA, HOLMES"
         },
         "recordId": 65539,
         "sceneIndex": 3,
@@ -33182,9 +33198,9 @@
         "fileId": "MB1_MB130",
         "file": "MB130.MES",
         "title": {
-          "en": "Island & Location Event 130 (MB130) — Nevkha, Ezrael, Imperial Officer",
-          "ja": "拠点・ダンジョン会話 130 (MB130) — ネブカ・エズレル・帝国将校",
-          "vi": "Hội thoại Đảo & Địa điểm 130 (MB130) — NEBUKA, ESREL, Sĩ quan Đế quốc"
+          "en": "Island & Location Event 130 (MB130) — Nevkha, Shadow Bishop, Imperial Officer",
+          "ja": "拠点・ダンジョン会話 130 (MB130) — ネブカ・暗黒司祭・帝国将校",
+          "vi": "Hội thoại Đảo & Địa điểm 130 (MB130) — NEBUKA, Tư tế Hắc ám, Sĩ quan Đế quốc"
         },
         "recordId": 3,
         "sceneIndex": 3,
@@ -33198,9 +33214,9 @@
         "fileId": "MB1_MB130",
         "file": "MB130.MES",
         "title": {
-          "en": "Island & Location Event 130 (MB130) — Nevkha, Ezrael, Imperial Officer",
-          "ja": "拠点・ダンジョン会話 130 (MB130) — ネブカ・エズレル・帝国将校",
-          "vi": "Hội thoại Đảo & Địa điểm 130 (MB130) — NEBUKA, ESREL, Sĩ quan Đế quốc"
+          "en": "Island & Location Event 130 (MB130) — Nevkha, Shadow Bishop, Imperial Officer",
+          "ja": "拠点・ダンジョン会話 130 (MB130) — ネブカ・暗黒司祭・帝国将校",
+          "vi": "Hội thoại Đảo & Địa điểm 130 (MB130) — NEBUKA, Tư tế Hắc ám, Sĩ quan Đế quốc"
         },
         "recordId": 4,
         "sceneIndex": 4,
@@ -33998,9 +34014,9 @@
         "fileId": "MG1_GEVMSG52",
         "file": "GEVMSG52.MES",
         "title": {
-          "en": "Holmes Route Interlude 52 — Xyon, Renee, Morton",
-          "ja": "ホームズ編 幕間イベント 52 — シオン・レネ・モートン",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 52 — SION, LENE, MORTON"
+          "en": "Holmes Route Interlude 52 — Xyon, Renee, Pike",
+          "ja": "ホームズ編 幕間イベント 52 — シオン・レネ・パイク",
+          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 52 — SION, LENE, PIKE"
         },
         "recordId": 65660,
         "sceneIndex": 3,
@@ -34030,9 +34046,9 @@
         "fileId": "MG1_GEVMSG55",
         "file": "GEVMSG55.MES",
         "title": {
-          "en": "Holmes Route Interlude 55 — Alteran, Holmes, Richard",
-          "ja": "ホームズ編 幕間イベント 55 — アルトラン・ホームズ・リチャード",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 55 — ALTORAN, HOLMES, RICHARD"
+          "en": "Holmes Route Interlude 55 — Mahl Palace Guard, Holmes, Richard",
+          "ja": "ホームズ編 幕間イベント 55 — マール王宮衛兵・ホームズ・リチャード",
+          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 55 — Vệ binh Hoàng cung Mahl, HOLMES, RICHARD"
         },
         "recordId": 143,
         "sceneIndex": 3,
@@ -34046,9 +34062,9 @@
         "fileId": "MG1_GEVMSG55",
         "file": "GEVMSG55.MES",
         "title": {
-          "en": "Holmes Route Interlude 55 — Alteran, Holmes, Richard",
-          "ja": "ホームズ編 幕間イベント 55 — アルトラン・ホームズ・リチャード",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 55 — ALTORAN, HOLMES, RICHARD"
+          "en": "Holmes Route Interlude 55 — Mahl Palace Guard, Holmes, Richard",
+          "ja": "ホームズ編 幕間イベント 55 — マール王宮衛兵・ホームズ・リチャード",
+          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 55 — Vệ binh Hoàng cung Mahl, HOLMES, RICHARD"
         },
         "recordId": 65681,
         "sceneIndex": 5,
@@ -35364,9 +35380,9 @@
         "fileId": "MB1_MB17",
         "file": "MB17.MES",
         "title": {
-          "en": "Story Event 17 (MB17) — Ernst, Walker, Innkeeper",
-          "ja": "ストーリー会話 17 (MB17) — エルンスト・ウォッカ・宿屋の女将",
-          "vi": "Hội thoại Cốt truyện 17 (MB17) — ERUNSTH, WACKA, Chủ quán trọ"
+          "en": "Story Event 17 (MB17) — Ernst, Canaan Officer, Innkeeper",
+          "ja": "ストーリー会話 17 (MB17) — エルンスト・カナン将校・宿屋の女将",
+          "vi": "Hội thoại Cốt truyện 17 (MB17) — ERUNSTH, Sĩ quan Canaan, Chủ quán trọ"
         },
         "recordId": 2,
         "sceneIndex": 2,
@@ -39882,9 +39898,9 @@
         "fileId": "MB1_MB76",
         "file": "MB76.MES",
         "title": {
-          "en": "Story Event 76 (MB76) — Tia, Richard, Holmes",
-          "ja": "ストーリー会話 76 (MB76) — ティーエ・リチャード・ホームズ",
-          "vi": "Hội thoại Cốt truyện 76 (MB76) — TIA, RICHARD, HOLMES"
+          "en": "Story Event 76 (MB76) — Richard, Tia, Holmes",
+          "ja": "ストーリー会話 76 (MB76) — リチャード・ティーエ・ホームズ",
+          "vi": "Hội thoại Cốt truyện 76 (MB76) — RICHARD, TIA, HOLMES"
         },
         "recordId": 1,
         "sceneIndex": 1,
@@ -39898,9 +39914,9 @@
         "fileId": "MB1_MB76",
         "file": "MB76.MES",
         "title": {
-          "en": "Story Event 76 (MB76) — Tia, Richard, Holmes",
-          "ja": "ストーリー会話 76 (MB76) — ティーエ・リチャード・ホームズ",
-          "vi": "Hội thoại Cốt truyện 76 (MB76) — TIA, RICHARD, HOLMES"
+          "en": "Story Event 76 (MB76) — Richard, Tia, Holmes",
+          "ja": "ストーリー会話 76 (MB76) — リチャード・ティーエ・ホームズ",
+          "vi": "Hội thoại Cốt truyện 76 (MB76) — RICHARD, TIA, HOLMES"
         },
         "recordId": 2,
         "sceneIndex": 2,
@@ -39914,9 +39930,9 @@
         "fileId": "MG1_GEVMSG11",
         "file": "GEVMSG11.MES",
         "title": {
-          "en": "Runan Route Interlude 11 — Richard, Tia, Runan",
-          "ja": "リュナン編 幕間イベント 11 — リチャード・ティーエ・リュナン",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Runan 11 — RICHARD, TIA, RUNAN"
+          "en": "Runan Route Interlude 11 — System (Debug), Richard, Tia",
+          "ja": "リュナン編 幕間イベント 11 — システム（デバッグ）・リチャード・ティーエ",
+          "vi": "Sự kiện Chuyển tiếp Tuyến Runan 11 — Hệ thống (Debug), RICHARD, TIA"
         },
         "recordId": 15,
         "sceneIndex": 1,
@@ -39930,9 +39946,9 @@
         "fileId": "MG1_GEVMSG11",
         "file": "GEVMSG11.MES",
         "title": {
-          "en": "Runan Route Interlude 11 — Richard, Tia, Runan",
-          "ja": "リュナン編 幕間イベント 11 — リチャード・ティーエ・リュナン",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Runan 11 — RICHARD, TIA, RUNAN"
+          "en": "Runan Route Interlude 11 — System (Debug), Richard, Tia",
+          "ja": "リュナン編 幕間イベント 11 — システム（デバッグ）・リチャード・ティーエ",
+          "vi": "Sự kiện Chuyển tiếp Tuyến Runan 11 — Hệ thống (Debug), RICHARD, TIA"
         },
         "recordId": 16,
         "sceneIndex": 2,
@@ -39946,9 +39962,9 @@
         "fileId": "MG1_GEVMSG20",
         "file": "GEVMSG20.MES",
         "title": {
-          "en": "Runan Route Interlude 20 — Runan, Eugen, King Albert",
-          "ja": "リュナン編 幕間イベント 20 — リュナン・オイゲン・アルバート王",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Runan 20 — RUNAN, Oigen, Vua Albert"
+          "en": "Runan Route Interlude 20 — Runan, Eugen, Sir Albert",
+          "ja": "リュナン編 幕間イベント 20 — リュナン・オイゲン・騎士アルバート",
+          "vi": "Sự kiện Chuyển tiếp Tuyến Runan 20 — RUNAN, Oigen, Hiệp sĩ Albert"
         },
         "recordId": 86,
         "sceneIndex": 1,
@@ -40010,9 +40026,9 @@
         "fileId": "MG1_GEVMSG55",
         "file": "GEVMSG55.MES",
         "title": {
-          "en": "Holmes Route Interlude 55 — Alteran, Holmes, Richard",
-          "ja": "ホームズ編 幕間イベント 55 — アルトラン・ホームズ・リチャード",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 55 — ALTORAN, HOLMES, RICHARD"
+          "en": "Holmes Route Interlude 55 — Mahl Palace Guard, Holmes, Richard",
+          "ja": "ホームズ編 幕間イベント 55 — マール王宮衛兵・ホームズ・リチャード",
+          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 55 — Vệ binh Hoàng cung Mahl, HOLMES, RICHARD"
         },
         "recordId": 125,
         "sceneIndex": 0,
@@ -40515,24 +40531,7 @@
         ]
       }
     ],
-    "dialogueRefs": [
-      {
-        "fileId": "MB1_MB46",
-        "file": "MB46.MES",
-        "title": {
-          "en": "Story Event 46 (MB46) — Julius, Theodora, Runan",
-          "ja": "ストーリー会話 46 (MB46) — ジュリアス・セオドラ・リュナン",
-          "vi": "Hội thoại Cốt truyện 46 (MB46) — JULIUS, THEODRA, RUNAN"
-        },
-        "recordId": 2,
-        "sceneIndex": 2,
-        "preview": {
-          "en": "Sir, is the prince not coming with us? There have been rumors that he's going to remain alone in the",
-          "ja": "将軍、ジュリフス様は ご一緒ではないのですか？ みんなは殿下がお一人で 城に残るつもりだと噂しています 本当のところはどうなのですか！",
-          "vi": "Tướng quân,ngài Julius không đi cùng sao.Mọi người đang đồn là điện hạ định một mình ở lại thành.Thậ"
-        }
-      }
-    ],
+    "dialogueRefs": [],
     "growths": {
       "hp": 50,
       "str": 35,
@@ -41382,40 +41381,7 @@
         ]
       }
     ],
-    "dialogueRefs": [
-      {
-        "fileId": "MB1_MB46",
-        "file": "MB46.MES",
-        "title": {
-          "en": "Story Event 46 (MB46) — Julius, Theodora, Runan",
-          "ja": "ストーリー会話 46 (MB46) — ジュリアス・セオドラ・リュナン",
-          "vi": "Hội thoại Cốt truyện 46 (MB46) — JULIUS, THEODRA, RUNAN"
-        },
-        "recordId": 3,
-        "sceneIndex": 3,
-        "preview": {
-          "en": "You want to support the Empire?",
-          "ja": "どういうことだ アナンの奴らに 加勢でもしようってのか",
-          "vi": "Là sao,gia nhập bọn Canaan hả?"
-        }
-      },
-      {
-        "fileId": "MB1_MB60",
-        "file": "MB60.MES",
-        "title": {
-          "en": "Story Event 60 (MB60) — Dojo Fighter, Village Mother, Nolzeria Soldier",
-          "ja": "ストーリー会話 60 (MB60) — 道場の戦士・村の母親・ノルゼリア兵",
-          "vi": "Hội thoại Cốt truyện 60 (MB60) — Võ sĩ, Người mẹ, Binh sĩ Nolzeria"
-        },
-        "recordId": 2,
-        "sceneIndex": 2,
-        "preview": {
-          "en": "Uwawawa! Crap,run!",
-          "ja": "うわわわ！ やばい、逃げろ！",
-          "vi": "Uwwaaa!! Nguy rồi,chạy mau!"
-        }
-      }
-    ],
+    "dialogueRefs": [],
     "growths": {
       "hp": 20,
       "str": 0,
@@ -41682,24 +41648,7 @@
         ]
       }
     ],
-    "dialogueRefs": [
-      {
-        "fileId": "MB1_MB118",
-        "file": "MB118.MES",
-        "title": {
-          "en": "Plains Mastery Dojo (7000G)",
-          "ja": "平原の道場（7000G）",
-          "vi": "Võ đường Thảo nguyên (7000G)"
-        },
-        "recordId": 65545,
-        "sceneIndex": 9,
-        "preview": {
-          "en": "Trời",
-          "ja": "Trời",
-          "vi": "Trời"
-        }
-      }
-    ],
+    "dialogueRefs": [],
     "growths": {
       "hp": 20,
       "str": 20,
@@ -41831,24 +41780,7 @@
         ]
       }
     ],
-    "dialogueRefs": [
-      {
-        "fileId": "MG1_GEVMSG55",
-        "file": "GEVMSG55.MES",
-        "title": {
-          "en": "Holmes Route Interlude 55 — Alteran, Holmes, Richard",
-          "ja": "ホームズ編 幕間イベント 55 — アルトラン・ホームズ・リチャード",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 55 — ALTORAN, HOLMES, RICHARD"
-        },
-        "recordId": 125,
-        "sceneIndex": 0,
-        "preview": {
-          "en": "This is the Royal Palace of Mahl. I'm not about to let pirates like you walk through the front gates",
-          "ja": "ここはワール王宮だ お前たちが来るような場所ではない 早々に立ち去れ！",
-          "vi": "Đây là Vương cung Marl,chẳng phải chốn để các ngươi đến. Mau lui đi!"
-        }
-      }
-    ],
+    "dialogueRefs": [],
     "growths": {
       "hp": 20,
       "str": 20,
@@ -41985,72 +41917,7 @@
         ]
       }
     ],
-    "dialogueRefs": [
-      {
-        "fileId": "MB1_MB145",
-        "file": "MB145.MES",
-        "title": {
-          "en": "Island & Location Event 145 (MB145) — Lookout, Xyon, Granada Watchman",
-          "ja": "拠点・ダンジョン会話 145 (MB145) — 見張り・シオン・グラナダ兵",
-          "vi": "Hội thoại Đảo & Địa điểm 145 (MB145) — Lính canh, SION, Lính gác Granada"
-        },
-        "recordId": 1,
-        "sceneIndex": 1,
-        "preview": {
-          "en": "Sabotage?! But General Xyon is counting on us to attack the enemy's west flank! Without us there...",
-          "ja": "なんだとっ！ くっ……グラナダ市民の妨害工作か…… まずい……このままではシオン様が……",
-          "vi": "Cái gì! Khốn kiếp...Là bọn thị dân Granada quấy phá sao...  Dở rồi...Cứ thế này thì ngài Sion..."
-        }
-      },
-      {
-        "fileId": "MB1_MB145",
-        "file": "MB145.MES",
-        "title": {
-          "en": "Island & Location Event 145 (MB145) — Lookout, Xyon, Granada Watchman",
-          "ja": "拠点・ダンジョン会話 145 (MB145) — 見張り・シオン・グラナダ兵",
-          "vi": "Hội thoại Đảo & Địa điểm 145 (MB145) — Lính canh, SION, Lính gác Granada"
-        },
-        "recordId": 4,
-        "sceneIndex": 4,
-        "preview": {
-          "en": "You found your brother, did you? ...Then what are you waiting for? Get back to his side already! For",
-          "ja": "シスター、弟と再会できたそうだな もういい、この戦いは俺たちの負けだ シスターは彼らの元に去ってくれ！",
-          "vi": "Hình như nữ tu gặp lại được tiểu đệ của mình rồi nhỉ.Thôi được rồi,bọn ta đã thua trong trận chiến n"
-        }
-      },
-      {
-        "fileId": "MB1_MB145",
-        "file": "MB145.MES",
-        "title": {
-          "en": "Island & Location Event 145 (MB145) — Lookout, Xyon, Granada Watchman",
-          "ja": "拠点・ダンジョン会話 145 (MB145) — 見張り・シオン・グラナダ兵",
-          "vi": "Hội thoại Đảo & Địa điểm 145 (MB145) — Lính canh, SION, Lính gác Granada"
-        },
-        "recordId": 6,
-        "sceneIndex": 6,
-        "preview": {
-          "en": "You are fortunate to have made it this far, but I'm afraid your luck's run out.  I am Pike the Storm",
-          "ja": "なかなかやるな だが俺と出会ったのが貴様の不運だった  シオン軍団にその人ありと言われた この疾風のパイク…… そうやすやすとはここを通さぬ！",
-          "vi": "Nhà ngươi cũng khá lắm. Nhưng đụng độ ta thì quả là bất hạnh. Tật phong Pike này được cho là sánh ng"
-        }
-      },
-      {
-        "fileId": "MG1_GEVMSG52",
-        "file": "GEVMSG52.MES",
-        "title": {
-          "en": "Holmes Route Interlude 52 — Xyon, Renee, Morton",
-          "ja": "ホームズ編 幕間イベント 52 — シオン・レネ・モートン",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 52 — SION, LENE, MORTON"
-        },
-        "recordId": 120,
-        "sceneIndex": 0,
-        "preview": {
-          "en": "General Xyon, pardon the intrusion.",
-          "ja": "シオン様、お話し中 申し訳ありませんが……",
-          "vi": "Ngài Sion,xin thứ lỗi vì đang lúc ngài trò chuyện..."
-        }
-      }
-    ],
+    "dialogueRefs": [],
     "growths": {
       "hp": 20,
       "str": 20,
@@ -42359,72 +42226,7 @@
         ]
       }
     ],
-    "dialogueRefs": [
-      {
-        "fileId": "MB1_MB120",
-        "file": "MB120.MES",
-        "title": {
-          "en": "Gladiator Mastery Dojo (7000G)",
-          "ja": "剣闘士の道場（7000G）",
-          "vi": "Võ đường Đấu sĩ (7000G)"
-        },
-        "recordId": 6,
-        "sceneIndex": 6,
-        "preview": {
-          "en": "Hmph... Get outta here. This place is VIPs only.",
-          "ja": "ふっ……",
-          "vi": "Hừm..."
-        }
-      },
-      {
-        "fileId": "MB1_MB120",
-        "file": "MB120.MES",
-        "title": {
-          "en": "Gladiator Mastery Dojo (7000G)",
-          "ja": "剣闘士の道場（7000G）",
-          "vi": "Võ đường Đấu sĩ (7000G)"
-        },
-        "recordId": 7,
-        "sceneIndex": 7,
-        "preview": {
-          "en": "Ah, I see you're a member... Yes, please come in.",
-          "ja": "いいわよ、おはいんなさい",
-          "vi": "Được rồi,vào đi."
-        }
-      },
-      {
-        "fileId": "MB1_MB46",
-        "file": "MB46.MES",
-        "title": {
-          "en": "Story Event 46 (MB46) — Julius, Theodora, Runan",
-          "ja": "ストーリー会話 46 (MB46) — ジュリアス・セオドラ・リュナン",
-          "vi": "Hội thoại Cốt truyện 46 (MB46) — JULIUS, THEODRA, RUNAN"
-        },
-        "recordId": 6,
-        "sceneIndex": 6,
-        "preview": {
-          "en": "What are you supposed to be? ...The Champions of Yutona? Never heard of them.  I'll thank you not to",
-          "ja": "……なによフンタ ユトナ同盟軍？ 祖国解放？ はっ、知ったことじやないわね  それよりそんな みっともないアッコで このリーヴェの街中を うろつかないで欲しいものね 誇り高きリーヴェ市民として 恥ずか",
-          "vi": "Các người là sao? Quân đồng minh Yuthna? Ai biết đâu.  Mà đừng có lởn vởn khắp phố Reeve này nữa,khó"
-        }
-      },
-      {
-        "fileId": "MB1_MB60",
-        "file": "MB60.MES",
-        "title": {
-          "en": "Story Event 60 (MB60) — Dojo Fighter, Village Mother, Nolzeria Soldier",
-          "ja": "ストーリー会話 60 (MB60) — 道場の戦士・村の母親・ノルゼリア兵",
-          "vi": "Hội thoại Cốt truyện 60 (MB60) — Võ sĩ, Người mẹ, Binh sĩ Nolzeria"
-        },
-        "recordId": 3,
-        "sceneIndex": 3,
-        "preview": {
-          "en": "Hmpth, you're the one from the other day!  Ah, sorry, I survived thanks to you.  Eh... My little bro",
-          "ja": "ふんっ、おとといおいで！  あ、ごめんね フンタのおかげでたすかったよ  えっ…… 弟が……死んだって……？ やだよ、そんな冗談…… ……  ごめん…… 出ていってちょうだい……",
-          "vi": "Hừm,hôm kia đến rồi nhỉ! Ah xin lỗi! Nhờ bóng quan lớn mà em được cứu đó mà...  Sao...Em trai chết r"
-        }
-      }
-    ],
+    "dialogueRefs": [],
     "growths": {
       "hp": 70,
       "str": 40,
@@ -42998,9 +42800,9 @@
         "fileId": "MB1_MB19",
         "file": "MB19.MES",
         "title": {
-          "en": "Story Event 19 (MB19) — Roger, Julius, Noble Lady",
-          "ja": "ストーリー会話 19 (MB19) — ロジャー・ジュリアス・貴族の娘",
-          "vi": "Hội thoại Cốt truyện 19 (MB19) — ROGER, JULIUS, Tiểu thư quý tộc"
+          "en": "Story Event 19 (MB19) — System (Debug), Roger, Julius",
+          "ja": "ストーリー会話 19 (MB19) — システム（デバッグ）・ロジャー・ジュリアス",
+          "vi": "Hội thoại Cốt truyện 19 (MB19) — Hệ thống (Debug), ROGER, JULIUS"
         },
         "recordId": 2,
         "sceneIndex": 2,
@@ -43014,9 +42816,9 @@
         "fileId": "MB1_MB19",
         "file": "MB19.MES",
         "title": {
-          "en": "Story Event 19 (MB19) — Roger, Julius, Noble Lady",
-          "ja": "ストーリー会話 19 (MB19) — ロジャー・ジュリアス・貴族の娘",
-          "vi": "Hội thoại Cốt truyện 19 (MB19) — ROGER, JULIUS, Tiểu thư quý tộc"
+          "en": "Story Event 19 (MB19) — System (Debug), Roger, Julius",
+          "ja": "ストーリー会話 19 (MB19) — システム（デバッグ）・ロジャー・ジュリアス",
+          "vi": "Hội thoại Cốt truyện 19 (MB19) — Hệ thống (Debug), ROGER, JULIUS"
         },
         "recordId": 3,
         "sceneIndex": 3,
@@ -43030,9 +42832,9 @@
         "fileId": "MB1_MB19",
         "file": "MB19.MES",
         "title": {
-          "en": "Story Event 19 (MB19) — Roger, Julius, Noble Lady",
-          "ja": "ストーリー会話 19 (MB19) — ロジャー・ジュリアス・貴族の娘",
-          "vi": "Hội thoại Cốt truyện 19 (MB19) — ROGER, JULIUS, Tiểu thư quý tộc"
+          "en": "Story Event 19 (MB19) — System (Debug), Roger, Julius",
+          "ja": "ストーリー会話 19 (MB19) — システム（デバッグ）・ロジャー・ジュリアス",
+          "vi": "Hội thoại Cốt truyện 19 (MB19) — Hệ thống (Debug), ROGER, JULIUS"
         },
         "recordId": 4,
         "sceneIndex": 4,
@@ -43046,9 +42848,9 @@
         "fileId": "MB1_MB19",
         "file": "MB19.MES",
         "title": {
-          "en": "Story Event 19 (MB19) — Roger, Julius, Noble Lady",
-          "ja": "ストーリー会話 19 (MB19) — ロジャー・ジュリアス・貴族の娘",
-          "vi": "Hội thoại Cốt truyện 19 (MB19) — ROGER, JULIUS, Tiểu thư quý tộc"
+          "en": "Story Event 19 (MB19) — System (Debug), Roger, Julius",
+          "ja": "ストーリー会話 19 (MB19) — システム（デバッグ）・ロジャー・ジュリアス",
+          "vi": "Hội thoại Cốt truyện 19 (MB19) — Hệ thống (Debug), ROGER, JULIUS"
         },
         "recordId": 5,
         "sceneIndex": 5,
@@ -43062,9 +42864,9 @@
         "fileId": "MB1_MB19",
         "file": "MB19.MES",
         "title": {
-          "en": "Story Event 19 (MB19) — Roger, Julius, Noble Lady",
-          "ja": "ストーリー会話 19 (MB19) — ロジャー・ジュリアス・貴族の娘",
-          "vi": "Hội thoại Cốt truyện 19 (MB19) — ROGER, JULIUS, Tiểu thư quý tộc"
+          "en": "Story Event 19 (MB19) — System (Debug), Roger, Julius",
+          "ja": "ストーリー会話 19 (MB19) — システム（デバッグ）・ロジャー・ジュリアス",
+          "vi": "Hội thoại Cốt truyện 19 (MB19) — Hệ thống (Debug), ROGER, JULIUS"
         },
         "recordId": 65544,
         "sceneIndex": 8,
@@ -43735,44 +43537,76 @@
         }
       },
       {
-        "fileId": "MB1_MB10",
-        "file": "MB10.MES",
+        "fileId": "MB1_MB2",
+        "file": "MB2.MES",
         "title": {
-          "en": "Story Event 10 (MB10) — Plum, Leonie, Mintz",
-          "ja": "ストーリー会話 10 (MB10) — プラム・レニー・ミンツ",
-          "vi": "Hội thoại Cốt truyện 10 (MB10) — PLUM, LENY, MINTZ"
+          "en": "Story Event 2 (MB2) — Welt Elder, Verje Cleric, Julia",
+          "ja": "ストーリー会話 2 (MB2) — ウェルトの老人・ヴェルジェのシスター・ジュリア",
+          "vi": "Hội thoại Cốt truyện 2 (MB2) — Trưởng bối Welt, Nữ tu Verje, JULIA"
         },
-        "recordId": 0,
-        "sceneIndex": 0,
+        "recordId": 4,
+        "sceneIndex": 4,
         "preview": {
-          "en": "Welcome home, Sis! You haven't been home for a while, so I was worried something had happened. Where",
-          "ja": "おねえちやん、おかえりなさい！ ずっと帰ってこなかったから 心配してたんだよ！ どこへ行ってたの？",
-          "vi": "Chị ơi,đã về rồi à!Mãi mà chị không về làm em lo lắm!Mà chị đi tận đâu vậy?"
+          "en": "Sister Enteh! I'm so glad you're safe!",
+          "ja": "エンテ様！ よかった！ ご無事だったのですね",
+          "vi": "Nữ tu Enteh! May quá,người vẫn không việc gì!"
+        }
+      },
+      {
+        "fileId": "MB1_MB3",
+        "file": "MB3.MES",
+        "title": {
+          "en": "Story Event 3 (MB3) — Welt Woman, Welt Townsman, Welt Villager",
+          "ja": "ストーリー会話 3 (MB3) — ウェルトの女性・ウェルトの市民・ウェルトの町人",
+          "vi": "Hội thoại Cốt truyện 3 (MB3) — Phụ nữ Welt, Dân thành Welt, Người dân Welt"
+        },
+        "recordId": 65545,
+        "sceneIndex": 9,
+        "preview": {
+          "en": "Bartz...",
+          "ja": "おにいちやん……",
+          "vi": "Huynh à..."
+        }
+      },
+      {
+        "fileId": "MB1_MB5",
+        "file": "MB5.MES",
+        "title": {
+          "en": "Story Event 5 (MB5) — Enteh, Runan, Maruj",
+          "ja": "ストーリー会話 5 (MB5) — エンテ・リュナン・マルジュ",
+          "vi": "Hội thoại Cốt truyện 5 (MB5) — ENTEH, RUNAN, MARUJU"
+        },
+        "recordId": 7,
+        "sceneIndex": 7,
+        "preview": {
+          "en": "I'm sick of staying behind... always waiting all alone by myself... I'm going to the Temple of Mars ",
+          "ja": "もうあたしだけ 家で留守番なんて、いや…… あたし、エンテ様と一緒に ワルス神殿に行きます！",
+          "vi": "Muội chán ngấy cái cảnh bị bắt ở lại giữ nhà lắm rồi!  Muội sẽ cùng nữ tu Enteh đến thần điện Marusu"
+        }
+      },
+      {
+        "fileId": "MB1_MB8",
+        "file": "MB8.MES",
+        "title": {
+          "en": "Story Event 8 (MB8) — Runan, Holmes, Katri",
+          "ja": "ストーリー会話 8 (MB8) — リュナン・ホームズ・カトリ",
+          "vi": "Hội thoại Cốt truyện 8 (MB8) — RUNAN, HOLMES, KATORI"
+        },
+        "recordId": 4,
+        "sceneIndex": 4,
+        "preview": {
+          "en": "What's wrong, Bartz? You look flustered.",
+          "ja": "お兄ちやん……",
+          "vi": "Huynh..."
         }
       },
       {
         "fileId": "MB1_MB10",
         "file": "MB10.MES",
         "title": {
-          "en": "Story Event 10 (MB10) — Plum, Leonie, Mintz",
-          "ja": "ストーリー会話 10 (MB10) — プラム・レニー・ミンツ",
-          "vi": "Hội thoại Cốt truyện 10 (MB10) — PLUM, LENY, MINTZ"
-        },
-        "recordId": 5,
-        "sceneIndex": 5,
-        "preview": {
-          "en": "Where have you gone, Sis...?",
-          "ja": "おねえちやん どこいっちやったのかなぁ……",
-          "vi": "Tỷ đi đâu mất rồi..."
-        }
-      },
-      {
-        "fileId": "MB1_MB10",
-        "file": "MB10.MES",
-        "title": {
-          "en": "Story Event 10 (MB10) — Plum, Leonie, Mintz",
-          "ja": "ストーリー会話 10 (MB10) — プラム・レニー・ミンツ",
-          "vi": "Hội thoại Cốt truyện 10 (MB10) — PLUM, LENY, MINTZ"
+          "en": "Story Event 10 (MB10) — Leonie's Brother, Leonie, Mintz",
+          "ja": "ストーリー会話 10 (MB10) — レニーの弟・レニー・ミンツ",
+          "vi": "Hội thoại Cốt truyện 10 (MB10) — Em trai Leonie, LENY, MINTZ"
         },
         "recordId": 7,
         "sceneIndex": 7,
@@ -43812,6 +43646,54 @@
           "en": "Ah, yes... I got separated from my companions, and don't know where to go... Can you help me?",
           "ja": "あ、ええ…… 皆とはぐれてしまって道がわからないの 教えてくれますか……",
           "vi": "Vâng,cháu đi lạc mọi người... Chẳng biết đường xá thế nào... Bà chỉ giúp cháu với..."
+        }
+      },
+      {
+        "fileId": "MB1_MB68",
+        "file": "MB68.MES",
+        "title": {
+          "en": "Story Event 68 (MB68) — Verje Cleric, Plum, Runan",
+          "ja": "ストーリー会話 68 (MB68) — ヴェルジェのシスター・プラム・リュナン",
+          "vi": "Hội thoại Cốt truyện 68 (MB68) — Nữ tu Verje, PLUM, RUNAN"
+        },
+        "recordId": 0,
+        "sceneIndex": 0,
+        "preview": {
+          "en": "I'm sorry, Grandfather... I've decided to leave the village with Sister Enteh.",
+          "ja": "ごめんなさい…… あたし、エンテ様と一緒に行きます",
+          "vi": "Cháu xin lỗi, cháu sẽ đi cùng nữ tu Enteh."
+        }
+      },
+      {
+        "fileId": "MB1_MB68",
+        "file": "MB68.MES",
+        "title": {
+          "en": "Story Event 68 (MB68) — Verje Cleric, Plum, Runan",
+          "ja": "ストーリー会話 68 (MB68) — ヴェルジェのシスター・プラム・リュナン",
+          "vi": "Hội thoại Cốt truyện 68 (MB68) — Nữ tu Verje, PLUM, RUNAN"
+        },
+        "recordId": 5,
+        "sceneIndex": 5,
+        "preview": {
+          "en": "Um... Have you found Sister Enteh...?",
+          "ja": "あの…… エンテ様はまだ 戻られないのでしょうか……",
+          "vi": "Xin hỏi...Đã tìm thấy nữ tu Enteh chưa vậy?"
+        }
+      },
+      {
+        "fileId": "MB1_MB72",
+        "file": "MB72.MES",
+        "title": {
+          "en": "Story Event 72 (MB72) — Marlon, Eugen, Runan",
+          "ja": "ストーリー会話 72 (MB72) — マーロン・オイゲン・リュナン",
+          "vi": "Hội thoại Cốt truyện 72 (MB72) — MARLON, Oigen, RUNAN"
+        },
+        "recordId": 9,
+        "sceneIndex": 7,
+        "preview": {
+          "en": "Stop eating like a pig, Bartz! You're embarrassing me.",
+          "ja": "お兄ちやん、みっともない食べ方 しないでよ あたしまで恥ずかしいんだから……",
+          "vi": "Huynh đừng có ăn uống chồm bồm như vậy nữa... Muội xấu hổ quá đi!"
         }
       },
       {
@@ -43940,182 +43822,6 @@
           "en": "Aah! Lord Lionheart! F-Forgive me, I didn't notice you...",
           "ja": "え？…… あっ……あなたは！？",
           "vi": "Sao?... Ngài là...!?"
-        }
-      },
-      {
-        "fileId": "MB1_MB2",
-        "file": "MB2.MES",
-        "title": {
-          "en": "Story Event 2 (MB2) — Welt Elder, Verje Cleric, Julia",
-          "ja": "ストーリー会話 2 (MB2) — ウェルトの老人・ヴェルジェのシスター・ジュリア",
-          "vi": "Hội thoại Cốt truyện 2 (MB2) — Trưởng bối Welt, Nữ tu Verje, JULIA"
-        },
-        "recordId": 4,
-        "sceneIndex": 4,
-        "preview": {
-          "en": "Sister Enteh! I'm so glad you're safe!",
-          "ja": "エンテ様！ よかった！ ご無事だったのですね",
-          "vi": "Nữ tu Enteh! May quá,người vẫn không việc gì!"
-        }
-      },
-      {
-        "fileId": "MB1_MB3",
-        "file": "MB3.MES",
-        "title": {
-          "en": "Story Event 3 (MB3) — Welt Woman, Welt Townsman, Welt Villager",
-          "ja": "ストーリー会話 3 (MB3) — ウェルトの女性・ウェルトの市民・ウェルトの町人",
-          "vi": "Hội thoại Cốt truyện 3 (MB3) — Phụ nữ Welt, Dân thành Welt, Người dân Welt"
-        },
-        "recordId": 65545,
-        "sceneIndex": 9,
-        "preview": {
-          "en": "Bartz...",
-          "ja": "おにいちやん……",
-          "vi": "Huynh à..."
-        }
-      },
-      {
-        "fileId": "MB1_MB37",
-        "file": "MB37.MES",
-        "title": {
-          "en": "Story Event 37 (MB37) — Plum, Naval Instructor, Zepp",
-          "ja": "ストーリー会話 37 (MB37) — プラム・海軍教官・ゼップ",
-          "vi": "Hội thoại Cốt truyện 37 (MB37) — PLUM, Giáo quan hải quân, ZEPP"
-        },
-        "recordId": 0,
-        "sceneIndex": 0,
-        "preview": {
-          "en": "Sorry, but Sis told me not to let any strangers in the house.",
-          "ja": "ごめんね おねえちやんに 知らない人は、中に入れちや ダメだって言われてるから……",
-          "vi": "Xin lỗi nhé.Đại tỷ dặn là không được để người lạ vào trong..."
-        }
-      },
-      {
-        "fileId": "MB1_MB37",
-        "file": "MB37.MES",
-        "title": {
-          "en": "Story Event 37 (MB37) — Plum, Naval Instructor, Zepp",
-          "ja": "ストーリー会話 37 (MB37) — プラム・海軍教官・ゼップ",
-          "vi": "Hội thoại Cốt truyện 37 (MB37) — PLUM, Giáo quan hải quân, ZEPP"
-        },
-        "recordId": 1,
-        "sceneIndex": 1,
-        "preview": {
-          "en": "Oh, a customer! Please, come on in!",
-          "ja": "あ……！ おきやくさんですね ようこそ、中へどうぞ",
-          "vi": "Ah...! Khách quen nhỉ! Xin mời vào trong!"
-        }
-      },
-      {
-        "fileId": "MB1_MB5",
-        "file": "MB5.MES",
-        "title": {
-          "en": "Story Event 5 (MB5) — Enteh, Runan, Maruj",
-          "ja": "ストーリー会話 5 (MB5) — エンテ・リュナン・マルジュ",
-          "vi": "Hội thoại Cốt truyện 5 (MB5) — ENTEH, RUNAN, MARUJU"
-        },
-        "recordId": 7,
-        "sceneIndex": 7,
-        "preview": {
-          "en": "I'm sick of staying behind... always waiting all alone by myself... I'm going to the Temple of Mars ",
-          "ja": "もうあたしだけ 家で留守番なんて、いや…… あたし、エンテ様と一緒に ワルス神殿に行きます！",
-          "vi": "Muội chán ngấy cái cảnh bị bắt ở lại giữ nhà lắm rồi!  Muội sẽ cùng nữ tu Enteh đến thần điện Marusu"
-        }
-      },
-      {
-        "fileId": "MB1_MB60",
-        "file": "MB60.MES",
-        "title": {
-          "en": "Story Event 60 (MB60) — Dojo Fighter, Village Mother, Nolzeria Soldier",
-          "ja": "ストーリー会話 60 (MB60) — 道場の戦士・村の母親・ノルゼリア兵",
-          "vi": "Hội thoại Cốt truyện 60 (MB60) — Võ sĩ, Người mẹ, Binh sĩ Nolzeria"
-        },
-        "recordId": 1,
-        "sceneIndex": 1,
-        "preview": {
-          "en": "Hey, I will forgive uncle as long as elder brother return is that okay?",
-          "ja": "ねえ このおじさんを許してあげて ぼくはお兄ちやんさえ 戻ってくればそれでいいんだ",
-          "vi": "Này,cứ tha mạng cho ông chú, tôi chỉ cần đại ca trở về là được."
-        }
-      },
-      {
-        "fileId": "MB1_MB60",
-        "file": "MB60.MES",
-        "title": {
-          "en": "Story Event 60 (MB60) — Dojo Fighter, Village Mother, Nolzeria Soldier",
-          "ja": "ストーリー会話 60 (MB60) — 道場の戦士・村の母親・ノルゼリア兵",
-          "vi": "Hội thoại Cốt truyện 60 (MB60) — Võ sĩ, Người mẹ, Binh sĩ Nolzeria"
-        },
-        "recordId": 5,
-        "sceneIndex": 5,
-        "preview": {
-          "en": "Eh, uncle? He fainted... The game isn't over yet...  Eh, Papa...? Why...? Why didn't you come back? ",
-          "ja": "あれ、おじさん 気絶しちやった…… まだゲームは終わってないのに……  えっ、パパが？…… どうして？…… どうしてもう帰ってこないの？  嘘だ、そんなの！ このおじさんは言ってたもん！ きっとパパは",
-          "vi": "Trời,ông chú này bất tỉnh rồi... Cuộc chơi vẫn chưa kết thúc mà...  Hả?Papa đã... Không thể nào...Pa"
-        }
-      },
-      {
-        "fileId": "MB1_MB68",
-        "file": "MB68.MES",
-        "title": {
-          "en": "Story Event 68 (MB68) — Verje Cleric, Plum, Runan",
-          "ja": "ストーリー会話 68 (MB68) — ヴェルジェのシスター・プラム・リュナン",
-          "vi": "Hội thoại Cốt truyện 68 (MB68) — Nữ tu Verje, PLUM, RUNAN"
-        },
-        "recordId": 0,
-        "sceneIndex": 0,
-        "preview": {
-          "en": "I'm sorry, Grandfather... I've decided to leave the village with Sister Enteh.",
-          "ja": "ごめんなさい…… あたし、エンテ様と一緒に行きます",
-          "vi": "Cháu xin lỗi, cháu sẽ đi cùng nữ tu Enteh."
-        }
-      },
-      {
-        "fileId": "MB1_MB68",
-        "file": "MB68.MES",
-        "title": {
-          "en": "Story Event 68 (MB68) — Verje Cleric, Plum, Runan",
-          "ja": "ストーリー会話 68 (MB68) — ヴェルジェのシスター・プラム・リュナン",
-          "vi": "Hội thoại Cốt truyện 68 (MB68) — Nữ tu Verje, PLUM, RUNAN"
-        },
-        "recordId": 5,
-        "sceneIndex": 5,
-        "preview": {
-          "en": "Um... Have you found Sister Enteh...?",
-          "ja": "あの…… エンテ様はまだ 戻られないのでしょうか……",
-          "vi": "Xin hỏi...Đã tìm thấy nữ tu Enteh chưa vậy?"
-        }
-      },
-      {
-        "fileId": "MB1_MB72",
-        "file": "MB72.MES",
-        "title": {
-          "en": "Story Event 72 (MB72) — Marlon, Eugen, Runan",
-          "ja": "ストーリー会話 72 (MB72) — マーロン・オイゲン・リュナン",
-          "vi": "Hội thoại Cốt truyện 72 (MB72) — MARLON, Oigen, RUNAN"
-        },
-        "recordId": 9,
-        "sceneIndex": 7,
-        "preview": {
-          "en": "Stop eating like a pig, Bartz! You're embarrassing me.",
-          "ja": "お兄ちやん、みっともない食べ方 しないでよ あたしまで恥ずかしいんだから……",
-          "vi": "Huynh đừng có ăn uống chồm bồm như vậy nữa... Muội xấu hổ quá đi!"
-        }
-      },
-      {
-        "fileId": "MB1_MB8",
-        "file": "MB8.MES",
-        "title": {
-          "en": "Story Event 8 (MB8) — Runan, Holmes, Katri",
-          "ja": "ストーリー会話 8 (MB8) — リュナン・ホームズ・カトリ",
-          "vi": "Hội thoại Cốt truyện 8 (MB8) — RUNAN, HOLMES, KATORI"
-        },
-        "recordId": 4,
-        "sceneIndex": 4,
-        "preview": {
-          "en": "What's wrong, Bartz? You look flustered.",
-          "ja": "お兄ちやん……",
-          "vi": "Huynh..."
         }
       },
       {
@@ -44799,9 +44505,9 @@
         "fileId": "MB1_MB31",
         "file": "MB31.MES",
         "title": {
-          "en": "Story Event 31 (MB31) — Guenchaos, Sierra, Meriel",
-          "ja": "ストーリー会話 31 (MB31) — グエンカオス・シエラ・メリエル",
-          "vi": "Hội thoại Cốt truyện 31 (MB31) — GUEN CHAOS, SHERRA, MERIEL"
+          "en": "Story Event 31 (MB31) — Carla, Sierra, Meriel",
+          "ja": "ストーリー会話 31 (MB31) — カルラ・シエラ・メリエル",
+          "vi": "Hội thoại Cốt truyện 31 (MB31) — Ca Lâu La, SHERRA, MERIEL"
         },
         "recordId": 5,
         "sceneIndex": 5,
@@ -44815,9 +44521,9 @@
         "fileId": "MB1_MB31",
         "file": "MB31.MES",
         "title": {
-          "en": "Story Event 31 (MB31) — Guenchaos, Sierra, Meriel",
-          "ja": "ストーリー会話 31 (MB31) — グエンカオス・シエラ・メリエル",
-          "vi": "Hội thoại Cốt truyện 31 (MB31) — GUEN CHAOS, SHERRA, MERIEL"
+          "en": "Story Event 31 (MB31) — Carla, Sierra, Meriel",
+          "ja": "ストーリー会話 31 (MB31) — カルラ・シエラ・メリエル",
+          "vi": "Hội thoại Cốt truyện 31 (MB31) — Ca Lâu La, SHERRA, MERIEL"
         },
         "recordId": 6,
         "sceneIndex": 6,
@@ -44831,9 +44537,9 @@
         "fileId": "MB1_MB31",
         "file": "MB31.MES",
         "title": {
-          "en": "Story Event 31 (MB31) — Guenchaos, Sierra, Meriel",
-          "ja": "ストーリー会話 31 (MB31) — グエンカオス・シエラ・メリエル",
-          "vi": "Hội thoại Cốt truyện 31 (MB31) — GUEN CHAOS, SHERRA, MERIEL"
+          "en": "Story Event 31 (MB31) — Carla, Sierra, Meriel",
+          "ja": "ストーリー会話 31 (MB31) — カルラ・シエラ・メリエル",
+          "vi": "Hội thoại Cốt truyện 31 (MB31) — Ca Lâu La, SHERRA, MERIEL"
         },
         "recordId": 7,
         "sceneIndex": 7,
@@ -44847,9 +44553,9 @@
         "fileId": "MB1_MB31",
         "file": "MB31.MES",
         "title": {
-          "en": "Story Event 31 (MB31) — Guenchaos, Sierra, Meriel",
-          "ja": "ストーリー会話 31 (MB31) — グエンカオス・シエラ・メリエル",
-          "vi": "Hội thoại Cốt truyện 31 (MB31) — GUEN CHAOS, SHERRA, MERIEL"
+          "en": "Story Event 31 (MB31) — Carla, Sierra, Meriel",
+          "ja": "ストーリー会話 31 (MB31) — カルラ・シエラ・メリエル",
+          "vi": "Hội thoại Cốt truyện 31 (MB31) — Ca Lâu La, SHERRA, MERIEL"
         },
         "recordId": 8,
         "sceneIndex": 8,
@@ -45485,9 +45191,9 @@
         "fileId": "MB1_MB31",
         "file": "MB31.MES",
         "title": {
-          "en": "Story Event 31 (MB31) — Guenchaos, Sierra, Meriel",
-          "ja": "ストーリー会話 31 (MB31) — グエンカオス・シエラ・メリエル",
-          "vi": "Hội thoại Cốt truyện 31 (MB31) — GUEN CHAOS, SHERRA, MERIEL"
+          "en": "Story Event 31 (MB31) — Carla, Sierra, Meriel",
+          "ja": "ストーリー会話 31 (MB31) — カルラ・シエラ・メリエル",
+          "vi": "Hội thoại Cốt truyện 31 (MB31) — Ca Lâu La, SHERRA, MERIEL"
         },
         "recordId": 65545,
         "sceneIndex": 9,
@@ -45812,9 +45518,9 @@
         "fileId": "MB1_MB37",
         "file": "MB37.MES",
         "title": {
-          "en": "Story Event 37 (MB37) — Plum, Naval Instructor, Zepp",
-          "ja": "ストーリー会話 37 (MB37) — プラム・海軍教官・ゼップ",
-          "vi": "Hội thoại Cốt truyện 37 (MB37) — PLUM, Giáo quan hải quân, ZEPP"
+          "en": "Story Event 37 (MB37) — Village Boy, Skill Instructor, Zepp",
+          "ja": "ストーリー会話 37 (MB37) — 村の少年・スキル教官・ゼップ",
+          "vi": "Hội thoại Cốt truyện 37 (MB37) — Cậu bé làng, Giáo quan kỹ năng, ZEPP"
         },
         "recordId": 5,
         "sceneIndex": 5,
@@ -53409,9 +53115,9 @@
         "fileId": "MG1_GEVMSG55",
         "file": "GEVMSG55.MES",
         "title": {
-          "en": "Holmes Route Interlude 55 — Alteran, Holmes, Richard",
-          "ja": "ホームズ編 幕間イベント 55 — アルトラン・ホームズ・リチャード",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 55 — ALTORAN, HOLMES, RICHARD"
+          "en": "Holmes Route Interlude 55 — Mahl Palace Guard, Holmes, Richard",
+          "ja": "ホームズ編 幕間イベント 55 — マール王宮衛兵・ホームズ・リチャード",
+          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 55 — Vệ binh Hoàng cung Mahl, HOLMES, RICHARD"
         },
         "recordId": 142,
         "sceneIndex": 2,
@@ -53425,9 +53131,9 @@
         "fileId": "MG1_GEVMSG55",
         "file": "GEVMSG55.MES",
         "title": {
-          "en": "Holmes Route Interlude 55 — Alteran, Holmes, Richard",
-          "ja": "ホームズ編 幕間イベント 55 — アルトラン・ホームズ・リチャード",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 55 — ALTORAN, HOLMES, RICHARD"
+          "en": "Holmes Route Interlude 55 — Mahl Palace Guard, Holmes, Richard",
+          "ja": "ホームズ編 幕間イベント 55 — マール王宮衛兵・ホームズ・リチャード",
+          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 55 — Vệ binh Hoàng cung Mahl, HOLMES, RICHARD"
         },
         "recordId": 143,
         "sceneIndex": 3,
@@ -53441,9 +53147,9 @@
         "fileId": "MG1_GEVMSG55",
         "file": "GEVMSG55.MES",
         "title": {
-          "en": "Holmes Route Interlude 55 — Alteran, Holmes, Richard",
-          "ja": "ホームズ編 幕間イベント 55 — アルトラン・ホームズ・リチャード",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 55 — ALTORAN, HOLMES, RICHARD"
+          "en": "Holmes Route Interlude 55 — Mahl Palace Guard, Holmes, Richard",
+          "ja": "ホームズ編 幕間イベント 55 — マール王宮衛兵・ホームズ・リチャード",
+          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 55 — Vệ binh Hoàng cung Mahl, HOLMES, RICHARD"
         },
         "recordId": 144,
         "sceneIndex": 4,
@@ -53457,9 +53163,9 @@
         "fileId": "MG1_GEVMSG55",
         "file": "GEVMSG55.MES",
         "title": {
-          "en": "Holmes Route Interlude 55 — Alteran, Holmes, Richard",
-          "ja": "ホームズ編 幕間イベント 55 — アルトラン・ホームズ・リチャード",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 55 — ALTORAN, HOLMES, RICHARD"
+          "en": "Holmes Route Interlude 55 — Mahl Palace Guard, Holmes, Richard",
+          "ja": "ホームズ編 幕間イベント 55 — マール王宮衛兵・ホームズ・リチャード",
+          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 55 — Vệ binh Hoàng cung Mahl, HOLMES, RICHARD"
         },
         "recordId": 65681,
         "sceneIndex": 5,
@@ -54227,9 +53933,9 @@
         "fileId": "MG1_GEVMSG52",
         "file": "GEVMSG52.MES",
         "title": {
-          "en": "Holmes Route Interlude 52 — Xyon, Renee, Morton",
-          "ja": "ホームズ編 幕間イベント 52 — シオン・レネ・モートン",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 52 — SION, LENE, MORTON"
+          "en": "Holmes Route Interlude 52 — Xyon, Renee, Pike",
+          "ja": "ホームズ編 幕間イベント 52 — シオン・レネ・パイク",
+          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 52 — SION, LENE, PIKE"
         },
         "recordId": 65660,
         "sceneIndex": 3,
@@ -54776,88 +54482,7 @@
         ]
       }
     ],
-    "dialogueRefs": [
-      {
-        "fileId": "MB1_MB13",
-        "file": "MB13.MES",
-        "title": {
-          "en": "Story Event 13 (MB13) — Imperial Captain, Merchant Sailor, Sasha",
-          "ja": "ストーリー会話 13 (MB13) — 帝国軍隊長・船乗り・サーシャ",
-          "vi": "Hội thoại Cốt truyện 13 (MB13) — Đội trưởng Đế quốc, Thủy thủ thương thuyền, SASHA"
-        },
-        "recordId": 7,
-        "sceneIndex": 7,
-        "preview": {
-          "en": "Nice job finding this place! We've got stolen goods from all around the world! I mean, uh... Well, h",
-          "ja": "よく来たな！ ここには各地から仕入れた盗品…… もとい、貴重品が勢ぞろい！ さあ、じっくりと見ていってくれッ！  ……ん？ それは飛竜の産地 ソフィフ大公国から入手した 飛竜の笛だ  素質がある奴が迷",
-          "vi": "Hay lắm! Đây là nơi chứa chất đồ trộm cắp từ khắp các nơi...  Toàn những thứ đồ trân bảo! Hãy nhìn k"
-        }
-      },
-      {
-        "fileId": "MB1_MB13",
-        "file": "MB13.MES",
-        "title": {
-          "en": "Story Event 13 (MB13) — Imperial Captain, Merchant Sailor, Sasha",
-          "ja": "ストーリー会話 13 (MB13) — 帝国軍隊長・船乗り・サーシャ",
-          "vi": "Hội thoại Cốt truyện 13 (MB13) — Đội trưởng Đế quốc, Thủy thủ thương thuyền, SASHA"
-        },
-        "recordId": 10,
-        "sceneIndex": 10,
-        "preview": {
-          "en": "Ooh, is that so? You got sharp eyes there. Here, take it with you!",
-          "ja": "おおっ、そうかい あんた、モノを見る目があるね ほら、もってきな",
-          "vi": "Chà,vậy à. Có con mắt biết nhìn ghê. Được,mang lại đây."
-        }
-      },
-      {
-        "fileId": "MB1_MB13",
-        "file": "MB13.MES",
-        "title": {
-          "en": "Story Event 13 (MB13) — Imperial Captain, Merchant Sailor, Sasha",
-          "ja": "ストーリー会話 13 (MB13) — 帝国軍隊長・船乗り・サーシャ",
-          "vi": "Hội thoại Cốt truyện 13 (MB13) — Đội trưởng Đế quốc, Thủy thủ thương thuyền, SASHA"
-        },
-        "recordId": 11,
-        "sceneIndex": 11,
-        "preview": {
-          "en": "What? No money? At least you got plenty o' bad luck.",
-          "ja": "なんだい 金がねえのか あんた、不運だねえ……",
-          "vi": "Sao,không có tiền hả? Đúng là đồ con rệp..."
-        }
-      },
-      {
-        "fileId": "MB1_MB13",
-        "file": "MB13.MES",
-        "title": {
-          "en": "Story Event 13 (MB13) — Imperial Captain, Merchant Sailor, Sasha",
-          "ja": "ストーリー会話 13 (MB13) — 帝国軍隊長・船乗り・サーシャ",
-          "vi": "Hội thoại Cốt truyện 13 (MB13) — Đội trưởng Đế quốc, Thủy thủ thương thuyền, SASHA"
-        },
-        "recordId": 65548,
-        "sceneIndex": 12,
-        "preview": {
-          "en": "I see. You'll regret it later...",
-          "ja": "そうかい 後で後悔してもしらねえぜ……",
-          "vi": "Vậy à... Sau này đừng có hối đó nghe chưa..."
-        }
-      },
-      {
-        "fileId": "MB1_MB14",
-        "file": "MB14.MES",
-        "title": {
-          "en": "Story Event 14 (MB14) — Shigen, Holmes, Dojo Disciple",
-          "ja": "ストーリー会話 14 (MB14) — シゲン・ホームズ・道場の門下生",
-          "vi": "Hội thoại Cốt truyện 14 (MB14) — SHIGEN, HOLMES, Môn đồ võ đường"
-        },
-        "recordId": 5,
-        "sceneIndex": 4,
-        "preview": {
-          "en": "Listen up, maggots! The Istorian army has retreated, leavin' all of us behind!  If you guys still wa",
-          "ja": "おい、てめぇら！ イストリフ軍は俺たちを 見捨てて撤退しやがった  こうなったら俺たちの褒賞は 街の奴らから直接もらうしかあるめえ！ 民家を襲って根こそぎ奪え！ 容赦はするなッ！！",
-          "vi": "Đã như thế này thì phần thưởng của bọn ta sẽ nhận trực tiếp từ đám dân đen!  Hãy tấn công các nhà dâ"
-        }
-      }
-    ],
+    "dialogueRefs": [],
     "growths": {
       "hp": 35,
       "str": 5,
@@ -55361,24 +54986,7 @@
         ]
       }
     ],
-    "dialogueRefs": [
-      {
-        "fileId": "MB1_MB17",
-        "file": "MB17.MES",
-        "title": {
-          "en": "Story Event 17 (MB17) — Ernst, Walker, Innkeeper",
-          "ja": "ストーリー会話 17 (MB17) — エルンスト・ウォッカ・宿屋の女将",
-          "vi": "Hội thoại Cốt truyện 17 (MB17) — ERUNSTH, WACKA, Chủ quán trọ"
-        },
-        "recordId": 0,
-        "sceneIndex": 0,
-        "preview": {
-          "en": "General Ernst! A messenger from Prince Barker has just arrived. He implores you to retreat to Reeve ",
-          "ja": "エルンスト閣下 バルア様より迷者が参っております 至急、リーヴェ王宮まで ご帰還願いたいとの事です",
-          "vi": "Thưa ngài Erunsth,sứ giả từ Vương tử Balca đã đến. Sứ báo rằng ngài hãy khẩn cấp trở về Vương cung R"
-        }
-      }
-    ],
+    "dialogueRefs": [],
     "growths": {
       "hp": 35,
       "str": 5,
@@ -55833,118 +55441,6 @@
         }
       },
       {
-        "fileId": "MB1_MB102",
-        "file": "MB102.MES",
-        "title": {
-          "en": "Island & Location Event 102 (MB102) — Attrom, Maerchen, Renee",
-          "ja": "拠点・ダンジョン会話 102 (MB102) — アトロム・メルヘン・レネ",
-          "vi": "Hội thoại Đảo & Địa điểm 102 (MB102) — ATROM, MELHEN, LENE"
-        },
-        "recordId": 4,
-        "sceneIndex": 4,
-        "preview": {
-          "en": "Heheheh... You've got quite a few visitors outside!",
-          "ja": "クックック…… お楽しみじやのう",
-          "vi": "Khặc khặc khặc... Sẽ vui lắm đây."
-        }
-      },
-      {
-        "fileId": "MB1_MB102",
-        "file": "MB102.MES",
-        "title": {
-          "en": "Island & Location Event 102 (MB102) — Attrom, Maerchen, Renee",
-          "ja": "拠点・ダンジョン会話 102 (MB102) — アトロム・メルヘン・レネ",
-          "vi": "Hội thoại Đảo & Địa điểm 102 (MB102) — ATROM, MELHEN, LENE"
-        },
-        "recordId": 65541,
-        "sceneIndex": 5,
-        "preview": {
-          "en": "You will all be torn to pieces by the undead!",
-          "ja": "クックック…… 愚か者どもめが……",
-          "vi": "Khục khặc khục khặc... Cái lũ ngu xuẩn đần độn..."
-        }
-      },
-      {
-        "fileId": "MB1_MB130",
-        "file": "MB130.MES",
-        "title": {
-          "en": "Island & Location Event 130 (MB130) — Nevkha, Ezrael, Imperial Officer",
-          "ja": "拠点・ダンジョン会話 130 (MB130) — ネブカ・エズレル・帝国将校",
-          "vi": "Hội thoại Đảo & Địa điểm 130 (MB130) — NEBUKA, ESREL, Sĩ quan Đế quốc"
-        },
-        "recordId": 1,
-        "sceneIndex": 1,
-        "preview": {
-          "en": "Father Nevkha.",
-          "ja": "ネブア様……",
-          "vi": "Ngài Nebuka..."
-        }
-      },
-      {
-        "fileId": "MB1_MB130",
-        "file": "MB130.MES",
-        "title": {
-          "en": "Island & Location Event 130 (MB130) — Nevkha, Ezrael, Imperial Officer",
-          "ja": "拠点・ダンジョン会話 130 (MB130) — ネブカ・エズレル・帝国将校",
-          "vi": "Hội thoại Đảo & Địa điểm 130 (MB130) — NEBUKA, ESREL, Sĩ quan Đế quốc"
-        },
-        "recordId": 4,
-        "sceneIndex": 4,
-        "preview": {
-          "en": "Did you think you could hide from us? You foolish witch... You know what happens to traitors.",
-          "ja": "ここに隠れておったか…… 愚かな魔女よ 裏切り者の末路がどうなるか 知らぬわけでもあるまいに",
-          "vi": "Ra là trốn ở đây à...Bớ mụ ma nữ ngu xuẩn! Lẽ nào mụ không biết mạt lộ của kẻ phản bội là như thế nà"
-        }
-      },
-      {
-        "fileId": "MB1_MB131",
-        "file": "MB131.MES",
-        "title": {
-          "en": "Island & Location Event 131 (MB131) — Holmes, Claris, Shigen",
-          "ja": "拠点・ダンジョン会話 131 (MB131) — ホームズ・クラリス・シゲン",
-          "vi": "Hội thoại Đảo & Địa điểm 131 (MB131) — HOLMES, CLARIS, SHIGEN"
-        },
-        "recordId": 4,
-        "sceneIndex": 3,
-        "preview": {
-          "en": "Your life-thread is running short... I will put an end to your agony.",
-          "ja": "うぬらの命運もここまでだ 苦悶のうちに果てるがよい！",
-          "vi": "Vận mệnh của các ngươi tới đây là hết!Cứ gào thét trong đau đớn đi!"
-        }
-      },
-      {
-        "fileId": "MB1_MB131",
-        "file": "MB131.MES",
-        "title": {
-          "en": "Island & Location Event 131 (MB131) — Holmes, Claris, Shigen",
-          "ja": "拠点・ダンジョン会話 131 (MB131) — ホームズ・クラリス・シゲン",
-          "vi": "Hội thoại Đảo & Địa điểm 131 (MB131) — HOLMES, CLARIS, SHIGEN"
-        },
-        "recordId": 5,
-        "sceneIndex": 4,
-        "preview": {
-          "en": "Rise from the earth, O vengeful spirits! Let your anguished screams clamor forth!",
-          "ja": "地の底に蠢きし 数多の呪われし怨霊どもよ…… 汝らが苦悶の声束ね 穢れし大地を揺るがさん！",
-          "vi": "Hỡi các oán linh bị nguyền rủa, lổn nhổn trong lòng đất... Hãy để tiếng oán thán đau khổ của các ngư"
-        }
-      },
-      {
-        "fileId": "MB1_MB132",
-        "file": "MB132.MES",
-        "title": {
-          "en": "Island & Location Event 132 (MB132) — Holmes, Claris, Shigen",
-          "ja": "拠点・ダンジョン会話 132 (MB132) — ホームズ・クラリス・シゲン",
-          "vi": "Hội thoại Đảo & Địa điểm 132 (MB132) — HOLMES, CLARIS, SHIGEN"
-        },
-        "recordId": 65545,
-        "sceneIndex": 8,
-        "preview": {
-          "en": "Would-be defilers of Gerxel's resting place... Be consumed in the blackness of the abyss!",
-          "ja": "漆黒の闇に宿りし 大いなるガーゼルの瘴気よ 無慈悲なる破滅の霧となりて 我らが敵を滅ぼしたまえ！",
-          "vi": "Hỡi chướng khí của Tà thần Garzel vĩ đại trú ngụ trong màn đêm đen thẳm,hãy biến thành sương mù phá "
-        }
-      },
-      {
         "fileId": "MB1_MB133",
         "file": "MB133.MES",
         "title": {
@@ -56180,6 +55676,38 @@
           "en": "O Holy Gerxel... Into your hands, I...",
           "ja": "ガーゼル神よ あなたの御許に……",
           "vi": "Hỡi thần Garzel... Ta về bên ngài..."
+        }
+      },
+      {
+        "fileId": "MB1_MB131",
+        "file": "MB131.MES",
+        "title": {
+          "en": "Island & Location Event 131 (MB131) — Holmes, Claris, Shigen",
+          "ja": "拠点・ダンジョン会話 131 (MB131) — ホームズ・クラリス・シゲン",
+          "vi": "Hội thoại Đảo & Địa điểm 131 (MB131) — HOLMES, CLARIS, SHIGEN"
+        },
+        "recordId": 4,
+        "sceneIndex": 3,
+        "preview": {
+          "en": "Your life-thread is running short... I will put an end to your agony.",
+          "ja": "うぬらの命運もここまでだ 苦悶のうちに果てるがよい！",
+          "vi": "Vận mệnh của các ngươi tới đây là hết!Cứ gào thét trong đau đớn đi!"
+        }
+      },
+      {
+        "fileId": "MB1_MB131",
+        "file": "MB131.MES",
+        "title": {
+          "en": "Island & Location Event 131 (MB131) — Holmes, Claris, Shigen",
+          "ja": "拠点・ダンジョン会話 131 (MB131) — ホームズ・クラリス・シゲン",
+          "vi": "Hội thoại Đảo & Địa điểm 131 (MB131) — HOLMES, CLARIS, SHIGEN"
+        },
+        "recordId": 5,
+        "sceneIndex": 4,
+        "preview": {
+          "en": "Rise from the earth, O vengeful spirits! Let your anguished screams clamor forth!",
+          "ja": "地の底に蠢きし 数多の呪われし怨霊どもよ…… 汝らが苦悶の声束ね 穢れし大地を揺るがさん！",
+          "vi": "Hỡi các oán linh bị nguyền rủa, lổn nhổn trong lòng đất... Hãy để tiếng oán thán đau khổ của các ngư"
         }
       }
     ],
@@ -59148,9 +58676,9 @@
         "fileId": "MB1_MB69",
         "file": "MB69.MES",
         "title": {
-          "en": "Story Event 69 (MB69) — Felip, Noble Lady, Eugen",
-          "ja": "ストーリー会話 69 (MB69) — フィリップ・貴族の娘・オイゲン",
-          "vi": "Hội thoại Cốt truyện 69 (MB69) — PHILIP, Tiểu thư quý tộc, Oigen"
+          "en": "Story Event 69 (MB69) — Felip, Carina, Eugen",
+          "ja": "ストーリー会話 69 (MB69) — フィリップ・カリーナ・オイゲン",
+          "vi": "Hội thoại Cốt truyện 69 (MB69) — PHILIP, Carina, Oigen"
         },
         "recordId": 65536,
         "sceneIndex": 0,
@@ -62152,9 +61680,9 @@
         "fileId": "MB1_MB76",
         "file": "MB76.MES",
         "title": {
-          "en": "Story Event 76 (MB76) — Tia, Richard, Holmes",
-          "ja": "ストーリー会話 76 (MB76) — ティーエ・リチャード・ホームズ",
-          "vi": "Hội thoại Cốt truyện 76 (MB76) — TIA, RICHARD, HOLMES"
+          "en": "Story Event 76 (MB76) — Richard, Tia, Holmes",
+          "ja": "ストーリー会話 76 (MB76) — リチャード・ティーエ・ホームズ",
+          "vi": "Hội thoại Cốt truyện 76 (MB76) — RICHARD, TIA, HOLMES"
         },
         "recordId": 0,
         "sceneIndex": 0,
@@ -62168,9 +61696,9 @@
         "fileId": "MB1_MB76",
         "file": "MB76.MES",
         "title": {
-          "en": "Story Event 76 (MB76) — Tia, Richard, Holmes",
-          "ja": "ストーリー会話 76 (MB76) — ティーエ・リチャード・ホームズ",
-          "vi": "Hội thoại Cốt truyện 76 (MB76) — TIA, RICHARD, HOLMES"
+          "en": "Story Event 76 (MB76) — Richard, Tia, Holmes",
+          "ja": "ストーリー会話 76 (MB76) — リチャード・ティーエ・ホームズ",
+          "vi": "Hội thoại Cốt truyện 76 (MB76) — RICHARD, TIA, HOLMES"
         },
         "recordId": 2,
         "sceneIndex": 2,
@@ -62296,9 +61824,9 @@
         "fileId": "MG1_GEVMSG11",
         "file": "GEVMSG11.MES",
         "title": {
-          "en": "Runan Route Interlude 11 — Richard, Tia, Runan",
-          "ja": "リュナン編 幕間イベント 11 — リチャード・ティーエ・リュナン",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Runan 11 — RICHARD, TIA, RUNAN"
+          "en": "Runan Route Interlude 11 — System (Debug), Richard, Tia",
+          "ja": "リュナン編 幕間イベント 11 — システム（デバッグ）・リチャード・ティーエ",
+          "vi": "Sự kiện Chuyển tiếp Tuyến Runan 11 — Hệ thống (Debug), RICHARD, TIA"
         },
         "recordId": 15,
         "sceneIndex": 1,
@@ -62312,9 +61840,9 @@
         "fileId": "MG1_GEVMSG11",
         "file": "GEVMSG11.MES",
         "title": {
-          "en": "Runan Route Interlude 11 — Richard, Tia, Runan",
-          "ja": "リュナン編 幕間イベント 11 — リチャード・ティーエ・リュナン",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Runan 11 — RICHARD, TIA, RUNAN"
+          "en": "Runan Route Interlude 11 — System (Debug), Richard, Tia",
+          "ja": "リュナン編 幕間イベント 11 — システム（デバッグ）・リチャード・ティーエ",
+          "vi": "Sự kiện Chuyển tiếp Tuyến Runan 11 — Hệ thống (Debug), RICHARD, TIA"
         },
         "recordId": 16,
         "sceneIndex": 2,
@@ -62328,9 +61856,9 @@
         "fileId": "MG1_GEVMSG20",
         "file": "GEVMSG20.MES",
         "title": {
-          "en": "Runan Route Interlude 20 — Runan, Eugen, King Albert",
-          "ja": "リュナン編 幕間イベント 20 — リュナン・オイゲン・アルバート王",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Runan 20 — RUNAN, Oigen, Vua Albert"
+          "en": "Runan Route Interlude 20 — Runan, Eugen, Sir Albert",
+          "ja": "リュナン編 幕間イベント 20 — リュナン・オイゲン・騎士アルバート",
+          "vi": "Sự kiện Chuyển tiếp Tuyến Runan 20 — RUNAN, Oigen, Hiệp sĩ Albert"
         },
         "recordId": 86,
         "sceneIndex": 1,
@@ -62344,9 +61872,9 @@
         "fileId": "MG1_GEVMSG20",
         "file": "GEVMSG20.MES",
         "title": {
-          "en": "Runan Route Interlude 20 — Runan, Eugen, King Albert",
-          "ja": "リュナン編 幕間イベント 20 — リュナン・オイゲン・アルバート王",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Runan 20 — RUNAN, Oigen, Vua Albert"
+          "en": "Runan Route Interlude 20 — Runan, Eugen, Sir Albert",
+          "ja": "リュナン編 幕間イベント 20 — リュナン・オイゲン・騎士アルバート",
+          "vi": "Sự kiện Chuyển tiếp Tuyến Runan 20 — RUNAN, Oigen, Hiệp sĩ Albert"
         },
         "recordId": 65624,
         "sceneIndex": 3,
@@ -62408,9 +61936,9 @@
         "fileId": "MG1_GEVMSG55",
         "file": "GEVMSG55.MES",
         "title": {
-          "en": "Holmes Route Interlude 55 — Alteran, Holmes, Richard",
-          "ja": "ホームズ編 幕間イベント 55 — アルトラン・ホームズ・リチャード",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 55 — ALTORAN, HOLMES, RICHARD"
+          "en": "Holmes Route Interlude 55 — Mahl Palace Guard, Holmes, Richard",
+          "ja": "ホームズ編 幕間イベント 55 — マール王宮衛兵・ホームズ・リチャード",
+          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 55 — Vệ binh Hoàng cung Mahl, HOLMES, RICHARD"
         },
         "recordId": 125,
         "sceneIndex": 0,
@@ -62654,9 +62182,9 @@
         "fileId": "MB1_MB130",
         "file": "MB130.MES",
         "title": {
-          "en": "Island & Location Event 130 (MB130) — Nevkha, Ezrael, Imperial Officer",
-          "ja": "拠点・ダンジョン会話 130 (MB130) — ネブカ・エズレル・帝国将校",
-          "vi": "Hội thoại Đảo & Địa điểm 130 (MB130) — NEBUKA, ESREL, Sĩ quan Đế quốc"
+          "en": "Island & Location Event 130 (MB130) — Nevkha, Shadow Bishop, Imperial Officer",
+          "ja": "拠点・ダンジョン会話 130 (MB130) — ネブカ・暗黒司祭・帝国将校",
+          "vi": "Hội thoại Đảo & Địa điểm 130 (MB130) — NEBUKA, Tư tế Hắc ám, Sĩ quan Đế quốc"
         },
         "recordId": 3,
         "sceneIndex": 3,
@@ -63150,9 +62678,9 @@
         "fileId": "MG1_GEVMSG52",
         "file": "GEVMSG52.MES",
         "title": {
-          "en": "Holmes Route Interlude 52 — Xyon, Renee, Morton",
-          "ja": "ホームズ編 幕間イベント 52 — シオン・レネ・モートン",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 52 — SION, LENE, MORTON"
+          "en": "Holmes Route Interlude 52 — Xyon, Renee, Pike",
+          "ja": "ホームズ編 幕間イベント 52 — シオン・レネ・パイク",
+          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 52 — SION, LENE, PIKE"
         },
         "recordId": 65660,
         "sceneIndex": 3,
@@ -64080,9 +63608,9 @@
         "fileId": "MG1_GEVMSG52",
         "file": "GEVMSG52.MES",
         "title": {
-          "en": "Holmes Route Interlude 52 — Xyon, Renee, Morton",
-          "ja": "ホームズ編 幕間イベント 52 — シオン・レネ・モートン",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 52 — SION, LENE, MORTON"
+          "en": "Holmes Route Interlude 52 — Xyon, Renee, Pike",
+          "ja": "ホームズ編 幕間イベント 52 — シオン・レネ・パイク",
+          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 52 — SION, LENE, PIKE"
         },
         "recordId": 120,
         "sceneIndex": 0,
@@ -66032,44 +65560,12 @@
         }
       },
       {
-        "fileId": "MB1_MB30",
-        "file": "MB30.MES",
-        "title": {
-          "en": "Story Event 30 (MB30) — Claris, Eugen, Runan",
-          "ja": "ストーリー会話 30 (MB30) — クラリス・オイゲン・リュナン",
-          "vi": "Hội thoại Cốt truyện 30 (MB30) — CLARIS, Oigen, RUNAN"
-        },
-        "recordId": 8,
-        "sceneIndex": 3,
-        "preview": {
-          "en": "Cunedd, you incompetent fool... What a waste of space.  Well, no matter. I'm tired of playing, anywa",
-          "ja": "ふん…… ク又ードめ、迷えない男だね  まあいい…… お遊びにも飽きてきたところだし あのボウヤ、生かしておけば 後々楽しませてくれそうだ……",
-          "vi": "Hừm,cái tên Kunudo... Đúng là phường giá áo túi cơm.  Mà thôi được... Cũng đã chơi chán rồi...  Cứ đ"
-        }
-      },
-      {
         "fileId": "MB1_MB31",
         "file": "MB31.MES",
         "title": {
-          "en": "Story Event 31 (MB31) — Guenchaos, Sierra, Meriel",
-          "ja": "ストーリー会話 31 (MB31) — グエンカオス・シエラ・メリエル",
-          "vi": "Hội thoại Cốt truyện 31 (MB31) — GUEN CHAOS, SHERRA, MERIEL"
-        },
-        "recordId": 0,
-        "sceneIndex": 0,
-        "preview": {
-          "en": "Sierra, if we keep waiting around like this, our prey will all run away!",
-          "ja": "シェラ ゾーネンブルメはまだなのか グズグズしていては 獲物がなくなってしまうぞえ",
-          "vi": "Này Sherra,Zornen Brume vẫn chưa tới à?Lề mề là mất con mồi đó!"
-        }
-      },
-      {
-        "fileId": "MB1_MB31",
-        "file": "MB31.MES",
-        "title": {
-          "en": "Story Event 31 (MB31) — Guenchaos, Sierra, Meriel",
-          "ja": "ストーリー会話 31 (MB31) — グエンカオス・シエラ・メリエル",
-          "vi": "Hội thoại Cốt truyện 31 (MB31) — GUEN CHAOS, SHERRA, MERIEL"
+          "en": "Story Event 31 (MB31) — Carla, Sierra, Meriel",
+          "ja": "ストーリー会話 31 (MB31) — カルラ・シエラ・メリエル",
+          "vi": "Hội thoại Cốt truyện 31 (MB31) — Ca Lâu La, SHERRA, MERIEL"
         },
         "recordId": 2,
         "sceneIndex": 2,
@@ -66077,38 +65573,6 @@
           "en": "Sierra. Kill her now and be done with it. No more hesitation.",
           "ja": "シェラ…… 見えておるぞ…… その娘を殺せ さもなくば……",
           "vi": "Sherra...Ta thấy hết rồi... Hãy giết con bé đó đi,không thì..."
-        }
-      },
-      {
-        "fileId": "MB1_MB31",
-        "file": "MB31.MES",
-        "title": {
-          "en": "Story Event 31 (MB31) — Guenchaos, Sierra, Meriel",
-          "ja": "ストーリー会話 31 (MB31) — グエンカオス・シエラ・メリエル",
-          "vi": "Hội thoại Cốt truyện 31 (MB31) — GUEN CHAOS, SHERRA, MERIEL"
-        },
-        "recordId": 4,
-        "sceneIndex": 4,
-        "preview": {
-          "en": "Bah, I thought I could alleviate my boredom like this, but I'm already bored again... I'll just leav",
-          "ja": "ふん…… 少しは退屈しのぎになるかと思ったが この遊びにも飽きたねぇ…… 後は他の奴らに任せるとしようか……",
-          "vi": "Hừm...Cứ tưởng sẽ đỡ nhàm chán một chút chứ,giờ lại thấy chán oặt ra rồi...  Thôi mọi chuyện sau này"
-        }
-      },
-      {
-        "fileId": "MB1_MB33",
-        "file": "MB33.MES",
-        "title": {
-          "en": "Story Event 33 (MB33) — Sierra, Yoda, Cunedd",
-          "ja": "ストーリー会話 33 (MB33) — シエラ・ヨーダ・クヌード",
-          "vi": "Hội thoại Cốt truyện 33 (MB33) — SHERRA, YODA, KUNUDO"
-        },
-        "recordId": 65539,
-        "sceneIndex": 3,
-        "preview": {
-          "en": "Prepare to experience the despair of Zahhak, the long-forgotten spell of darkness!",
-          "ja": "ほっほっほ…… 封印されし闇の魔法 ザッハークの恐ろしさを味わうがよい",
-          "vi": "Khừa khừa khựa khựa... Hãy nếm thử sự lợi hại của hắc ám ma pháp Zahhak đi!"
         }
       },
       {
@@ -67453,40 +66917,7 @@
         ]
       }
     ],
-    "dialogueRefs": [
-      {
-        "fileId": "MB1_MB10",
-        "file": "MB10.MES",
-        "title": {
-          "en": "Story Event 10 (MB10) — Plum, Leonie, Mintz",
-          "ja": "ストーリー会話 10 (MB10) — プラム・レニー・ミンツ",
-          "vi": "Hội thoại Cốt truyện 10 (MB10) — PLUM, LENY, MINTZ"
-        },
-        "recordId": 3,
-        "sceneIndex": 3,
-        "preview": {
-          "en": "Lord Carnell, we're under attack from forces to the the northeast and south. We can't possibly hold ",
-          "ja": "アーネル様 我らは南と東から包囲されました このままでは全滅してしまいます",
-          "vi": "Ngài Carnel,ta bị bao vây từ phía Đông và Nam.Cứ cái đà này thì sẽ chết hết."
-        }
-      },
-      {
-        "fileId": "MB1_MB38",
-        "file": "MB38.MES",
-        "title": {
-          "en": "Story Event 38 (MB38) — Mintz, Guard, Carnell",
-          "ja": "ストーリー会話 38 (MB38) — ミンツ・警備兵・カーネル",
-          "vi": "Hội thoại Cốt truyện 38 (MB38) — MINTZ, Lính gác, CARNEL"
-        },
-        "recordId": 3,
-        "sceneIndex": 3,
-        "preview": {
-          "en": "This is as far as you go. You cowardly dogs cannot hide anymore!",
-          "ja": "ここまでですな…… もはや 逃げも隠れもしますまい……",
-          "vi": "Đã tới nước này thì chẳng còn trốn,chẳng chạy được nữa rồi..."
-        }
-      }
-    ],
+    "dialogueRefs": [],
     "growths": {
       "hp": 20,
       "str": 20,
@@ -67778,9 +67209,9 @@
         "fileId": "MB1_MB17",
         "file": "MB17.MES",
         "title": {
-          "en": "Story Event 17 (MB17) — Ernst, Walker, Innkeeper",
-          "ja": "ストーリー会話 17 (MB17) — エルンスト・ウォッカ・宿屋の女将",
-          "vi": "Hội thoại Cốt truyện 17 (MB17) — ERUNSTH, WACKA, Chủ quán trọ"
+          "en": "Story Event 17 (MB17) — Ernst, Canaan Officer, Innkeeper",
+          "ja": "ストーリー会話 17 (MB17) — エルンスト・カナン将校・宿屋の女将",
+          "vi": "Hội thoại Cốt truyện 17 (MB17) — ERUNSTH, Sĩ quan Canaan, Chủ quán trọ"
         },
         "recordId": 0,
         "sceneIndex": 0,
@@ -68541,9 +67972,9 @@
         "fileId": "MB1_MB10",
         "file": "MB10.MES",
         "title": {
-          "en": "Story Event 10 (MB10) — Plum, Leonie, Mintz",
-          "ja": "ストーリー会話 10 (MB10) — プラム・レニー・ミンツ",
-          "vi": "Hội thoại Cốt truyện 10 (MB10) — PLUM, LENY, MINTZ"
+          "en": "Story Event 10 (MB10) — Leonie's Brother, Leonie, Mintz",
+          "ja": "ストーリー会話 10 (MB10) — レニーの弟・レニー・ミンツ",
+          "vi": "Hội thoại Cốt truyện 10 (MB10) — Em trai Leonie, LENY, MINTZ"
         },
         "recordId": 3,
         "sceneIndex": 3,
@@ -69781,6 +69212,70 @@
           "ja": "ま……まさか……この俺が…… ううっ……",
           "vi": "Lẽ nào ta lại... Chết là sao..."
         }
+      },
+      {
+        "fileId": "MB1_MB145",
+        "file": "MB145.MES",
+        "title": {
+          "en": "Island & Location Event 145 (MB145) — Lookout, Xyon, Granada Watchman",
+          "ja": "拠点・ダンジョン会話 145 (MB145) — 見張り・シオン・グラナダ兵",
+          "vi": "Hội thoại Đảo & Địa điểm 145 (MB145) — Lính canh, SION, Lính gác Granada"
+        },
+        "recordId": 1,
+        "sceneIndex": 1,
+        "preview": {
+          "en": "Sabotage?! But General Xyon is counting on us to attack the enemy's west flank! Without us there...",
+          "ja": "なんだとっ！ くっ……グラナダ市民の妨害工作か…… まずい……このままではシオン様が……",
+          "vi": "Cái gì! Khốn kiếp...Là bọn thị dân Granada quấy phá sao...  Dở rồi...Cứ thế này thì ngài Sion..."
+        }
+      },
+      {
+        "fileId": "MB1_MB145",
+        "file": "MB145.MES",
+        "title": {
+          "en": "Island & Location Event 145 (MB145) — Lookout, Xyon, Granada Watchman",
+          "ja": "拠点・ダンジョン会話 145 (MB145) — 見張り・シオン・グラナダ兵",
+          "vi": "Hội thoại Đảo & Địa điểm 145 (MB145) — Lính canh, SION, Lính gác Granada"
+        },
+        "recordId": 4,
+        "sceneIndex": 4,
+        "preview": {
+          "en": "You found your brother, did you? ...Then what are you waiting for? Get back to his side already! For",
+          "ja": "シスター、弟と再会できたそうだな もういい、この戦いは俺たちの負けだ シスターは彼らの元に去ってくれ！",
+          "vi": "Hình như nữ tu gặp lại được tiểu đệ của mình rồi nhỉ.Thôi được rồi,bọn ta đã thua trong trận chiến n"
+        }
+      },
+      {
+        "fileId": "MB1_MB145",
+        "file": "MB145.MES",
+        "title": {
+          "en": "Island & Location Event 145 (MB145) — Lookout, Xyon, Granada Watchman",
+          "ja": "拠点・ダンジョン会話 145 (MB145) — 見張り・シオン・グラナダ兵",
+          "vi": "Hội thoại Đảo & Địa điểm 145 (MB145) — Lính canh, SION, Lính gác Granada"
+        },
+        "recordId": 6,
+        "sceneIndex": 6,
+        "preview": {
+          "en": "You are fortunate to have made it this far, but I'm afraid your luck's run out.  I am Pike the Storm",
+          "ja": "なかなかやるな だが俺と出会ったのが貴様の不運だった  シオン軍団にその人ありと言われた この疾風のパイク…… そうやすやすとはここを通さぬ！",
+          "vi": "Nhà ngươi cũng khá lắm. Nhưng đụng độ ta thì quả là bất hạnh. Tật phong Pike này được cho là sánh ng"
+        }
+      },
+      {
+        "fileId": "MG1_GEVMSG52",
+        "file": "GEVMSG52.MES",
+        "title": {
+          "en": "Holmes Route Interlude 52 — Xyon, Renee, Pike",
+          "ja": "ホームズ編 幕間イベント 52 — シオン・レネ・パイク",
+          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 52 — SION, LENE, PIKE"
+        },
+        "recordId": 120,
+        "sceneIndex": 0,
+        "preview": {
+          "en": "General Xyon, pardon the intrusion.",
+          "ja": "シオン様、お話し中 申し訳ありませんが……",
+          "vi": "Ngài Sion,xin thứ lỗi vì đang lúc ngài trò chuyện..."
+        }
       }
     ],
     "growths": {
@@ -70336,6 +69831,38 @@
           "en": "O God... Please forgive us our sins...",
           "ja": "神よ…… 罪深き我らに慈悲を……",
           "vi": "Hỡi thần linh... Hãy rũ lòng thương xót chúng con tội lỗi..."
+        }
+      },
+      {
+        "fileId": "MB1_MB10",
+        "file": "MB10.MES",
+        "title": {
+          "en": "Story Event 10 (MB10) — Leonie's Brother, Leonie, Mintz",
+          "ja": "ストーリー会話 10 (MB10) — レニーの弟・レニー・ミンツ",
+          "vi": "Hội thoại Cốt truyện 10 (MB10) — Em trai Leonie, LENY, MINTZ"
+        },
+        "recordId": 3,
+        "sceneIndex": 3,
+        "preview": {
+          "en": "Lord Carnell, we're under attack from forces to the the northeast and south. We can't possibly hold ",
+          "ja": "アーネル様 我らは南と東から包囲されました このままでは全滅してしまいます",
+          "vi": "Ngài Carnel,ta bị bao vây từ phía Đông và Nam.Cứ cái đà này thì sẽ chết hết."
+        }
+      },
+      {
+        "fileId": "MB1_MB38",
+        "file": "MB38.MES",
+        "title": {
+          "en": "Story Event 38 (MB38) — Mintz, Guard, Carnell",
+          "ja": "ストーリー会話 38 (MB38) — ミンツ・警備兵・カーネル",
+          "vi": "Hội thoại Cốt truyện 38 (MB38) — MINTZ, Lính gác, CARNEL"
+        },
+        "recordId": 3,
+        "sceneIndex": 3,
+        "preview": {
+          "en": "This is as far as you go. You cowardly dogs cannot hide anymore!",
+          "ja": "ここまでですな…… もはや 逃げも隠れもしますまい……",
+          "vi": "Đã tới nước này thì chẳng còn trốn,chẳng chạy được nữa rồi..."
         }
       }
     ],
@@ -71462,9 +70989,9 @@
         "fileId": "MB1_MB130",
         "file": "MB130.MES",
         "title": {
-          "en": "Island & Location Event 130 (MB130) — Nevkha, Ezrael, Imperial Officer",
-          "ja": "拠点・ダンジョン会話 130 (MB130) — ネブカ・エズレル・帝国将校",
-          "vi": "Hội thoại Đảo & Địa điểm 130 (MB130) — NEBUKA, ESREL, Sĩ quan Đế quốc"
+          "en": "Island & Location Event 130 (MB130) — Nevkha, Shadow Bishop, Imperial Officer",
+          "ja": "拠点・ダンジョン会話 130 (MB130) — ネブカ・暗黒司祭・帝国将校",
+          "vi": "Hội thoại Đảo & Địa điểm 130 (MB130) — NEBUKA, Tư tế Hắc ám, Sĩ quan Đế quốc"
         },
         "recordId": 4,
         "sceneIndex": 4,
@@ -71574,9 +71101,9 @@
         "fileId": "MB1_MB31",
         "file": "MB31.MES",
         "title": {
-          "en": "Story Event 31 (MB31) — Guenchaos, Sierra, Meriel",
-          "ja": "ストーリー会話 31 (MB31) — グエンカオス・シエラ・メリエル",
-          "vi": "Hội thoại Cốt truyện 31 (MB31) — GUEN CHAOS, SHERRA, MERIEL"
+          "en": "Story Event 31 (MB31) — Carla, Sierra, Meriel",
+          "ja": "ストーリー会話 31 (MB31) — カルラ・シエラ・メリエル",
+          "vi": "Hội thoại Cốt truyện 31 (MB31) — Ca Lâu La, SHERRA, MERIEL"
         },
         "recordId": 0,
         "sceneIndex": 0,
@@ -71590,9 +71117,9 @@
         "fileId": "MB1_MB31",
         "file": "MB31.MES",
         "title": {
-          "en": "Story Event 31 (MB31) — Guenchaos, Sierra, Meriel",
-          "ja": "ストーリー会話 31 (MB31) — グエンカオス・シエラ・メリエル",
-          "vi": "Hội thoại Cốt truyện 31 (MB31) — GUEN CHAOS, SHERRA, MERIEL"
+          "en": "Story Event 31 (MB31) — Carla, Sierra, Meriel",
+          "ja": "ストーリー会話 31 (MB31) — カルラ・シエラ・メリエル",
+          "vi": "Hội thoại Cốt truyện 31 (MB31) — Ca Lâu La, SHERRA, MERIEL"
         },
         "recordId": 1,
         "sceneIndex": 1,
@@ -71606,9 +71133,9 @@
         "fileId": "MB1_MB31",
         "file": "MB31.MES",
         "title": {
-          "en": "Story Event 31 (MB31) — Guenchaos, Sierra, Meriel",
-          "ja": "ストーリー会話 31 (MB31) — グエンカオス・シエラ・メリエル",
-          "vi": "Hội thoại Cốt truyện 31 (MB31) — GUEN CHAOS, SHERRA, MERIEL"
+          "en": "Story Event 31 (MB31) — Carla, Sierra, Meriel",
+          "ja": "ストーリー会話 31 (MB31) — カルラ・シエラ・メリエル",
+          "vi": "Hội thoại Cốt truyện 31 (MB31) — Ca Lâu La, SHERRA, MERIEL"
         },
         "recordId": 2,
         "sceneIndex": 2,
@@ -73104,83 +72631,67 @@
     ],
     "dialogueRefs": [
       {
-        "fileId": "MB1_MB107",
-        "file": "MB107.MES",
+        "fileId": "MB1_MB30",
+        "file": "MB30.MES",
         "title": {
-          "en": "Island & Location Event 107 (MB107) — Sierra, Zachariah, Roger",
-          "ja": "拠点・ダンジョン会話 107 (MB107) — シエラ・ザカリア・ロジャー",
-          "vi": "Hội thoại Đảo & Địa điểm 107 (MB107) — SHERRA, ZACARIA, ROGER"
+          "en": "Story Event 30 (MB30) — Claris, Eugen, Runan",
+          "ja": "ストーリー会話 30 (MB30) — クラリス・オイゲン・リュナン",
+          "vi": "Hội thoại Cốt truyện 30 (MB30) — CLARIS, Oigen, RUNAN"
         },
-        "recordId": 6,
-        "sceneIndex": 6,
+        "recordId": 8,
+        "sceneIndex": 3,
         "preview": {
-          "en": "Very soon, this filthy world will be purified! And you will all pay for oppressing us!",
-          "ja": "もうすぐ…… この汚れた世界が浄化される…… あなたたちはみんな 己の罪を悔いて死ぬことになる……",
-          "vi": "Sắp sửa rồi... Cái thế giới nhơ nhuốc này sẽ được tịnh hóa...  Tất cả các ngươi hãy sám hối tội lỗi "
+          "en": "Cunedd, you incompetent fool... What a waste of space.  Well, no matter. I'm tired of playing, anywa",
+          "ja": "ふん…… ク又ードめ、迷えない男だね  まあいい…… お遊びにも飽きてきたところだし あのボウヤ、生かしておけば 後々楽しませてくれそうだ……",
+          "vi": "Hừm,cái tên Kunudo... Đúng là phường giá áo túi cơm.  Mà thôi được... Cũng đã chơi chán rồi...  Cứ đ"
         }
       },
       {
-        "fileId": "MB1_MB133",
-        "file": "MB133.MES",
+        "fileId": "MB1_MB31",
+        "file": "MB31.MES",
         "title": {
-          "en": "Island & Location Event 133 (MB133) — Holmes, Shigen, Ezrael",
-          "ja": "拠点・ダンジョン会話 133 (MB133) — ホームズ・シゲン・エズレル",
-          "vi": "Hội thoại Đảo & Địa điểm 133 (MB133) — HOLMES, SHIGEN, ESREL"
+          "en": "Story Event 31 (MB31) — Carla, Sierra, Meriel",
+          "ja": "ストーリー会話 31 (MB31) — カルラ・シエラ・メリエル",
+          "vi": "Hội thoại Cốt truyện 31 (MB31) — Ca Lâu La, SHERRA, MERIEL"
         },
-        "recordId": 1,
-        "sceneIndex": 1,
+        "recordId": 0,
+        "sceneIndex": 0,
         "preview": {
-          "en": "The ones who invaded the Fire Shrine? Such energetic little boys...",
-          "ja": "火の神殿を荒らした盗賊たちね ふふっ、元気なぼうやたち……",
-          "vi": "Là lũ đạo tặc tới phá Hỏa thần điện đây mà.Đám trẻ khỏe mạnh nhỉ..."
+          "en": "Sierra, if we keep waiting around like this, our prey will all run away!",
+          "ja": "シェラ ゾーネンブルメはまだなのか グズグズしていては 獲物がなくなってしまうぞえ",
+          "vi": "Này Sherra,Zornen Brume vẫn chưa tới à?Lề mề là mất con mồi đó!"
         }
       },
       {
-        "fileId": "MB1_MB139",
-        "file": "MB139.MES",
+        "fileId": "MB1_MB31",
+        "file": "MB31.MES",
         "title": {
-          "en": "Island & Location Event 139 (MB139) — Katri, Sierra, Holmes",
-          "ja": "拠点・ダンジョン会話 139 (MB139) — カトリ・シエラ・ホームズ",
-          "vi": "Hội thoại Đảo & Địa điểm 139 (MB139) — KATORI, SHERRA, HOLMES"
+          "en": "Story Event 31 (MB31) — Carla, Sierra, Meriel",
+          "ja": "ストーリー会話 31 (MB31) — カルラ・シエラ・メリエル",
+          "vi": "Hội thoại Cốt truyện 31 (MB31) — Ca Lâu La, SHERRA, MERIEL"
         },
-        "recordId": 5,
-        "sceneIndex": 5,
+        "recordId": 4,
+        "sceneIndex": 4,
         "preview": {
-          "en": "Zieg, what are you doing...? You cannot fall here when there's so much left to do!",
-          "ja": "ジーク、何をしているの…… あなたはこんなところで 朽ち果てる訳にはゆかないわ",
-          "vi": "Đang làm gì vậy hả Jeek...?  Đệ đâu thể chết mục ở cái nơi này."
+          "en": "Bah, I thought I could alleviate my boredom like this, but I'm already bored again... I'll just leav",
+          "ja": "ふん…… 少しは退屈しのぎになるかと思ったが この遊びにも飽きたねぇ…… 後は他の奴らに任せるとしようか……",
+          "vi": "Hừm...Cứ tưởng sẽ đỡ nhàm chán một chút chứ,giờ lại thấy chán oặt ra rồi...  Thôi mọi chuyện sau này"
         }
       },
       {
-        "fileId": "MB1_MB148",
-        "file": "MB148.MES",
+        "fileId": "MB1_MB33",
+        "file": "MB33.MES",
         "title": {
-          "en": "Island & Location Event 148 (MB148) — Holmes, Kate, Carla",
-          "ja": "拠点・ダンジョン会話 148 (MB148) — ホームズ・ケイト・カルラ",
-          "vi": "Hội thoại Đảo & Địa điểm 148 (MB148) — HOLMES, KATE, Ca Lâu La"
+          "en": "Story Event 33 (MB33) — Sierra, Yoda, Cunedd",
+          "ja": "ストーリー会話 33 (MB33) — シエラ・ヨーダ・クヌード",
+          "vi": "Hội thoại Cốt truyện 33 (MB33) — SHERRA, YODA, KUNUDO"
         },
-        "recordId": 2,
-        "sceneIndex": 1,
+        "recordId": 65539,
+        "sceneIndex": 3,
         "preview": {
-          "en": "I'm disappointed, Zieg... You let your guard down, didn't you?",
-          "ja": "ジーク…… 油断したようね……",
-          "vi": "Jeek...Đệ lơ là quá..."
-        }
-      },
-      {
-        "fileId": "MB1_MB148",
-        "file": "MB148.MES",
-        "title": {
-          "en": "Island & Location Event 148 (MB148) — Holmes, Kate, Carla",
-          "ja": "拠点・ダンジョン会話 148 (MB148) — ホームズ・ケイト・カルラ",
-          "vi": "Hội thoại Đảo & Địa điểm 148 (MB148) — HOLMES, KATE, Ca Lâu La"
-        },
-        "recordId": 65544,
-        "sceneIndex": 7,
-        "preview": {
-          "en": "I'm disappointed, Zieg... You let your guard down, didn't you?",
-          "ja": "ジーク…… 油断したようね……",
-          "vi": "Jeek...Đệ lơ đễnh quá..."
+          "en": "Prepare to experience the despair of Zahhak, the long-forgotten spell of darkness!",
+          "ja": "ほっほっほ…… 封印されし闇の魔法 ザッハークの恐ろしさを味わうがよい",
+          "vi": "Khừa khừa khựa khựa... Hãy nếm thử sự lợi hại của hắc ám ma pháp Zahhak đi!"
         }
       },
       {
@@ -73405,6 +72916,86 @@
           "en": "You can't go soft on me, Zieg. We've come too far to stop now. Or have you forgotten what the Reevan",
           "ja": "ジーク、忘れた訳じやないでしょうね 私たち姉弟がリーヴェ人に どれほどひどい仕打ちを受けたか",
           "vi": "Jeek,vậy là đệ không có quên nhỉ. Chúng ta từng bị người Reeve hành hạ khốn khổ thế nào."
+        }
+      },
+      {
+        "fileId": "MB1_MB107",
+        "file": "MB107.MES",
+        "title": {
+          "en": "Island & Location Event 107 (MB107) — Sierra, Zachariah, Roger",
+          "ja": "拠点・ダンジョン会話 107 (MB107) — シエラ・ザカリア・ロジャー",
+          "vi": "Hội thoại Đảo & Địa điểm 107 (MB107) — SHERRA, ZACARIA, ROGER"
+        },
+        "recordId": 6,
+        "sceneIndex": 6,
+        "preview": {
+          "en": "Very soon, this filthy world will be purified! And you will all pay for oppressing us!",
+          "ja": "もうすぐ…… この汚れた世界が浄化される…… あなたたちはみんな 己の罪を悔いて死ぬことになる……",
+          "vi": "Sắp sửa rồi... Cái thế giới nhơ nhuốc này sẽ được tịnh hóa...  Tất cả các ngươi hãy sám hối tội lỗi "
+        }
+      },
+      {
+        "fileId": "MB1_MB133",
+        "file": "MB133.MES",
+        "title": {
+          "en": "Island & Location Event 133 (MB133) — Holmes, Shigen, Ezrael",
+          "ja": "拠点・ダンジョン会話 133 (MB133) — ホームズ・シゲン・エズレル",
+          "vi": "Hội thoại Đảo & Địa điểm 133 (MB133) — HOLMES, SHIGEN, ESREL"
+        },
+        "recordId": 1,
+        "sceneIndex": 1,
+        "preview": {
+          "en": "The ones who invaded the Fire Shrine? Such energetic little boys...",
+          "ja": "火の神殿を荒らした盗賊たちね ふふっ、元気なぼうやたち……",
+          "vi": "Là lũ đạo tặc tới phá Hỏa thần điện đây mà.Đám trẻ khỏe mạnh nhỉ..."
+        }
+      },
+      {
+        "fileId": "MB1_MB139",
+        "file": "MB139.MES",
+        "title": {
+          "en": "Island & Location Event 139 (MB139) — Katri, Sierra, Holmes",
+          "ja": "拠点・ダンジョン会話 139 (MB139) — カトリ・シエラ・ホームズ",
+          "vi": "Hội thoại Đảo & Địa điểm 139 (MB139) — KATORI, SHERRA, HOLMES"
+        },
+        "recordId": 5,
+        "sceneIndex": 5,
+        "preview": {
+          "en": "Zieg, what are you doing...? You cannot fall here when there's so much left to do!",
+          "ja": "ジーク、何をしているの…… あなたはこんなところで 朽ち果てる訳にはゆかないわ",
+          "vi": "Đang làm gì vậy hả Jeek...?  Đệ đâu thể chết mục ở cái nơi này."
+        }
+      },
+      {
+        "fileId": "MB1_MB148",
+        "file": "MB148.MES",
+        "title": {
+          "en": "Island & Location Event 148 (MB148) — Holmes, Kate, Carla",
+          "ja": "拠点・ダンジョン会話 148 (MB148) — ホームズ・ケイト・カルラ",
+          "vi": "Hội thoại Đảo & Địa điểm 148 (MB148) — HOLMES, KATE, Ca Lâu La"
+        },
+        "recordId": 2,
+        "sceneIndex": 1,
+        "preview": {
+          "en": "I'm disappointed, Zieg... You let your guard down, didn't you?",
+          "ja": "ジーク…… 油断したようね……",
+          "vi": "Jeek...Đệ lơ là quá..."
+        }
+      },
+      {
+        "fileId": "MB1_MB148",
+        "file": "MB148.MES",
+        "title": {
+          "en": "Island & Location Event 148 (MB148) — Holmes, Kate, Carla",
+          "ja": "拠点・ダンジョン会話 148 (MB148) — ホームズ・ケイト・カルラ",
+          "vi": "Hội thoại Đảo & Địa điểm 148 (MB148) — HOLMES, KATE, Ca Lâu La"
+        },
+        "recordId": 65544,
+        "sceneIndex": 7,
+        "preview": {
+          "en": "I'm disappointed, Zieg... You let your guard down, didn't you?",
+          "ja": "ジーク…… 油断したようね……",
+          "vi": "Jeek...Đệ lơ đễnh quá..."
         }
       },
       {
@@ -74218,40 +73809,7 @@
         ]
       }
     ],
-    "dialogueRefs": [
-      {
-        "fileId": "MB1_MB39",
-        "file": "MB39.MES",
-        "title": {
-          "en": "Story Event 39 (MB39) — Eugen, Runan, Lentzenheimer",
-          "ja": "ストーリー会話 39 (MB39) — オイゲン・リュナン・レンツェン",
-          "vi": "Hội thoại Cốt truyện 39 (MB39) — Oigen, RUNAN, LENTCHEN"
-        },
-        "recordId": 5,
-        "sceneIndex": 5,
-        "preview": {
-          "en": "Sorry, dear, but this is a private club. Members only!",
-          "ja": "ここは秘密クラブだけど 会員制なのよ、ごめんね",
-          "vi": "Đây là câu lạc bộ bí mật. Nhưng chỉ giới hạn trong vòng hội viên thôi.Xin lỗi nhá~"
-        }
-      },
-      {
-        "fileId": "MB1_MB39",
-        "file": "MB39.MES",
-        "title": {
-          "en": "Story Event 39 (MB39) — Eugen, Runan, Lentzenheimer",
-          "ja": "ストーリー会話 39 (MB39) — オイゲン・リュナン・レンツェン",
-          "vi": "Hội thoại Cốt truyện 39 (MB39) — Oigen, RUNAN, LENTCHEN"
-        },
-        "recordId": 6,
-        "sceneIndex": 6,
-        "preview": {
-          "en": "You must be a new member. Don't be shy, come on in!",
-          "ja": "あら、いらっしやい 新顔さんね 遠慮しないで奥へどうぞ",
-          "vi": "Xin chào.Người mới nhỉ. Đừng khách sáo,xin mời vào trong."
-        }
-      }
-    ],
+    "dialogueRefs": [],
     "growths": {
       "hp": 20,
       "str": 20,
@@ -74468,6 +74026,38 @@
           "en": "Gaaah... Be with me at the end, O God...",
           "ja": "クッ…… 邪神は我と共にあり……",
           "vi": "Khặc... Tà thần luôn ở bên bọn ta..."
+        }
+      },
+      {
+        "fileId": "MB1_MB102",
+        "file": "MB102.MES",
+        "title": {
+          "en": "Island & Location Event 102 (MB102) — Attrom, Maerchen, Renee",
+          "ja": "拠点・ダンジョン会話 102 (MB102) — アトロム・メルヘン・レネ",
+          "vi": "Hội thoại Đảo & Địa điểm 102 (MB102) — ATROM, MELHEN, LENE"
+        },
+        "recordId": 4,
+        "sceneIndex": 4,
+        "preview": {
+          "en": "Heheheh... You've got quite a few visitors outside!",
+          "ja": "クックック…… お楽しみじやのう",
+          "vi": "Khặc khặc khặc... Sẽ vui lắm đây."
+        }
+      },
+      {
+        "fileId": "MB1_MB102",
+        "file": "MB102.MES",
+        "title": {
+          "en": "Island & Location Event 102 (MB102) — Attrom, Maerchen, Renee",
+          "ja": "拠点・ダンジョン会話 102 (MB102) — アトロム・メルヘン・レネ",
+          "vi": "Hội thoại Đảo & Địa điểm 102 (MB102) — ATROM, MELHEN, LENE"
+        },
+        "recordId": 65541,
+        "sceneIndex": 5,
+        "preview": {
+          "en": "You will all be torn to pieces by the undead!",
+          "ja": "クックック…… 愚か者どもめが……",
+          "vi": "Khục khặc khục khặc... Cái lũ ngu xuẩn đần độn..."
         }
       }
     ],
@@ -74971,9 +74561,9 @@
         "fileId": "MB1_MB37",
         "file": "MB37.MES",
         "title": {
-          "en": "Story Event 37 (MB37) — Plum, Naval Instructor, Zepp",
-          "ja": "ストーリー会話 37 (MB37) — プラム・海軍教官・ゼップ",
-          "vi": "Hội thoại Cốt truyện 37 (MB37) — PLUM, Giáo quan hải quân, ZEPP"
+          "en": "Story Event 37 (MB37) — Village Boy, Skill Instructor, Zepp",
+          "ja": "ストーリー会話 37 (MB37) — 村の少年・スキル教官・ゼップ",
+          "vi": "Hội thoại Cốt truyện 37 (MB37) — Cậu bé làng, Giáo quan kỹ năng, ZEPP"
         },
         "recordId": 3,
         "sceneIndex": 3,
@@ -75284,9 +74874,9 @@
         "fileId": "MB1_MB37",
         "file": "MB37.MES",
         "title": {
-          "en": "Story Event 37 (MB37) — Plum, Naval Instructor, Zepp",
-          "ja": "ストーリー会話 37 (MB37) — プラム・海軍教官・ゼップ",
-          "vi": "Hội thoại Cốt truyện 37 (MB37) — PLUM, Giáo quan hải quân, ZEPP"
+          "en": "Story Event 37 (MB37) — Village Boy, Skill Instructor, Zepp",
+          "ja": "ストーリー会話 37 (MB37) — 村の少年・スキル教官・ゼップ",
+          "vi": "Hội thoại Cốt truyện 37 (MB37) — Cậu bé làng, Giáo quan kỹ năng, ZEPP"
         },
         "recordId": 4,
         "sceneIndex": 4,
@@ -76452,9 +76042,9 @@
         "fileId": "MB1_MB37",
         "file": "MB37.MES",
         "title": {
-          "en": "Story Event 37 (MB37) — Plum, Naval Instructor, Zepp",
-          "ja": "ストーリー会話 37 (MB37) — プラム・海軍教官・ゼップ",
-          "vi": "Hội thoại Cốt truyện 37 (MB37) — PLUM, Giáo quan hải quân, ZEPP"
+          "en": "Story Event 37 (MB37) — Village Boy, Skill Instructor, Zepp",
+          "ja": "ストーリー会話 37 (MB37) — 村の少年・スキル教官・ゼップ",
+          "vi": "Hội thoại Cốt truyện 37 (MB37) — Cậu bé làng, Giáo quan kỹ năng, ZEPP"
         },
         "recordId": 6,
         "sceneIndex": 6,
@@ -76468,9 +76058,9 @@
         "fileId": "MB1_MB37",
         "file": "MB37.MES",
         "title": {
-          "en": "Story Event 37 (MB37) — Plum, Naval Instructor, Zepp",
-          "ja": "ストーリー会話 37 (MB37) — プラム・海軍教官・ゼップ",
-          "vi": "Hội thoại Cốt truyện 37 (MB37) — PLUM, Giáo quan hải quân, ZEPP"
+          "en": "Story Event 37 (MB37) — Village Boy, Skill Instructor, Zepp",
+          "ja": "ストーリー会話 37 (MB37) — 村の少年・スキル教官・ゼップ",
+          "vi": "Hội thoại Cốt truyện 37 (MB37) — Cậu bé làng, Giáo quan kỹ năng, ZEPP"
         },
         "recordId": 7,
         "sceneIndex": 7,
@@ -113328,6 +112918,22 @@
           "ja": "愚か者どもめ…… ガーゼル神の裁きを受けて 滅ぼされるがいい……",
           "vi": "Hỡi lũ ngu xuẩn... Hãy đón nhận sự phán xét của thần Garzel..."
         }
+      },
+      {
+        "fileId": "MB1_MB132",
+        "file": "MB132.MES",
+        "title": {
+          "en": "Island & Location Event 132 (MB132) — Holmes, Claris, Shigen",
+          "ja": "拠点・ダンジョン会話 132 (MB132) — ホームズ・クラリス・シゲン",
+          "vi": "Hội thoại Đảo & Địa điểm 132 (MB132) — HOLMES, CLARIS, SHIGEN"
+        },
+        "recordId": 65545,
+        "sceneIndex": 8,
+        "preview": {
+          "en": "Would-be defilers of Gerxel's resting place... Be consumed in the blackness of the abyss!",
+          "ja": "漆黒の闇に宿りし 大いなるガーゼルの瘴気よ 無慈悲なる破滅の霧となりて 我らが敵を滅ぼしたまえ！",
+          "vi": "Hỡi chướng khí của Tà thần Garzel vĩ đại trú ngụ trong màn đêm đen thẳm,hãy biến thành sương mù phá "
+        }
       }
     ],
     "growths": {
@@ -113590,9 +113196,9 @@
         "fileId": "MB1_MB130",
         "file": "MB130.MES",
         "title": {
-          "en": "Island & Location Event 130 (MB130) — Nevkha, Ezrael, Imperial Officer",
-          "ja": "拠点・ダンジョン会話 130 (MB130) — ネブカ・エズレル・帝国将校",
-          "vi": "Hội thoại Đảo & Địa điểm 130 (MB130) — NEBUKA, ESREL, Sĩ quan Đế quốc"
+          "en": "Island & Location Event 130 (MB130) — Nevkha, Shadow Bishop, Imperial Officer",
+          "ja": "拠点・ダンジョン会話 130 (MB130) — ネブカ・暗黒司祭・帝国将校",
+          "vi": "Hội thoại Đảo & Địa điểm 130 (MB130) — NEBUKA, Tư tế Hắc ám, Sĩ quan Đế quốc"
         },
         "recordId": 0,
         "sceneIndex": 0,
@@ -113606,9 +113212,9 @@
         "fileId": "MB1_MB130",
         "file": "MB130.MES",
         "title": {
-          "en": "Island & Location Event 130 (MB130) — Nevkha, Ezrael, Imperial Officer",
-          "ja": "拠点・ダンジョン会話 130 (MB130) — ネブカ・エズレル・帝国将校",
-          "vi": "Hội thoại Đảo & Địa điểm 130 (MB130) — NEBUKA, ESREL, Sĩ quan Đế quốc"
+          "en": "Island & Location Event 130 (MB130) — Nevkha, Shadow Bishop, Imperial Officer",
+          "ja": "拠点・ダンジョン会話 130 (MB130) — ネブカ・暗黒司祭・帝国将校",
+          "vi": "Hội thoại Đảo & Địa điểm 130 (MB130) — NEBUKA, Tư tế Hắc ám, Sĩ quan Đế quốc"
         },
         "recordId": 1,
         "sceneIndex": 1,
@@ -113622,9 +113228,9 @@
         "fileId": "MB1_MB130",
         "file": "MB130.MES",
         "title": {
-          "en": "Island & Location Event 130 (MB130) — Nevkha, Ezrael, Imperial Officer",
-          "ja": "拠点・ダンジョン会話 130 (MB130) — ネブカ・エズレル・帝国将校",
-          "vi": "Hội thoại Đảo & Địa điểm 130 (MB130) — NEBUKA, ESREL, Sĩ quan Đế quốc"
+          "en": "Island & Location Event 130 (MB130) — Nevkha, Shadow Bishop, Imperial Officer",
+          "ja": "拠点・ダンジョン会話 130 (MB130) — ネブカ・暗黒司祭・帝国将校",
+          "vi": "Hội thoại Đảo & Địa điểm 130 (MB130) — NEBUKA, Tư tế Hắc ám, Sĩ quan Đế quốc"
         },
         "recordId": 2,
         "sceneIndex": 2,
@@ -113638,9 +113244,9 @@
         "fileId": "MB1_MB130",
         "file": "MB130.MES",
         "title": {
-          "en": "Island & Location Event 130 (MB130) — Nevkha, Ezrael, Imperial Officer",
-          "ja": "拠点・ダンジョン会話 130 (MB130) — ネブカ・エズレル・帝国将校",
-          "vi": "Hội thoại Đảo & Địa điểm 130 (MB130) — NEBUKA, ESREL, Sĩ quan Đế quốc"
+          "en": "Island & Location Event 130 (MB130) — Nevkha, Shadow Bishop, Imperial Officer",
+          "ja": "拠点・ダンジョン会話 130 (MB130) — ネブカ・暗黒司祭・帝国将校",
+          "vi": "Hội thoại Đảo & Địa điểm 130 (MB130) — NEBUKA, Tư tế Hắc ám, Sĩ quan Đế quốc"
         },
         "recordId": 5,
         "sceneIndex": 5,
@@ -117738,7 +117344,72 @@
     "startingWeapons": [],
     "startingItems": [],
     "appearances": [],
-    "dialogueRefs": [],
+    "dialogueRefs": [
+      {
+        "fileId": "MB1_MB18",
+        "file": "MB18.MES",
+        "title": {
+          "en": "Story Event 18 (MB18) — Imperial Officer, Julius, Zepp",
+          "ja": "ストーリー会話 18 (MB18) — 帝国将校・ジュリアス・ゼップ",
+          "vi": "Hội thoại Cốt truyện 18 (MB18) — Sĩ quan Đế quốc, JULIUS, ZEPP"
+        },
+        "recordId": 2,
+        "sceneIndex": 2,
+        "preview": {
+          "en": "Father, is it true? Did you really betray lord Julius!?",
+          "ja": "お父様、ジュリフス様を 裏切るというのは 本当なのですか！",
+          "vi": "Phụ thân,thật sự là ta phản bội ngài Julius sao!"
+        }
+      },
+      {
+        "fileId": "MB1_MB18",
+        "file": "MB18.MES",
+        "title": {
+          "en": "Story Event 18 (MB18) — Imperial Officer, Julius, Zepp",
+          "ja": "ストーリー会話 18 (MB18) — 帝国将校・ジュリアス・ゼップ",
+          "vi": "Hội thoại Cốt truyện 18 (MB18) — Sĩ quan Đế quốc, JULIUS, ZEPP"
+        },
+        "recordId": 3,
+        "sceneIndex": 3,
+        "preview": {
+          "en": "W-What are you doing!? Let me go!",
+          "ja": "な、何をするのです！ 離しなさい！！",
+          "vi": "Làm gì vậy!Buông ra!"
+        }
+      },
+      {
+        "fileId": "MB1_MB18",
+        "file": "MB18.MES",
+        "title": {
+          "en": "Story Event 18 (MB18) — Imperial Officer, Julius, Zepp",
+          "ja": "ストーリー会話 18 (MB18) — 帝国将校・ジュリアス・ゼップ",
+          "vi": "Hội thoại Cốt truyện 18 (MB18) — Sĩ quan Đế quốc, JULIUS, ZEPP"
+        },
+        "recordId": 6,
+        "sceneIndex": 6,
+        "preview": {
+          "en": "You don't even deserve to become King of Reeve! Murderer!",
+          "ja": "あなたにはリーヴェ王になる 資格などありません！ ただの人殺しだわ！！",
+          "vi": "Ngài chẳng có tư cách trở thành Quốc vương Reeve mà chỉ là một kẻ giết người!"
+        }
+      },
+      {
+        "fileId": "MB1_MB19",
+        "file": "MB19.MES",
+        "title": {
+          "en": "Story Event 19 (MB19) — System (Debug), Roger, Julius",
+          "ja": "ストーリー会話 19 (MB19) — システム（デバッグ）・ロジャー・ジュリアス",
+          "vi": "Hội thoại Cốt truyện 19 (MB19) — Hệ thống (Debug), ROGER, JULIUS"
+        },
+        "recordId": 3,
+        "sceneIndex": 3,
+        "preview": {
+          "en": "I came to become a hostage.",
+          "ja": "人質になるため参りました",
+          "vi": "Tiện nữ đến làm con tin."
+        }
+      }
+    ],
     "growths": {
       "hp": 20,
       "str": 20,
@@ -118691,9 +118362,9 @@
         "fileId": "MG1_GEVMSG52",
         "file": "GEVMSG52.MES",
         "title": {
-          "en": "Holmes Route Interlude 52 — Xyon, Renee, Morton",
-          "ja": "ホームズ編 幕間イベント 52 — シオン・レネ・モートン",
-          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 52 — SION, LENE, MORTON"
+          "en": "Holmes Route Interlude 52 — Xyon, Renee, Pike",
+          "ja": "ホームズ編 幕間イベント 52 — シオン・レネ・パイク",
+          "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 52 — SION, LENE, PIKE"
         },
         "recordId": 65660,
         "sceneIndex": 3,

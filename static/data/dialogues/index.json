@@ -256,9 +256,9 @@
     "file": "MB10.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 10 (MB10) — Plum, Leonie, Mintz",
-      "ja": "ストーリー会話 10 (MB10) — プラム・レニー・ミンツ",
-      "vi": "Hội thoại Cốt truyện 10 (MB10) — PLUM, LENY, MINTZ"
+      "en": "Story Event 10 (MB10) — Leonie's Brother, Leonie, Mintz",
+      "ja": "ストーリー会話 10 (MB10) — レニーの弟・レニー・ミンツ",
+      "vi": "Hội thoại Cốt truyện 10 (MB10) — Em trai Leonie, LENY, MINTZ"
     },
     "entryCount": 15,
     "hasEn": true,
@@ -382,9 +382,9 @@
     "file": "MB17.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 17 (MB17) — Ernst, Walker, Innkeeper",
-      "ja": "ストーリー会話 17 (MB17) — エルンスト・ウォッカ・宿屋の女将",
-      "vi": "Hội thoại Cốt truyện 17 (MB17) — ERUNSTH, WACKA, Chủ quán trọ"
+      "en": "Story Event 17 (MB17) — Ernst, Canaan Officer, Innkeeper",
+      "ja": "ストーリー会話 17 (MB17) — エルンスト・カナン将校・宿屋の女将",
+      "vi": "Hội thoại Cốt truyện 17 (MB17) — ERUNSTH, Sĩ quan Canaan, Chủ quán trọ"
     },
     "entryCount": 15,
     "hasEn": true,
@@ -418,9 +418,9 @@
     "file": "MB19.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 19 (MB19) — Roger, Julius, Noble Lady",
-      "ja": "ストーリー会話 19 (MB19) — ロジャー・ジュリアス・貴族の娘",
-      "vi": "Hội thoại Cốt truyện 19 (MB19) — ROGER, JULIUS, Tiểu thư quý tộc"
+      "en": "Story Event 19 (MB19) — System (Debug), Roger, Julius",
+      "ja": "ストーリー会話 19 (MB19) — システム（デバッグ）・ロジャー・ジュリアス",
+      "vi": "Hội thoại Cốt truyện 19 (MB19) — Hệ thống (Debug), ROGER, JULIUS"
     },
     "entryCount": 9,
     "hasEn": true,
@@ -634,9 +634,9 @@
     "file": "MB31.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 31 (MB31) — Guenchaos, Sierra, Meriel",
-      "ja": "ストーリー会話 31 (MB31) — グエンカオス・シエラ・メリエル",
-      "vi": "Hội thoại Cốt truyện 31 (MB31) — GUEN CHAOS, SHERRA, MERIEL"
+      "en": "Story Event 31 (MB31) — Carla, Sierra, Meriel",
+      "ja": "ストーリー会話 31 (MB31) — カルラ・シエラ・メリエル",
+      "vi": "Hội thoại Cốt truyện 31 (MB31) — Ca Lâu La, SHERRA, MERIEL"
     },
     "entryCount": 10,
     "hasEn": true,
@@ -742,9 +742,9 @@
     "file": "MB37.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 37 (MB37) — Plum, Naval Instructor, Zepp",
-      "ja": "ストーリー会話 37 (MB37) — プラム・海軍教官・ゼップ",
-      "vi": "Hội thoại Cốt truyện 37 (MB37) — PLUM, Giáo quan hải quân, ZEPP"
+      "en": "Story Event 37 (MB37) — Village Boy, Skill Instructor, Zepp",
+      "ja": "ストーリー会話 37 (MB37) — 村の少年・スキル教官・ゼップ",
+      "vi": "Hội thoại Cốt truyện 37 (MB37) — Cậu bé làng, Giáo quan kỹ năng, ZEPP"
     },
     "entryCount": 16,
     "hasEn": true,
@@ -1318,9 +1318,9 @@
     "file": "MB69.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 69 (MB69) — Felip, Noble Lady, Eugen",
-      "ja": "ストーリー会話 69 (MB69) — フィリップ・貴族の娘・オイゲン",
-      "vi": "Hội thoại Cốt truyện 69 (MB69) — PHILIP, Tiểu thư quý tộc, Oigen"
+      "en": "Story Event 69 (MB69) — Felip, Carina, Eugen",
+      "ja": "ストーリー会話 69 (MB69) — フィリップ・カリーナ・オイゲン",
+      "vi": "Hội thoại Cốt truyện 69 (MB69) — PHILIP, Carina, Oigen"
     },
     "entryCount": 1,
     "hasEn": true,
@@ -1444,9 +1444,9 @@
     "file": "MB76.MES",
     "category": "MB1",
     "title": {
-      "en": "Story Event 76 (MB76) — Tia, Richard, Holmes",
-      "ja": "ストーリー会話 76 (MB76) — ティーエ・リチャード・ホームズ",
-      "vi": "Hội thoại Cốt truyện 76 (MB76) — TIA, RICHARD, HOLMES"
+      "en": "Story Event 76 (MB76) — Richard, Tia, Holmes",
+      "ja": "ストーリー会話 76 (MB76) — リチャード・ティーエ・ホームズ",
+      "vi": "Hội thoại Cốt truyện 76 (MB76) — RICHARD, TIA, HOLMES"
     },
     "entryCount": 4,
     "hasEn": true,
@@ -2038,9 +2038,9 @@
     "file": "MB130.MES",
     "category": "MB1",
     "title": {
-      "en": "Island & Location Event 130 (MB130) — Nevkha, Ezrael, Imperial Officer",
-      "ja": "拠点・ダンジョン会話 130 (MB130) — ネブカ・エズレル・帝国将校",
-      "vi": "Hội thoại Đảo & Địa điểm 130 (MB130) — NEBUKA, ESREL, Sĩ quan Đế quốc"
+      "en": "Island & Location Event 130 (MB130) — Nevkha, Shadow Bishop, Imperial Officer",
+      "ja": "拠点・ダンジョン会話 130 (MB130) — ネブカ・暗黒司祭・帝国将校",
+      "vi": "Hội thoại Đảo & Địa điểm 130 (MB130) — NEBUKA, Tư tế Hắc ám, Sĩ quan Đế quốc"
     },
     "entryCount": 10,
     "hasEn": true,
@@ -2776,9 +2776,9 @@
     "file": "MB300.MES",
     "category": "MB1",
     "title": {
-      "en": "Epilogue & Bonus Event 300 (MB300) — Runan, Enteh",
-      "ja": "終盤・特別会話 300 (MB300) — リュナン・エンテ",
-      "vi": "Hội thoại Hậu truyện 300 (MB300) — RUNAN, ENTEH"
+      "en": "Epilogue & Bonus Event 300 (MB300) — Runan, Enteh, Partner (Debug)",
+      "ja": "終盤・特別会話 300 (MB300) — リュナン・エンテ・パートナー（デバッグ）",
+      "vi": "Hội thoại Hậu truyện 300 (MB300) — RUNAN, ENTEH, Đồng hành (Debug)"
     },
     "entryCount": 4,
     "hasEn": true,
@@ -2992,9 +2992,9 @@
     "file": "GEVMSG11.MES",
     "category": "MG1",
     "title": {
-      "en": "Runan Route Interlude 11 — Richard, Tia, Runan",
-      "ja": "リュナン編 幕間イベント 11 — リチャード・ティーエ・リュナン",
-      "vi": "Sự kiện Chuyển tiếp Tuyến Runan 11 — RICHARD, TIA, RUNAN"
+      "en": "Runan Route Interlude 11 — System (Debug), Richard, Tia",
+      "ja": "リュナン編 幕間イベント 11 — システム（デバッグ）・リチャード・ティーエ",
+      "vi": "Sự kiện Chuyển tiếp Tuyến Runan 11 — Hệ thống (Debug), RICHARD, TIA"
     },
     "entryCount": 4,
     "hasEn": true,
@@ -3154,9 +3154,9 @@
     "file": "GEVMSG20.MES",
     "category": "MG1",
     "title": {
-      "en": "Runan Route Interlude 20 — Runan, Eugen, King Albert",
-      "ja": "リュナン編 幕間イベント 20 — リュナン・オイゲン・アルバート王",
-      "vi": "Sự kiện Chuyển tiếp Tuyến Runan 20 — RUNAN, Oigen, Vua Albert"
+      "en": "Runan Route Interlude 20 — Runan, Eugen, Sir Albert",
+      "ja": "リュナン編 幕間イベント 20 — リュナン・オイゲン・騎士アルバート",
+      "vi": "Sự kiện Chuyển tiếp Tuyến Runan 20 — RUNAN, Oigen, Hiệp sĩ Albert"
     },
     "entryCount": 4,
     "hasEn": true,
@@ -3586,9 +3586,9 @@
     "file": "GEVMSG52.MES",
     "category": "MG1",
     "title": {
-      "en": "Holmes Route Interlude 52 — Xyon, Renee, Morton",
-      "ja": "ホームズ編 幕間イベント 52 — シオン・レネ・モートン",
-      "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 52 — SION, LENE, MORTON"
+      "en": "Holmes Route Interlude 52 — Xyon, Renee, Pike",
+      "ja": "ホームズ編 幕間イベント 52 — シオン・レネ・パイク",
+      "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 52 — SION, LENE, PIKE"
     },
     "entryCount": 4,
     "hasEn": true,
@@ -3640,9 +3640,9 @@
     "file": "GEVMSG55.MES",
     "category": "MG1",
     "title": {
-      "en": "Holmes Route Interlude 55 — Alteran, Holmes, Richard",
-      "ja": "ホームズ編 幕間イベント 55 — アルトラン・ホームズ・リチャード",
-      "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 55 — ALTORAN, HOLMES, RICHARD"
+      "en": "Holmes Route Interlude 55 — Mahl Palace Guard, Holmes, Richard",
+      "ja": "ホームズ編 幕間イベント 55 — マール王宮衛兵・ホームズ・リチャード",
+      "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 55 — Vệ binh Hoàng cung Mahl, HOLMES, RICHARD"
     },
     "entryCount": 6,
     "hasEn": true,

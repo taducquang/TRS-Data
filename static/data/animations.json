@@ -24460,11 +24460,11 @@
     },
     {
       "id": "EF019",
-      "charId": 31,
+      "charId": null,
       "characterName": {
-        "en": "Letena",
-        "ja": "レティーナ",
-        "vi": "LETINA"
+        "en": "Ellet",
+        "ja": "エレット",
+        "vi": "Ellet"
       },
       "portraitPath": "assets/sprites/portraits/EF019/portrait.webp"
     },
@@ -24680,11 +24680,11 @@
     },
     {
       "id": "EF043",
-      "charId": 142,
+      "charId": 151,
       "characterName": {
-        "en": "Lenin",
-        "ja": "レーニン",
-        "vi": "LERNIN"
+        "en": "Marshall",
+        "ja": "メリサール",
+        "vi": "MERYSARL"
       },
       "portraitPath": "assets/sprites/portraits/EF043/portrait.webp"
     },
@@ -24820,11 +24820,11 @@
     },
     {
       "id": "EF061",
-      "charId": null,
+      "charId": 33,
       "characterName": {
-        "en": "Silva's Daughter",
-        "ja": "シルヴァの娘",
-        "vi": "Con gái Silva"
+        "en": "San",
+        "ja": "サン",
+        "vi": "SUN"
       },
       "portraitPath": "assets/sprites/portraits/EF061/portrait.webp"
     },
@@ -25070,11 +25070,11 @@
     },
     {
       "id": "EF097",
-      "charId": 65,
+      "charId": null,
       "characterName": {
-        "en": "Plum",
-        "ja": "プラム",
-        "vi": "PLUM"
+        "en": "Village Boy",
+        "ja": "村の少年",
+        "vi": "Cậu bé làng"
       },
       "portraitPath": "assets/sprites/portraits/EF097/portrait.webp"
     },
@@ -25710,11 +25710,11 @@
     },
     {
       "id": "EF177",
-      "charId": 139,
+      "charId": 162,
       "characterName": {
-        "en": "Guenchaos",
-        "ja": "グエンカオス",
-        "vi": "GUEN CHAOS"
+        "en": "Carla",
+        "ja": "カルラ",
+        "vi": "Ca Lâu La"
       },
       "portraitPath": "assets/sprites/portraits/EF177/portrait.webp"
     },
@@ -26280,11 +26280,11 @@
     },
     {
       "id": "EF267",
-      "charId": 58,
+      "charId": 148,
       "characterName": {
-        "en": "Morton",
-        "ja": "モートン",
-        "vi": "MORTON"
+        "en": "Pike",
+        "ja": "パイク",
+        "vi": "PIKE"
       },
       "portraitPath": "assets/sprites/portraits/EF267/portrait.webp"
     },
@@ -26832,9 +26832,9 @@
       "id": "EF370",
       "charId": null,
       "characterName": {
-        "en": "Canaan Officer",
-        "ja": "カナン将校",
-        "vi": "Sĩ quan Canaan"
+        "en": "Prince Ronald",
+        "ja": "ロナルド王子",
+        "vi": "Hoàng tử Ronald"
       },
       "portraitPath": "assets/sprites/portraits/EF370/portrait.webp"
     },
@@ -26942,9 +26942,9 @@
       "id": "EF385",
       "charId": null,
       "characterName": {
-        "en": "King Albert",
-        "ja": "アルバート王",
-        "vi": "Vua Albert"
+        "en": "Sir Albert",
+        "ja": "騎士アルバート",
+        "vi": "Hiệp sĩ Albert"
       },
       "portraitPath": "assets/sprites/portraits/EF385/portrait.webp"
     },
