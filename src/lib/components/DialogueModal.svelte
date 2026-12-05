@@ -9,12 +9,20 @@
 	interface Props {
 		fileId: string;
 		highlightRecordId?: number | null;
+		highlightRecordIds?: number[] | null;
 		title?: LocalizedInput;
 		singleSceneOnly?: boolean;
 		onClose: () => void;
 	}
 
-	let { fileId, highlightRecordId = null, title, singleSceneOnly, onClose }: Props = $props();
+	let {
+		fileId,
+		highlightRecordId = null,
+		highlightRecordIds = null,
+		title,
+		singleSceneOnly,
+		onClose
+	}: Props = $props();
 
 	let loading = $state(true);
 	let error = $state('');
@@ -23,9 +31,18 @@
 	let viewSingleScene = $state(false);
 	let scrollContainer = $state<HTMLDivElement | null>(null);
 
+	let highlightSet = $derived.by(() => {
+		const s = new Set<number>();
+		if (highlightRecordId != null) s.add(highlightRecordId);
+		for (const id of highlightRecordIds ?? []) {
+			if (id != null) s.add(id);
+		}
+		return s;
+	});
+
 	$effect(() => {
 		void fileId;
-		viewSingleScene = singleSceneOnly ?? (highlightRecordId != null);
+		viewSingleScene = singleSceneOnly ?? (highlightSet.size > 0);
 	});
 
 	$effect(() => {
@@ -52,8 +69,9 @@
 	});
 
 	$effect(() => {
-		if (!loading && data && highlightRecordId != null && scrollContainer) {
-			const el = scrollContainer.querySelector(`[data-record-id="${highlightRecordId}"]`);
+		if (!loading && data && highlightSet.size > 0 && scrollContainer) {
+			const firstId = [...highlightSet][0];
+			const el = scrollContainer.querySelector(`[data-record-id="${firstId}"]`);
 			if (el instanceof HTMLElement) {
 				el.scrollIntoView({ behavior: 'smooth', block: 'center' });
 			}
@@ -71,12 +89,12 @@
 	);
 
 	let hasMatchingScene = $derived(
-		highlightRecordId != null && visibleEntries.some((e) => e.recordId === highlightRecordId)
+		highlightSet.size > 0 && visibleEntries.some((e) => highlightSet.has(e.recordId))
 	);
 
 	let displayedEntries = $derived(
 		viewSingleScene && hasMatchingScene
-			? visibleEntries.filter((e) => e.recordId === highlightRecordId)
+			? visibleEntries.filter((e) => highlightSet.has(e.recordId))
 			: visibleEntries
 	);
 
@@ -233,7 +251,7 @@
 		</div>
 
 		<!-- Scrollable Dialogue Body -->
-		<div bind:this={scrollContainer} class="flex-1 space-y-2.5 overflow-y-auto p-4">
+		<div bind:this={scrollContainer} class="flex-1 space-y-2.5 overflow-x-hidden overflow-y-auto overscroll-contain p-4">
 			{#if loading}
 				<p class="py-12 text-center text-sm font-medium text-trs-muted">{t('app.loading')}</p>
 			{:else if error}
@@ -242,7 +260,7 @@
 				<p class="py-8 text-center text-sm text-trs-muted">{t('app.noResults')}</p>
 			{:else}
 				{#each renderedTurns as item (item.key)}
-					{@const isHighlight = highlightRecordId != null && item.recordId === highlightRecordId}
+					{@const isHighlight = highlightSet.has(item.recordId)}
 					{@const isRight = item.side === 'right'}
 					<div
 						data-record-id={item.recordId}

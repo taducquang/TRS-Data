@@ -219,12 +219,9 @@
 
 	function resolveDialogueEntry(mapId: string | null): DialogueIndexEntry | null {
 		if (!mapId) return null;
-		const exact = `MB1_${mapId.replace(/^BM/i, 'MB')}`;
-		if (dialogueMap.has(exact)) return dialogueMap.get(exact) ?? null;
-		const m = mapId.match(/^BM0*(\d+)$/i);
-		if (m) {
-			const stripped = `MB1_MB${m[1]}`;
-			if (dialogueMap.has(stripped)) return dialogueMap.get(stripped) ?? null;
+		const idxMeta = mapIndexMap.get(mapId.toUpperCase());
+		if (idxMeta?.dialogueFileId && dialogueMap.has(idxMeta.dialogueFileId)) {
+			return dialogueMap.get(idxMeta.dialogueFileId) ?? null;
 		}
 		return null;
 	}
@@ -638,7 +635,7 @@
 		<div class="flex flex-col gap-6 lg:flex-row lg:items-start">
 			<!-- Sticky Chapter Sidebar (Single activeChapterId highlight!) -->
 			<aside
-				class="trs-scroll-frame w-full shrink-0 p-3 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:w-72 lg:overflow-y-auto"
+				class="trs-scroll-frame w-full shrink-0 p-3 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:w-72 lg:overflow-x-hidden lg:overflow-y-auto lg:overscroll-contain"
 				aria-label="Chapter Index"
 			>
 				<div class="mb-2 flex items-center justify-between border-b border-trs-border px-1 pb-2">
@@ -1086,7 +1083,7 @@
 			class="absolute inset-0 cursor-default"
 			aria-label={t('app.close')}
 		></button>
-		<div class="relative z-10 max-h-[92vh] w-full max-w-5xl overflow-y-auto">
+		<div class="relative z-10 max-h-[92vh] w-full max-w-5xl overflow-x-hidden overflow-y-auto overscroll-contain">
 			<CharacterStatusSheet
 				character={inspectedChar}
 				classesById={classById}

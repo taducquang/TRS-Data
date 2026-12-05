@@ -1049,7 +1049,7 @@
 			aria-label={t('app.close')}
 		></button>
 
-		<div class="relative z-10 max-h-[92vh] w-full max-w-5xl overflow-y-auto">
+		<div class="relative z-10 max-h-[92vh] w-full max-w-5xl overflow-x-hidden overflow-y-auto overscroll-contain">
 			<CharacterStatusSheet
 				character={selectedCharacter}
 				{classesById}

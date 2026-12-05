@@ -34,7 +34,7 @@
 		notes: string;
 	}
 
-	const PER_PAGE_OPTIONS = [5, 10, 20] as const;
+	const PER_PAGE_OPTIONS = [8, 12, 16] as const;
 
 	let report = $state<UnusedReportData | null>(null);
 	let loading = $state(true);
@@ -46,7 +46,7 @@
 	let hideEmptyStubs = $state(true);
 	let onlyWithImages = $state(false);
 	let searchQuery = $state('');
-	let perPage = $state<number>(10);
+	let perPage = $state<number>(12);
 	let currentPage = $state(1);
 	let inspectedItem = $state<UnusedItem | null>(null);
 	let showIdGaps = $state(false);
@@ -760,7 +760,7 @@
 				</button>
 			</div>
 
-			<div class="grid flex-1 grid-cols-1 gap-5 overflow-y-auto p-5 md:grid-cols-12">
+			<div class="grid flex-1 grid-cols-1 gap-5 overflow-x-hidden overflow-y-auto overscroll-contain p-5 md:grid-cols-12">
 				<!-- Left Visual Stage -->
 				<div
 					class="flex flex-col justify-center rounded-xl border border-trs-border p-4 md:col-span-6 {inspectedItem.category === 'Maps'
@@ -781,7 +781,7 @@
 							></span>
 						</div>
 					{:else if modalHasUnits && inspectedItem.previewUnits}
-						<div class="max-h-96 space-y-2 overflow-y-auto pr-1">
+						<div class="space-y-2">
 							<div class="text-xs font-bold tracking-wider text-trs-heading uppercase">
 								{t('unused.unitsInside')} ({inspectedItem.totalUnits ?? inspectedItem.previewUnits.length})
 							</div>
@@ -822,7 +822,7 @@
 							{/each}
 						</div>
 					{:else if modalHasLines && inspectedItem.previewLines}
-						<div class="max-h-96 space-y-2 overflow-y-auto pr-1">
+						<div class="space-y-2">
 							<div class="text-xs font-bold tracking-wider text-trs-heading uppercase">
 								{t('unused.dialoguePreview')}
 							</div>

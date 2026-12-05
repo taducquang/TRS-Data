@@ -96,6 +96,7 @@
 	let dialogueModalState = $state<{
 		fileId: string;
 		highlightRecordId?: number | null;
+		highlightRecordIds?: number[] | null;
 		singleSceneOnly?: boolean;
 		title?: string;
 	} | null>(null);
@@ -131,21 +132,13 @@
 
 	let matchingDialogueEntry = $derived.by(() => {
 		if (activeMap?.dialogueFileId) {
-			const direct = dialoguesById.get(activeMap.dialogueFileId);
-			if (direct) return direct;
+			return dialoguesById.get(activeMap.dialogueFileId) ?? null;
 		}
-		const numMatch = /^BM0*(\d+)$/i.exec(activeMapId);
-		if (numMatch) {
-			const candidate = `MB1_MB${Number(numMatch[1])}`;
-			const found = dialoguesById.get(candidate);
-			if (found) return found;
+		const idxEntry = mapIndex.find((m) => m.mapId === activeMapId);
+		if (idxEntry?.dialogueFileId) {
+			return dialoguesById.get(idxEntry.dialogueFileId) ?? null;
 		}
-		if (activeChapter?.mapNum !== null && activeChapter?.mapNum !== undefined) {
-			const candidate = `MB1_MB${activeChapter.mapNum}`;
-			const found = dialoguesById.get(candidate);
-			if (found) return found;
-		}
-		return dialoguesById.get('MB1_MB0') ?? dialogueIndex[0] ?? null;
+		return null;
 	});
 
 	let mergedMapSpots = $derived.by<MapSpotMarker[]>(() => {
@@ -166,6 +159,7 @@
 				shopId: (raw.shopId as number | null | undefined) ?? null,
 				dialogueFileId: (raw.dialogueFileId as string | null | undefined) ?? null,
 				verifiedSceneId: (raw.verifiedSceneId as number | null | undefined) ?? null,
+				verifiedSceneIds: (raw.verifiedSceneIds as number[] | null | undefined) ?? null,
 				itemName: (raw.itemName as LocalizedText | null | undefined) ?? null,
 				source: 'spot'
 			});
@@ -192,6 +186,10 @@
 					(raw.verifiedSceneId as number | null | undefined) ??
 					existing?.verifiedSceneId ??
 					null,
+				verifiedSceneIds:
+					(raw.verifiedSceneIds as number[] | null | undefined) ??
+					existing?.verifiedSceneIds ??
+					null,
 				itemName: (raw.itemName as LocalizedText | null | undefined) ?? existing?.itemName ?? null,
 				source: 'event'
 			});
@@ -212,13 +210,14 @@
 	}
 
 	function openSpotDialogue(sp: MapSpotMarker) {
-		const fileId = sp.dialogueFileId ?? activeMap?.dialogueFileId ?? matchingDialogueEntry?.id;
-		if (!fileId) return;
+		const fileId = sp.dialogueFileId;
+		if (!fileId || sp.verifiedSceneId == null) return;
 		const dlgEntry = dialoguesById.get(fileId);
 		const baseTitle = dlgEntry?.title ? loc(dlgEntry.title) : fileId;
 		dialogueModalState = {
 			fileId,
-			highlightRecordId: sp.verifiedSceneId ?? null,
+			highlightRecordId: sp.verifiedSceneId,
+			highlightRecordIds: sp.verifiedSceneIds ?? [sp.verifiedSceneId],
 			singleSceneOnly: true,
 			title: `${baseTitle} — ${sp.kind ?? 'Event'} (${sp.x}, ${sp.y})`
 		};
@@ -529,7 +528,7 @@
 						</div>
 					</div>
 
-					<div class="trs-card-inner max-h-[540px] divide-y divide-trs-border/60 overflow-y-auto">
+					<div class="trs-card-inner max-h-[540px] divide-y divide-trs-border/60 overflow-x-hidden overflow-y-auto overscroll-contain">
 						{#each filteredMapIndex as entry}
 							{@const ch = chapterByMapId.get(entry.mapId)}
 							{@const isActive = entry.mapId === activeMapId}
@@ -677,7 +676,8 @@
 						{@const sp = selected.data}
 						{@const item = sp.itemId ? itemsById.get(sp.itemId) : undefined}
 						{@const shopEntry = sp.shopId !== null && sp.shopId !== undefined ? shopsById.get(sp.shopId) : undefined}
-						{@const dlgId = sp.dialogueFileId ?? activeMap?.dialogueFileId ?? matchingDialogueEntry?.id ?? null}
+						{@const hasVerifiedDlg = Boolean(sp.dialogueFileId && sp.verifiedSceneId != null)}
+						{@const isChest = (sp.kind ?? '').toLowerCase() === 'chest'}
 						<div class="space-y-3 text-xs">
 							<dl class="space-y-2">
 								<div class="flex justify-between border-b border-trs-border/60 pb-1">
@@ -707,7 +707,7 @@
 											{shopKindBadge(shopEntry.kind)}
 										</span>
 									</div>
-									<ul class="max-h-56 space-y-1.5 overflow-y-auto pr-0.5">
+									<ul class="space-y-1.5">
 										{#each shopEntry.items as itemId}
 											{@const shopIt = itemsById.get(itemId)}
 											<li class="flex items-center justify-between gap-2 rounded-md border border-trs-border/60 bg-trs-surface px-2 py-1.5">
@@ -743,20 +743,23 @@
 										{/each}
 									</ul>
 								</div>
-							{:else if !isShopSpot(sp)}
+							{/if}
+
+							{#if !isShopSpot(sp) || hasVerifiedDlg || (sp.itemId && (item || sp.itemName))}
 								<div class="space-y-2 rounded-lg border border-trs-border bg-trs-surface-alt/70 p-2.5">
 									<div class="flex items-center justify-between gap-2 border-b border-trs-border/60 pb-1.5">
 										<span class="inline-flex items-center gap-1.5 font-display text-xs font-bold text-trs-heading">
-											<Home class="size-3.5 text-[#1d754e]" />
-											<span>{t('maps.houseVisit')}</span>
+											{#if isChest}
+												<Gift class="size-3.5 text-[#8a5710]" />
+												<span>{loc({ en: 'Chest / Treasure', ja: '宝箱', vi: 'Rương báu' })}</span>
+											{:else}
+												<Home class="size-3.5 text-[#1d754e]" />
+												<span>{t('maps.houseVisit')}</span>
+											{/if}
 										</span>
-										{#if sp.verifiedSceneId != null}
+										{#if hasVerifiedDlg}
 											<span class="rounded-full bg-[#eff8f3] px-2 py-0.5 font-mono text-[10px] font-bold text-[#1d754e]">
 												Scene #{sp.verifiedSceneId}
-											</span>
-										{:else if sp.sceneId || sp.eventSceneId}
-											<span class="font-mono text-[10px] text-trs-muted">
-												Event #{sp.sceneId ?? sp.eventSceneId}
 											</span>
 										{/if}
 									</div>
@@ -790,14 +793,14 @@
 										</div>
 									{/if}
 
-									{#if dlgId}
+									{#if hasVerifiedDlg && sp.dialogueFileId}
 										<button
 											type="button"
 											onclick={() => openSpotDialogue(sp)}
 											class="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#2c2010] bg-[#c89a3c] px-3 py-1.5 text-xs font-bold text-[#2b1e10] transition hover:opacity-90"
 										>
 											<MessageSquareText class="size-3.5" />
-											<span>{t('maps.openDialogue')} ({dlgId})</span>
+											<span>{t('maps.openDialogue')} ({sp.dialogueFileId})</span>
 										</button>
 									{/if}
 								</div>
@@ -896,7 +899,7 @@
 					{#if mergedMapSpots.length === 0}
 						<p class="text-xs text-trs-muted">No interactive spots recorded for {activeMapId}.</p>
 					{:else}
-						<ul class="max-h-60 space-y-1.5 overflow-y-auto pr-1 text-xs">
+						<ul class="max-h-60 space-y-1.5 overflow-x-hidden overflow-y-auto overscroll-contain pr-1 text-xs">
 							{#each mergedMapSpots as sp}
 								{@const isSel = selected?.type === 'spot' && selected.data.x === sp.x && selected.data.y === sp.y}
 								{@const rewardIt = sp.itemId ? itemsById.get(sp.itemId) : undefined}
@@ -925,9 +928,9 @@
 												<div class="mt-0.5 truncate text-[11px] text-[#1d754e]">
 													{loc(sp.itemName)}
 												</div>
-											{:else if sp.verifiedSceneId != null}
+											{:else if sp.dialogueFileId && sp.verifiedSceneId != null}
 												<div class="mt-0.5 font-mono text-[10px] text-trs-muted">
-													Scene #{sp.verifiedSceneId}
+													{sp.dialogueFileId} #{sp.verifiedSceneId}
 												</div>
 											{/if}
 										</div>
@@ -948,7 +951,7 @@
 					{#if sortedTurnEvents.length === 0}
 						<p class="text-xs text-trs-muted">No ROM turn events recorded for {activeMapId}.</p>
 					{:else}
-						<ul class="max-h-72 space-y-1.5 overflow-y-auto pr-1 text-xs">
+						<ul class="max-h-72 space-y-1.5 overflow-x-hidden overflow-y-auto overscroll-contain pr-1 text-xs">
 							{#each sortedTurnEvents as ev}
 								<li class="rounded-lg border border-trs-border/70 bg-trs-surface-alt/60 px-2.5 py-2">
 									<div class="flex items-center justify-between gap-2">
@@ -1148,7 +1151,7 @@
 			onclick={() => (inspectedChar = null)}
 			class="fixed inset-0 bg-black/55 backdrop-blur-xs"
 		></button>
-		<div class="relative z-10 max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-xl">
+		<div class="relative z-10 max-h-[92vh] w-full max-w-4xl overflow-x-hidden overflow-y-auto overscroll-contain rounded-xl">
 			<CharacterStatusSheet
 				character={inspectedChar}
 				{classesById}
@@ -1170,6 +1173,7 @@
 	<DialogueModal
 		fileId={dialogueModalState.fileId}
 		highlightRecordId={dialogueModalState.highlightRecordId ?? null}
+		highlightRecordIds={dialogueModalState.highlightRecordIds ?? null}
 		singleSceneOnly={dialogueModalState.singleSceneOnly ?? false}
 		title={dialogueModalState.title}
 		onClose={() => (dialogueModalState = null)}

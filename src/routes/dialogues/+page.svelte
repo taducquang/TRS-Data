@@ -329,7 +329,7 @@
 	{:else}
 		<div class="grid grid-cols-1 gap-6 xl:grid-cols-12">
 			<!-- Left Script File Sidebar -->
-			<aside class="xl:col-span-4">
+			<aside class="xl:sticky xl:top-20 xl:col-span-4 xl:self-start">
 				<div class="trs-card-shell flex flex-col gap-2">
 					<div class="trs-card-inner space-y-2.5 p-3">
 						<div class="relative">
@@ -365,7 +365,7 @@
 						</div>
 					</div>
 
-					<div class="trs-card-inner max-h-[640px] divide-y divide-trs-border/60 overflow-y-auto">
+					<div class="trs-card-inner max-h-[640px] xl:max-h-[calc(100vh-14rem)] divide-y divide-trs-border/60 overflow-x-hidden overflow-y-auto overscroll-contain">
 						{#each filteredFiles as df}
 							{@const isActive = df.id === activeFileId}
 							<button
@@ -592,7 +592,7 @@
 			onclick={() => (inspectedChar = null)}
 			class="fixed inset-0 bg-black/55 backdrop-blur-xs"
 		></button>
-		<div class="relative z-10 max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-xl">
+		<div class="relative z-10 max-h-[92vh] w-full max-w-4xl overflow-x-hidden overflow-y-auto overscroll-contain rounded-xl">
 			<CharacterStatusSheet
 				character={inspectedChar}
 				charactersById={charsById}

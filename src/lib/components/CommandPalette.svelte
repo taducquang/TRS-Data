@@ -176,7 +176,7 @@
 			group: t('cmd.routes'),
 			label: t('nav.secrets'),
 			sublabel: '/secrets',
-			searchText: `${t('nav.secrets')} secrets morse tower leteena plum audit`,
+			searchText: `${t('nav.secrets')} secrets treasures ocus chests skill houses dojo letena rebecca mark plum morse tower`,
 			href: '/secrets'
 		},
 		{

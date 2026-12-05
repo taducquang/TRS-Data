@@ -14,7 +14,7 @@ export const WEAPON_TYPE_LABELS: LocalizedText[] = [
 	{ en: 'Staff', ja: '杖', vi: 'Trượng' }
 ];
 
-export const WEAPON_FLAG_ICONS = [0, 25, 54, 38, 64, 68, 72, 75, 79, 88];
+export const WEAPON_FLAG_ICONS = [1, 32, 48, 64, 79, 84, 89, 96, 99, 112];
 
 export const UNIT_TYPE_LABELS: LocalizedText[] = [
 	{ en: 'Cavalry', ja: '騎馬', vi: 'Kỵ binh' },
@@ -32,40 +32,17 @@ export const UNIT_TYPE_LABELS: LocalizedText[] = [
 /**
  * Resolve the 16x16 glyph index inside `assets/ui/icons/items_sheet.webp`.
  */
-export function itemIconIndex(item: Pick<TrsItem, 'id' | 'type' | 'name'>): number {
-	const id = item.id;
-	switch (item.type) {
-		case 0:
-			return Math.min(24, Math.max(0, id - 1));
-		case 1:
-			return 25 + Math.min(11, Math.max(0, id - 32));
-		case 2:
-			return 54 + Math.min(9, Math.max(0, id - 48));
-		case 3:
-			return 38 + Math.min(15, Math.max(0, id - 64));
-		case 4:
-			return 64 + Math.min(3, Math.max(0, id - 80));
-		case 5:
-			return 68 + Math.min(3, Math.max(0, id - 85));
-		case 6:
-			return 72 + Math.min(2, Math.max(0, id - 90));
-		case 7:
-			return 75 + Math.min(3, Math.max(0, id - 96));
-		case 8:
-			return 79 + Math.min(8, Math.max(0, id - 100));
-		case 9:
-			return 88 + Math.min(11, Math.max(0, id - 113));
-		default: {
-			const n = (item.name?.en ?? '').toLowerCase();
-			if (n.includes('key')) return 105;
-			if (n.includes('ring') || n.includes('charm') || n.includes('mirror')) return 100;
-			if (n.includes('crest') || n.includes('proof')) return 118;
-			if (n.includes('elixir') || n.includes('potion') || n.includes('tonic')) return 116;
-			if (n.includes('herb') || n.includes('fruit')) return 114;
-			if (n.includes('shield')) return 131;
-			return 119;
-		}
+export function itemIconIndex(item: Pick<TrsItem, 'id' | 'type' | 'name' | 'iconIndex'>): number {
+	if (typeof item.iconIndex === 'number' && Number.isFinite(item.iconIndex) && item.iconIndex >= 0) {
+		return item.iconIndex;
 	}
+	const id = item.id;
+	if (id >= 1 && id <= 174) return id - 1;
+	if (id >= 175 && id <= 201) return 174;
+	if (id === 202) return 175;
+	if (id === 203) return 150;
+	if (id === 204) return 173;
+	return 174;
 }
 
 /**

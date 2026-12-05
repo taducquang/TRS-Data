@@ -14292,9 +14292,9 @@
         "id": "EF501",
         "path": "assets/sprites/portraits/EF501/portrait.webp",
         "label": {
-          "en": "Tearful / Shawl",
-          "ja": "涙・ショール",
-          "vi": "Khóc / Khăn choàng"
+          "en": "Full Portrait",
+          "ja": "立ち絵（全身）",
+          "vi": "Chân dung Đầy đủ"
         },
         "source": "IE1"
       },
@@ -14302,9 +14302,9 @@
         "id": "EF527",
         "path": "assets/sprites/portraits/EF527/portrait.webp",
         "label": {
-          "en": "Quiet / Shawl",
-          "ja": "ショール（別表情）",
-          "vi": "Khăn choàng (Khác)"
+          "en": "Tearful Full Portrait",
+          "ja": "涙・立ち絵（全身）",
+          "vi": "Chân dung Rơi lệ (Đầy đủ)"
         },
         "source": "IE1"
       }
@@ -31433,7 +31433,7 @@
       "vi": "TEPSTAR"
     },
     "role": "boss",
-    "rosterGroup": "boss",
+    "rosterGroup": "trial",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -33908,7 +33908,7 @@
       "vi": "SIGNESS"
     },
     "role": "boss",
-    "rosterGroup": "boss",
+    "rosterGroup": "trial",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -34068,7 +34068,7 @@
       "vi": "Carl"
     },
     "role": "boss",
-    "rosterGroup": "boss",
+    "rosterGroup": "trial",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -34706,7 +34706,7 @@
       "vi": "ASSH"
     },
     "role": "boss",
-    "rosterGroup": "boss",
+    "rosterGroup": "trial",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -34879,7 +34879,7 @@
       "vi": "HARBEL"
     },
     "role": "boss",
-    "rosterGroup": "boss",
+    "rosterGroup": "trial",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -34999,7 +34999,7 @@
       "vi": "ERIN"
     },
     "role": "boss",
-    "rosterGroup": "boss",
+    "rosterGroup": "trial",
     "isPlayable": false,
     "isFemale": true,
     "rosterOrder": null,
@@ -35144,7 +35144,7 @@
       "vi": "ALTORAN"
     },
     "role": "boss",
-    "rosterGroup": "boss",
+    "rosterGroup": "trial",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -35304,7 +35304,7 @@
       "vi": "MORTON"
     },
     "role": "boss",
-    "rosterGroup": "boss",
+    "rosterGroup": "trial",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -35518,7 +35518,7 @@
       "vi": "WARREN"
     },
     "role": "boss",
-    "rosterGroup": "boss",
+    "rosterGroup": "trial",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -35651,7 +35651,7 @@
       "vi": "LADYHAWK"
     },
     "role": "boss",
-    "rosterGroup": "boss",
+    "rosterGroup": "trial",
     "isPlayable": false,
     "isFemale": true,
     "rosterOrder": null,
@@ -35876,7 +35876,7 @@
       "vi": "MARLA"
     },
     "role": "boss",
-    "rosterGroup": "boss",
+    "rosterGroup": "trial",
     "isPlayable": false,
     "isFemale": true,
     "rosterOrder": null,
@@ -36017,7 +36017,7 @@
       "vi": "SKINHEAD"
     },
     "role": "boss",
-    "rosterGroup": "boss",
+    "rosterGroup": "trial",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -36694,7 +36694,7 @@
       "vi": "EDVAN"
     },
     "role": "boss",
-    "rosterGroup": "boss",
+    "rosterGroup": "trial",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -36835,42 +36835,12 @@
         "source": "EM1"
       },
       {
-        "id": "BF243",
-        "path": "assets/sprites/portraits_bf/BF243.webp",
-        "label": {
-          "en": "Dancer Attire",
-          "ja": "踊り子",
-          "vi": "Trang phục Vũ nữ"
-        },
-        "source": "EM1"
-      },
-      {
-        "id": "EF243",
-        "path": "assets/sprites/portraits/EF243/portrait.webp",
-        "label": {
-          "en": "Dancer Portrait",
-          "ja": "踊り子（立ち絵）",
-          "vi": "Vũ nữ (Cốt truyện)"
-        },
-        "source": "IE1"
-      },
-      {
-        "id": "EF511",
-        "path": "assets/sprites/portraits/EF511/portrait.webp",
-        "label": {
-          "en": "Full Dancer",
-          "ja": "踊り子（全身）",
-          "vi": "Vũ nữ (Đầy đủ)"
-        },
-        "source": "IE1"
-      },
-      {
         "id": "EF524",
         "path": "assets/sprites/portraits/EF524/portrait.webp",
         "label": {
           "en": "Dancer Dress",
           "ja": "踊り子衣装",
-          "vi": "Trang phục Vũ nữ (Khác)"
+          "vi": "Trang phục Vũ nữ"
         },
         "source": "IE1"
       }
@@ -37529,7 +37499,7 @@
       "vi": "BOBO"
     },
     "role": "boss",
-    "rosterGroup": "boss",
+    "rosterGroup": "trial",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -37655,7 +37625,7 @@
       "vi": "NARUCA"
     },
     "role": "boss",
-    "rosterGroup": "boss",
+    "rosterGroup": "trial",
     "isPlayable": false,
     "isFemale": true,
     "rosterOrder": null,
@@ -38980,7 +38950,7 @@
       "vi": "JACOB"
     },
     "role": "boss",
-    "rosterGroup": "boss",
+    "rosterGroup": "trial",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -43334,7 +43304,7 @@
       "vi": "BALDOL"
     },
     "role": "boss",
-    "rosterGroup": "boss",
+    "rosterGroup": "trial",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -46470,7 +46440,7 @@
       "vi": "LEGION"
     },
     "role": "boss",
-    "rosterGroup": "boss",
+    "rosterGroup": "trial",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -46593,7 +46563,7 @@
       "vi": "SOLO"
     },
     "role": "boss",
-    "rosterGroup": "boss",
+    "rosterGroup": "trial",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -46713,7 +46683,7 @@
       "vi": "GAUS"
     },
     "role": "boss",
-    "rosterGroup": "boss",
+    "rosterGroup": "trial",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -46869,7 +46839,7 @@
       "vi": "CATERINU"
     },
     "role": "boss",
-    "rosterGroup": "boss",
+    "rosterGroup": "trial",
     "isPlayable": false,
     "isFemale": true,
     "rosterOrder": null,
@@ -46999,7 +46969,7 @@
       "vi": "TED"
     },
     "role": "boss",
-    "rosterGroup": "boss",
+    "rosterGroup": "trial",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -47131,7 +47101,7 @@
       "vi": "SAMUEL"
     },
     "role": "boss",
-    "rosterGroup": "boss",
+    "rosterGroup": "trial",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -47251,7 +47221,7 @@
       "vi": "WACKA"
     },
     "role": "boss",
-    "rosterGroup": "boss",
+    "rosterGroup": "trial",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -50461,7 +50431,7 @@
       "vi": "LAZUFON"
     },
     "role": "boss",
-    "rosterGroup": "boss",
+    "rosterGroup": "trial",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -50583,7 +50553,7 @@
       "vi": "LOID"
     },
     "role": "boss",
-    "rosterGroup": "boss",
+    "rosterGroup": "trial",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -50713,7 +50683,7 @@
       "vi": "FARGUS"
     },
     "role": "boss",
-    "rosterGroup": "boss",
+    "rosterGroup": "trial",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -50846,7 +50816,7 @@
       "vi": "MACROI"
     },
     "role": "boss",
-    "rosterGroup": "boss",
+    "rosterGroup": "trial",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -58479,7 +58449,7 @@
       "vi": "LERNIN"
     },
     "role": "boss",
-    "rosterGroup": "boss",
+    "rosterGroup": "trial",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -64548,7 +64518,7 @@
       "vi": "NUVA"
     },
     "role": "boss",
-    "rosterGroup": "boss",
+    "rosterGroup": "trial",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -64668,7 +64638,7 @@
       "vi": "TATIANA"
     },
     "role": "boss",
-    "rosterGroup": "npc",
+    "rosterGroup": "trial",
     "isPlayable": false,
     "isFemale": true,
     "rosterOrder": null,
@@ -103337,7 +103307,7 @@
       "vi": "MAHOGANI"
     },
     "role": "npc",
-    "rosterGroup": "boss",
+    "rosterGroup": "trial",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -104294,7 +104264,7 @@
       "vi": "GANON"
     },
     "role": "npc",
-    "rosterGroup": "boss",
+    "rosterGroup": "trial",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,

@@ -5,6 +5,7 @@
 	import { base } from '$app/paths';
 	import { page } from '$app/state';
 	import {
+		Award,
 		ChevronRight,
 		Images,
 		LayoutGrid,
@@ -88,6 +89,7 @@
 		'playable',
 		'boss',
 		'npc',
+		'trial',
 		'common_enemy',
 		'named_no_portrait',
 		'all'
@@ -131,6 +133,7 @@
 	);
 	let bossCount = $derived(characters.filter((c) => getRosterGroup(c) === 'boss').length);
 	let npcCount = $derived(characters.filter((c) => getRosterGroup(c) === 'npc').length);
+	let trialCount = $derived(characters.filter((c) => getRosterGroup(c) === 'trial').length);
 	let commonEnemyCount = $derived(
 		characters.filter((c) => getRosterGroup(c) === 'common_enemy').length
 	);
@@ -205,6 +208,7 @@
 	function roleBadgeClasses(group: CharacterRosterGroup): string {
 		if (group === 'playable') return 'border-emerald-700/35 bg-emerald-100 text-emerald-900';
 		if (group === 'boss') return 'border-rose-700/35 bg-rose-100 text-rose-900';
+		if (group === 'trial') return 'border-indigo-700/35 bg-indigo-50 text-indigo-900';
 		if (group === 'common_enemy') return 'border-stone-500/40 bg-stone-100 text-stone-800';
 		if (group === 'named_no_portrait') return 'border-amber-800/35 bg-amber-50 text-amber-900';
 		return 'border-amber-700/35 bg-amber-100 text-amber-900';
@@ -213,6 +217,7 @@
 	function roleLabel(group: CharacterRosterGroup): string {
 		if (group === 'playable') return loc({ en: 'Hero', ja: '味方', vi: 'Đồng minh' });
 		if (group === 'boss') return loc({ en: 'Boss', ja: 'ボス', vi: 'Boss' });
+		if (group === 'trial') return loc({ en: 'Trial', ja: 'トライアル', vi: 'Thử thách' });
 		if (group === 'common_enemy') return loc({ en: 'Enemy', ja: '一般敵', vi: 'Địch' });
 		if (group === 'named_no_portrait') return loc({ en: 'Named', ja: '名前のみ', vi: 'Không ảnh' });
 		return loc({ en: 'NPC', ja: 'NPC', vi: 'NPC' });
@@ -370,6 +375,22 @@
 				<span>{t('chars.tabNpc')}</span>
 				<span class="rounded-full bg-trs-surface/80 px-1.5 py-0.5 font-mono text-[10px] text-[#2b1e10]">
 					{npcCount}
+				</span>
+			</button>
+			<button
+				type="button"
+				role="tab"
+				aria-selected={roleTab === 'trial'}
+				onclick={() => selectRoleTab('trial')}
+				class="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition {roleTab ===
+				'trial'
+					? 'border-[#8f7a3e] bg-[#c89a3c] text-[#2b1e10] shadow-xs'
+					: 'border-trs-border bg-trs-surface text-trs-muted hover:text-trs-ink'}"
+			>
+				<Award class="size-3.5" aria-hidden="true" />
+				<span>{t('chars.tabTrial')}</span>
+				<span class="rounded-full bg-trs-surface/80 px-1.5 py-0.5 font-mono text-[10px] text-[#2b1e10]">
+					{trialCount}
 				</span>
 			</button>
 			<button
@@ -675,7 +696,7 @@
 			aria-label={t('app.close')}
 		></button>
 
-		<div class="relative z-10 max-h-[92vh] w-full max-w-5xl overflow-y-auto">
+		<div class="relative z-10 max-h-[92vh] w-full max-w-5xl overflow-x-hidden overflow-y-auto overscroll-contain">
 			<CharacterStatusSheet
 				character={selectedChar}
 				classesById={classMap}

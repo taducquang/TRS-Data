@@ -32,6 +32,7 @@
 		shopId?: number | null;
 		dialogueFileId?: string | null;
 		verifiedSceneId?: number | null;
+		verifiedSceneIds?: number[] | null;
 		itemName?: LocalizedText | null;
 		source: 'spot' | 'event';
 	}
@@ -263,6 +264,7 @@
 				shopId: (raw.shopId as number | null | undefined) ?? null,
 				dialogueFileId: (raw.dialogueFileId as string | null | undefined) ?? null,
 				verifiedSceneId: (raw.verifiedSceneId as number | null | undefined) ?? null,
+				verifiedSceneIds: (raw.verifiedSceneIds as number[] | null | undefined) ?? null,
 				itemName: (raw.itemName as LocalizedText | null | undefined) ?? null,
 				source: 'spot'
 			});
@@ -288,6 +290,10 @@
 				verifiedSceneId:
 					(raw.verifiedSceneId as number | null | undefined) ??
 					existing?.verifiedSceneId ??
+					null,
+				verifiedSceneIds:
+					(raw.verifiedSceneIds as number[] | null | undefined) ??
+					existing?.verifiedSceneIds ??
 					null,
 				itemName: (raw.itemName as LocalizedText | null | undefined) ?? existing?.itemName ?? null,
 				source: 'event'

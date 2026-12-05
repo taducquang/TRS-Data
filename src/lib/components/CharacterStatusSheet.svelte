@@ -65,6 +65,8 @@
 
 	let activePortraitIdx = $state(0);
 	let selectedWeaponSlotIdx = $state(0);
+	let showAllDialogues = $state(false);
+	let showAllAppearances = $state(false);
 	let activeTab = $state<'lore' | 'promotion' | 'growths' | 'supports' | 'appearances' | 'quotes' | 'dialogues'>('lore');
 	let activeDialogue = $state<{
 		fileId: string;
@@ -79,6 +81,8 @@
 		void character.id;
 		activePortraitIdx = 0;
 		selectedWeaponSlotIdx = 0;
+		showAllDialogues = false;
+		showAllAppearances = false;
 		activeDialogue = null;
 		activeTab = 'lore';
 	});
@@ -287,6 +291,24 @@
 		return rel.charAt(0).toUpperCase() + rel.slice(1);
 	}
 
+	function relationBadgeClass(rel: string | undefined): string {
+		switch ((rel ?? '').toLowerCase()) {
+			case 'lover':
+				return 'border-rose-700/35 bg-rose-100 text-rose-900';
+			case 'sibling':
+			case 'family':
+				return 'border-amber-700/40 bg-amber-100 text-amber-900';
+			case 'retainer':
+				return 'border-indigo-700/35 bg-indigo-100 text-indigo-900';
+			case 'comrade':
+				return 'border-emerald-700/35 bg-emerald-100 text-emerald-900';
+			case 'rival':
+				return 'border-orange-700/40 bg-orange-100 text-orange-900';
+			default:
+				return 'border-[#b8a567] bg-[#eee4c4] text-[#6e440c]';
+		}
+	}
+
 	let dialogueRefs = $derived(character.dialogueRefs ?? []);
 	let notableQuotes = $derived(character.lore?.notableQuotes ?? []);
 
@@ -294,6 +316,9 @@
 		const r = character.role ?? (character.isPlayable ? 'playable' : 'npc');
 		if (r === 'playable') {
 			return { label: t('status.role.playable'), cls: 'bg-[#eff8f3] text-[#1d754e] border-[#1d754e]/40' };
+		}
+		if (character.rosterGroup === 'trial') {
+			return { label: t('status.role.trial'), cls: 'bg-indigo-50 text-indigo-900 border-indigo-700/35' };
 		}
 		if (r === 'boss') {
 			return { label: t('status.role.boss'), cls: 'bg-[#fdf2f0] text-[#9e2a2b] border-[#9e2a2b]/40' };
@@ -1154,10 +1179,7 @@
 						</div>
 					{:else if activeTab === 'supports'}
 						<div class="space-y-2.5">
-							<div class="flex items-center justify-between">
-								<span class="font-semibold text-trs-heading">
-									{t('rel.incoming')} / {t('rel.outgoing')}
-								</span>
+							<div class="flex items-center justify-end">
 								<a
 									href="{base}/relationships/?char={character.id}"
 									class="inline-flex items-center gap-1 font-semibold text-[#26497a] hover:underline"
@@ -1181,10 +1203,12 @@
 												onclick={() => onSelectCharacter?.(edge.supporterId)}
 												class="mb-1 flex w-full items-center justify-between gap-2 rounded border border-[#b8a567] bg-[#f6efd9] px-2 py-1 text-left hover:border-[#6e440c]"
 											>
-												<span class="truncate font-semibold text-[#2b1e10]">
-													{peer ? loc(peer.name) : `#${edge.supporterId}`}
+												<span class="flex min-w-0 items-center gap-1.5 font-semibold text-[#2b1e10]">
+													<span class="truncate">{peer ? loc(peer.name) : `#${edge.supporterId}`}</span>
 													{#if relLabel}
-														<span class="ml-1 font-normal text-[#6e440c]">({relLabel})</span>
+														<span class="inline-flex shrink-0 items-center rounded-full border px-1.5 py-0.5 text-[10px] font-bold leading-none {relationBadgeClass(edge.relationType ?? edge.type)}">
+															{relLabel}
+														</span>
 													{/if}
 												</span>
 												<span class="shrink-0 font-mono font-bold text-[#1d754e]">+{edge.bonus}%</span>
@@ -1203,10 +1227,12 @@
 												onclick={() => onSelectCharacter?.(edge.targetId)}
 												class="mb-1 flex w-full items-center justify-between gap-2 rounded border border-[#b8a567] bg-[#f6efd9] px-2 py-1 text-left hover:border-[#6e440c]"
 											>
-												<span class="truncate font-semibold text-[#2b1e10]">
-													{peer ? loc(peer.name) : `#${edge.targetId}`}
+												<span class="flex min-w-0 items-center gap-1.5 font-semibold text-[#2b1e10]">
+													<span class="truncate">{peer ? loc(peer.name) : `#${edge.targetId}`}</span>
 													{#if relLabel}
-														<span class="ml-1 font-normal text-[#6e440c]">({relLabel})</span>
+														<span class="inline-flex shrink-0 items-center rounded-full border px-1.5 py-0.5 text-[10px] font-bold leading-none {relationBadgeClass(edge.relationType ?? edge.type)}">
+															{relLabel}
+														</span>
 													{/if}
 												</span>
 												<span class="shrink-0 font-mono font-bold text-[#26497a]">+{edge.bonus}%</span>
@@ -1220,8 +1246,9 @@
 						</div>
 					{:else if activeTab === 'appearances' && !isPlayableHero}
 						{#if character.appearances.length > 0}
-							<div class="max-h-48 space-y-1.5 overflow-y-auto pr-1">
-								{#each character.appearances as app, idx (app.file + '-' + idx)}
+							{@const shownAppearances = showAllAppearances ? character.appearances : character.appearances.slice(0, 6)}
+							<div class="space-y-1.5">
+								{#each shownAppearances as app, idx (app.file + '-' + idx)}
 									{@const appCls = clsMap.get(app.classId)}
 									<div class="flex flex-wrap items-center justify-between gap-2 rounded border border-[#d5c59b] bg-[#f6efd9] px-2.5 py-1.5">
 										<div class="min-w-0 flex-1">
@@ -1243,6 +1270,21 @@
 										{/if}
 									</div>
 								{/each}
+								{#if character.appearances.length > 6}
+									<button
+										type="button"
+										onclick={() => (showAllAppearances = !showAllAppearances)}
+										class="w-full rounded border border-[#b8a567] bg-[#eee4c4]/80 py-1 text-center text-[11px] font-bold text-[#6e440c] transition hover:border-[#2c2010] hover:bg-[#c89a3c] hover:text-[#2b1e10]"
+									>
+										{showAllAppearances
+											? loc({ en: 'Show less', ja: '折りたたむ', vi: 'Thu gọn' })
+											: loc({
+													en: `Show all (${character.appearances.length})`,
+													ja: `すべて表示 (${character.appearances.length})`,
+													vi: `Xem tất cả (${character.appearances.length})`
+												})}
+									</button>
+								{/if}
 							</div>
 						{:else}
 							<p class="text-trs-muted">No map encounters recorded.</p>
@@ -1286,8 +1328,9 @@
 					{:else}
 						<!-- Dialogues Tab -->
 						{#if dialogueRefs.length > 0}
-							<div class="max-h-48 space-y-1.5 overflow-y-auto pr-1">
-								{#each dialogueRefs as dref, idx (dref.fileId + '-' + dref.recordId + '-' + idx)}
+							{@const shownDialogues = showAllDialogues ? dialogueRefs : dialogueRefs.slice(0, 6)}
+							<div class="space-y-1.5">
+								{#each shownDialogues as dref, idx (dref.fileId + '-' + dref.recordId + '-' + idx)}
 									<button
 										type="button"
 										onclick={() =>
@@ -1319,6 +1362,21 @@
 										</span>
 									</button>
 								{/each}
+								{#if dialogueRefs.length > 6}
+									<button
+										type="button"
+										onclick={() => (showAllDialogues = !showAllDialogues)}
+										class="w-full rounded border border-[#b8a567] bg-[#eee4c4]/80 py-1 text-center text-[11px] font-bold text-[#6e440c] transition hover:border-[#2c2010] hover:bg-[#c89a3c] hover:text-[#2b1e10]"
+									>
+										{showAllDialogues
+											? loc({ en: 'Show less', ja: '折りたたむ', vi: 'Thu gọn' })
+											: loc({
+													en: `Show all (${dialogueRefs.length})`,
+													ja: `すべて表示 (${dialogueRefs.length})`,
+													vi: `Xem tất cả (${dialogueRefs.length})`
+												})}
+									</button>
+								{/if}
 							</div>
 						{:else}
 							<p class="text-trs-muted">{t('status.noDialogues')}</p>

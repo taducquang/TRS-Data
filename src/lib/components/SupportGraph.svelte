@@ -268,14 +268,14 @@
 	>
 		<div class="flex flex-wrap items-center gap-3">
 			<span class="font-bold text-trs-heading">
-				{activeNodeIds.length} nodes · {edges.length} directional links
+				{activeNodeIds.length} {loc({ en: 'nodes', ja: '名', vi: 'nhân vật' })} · {edges.length} {loc({ en: 'directional links', ja: '本の支援リンク', vi: 'liên kết hỗ trợ' })}
 			</span>
 			<div class="flex flex-wrap items-center gap-2 text-[11px] font-medium text-trs-muted">
 				<span class="inline-flex items-center gap-1">
-					<span class="inline-block h-0.5 w-3.5 bg-[#1d754e]"></span> Incoming (buffs selected)
+					<span class="inline-block h-0.5 w-3.5 bg-[#1d754e]"></span> {loc({ en: 'Incoming (buffs selected)', ja: '受ける支援（緑）', vi: 'Nhận vào (tăng cho người chọn)' })}
 				</span>
 				<span class="inline-flex items-center gap-1">
-					<span class="inline-block h-0.5 w-3.5 bg-[#26497a]"></span> Outgoing (selected buffs)
+					<span class="inline-block h-0.5 w-3.5 bg-[#26497a]"></span> {loc({ en: 'Outgoing (selected buffs)', ja: '与える支援（青）', vi: 'Truyền đi (người chọn hỗ trợ)' })}
 				</span>
 			</div>
 		</div>
@@ -287,7 +287,7 @@
 					onclick={() => onSelectChar(null)}
 					class="mr-1 rounded border border-[#8f7a3e] bg-[#f6efd9] px-2 py-1 text-[11px] font-bold text-[#2b1e10] hover:border-[#2c2010]"
 				>
-					Clear selection
+					{loc({ en: 'Clear selection', ja: '選択解除', vi: 'Bỏ chọn' })}
 				</button>
 			{/if}
 			<button
@@ -489,7 +489,11 @@
 		<div
 			class="pointer-events-none absolute right-3 bottom-3 rounded border border-[#b8a567] bg-[#f6efd9]/90 px-2.5 py-1 text-[11px] font-medium text-[#5f4b32]"
 		>
-			Scroll wheel to zoom · Drag to pan · Click node to inspect
+			{loc({
+				en: 'Scroll wheel to zoom · Drag to pan · Click node to inspect',
+				ja: 'ホイールで拡大縮小 · ドラッグで移動 · ノードクリックで詳細',
+				vi: 'Cuộn chuột thu phóng · Kéo để di chuyển · Nhấn nhân vật để xem'
+			})}
 		</div>
 	</div>
 </div>

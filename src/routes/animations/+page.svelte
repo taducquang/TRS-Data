@@ -466,7 +466,7 @@
 							</div>
 						</div>
 
-						<div class="trs-card-inner max-h-[540px] divide-y divide-trs-border/60 overflow-y-auto">
+						<div class="trs-card-inner max-h-[540px] divide-y divide-trs-border/60 overflow-x-hidden overflow-y-auto overscroll-contain">
 							{#each filteredBattleGroups as group (group.id)}
 								{@const active = group.id === activeBattleGroup?.id}
 								{@const firstVariant = battleById.get(group.variants[0])}
@@ -600,7 +600,7 @@
 								class="block w-full rounded-lg border border-trs-border bg-trs-bg/60 px-3 py-1.5 text-xs text-trs-ink placeholder:text-trs-muted focus:border-trs-gold"
 							/>
 						</div>
-						<div class="trs-card-inner max-h-[480px] divide-y divide-trs-border/60 overflow-y-auto">
+						<div class="trs-card-inner max-h-[480px] divide-y divide-trs-border/60 overflow-x-hidden overflow-y-auto overscroll-contain">
 							{#each filteredUnits as u}
 								{@const active = u.id === activeUnitSprite?.id}
 								<button
@@ -637,7 +637,7 @@
 								class="block w-full rounded-lg border border-trs-border bg-trs-bg/60 px-3 py-1.5 text-xs text-trs-ink placeholder:text-trs-muted focus:border-trs-gold"
 							/>
 						</div>
-						<div class="trs-card-inner grid max-h-[540px] grid-cols-3 gap-2 overflow-y-auto p-2.5 sm:grid-cols-4">
+						<div class="trs-card-inner grid max-h-[540px] grid-cols-3 gap-2 overflow-x-hidden overflow-y-auto overscroll-contain p-2.5 sm:grid-cols-4">
 							{#each filteredPortraitAnims as entry (entry.id)}
 								{@const active = entry.id === selectedPortraitId}
 								<button

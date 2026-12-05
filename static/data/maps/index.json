@@ -11,7 +11,8 @@
     "rosterCount": 2,
     "udataFiles": [
       "UDATA00.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB0"
   },
   {
     "mapId": "BM01",
@@ -26,7 +27,8 @@
     "udataFiles": [
       "UDATA01.DAT",
       "UDATAE01.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB1"
   },
   {
     "mapId": "BM02",
@@ -40,7 +42,8 @@
     "rosterCount": 13,
     "udataFiles": [
       "UDATA02.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB2"
   },
   {
     "mapId": "BM03",
@@ -54,7 +57,8 @@
     "rosterCount": 10,
     "udataFiles": [
       "UDATA03.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB3"
   },
   {
     "mapId": "BM04",
@@ -70,7 +74,8 @@
       "UDATA04.DAT",
       "UDATA19.DAT",
       "UDATAE35.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB4"
   },
   {
     "mapId": "BM05",
@@ -84,7 +89,8 @@
     "rosterCount": 10,
     "udataFiles": [
       "UDATA05.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB5"
   },
   {
     "mapId": "BM06",
@@ -99,7 +105,8 @@
     "udataFiles": [
       "UDATA06.DAT",
       "UDATAE37.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB6"
   },
   {
     "mapId": "BM07",
@@ -114,7 +121,8 @@
     "udataFiles": [
       "UDATA07.DAT",
       "UDATAE07.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB7"
   },
   {
     "mapId": "BM08",
@@ -129,7 +137,8 @@
     "udataFiles": [
       "UDATA08.DAT",
       "UDATA28.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB8"
   },
   {
     "mapId": "BM90",
@@ -144,7 +153,8 @@
     "udataFiles": [
       "UDATA09.DAT",
       "UDATAE27.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB15"
   },
   {
     "mapId": "BM10",
@@ -160,7 +170,8 @@
       "UDATA10.DAT",
       "UDATA17.DAT",
       "UDATAE41.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB9"
   },
   {
     "mapId": "BM61",
@@ -174,7 +185,8 @@
     "rosterCount": 15,
     "udataFiles": [
       "UDATA23.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB100"
   },
   {
     "mapId": "BM65",
@@ -189,7 +201,8 @@
     "udataFiles": [
       "UDATA24.DAT",
       "UDATAE97.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB102"
   },
   {
     "mapId": "BM106",
@@ -204,7 +217,8 @@
     "udataFiles": [
       "UDATA53.DAT",
       "UDATA25.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB106"
   },
   {
     "mapId": "BM55",
@@ -218,7 +232,8 @@
     "rosterCount": 24,
     "udataFiles": [
       "UDATA83.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB136"
   },
   {
     "mapId": "BM104",
@@ -232,7 +247,8 @@
     "rosterCount": 9,
     "udataFiles": [
       "UDATA40.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB137"
   },
   {
     "mapId": "BM69",
@@ -246,7 +262,8 @@
     "rosterCount": 16,
     "udataFiles": [
       "UDATA36.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB101"
   },
   {
     "mapId": "BM11",
@@ -262,7 +279,8 @@
       "UDATA11.DAT",
       "UDATAE12.DAT",
       "UDATAE39.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB10"
   },
   {
     "mapId": "BM12",
@@ -277,7 +295,8 @@
     "udataFiles": [
       "UDATA12.DAT",
       "UDATAE40.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB12"
   },
   {
     "mapId": "BM92",
@@ -291,7 +310,8 @@
     "rosterCount": 27,
     "udataFiles": [
       "UDATA20.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB30"
   },
   {
     "mapId": "BM25",
@@ -305,7 +325,8 @@
     "rosterCount": 14,
     "udataFiles": [
       "UDATA56.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB112"
   },
   {
     "mapId": "BM102",
@@ -321,7 +342,8 @@
       "UDATA54.DAT",
       "UDATAS04.DAT",
       "UDATAE84.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB113"
   },
   {
     "mapId": "BM108",
@@ -335,7 +357,8 @@
     "rosterCount": 21,
     "udataFiles": [
       "UDATA59.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB141"
   },
   {
     "mapId": "BM103",
@@ -350,7 +373,8 @@
     "udataFiles": [
       "UDATA15.DAT",
       "UDATA16.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB122"
   },
   {
     "mapId": "BM13",
@@ -365,7 +389,8 @@
     "udataFiles": [
       "UDATA13.DAT",
       "UDATAE15.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB34"
   },
   {
     "mapId": "BM28",
@@ -380,7 +405,8 @@
     "udataFiles": [
       "UDATA37.DAT",
       "UDATA38.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB36"
   },
   {
     "mapId": "BM16",
@@ -395,7 +421,8 @@
     "udataFiles": [
       "UDATA14.DAT",
       "UDATAS08.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB39"
   },
   {
     "mapId": "BM19",
@@ -410,7 +437,8 @@
     "udataFiles": [
       "UDATA42.DAT",
       "UDATA43.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB42"
   },
   {
     "mapId": "BM112",
@@ -424,7 +452,8 @@
     "rosterCount": 16,
     "udataFiles": [
       "UDATA64.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB123"
   },
   {
     "mapId": "BM107",
@@ -439,7 +468,8 @@
     "udataFiles": [
       "UDATA63.DAT",
       "UDATAS05.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB123"
   },
   {
     "mapId": "BM105",
@@ -454,7 +484,8 @@
     "udataFiles": [
       "UDATA67.DAT",
       "UDATAE04.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB145"
   },
   {
     "mapId": "BM76",
@@ -469,7 +500,8 @@
     "udataFiles": [
       "UDATA65.DAT",
       "UDATAE68.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB124"
   },
   {
     "mapId": "BM79",
@@ -483,7 +515,8 @@
     "rosterCount": 17,
     "udataFiles": [
       "UDATA69.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB130"
   },
   {
     "mapId": "BM78",
@@ -497,7 +530,8 @@
     "rosterCount": 24,
     "udataFiles": [
       "UDATA71.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB131"
   },
   {
     "mapId": "BM30",
@@ -511,7 +545,8 @@
     "rosterCount": 23,
     "udataFiles": [
       "UDATA70.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB132"
   },
   {
     "mapId": "BM17",
@@ -525,7 +560,8 @@
     "rosterCount": 24,
     "udataFiles": [
       "UDATA44.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB44"
   },
   {
     "mapId": "BM18",
@@ -541,7 +577,8 @@
       "UDATA45.DAT",
       "UDATAE55.DAT",
       "UDATAE67.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB46"
   },
   {
     "mapId": "BM29",
@@ -557,7 +594,8 @@
       "UDATA46.DAT",
       "UDATAE70.DAT",
       "UDATAS01.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB50"
   },
   {
     "mapId": "BM21",
@@ -571,7 +609,8 @@
     "rosterCount": 29,
     "udataFiles": [
       "UDATA48.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB54"
   },
   {
     "mapId": "BM32",
@@ -586,7 +625,8 @@
     "udataFiles": [
       "UDATA72.DAT",
       "UDATAE94.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB133"
   },
   {
     "mapId": "BM31",
@@ -600,7 +640,8 @@
     "rosterCount": 21,
     "udataFiles": [
       "UDATA49.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB55"
   },
   {
     "mapId": "BM27",
@@ -617,7 +658,8 @@
       "UDATAS06.DAT",
       "UDATAE83.DAT",
       "UDATAE72.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB56"
   },
   {
     "mapId": "BM09",
@@ -629,7 +671,8 @@
     "spotCount": 12,
     "turnEventCount": 1,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": "MB1_MB25"
   },
   {
     "mapId": "BM14",
@@ -641,7 +684,8 @@
     "spotCount": 2,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM15",
@@ -653,7 +697,8 @@
     "spotCount": 5,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM20",
@@ -667,7 +712,8 @@
     "rosterCount": 1,
     "udataFiles": [
       "UDATAS08.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB52"
   },
   {
     "mapId": "BM22",
@@ -679,7 +725,8 @@
     "spotCount": 0,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM23",
@@ -691,7 +738,8 @@
     "spotCount": 0,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM24",
@@ -703,7 +751,8 @@
     "spotCount": 1,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM26",
@@ -715,7 +764,8 @@
     "spotCount": 0,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM40",
@@ -727,7 +777,8 @@
     "spotCount": 2,
     "turnEventCount": 1,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM41",
@@ -739,7 +790,8 @@
     "spotCount": 2,
     "turnEventCount": 1,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM42",
@@ -751,7 +803,8 @@
     "spotCount": 2,
     "turnEventCount": 1,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM43",
@@ -763,7 +816,8 @@
     "spotCount": 2,
     "turnEventCount": 1,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM44",
@@ -775,7 +829,8 @@
     "spotCount": 2,
     "turnEventCount": 1,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM45",
@@ -787,7 +842,8 @@
     "spotCount": 6,
     "turnEventCount": 1,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM46",
@@ -799,7 +855,8 @@
     "spotCount": 2,
     "turnEventCount": 1,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM47",
@@ -811,7 +868,8 @@
     "spotCount": 5,
     "turnEventCount": 1,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM48",
@@ -823,7 +881,8 @@
     "spotCount": 4,
     "turnEventCount": 1,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM49",
@@ -835,7 +894,8 @@
     "spotCount": 6,
     "turnEventCount": 1,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM50",
@@ -847,7 +907,8 @@
     "spotCount": 0,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM51",
@@ -859,7 +920,8 @@
     "spotCount": 0,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM52",
@@ -871,7 +933,8 @@
     "spotCount": 1,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM53",
@@ -883,7 +946,8 @@
     "spotCount": 0,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM54",
@@ -895,7 +959,8 @@
     "spotCount": 2,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM56",
@@ -907,7 +972,8 @@
     "spotCount": 0,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM57",
@@ -919,7 +985,8 @@
     "spotCount": 0,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM58",
@@ -931,7 +998,8 @@
     "spotCount": 0,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM59",
@@ -943,7 +1011,8 @@
     "spotCount": 0,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM60",
@@ -958,7 +1027,8 @@
     "udataFiles": [
       "UDATA22.DAT",
       "UDATA23.DAT"
-    ]
+    ],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM62",
@@ -970,7 +1040,8 @@
     "spotCount": 1,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM63",
@@ -982,7 +1053,8 @@
     "spotCount": 6,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM64",
@@ -994,7 +1066,8 @@
     "spotCount": 0,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM66",
@@ -1006,7 +1079,8 @@
     "spotCount": 0,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM67",
@@ -1018,7 +1092,8 @@
     "spotCount": 0,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM68",
@@ -1032,7 +1107,8 @@
     "rosterCount": 16,
     "udataFiles": [
       "UDATA55.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB112"
   },
   {
     "mapId": "BM70",
@@ -1050,7 +1126,8 @@
       "UDATA36.DAT",
       "UDATA52.DAT",
       "UDATA62.DAT"
-    ]
+    ],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM71",
@@ -1062,7 +1139,8 @@
     "spotCount": 0,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM72",
@@ -1076,7 +1154,8 @@
     "rosterCount": 13,
     "udataFiles": [
       "UDATA51.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB111"
   },
   {
     "mapId": "BM73",
@@ -1090,7 +1169,8 @@
     "rosterCount": 16,
     "udataFiles": [
       "UDATAS01.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB103"
   },
   {
     "mapId": "BM74",
@@ -1104,7 +1184,8 @@
     "rosterCount": 16,
     "udataFiles": [
       "UDATA24.DAT"
-    ]
+    ],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM75",
@@ -1116,7 +1197,8 @@
     "spotCount": 0,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM77",
@@ -1128,7 +1210,8 @@
     "spotCount": 0,
     "turnEventCount": 2,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": "MB1_MB128"
   },
   {
     "mapId": "BM80",
@@ -1140,7 +1223,8 @@
     "spotCount": 6,
     "turnEventCount": 1,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM81",
@@ -1152,7 +1236,8 @@
     "spotCount": 6,
     "turnEventCount": 1,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM82",
@@ -1164,7 +1249,8 @@
     "spotCount": 8,
     "turnEventCount": 1,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM83",
@@ -1176,7 +1262,8 @@
     "spotCount": 6,
     "turnEventCount": 1,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM84",
@@ -1188,7 +1275,8 @@
     "spotCount": 8,
     "turnEventCount": 1,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM85",
@@ -1200,7 +1288,8 @@
     "spotCount": 2,
     "turnEventCount": 1,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM86",
@@ -1212,7 +1301,8 @@
     "spotCount": 0,
     "turnEventCount": 4,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM87",
@@ -1224,7 +1314,8 @@
     "spotCount": 0,
     "turnEventCount": 1,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM88",
@@ -1236,7 +1327,8 @@
     "spotCount": 0,
     "turnEventCount": 1,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM91",
@@ -1248,7 +1340,8 @@
     "spotCount": 0,
     "turnEventCount": 2,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": "MB1_MB22"
   },
   {
     "mapId": "BM93",
@@ -1262,7 +1355,8 @@
     "rosterCount": 7,
     "udataFiles": [
       "UDATAS03.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB49"
   },
   {
     "mapId": "BM94",
@@ -1274,7 +1368,8 @@
     "spotCount": 0,
     "turnEventCount": 1,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": "MB1_MB131"
   },
   {
     "mapId": "BM95",
@@ -1288,7 +1383,8 @@
     "rosterCount": 6,
     "udataFiles": [
       "UDATAE98.DAT"
-    ]
+    ],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM96",
@@ -1300,7 +1396,8 @@
     "spotCount": 12,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM97",
@@ -1312,7 +1409,8 @@
     "spotCount": 15,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM98",
@@ -1324,7 +1422,8 @@
     "spotCount": 0,
     "turnEventCount": 1,
     "rosterCount": 1,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM99",
@@ -1336,7 +1435,8 @@
     "spotCount": 0,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM101",
@@ -1348,7 +1448,8 @@
     "spotCount": 1,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM109",
@@ -1362,7 +1463,8 @@
     "rosterCount": 16,
     "udataFiles": [
       "UDATA68.DAT"
-    ]
+    ],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM110",
@@ -1376,7 +1478,8 @@
     "rosterCount": 16,
     "udataFiles": [
       "UDATA58.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB112"
   },
   {
     "mapId": "BM111",
@@ -1390,7 +1493,8 @@
     "rosterCount": 16,
     "udataFiles": [
       "UDATA57.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB112"
   },
   {
     "mapId": "BM113",
@@ -1402,7 +1506,8 @@
     "spotCount": 4,
     "turnEventCount": 1,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": "MB1_MB128"
   },
   {
     "mapId": "BM114",
@@ -1414,7 +1519,8 @@
     "spotCount": 0,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM115",
@@ -1426,7 +1532,8 @@
     "spotCount": 0,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM116",
@@ -1438,7 +1545,8 @@
     "spotCount": 0,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM117",
@@ -1450,7 +1558,8 @@
     "spotCount": 0,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM118",
@@ -1462,7 +1571,8 @@
     "spotCount": 0,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM119",
@@ -1477,7 +1587,8 @@
     "udataFiles": [
       "UDATA61.DAT",
       "UDATA73.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB121"
   },
   {
     "mapId": "BM120",
@@ -1491,7 +1602,8 @@
     "rosterCount": 32,
     "udataFiles": [
       "UDATA78.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB125"
   },
   {
     "mapId": "BM121",
@@ -1505,7 +1617,8 @@
     "rosterCount": 32,
     "udataFiles": [
       "UDATA79.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB126"
   },
   {
     "mapId": "BM122",
@@ -1519,7 +1632,8 @@
     "rosterCount": 32,
     "udataFiles": [
       "UDATA80.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB126"
   },
   {
     "mapId": "BM123",
@@ -1533,7 +1647,8 @@
     "rosterCount": 2,
     "udataFiles": [
       "UDATA81.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB126"
   },
   {
     "mapId": "BM124",
@@ -1547,7 +1662,8 @@
     "rosterCount": 32,
     "udataFiles": [
       "UDATA82.DAT"
-    ]
+    ],
+    "dialogueFileId": "MB1_MB125"
   },
   {
     "mapId": "BM125",
@@ -1559,7 +1675,8 @@
     "spotCount": 2,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM130",
@@ -1571,7 +1688,8 @@
     "spotCount": 8,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM131",
@@ -1583,7 +1701,8 @@
     "spotCount": 0,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM196",
@@ -1595,7 +1714,8 @@
     "spotCount": 2,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM197",
@@ -1607,7 +1727,8 @@
     "spotCount": 0,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM198",
@@ -1619,7 +1740,8 @@
     "spotCount": 6,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM199",
@@ -1631,7 +1753,8 @@
     "spotCount": 2,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM200",
@@ -1643,7 +1766,8 @@
     "spotCount": 0,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM201",
@@ -1655,7 +1779,8 @@
     "spotCount": 2,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM202",
@@ -1667,7 +1792,8 @@
     "spotCount": 5,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM203",
@@ -1679,7 +1805,8 @@
     "spotCount": 2,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM204",
@@ -1691,7 +1818,8 @@
     "spotCount": 6,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM205",
@@ -1703,7 +1831,8 @@
     "spotCount": 2,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   },
   {
     "mapId": "BM206",
@@ -1715,6 +1844,7 @@
     "spotCount": 6,
     "turnEventCount": 0,
     "rosterCount": 0,
-    "udataFiles": []
+    "udataFiles": [],
+    "dialogueFileId": null
   }
 ]

@@ -219,7 +219,7 @@ def main() -> int:
         (47, "EF500"),
         (49, "BF417"), (49, "EF525"),
         (63, "EF000"),
-        (65, "BF243"), (65, "EF243"), (65, "EF511"),
+        (65, "EF524"),
         (74, "EF526"),
         (76, "EF505"), (78, "EF506"),
         (89, "BF364"), (129, "BF202"), (129, "EF202"), (132, "BF430"),
@@ -232,6 +232,10 @@ def main() -> int:
             errors.append(f"characters.json: char#{alt_cid} missing portrait {alt_bf}")
     if not char_by_id.get(12, {}).get("talkPortraitPath"):
         errors.append("characters.json: Zieg (#12) missing talkPortraitPath (expected EF533)")
+    plum_pids = {p.get("id") for p in char_by_id.get(65, {}).get("portraits") or []}
+    for bad_plum_pid in ("BF243", "EF243", "EF511"):
+        if bad_plum_pid in plum_pids:
+            errors.append(f"characters.json: Plum (#65) should NOT contain cut Dancer portrait {bad_plum_pid}")
     for ch_u in chars:
         msp = ch_u.get("mapSpritePath")
         msmp = ch_u.get("mapSpriteMetaPath")
@@ -281,7 +285,7 @@ def main() -> int:
     runan_ids = [p.get("id") for p in char_by_id.get(1, {}).get("portraits") or []]
     if "EF012" in runan_ids:
         errors.append(f"characters.json: Runan (#1) should not contain EF012, got {runan_ids}")
-    valid_roster_groups = {"playable", "boss", "npc", "common_enemy", "named_no_portrait"}
+    valid_roster_groups = {"playable", "boss", "npc", "trial", "common_enemy", "named_no_portrait"}
     rg_counts: dict[str, int] = {k: 0 for k in valid_roster_groups}
     for c_rg in chars:
         rg = c_rg.get("rosterGroup")
@@ -292,6 +296,14 @@ def main() -> int:
     for rg_k, rg_cnt in rg_counts.items():
         if rg_cnt == 0:
             errors.append(f"characters.json: rosterGroup {rg_k!r} is empty")
+    if rg_counts.get("trial") != 33:
+        errors.append(f"characters.json: expected 33 trial characters, got {rg_counts.get('trial')}")
+    for tr_cid in (46, 166):
+        if char_by_id.get(tr_cid, {}).get("rosterGroup") != "trial":
+            errors.append(f"characters.json: char#{tr_cid} expected rosterGroup='trial', got {char_by_id.get(tr_cid, {}).get('rosterGroup')!r}")
+    katri_pvs = {pv.get("id"): (pv.get("label") or {}).get("en") for pv in (char_by_id.get(20, {}).get("portraits") or [])}
+    if katri_pvs.get("EF501") != "Full Portrait" or katri_pvs.get("EF527") != "Tearful Full Portrait":
+        errors.append(f"characters.json: Katri (#20) portrait labels mismatch: {katri_pvs}")
     ef521_enteh = next((pv for pv in enteh_pvs if pv.get("id") == "EF521"), None)
     if not ef521_enteh or (ef521_enteh.get("label") or {}) != {"en": "Full Portrait", "ja": "立ち絵（全身）", "vi": "Chân dung toàn thân"}:
         errors.append(f"characters.json: Enteh (#10) EF521 expected Full Portrait, got {ef521_enteh}")
@@ -357,6 +369,42 @@ def main() -> int:
     for it in active_items:
         assert_trilingual_field(it.get("name"), f"item#{it.get('id')}.name", errors)
         assert_trilingual_field(it.get("description"), f"item#{it.get('id')}.description", errors)
+
+    # 3b. Authentic PS1 items_sheet.webp & exact iconIndex checks
+    item_sheet_p = static_dir / "assets/ui/icons/items_sheet.webp"
+    if not item_sheet_p.exists():
+        errors.append(f"items_sheet: missing {item_sheet_p}")
+    else:
+        with Image.open(item_sheet_p) as im_it:
+            if im_it.size != (256, 256):
+                errors.append(f"items_sheet: expected 256x256, got {im_it.size}")
+            else:
+                im_it_rgba = im_it.convert("RGBA")
+                for slot_idx in range(176):
+                    tx, ty = (slot_idx % 16) * 16, (slot_idx // 16) * 16
+                    tile_im = im_it_rgba.crop((tx, ty, tx + 16, ty + 16))
+                    if not any(px[3] > 0 for px in tile_im.get_flattened_data()):
+                        errors.append(f"items_sheet: slot {slot_idx} is completely transparent")
+                        break
+                for br_slot in (109, 110):
+                    bx, by = (br_slot % 16) * 16, (br_slot // 16) * 16
+                    if im_it_rgba.getpixel((bx, by))[3] != 0:
+                        errors.append(f"items_sheet: breath slot {br_slot} corner (0,0) must be transparent")
+    for it_row in items:
+        ii_val = it_row.get("iconIndex")
+        if not isinstance(ii_val, int) or not (0 <= ii_val <= 175):
+            errors.append(f"items.json: item#{it_row.get('id')} invalid iconIndex {ii_val!r}")
+            break
+    for chk_iid, exp_icon in (
+        (1, 0), (13, 12), (14, 13), (25, 24), (27, 26), (31, 30),
+        (47, 46), (63, 62), (74, 73), (79, 78), (80, 79), (98, 97),
+        (110, 109), (111, 110), (112, 111), (113, 112), (129, 128), (138, 137),
+        (169, 168), (170, 169), (174, 173), (175, 174), (188, 174),
+        (202, 175), (203, 150), (204, 173),
+    ):
+        got_icon = item_by_id_chk.get(chk_iid, {}).get("iconIndex")
+        if got_icon != exp_icon:
+            errors.append(f"items.json: item#{chk_iid} expected iconIndex={exp_icon}, got {got_icon!r}")
 
     # 4. Terrains
     terrains = json.loads((data_dir / "terrains.json").read_text("utf-8"))
@@ -695,6 +743,72 @@ def main() -> int:
     if not bm04_houses or bm04_houses[0].get("dialogueFileId") != "MB1_MB4":
         errors.append(f"maps/BM04.json: (2,2) House missing dialogueFileId=MB1_MB4 ({bm04_houses})")
 
+    # Verify BM90 (Map 9) & all key chapter map dialogue links + spot dialogue integrity across all maps
+    expected_map_dlgs = {
+        "BM90": "MB1_MB15",
+        "BM104": "MB1_MB137",
+        "BM55": "MB1_MB136",
+        "BM73": "MB1_MB103",
+        "BM76": "MB1_MB124",
+        "BM28": "MB1_MB36",
+        "BM16": "MB1_MB39",
+        "BM18": "MB1_MB46",
+        "BM27": "MB1_MB56",
+        "BM79": "MB1_MB130",
+        "BM78": "MB1_MB131",
+        "BM92": "MB1_MB30",
+    }
+    for exp_mid, exp_fid in expected_map_dlgs.items():
+        mp_chk = json.loads((data_dir / "maps" / f"{exp_mid}.json").read_text("utf-8"))
+        if mp_chk.get("dialogueFileId") != exp_fid:
+            errors.append(f"maps/{exp_mid}.json: expected dialogueFileId={exp_fid!r}, got {mp_chk.get('dialogueFileId')!r}")
+    bm90 = json.loads((data_dir / "maps/BM90.json").read_text("utf-8"))
+    bm90_house = [sp for sp in bm90.get("interactiveSpots", []) if sp.get("x") == 4 and sp.get("y") == 2]
+    if (
+        not bm90_house
+        or bm90_house[0].get("dialogueFileId") != "MB1_MB15"
+        or bm90_house[0].get("verifiedSceneId") != 7
+        or bm90_house[0].get("verifiedSceneIds") != [7, 8]
+        or bm90_house[0].get("shopId") != 24
+    ):
+        errors.append(f"maps/BM90.json: (4,2) House expected MB1_MB15 [7,8] & shopId=24, got {bm90_house}")
+
+    bm73 = json.loads((data_dir / "maps/BM73.json").read_text("utf-8"))
+    bm73_chests = [sp for sp in bm73.get("interactiveSpots", []) if sp.get("kind") == "Chest"]
+    if len(bm73_chests) != 28 or any(sp.get("dialogueFileId") or sp.get("verifiedSceneId") is not None for sp in bm73_chests):
+        errors.append(f"maps/BM73.json: expected 28 Chest spots with zero dialogue links (got {len(bm73_chests)})")
+
+    bm76 = json.loads((data_dir / "maps/BM76.json").read_text("utf-8"))
+    bm76_dojos = [sp for sp in bm76.get("interactiveSpots", []) if sp.get("kind") == "House" and sp.get("dialogueFileId") == "MB1_MB129"]
+    if len(bm76_dojos) != 9:
+        errors.append(f"maps/BM76.json: expected 9 Skill Dojo houses mapped to MB1_MB129, got {len(bm76_dojos)}")
+
+    dlg_rec_cache: dict[str, set[int]] = {}
+    no_dlg_spot_kinds = {"Chest", "Door", "WeaponShop", "ItemShop", "SecretShop", "Arena", "GuildShop", "Storage", "Armory", "Vendor"}
+    for mp_file in sorted((data_dir / "maps").glob("BM*.json")):
+        mp_obj = json.loads(mp_file.read_text("utf-8"))
+        for sp_list_name in ("interactiveSpots", "spotEvents"):
+            for sp in mp_obj.get(sp_list_name, []):
+                v_sid = sp.get("verifiedSceneId")
+                if v_sid is not None:
+                    if sp.get("kind") in no_dlg_spot_kinds:
+                        errors.append(f"{mp_file.name}: {sp_list_name} {sp.get('kind')} ({sp.get('x')},{sp.get('y')}) must not have verifiedSceneId")
+                        break
+                    s_fid = sp.get("dialogueFileId")
+                    if not s_fid or not (data_dir / "dialogues/files" / f"{s_fid}.json").exists():
+                        errors.append(f"{mp_file.name}: {sp_list_name} ({sp.get('x')},{sp.get('y')}) invalid dialogueFileId {s_fid!r}")
+                        break
+                    if s_fid not in dlg_rec_cache:
+                        d_obj = json.loads((data_dir / "dialogues/files" / f"{s_fid}.json").read_text("utf-8"))
+                        dlg_rec_cache[s_fid] = {int(e["recordId"]) for e in d_obj.get("entries", []) if not e.get("isMetadata") and e.get("recordId") is not None}
+                    check_ids = list(sp.get("verifiedSceneIds") or [v_sid])
+                    if v_sid not in check_ids:
+                        check_ids.append(v_sid)
+                    missing_ids = [rid for rid in check_ids if rid not in dlg_rec_cache[s_fid]]
+                    if missing_ids:
+                        errors.append(f"{mp_file.name}: {sp_list_name} ({sp.get('x')},{sp.get('y')}) missing recordIds {missing_ids} in {s_fid}")
+                        break
+
     # 10b. Unused.json truthfulness, portrait attribution & rich metadata across all categories
     unused_json = json.loads((data_dir / "unused.json").read_text("utf-8"))
     unused_items = unused_json.get("items", [])
@@ -702,7 +816,7 @@ def main() -> int:
     if bad_unused:
         errors.append(f"unused.json: found {len(bad_unused)} non-(Suspect|Stub) items")
     unused_ids_set = {x.get("id") for x in unused_items}
-    for exp_removed_p in ("ie1:EF000", "portrait:BF135", "ie1:EF135", "ie1:EF526", "ie1:EF559", "portrait:BF243", "ie1:EF243", "ie1:EF511", "portrait:BF202", "ie1:EF202", "portrait:BF028", "ie1:EF028", "item:27", "item:29", "item:21"):
+    for exp_removed_p in ("ie1:EF000", "portrait:BF135", "ie1:EF135", "ie1:EF526", "ie1:EF559", "portrait:BF202", "ie1:EF202", "portrait:BF028", "ie1:EF028", "item:27", "item:29", "item:21"):
         if exp_removed_p in unused_ids_set:
             errors.append(f"unused.json: active/obtainable {exp_removed_p!r} should be removed from unused.json")
     for un_it in unused_items:
@@ -735,6 +849,10 @@ def main() -> int:
                 if "[G:" in str(pl_e.get("ja", "")):
                     errors.append(f"unused.json: event {un_it.get('id')} previewLines contains [G: leak")
                     break
+    unused_by_id = {x.get("id"): x for x in unused_items}
+    for exp_un_id, exp_un_icon in (("item:47", 46), ("item:63", 62), ("item:79", 78), ("item:175", 174), ("item:204", 173)):
+        if exp_un_id in unused_by_id and unused_by_id[exp_un_id].get("iconIndex") != exp_un_icon:
+            errors.append(f"unused.json: {exp_un_id} expected iconIndex={exp_un_icon}, got {unused_by_id[exp_un_id].get('iconIndex')!r}")
     xbox_card_ids = {505, 508, 512, 514, 516, 518, 526, 533, 536, 583, 642, 656, 684}
     forbidden_unused_bf = (
         (set(range(501, 800)) - xbox_card_ids)

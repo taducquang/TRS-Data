@@ -1643,7 +1643,7 @@
 			onclick={() => (inspectedChar = null)}
 			class="fixed inset-0 bg-black/55 backdrop-blur-xs"
 		></button>
-		<div class="relative z-10 max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-xl">
+		<div class="relative z-10 max-h-[92vh] w-full max-w-4xl overflow-x-hidden overflow-y-auto overscroll-contain rounded-xl">
 			<CharacterStatusSheet
 				character={inspectedChar}
 				{classesById}

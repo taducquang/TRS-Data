@@ -141,6 +141,7 @@ export type CharacterRosterGroup =
 	| 'playable'
 	| 'boss'
 	| 'npc'
+	| 'trial'
 	| 'common_enemy'
 	| 'named_no_portrait';
 
@@ -227,6 +228,7 @@ export interface TrsItem {
 	maxRange: number;
 	grade: number;
 	wpic: number;
+	iconIndex?: number;
 	exclusiveCharId: number;
 	effectId: number;
 	pricePerUse: number;
@@ -445,6 +447,7 @@ export interface MapIndexEntry {
 	turnEventCount: number;
 	rosterCount?: number;
 	udataFiles: string[];
+	dialogueFileId?: string | null;
 }
 
 export type MapSummary = MapIndexEntry;
@@ -477,6 +480,7 @@ export interface MapInteractiveSpot {
 	shopId?: number | null;
 	dialogueFileId?: string | null;
 	verifiedSceneId?: number | null;
+	verifiedSceneIds?: number[] | null;
 	itemName?: LocalizedText | null;
 	[key: string]: unknown;
 }

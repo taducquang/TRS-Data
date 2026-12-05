@@ -32,6 +32,7 @@ from typing import Any
 
 from PIL import Image
 
+from build_item_icons_sheet import build_items_sheet, resolve_item_icon_index
 from character_lore_data import attach_character_lore
 from mechanics_data import build_mechanics_data
 
@@ -692,14 +693,12 @@ STORY_PORTRAIT_SPEAKERS: dict[int, dict[str, Any]] = {
     135: {"charId": 4},    # Arkis Story Casual
     202: {"charId": 129},  # Richard Throne Portrait
     214: {"charId": 37},   # Holmes (Promoted)
-    243: {"charId": 65},   # Plum Dancer Attire
     386: {"charId": 12},   # Zieg (Zoa Noble Tunic)
     417: {"charId": 49},   # Tia alt outfit
     431: {"charId": 49},   # Tia royal gown
     499: {"charId": 1},    # Runan (Promoted)
     502: {"charId": 1},    # Runan beta Lord (blue hair)
     503: {"charId": 1},    # Runan beta Great Lord (blue hair)
-    511: {"charId": 65},   # Plum Full Dancer
     512: {"charId": 23},   # Leonie alt expression
     513: {"charId": 37},   # Holmes (Bandana Variant)
     514: {"charId": 37},   # Holmes (Hero Armor)
@@ -723,12 +722,14 @@ CUT_PROTOTYPE_PORTRAITS: dict[int, dict[str, str]] = {
     185: {"en": "Beta Zoa Emperor / High Bishop Prototype (EF185)", "ja": "未使用ゾーア皇帝・司祭プロトタイプ (EF185)", "vi": "Hoàng đế / Tư tế Zoa Thử nghiệm (EF185)"},
     187: {"en": "Beta Shrine Maiden Prototype (EF187)", "ja": "未使用巫女プロトタイプ (EF187)", "vi": "Vu nữ Thử nghiệm (EF187)"},
     220: {"en": "Beta Knight / Cavalier Prototype (EF220)", "ja": "未使用騎士プロトタイプ (EF220)", "vi": "Kỵ sĩ Thử nghiệm (EF220)"},
+    243: {"en": "Cut Dancer Prototype (EF243)", "ja": "未使用踊り子プロトタイプ (EF243)", "vi": "Vũ nữ Thử nghiệm (EF243)"},
     248: {"en": "Beta Winged Valkyrie Prototype (EF248)", "ja": "未使用翼の天馬騎士プロトタイプ (EF248)", "vi": "Nữ chiến binh Cánh Thử nghiệm (EF248)"},
     317: {"en": "Beta Pegasus Knight Prototype (EF317)", "ja": "未使用天馬騎士プロトタイプ (EF317)", "vi": "Thiên mã Kỵ sĩ Thử nghiệm (EF317)"},
     381: {"en": "Beta Silver General / King Prototype (EF381)", "ja": "未使用将軍・国王プロトタイプ (EF381)", "vi": "Tướng quân / Quốc vương Thử nghiệm (EF381)"},
     416: {"en": "Cut Maiden Prototype (EF416)", "ja": "未使用巫女プロトタイプ (EF416)", "vi": "Vu nữ Thử nghiệm (EF416)"},
     507: {"en": "Cut Royal Princess Prototype (EF507)", "ja": "未使用王女正装プロトタイプ (EF507)", "vi": "Lễ phục Công chúa Thử nghiệm (EF507)"},
     508: {"en": "Cut Tearful Priestess Prototype (EF508)", "ja": "未使用神官・悲しみ差分 (EF508)", "vi": "Biểu cảm Nữ tu Thử nghiệm (EF508)"},
+    511: {"en": "Cut Dancer Prototype (EF511)", "ja": "未使用踊り子プロトタイプ (EF511)", "vi": "Vũ nữ Thử nghiệm (EF511)"},
 }
 
 # Verified alternate / casual portraits from /EM1/ (bf) or /IE1/ (ef) to attach to existing characters
@@ -758,8 +759,8 @@ ALT_CHARACTER_PORTRAITS: dict[int, list[tuple[str, int, dict[str, str]]]] = {
         ("ef", 533, {"en": "Dark Knight (Story)", "ja": "黒騎士（素顔）", "vi": "Hắc Kỵ sĩ (Cốt truyện)"}),
     ],
     20: [
-        ("ef", 501, {"en": "Tearful / Shawl", "ja": "涙・ショール", "vi": "Khóc / Khăn choàng"}),
-        ("ef", 527, {"en": "Quiet / Shawl", "ja": "ショール（別表情）", "vi": "Khăn choàng (Khác)"}),
+        ("ef", 501, {"en": "Full Portrait", "ja": "立ち絵（全身）", "vi": "Chân dung Đầy đủ"}),
+        ("ef", 527, {"en": "Tearful Full Portrait", "ja": "涙・立ち絵（全身）", "vi": "Chân dung Rơi lệ (Đầy đủ)"}),
     ],
     21: [("bf", 6, {"en": "Alternate Outfit", "ja": "別衣装", "vi": "Trang phục khác"})],
     22: [
@@ -791,10 +792,7 @@ ALT_CHARACTER_PORTRAITS: dict[int, list[tuple[str, int, dict[str, str]]]] = {
         ("ef", 0, {"en": "Full Portrait", "ja": "立ち絵（全身）", "vi": "Chân dung Đầy đủ"}),
     ],
     65: [
-        ("bf", 243, {"en": "Dancer Attire", "ja": "踊り子", "vi": "Trang phục Vũ nữ"}),
-        ("ef", 243, {"en": "Dancer Portrait", "ja": "踊り子（立ち絵）", "vi": "Vũ nữ (Cốt truyện)"}),
-        ("ef", 511, {"en": "Full Dancer", "ja": "踊り子（全身）", "vi": "Vũ nữ (Đầy đủ)"}),
-        ("ef", 524, {"en": "Dancer Dress", "ja": "踊り子衣装", "vi": "Trang phục Vũ nữ (Khác)"}),
+        ("ef", 524, {"en": "Dancer Dress", "ja": "踊り子衣装", "vi": "Trang phục Vũ nữ"}),
     ],
     74: [
         ("ef", 526, {"en": "Full Portrait", "ja": "立ち絵（全身）", "vi": "Chân dung Đầy đủ"}),
@@ -2501,6 +2499,7 @@ def main():
                 "maxRange": w["maxRange"],
                 "grade": w["grade"],
                 "wpic": w["wpic"],
+                "iconIndex": resolve_item_icon_index(iid),
                 "artworkPath": (
                     f"assets/sprites/portraits_bf/BF{art_bf:03d}.webp"
                     if art_bf is not None and art_bf in bf_ids
@@ -2966,13 +2965,18 @@ def main():
         else:
             role = "npc"
 
-        # Accurate 5-way rosterGroup classification for Characters page tabs
-        STORY_NPC_IDS = {48, 50, 76, 78, 89, 130, 131, 132, 166, 228, 261, 263, 264, 266}
+        # Accurate 6-way rosterGroup classification for Characters page tabs
+        STORY_NPC_IDS = {48, 50, 76, 78, 89, 130, 131, 132, 228, 261, 263, 264, 266}
         NAMED_CLASS_CARD_BOSS_IDS = {105, 251, 252, 253, 254, 255}
+        is_trial_only = bool(appearances) and all(
+            str(a.get("file", "")).startswith(("UDATAT", "UDATAV")) for a in appearances
+        )
         if wt_row is not None:
             roster_group = "playable"
         elif cid in STORY_NPC_IDS:
             roster_group = "npc"
+        elif (primary_pid is not None and primary_pid < 500) and is_trial_only:
+            roster_group = "trial"
         elif (primary_pid is not None and primary_pid < 500) or cid in NAMED_CLASS_CARD_BOSS_IDS:
             roster_group = "boss"
         elif primary_portrait is not None:
@@ -4094,33 +4098,62 @@ def main():
                 return int(sh["index"])
         return None
 
-    ITEM_SCENE_KEYWORDS: dict[int, list[str]] = {
-        129: ["herb", "薬草", "cỏ"],
-        132: ["charm", "miracle", "お守り", "ex gave it", "throw it out"],
-        133: ["crest", "knight", "あかし", "huy hiệu"],
-        134: ["crest", "hero", "あかし", "huy hiệu"],
-        135: ["cloak", "sage", "ローブ", "áo choàng"],
-        150: ["potion", "medicine", "薬", "thuốc"],
-        153: ["potion", "medicine", "薬", "thuốc"],
-        167: ["shield", "盾", "khiên"],
-        168: ["shield", "magic", "盾", "khiên"],
-        170: ["hammer", "ハンマー", "búa"],
-        173: ["bridge", "key", "カギ", "chìa"],
-        191: ["scroll", "書", "cuộn"],
-        201: ["book", "secret", "peak", "奥義", "sách"],
-        203: ["potion", "medicine", "薬", "thuốc"],
-        205: ["naval academy", "at sea", "海戦", "hải chiến"],
+    MAP_PRIMARY_DIALOGUE: dict[str, str] = {
+        "BM00": "MB1_MB0", "BM01": "MB1_MB1", "BM02": "MB1_MB2", "BM03": "MB1_MB3",
+        "BM04": "MB1_MB4", "BM05": "MB1_MB5", "BM06": "MB1_MB6", "BM07": "MB1_MB7",
+        "BM08": "MB1_MB8", "BM90": "MB1_MB15", "BM10": "MB1_MB9", "BM61": "MB1_MB100",
+        "BM65": "MB1_MB102", "BM106": "MB1_MB106", "BM55": "MB1_MB136", "BM73": "MB1_MB103",
+        "BM104": "MB1_MB137", "BM69": "MB1_MB101", "BM11": "MB1_MB10", "BM12": "MB1_MB12",
+        "BM92": "MB1_MB30", "BM25": "MB1_MB112", "BM102": "MB1_MB113", "BM108": "MB1_MB141",
+        "BM103": "MB1_MB122", "BM13": "MB1_MB34", "BM28": "MB1_MB36", "BM16": "MB1_MB39",
+        "BM19": "MB1_MB42", "BM112": "MB1_MB123", "BM107": "MB1_MB123", "BM105": "MB1_MB145",
+        "BM76": "MB1_MB124", "BM79": "MB1_MB130", "BM78": "MB1_MB131", "BM30": "MB1_MB132",
+        "BM17": "MB1_MB44", "BM18": "MB1_MB46", "BM29": "MB1_MB50", "BM21": "MB1_MB54",
+        "BM32": "MB1_MB133", "BM31": "MB1_MB55", "BM27": "MB1_MB56",
     }
-    EXPLICIT_SPOT_SCENES: dict[tuple[str, int, int], int] = {
-        ("BM01", 20, 7): 0,   # Herb
-        ("BM01", 16, 7): 1,   # Naval Academy (Sea Fighter)
-        ("BM01", 19, 7): 2,   # Leather Shield
-        ("BM01", 17, 5): 3,   # Master Potion
-        ("BM01", 17, 7): 5,   # Miracle Charm
-        ("BM01", 19, 5): 6,   # South Drawbridge villager
-        ("BM01", 16, 5): 7,   # Verje knights / Sister Enteh villager
-        ("BM01", 16, 10): 8,  # Drawbridge / Roger & Mel house story
+    EXPLICIT_SPOT_SHOPS: dict[tuple[str, int, int], int] = {
+        ("BM90", 4, 2): 24,
+        ("BM28", 2, 21): 64,
+        ("BM16", 19, 6): 67,
     }
+    VERIFIED_HOUSE_DIALOGUES: dict[tuple[str, int, int], tuple[str, list[int]]] = {
+        ("BM01", 20, 7): ("MB1_MB1", [0]),
+        ("BM01", 16, 7): ("MB1_MB1", [1, 11]),
+        ("BM01", 19, 7): ("MB1_MB1", [2]),
+        ("BM01", 17, 5): ("MB1_MB1", [3]),
+        ("BM01", 17, 7): ("MB1_MB1", [5]),
+        ("BM01", 19, 5): ("MB1_MB1", [6]),
+        ("BM01", 16, 5): ("MB1_MB1", [7]),
+        ("BM01", 16, 10): ("MB1_MB1", [8]),
+        ("BM02", 24, 20): ("MB1_MB2", [0]),
+        ("BM02", 23, 22): ("MB1_MB2", [4]),
+        ("BM02", 24, 22): ("MB1_MB2", [5]),
+        ("BM03", 19, 5): ("MB1_MB3", [0]),
+        ("BM03", 19, 7): ("MB1_MB3", [1]),
+        ("BM03", 17, 7): ("MB1_MB3", [2]),
+        ("BM03", 16, 7): ("MB1_MB3", [3]),
+        ("BM03", 17, 5): ("MB1_MB3", [4]),
+        ("BM03", 16, 5): ("MB1_MB3", [6]),
+        ("BM04", 2, 2): ("MB1_MB4", [5]),
+        ("BM90", 4, 2): ("MB1_MB15", [7, 8]),
+        ("BM55", 8, 8): ("MB1_MB136", [1, 2, 3, 4]),
+        ("BM11", 17, 22): ("MB1_MB10", [6, 11]),
+        ("BM12", 13, 16): ("MB1_MB17", [11, 12, 13]),
+        ("BM28", 2, 21): ("MB1_MB37", [1]),
+        ("BM28", 4, 21): ("MB1_MB37", [2, 12, 13]),
+        ("BM28", 7, 22): ("MB1_MB37", [8, 5]),
+        ("BM76", 10, 4): ("MB1_MB129", [28, 65574]),
+        ("BM76", 17, 4): ("MB1_MB129", [27, 37]),
+        ("BM76", 13, 9): ("MB1_MB129", [20, 30]),
+        ("BM76", 20, 12): ("MB1_MB129", [26, 36]),
+        ("BM76", 10, 17): ("MB1_MB129", [23, 33]),
+        ("BM76", 12, 17): ("MB1_MB129", [22, 32]),
+        ("BM76", 10, 20): ("MB1_MB129", [24, 34]),
+        ("BM76", 12, 20): ("MB1_MB129", [25, 35]),
+        ("BM76", 16, 20): ("MB1_MB129", [21, 31]),
+        ("BM18", 2, 9): ("MB1_MB46", [9, 12, 13]),
+    }
+    NO_DIALOGUE_KINDS = {"Chest", "Door", "WeaponShop", "ItemShop", "SecretShop", "Arena", "GuildShop", "Storage", "Armory", "Vendor"}
 
     def enrich_spot(
         sp: dict[str, Any],
@@ -4130,80 +4163,57 @@ def main():
         used_rids: set[int] | None = None,
     ) -> dict[str, Any]:
         out_sp = dict(sp)
+        out_sp.pop("dialogueFileId", None)
+        out_sp.pop("verifiedSceneId", None)
+        out_sp.pop("verifiedSceneIds", None)
         k_str = str(out_sp.get("kind") or "")
+        sx = int(out_sp.get("x") or 0)
+        sy = int(out_sp.get("y") or 0)
         if k_str in SHOP_KIND_TO_SLPS:
             sid = match_spot_shop_id(map_id, k_str)
             if sid is not None:
                 out_sp["shopId"] = sid
+        if (map_id, sx, sy) in EXPLICIT_SPOT_SHOPS:
+            out_sp["shopId"] = EXPLICIT_SPOT_SHOPS[(map_id, sx, sy)]
         iid = int(out_sp.get("itemId") or 0)
         if iid > 0 and iid in item_by_id:
             out_sp["itemName"] = item_by_id[iid]["name"]
+        if k_str in NO_DIALOGUE_KINDS:
+            return out_sp
+        if (map_id, sx, sy) in VERIFIED_HOUSE_DIALOGUES:
+            fid, rids = VERIFIED_HOUSE_DIALOGUES[(map_id, sx, sy)]
+            valid_ids = dlg_record_ids.get(fid, set())
+            matched = [r for r in rids if r in valid_ids]
+            if matched:
+                out_sp["dialogueFileId"] = fid
+                out_sp["verifiedSceneId"] = matched[0]
+                out_sp["verifiedSceneIds"] = matched
+                return out_sp
+        ev_type = int(out_sp.get("eventType") or 0)
         sc_raw = int(out_sp.get("eventSceneId") or out_sp.get("sceneId") or 0)
-        sx = int(out_sp.get("x") or 0)
-        sy = int(out_sp.get("y") or 0)
-        if dlg_fid and (sc_raw > 0 or k_str in ("House", "Village", "Event", "Seize")):
-            out_sp["dialogueFileId"] = dlg_fid
-            valid_ids = dlg_record_ids.get(dlg_fid, set())
-            entries_dl = dlg_entries_by_fid.get(dlg_fid, [])
-            ver_id: int | None = None
-            if (map_id, sx, sy) in EXPLICIT_SPOT_SCENES:
-                cand = EXPLICIT_SPOT_SCENES[(map_id, sx, sy)]
-                if cand in valid_ids:
-                    ver_id = cand
-            if ver_id is None and sc_raw > 0 and sc_raw in valid_ids:
-                ver_id = sc_raw
-            if ver_id is None and sc_raw > 0 and sc_raw in sc_by_id:
-                for dl in sc_by_id[sc_raw].get("dialogues") or []:
+        if ev_type == 3 and sc_raw > 0 and sc_raw in sc_by_id:
+            if sc_raw not in SHARED_SCENE_OWNER or SHARED_SCENE_OWNER[sc_raw] == map_id:
+                dlgs = sc_by_id[sc_raw].get("dialogues") or []
+                target_fid: str | None = None
+                matched_rids: list[int] = []
+                for dl in dlgs:
                     mid_dl = dl.get("messageId")
-                    if isinstance(mid_dl, int) and mid_dl in valid_ids:
-                        ver_id = mid_dl
-                        break
-            if ver_id is None and iid > 0 and entries_dl:
-                kws = []
-                if iid in item_by_id:
-                    nm_en = (item_by_id[iid]["name"].get("en") or "").lower()
-                    nm_ja = item_by_id[iid]["name"].get("ja") or ""
-                    if nm_en and not nm_en.startswith("item #"):
-                        kws.append(nm_en)
-                    if nm_ja and not nm_ja.startswith("Item #"):
-                        kws.append(nm_ja)
-                kws.extend(ITEM_SCENE_KEYWORDS.get(iid, []))
-                matched_rids = [
-                    int(me["recordId"]) for me in entries_dl
-                    if me.get("recordId") is not None
-                    and any(
-                        kw in ((me.get("text") or {}).get("en") or "").lower()
-                        or kw in ((me.get("text") or {}).get("ja") or "")
-                        for kw in kws
-                    )
-                ]
-                if matched_rids:
-                    if used_rids is not None:
-                        unused_m = [r for r in matched_rids if r not in used_rids]
-                        ver_id = unused_m[0] if unused_m else matched_rids[0]
-                    else:
-                        ver_id = matched_rids[0]
-            if ver_id is None and k_str in ("House", "Village") and entries_dl:
-                villager_rids = [
-                    int(me["recordId"]) for me in entries_dl
-                    if me.get("recordId") is not None
-                    and not me.get("isMetadata")
-                    and int(me["recordId"]) < 100
-                    and any(tr.get("speakerCharId") is None for tr in (me.get("turns") or []))
-                ]
-                if villager_rids:
-                    if used_rids is not None:
-                        unused_v = [r for r in villager_rids if r not in used_rids]
-                        if unused_v:
-                            ver_id = unused_v[0]
-                    else:
-                        ver_id = villager_rids[0]
-            if ver_id is not None:
-                out_sp["verifiedSceneId"] = ver_id
-                if used_rids is not None:
-                    used_rids.add(ver_id)
-            elif sc_raw > 0:
-                out_sp["verifiedSceneId"] = None
+                    if not isinstance(mid_dl, int) or mid_dl < 0:
+                        continue
+                    fid = f"MB1_MB{mid_dl // 10}"
+                    valid_ids = dlg_record_ids.get(fid, set())
+                    rnum = mid_dl % 10
+                    resolved = rnum if rnum in valid_ids else ((rnum + 65536) if (rnum + 65536) in valid_ids else None)
+                    if resolved is None:
+                        continue
+                    if target_fid is None:
+                        target_fid = fid
+                    if fid == target_fid and resolved not in matched_rids:
+                        matched_rids.append(resolved)
+                if target_fid and matched_rids:
+                    out_sp["dialogueFileId"] = target_fid
+                    out_sp["verifiedSceneId"] = matched_rids[0]
+                    out_sp["verifiedSceneIds"] = matched_rids
         return out_sp
 
     map_index: list[dict[str, Any]] = []
@@ -4224,18 +4234,31 @@ def main():
             elif layer.get("name") == "script_region":
                 script_region = layer.get("data", [])
 
-        num_m = re.match(r"^BM(\d+)$", map_id)
-        dlg_fid: str | None = None
-        if num_m:
-            cand_fid = f"MB1_MB{int(num_m.group(1))}"
-            if cand_fid in dlg_record_ids:
-                dlg_fid = cand_fid
-
         sc_by_id: dict[int, dict[str, Any]] = {
             int(sc["sceneId"]): sc
             for sc in events.get("scenes", [])
             if sc.get("sceneId") is not None
         }
+
+        dlg_fid: str | None = None
+        if map_id in MAP_PRIMARY_DIALOGUE and MAP_PRIMARY_DIALOGUE[map_id] in dlg_record_ids:
+            dlg_fid = MAP_PRIMARY_DIALOGUE[map_id]
+        else:
+            for te_d in sorted(events.get("turnEvents", []), key=lambda t: (int(t.get("turn") or 0), int(t.get("eventId") or 0))):
+                sid_d = te_d.get("sceneId")
+                if sid_d is None or int(sid_d) not in sc_by_id:
+                    continue
+                if int(sid_d) in SHARED_SCENE_OWNER and SHARED_SCENE_OWNER[int(sid_d)] != map_id:
+                    continue
+                for dl_d in sc_by_id[int(sid_d)].get("dialogues") or []:
+                    mid_d = dl_d.get("messageId")
+                    if isinstance(mid_d, int) and mid_d >= 0:
+                        cand_d = f"MB1_MB{mid_d // 10}"
+                        if cand_d in dlg_record_ids:
+                            dlg_fid = cand_d
+                            break
+                if dlg_fid:
+                    break
 
         linked_udata: list[str] = list(bm_to_udata.get(map_id, []))
         spawns: list[dict[str, Any]] = []
@@ -4350,6 +4373,7 @@ def main():
                 "turnEventCount": len(events.get("turnEvents", [])),
                 "rosterCount": len(spawns),
                 "udataFiles": linked_udata,
+                "dialogueFileId": dlg_fid,
             }
         )
     map_index.sort(key=lambda m: (0 if m["chapterOrder"] is not None else 1, m["chapterOrder"] if m["chapterOrder"] is not None else 999, natural_sort_key(m["mapId"])))
@@ -4978,7 +5002,10 @@ def main():
 
     # UI item icons & sheets
     ui_icons_src = extracted / "ui/icons"
-    if (ui_icons_src / "items_sheet.png").exists():
+    wintim1f_src = extracted / "ui/wintim1f"
+    if wintim1f_src.exists():
+        build_items_sheet(wintim1f_src, out_assets / "ui/icons/items_sheet.webp")
+    elif (ui_icons_src / "items_sheet.png").exists():
         img_tasks.append((ui_icons_src / "items_sheet.png", out_assets / "ui/icons/items_sheet.webp", True, 100))
     if (ui_icons_src / "items_icons.json").exists():
         (out_assets / "ui/icons").mkdir(parents=True, exist_ok=True)
@@ -4992,14 +5019,14 @@ def main():
     active_bf_nums: set[int] = (
         (set(range(501, 800)) - xbox_bf_ids)
         | set(range(801, 977))
-        | {214, 499, 28, 135, 202, 243}
+        | {214, 499, 28, 135, 202}
         | {pid for pid in ACTIVE_NPC_PORTRAIT_IDS if pid < 500}
         | {pid for pid in dialogue_speaker_pids if pid < 500}
     ) - BETA_KEEP_UNUSED_PIDS
     active_ef_nums: set[int] = (
         ACTIVE_NPC_PORTRAIT_IDS
         | dialogue_speaker_pids
-        | {0, 28, 135, 202, 243, 511, 526, 559}
+        | {0, 28, 135, 202, 526, 559}
     ) - BETA_KEEP_UNUSED_PIDS
     for ch in characters:
         for pid_s in [ch.get("portraitId")] + [pv.get("id") for pv in ch.get("portraits") or []]:
@@ -5158,7 +5185,7 @@ def main():
                     item["localizedName"] = it_obj["name"]
                     item["localizedDesc"] = it_obj["description"]
                     item["imageRelPath"] = it_obj.get("artworkPath")
-                    item["iconIndex"] = it_obj.get("wpic")
+                    item["iconIndex"] = it_obj.get("iconIndex", resolve_item_icon_index(iid_num))
                     item["wpic"] = it_obj.get("wpic")
                     item["itemType"] = it_obj.get("type")
                     min_r, max_r = it_obj.get("minRange"), it_obj.get("maxRange")

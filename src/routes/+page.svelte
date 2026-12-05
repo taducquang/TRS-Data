@@ -382,11 +382,11 @@
 			href: '/secrets',
 			icon: KeyRound,
 			title: () => t('nav.secrets'),
-			badge: 'A–G + Audit',
+			badge: '6 Tabs',
 			desc: {
-				en: 'Interactive Map 25 buried treasures, Picks 1–2, Letena chain, Plum events, Party Splits 1–3, Morse Tower 1F–6F, Secret Shops, and ROM audit.',
-				ja: '25章砂漠の財宝マップ、選択イベント、レティーナ、プラム、3回の部隊編成、モースの塔、秘密の店、ROM検証記録。',
-				vi: 'Bản đồ kho báu Chương 25, chuỗi Letena, Plum, Chia quân 1–3, Tháp Morse 1F–6F, Cửa hàng bí mật và kiểm toán ROM.'
+				en: 'Letena vs. Rebecca & Plum chains, Party Splits 1–3, Ocus Treasury & Map 25 buried treasures, Skill Houses, Secret Shops & Arenas, and Morse Tower 1F–6F.',
+				ja: 'レティーナ／リベカ分岐、プラム、部隊編成1〜3、オーカス宝物庫＆25章砂漠の財宝、スキル道場、秘密の店・闘技場、モースの塔。',
+				vi: 'Chuỗi Letena vs. Rebecca & Plum, Chia quân 1–3, Kho báu Ocus & Sa mạc C25, Nhà học Kỹ năng, Cửa hàng Bí mật & Đấu trường, Tháp Morse 1F–6F.'
 			}
 		},
 		{

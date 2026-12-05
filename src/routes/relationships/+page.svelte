@@ -15,38 +15,38 @@
 	import SupportGraph, { type SupportEdgeItem } from '$lib/components/SupportGraph.svelte';
 	import { i18n, loc, t } from '$lib/stores/i18n.svelte';
 	import { fetchData } from '$lib/utils/assets';
-	import type { Character, RelationshipsData, TrsItem, TrsSkill } from '$lib/types';
+	import type { Character, LocalizedText, RelationshipsData, TrsItem, TrsSkill } from '$lib/types';
 
-	type GroupTab = 'runan' | 'holmes' | 'wellt' | 'canaan' | 'leda' | 'ego' | 'all';
+	type GroupTab = 'runan' | 'holmes' | 'welt' | 'canaan' | 'leda' | 'ego' | 'all';
 
-	const GROUP_TABS: Array<{ id: GroupTab; label: string; ids?: Set<number> }> = [
+	const GROUP_TABS: Array<{ id: GroupTab; label: LocalizedText; ids?: Set<number> }> = [
 		{
 			id: 'runan',
-			label: "Runan's Army",
+			label: { en: "Runan's Army", ja: 'リュナン軍', vi: 'Quân Runan' },
 			ids: new Set([1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 17, 18, 19, 21, 23, 28, 31, 40, 41, 43, 44, 45, 65])
 		},
 		{
 			id: 'holmes',
-			label: "Holmes's Brigade",
+			label: { en: "Holmes's Brigade", ja: 'ホームズ隊', vi: 'Đội Holmes' },
 			ids: new Set([2, 20, 22, 29, 30, 32, 35, 36, 37, 38, 53, 69, 72, 75, 84, 85, 146, 156])
 		},
 		{
-			id: 'wellt',
-			label: 'Wellt & Salia',
+			id: 'welt',
+			label: { en: 'Welt & Salia', ja: 'ウェルト・サリア', vi: 'Welt & Salia' },
 			ids: new Set([5, 6, 10, 15, 24, 25, 27, 33, 34, 40, 41, 45, 68, 73, 74, 77])
 		},
 		{
 			id: 'canaan',
-			label: 'Canaan & Reeve',
+			label: { en: 'Canaan & Reeve', ja: 'カナン・リーヴェ', vi: 'Canaan & Reeve' },
 			ids: new Set([1, 22, 35, 36, 37, 47, 48, 49, 83, 88, 127, 129, 131])
 		},
 		{
 			id: 'leda',
-			label: 'Leda & Zoa',
+			label: { en: 'Leda & Zoa', ja: 'レダ・ゾーア', vi: 'Leda & Zoa' },
 			ids: new Set([20, 37, 38, 69, 156, 170, 171, 172, 173, 174])
 		},
-		{ id: 'ego', label: 'Focused Ego View' },
-		{ id: 'all', label: 'All (65)' }
+		{ id: 'ego', label: { en: 'Focused Ego View', ja: '選択キャラ中心', vi: 'Xoay quanh nhân vật' } },
+		{ id: 'all', label: { en: 'All (65)', ja: 'すべて (65)', vi: 'Tất cả (65)' } }
 	];
 
 	let loading = $state(true);
@@ -156,7 +156,8 @@
 					tgt?.name.en,
 					tgt?.name.ja,
 					tgt?.name.vi,
-					rt
+					rt,
+					formatRelationLabel(rt)
 				]
 					.filter(Boolean)
 					.join(' ')
@@ -228,11 +229,21 @@
 	);
 
 	let matrixColumns = $derived<DataTableColumn<MatrixRow>[]>([
-		{ key: 'supporterName', label: 'Supporter (Provider)', sortable: true },
-		{ key: 'targetName', label: 'Recipient (Target)', sortable: true },
-		{ key: 'bonus', label: 'Bonus (+Hit/Avo/Crt/Eva)', align: 'center', sortable: true },
-		{ key: 'relationType', label: 'Relation', sortable: true }
+		{ key: 'supporterName', label: loc({ en: 'Supporter (Provider)', ja: '支援元', vi: 'Người hỗ trợ' }), sortable: true },
+		{ key: 'targetName', label: loc({ en: 'Recipient (Target)', ja: '支援先', vi: 'Người nhận' }), sortable: true },
+		{ key: 'bonus', label: loc({ en: 'Bonus (+Hit/Avo/Crt/Eva)', ja: '補正（命中/回避/必殺/必殺回避）', vi: 'Thưởng (+Chính xác/Né/Chí mạng)' }), align: 'center', sortable: true },
+		{ key: 'relationType', label: loc({ en: 'Relation', ja: '関係', vi: 'Quan hệ' }), sortable: true }
 	]);
+
+	function formatRelationLabel(rt: string | undefined): string {
+		if (!rt) return '';
+		const clean = rt.trim();
+		if (!clean) return '';
+		const key = `rel.type.${clean.toLowerCase()}`;
+		const translated = t(key);
+		if (translated !== key) return translated;
+		return clean.charAt(0).toUpperCase() + clean.slice(1);
+	}
 
 	function relBadgeClass(rt: string): string {
 		switch (rt) {
@@ -305,8 +316,11 @@
 				{t('nav.relationships')}
 			</h1>
 			<p class="text-xs text-trs-muted">
-				SLPS_031.77 binary table at <code class="font-mono text-trs-heading">{rel?.sourceOffset ?? '0xACF84'}</code> —
-				{rel?.recordCount ?? 59} recipient records, {rel?.edgeCount ?? 127} directional pairs within {rel?.supportRange ?? 3} tiles.
+				{loc({
+					en: `${rel?.recordCount ?? 59} recipient records · ${rel?.edgeCount ?? 127} directional support links within ${rel?.supportRange ?? 3} tiles (${rel?.sourceOffset ?? '0xACF84'}).`,
+					ja: `支援先 ${rel?.recordCount ?? 59}名・一方向支援ペア ${rel?.edgeCount ?? 127}組（範囲 ${rel?.supportRange ?? 3}マス／テーブル ${rel?.sourceOffset ?? '0xACF84'}）。`,
+					vi: `${rel?.recordCount ?? 59} nhân vật nhận hỗ trợ · ${rel?.edgeCount ?? 127} cặp hỗ trợ một chiều trong phạm vi ${rel?.supportRange ?? 3} ô (${rel?.sourceOffset ?? '0xACF84'}).`
+				})}
 			</p>
 		</div>
 
@@ -319,7 +333,7 @@
 				}}
 				class="rounded-lg border border-trs-border bg-trs-surface py-2 pr-8 pl-3 font-semibold text-trs-ink focus:border-trs-gold focus:ring-2 focus:ring-trs-gold/30"
 			>
-				<option value="">Inspect character…</option>
+				<option value="">{loc({ en: 'Inspect character…', ja: 'キャラクターを選択…', vi: 'Chọn nhân vật để xem…' })}</option>
 				{#each participatingChars as ch}
 					<option value={ch.id}>{loc(ch.name)} (#{ch.id})</option>
 				{/each}
@@ -336,10 +350,44 @@
 	{#if loading}
 		<div class="trs-card p-10 text-center text-sm text-trs-muted">{t('app.loading')}</div>
 	{:else}
+		<!-- How Support Bonuses Work Guide -->
+		<div class="trs-scroll-frame p-4 text-xs">
+			<div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+				<div class="space-y-1.5">
+					<div class="flex items-center gap-2 font-display text-sm font-bold text-trs-heading">
+						<HeartHandshake class="size-4 text-[#1d754e]" aria-hidden="true" />
+						<span>
+							{loc({
+								en: 'What Do Support Bonuses (+3% to +15%) Do?',
+								ja: '支援ボーナス（+3%〜+15%）の効果とは？',
+								vi: 'Chỉ Số Hỗ Trợ (+3% đến +15%) Có Tác Dụng Gì?'
+							})}
+						</span>
+					</div>
+					<p class="max-w-4xl leading-relaxed text-trs-ink">
+						{loc({
+							en: 'When a Supporter stands within 3 tiles of their Recipient, the Recipient gains +X% to Hit Rate, Avoid, Critical Rate, and Critical Evasion (for example, +10% adds +10 Hit, +10 Avoid, +10 Crit, and +10 Crit Eva). Bonds are directional (A buffing B does not automatically mean B buffs A) and stack from multiple nearby supporters, plus Charisma (+5%) and Lan’s Mirror (+5%). Warning: an ally with Mug (−50%) reduces Hit and Avoid for nearby allies by 50%.',
+							ja: '支援元ユニットが支援先の周囲3マス以内にいると、支援先の「命中率・回避率・必殺率・必殺回避」がそれぞれ+X%上昇します（例：+10%なら命中+10 / 回避+10 / 必殺+10 / 必殺回避+10）。支援は片方向設定も多く、複数人や「カリスマ(+5%)」「ランのてかがみ(+5%)」と重複加算されます（注意：「すりとる」持ちは味方の命中・回避を50%下げます）。',
+							vi: 'Khi Người hỗ trợ đứng trong phạm vi 3 ô quanh Người nhận, Người nhận được cộng thêm +X% vào cả 4 chỉ số chiến đấu: Chính xác (Hit), Né tránh (Avoid), Chí mạng (Crit) và Kháng chí mạng (Crit Eva) — ví dụ +10% tức là +10 Hit, +10 Avoid, +10 Crit, +10 Crit Eva. Hỗ trợ mang tính một chiều, cộng dồn từ nhiều đồng minh xung quanh cùng Uy quyền (+5%) và Kính của Lan (+5%). Lưu ý: Cướp bóc (Mug) làm giảm 50% Chính xác & Né của đồng minh trong 3 ô.'
+						})}
+					</p>
+				</div>
+				<div class="flex shrink-0 flex-wrap gap-1.5 font-mono text-[11px] font-bold">
+					<span class="rounded border border-[#b8a567] bg-trs-surface px-2 py-1 text-[#1d754e]">+X% {loc({ en: 'Hit', ja: '命中', vi: 'Chính xác' })}</span>
+					<span class="rounded border border-[#b8a567] bg-trs-surface px-2 py-1 text-[#1d754e]">+X% {loc({ en: 'Avoid', ja: '回避', vi: 'Né tránh' })}</span>
+					<span class="rounded border border-[#b8a567] bg-trs-surface px-2 py-1 text-[#26497a]">+X% {loc({ en: 'Crit', ja: '必殺', vi: 'Chí mạng' })}</span>
+					<span class="rounded border border-[#b8a567] bg-trs-surface px-2 py-1 text-[#26497a]">+X% {loc({ en: 'Crit Eva', ja: '必殺回避', vi: 'Kháng CM' })}</span>
+					<span class="rounded border border-[#8f7a3e] bg-trs-gold-soft px-2 py-1 text-trs-heading">{loc({ en: '3-Tile Range · Stacks', ja: '範囲3マス・重複可', vi: 'Tầm 3 ô · Cộng dồn' })}</span>
+				</div>
+			</div>
+		</div>
+
 		<!-- Faction / Group Tabs -->
 		<div class="trs-card space-y-3 p-3 text-xs">
 			<div class="flex flex-wrap items-center gap-1.5">
-				<span class="mr-1 font-bold text-trs-heading">Faction / View:</span>
+				<span class="mr-1 font-bold text-trs-heading">
+					{loc({ en: 'Faction / View:', ja: '勢力・表示:', vi: 'Phe / Góc nhìn:' })}
+				</span>
 				{#each GROUP_TABS as tab}
 					<button
 						type="button"
@@ -348,7 +396,7 @@
 							? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
 							: 'border-trs-border bg-trs-surface-alt text-trs-muted hover:text-trs-ink'}"
 					>
-						{tab.label}
+						{loc(tab.label)}
 					</button>
 				{/each}
 			</div>
@@ -357,18 +405,18 @@
 				<input
 					type="text"
 					bind:value={searchQuery}
-					placeholder="Filter supporter or recipient…"
+					placeholder={loc({ en: 'Filter supporter or recipient…', ja: '支援元・支援先・関係で検索…', vi: 'Lọc người hỗ trợ, người nhận hoặc quan hệ…' })}
 					class="min-w-48 flex-1 rounded-lg border border-trs-border bg-trs-bg/60 px-3 py-1.5 text-xs text-trs-ink placeholder:text-trs-muted focus:border-trs-gold focus:ring-2 focus:ring-trs-gold/30"
 				/>
 
 				<div class="flex flex-wrap items-center gap-1.5">
-					<span class="font-semibold text-trs-muted">Bonus:</span>
+					<span class="font-semibold text-trs-muted">{loc({ en: 'Bonus:', ja: '補正:', vi: 'Mức thưởng:' })}</span>
 					{#each [
 						{ id: 'all', label: t('app.all') },
 						{ id: '15', label: '+15%' },
 						{ id: '10plus', label: '+10%+' },
 						{ id: '5', label: '+5%' },
-						{ id: 'other', label: 'Other' }
+						{ id: 'other', label: loc({ en: 'Other', ja: 'その他', vi: 'Khác' }) }
 					] as opt}
 						<button
 							type="button"
@@ -383,14 +431,14 @@
 				</div>
 
 				<div class="flex flex-wrap items-center gap-1.5">
-					<span class="font-semibold text-trs-muted">Relation:</span>
+					<span class="font-semibold text-trs-muted">{loc({ en: 'Relation:', ja: '関係:', vi: 'Quan hệ:' })}</span>
 					<select
 						bind:value={typeFilter}
 						class="rounded-lg border border-trs-border bg-trs-bg/60 py-1 pr-7 pl-2.5 text-xs font-semibold text-trs-ink focus:border-trs-gold"
 					>
 						<option value="all">{t('app.all')}</option>
 						{#each relationTypes as rt}
-							<option value={rt}>{rt}</option>
+							<option value={rt}>{formatRelationLabel(rt)}</option>
 						{/each}
 					</select>
 				</div>
@@ -429,16 +477,10 @@
 										<button
 											type="button"
 											onclick={() => (inspectedChar = selectedChar)}
-											class="rounded border border-[#2c2010] bg-[#c89a3c] px-2 py-0.5 text-[11px] font-bold text-[#2b1e10] hover:opacity-90"
+											class="rounded border border-[#2c2010] bg-[#c89a3c] px-2.5 py-1 text-[11px] font-bold text-[#2b1e10] hover:opacity-90"
 										>
-											PS1 Status Sheet
+											{loc({ en: 'Character Info', ja: 'キャラクター情報', vi: 'Thông tin nhân vật' })}
 										</button>
-										<a
-											href="{base}/characters/?id={selectedChar.id}"
-											class="text-xs font-semibold text-trs-heading hover:underline"
-										>
-											Roster →
-										</a>
 									</div>
 								</div>
 							</div>
@@ -458,7 +500,7 @@
 								<span>{t('rel.incoming')} ({incomingSupports.length})</span>
 							</h3>
 							{#if incomingSupports.length === 0}
-								<p class="text-xs text-trs-muted">No incoming support bonuses.</p>
+								<p class="text-xs text-trs-muted">{loc({ en: 'No incoming support bonuses.', ja: '受ける支援はありません。', vi: 'Không có hỗ trợ nhận vào.' })}</p>
 							{:else}
 								<ul class="space-y-1.5">
 									{#each incomingSupports as e}
@@ -478,8 +520,8 @@
 												<span>{sup ? loc(sup.name) : `#${e.supporterId}`}</span>
 											</button>
 											<div class="flex items-center gap-1.5">
-												<span class="rounded-full border px-1.5 py-0.5 text-[10px] font-semibold {relBadgeClass(e.relationType ?? e.type ?? '')}">
-													{e.relationType ?? e.type}
+												<span class="rounded-full border px-2 py-0.5 text-[10px] font-semibold {relBadgeClass(e.relationType ?? e.type ?? '')}">
+													{formatRelationLabel(e.relationType ?? e.type)}
 												</span>
 												<span class="font-mono font-bold text-[#1d754e]">
 													+{e.bonus}%
@@ -498,7 +540,7 @@
 								<span>{t('rel.outgoing')} ({outgoingSupports.length})</span>
 							</h3>
 							{#if outgoingSupports.length === 0}
-								<p class="text-xs text-trs-muted">Does not grant support bonuses to other units.</p>
+								<p class="text-xs text-trs-muted">{loc({ en: 'Does not grant support bonuses to other units.', ja: '他ユニットへの支援付与はありません。', vi: 'Không truyền thưởng hỗ trợ cho đơn vị khác.' })}</p>
 							{:else}
 								<ul class="space-y-1.5">
 									{#each outgoingSupports as e}
@@ -518,8 +560,8 @@
 												<span>{tgt ? loc(tgt.name) : `#${e.targetId}`}</span>
 											</button>
 											<div class="flex items-center gap-1.5">
-												<span class="rounded-full border px-1.5 py-0.5 text-[10px] font-semibold {relBadgeClass(e.relationType ?? e.type ?? '')}">
-													{e.relationType ?? e.type}
+												<span class="rounded-full border px-2 py-0.5 text-[10px] font-semibold {relBadgeClass(e.relationType ?? e.type ?? '')}">
+													{formatRelationLabel(e.relationType ?? e.type)}
 												</span>
 												<span class="font-mono font-bold text-[#26497a]">
 													+{e.bonus}%
@@ -534,10 +576,14 @@
 						<div class="py-6 text-center">
 							<HeartHandshake class="mx-auto mb-2 size-8 text-trs-gold/70" />
 							<h2 class="font-display text-base font-bold text-trs-heading">
-								Select a Character Node
+								{loc({ en: 'Select a Character Node', ja: 'キャラクターノードを選択', vi: 'Chọn một Nhân vật' })}
 							</h2>
 							<p class="mt-1 text-xs text-trs-muted">
-								Switch Faction / View tabs above, scroll to zoom, or click any portrait node to highlight directional incoming (green) vs outgoing (blue) +3% to +15% support links.
+								{loc({
+									en: 'Switch Faction / View tabs above, scroll to zoom, or click any portrait node to highlight directional incoming (green) vs outgoing (blue) +3% to +15% Hit/Avoid/Crit/CritEva bonuses.',
+									ja: '上部の勢力タブ切り替えやホイール拡大縮小、顔アイコンのクリックで「受ける支援（緑）」「与える支援（青）」の命中・回避・必殺・必殺回避補正（+3%〜+15%）を確認できます。',
+									vi: 'Chuyển tab Phe ở trên, cuộn chuột để thu phóng hoặc nhấn vào chân dung để xem các luồng nhận hỗ trợ (xanh lá) và truyền hỗ trợ (xanh dương) +3% đến +15%.'
+								})}
 							</p>
 						</div>
 					{/if}
@@ -585,8 +631,8 @@
 		<DataTable
 			rows={matrixRows}
 			columns={matrixColumns}
-			title="Directional Support Matrix"
-			subtitle="Click any row to highlight that supporter in the network graph"
+			title={loc({ en: 'Directional Support Matrix', ja: '一方向支援テーブル一覧', vi: 'Bảng Ma Trận Hỗ Trợ Một Chiều' })}
+			subtitle={loc({ en: 'Click any row to highlight that supporter in the network graph', ja: '行をクリックすると上の相関図で支援元キャラクターを選択します', vi: 'Nhấn vào bất kỳ hàng nào để xem nhân vật hỗ trợ trên sơ đồ phía trên' })}
 			pageSize={25}
 			initialSortKey="bonus"
 			initialSortDir="desc"
@@ -624,9 +670,9 @@
 					</span>
 				{:else if col.key === 'relationType'}
 					<span
-						class="inline-flex rounded-full border px-2 py-0.5 text-xs font-semibold capitalize {relBadgeClass(row.relationType)}"
+						class="inline-flex rounded-full border px-2 py-0.5 text-xs font-semibold {relBadgeClass(row.relationType)}"
 					>
-						{row.relationType}
+						{formatRelationLabel(row.relationType)}
 					</span>
 				{/if}
 			{/snippet}
@@ -653,7 +699,7 @@
 			onclick={() => (inspectedChar = null)}
 			class="fixed inset-0 bg-black/55 backdrop-blur-xs"
 		></button>
-		<div class="relative z-10 max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-xl">
+		<div class="relative z-10 max-h-[92vh] w-full max-w-4xl overflow-x-hidden overflow-y-auto overscroll-contain rounded-xl">
 			<CharacterStatusSheet
 				character={inspectedChar}
 				{itemsById}
