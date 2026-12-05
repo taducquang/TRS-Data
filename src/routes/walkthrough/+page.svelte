@@ -341,7 +341,8 @@
 						const variant = `${star}${bare}`;
 						if (!map.has(variant)) map.set(variant, style);
 					}
-					if (bare !== 'Save' && !map.has(bare)) {
+					const noBareStarNames = new Set(['Save', 'Reeve', 'Canaan', 'Salia', 'Leda']);
+					if (!noBareStarNames.has(bare) && !map.has(bare)) {
 						map.set(bare, style);
 					}
 				}
@@ -360,6 +361,7 @@
 				['Iron Greatsword', 7],
 				['Steel Greatsword', 8],
 				['Kill Blade', 9],
+				['Killer Blade', 9],
 				['Master Sword', 11],
 				['Shield Sword', 12],
 				['Thunder Sword', 13],
@@ -369,12 +371,17 @@
 				['Holy Sword', 19],
 				['Mainstar', 21],
 				['Sol Sword', 24],
+				['Solar Sword', 24],
 				['Luna Sword', 25],
 				['Stella Sword', 26],
 				['Reeve Sword', 27],
+				['☆Reeve', 27],
 				['Canaan Sword', 28],
+				['☆Canaan', 28],
 				['Salia Sword', 29],
+				['☆Salia', 29],
 				['Leda Sword', 30],
+				['☆Leda', 30],
 				['Master Spear', 36],
 				['Needle Spear', 38],
 				['Devil Spear', 43],
@@ -389,18 +396,23 @@
 				['Master Axe', 62],
 				['Shortbow', 64],
 				['Short Bow', 64],
+				['Hand Bow', 64],
 				['Dragon Arrow', 68],
 				['Harpy Rod', 69],
 				['Master Bow', 70],
 				['Long Bow', 71],
 				['Repeater Bow', 73],
 				['Repeating Bow', 73],
+				['Repeat Bow', 73],
 				['Arbanrest', 74],
 				['Spinning Bow', 75],
 				['Gatling Bow', 76],
 				['Quin Krane', 77],
 				['Quin Crane', 77],
+				['Quincrane', 77],
+				['Quincrain', 77],
 				['Stone Hedge', 78],
+				['Stonehenge', 78],
 				['Hellfire', 81],
 				['Bolganon', 82],
 				['Lightning', 86],
@@ -416,9 +428,14 @@
 				['Bau Crash', 109],
 				['Bow Crash', 109],
 				['Dark Breath', 111],
+				['Breath S', 110],
+				['Breath L', 112],
+				['Long Breath', 112],
 				['Heal Staff', 113],
 				['Healing Staff', 113],
 				['Physic Staff', 114],
+				['Far-Healing Staff', 114],
+				['Far-Healing', 114],
 				['Save Staff', 115],
 				['Memory Staff', 115],
 				['Repair Staff', 116],
@@ -427,7 +444,16 @@
 				['Silence Staff', 119],
 				['Power Staff', 120],
 				['Magic Staff', 121],
+				['Zombie Staff', 122],
+				['Skeleton Staff', 123],
+				['Ogre Staff', 124],
+				['Gargoyle Staff', 125],
+				['Harpy Staff', 126],
+				['Golem Staff', 127],
 				['Warp Staff', 128],
+				['Salia Tome', 156],
+				['Holy Dragon Scale', 159],
+				['Holy Scale', 159],
 				['Healing Fruit', 130],
 				['Healing Drop', 131],
 				['Amulet', 132],
@@ -458,7 +484,9 @@
 				['Guilty Heart', 188],
 				['Move Again Scroll', 191],
 				['Move Again Book', 191],
+				['Re-Move Manual', 191],
 				['Super Proof', 201],
+				['Super Scroll', 201],
 				["Lan's Mirror", 202],
 				["Ran's Mirror", 202],
 				['WLV Plus', 203],
@@ -480,6 +508,8 @@
 		} else if (lang === 'ja') {
 			const seaSkill = skills.find((s) => s.id === 35);
 			if (seaSkill) registerName('海戦士', skillIconStyle(seaSkill.iconIndex ?? 16, 1), 2);
+			const warpStaff = itemByIdLocal.get(128);
+			if (warpStaff) registerName('ワープの杖', spriteIconStyle(itemIconIndex(warpStaff), 1), 2);
 		} else if (lang === 'vi') {
 			const seaSkill = skills.find((s) => s.id === 35);
 			if (seaSkill) registerName('Chiến binh biển', skillIconStyle(seaSkill.iconIndex ?? 16, 1), 3);
@@ -495,17 +525,26 @@
 		const body = keys.map(escapeRegex).join('|');
 		const regex =
 			lang === 'ja'
-				? new RegExp(body, 'g')
-				: new RegExp(`(?<![A-Za-zÀ-ỹ0-9_])(?:${body})(?![A-Za-zÀ-ỹ0-9_])`, 'g');
+				? new RegExp(`([★☆*@])?(${body})( ?[*★☆])?`, 'g')
+				: new RegExp(
+						`(?<![A-Za-zÀ-ỹ0-9_])([★☆*@])?(${body})(?![A-Za-zÀ-ỹ0-9_])( ?[*★☆](?![A-Za-zÀ-ỹ0-9_*]))?`,
+						'g'
+					);
 		return { map, regex };
 	});
 
 	function injectEntityIcons(htmlStr: string): string {
 		const { map, regex } = entityIconLookup;
 		if (!regex || map.size === 0) return htmlStr;
+		const stripStars = (s: string) =>
+			s
+				.replace(/^[★☆*@]/, '')
+				.replace(/ ?[*★☆]$/, '')
+				.trim();
 		// Unwrap redundant <code>ItemName</code> when the whole code span is a single known item/skill
-		const normalized = htmlStr.replace(/<code>([^<]{2,40})<\/code>/g, (full, inner) => {
-			return map.has(inner.trim()) ? inner.trim() : full;
+		const normalized = htmlStr.replace(/<code>([^<]{2,45})<\/code>/g, (full, inner) => {
+			const trimmed = inner.trim();
+			return map.has(trimmed) || map.has(stripStars(trimmed)) ? trimmed : full;
 		});
 		let insideButton = 0;
 		return normalized
@@ -518,8 +557,8 @@
 				}
 				if (insideButton > 0 || !part.trim()) return part;
 				regex.lastIndex = 0;
-				return part.replace(regex, (m) => {
-					const style = map.get(m);
+				return part.replace(regex, (m, _pre, base) => {
+					const style = map.get(base) ?? map.get(m);
 					if (!style) return m;
 					return `<span class="wt-entity-chip"><span class="wt-entity-icon pixelated" style="${style}" aria-hidden="true"></span><span>${m}</span></span>`;
 				});
