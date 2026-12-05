@@ -569,7 +569,7 @@ STORY_PORTRAIT_SPEAKERS: dict[int, dict[str, Any]] = {
     5: {"charId": None, "name": {"en": "Noble Lady", "ja": "貴族の娘", "vi": "Tiểu thư quý tộc"}},
     8: {"charId": 10},     # Enteh (Priestess of Mars)
     21: {"charId": None, "name": {"en": "Alchemist", "ja": "錬金術師", "vi": "Nhà giả kim"}},
-    22: {"charId": None, "name": {"en": "Elder Woman", "ja": "老婆", "vi": "Bà lão"}},
+    22: {"charId": None, "name": {"en": "Admiral Vals", "ja": "ヴァルス提督", "vi": "Đô đốc Vals"}},
     27: {"charId": None, "name": {"en": "Innkeeper", "ja": "宿屋の女将", "vi": "Chủ quán trọ"}},
     28: {"charId": None, "name": {"en": "Innkeeper / Villager NPC", "ja": "宿屋・村人NPC", "vi": "Chủ quán trọ / Dân làng NPC"}},
     41: {"charId": None, "name": {"en": "Dance Master", "ja": "踊りの師匠", "vi": "Bậc thầy vũ đạo"}},
@@ -632,12 +632,12 @@ STORY_PORTRAIT_SPEAKERS: dict[int, dict[str, Any]] = {
     362: {"charId": None, "name": {"en": "Imperial Adjutant", "ja": "副官", "vi": "Phó tướng"}},
     364: {"charId": 89},    # King Dagnell of Salia
     365: {"charId": None, "name": {"en": "Dojo Master", "ja": "道場師範", "vi": "Chưởng môn võ đường"}},
-    367: {"charId": None, "name": {"en": "Fleet Captain", "ja": "船長", "vi": "Thuyền trưởng"}},
+    367: {"charId": None, "name": {"en": "Bishop Law", "ja": "ロウ司祭", "vi": "Tư tế Law"}},
     370: {"charId": None, "name": {"en": "Prince Ronald", "ja": "ロナルド王子", "vi": "Hoàng tử Ronald"}},
-    383: {"charId": None, "name": {"en": "Royal Envoy", "ja": "王室使者", "vi": "Sứ giả hoàng gia"}},
+    383: {"charId": None, "name": {"en": "Count Tatus", "ja": "タトゥス公爵", "vi": "Công tước Tatous"}},
     385: {"charId": None, "name": {"en": "Sir Albert", "ja": "騎士アルバート", "vi": "Hiệp sĩ Albert"}},
     390: {"charId": None, "name": {"en": "Port Lookout", "ja": "港の見張り", "vi": "Lính gác cảng"}},
-    393: {"charId": None, "name": {"en": "Royal Advisor", "ja": "王室参謀", "vi": "Cố vấn hoàng gia"}},
+    393: {"charId": None, "name": {"en": "Mayor of Rimne", "ja": "リムネー市長", "vi": "Thị trưởng Rimne"}},
     430: {"charId": 132},   # Miradona (Saint Yutona epilogue)
     333: {"charId": 5},     # Sasha (expression)
     334: {"charId": 5},     # Sasha (princess attire)
@@ -672,7 +672,7 @@ STORY_PORTRAIT_SPEAKERS: dict[int, dict[str, Any]] = {
     543: {"charId": None, "name": {"en": "Resistance Fighter", "ja": "解放戦士", "vi": "Chiến binh kháng chiến"}},
     544: {"charId": None, "name": {"en": "Reeve Soldier", "ja": "リーヴェ兵", "vi": "Binh sĩ Reeve"}},
     545: {"charId": None, "name": {"en": "Canaan Soldier", "ja": "カナン兵", "vi": "Binh sĩ Canaan"}},
-    546: {"charId": None, "name": {"en": "Martha / Townswoman", "ja": "マルタ／町の女性", "vi": "Martha / Phụ nữ"}},
+    546: {"charId": None, "name": {"en": "Martha", "ja": "マルタ", "vi": "Martha"}},
     547: {"charId": None, "name": {"en": "Eritz's Scout", "ja": "エリッツの斥候", "vi": "Trinh sát của Eritz"}},
     548: {"charId": None, "name": {"en": "Palace Guard", "ja": "城塞兵", "vi": "Lính thành"}},
     549: {"charId": None, "name": {"en": "Guard Captain", "ja": "守備隊長", "vi": "Đội trưởng thủ vệ"}},
@@ -5547,6 +5547,13 @@ def main():
     if not args.skip_assets:
         print(f"    Converting {len(img_tasks)} images to WebP...")
         run_image_batch(img_tasks)
+
+    try:
+        from sync_story_npcs import main as sync_story_npcs_main
+        if out_data.resolve() == (Path(__file__).resolve().parent.parent / "static" / "data").resolve():
+            sync_story_npcs_main()
+    except ImportError:
+        pass
 
     print("Extraction complete!")
 

@@ -257,6 +257,8 @@ def main() -> int:
     if "MB1_MB74" not in miradona_dfiles or "MG1_GEVMSG56" in miradona_dfiles or "MB1_MB12" in miradona_dfiles:
         errors.append(f"characters.json: Miradona (#132) unexpected dialogueRefs={sorted(miradona_dfiles)}")
     for ch_u in chars:
+        if ch_u.get("isPortraitOnlyNpc"):
+            continue
         msp = ch_u.get("mapSpritePath")
         msmp = ch_u.get("mapSpriteMetaPath")
         if not ch_u.get("mapSpriteId") or not msp or not (static_dir / msp).exists():
@@ -327,6 +329,50 @@ def main() -> int:
     ef521_enteh = next((pv for pv in enteh_pvs if pv.get("id") == "EF521"), None)
     if not ef521_enteh or (ef521_enteh.get("label") or {}) != {"en": "Full Portrait", "ja": "立ち絵（全身）", "vi": "Chân dung toàn thân"}:
         errors.append(f"characters.json: Enteh (#10) EF521 expected Full Portrait, got {ef521_enteh}")
+
+    # 1b. Portrait-Only Story NPCs (#1001..#1015) & corrected dialogue speaker names
+    rom_chars = [c for c in chars if not c.get("isPortraitOnlyNpc")]
+    if len(rom_chars) != 268:
+        errors.append(f"characters.json: expected 268 ROM unit records, got {len(rom_chars)}")
+    story_npcs = [c for c in chars if c.get("isPortraitOnlyNpc")]
+    if len(story_npcs) != 15:
+        errors.append(f"characters.json: expected 15 portrait-only Story NPCs, got {len(story_npcs)}")
+    for snpc in story_npcs:
+        if snpc.get("rosterGroup") != "npc" or snpc.get("role") != "npc" or snpc.get("isPlayable"):
+            errors.append(f"characters.json: Story NPC #{snpc.get('id')} invalid rosterGroup/role/isPlayable")
+        if snpc.get("titles"):
+            errors.append(f"characters.json: Story NPC #{snpc.get('id')} must have empty titles list")
+        pp = snpc.get("portraitPath")
+        tp = snpc.get("talkPortraitPath")
+        if not pp or not (static_dir / pp).exists() or not tp or not (static_dir / tp).exists():
+            errors.append(f"characters.json: Story NPC #{snpc.get('id')} missing BF/EF portrait file ({pp!r} / {tp!r})")
+        if not snpc.get("dialogueRefs"):
+            errors.append(f"characters.json: Story NPC #{snpc.get('id')} has empty dialogueRefs")
+    for sn_id, exp_en, exp_bf, min_refs in (
+        (1001, "Eugen", "BF132", 60),
+        (1002, "Queen Liza", "BF143", 5),
+        (1003, "Admiral Vals", "BF022", 1),
+        (1004, "Bishop Law", "BF367", 8),
+        (1005, "Ellet", "BF019", 2),
+        (1006, "Count Tatus", "BF383", 2),
+        (1007, "Princess Maeve", "BF425", 3),
+    ):
+        got_sn = char_by_id.get(sn_id, {})
+        if (got_sn.get("name") or {}).get("en") != exp_en or got_sn.get("portraitId") != exp_bf:
+            errors.append(f"characters.json: Story NPC #{sn_id} expected ({exp_en}, {exp_bf}), got ({(got_sn.get('name') or {}).get('en')!r}, {got_sn.get('portraitId')!r})")
+        if len(got_sn.get("dialogueRefs") or []) < min_refs:
+            errors.append(f"characters.json: Story NPC #{sn_id} expected >= {min_refs} dialogueRefs, got {len(got_sn.get('dialogueRefs') or [])}")
+    carina_files = {d.get("fileId") for d in (char_by_id.get(1010, {}).get("dialogueRefs") or [])}
+    if carina_files != {"MB1_MB69"}:
+        errors.append(f"characters.json: Carina (#1010) expected dialogueRefs={{'MB1_MB69'}}, got {sorted(carina_files)}")
+    for fid_chk, bad_lbl in (
+        ("MB1_MB146", "Elder Woman"),
+        ("MG1_GEVMSG40", "Fleet Captain"),
+        ("MG1_GEVMSG33", "Royal Envoy"),
+    ):
+        df_chk = (data_dir / f"dialogues/files/{fid_chk}.json").read_text("utf-8")
+        if bad_lbl in df_chk:
+            errors.append(f"dialogues/files/{fid_chk}.json: still contains mislabeled speaker {bad_lbl!r}")
 
     # 2. Classes
     classes = json.loads((data_dir / "classes.json").read_text("utf-8"))
@@ -753,8 +799,8 @@ def main() -> int:
         for ent_el in fd_el.get("entries", []):
             for tr_el in ent_el.get("turns") or []:
                 if tr_el.get("speakerPortraitId") == 19:
-                    if tr_el.get("speakerCharId") is not None or (tr_el.get("speakerName") or {}).get("en") != "Ellet":
-                        errors.append(f"{fn_el}: pid=19 must be Ellet (cid=None), got cid={tr_el.get('speakerCharId')} name={tr_el.get('speakerName')!r}")
+                    if tr_el.get("speakerCharId") != 1005 or (tr_el.get("speakerName") or {}).get("en") != "Ellet":
+                        errors.append(f"{fn_el}: pid=19 must be Ellet (cid=1005), got cid={tr_el.get('speakerCharId')} name={tr_el.get('speakerName')!r}")
                         break
     mb10_json = json.loads((data_dir / "dialogues/files/MB1_MB10.json").read_text("utf-8"))
     for tr_10 in (t for ent in mb10_json.get("entries", []) for t in ent.get("turns", [])):

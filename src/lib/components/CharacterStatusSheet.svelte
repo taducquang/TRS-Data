@@ -75,6 +75,7 @@
 	} | null>(null);
 
 	let isPlayableHero = $derived(character.role === 'playable' || character.isPlayable);
+	let isPortraitOnlyNpc = $derived(Boolean(character.isPortraitOnlyNpc));
 
 	$effect(() => {
 		void character.id;
@@ -83,6 +84,17 @@
 		showAllAppearances = false;
 		activeDialogue = null;
 		activeTab = 'lore';
+	});
+
+	$effect(() => {
+		if (
+			isPortraitOnlyNpc &&
+			activeTab !== 'lore' &&
+			activeTab !== 'quotes' &&
+			activeTab !== 'dialogues'
+		) {
+			activeTab = 'lore';
+		}
 	});
 
 	$effect(() => {
@@ -380,12 +392,16 @@
 	<!-- TOP PS1 SCROLL FRAME -->
 	<div class="trs-scroll-frame relative p-3 sm:p-4">
 		<div class="grid grid-cols-1 items-center gap-3 md:grid-cols-12">
-			<!-- Left: Title, Gender + Name, Healthy 100% HP Bar + Max Cap Badge, Class, Lv & Mv -->
+			<!-- Left: Title, Gender + Name, Healthy 100% HP Bar or Story NPC Identity -->
 			<div class="trs-scroll-inset flex flex-col justify-between gap-2 p-3 md:col-span-5">
 				<div class="space-y-1">
 					<div class="flex flex-wrap items-center justify-between gap-2">
 						<span class="font-display text-xs font-semibold tracking-wide text-trs-muted">
-							{primaryTitle || `#${character.id}`}
+							{#if isPortraitOnlyNpc}
+								{loc({ en: 'Story NPC', ja: 'ストーリーNPC', vi: 'NPC Cốt truyện' })}
+							{:else}
+								{primaryTitle || `#${character.id}`}
+							{/if}
 						</span>
 						<span class="rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase {roleBadge.cls}">
 							{roleBadge.label}
@@ -407,30 +423,48 @@
 					</div>
 				</div>
 
-				<!-- Full Healthy Green PS1 HP Bar -->
-				<div class="space-y-1">
-					<div class="flex items-center gap-2">
-						<span class="font-display text-xs font-bold tracking-wider text-trs-heading">
-							{t('status.hp')}
-						</span>
-						<div class="trs-hp-track flex-1">
-							<div class="trs-hp-fill" style="width: {bs ? '100%' : '0%'}"></div>
+				{#if isPortraitOnlyNpc}
+					<div class="space-y-1.5">
+						{#if character.lore?.roleSummary}
+							<p class="text-xs leading-snug font-semibold text-[#2b1e10]">
+								{loc(character.lore.roleSummary)}
+							</p>
+						{/if}
+						<div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#d8c8a0] pt-1.5">
+							<span class="font-display text-xs font-bold text-[#6e440c]">
+								{character.lore?.origin ? loc(character.lore.origin) : '—'}
+							</span>
+							<span class="font-mono text-xs font-bold text-[#2b1e10]">
+								{dialogueRefs.length} {loc({ en: 'Scenes', ja: 'シーン', vi: 'Cảnh' })}
+							</span>
 						</div>
-						<span class="font-mono text-sm font-bold text-[#2b1e10]">
-							{bs ? bs.hp : '—'}
-						</span>
 					</div>
-				</div>
+				{:else}
+					<!-- Full Healthy Green PS1 HP Bar -->
+					<div class="space-y-1">
+						<div class="flex items-center gap-2">
+							<span class="font-display text-xs font-bold tracking-wider text-trs-heading">
+								{t('status.hp')}
+							</span>
+							<div class="trs-hp-track flex-1">
+								<div class="trs-hp-fill" style="width: {bs ? '100%' : '0%'}"></div>
+							</div>
+							<span class="font-mono text-sm font-bold text-[#2b1e10]">
+								{bs ? bs.hp : '—'}
+							</span>
+						</div>
+					</div>
 
-				<div class="flex flex-wrap items-baseline justify-between gap-2 border-t border-[#d8c8a0] pt-1.5">
-					<span class="font-display text-sm font-bold text-[#6e440c]">
-						{cls ? loc(cls.name) : '—'}
-					</span>
-					<div class="flex items-center gap-3 font-mono text-xs font-bold text-[#2b1e10]">
-						<span>{t('status.lv')} {character.baseLevel ?? '—'}</span>
-						<span>{t('status.mv')} {bs?.mov ?? cls?.mov ?? '—'}</span>
+					<div class="flex flex-wrap items-baseline justify-between gap-2 border-t border-[#d8c8a0] pt-1.5">
+						<span class="font-display text-sm font-bold text-[#6e440c]">
+							{cls ? loc(cls.name) : '—'}
+						</span>
+						<div class="flex items-center gap-3 font-mono text-xs font-bold text-[#2b1e10]">
+							<span>{t('status.lv')} {character.baseLevel ?? '—'}</span>
+							<span>{t('status.mv')} {bs?.mov ?? cls?.mov ?? '—'}</span>
+						</div>
 					</div>
-				</div>
+				{/if}
 			</div>
 
 			<!-- Center: Crisp 128x128 Portrait + Variant Switcher -->
@@ -462,62 +496,95 @@
 				{/if}
 			</div>
 
-			<!-- Right: Combat Stats + Equipped Weapon Pixel Icon -->
+			<!-- Right: Combat Stats + Equipped Weapon Pixel Icon (or Story NPC Summary) -->
 			<div class="trs-scroll-inset flex items-start justify-between gap-2 p-3 md:col-span-4">
-				<dl class="grid flex-1 grid-cols-[auto_1fr] gap-x-4 gap-y-0.5 text-sm">
-					<dt class="font-display text-xs font-semibold text-trs-muted">{t('status.attack')}</dt>
-					<dd class="font-mono text-right font-bold text-[#2b1e10]">
-						{combatStats ? combatStats.attack : '—'}
-					</dd>
-
-					<dt class="font-display text-xs font-semibold text-trs-muted">{t('status.range')}</dt>
-					<dd class="font-mono text-right font-bold text-[#2b1e10]">
-						{combatStats ? combatStats.range : '—'}
-					</dd>
-
-					<dt class="font-display text-xs font-semibold text-trs-muted">{t('status.hit')}</dt>
-					<dd class="font-mono text-right font-bold text-[#2b1e10]">
-						{combatStats ? combatStats.hit : '—'}
-					</dd>
-
-					<dt class="font-display text-xs font-semibold text-trs-muted">{t('status.critical')}</dt>
-					<dd class="font-mono text-right font-bold text-[#2b1e10]">
-						{combatStats ? combatStats.critical : '—'}
-					</dd>
-
-					<dt class="font-display text-xs font-semibold text-trs-muted">{t('status.defense')}</dt>
-					<dd class="font-mono text-right font-bold text-[#2b1e10]">
-						{combatStats ? combatStats.defense : '—'}
-					</dd>
-
-					<dt class="font-display text-xs font-semibold text-trs-muted">{t('status.as')}</dt>
-					<dd class="font-mono text-right font-bold text-[#2b1e10]">
-						{combatStats ? combatStats.as : '—'}
-					</dd>
-				</dl>
-
-				<div class="flex flex-col items-center gap-1 pt-0.5">
-					{#if equippedWeapon}
-						<div
-							title={loc(equippedWeapon.name)}
-							class="flex size-10 items-center justify-center rounded border border-[#b8a567] bg-[#eee4c4] shadow-inner"
-						>
-							<span
-								class="pixelated inline-block shrink-0"
-								style={spriteIconStyle(itemIconIndex(equippedWeapon), 2)}
-							></span>
+				{#if isPortraitOnlyNpc}
+					<div class="flex w-full flex-col justify-between gap-2 text-xs">
+						<div class="font-display font-bold tracking-wide text-[#6e440c] uppercase">
+							{loc({
+								en: 'Non-Combat Story Character',
+								ja: '非戦闘ストーリーNPC',
+								vi: 'Nhân vật Cốt truyện (Phi chiến đấu)'
+							})}
 						</div>
-						<span class="max-w-18 truncate text-center text-[10px] font-semibold text-trs-muted">
-							{loc(equippedWeapon.name)}
-						</span>
-					{:else}
-						<div
-							class="flex size-10 items-center justify-center rounded border border-dashed border-[#b8a567] bg-[#eee4c4] text-trs-muted/50"
-						>
-							<Swords class="size-4" />
-						</div>
-					{/if}
-				</div>
+						<dl class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs">
+							<dt class="font-semibold text-trs-muted">
+								{loc({ en: 'Portraits', ja: '顔グラID', vi: 'Mã chân dung' })}
+							</dt>
+							<dd class="text-right font-mono font-bold text-[#2b1e10]">
+								{portraits.map((p) => p.id).join(' / ') || '—'}
+							</dd>
+							<dt class="font-semibold text-trs-muted">
+								{loc({ en: 'Dialogues', ja: '会話シーン', vi: 'Số hội thoại' })}
+							</dt>
+							<dd class="text-right font-mono font-bold text-[#2b1e10]">
+								{dialogueRefs.length}
+							</dd>
+						</dl>
+						<p class="border-t border-[#d8c8a0] pt-1.5 text-[11px] leading-snug text-trs-muted">
+							{loc({
+								en: 'Appears in story cutscenes and town/interlude events rather than tactical map deployment rosters.',
+								ja: '戦闘マップの出撃データには含まれず、物語イベントや拠点会話に登場する重要キャラクターです。',
+								vi: 'Nhân vật này không tham gia đội hình chiến đấu trên bản đồ mà chỉ xuất hiện trong các sự kiện và hội thoại cốt truyện.'
+							})}
+						</p>
+					</div>
+				{:else}
+					<dl class="grid flex-1 grid-cols-[auto_1fr] gap-x-4 gap-y-0.5 text-sm">
+						<dt class="font-display text-xs font-semibold text-trs-muted">{t('status.attack')}</dt>
+						<dd class="font-mono text-right font-bold text-[#2b1e10]">
+							{combatStats ? combatStats.attack : '—'}
+						</dd>
+
+						<dt class="font-display text-xs font-semibold text-trs-muted">{t('status.range')}</dt>
+						<dd class="font-mono text-right font-bold text-[#2b1e10]">
+							{combatStats ? combatStats.range : '—'}
+						</dd>
+
+						<dt class="font-display text-xs font-semibold text-trs-muted">{t('status.hit')}</dt>
+						<dd class="font-mono text-right font-bold text-[#2b1e10]">
+							{combatStats ? combatStats.hit : '—'}
+						</dd>
+
+						<dt class="font-display text-xs font-semibold text-trs-muted">{t('status.critical')}</dt>
+						<dd class="font-mono text-right font-bold text-[#2b1e10]">
+							{combatStats ? combatStats.critical : '—'}
+						</dd>
+
+						<dt class="font-display text-xs font-semibold text-trs-muted">{t('status.defense')}</dt>
+						<dd class="font-mono text-right font-bold text-[#2b1e10]">
+							{combatStats ? combatStats.defense : '—'}
+						</dd>
+
+						<dt class="font-display text-xs font-semibold text-trs-muted">{t('status.as')}</dt>
+						<dd class="font-mono text-right font-bold text-[#2b1e10]">
+							{combatStats ? combatStats.as : '—'}
+						</dd>
+					</dl>
+
+					<div class="flex flex-col items-center gap-1 pt-0.5">
+						{#if equippedWeapon}
+							<div
+								title={loc(equippedWeapon.name)}
+								class="flex size-10 items-center justify-center rounded border border-[#b8a567] bg-[#eee4c4] shadow-inner"
+							>
+								<span
+									class="pixelated inline-block shrink-0"
+									style={spriteIconStyle(itemIconIndex(equippedWeapon), 2)}
+								></span>
+							</div>
+							<span class="max-w-18 truncate text-center text-[10px] font-semibold text-trs-muted">
+								{loc(equippedWeapon.name)}
+							</span>
+						{:else}
+							<div
+								class="flex size-10 items-center justify-center rounded border border-dashed border-[#b8a567] bg-[#eee4c4] text-trs-muted/50"
+							>
+								<Swords class="size-4" />
+							</div>
+						{/if}
+					</div>
+				{/if}
 			</div>
 		</div>
 	</div>
@@ -525,8 +592,9 @@
 	<!-- BOTTOM PS1 SCROLL FRAME -->
 	<div class="trs-scroll-frame p-3 sm:p-4">
 		<div class="grid grid-cols-1 gap-3 lg:grid-cols-12">
-			<!-- Left Column: 2x4 Core Stats + Type / Weapons / Innate & Level-Up Skills -->
-			<div class="trs-scroll-inset flex flex-col gap-3 p-3.5 lg:col-span-6">
+			{#if !isPortraitOnlyNpc}
+				<!-- Left Column: 2x4 Core Stats + Type / Weapons / Innate & Level-Up Skills -->
+				<div class="trs-scroll-inset flex flex-col gap-3 p-3.5 lg:col-span-6">
 				{#if bs}
 					<div class="space-y-1.5">
 						<div class="grid grid-cols-2 gap-x-6 gap-y-1.5 text-sm">
@@ -757,9 +825,10 @@
 					{/if}
 				</div>
 			</div>
+			{/if}
 
 			<!-- Right Column: Purposeful Detail Tabs -->
-			<div class="trs-scroll-inset flex flex-col gap-3 p-3.5 lg:col-span-6">
+			<div class="trs-scroll-inset flex flex-col gap-3 p-3.5 {isPortraitOnlyNpc ? 'lg:col-span-12' : 'lg:col-span-6'}">
 				<!-- Purposeful Detail Sub-tabs -->
 				<div class="flex flex-wrap gap-1 border-b border-[#b8a567] pb-1.5">
 					<button
@@ -771,46 +840,48 @@
 					>
 						{t('status.tab.lore')}
 					</button>
-					{#if isPlayableHero}
+					{#if !isPortraitOnlyNpc}
+						{#if isPlayableHero}
+							<button
+								type="button"
+								onclick={() => (activeTab = 'promotion')}
+								class="rounded border px-2 py-1 text-xs font-bold transition {activeTab === 'promotion'
+									? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
+									: 'border-transparent text-trs-muted hover:bg-[#eee4c4] hover:text-trs-ink'}"
+							>
+								{t('status.tab.promotion')}
+							</button>
+						{:else}
+							<button
+								type="button"
+								onclick={() => (activeTab = 'appearances')}
+								class="rounded border px-2 py-1 text-xs font-bold transition {activeTab === 'appearances'
+									? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
+									: 'border-transparent text-trs-muted hover:bg-[#eee4c4] hover:text-trs-ink'}"
+							>
+								{t('status.tab.encounters')} ({character.appearances.length})
+							</button>
+						{/if}
+
 						<button
 							type="button"
-							onclick={() => (activeTab = 'promotion')}
-							class="rounded border px-2 py-1 text-xs font-bold transition {activeTab === 'promotion'
+							onclick={() => (activeTab = 'growths')}
+							class="rounded border px-2 py-1 text-xs font-bold transition {activeTab === 'growths'
 								? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
 								: 'border-transparent text-trs-muted hover:bg-[#eee4c4] hover:text-trs-ink'}"
 						>
-							{t('status.tab.promotion')}
+							{t('status.tab.growthsSkills')}
 						</button>
-					{:else}
 						<button
 							type="button"
-							onclick={() => (activeTab = 'appearances')}
-							class="rounded border px-2 py-1 text-xs font-bold transition {activeTab === 'appearances'
+							onclick={() => (activeTab = 'supports')}
+							class="rounded border px-2 py-1 text-xs font-bold transition {activeTab === 'supports'
 								? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
 								: 'border-transparent text-trs-muted hover:bg-[#eee4c4] hover:text-trs-ink'}"
 						>
-							{t('status.tab.encounters')} ({character.appearances.length})
+							{t('status.tab.supports')} ({incomingSupports.length + outgoingSupports.length})
 						</button>
 					{/if}
-
-					<button
-						type="button"
-						onclick={() => (activeTab = 'growths')}
-						class="rounded border px-2 py-1 text-xs font-bold transition {activeTab === 'growths'
-							? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
-							: 'border-transparent text-trs-muted hover:bg-[#eee4c4] hover:text-trs-ink'}"
-					>
-						{t('status.tab.growthsSkills')}
-					</button>
-					<button
-						type="button"
-						onclick={() => (activeTab = 'supports')}
-						class="rounded border px-2 py-1 text-xs font-bold transition {activeTab === 'supports'
-							? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
-							: 'border-transparent text-trs-muted hover:bg-[#eee4c4] hover:text-trs-ink'}"
-					>
-						{t('status.tab.supports')} ({incomingSupports.length + outgoingSupports.length})
-					</button>
 					{#if notableQuotes.length > 0}
 						<button
 							type="button"

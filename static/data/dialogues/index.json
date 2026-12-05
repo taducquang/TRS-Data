@@ -3226,9 +3226,9 @@
     "file": "GEVMSG24.MES",
     "category": "MG1",
     "title": {
-      "en": "Runan Route Interlude 24 — Eugen, Royal Advisor, Runan",
-      "ja": "リュナン編 幕間イベント 24 — オイゲン・王室参謀・リュナン",
-      "vi": "Sự kiện Chuyển tiếp Tuyến Runan 24 — Oigen, Cố vấn hoàng gia, RUNAN"
+      "en": "Runan Route Interlude 24 — Eugen, Mayor of Rimne, Runan",
+      "ja": "リュナン編 幕間イベント 24 — オイゲン・リムネー市長・リュナン",
+      "vi": "Sự kiện Chuyển tiếp Tuyến Runan 24 — Oigen, Thị trưởng Rimne, RUNAN"
     },
     "entryCount": 12,
     "hasEn": true,
@@ -3244,9 +3244,9 @@
     "file": "GEVMSG25.MES",
     "category": "MG1",
     "title": {
-      "en": "Runan Route Interlude 25 — Fleet Captain, Holmes",
-      "ja": "リュナン編 幕間イベント 25 — 船長・ホームズ",
-      "vi": "Sự kiện Chuyển tiếp Tuyến Runan 25 — Thuyền trưởng, HOLMES"
+      "en": "Runan Route Interlude 25 — Bishop Law, Holmes",
+      "ja": "リュナン編 幕間イベント 25 — ロウ司祭・ホームズ",
+      "vi": "Sự kiện Chuyển tiếp Tuyến Runan 25 — Tư tế Law, HOLMES"
     },
     "entryCount": 1,
     "hasEn": true,
@@ -3316,9 +3316,9 @@
     "file": "GEVMSG33.MES",
     "category": "MG1",
     "title": {
-      "en": "World Map Interlude 33 — Royal Envoy, Runan, Princess Maeve",
-      "ja": "ワールドマップ幕間 33 — 王室使者・リュナン・メーヴ王女",
-      "vi": "Sự kiện Bản đồ Thế giới 33 — Sứ giả hoàng gia, RUNAN, Công chúa Maeve"
+      "en": "World Map Interlude 33 — Count Tatus, Runan, Princess Maeve",
+      "ja": "ワールドマップ幕間 33 — タトゥス公爵・リュナン・メーヴ王女",
+      "vi": "Sự kiện Bản đồ Thế giới 33 — Công tước Tatous, RUNAN, Công chúa Maeve"
     },
     "entryCount": 7,
     "hasEn": true,
@@ -3748,9 +3748,9 @@
     "file": "GEVMSG61.MES",
     "category": "MG1",
     "title": {
-      "en": "Holmes Route Interlude 61 — Holmes, Fleet Captain",
-      "ja": "ホームズ編 幕間イベント 61 — ホームズ・船長",
-      "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 61 — HOLMES, Thuyền trưởng"
+      "en": "Holmes Route Interlude 61 — Holmes, Bishop Law",
+      "ja": "ホームズ編 幕間イベント 61 — ホームズ・ロウ司祭",
+      "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 61 — HOLMES, Tư tế Law"
     },
     "entryCount": 1,
     "hasEn": true,
@@ -3766,9 +3766,9 @@
     "file": "GEVMSG62.MES",
     "category": "MG1",
     "title": {
-      "en": "Holmes Route Interlude 62 — Holmes, Fleet Captain",
-      "ja": "ホームズ編 幕間イベント 62 — ホームズ・船長",
-      "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 62 — HOLMES, Thuyền trưởng"
+      "en": "Holmes Route Interlude 62 — Holmes, Bishop Law",
+      "ja": "ホームズ編 幕間イベント 62 — ホームズ・ロウ司祭",
+      "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 62 — HOLMES, Tư tế Law"
     },
     "entryCount": 1,
     "hasEn": true,
@@ -3784,9 +3784,9 @@
     "file": "GEVMSG63.MES",
     "category": "MG1",
     "title": {
-      "en": "Holmes Route Interlude 63 — Holmes, Fleet Captain",
-      "ja": "ホームズ編 幕間イベント 63 — ホームズ・船長",
-      "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 63 — HOLMES, Thuyền trưởng"
+      "en": "Holmes Route Interlude 63 — Holmes, Bishop Law",
+      "ja": "ホームズ編 幕間イベント 63 — ホームズ・ロウ司祭",
+      "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 63 — HOLMES, Tư tế Law"
     },
     "entryCount": 1,
     "hasEn": true,
@@ -3874,9 +3874,9 @@
     "file": "GEVMSG68.MES",
     "category": "MG1",
     "title": {
-      "en": "Holmes Route Interlude 68 — Fleet Captain, Holmes, Juni",
-      "ja": "ホームズ編 幕間イベント 68 — 船長・ホームズ・ユニ",
-      "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 68 — Thuyền trưởng, HOLMES, YUNI"
+      "en": "Holmes Route Interlude 68 — Bishop Law, Holmes, Juni",
+      "ja": "ホームズ編 幕間イベント 68 — ロウ司祭・ホームズ・ユニ",
+      "vi": "Sự kiện Chuyển tiếp Tuyến Holmes 68 — Tư tế Law, HOLMES, YUNI"
     },
     "entryCount": 5,
     "hasEn": true,

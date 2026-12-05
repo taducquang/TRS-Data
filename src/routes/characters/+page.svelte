@@ -166,7 +166,9 @@
 			ch.name.ja,
 			ch.name.vi,
 			clsName ? `${clsName.name.en} ${clsName.name.ja} ${clsName.name.vi}` : '',
-			titleText
+			titleText,
+			ch.lore?.origin ? `${ch.lore.origin.en} ${ch.lore.origin.ja} ${ch.lore.origin.vi}` : '',
+			ch.lore?.roleSummary ? `${ch.lore.roleSummary.en} ${ch.lore.roleSummary.ja} ${ch.lore.roleSummary.vi}` : ''
 		]
 			.join(' ')
 			.toLowerCase();
@@ -292,9 +294,9 @@
 			</h1>
 			<p class="max-w-3xl text-sm text-trs-muted">
 				{loc({
-					en: 'All 62 playable heroes, bosses, and named NPCs from SLPS_031.77 with PS1 status sheets, portrait variants, base stats, growth rates, skills, and supports.',
-					ja: 'SLPS_031.77登録の全268名（味方62名・ボス・NPC）のPS1ステータスシート、顔グラ差分、基礎能力、成長率、習得スキル、支援関係を収録。',
-					vi: 'Danh bạ 62 nhân vật điều khiển, boss và NPC từ SLPS_031.77 kèm bảng chỉ số chuẩn PS1, chân dung đa dạng, kỹ năng và hỗ trợ.'
+					en: `All ${characters.length || 283} archive entries including 62 playable heroes, bosses, ROM units, and key story NPCs with PS1 status sheets, portrait variants, base stats, growth rates, skills, and dialogues.`,
+					ja: `SLPS_031.77登録の全ユニットと物語重要NPC（全${characters.length || 283}名・味方62名・ボス・NPC）のPS1ステータスシート、顔グラ差分、能力、成長率、習得スキル、会話を収録。`,
+					vi: `Danh bạ ${characters.length || 283} nhân vật gồm 62 anh hùng điều khiển, boss, đơn vị ROM và các NPC cốt truyện quan trọng kèm bảng chỉ số chuẩn PS1, chân dung, kỹ năng và hội thoại.`
 				})}
 			</p>
 		</div>
@@ -523,14 +525,22 @@
 								</h3>
 
 								<p class="truncate text-xs font-medium text-trs-ink">
-									{resolveClassName(ch.defaultClassId)}
-									{#if ch.baseLevel}
-										<span class="font-mono text-trs-muted">• Lv {ch.baseLevel}</span>
+									{#if ch.isPortraitOnlyNpc}
+										{ch.lore?.origin ? loc(ch.lore.origin) : loc({ en: 'Story NPC', ja: 'ストーリーNPC', vi: 'NPC Cốt truyện' })}
+									{:else}
+										{resolveClassName(ch.defaultClassId)}
+										{#if ch.baseLevel}
+											<span class="font-mono text-trs-muted">• Lv {ch.baseLevel}</span>
+										{/if}
 									{/if}
 								</p>
 
 								<div class="flex flex-wrap items-center gap-1 pt-0.5">
-									{#if ch.titles.length > 0}
+									{#if ch.isPortraitOnlyNpc}
+										<span class="truncate rounded bg-trs-surface-alt px-1.5 py-0.5 text-[10px] font-medium text-trs-muted">
+											{loc({ en: 'Story NPC', ja: 'ストーリーNPC', vi: 'NPC Cốt truyện' })}
+										</span>
+									{:else if ch.titles.length > 0}
 										<span class="truncate rounded bg-trs-surface-alt px-1.5 py-0.5 text-[10px] font-medium text-trs-muted">
 											{loc(ch.titles[0])}
 										</span>
@@ -601,6 +611,23 @@
 									<div class="text-[9px] font-semibold text-trs-muted uppercase">AGI</div>
 								</div>
 							</div>
+						{:else if ch.isPortraitOnlyNpc}
+							<div
+								class="grid grid-cols-2 border-t border-trs-border bg-trs-surface-alt/80 px-3 py-2 text-center text-[11px]"
+							>
+								<div>
+									<div class="font-mono font-bold text-trs-ink">{ch.dialogueRefs?.length ?? 0}</div>
+									<div class="text-[9px] font-semibold text-trs-muted uppercase">
+										{loc({ en: 'Dialogues', ja: '会話', vi: 'Hội thoại' })}
+									</div>
+								</div>
+								<div>
+									<div class="font-mono font-bold text-trs-ink">{ch.portraitId ?? '—'}</div>
+									<div class="text-[9px] font-semibold text-trs-muted uppercase">
+										{loc({ en: 'Portrait', ja: '顔グラ', vi: 'Chân dung' })}
+									</div>
+								</div>
+							</div>
 						{/if}
 					</button>
 				{/each}
@@ -656,7 +683,9 @@
 					</div>
 				{:else if col.key === 'defaultClassId'}
 					<span class="text-xs font-medium text-trs-ink">
-						{resolveClassName(row.defaultClassId)}
+						{row.isPortraitOnlyNpc
+							? loc({ en: 'Story NPC', ja: 'ストーリーNPC', vi: 'NPC Cốt truyện' })
+							: resolveClassName(row.defaultClassId)}
 					</span>
 				{:else if col.key === 'baseLevel'}
 					<span class="font-mono text-xs text-trs-ink">{row.baseLevel ?? '—'}</span>
@@ -669,6 +698,11 @@
 						<span class="rounded-full border px-2 py-0.5 text-[10px] font-semibold {roleBadgeClasses(role)}">
 							{roleLabel(role)}
 						</span>
+						{#if row.isPortraitOnlyNpc && row.lore?.origin}
+							<span class="rounded-full border border-trs-border bg-trs-surface-alt px-2 py-0.5 text-[10px] font-medium text-trs-ink">
+								{loc(row.lore.origin)}
+							</span>
+						{/if}
 						{#each row.titles as ti}
 							<span class="rounded-full border border-trs-border bg-trs-surface-alt px-2 py-0.5 text-[10px] font-medium text-trs-ink">
 								{loc(ti)}

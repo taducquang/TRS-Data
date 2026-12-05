@@ -24310,7 +24310,7 @@
     },
     {
       "id": "EF004",
-      "charId": null,
+      "charId": 1011,
       "characterName": {
         "en": "Luna",
         "ja": "ルナ",
@@ -24460,7 +24460,7 @@
     },
     {
       "id": "EF019",
-      "charId": null,
+      "charId": 1005,
       "characterName": {
         "en": "Ellet",
         "ja": "エレット",
@@ -24490,11 +24490,11 @@
     },
     {
       "id": "EF022",
-      "charId": null,
+      "charId": 1003,
       "characterName": {
-        "en": "Elder Woman",
-        "ja": "老婆",
-        "vi": "Bà lão"
+        "en": "Admiral Vals",
+        "ja": "ヴァルス提督",
+        "vi": "Đô đốc Vals"
       },
       "portraitPath": "assets/sprites/portraits/EF022/portrait.webp"
     },
@@ -24660,7 +24660,7 @@
     },
     {
       "id": "EF041",
-      "charId": null,
+      "charId": 1013,
       "characterName": {
         "en": "Dance Master",
         "ja": "踊りの師匠",
@@ -25340,7 +25340,7 @@
     },
     {
       "id": "EF132",
-      "charId": null,
+      "charId": 1001,
       "characterName": {
         "en": "Eugen",
         "ja": "オイゲン",
@@ -25430,7 +25430,7 @@
     },
     {
       "id": "EF143",
-      "charId": null,
+      "charId": 1002,
       "characterName": {
         "en": "Queen Liza",
         "ja": "リーザ王妃",
@@ -26150,7 +26150,7 @@
     },
     {
       "id": "EF247",
-      "charId": null,
+      "charId": 1014,
       "characterName": {
         "en": "Boyce",
         "ja": "ボイス",
@@ -26790,7 +26790,7 @@
     },
     {
       "id": "EF365",
-      "charId": null,
+      "charId": 1015,
       "characterName": {
         "en": "Dojo Master",
         "ja": "道場師範",
@@ -26810,11 +26810,11 @@
     },
     {
       "id": "EF367",
-      "charId": null,
+      "charId": 1004,
       "characterName": {
-        "en": "Fleet Captain",
-        "ja": "船長",
-        "vi": "Thuyền trưởng"
+        "en": "Bishop Law",
+        "ja": "ロウ司祭",
+        "vi": "Tư tế Law"
       },
       "portraitPath": "assets/sprites/portraits/EF367/portrait.webp"
     },
@@ -26830,7 +26830,7 @@
     },
     {
       "id": "EF370",
-      "charId": null,
+      "charId": 1009,
       "characterName": {
         "en": "Prince Ronald",
         "ja": "ロナルド王子",
@@ -26920,11 +26920,11 @@
     },
     {
       "id": "EF383",
-      "charId": null,
+      "charId": 1006,
       "characterName": {
-        "en": "Royal Envoy",
-        "ja": "王室使者",
-        "vi": "Sứ giả hoàng gia"
+        "en": "Count Tatus",
+        "ja": "タトゥス公爵",
+        "vi": "Công tước Tatous"
       },
       "portraitPath": "assets/sprites/portraits/EF383/portrait.webp"
     },
@@ -26940,7 +26940,7 @@
     },
     {
       "id": "EF385",
-      "charId": null,
+      "charId": 1008,
       "characterName": {
         "en": "Sir Albert",
         "ja": "騎士アルバート",
@@ -27002,9 +27002,9 @@
       "id": "EF393",
       "charId": null,
       "characterName": {
-        "en": "Royal Advisor",
-        "ja": "王室参謀",
-        "vi": "Cố vấn hoàng gia"
+        "en": "Mayor of Rimne",
+        "ja": "リムネー市長",
+        "vi": "Thị trưởng Rimne"
       },
       "portraitPath": "assets/sprites/portraits/EF393/portrait.webp"
     },
@@ -27180,7 +27180,7 @@
     },
     {
       "id": "EF425",
-      "charId": null,
+      "charId": 1007,
       "characterName": {
         "en": "Princess Maeve",
         "ja": "メーヴ王女",
@@ -27650,11 +27650,11 @@
     },
     {
       "id": "EF546",
-      "charId": null,
+      "charId": 1012,
       "characterName": {
-        "en": "Martha / Townswoman",
-        "ja": "マルタ／町の女性",
-        "vi": "Martha / Phụ nữ"
+        "en": "Martha",
+        "ja": "マルタ",
+        "vi": "Martha"
       },
       "portraitPath": "assets/sprites/portraits/EF546/portrait.webp"
     },

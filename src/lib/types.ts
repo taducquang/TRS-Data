@@ -151,6 +151,7 @@ export interface Character {
 	role?: 'playable' | 'boss' | 'npc';
 	rosterGroup?: CharacterRosterGroup;
 	isPlayable: boolean;
+	isPortraitOnlyNpc?: boolean;
 	isFemale?: boolean;
 	rosterOrder: number | null;
 	portraitId: string | null;
