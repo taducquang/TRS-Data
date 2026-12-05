@@ -61,8 +61,10 @@
 
 	type TabId = 'weapons' | 'items' | 'classes' | 'skills' | 'terrains' | 'shops';
 	type PageSizeOption = 5 | 10 | 20;
+	type ShopPageSizeOption = 6 | 9 | 12;
 
 	const PAGE_SIZE_OPTIONS: readonly PageSizeOption[] = [5, 10, 20];
+	const SHOP_PAGE_SIZE_OPTIONS: readonly ShopPageSizeOption[] = [6, 9, 12];
 
 	const CLASS_TYPE_NAMES: Record<number, string> = {
 		0: 'Foot',
@@ -112,7 +114,7 @@
 
 	let shopSearch = $state('');
 	let shopKindFilter = $state<number | 'all'>('all');
-	let shopPageSize = $state<PageSizeOption>(10);
+	let shopPageSize = $state<ShopPageSizeOption>(9);
 	let shopPage = $state(1);
 
 	let itemsById = $derived(new Map(items.map((i) => [i.id, i])));
@@ -609,9 +611,10 @@
 	currentPage: number,
 	totalPages: number,
 	totalCount: number,
-	pageSize: PageSizeOption,
+	pageSize: number,
 	onPageChange: (p: number) => void,
-	onSizeChange: (s: PageSizeOption) => void
+	onSizeChange: (s: number) => void,
+	sizeOptions: readonly number[] = PAGE_SIZE_OPTIONS
 )}
 	<div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-trs-border/70 pt-3 text-xs">
 		<div class="flex flex-wrap items-center gap-3">
@@ -620,7 +623,7 @@
 			</span>
 			<div class="inline-flex items-center gap-1 rounded-lg border border-trs-border bg-trs-surface-alt px-2 py-1">
 				<span class="pr-1 font-semibold text-trs-muted">{t('db.perPage')}:</span>
-				{#each PAGE_SIZE_OPTIONS as sz}
+				{#each sizeOptions as sz}
 					<button
 						type="button"
 						onclick={() => onSizeChange(sz)}
@@ -934,10 +937,10 @@
 						(sz) => {
 							hoveredItem = null;
 							if (isWeaponTab) {
-								weaponPageSize = sz;
+								weaponPageSize = sz as PageSizeOption;
 								weaponPage = 1;
 							} else {
-								itemPageSize = sz;
+								itemPageSize = sz as PageSizeOption;
 								itemPage = 1;
 							}
 						}
@@ -1385,7 +1388,7 @@
 					</select>
 					<div class="inline-flex items-center gap-1 rounded-lg border border-trs-border bg-trs-bg/60 px-2 py-1">
 						<span class="pr-1 font-semibold text-trs-muted">{t('db.perPage')}:</span>
-						{#each PAGE_SIZE_OPTIONS as sz}
+						{#each SHOP_PAGE_SIZE_OPTIONS as sz}
 							<button
 								type="button"
 								onclick={() => (shopPageSize = sz)}
@@ -1491,9 +1494,10 @@
 						shopPageSize,
 						(p) => (shopPage = p),
 						(sz) => {
-							shopPageSize = sz;
+							shopPageSize = sz as ShopPageSizeOption;
 							shopPage = 1;
-						}
+						},
+						SHOP_PAGE_SIZE_OPTIONS
 					)}
 				</div>
 			</div>
