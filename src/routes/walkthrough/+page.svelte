@@ -54,6 +54,78 @@
 		label: string;
 	}
 
+	interface MapUnitPin {
+		charId: number;
+		name: LocalizedText;
+		portraitPath: string | null;
+		kind: 'boss' | 'recruit' | 'both';
+		x: number;
+		y: number;
+		offsetX: number;
+	}
+
+	let showMapUnitPins = $state(true);
+
+	function buildChapterUnitPins(ch: WalkthroughChapter): MapUnitPin[] {
+		const byChar = new Map<
+			number,
+			{
+				charId: number;
+				name: LocalizedText;
+				portraitPath: string | null;
+				kind: 'boss' | 'recruit' | 'both';
+				x: number;
+				y: number;
+			}
+		>();
+
+		for (const rec of ch.recruits ?? []) {
+			if (rec.isNewRecruit === false) continue;
+			if (!rec.charId || rec.mapX == null || rec.mapY == null) continue;
+			byChar.set(rec.charId, {
+				charId: rec.charId,
+				name: rec.name,
+				portraitPath: rec.portraitPath,
+				kind: 'recruit',
+				x: rec.mapX,
+				y: rec.mapY
+			});
+		}
+
+		for (const boss of ch.bosses ?? []) {
+			if (!boss.charId || boss.mapX == null || boss.mapY == null) continue;
+			const existing = byChar.get(boss.charId);
+			if (existing) {
+				existing.kind = 'both';
+			} else {
+				byChar.set(boss.charId, {
+					charId: boss.charId,
+					name: boss.name,
+					portraitPath: boss.portraitPath,
+					kind: 'boss',
+					x: boss.mapX,
+					y: boss.mapY
+				});
+			}
+		}
+
+		const byCoord = new Map<string, number[]>();
+		const list = [...byChar.values()];
+		for (let i = 0; i < list.length; i++) {
+			const k = `${list[i].x},${list[i].y}`;
+			const arr = byCoord.get(k);
+			if (arr) arr.push(i);
+			else byCoord.set(k, [i]);
+		}
+
+		return list.map((item, idx) => {
+			const group = byCoord.get(`${item.x},${item.y}`) ?? [idx];
+			const slotIdx = group.indexOf(idx);
+			const offsetX = group.length > 1 ? (slotIdx - (group.length - 1) / 2) * 0.65 : 0;
+			return { ...item, offsetX };
+		});
+	}
+
 	let wtData = $state<WalkthroughData | null>(null);
 	let characters = $state<Character[]>([]);
 	let classes = $state<TrsClass[]>([]);
@@ -902,6 +974,8 @@
 								<div class="space-y-4">
 									{#if ch.mapId}
 										{@const chMapMeta = mapIndexMap.get(ch.mapId.toUpperCase()) ?? null}
+										{@const unitPins = buildChapterUnitPins(ch)}
+										{@const hasDualPin = unitPins.some((p) => p.kind === 'both')}
 										{@const chHighlight =
 											activeHighlight && activeHighlight.chapterId === ch.id ? activeHighlight : null}
 										{@const pinTarget = chHighlight ? (chHighlight.to ?? chHighlight.from) : null}
@@ -928,6 +1002,43 @@
 													</span>
 												</div>
 												<div class="flex flex-wrap items-center gap-1.5">
+													{#if unitPins.length > 0}
+														<button
+															type="button"
+															onclick={() => (showMapUnitPins = !showMapUnitPins)}
+															aria-pressed={showMapUnitPins}
+															class="inline-flex items-center gap-1.5 rounded-md border px-2.5 py-0.5 text-[11px] font-bold transition {showMapUnitPins
+																? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
+																: 'border-[#8f7a3e] bg-[#faf5e8] text-[#5f4b32] hover:border-[#6e440c]'}"
+														>
+															<Users class="size-3" aria-hidden="true" />
+															<span>
+																{loc({
+																	en: `Unit Pins (${unitPins.length})`,
+																	ja: `ユニット表示 (${unitPins.length})`,
+																	vi: `Biểu tượng (${unitPins.length})`
+																})}
+															</span>
+														</button>
+														{#if showMapUnitPins}
+															<span class="hidden items-center gap-2 text-[10px] font-semibold text-trs-muted sm:inline-flex">
+																<span class="inline-flex items-center gap-1">
+																	<span class="size-2 rounded-full bg-[#1d754e]"></span>
+																	{loc({ en: 'Recruit', ja: '仲間', vi: 'Thu phục' })}
+																</span>
+																<span class="inline-flex items-center gap-1">
+																	<span class="size-2 rounded-full bg-[#9e2a2b]"></span>
+																	{loc({ en: 'Boss', ja: 'ボス', vi: 'Boss' })}
+																</span>
+																{#if hasDualPin}
+																	<span class="inline-flex items-center gap-1">
+																		<span class="size-2 rounded-full bg-[#d97706]"></span>
+																		{loc({ en: 'Recruitable Boss', ja: '説得ボス', vi: 'Boss thu phục' })}
+																	</span>
+																{/if}
+															</span>
+														{/if}
+													{/if}
 													{#if chHighlight}
 														<span
 															class="inline-flex items-center gap-1 rounded-full border border-[#9e2a2b]/45 bg-[#fdf2f0] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#9e2a2b]"
@@ -974,6 +1085,64 @@
 														loading="lazy"
 														class="pixelated block size-full object-fill"
 													/>
+													{#if showMapUnitPins && chMapMeta && unitPins.length > 0}
+														{#each unitPins as pin (`pin-${ch.id}-${pin.charId}`)}
+															{@const leftPct = Math.min(
+																97,
+																Math.max(3, ((pin.x + 0.5 + pin.offsetX) / chMapMeta.tilesX) * 100)
+															)}
+															{@const topPct = Math.min(
+																96,
+																Math.max(4, ((pin.y + 0.5) / chMapMeta.tilesY) * 100)
+															)}
+															{@const ringCls =
+																pin.kind === 'recruit'
+																	? 'border-2 border-[#1d754e] bg-[#eff8f3] ring-1 ring-black/65'
+																	: pin.kind === 'both'
+																		? 'border-2 border-[#d97706] bg-[#fef3c7] ring-2 ring-[#1d754e]'
+																		: 'border-2 border-[#9e2a2b] bg-[#fdf2f0] ring-1 ring-black/65'}
+															{@const kindText =
+																pin.kind === 'recruit'
+																	? loc({ en: 'New Recruit', ja: '新加入', vi: 'Thu phục mới' })
+																	: pin.kind === 'both'
+																		? loc({ en: 'Recruitable Boss', ja: '加入ボス', vi: 'Boss thu phục được' })
+																		: loc({ en: 'Boss', ja: 'ボス', vi: 'Boss' })}
+															<button
+																type="button"
+																onclick={() => {
+																	const c = charById.get(pin.charId);
+																	if (c) inspectedChar = c;
+																}}
+																aria-label="{loc(pin.name)} ({kindText}) ({pin.x},{pin.y})"
+																class="group absolute z-10 -translate-x-1/2 -translate-y-1/2 focus:z-30 hover:z-30 focus:outline-none"
+																style="left: {leftPct}%; top: {topPct}%;"
+															>
+																<span
+																	class="block size-6 overflow-hidden rounded-full shadow-md transition-transform duration-150 group-hover:scale-125 group-focus-visible:scale-125 sm:size-7 {ringCls}"
+																>
+																	{#if pin.portraitPath}
+																		<img
+																			src={assetUrl(pin.portraitPath)}
+																			alt={loc(pin.name)}
+																			loading="lazy"
+																			class="pixelated size-full object-cover object-top"
+																		/>
+																	{:else}
+																		<span class="flex size-full items-center justify-center font-display text-[10px] font-bold text-[#2b1e10]">
+																			{loc(pin.name).slice(0, 1)}
+																		</span>
+																	{/if}
+																</span>
+																<span
+																	class="pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap rounded border border-[#2c2010] bg-[#2b1e10]/95 px-2 py-0.5 text-[10px] font-semibold text-[#f6efd9] opacity-0 shadow-md transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 {topPct < 18
+																		? 'top-full mt-1'
+																		: 'bottom-full mb-1'}"
+																>
+																	{loc(pin.name)} • {kindText} ({pin.x},{pin.y})
+																</span>
+															</button>
+														{/each}
+													{/if}
 													{#if chHighlight && chMapMeta}
 														{@render coordOverlay(chHighlight, chMapMeta, ch.id)}
 														{#if pinTarget}

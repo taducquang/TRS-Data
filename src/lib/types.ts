@@ -384,6 +384,8 @@ export interface ChapterUnitEntry {
 	level: number;
 	isNewRecruit?: boolean;
 	recruitLevel?: number | null;
+	mapX?: number | null;
+	mapY?: number | null;
 	skills: Array<{ id: number; name: LocalizedText }>;
 	items: Array<{ id: number; name: LocalizedText; uses?: number; drop?: boolean }>;
 	drops: Array<{ id: number; name: LocalizedText }>;

@@ -127,7 +127,9 @@
             "en": "Starting Allies (G0 (17..20, 3)): (18,3) Runan (Night Lord Lv2",
             "ja": "第1章 — 解放軍の主人公として初期配置から参戦。",
             "vi": "Chương 1 — Nhân vật chính khởi đầu cùng Quân Giải phóng."
-          }
+          },
+          "mapX": 18,
+          "mapY": 3
         },
         {
           "charId": 2,
@@ -184,7 +186,9 @@
             "en": "(20,3) Garo (Pirate Lv7",
             "ja": "第1章 — リュナンと共に初期配置から参戦。",
             "vi": "Chương 1 — Xuất trận ngay đầu màn cùng Runan."
-          }
+          },
+          "mapX": 20,
+          "mapY": 3
         },
         {
           "charId": 3,
@@ -232,7 +236,9 @@
             "en": "(17,3) Kreiss (Rook Knight Lv2, Javelin (32), Iron Sword (50))",
             "ja": "第1章 — リュナンと共に初期配置から参戦。",
             "vi": "Chương 1 — Xuất trận ngay đầu màn cùng Runan."
-          }
+          },
+          "mapX": 17,
+          "mapY": 3
         },
         {
           "charId": 4,
@@ -280,7 +286,9 @@
             "en": "(19,3) Arkis (Rook Knight Lv2, Slim Lance (50), Iron Sword (50))",
             "ja": "第1章 — リュナンと共に初期配置から参戦。",
             "vi": "Chương 1 — Xuất trận ngay đầu màn cùng Runan."
-          }
+          },
+          "mapX": 19,
+          "mapY": 3
         },
         {
           "charId": 5,
@@ -327,7 +335,9 @@
             "en": "Sasha (Princess Lv1. Have Runan talk to Sasha (: (5) & (6)) to recruit both mid-map, or keep both alive to Clear (also executes (5) & (6)).",
             "ja": "第1章 — 1ターン目にケイトと共に自動加入。",
             "vi": "Chương 1 — Tự động gia nhập ở Lượt 1 cùng Kate."
-          }
+          },
+          "mapX": 0,
+          "mapY": 10
         },
         {
           "charId": 6,
@@ -402,7 +412,9 @@
             "en": "Sasha (Princess Lv1. Have Runan talk to Sasha (: (5) & (6)) to recruit both mid-map, or keep both alive to Clear (also executes (5) & (6)).",
             "ja": "第1章 — 1ターン目にサーシャと共に加入。",
             "vi": "Chương 1 — Gia nhập ở Lượt 1 cùng Công chúa Sasha."
-          }
+          },
+          "mapX": 0,
+          "mapY": 9
         },
         {
           "charId": 10,
@@ -497,7 +509,9 @@
             "en": "(Scene cameo only) Codha (Duke Lv1, Estoc (22)(DROP)): spawns Turn 2 at (0,13)->(3,13) and leaves the map after ordering Russ to attack.",
             "ja": "クラス: デューク Lv1 ／ 技能: なし ／ 所持: エストック(22) ／ ドロップ: エストック",
             "vi": "Lớp: Duke Lv1 | Kỹ năng: Không có | Trang bị: Estoc (22) | Rơi đồ: Estoc"
-          }
+          },
+          "mapX": 0,
+          "mapY": 13
         },
         {
           "charId": 152,
@@ -533,7 +547,9 @@
             "en": "Russ (Armor Knight Lv3, spawns (0,12) Turn 2 in): Iron Sword (50) (Iron Sword), no drop . Moves out aggressively after Turn 2 / bridge lowers.",
             "ja": "クラス: アーマーナイト Lv3 ／ 技能: なし ／ 所持: てつの剣(50)",
             "vi": "Lớp: Armor Knight Lv3 | Kỹ năng: Không có | Trang bị: Thiết kiếm (50)"
-          }
+          },
+          "mapX": 0,
+          "mapY": 12
         }
       ],
       "tactics": {
@@ -1086,7 +1102,9 @@
             "en": "Julia (Swordfighter Lv1, Scimitar (33), Killing Edge (24)): Spawns automatically at (23,22) as Ally in (Turn 1 Open) .",
             "ja": "第2章 — リュナン軍合流イベントで加入。",
             "vi": "Chương 2 — Tự động gia nhập đội Runan."
-          }
+          },
+          "mapX": 23,
+          "mapY": 22
         },
         {
           "charId": 65,
@@ -1124,7 +1142,9 @@
             "en": "Plum (Priest Lv1, Heal (22)): Visit House (23,22) with Enteh ([09..12]: spawns Plum as Ally (23,22) and closes house!). Visit with Bartz first before Enteh enters to get Halberd (Pole Axe) without closing the house ([01..04]).",
             "ja": "第2章 — 民家訪問でバーツと共に加入。",
             "vi": "Chương 2 — Ghé nhà cùng Bartz."
-          }
+          },
+          "mapX": 23,
+          "mapY": 22
         }
       ],
       "bosses": [
@@ -1162,7 +1182,9 @@
             "en": "Yazam (Chief Bandit Leader Lv3, (2,5) fort): Scimitar (33) (Scimitar), no drop .",
             "ja": "クラス: とうもく Lv3 ／ 技能: なし ／ 所持: シミター(33)",
             "vi": "Lớp: Đầu mục Lv3 | Kỹ năng: Không có | Trang bị: Wanken (33)"
-          }
+          },
+          "mapX": 2,
+          "mapY": 5
         }
       ],
       "tactics": {
@@ -1299,7 +1321,9 @@
             "en": "Eritz / Eritz (Bronze Paladin Commando Knight Lv5, (24,15)): Steel Lance (60) (Steel Lance, atk=11 hit=75), Herb (3) (Herb), no drop .",
             "ja": "クラス: コマンドナイト Lv5 ／ 技能: なし ／ 所持: はがねのやり(60)・やくそう(3)",
             "vi": "Lớp: Comando Knight Lv5 | Kỹ năng: Không có | Trang bị: Cương thương (60), Tía tô (3)"
-          }
+          },
+          "mapX": 24,
+          "mapY": 15
         }
       ],
       "tactics": {
@@ -1531,7 +1555,9 @@
             "en": "Martel (Pegasus Knight Lv 3): Automatically joins at Turn 1 Open (spawns Ally (10,1)->(22,1)).",
             "ja": "第5章 — 2ターン目に増援として自動加入。",
             "vi": "Chương 5 — Xuất hiện ở Lượt 2 và tự động gia nhập."
-          }
+          },
+          "mapX": 10,
+          "mapY": 1
         },
         {
           "charId": 40,
@@ -1708,7 +1734,9 @@
             "en": "Raquel (Sniper Bow Master Lv 11): Visit NW House (2,2) (spawns Ally (2,2)). If Sasha visits ([08]), Raquel gets +50 support with Roger; if Luca (First Pick) visits first ([13..16]), Luca receives item 0x5040 (Web: +30 Crit Wooden Bow) without blocking Sasha/others from finishing",
             "ja": "第18章 — ルカで民家を訪問すると加入。",
             "vi": "Chương 18 — Cho Luca ghé nhà tại Chương 18."
-          }
+          },
+          "mapX": 2,
+          "mapY": 2
         },
         {
           "charId": 14,
@@ -1765,7 +1793,9 @@
             "en": "Vega (Swordfighter Lv 4): Deploy Julia (Turn 2 checks Julia alive [07] before spawning Vega as Enemy at (5,23)->(5,22) toward Julia!). Have Julia talk to Vega (-> scripted duel -> (14) recruits Vega, gives Julia Fruit , +60 support!). Warning: Vega will NOT attack Julia lethally",
             "ja": "第6章 — ジュリアで話しかける（または生存クリア）で加入。",
             "vi": "Chương 6 — Cho Julia nói chuyện (hoặc tha chết tới cuối màn)."
-          }
+          },
+          "mapX": 5,
+          "mapY": 23
         }
       ],
       "bosses": [
@@ -1838,7 +1868,9 @@
             "en": "Roger (Silver Paladin Lv5, (5,18) fort, Skills: Gale, Big Shield, City Fighter): Steel Lance (60) (Steel Lance), Armorslayer (22) (Armor Killer). DO NOT KILL! Killing Roger permanently prevents recruiting him on Map 7 (18).",
             "ja": "クラス: パラディン Lv5 ／ 技能: 疾風・大盾・街の戦士 ／ 所持: はがねのやり(60)・アーマーキラー(22)",
             "vi": "Lớp: Paladin Lv5 | Kỹ năng: Tật Phong, Đại Thuẫn, Chiến Binh Thành Thị | Trang bị: Cương thương (60), Trảm thiết kiếm (22)"
-          }
+          },
+          "mapX": 5,
+          "mapY": 18
         },
         {
           "charId": 21,
@@ -1884,7 +1916,9 @@
             "en": "Mel (Troubadour Lv3, (5,19) to/heals Roger): Estoc (22) , Heal (22) (Heal). DO NOT KILL! Killing Mel prevents her from joining in Map 6 and blocks Roger's Map 7 recruitment.",
             "ja": "クラス: トルバドール Lv3 ／ 技能: なし ／ 所持: エストック(22)・いやしの杖(22)",
             "vi": "Lớp: Troubadour Lv3 | Kỹ năng: Không có | Trang bị: Estoc (22), Hoa Đà (22)"
-          }
+          },
+          "mapX": 5,
+          "mapY": 19
         }
       ],
       "tactics": {
@@ -2043,7 +2077,9 @@
             "en": "Zieg (G4 [09] (10,7), Shadow Knight Dark Knight Lv 5): Runan talks to Zieg mid-map (Web WoD-verified; exact Talk->recruit script sits in SLPS, not BM05.events.json) .",
             "ja": "第5章 — リュナンまたはケイトで話しかけると加入。",
             "vi": "Chương 5 — Cho Runan hoặc Kate nói chuyện để thu phục."
-          }
+          },
+          "mapX": 10,
+          "mapY": 7
         },
         {
           "charId": 7,
@@ -2091,7 +2127,9 @@
             "en": "Maruju (Maruj , [02] (12,4) Civilian, Mage Lv1 toward Enteh, Wind (44), Miracle Charm (1)): Enteh talks to Maruju (Web WoD-verified) OR keep Maruju alive through Clear ([20] unconditionally runs (7) !).",
             "ja": "第2章 — リュナンで北西の村を訪問すると加入。",
             "vi": "Chương 2 — Cho Runan ghé ngôi làng góc trên bên trái."
-          }
+          },
+          "mapX": 12,
+          "mapY": 4
         }
       ],
       "bosses": [
@@ -2146,7 +2184,9 @@
             "en": "(Opening cutscene only) Guenchaos (Pontiff Diabolist Lv30, (8,6) , Skills: Life or Death, Warp, ★Zahhak (68)): Kills Bishop Eisenbach in , then both leave via leaves the map.",
             "ja": "クラス: デアボリスト Lv30 ／ 技能: 死生の技・ワープ ／ 所持: ★ザッハーク(68)",
             "vi": "Lớp: DEAPOLIST Lv30 | Kỹ năng: Tử Sinh, Dịch Chuyển | Trang bị: *Zahhak (68)"
-          }
+          },
+          "mapX": 8,
+          "mapY": 6
         },
         {
           "charId": 138,
@@ -2201,7 +2241,9 @@
             "en": "Dagon (Shadow Bishop Dark Bishop Lv12, (7,7) , Skills: Warp): Black Hole (12) (Black Hole, atk=4 hit=90 wt=15 rng=2-3 , drains HP/status!), ★Azoth (1) (Elixir — unstealable / no drop).",
             "ja": "クラス: あんこくしさい Lv12 ／ 技能: ワープ ／ 所持: ブラックホール(12)・★エリクサー(1)",
             "vi": "Lớp: Hắc ám tư tế Lv12 | Kỹ năng: Dịch Chuyển | Trang bị: Hố đen (12), *Elixir (1)"
-          }
+          },
+          "mapX": 7,
+          "mapY": 7
         }
       ],
       "tactics": {
@@ -2296,7 +2338,9 @@
             "en": "Mel (Troubadour Lv3, Estoc (22), Heal (22)): Spawns on Turn 2 at (23,23)->(20,21) as Ally , escorted by Narcus ((24,23)->(21,21), who departs via leaves the map). (Prerequisite: Mel survived Map 4; guides also recommend visiting (20,7) in Map 3). Special Promotion Item : Have Mel",
             "ja": "第4章 — 村訪問またはリュナン・エンテで会話して加入。",
             "vi": "Chương 4 — Ghé làng hoặc cho Runan/Enteh nói chuyện."
-          }
+          },
+          "mapX": 23,
+          "mapY": 23
         },
         {
           "charId": 19,
@@ -2351,7 +2395,9 @@
             "en": "Norton (Armor Knight Lv 4): Spawns Turn 3 at (24,0)->(24,1) ([00] Enemy) alongside 6 Codha soldiers (21..24, 0). Have Sasha talk to Norton to recruit him (Web WoD-verified; Talk->(19) not in EVENT*.json) .",
             "ja": "第4章 — サーシャまたはリュナンで会話（生存クリアでも加入）。",
             "vi": "Chương 4 — Cho Sasha hoặc Runan nói chuyện (hoặc tha chết)."
-          }
+          },
+          "mapX": 24,
+          "mapY": 0
         }
       ],
       "bosses": [
@@ -2389,7 +2435,9 @@
             "en": "Dommes (General Lv7, (1,22) SW): Iron Blade (50) (Iron Greatsword, atk=12 hit=60 wt=8), no drop .",
             "ja": "クラス: ジェネラル Lv7 ／ 技能: なし ／ 所持: てつの大剣(50)",
             "vi": "Lớp: General Lv7 | Kỹ năng: Không có | Trang bị: Đại thiết kiếm (50)"
-          }
+          },
+          "mapX": 1,
+          "mapY": 22
         }
       ],
       "tactics": {
@@ -2475,7 +2523,9 @@
             "en": "Thomas (Tom , G4 [04] (19,10) , Artilleryman Woodshooter Lv3, Bowgun (44)): Deploy Bartz (8) and have Bartz talk to Thomas (Web WoD/Serenes verified; Turn 2 plays Thomas dialogue; Talk->recruit trigger in SLPS) .",
             "ja": "第7章 — バーツで話しかけると加入。",
             "vi": "Chương 7 — Cho Bartz nói chuyện để thu phục."
-          }
+          },
+          "mapX": 19,
+          "mapY": 10
         },
         {
           "charId": 18,
@@ -2548,7 +2598,9 @@
             "en": "Roger ([03] (4,23)->(4,22), Silver Paladin Lv5..13] spawns a generic Codha rider). Deploy Mel (21) and have Mel talk to R",
             "ja": "第7章 — メルで話しかけると加入（未会話なら生存必要）。",
             "vi": "Chương 7 — Cho Mel nói chuyện với Roger trong trận."
-          }
+          },
+          "mapX": 4,
+          "mapY": 23
         }
       ],
       "bosses": [
@@ -2595,7 +2647,9 @@
             "en": "(Flees Turn 1) Codha (Duke Lv1, (3,4) , Estoc (22)(DROP)): Immediately flees via leaves the map in (Turn 1 Open)!",
             "ja": "クラス: デューク Lv1 ／ 技能: なし ／ 所持: エストック(22) ／ ドロップ: エストック",
             "vi": "Lớp: Duke Lv1 | Kỹ năng: Không có | Trang bị: Estoc (22) | Rơi đồ: Estoc"
-          }
+          },
+          "mapX": 3,
+          "mapY": 4
         },
         {
           "charId": 160,
@@ -2640,7 +2694,9 @@
             "en": "Berom (General Lv5, G4 [01] (3,5) -> moves onto (3,4) gate in [16]): Swordbreaker (8) (Sword Breaker) !",
             "ja": "クラス: ジェネラル Lv5 ／ 技能: なし ／ 所持: ソードブレイカー(8) ／ ドロップ: ソードブレイカー",
             "vi": "Lớp: General Lv5 | Kỹ năng: Không có | Trang bị: Đả phá kiếm (8) | Rơi đồ: Đả phá kiếm"
-          }
+          },
+          "mapX": 3,
+          "mapY": 5
         }
       ],
       "tactics": {
@@ -2872,7 +2928,9 @@
             "en": "(Guests Only) Holmes & Shigen appear at (17,2..3) in Open and leave immediately (leaves the map).",
             "ja": "第9章 — もう一人の主人公（ホームズ隊リーダー）として参戦。",
             "vi": "Chương 9 — Đồng nhân vật chính dẫn dắt Quân Holmes."
-          }
+          },
+          "mapX": 17,
+          "mapY": 2
         },
         {
           "charId": 38,
@@ -2927,7 +2985,9 @@
             "en": "(Guests Only) Holmes & Shigen appear at (17,2..3) in Open and leave immediately (leaves the map).",
             "ja": "第9章 — ホームズ隊の初期メンバーとして加入。",
             "vi": "Chương 9 — Gia nhập ngay cùng đội Holmes."
-          }
+          },
+          "mapX": 17,
+          "mapY": 2
         },
         {
           "charId": 20,
@@ -3398,7 +3458,9 @@
             "en": "Narcus (G5 [00] (20,13), Thief Lv 10): Prerequisite (Web WoD): Runan visited the right-most house (20,7) in Map 3 (checks story flag 0x165 [00..03]).",
             "ja": "第9章 — ギルド・リュナンとの会話イベントで加入。",
             "vi": "Chương 9 — Gia nhập qua sự kiện Hội cùng Runan."
-          }
+          },
+          "mapX": 20,
+          "mapY": 13
         }
       ],
       "bosses": [
@@ -3446,7 +3508,9 @@
             "en": "Chamos / Keimos (Seamus , General Lv18, (23,2) fort): Silver Sword (30) (Silver Sword), Steel Shield (3) (Steel Shield), no drop .",
             "ja": "クラス: ジェネラル Lv18 ／ 技能: なし ／ 所持: ぎんの剣(30)・はがねのたて(3)",
             "vi": "Lớp: General Lv18 | Kỹ năng: Không có | Trang bị: Ngân kiếm (30), Cương thuẫn (3)"
-          }
+          },
+          "mapX": 23,
+          "mapY": 2
         },
         {
           "charId": 138,
@@ -3501,7 +3565,9 @@
             "en": "Dagon (Turn 5 Replacement Boss) (Dagon , Shadow Bishop Dark Bishop Lv12, Skills: Warp): Spawns (23,1) on Turn 5 (or if Chamos still alive), kills Chamos in scripted combat , and moves to (23,2) ! Carries Elfire (25) (Hellfire!) , Black Hole (12) (Black Hole, 2–3 rng), Fruit (3)",
             "ja": "クラス: あんこくしさい Lv12 ／ 技能: ワープ ／ 所持: ブラックホール(12)・★エリクサー(1)",
             "vi": "Lớp: Hắc ám tư tế Lv12 | Kỹ năng: Dịch Chuyển | Trang bị: Hố đen (12), *Elixir (1)"
-          }
+          },
+          "mapX": 23,
+          "mapY": 1
         }
       ],
       "tactics": {
@@ -3598,7 +3664,9 @@
             "en": "Mintz & Rennie (Leonie , Archer Bow Fighter Lv3.",
             "ja": "第10章 — 民家訪問または生存クリアで加入。",
             "vi": "Chương 10 — Ghé nhà hoặc tha chết tới cuối màn."
-          }
+          },
+          "mapX": 21,
+          "mapY": 21
         },
         {
           "charId": 24,
@@ -3730,7 +3798,9 @@
             "en": "Mintz & Rennie (Leonie, Archer Bow Fighter Lv 3): Turn 4 : Mintz breaks away ((28)) toward Pavlov's SE fort (21,21), arriving around Turn 8 (Web WoD) (when reaching (21,21)).",
             "ja": "第10章 — レニー関連イベント後に生存のまま制圧すると加入。",
             "vi": "Chương 10 — Kích hoạt sự kiện Leonie và tha Mintz tới khi chiếm thành."
-          }
+          },
+          "mapX": 9,
+          "mapY": 1
         },
         {
           "charId": 41,
@@ -3844,7 +3914,9 @@
             "en": "Pavlov (Duke Lv3, (21,21) SE fort): Steel Blade (50) (Steel Greatsword) . Replaced on Turn 10 by identical Pavlov when stepping out of the fort (Steel Greatsword(DROP) preserved).",
             "ja": "クラス: デューク Lv3 ／ 技能: なし ／ 所持: はがねの大剣(50) ／ ドロップ: はがねの大剣",
             "vi": "Lớp: Duke Lv3 | Kỹ năng: Không có | Trang bị: Đại ngân kiếm (50) | Rơi đồ: Đại ngân kiếm"
-          }
+          },
+          "mapX": 21,
+          "mapY": 21
         },
         {
           "charId": 143,
@@ -3973,7 +4045,9 @@
             "en": "Ernst (North Mini-Boss / Retreats) (Ernst , Gold Paladin Gold Knight Lv30, (10,1) , Skills: Heaven Saint, Big Shield, Awareness, Charisma): Wardblade (16) , Javelin (32) , Levin Sword (23) , Shieldblade (22) , Magic Shield (4) , Silver Shield (2) , ★Wind Shield (0) . Leads the 1",
             "ja": "クラス: ゴールドナイト Lv30 ／ 技能: 天の聖星・大盾・見切り・カリスマ ／ 所持: ホーリーソード(16)・てやり(32)・サンダーソード(23)・シールドソード(22)・まほうのたて(4)・ぎんのたて(2)・☆かぜのたて(0)",
             "vi": "Lớp: Gold Knight Lv30 | Kỹ năng: Thiên Thánh Tinh, Đại Thuẫn, Nhìn Thấu, Uy Quyền | Trang bị: Langrisser (16), Lao ném (32), Lôi kiếm (23), Thủ hộ kiếm (22), Ma thuẫn (4), Ngân thuẫn (2), Phong thuẫn (0)"
-          }
+          },
+          "mapX": 10,
+          "mapY": 1
         },
         {
           "charId": 28,
@@ -4038,7 +4112,9 @@
             "en": "Mintz (G4 [08] (9,1) , Black Paladin Black Knight Lv9, Skills: Life or Death -> (28) on Turn 4): Killer Lance (32) , Iron Sword (50) , Leather Shield (4) .",
             "ja": "クラス: ブラックナイト Lv9 ／ 技能: 死生の技 ／ 所持: ニードルスピア(32)・てつの剣(50)・かわのたて(4)",
             "vi": "Lớp: Black Knight Lv9 | Kỹ năng: Tử Sinh | Trang bị: Gaeborg (32), Thiết kiếm (50), Bì thuẫn (4)"
-          }
+          },
+          "mapX": 9,
+          "mapY": 1
         }
       ],
       "tactics": {
@@ -4265,7 +4341,9 @@
             "en": "Samson — : Axe Fighter Lv 6 (Killer Axe (40), Fruit (3), Leather Shield (4)). Spawns at Turn 1 at ((2,1)/(2,3)), ready outside Alicia's cell; talks with Alicia .",
             "ja": "第13〜14章（ホームズ編）— オークスの町イベント後に加入。",
             "vi": "Chương 13–14 (Tuyến Holmes) — Gia nhập sau sự kiện Thị trấn Oaks."
-          }
+          },
+          "mapX": 2,
+          "mapY": 1
         },
         {
           "charId": 72,
@@ -4303,7 +4381,9 @@
             "en": "Alicia — : Mage Lv 3 (★Dire Thunder (62)). Starts locked/beside Samson in ((2,1)/(2,3)); automatically joins alongside Samson, has talk with Samson. (Cross-event note : later awards Alicia ★Sylphid Sylpheed).",
             "ja": "第13章（ホームズ編）— マップ攻略イベントで加入。",
             "vi": "Chương 13 (Tuyến Holmes) — Gia nhập tại Chương 13."
-          }
+          },
+          "mapX": 2,
+          "mapY": 3
         }
       ],
       "bosses": [
@@ -4320,7 +4400,9 @@
             "en": "Bandit Leader (Lv 17, holds Silver Sword).",
             "ja": "山賊頭（Lv 17・銀の剣を所持）。",
             "vi": "Thủ lĩnh Sơn tặc (Lv 17, giữ Silver Sword)."
-          }
+          },
+          "mapX": 17,
+          "mapY": 5
         }
       ],
       "tactics": {
@@ -4417,7 +4499,9 @@
             "en": "Attrom — : Fighter Lv 3 (Iron Sword (50)). Placed in (7,9) near the ship/harbor vanguard at start; keep him alive until Seize (7,7) (checks for Attrom 0x55 = 85!). Web guides confirm talking to him with Holmes / keeping him alive recruits him (reunion with his sister Lyria motiva",
             "ja": "第19章 — ホームズとの会話イベントで加入。",
             "vi": "Chương 19 — Tự động gia nhập qua đối thoại với Holmes."
-          }
+          },
+          "mapX": 7,
+          "mapY": 9
         }
       ],
       "bosses": [
@@ -4434,7 +4518,9 @@
             "en": "Dark Bishop commanding Mars Harbor vanguard (Lv 3).",
             "ja": "マーズの港に現れる闇司祭（Lv 3）。",
             "vi": "Hắc Tư tế chỉ huy tiền quân Cảng Mars (Lv 3)."
-          }
+          },
+          "mapX": 7,
+          "mapY": 7
         }
       ],
       "tactics": {
@@ -4624,7 +4710,9 @@
             "en": "Krishna — Swordfighter Lv 1 (Main Gauche (14), 2x Miracle Charm, Herb (3)). Starts at [15] (23,3) (BM106). At Turn 0 / script-region cross (: Renee pushed overboard; (Krishna) if Attrom 0x55 checked), she converts to ally!",
             "ja": "第12〜16章（ホームズ編）— メルメル洞窟・救出イベントで加入。",
             "vi": "Chương 12 / 16 (Tuyến Holmes) — Gia nhập tại Hang Mermel."
-          }
+          },
+          "mapX": 23,
+          "mapY": 3
         },
         {
           "charId": 146,
@@ -4707,7 +4795,9 @@
             "en": "Maerchen — conditionally recruitable (/ : (146) -> (146) checking Attrom, Krishna, Shigen!). Wait — web guides emphasize not killing Maerchen if you want him to join (or talking/sparing until he retreats/joins via Attrom/Shigen).",
             "ja": "第11〜20章 — 倒さずに会話イベントを進めると加入。",
             "vi": "Chương 11–20 — Tha chết và nói chuyện với Maerchen để thu phục."
-          }
+          },
+          "mapX": 22,
+          "mapY": 2
         }
       ],
       "bosses": [
@@ -4790,7 +4880,9 @@
             "en": "Maerchen , Bandit Leader (Chief), Lv 15, at (22,2) | Scimitar (33) , Fruit (3) , Iron Shield (4) . (Recruitable? Wait: & run (146) -> conditional (146) checking Attrom 0x55 , Krishna 0x57 , Shigen 0x26 ! Wait : Maerchen actually joins Holmes if specific conditions hold — web guid",
             "ja": "クラス: とうもく Lv15 ／ 技能: 盗む・すりとる・かぎあけ ／ 所持: シミター(33)・いやしのかじつ(3)・てつのたて(4)",
             "vi": "Lớp: Đầu mục Lv15 | Kỹ năng: Ăn Trộm, Cướp Bóc, Mở Khóa | Trang bị: Wanken (33), Phật thủ (3), Thiết thuẫn (4)"
-          }
+          },
+          "mapX": 22,
+          "mapY": 2
         }
       ],
       "tactics": {
@@ -5050,7 +5142,9 @@
             "en": "Frau (Pegasus Knight Lv 1, Javelin, Herb) & Sun (San, Rook Knight Lv 2, Dagger, Slim Lance): (Turn 1 / map start) checks Attrom flag (0x55) and spawns Frau & Sun (SPAWN_UNIT (11,12) + move, (0234)). Keep both alive / talk (allows Martel to recruit Frau) and on Seize (10,9) perman",
             "ja": "第15章（ホームズ編）— マーテルでフラウに話しかけると加入。",
             "vi": "Chương 15 (Tuyến Holmes) — Cho Martel nói chuyện với Frau."
-          }
+          },
+          "mapX": 11,
+          "mapY": 12
         },
         {
           "charId": 33,
@@ -5107,7 +5201,9 @@
             "en": "Frau (Pegasus Knight Lv 1, Javelin , Herb) & Sun (San , Rook Knight Lv 2, Dagger , Slim Lance): (Turn 1 / map start) checks Attrom flag (0x55) and spawns Frau & Sun (SPAWN_UNIT (11,12) + move, (0234)). Keep both alive / talk (allows Martel to recruit Frau) and on Seize (1",
             "ja": "第15章（ホームズ編）— フラウでサンに話しかけると加入。",
             "vi": "Chương 15 (Tuyến Holmes) — Cho Frau nói chuyện với San."
-          }
+          },
+          "mapX": 11,
+          "mapY": 12
         },
         {
           "charId": 75,
@@ -5327,7 +5423,9 @@
             "en": "Marmel Lord (of Mermel), Arch Opus (Arch Mogall), Lv 10 | Weapon: Thoron (20)* (God Hand — DROPS) | Item: ★Azoth (1) (auto-revive Elixir!) .",
             "ja": "クラス: アークオープス Lv10 ／ 技能: なし ／ 所持: ゴッドアハンド(20)・★エリクサー(1) ／ ドロップ: ゴッドアハンド",
             "vi": "Lớp: Arch Orpuss Lv10 | Kỹ năng: Không có | Trang bị: Điện kích (20), *Elixir (1) | Rơi đồ: Điện kích"
-          }
+          },
+          "mapX": 8,
+          "mapY": 15
         }
       ],
       "tactics": {
@@ -5732,7 +5830,9 @@
             "en": "Barbarossa , General , Lv 36, at (14,10) | Weapon: Slayer Sword (30) (Solar Sword / Sol) | Item: Magic Shield (4) (Magic Shield) . (Note: has=0 — he self-destructs/withdraws at Turn 30 via !)",
             "ja": "クラス: ジェネラル Lv36 ／ 技能: 天の聖星・大盾・見切り・カリスマ・森の戦士 ／ 所持: ソルの剣(30)・まほうのたて(4)",
             "vi": "Lớp: General Lv36 | Kỹ năng: Thiên Thánh Tinh, Đại Thuẫn, Nhìn Thấu, Uy Quyền, Chiến Binh Rừng | Trang bị: Nhật kiếm (30), Ma thuẫn (4)"
-          }
+          },
+          "mapX": 14,
+          "mapY": 10
         },
         {
           "charId": 163,
@@ -5768,7 +5868,9 @@
             "en": "Mahoba (Mahovah , at (13,10) -> moves), Dark Priest (Mage), Lv 10 | Weapon: Harpy (12) (Harpy Staff). Accompanied by 2 Dark Priests Lv 6/3 (Ogre Ogre Staff & Zombie Zombie Staff) at (23,2) & (23,21) .",
             "ja": "クラス: きとうし Lv10 ／ 技能: なし ／ 所持: ハーピィの杖(12)",
             "vi": "Lớp: Thầy bùa Lv10 | Kỹ năng: Không có | Trang bị: Trượng Harpy (12)"
-          }
+          },
+          "mapX": 13,
+          "mapY": 10
         }
       ],
       "tactics": {
@@ -5899,7 +6001,9 @@
             "en": "Lofal (Raphael) — /: King Knight Lv 25 (Slim Sword (46) , Knight Crest (1) Knight Proof!). Spawns Turn 1 at (11,3) ((68) happens in on Seize (6,12) if alive — guides note Runan/Sasha talk to him and he helps defend the northern town with unarmed/dagger stats, so protect him",
             "ja": "第23章／36章 — 23章で一時加入後、36章で正式合流。",
             "vi": "Chương 23 / 36 — Tạm gia nhập Chương 23; chính thức quay lại Chương 36."
-          }
+          },
+          "mapX": 11,
+          "mapY": 3
         }
       ],
       "bosses": [],
@@ -6290,7 +6394,9 @@
             "en": "Civilian Guests Only (Turn 6): Sennet (Prince Lv22, Luna, Miracle Charm), Tia (Leda Princess Lv22, ★Canticle, Miracle Charm), Richard (Royal Knight Lv32, Blessed Lance, Magic Shield), Katina (Katrina, Swordmaster Lv30, ★Lukuud, Miracle Charm) , Alfred (Sage Lv35, Wind, Tornado, E",
             "ja": "第32章 — マーテルまたはフラウで話しかけると加入。",
             "vi": "Chương 32 — Cho Martel hoặc Frau nói chuyện."
-          }
+          },
+          "mapX": 0,
+          "mapY": 14
         }
       ],
       "bosses": [
@@ -6357,7 +6463,9 @@
             "en": "Kranion : Evil Dragon (Earth Dragon) Lv30, Skills: Frontier Fighter (Frontiersman/Frontier), Weapons: ★Breath[110] , ★Fierce Breath[112] , Item: ★Dragon Skin[159] (+40 DEF/RES, immune to crits & effective dmg — essentially unkillable in Ch 21). Warps out Turn 5 .",
             "ja": "クラス: イビルドラゴン Lv1 ／ 技能: 辺境の戦士 ／ 所持: ☆ブレスL(0)・☆ブレスS(0)・☆聖竜のウロコ(0)",
             "vi": "Lớp: EVIL DRAGON Lv1 | Kỹ năng: Chiến Binh Biên Cương | Trang bị: Mukhavāta L (0), Mukhavāta S (0), Vảy Thánh long (0)"
-          }
+          },
+          "mapX": 12,
+          "mapY": 9
         },
         {
           "charId": 139,
@@ -6410,7 +6518,9 @@
             "en": "Guenchaos : Diabolist (Pontiff) Lv30, Skills: Life or Death, Warp, Weapon: ★Zahhak[103] (Zahhak). Spawns Turn 5 (@(12,8)), immediately warps out to (8,3) with Kranion.",
             "ja": "クラス: デアボリスト Lv30 ／ 技能: 死生の技・ワープ ／ 所持: ★ザッハーク(68)",
             "vi": "Lớp: DEAPOLIST Lv30 | Kỹ năng: Tử Sinh, Dịch Chuyển | Trang bị: *Zahhak (68)"
-          }
+          },
+          "mapX": 12,
+          "mapY": 8
         }
       ],
       "tactics": {
@@ -6544,7 +6654,9 @@
             "en": "Zachariah : Joins upon clearing Map 22 (: checks Lionheart alive; + REQ_FLAG(1414/1412) -> (88) adds Zachariah to party as , General Lv23!).",
             "ja": "第21章 — マップクリア後にリュナン軍へ自動加入。",
             "vi": "Chương 21 — Tự động gia nhập đội Runan sau Chương 21."
-          }
+          },
+          "mapX": 15,
+          "mapY": 18
         }
       ],
       "bosses": [
@@ -6609,7 +6721,9 @@
             "en": "Zachariah : General Lv20, Skills: Big Shield, City Fighter (Big Shield , Re-Move), Weapon: Silver Sword[4] , Item: Elixir[131] . Guards (10,9) (PG[5]). Non-lethal story clear / recruits if conditions met!",
             "ja": "クラス: ジェネラル Lv20 ／ 技能: 大盾・街の戦士 ／ 所持: ぎんの剣(30)・いやしのしずく(3)",
             "vi": "Lớp: General Lv20 | Kỹ năng: Đại Thuẫn, Chiến Binh Thành Thị | Trang bị: Ngân kiếm (30), Cam lồ (3)"
-          }
+          },
+          "mapX": 15,
+          "mapY": 18
         }
       ],
       "tactics": {
@@ -6795,7 +6909,9 @@
             "en": "Map 19 (Holmes Route) — Meriel talks to Rishel.",
             "ja": "第19章（ホームズ編）— メリエルで話しかけると加入。",
             "vi": "Chương 19 (Tuyến Holmes) — Cho Meriel nói chuyện với Rishel."
-          }
+          },
+          "mapX": 10,
+          "mapY": 5
         },
         {
           "charId": 32,
@@ -6839,7 +6955,9 @@
             "en": "Narcus & Bud: Turn 6 : Checks (FLAG 370 = Narcus recruited earlier?!) & (Rishel [35] alive/condition!). Spawns Narcus @(18,0) + moves/dialogues with Holmes, then spawns Bud @(12,1) , both move to (18..19, 1), and Narcus leaves again (leaves the map 13 at (18,0) — Narcus returns i",
             "ja": "第15章（ホームズ編）— ブラード砂漠のイベントで加入。",
             "vi": "Chương 15 (Tuyến Holmes) — Gia nhập qua sự kiện tại Ốc đảo Brahd."
-          }
+          },
+          "mapX": 12,
+          "mapY": 1
         }
       ],
       "bosses": [
@@ -6886,7 +7004,9 @@
             "en": "Ahab : Duke Lv18, Weapon: Brave Sword[11] (DROP , 70 uses!) . Stationed at (10,4) / north gate.",
             "ja": "クラス: デューク Lv18 ／ 技能: なし ／ 所持: マスターソード(70) ／ ドロップ: マスターソード",
             "vi": "Lớp: Duke Lv18 | Kỹ năng: Không có | Trang bị: Yūsha no Ken (70) | Rơi đồ: Yūsha no Ken"
-          }
+          },
+          "mapX": 10,
+          "mapY": 4
         },
         {
           "charId": 35,
@@ -6949,7 +7069,9 @@
             "en": "Rishel (if loaded, appears as Red/Enemy unit [12] on (10,5) !) : Mage Lv8, Skills: Earth Saint, Gale (Earth Saint , etc.), Weapons: ★Sunflame[95] , Meteor[83] . Do NOT kill Rishel if recruiting/preserving him (FE WoD notes enemies stay passive until provoked / conditi",
             "ja": "クラス: まどうし Lv8 ／ 技能: 地の聖星・疾風 ／ 所持: ☆サンフレイム(70)・メティオール(15)",
             "vi": "Lớp: Ma đạo sĩ Lv8 | Kỹ năng: Địa Thánh Tinh, Tật Phong | Trang bị: Fala Flame (70), Tejah Samvartani (15)"
-          }
+          },
+          "mapX": 10,
+          "mapY": 5
         }
       ],
       "tactics": {
@@ -7050,7 +7172,9 @@
             "en": "Dholm : Duke Lv17, Weapon: Estoc[6] , Item: Magic Shield[168] (DROP , 4 uses) . Spawns Turn 5 on Seize tile (23,22) alongside Soldier Lv12 (Steel Lance , Bridge Key[173] (DROP)) @(22,22) .",
             "ja": "クラス: デューク Lv17 ／ 技能: なし ／ 所持: エストック(22)・まほうのたて(4) ／ ドロップ: まほうのたて",
             "vi": "Lớp: Duke Lv17 | Kỹ năng: Không có | Trang bị: Estoc (22), Ma thuẫn (4) | Rơi đồ: Ma thuẫn"
-          }
+          },
+          "mapX": 23,
+          "mapY": 22
         }
       ],
       "tactics": {
@@ -7308,7 +7432,9 @@
             "en": "Leteena (Letena) vs Rebecca — Mutually Exclusive House ROM (7, 22) / BL (7, 1) (->): Leteena joins IF AND ONLY IF: All prior hidden Leteena chain flags (FLAG 1033 == 1 — Kreiss & Arkis in Holmes squad Ch 8, Kreiss visits Verje w/ Healing Drop/Amulet after Map 10/",
             "ja": "第25章 — レティーナイベント達成＋クライスがボス撃破後に(7,22)訪問。",
             "vi": "Chương 25 — Hoàn thành chuỗi Letena + Kreiss hạ boss & vào nhà (7,22)."
-          }
+          },
+          "mapX": 7,
+          "mapY": 22
         },
         {
           "charId": 70,
@@ -7365,7 +7491,9 @@
             "en": "Rebecca joins IF: FLAG 1033 == 0 (in). Spawns Rebecca (Priest Lv3. (Anyone can visit (7,22) for Rebecca if 1033 == 0.)",
             "ja": "第25章 — レティーナ条件未達成時に民家(7,22)で加入。",
             "vi": "Chương 25 — Ghé Nhà (7,22) nếu không làm chuỗi sự kiện Letena."
-          }
+          },
+          "mapX": 7,
+          "mapY": 22
         }
       ],
       "bosses": [
@@ -7403,7 +7531,9 @@
             "en": "Zeff (Zepp): General Lv23, Weapon: Silver Sword[4] , aiSub=34 , guards North Castle (24,2) via . Meanwhile, South Castle (22,21) is defended/visited by Condor Squad : Simon : Dragon Knight Lv21, Spear , Fruit , Steel Shield .",
             "ja": "クラス: ジェネラル Lv23 ／ 技能: なし ／ 所持: ぎんの剣(30)",
             "vi": "Lớp: General Lv23 | Kỹ năng: Không có | Trang bị: Ngân kiếm (30)"
-          }
+          },
+          "mapX": 24,
+          "mapY": 2
         },
         {
           "charId": 170,
@@ -7459,7 +7589,9 @@
             "en": "Zeff (Zepp): General Lv23, Weapon: Silver Sword[4] , aiSub=34 , guards North Castle (24,2) via . Meanwhile, South Castle (22,21) is defended/visited by Condor Squad : Simon : Dragon Knight Lv21, Spear , Fruit , Steel Shield .",
             "ja": "クラス: ドラゴンナイト Lv21 ／ 技能: なし ／ 所持: ジャベリン(30)・いやしのかじつ(3)・はがねのたて(3)",
             "vi": "Lớp: Dragon Knight Lv21 | Kỹ năng: Không có | Trang bị: Gungnir (30), Phật thủ (3), Cương thuẫn (3)"
-          }
+          },
+          "mapX": 22,
+          "mapY": 21
         },
         {
           "charId": 171,
@@ -7683,7 +7815,9 @@
             "en": "Marco (Mark) : Dragon Knight Lv15, Spear , Fruit , Iron Shield (only spawns/flies to (22,22) in if FLAG 1033 is ON — i.e., Leteena prerequisites met!)",
             "ja": "クラス: ドラゴンナイト Lv15 ／ 技能: なし ／ 所持: ジャベリン(30)・いやしのかじつ(3)・てつのたて(4)",
             "vi": "Lớp: Dragon Knight Lv15 | Kỹ năng: Không có | Trang bị: Gungnir (30), Phật thủ (3), Thiết thuẫn (4)"
-          }
+          },
+          "mapX": 22,
+          "mapY": 22
         }
       ],
       "tactics": {
@@ -7778,7 +7912,9 @@
             "en": "Lina: Visit House (7, 6) (BL (7,17) ->) with Arkis ([4]) OR Kreiss ([3]) . Spawns Lina (Rook Knight Lv1.)",
             "ja": "第26B章 — アーキスで牢内のリナに話しかけると加入。",
             "vi": "Chương 26B — Cho Arkis cứu và nói chuyện với Lina trong ngục."
-          }
+          },
+          "mapX": 7,
+          "mapY": 6
         }
       ],
       "bosses": [
@@ -7805,7 +7941,9 @@
             "en": "Rentzen (Lentzenheimer) : Prince Lv18. Starts with no starting weapons in , but (Turn 1) equips him with ★Lukuud[22] (☆Lukuud , 80 crit sword) !",
             "ja": "クラス: プリンス Lv18 ／ 技能: なし ／ 所持: なし",
             "vi": "Lớp: Prince Lv18 | Kỹ năng: Không có | Trang bị: Không có"
-          }
+          },
+          "mapX": 23,
+          "mapY": 13
         }
       ],
       "tactics": {
@@ -8173,7 +8311,9 @@
             "en": "Rentzen (Lentzenheimer) : Prince Lv18, Weapon: ★Lukuud[22] (☆Lukuud , equipped in /43[0]). Same rule as 26A: defeat with Vega or Julia to claim ☆Lukuud (forfeits it!). Guards (8,3) / (7,3) .",
             "ja": "クラス: プリンス Lv18 ／ 技能: なし ／ 所持: なし",
             "vi": "Lớp: Prince Lv18 | Kỹ năng: Không có | Trang bị: Không có"
-          }
+          },
+          "mapX": 8,
+          "mapY": 3
         },
         {
           "charId": 116,
@@ -8226,7 +8366,9 @@
             "en": "Golgoda (Golgotha) : Swordmaster Lv30, Skills: Dragon Saint, Heaven Saint (Dragon Saint , Heaven Saint !), Weapon: Brave Sword[11] . Extremely lethal boss guard (1-2 proc rate Dragon Saint 5-hit + Heaven Saint drain on a Lv30 Swordmaster!).",
             "ja": "クラス: ソードマスター Lv30 ／ 技能: 竜の聖星・天の聖星 ／ 所持: マスターソード(70)",
             "vi": "Lớp: Kiếm sư Lv30 | Kỹ năng: Long Thánh Tinh, Thiên Thánh Tinh | Trang bị: Yūsha no Ken (70)"
-          }
+          },
+          "mapX": 7,
+          "mapY": 3
         }
       ],
       "tactics": {
@@ -8352,7 +8494,9 @@
             "en": "Bismarck : Sergeant Lv17, Weapons: Spear[42] , Killing Edge[9] . No drops. Guards NW deck (5,4) / (17,4) (PG[4][0]=(5,4)).",
             "ja": "クラス: サージェント Lv17 ／ 技能: なし ／ 所持: ジャベリン(30)・キルブレード(24)",
             "vi": "Lớp: Sergeant Lv17 | Kỹ năng: Không có | Trang bị: Gungnir (30), Tất sát kiếm (24)"
-          }
+          },
+          "mapX": 5,
+          "mapY": 4
         }
       ],
       "tactics": {
@@ -8509,7 +8653,9 @@
             "en": "Praeva : General Lv23, Weapon: Brave Sword[11] (DROP , 70 uses) , Items: Iron Shield[166] , Elixir[131] . Guarding (3,11) (PG[5]).",
             "ja": "クラス: ジェネラル Lv23 ／ 技能: なし ／ 所持: マスターソード(70)・てつのたて(4)・いやしのしずく(3) ／ ドロップ: マスターソード",
             "vi": "Lớp: General Lv23 | Kỹ năng: Không có | Trang bị: Yūsha no Ken (70), Thiết thuẫn (4), Cam lồ (3) | Rơi đồ: Yūsha no Ken"
-          }
+          },
+          "mapX": 4,
+          "mapY": 10
         },
         {
           "charId": 134,
@@ -8689,7 +8835,9 @@
             "en": "Renee : Spawns Turn 1 at (1, 14) (Saint Lv13.",
             "ja": "第24章 — アトロムで話しかけると加入。",
             "vi": "Chương 24 — Cho Attrom nói chuyện để thu phục."
-          }
+          },
+          "mapX": 1,
+          "mapY": 14
         }
       ],
       "bosses": [
@@ -8780,7 +8928,9 @@
             "en": "Shion (Xyon) : Dragon Knight (Wyvern Knight) Lv25, Skills: Big Shield, Awareness, Life or Death, Charisma (Big Shield , Life or Death , etc.), Weapon: Blessed Lance[44] , Items: Magic Shield[168] , ★Goddess Shield[155] (Goddess Shield , negates crits & effective bow/wind bo",
             "ja": "クラス: ドラゴンナイト Lv25 ／ 技能: 大盾・見切り・死生の技・カリスマ ／ 所持: ドラゴンスピア(30)・まほうのたて(4)・☆めがみのたて(0)",
             "vi": "Lớp: Dragon Knight Lv25 | Kỹ năng: Đại Thuẫn, Nhìn Thấu, Tử Sinh, Uy Quyền | Trang bị: Long thương (30), Ma thuẫn (4), Khiên Iote (0)"
-          }
+          },
+          "mapX": 5,
+          "mapY": 3
         },
         {
           "charId": 148,
@@ -8882,7 +9032,9 @@
             "en": "Theodora : Dragon Knight Lv25 (Blessed Lance[44]), appears briefly in @(7,0) when seizing (5,3) to evacuate Shion & Pike if still alive.",
             "ja": "クラス: ドラゴンナイト Lv25 ／ 技能: なし ／ 所持: ドラゴンスピア(30)",
             "vi": "Lớp: Dragon Knight Lv25 | Kỹ năng: Không có | Trang bị: Long thương (30)"
-          }
+          },
+          "mapX": 7,
+          "mapY": 0
         }
       ],
       "tactics": {
@@ -9120,7 +9272,9 @@
             "en": "Yoda : Automatically joins at map clear (Swordmaster Lv30.",
             "ja": "第36章 — サーシャ・ジュリア関連のイベントで加入。",
             "vi": "Chương 36 — Gia nhập qua sự kiện đối thoại với Sasha/Julia."
-          }
+          },
+          "mapX": 23,
+          "mapY": 3
         }
       ],
       "bosses": [],
@@ -9308,7 +9462,9 @@
             "en": "Sierra (— , Lv 8 Witch, Nosferatu(u30), Fruit(u3), ★Azoth(u1) , skill Warp): If she did not already join via the pre-Ch.24 Shigen death event (flag 0x054e unset), BM79 (Turn 12) spawns her as Ally at (1, 1) . (Web guides state visiting the eastern house (17, 7) with Holm",
             "ja": "第31章の民家（またはホームズ編でシゲン死亡時に早期加入）。",
             "vi": "Nhà ở Chương 31 (hoặc gia nhập sớm nếu Shigen tử trận ở Tuyến Holmes)."
-          }
+          },
+          "mapX": 1,
+          "mapY": 1
         }
       ],
       "bosses": [
@@ -9407,7 +9563,9 @@
             "en": "[0] Zieg , Lv 25 , Shadow Knight (Dark Knight; Mov 7 , weaponFlags Sword/Lance/Axe? Actually Lance/Axe; Wait [False, True, True, ...]). Placed at (23, 2) . Bonuses: HP+20 Str+9 Skl+9 Agi+10 Luk+3 Def+7 Mag+8 Wlv+7 .",
             "ja": "クラス: ダークナイト Lv5 ／ 技能: 見切り・死生の技・連続・エリート・辺境の戦士 ／ 所持: デビルスピア(73)・ポールアクス(44)・まほうのたて(4)",
             "vi": "Lớp: Dark Knight Lv5 | Kỹ năng: Nhìn Thấu, Tử Sinh, Liên Tiếp, Tinh Anh, Chiến Binh Biên Cương | Trang bị: Devil spear (73), Pole axe (44), Ma thuẫn (4)"
-          }
+          },
+          "mapX": 23,
+          "mapY": 2
         }
       ],
       "tactics": {
@@ -9620,7 +9778,9 @@
             "en": "Hagar (— often fan-MT'd as \"Taro\"): Spawns Turn 10 as Enemy (Lv16 Woodshooter) at (20, 3) (HP+6 Str+8 Skl+7 Agi+4 Luk+4 Def+2 Wlv+4 , skills [9 Continue, 22 Elite] , items Bowgun(u44), Stonehoist(u15), Iron Shield(u4)). Condition: Talk to Hagar with Mintz (C28) !",
             "ja": "第34章 — ミンツでハガルに話しかけると加入。",
             "vi": "Chương 34 — Cho Mintz nói chuyện với Hagar."
-          }
+          },
+          "mapX": 20,
+          "mapY": 3
         }
       ],
       "bosses": [],
@@ -9892,7 +10052,9 @@
             "en": "Phase 2 Spawn (on reaching (9, 8) -> at (18, 2)): Rachis (Rakis), Lv 8 , Wind Dragon (Sky Dragon; Mov 8 , Str/Skl/Agi/Def/Mag cap 25 , HP cap 60). Skills: Frontier Fighter. Weapons/Items: ★Breath(0 uses) (Atk 1, Hit 80), ★Fierce Breath(0 uses) (",
             "ja": "クラス: スカイドラゴン Lv1 ／ 技能: 辺境の戦士 ／ 所持: ☆ブレスL(0)・☆ブレスS(0)・☆ドラゴンメイル(0)",
             "vi": "Lớp: SKY DRAGON Lv1 | Kỹ năng: Chiến Binh Biên Cương | Trang bị: Mukhavāta L (0), Mukhavāta S (0), Long giáp (0)"
-          }
+          },
+          "mapX": 18,
+          "mapY": 2
         },
         {
           "charId": 106,
@@ -9928,7 +10090,9 @@
             "en": "Phase 2 Escorts ([3..7]): 5 Cultist Summoners (Lv 10–17, skills [15 Summon]) spawned at (18,7), (16,2), (18,18), (6,2), (18,14) , carrying Harpy/Ogre/Skeleton/Gargoyle/Zombie summon staves!",
             "ja": "クラス: あんこくまどうし Lv3 ／ 技能: なし ／ 所持: ジャヌーラ(30)",
             "vi": "Lớp: Hắc ám ma đạo sĩ Lv3 | Kỹ năng: Không có | Trang bị: Dokuja (30)"
-          }
+          },
+          "mapX": 18,
+          "mapY": 7
         }
       ],
       "tactics": {
@@ -10243,7 +10407,9 @@
             "en": "[1] Zieg , Lv 35 , Shadow Knight (Dark Knight; Mov 7). Starts at (13, 2) and moves to (12, 2) when Carla withdraws . Bonuses: HP+25 Str+12 Skl+11 Agi+12 Luk+1 Def+10 Mag+8 Wlv+10 .",
             "ja": "クラス: ダークナイト Lv5 ／ 技能: 見切り・死生の技・連続・エリート・辺境の戦士 ／ 所持: デビルスピア(73)・ポールアクス(44)・まほうのたて(4)",
             "vi": "Lớp: Dark Knight Lv5 | Kỹ năng: Nhìn Thấu, Tử Sinh, Liên Tiếp, Tinh Anh, Chiến Binh Biên Cương | Trang bị: Devil spear (73), Pole axe (44), Ma thuẫn (4)"
-          }
+          },
+          "mapX": 13,
+          "mapY": 2
         }
       ],
       "tactics": {
@@ -10415,7 +10581,9 @@
             "en": "Turn 1 : Guenchaos subdues the 4 Maidens & kills Carla (C162); Sennet (— , Lv 22 Prince, ★Vayavyastra) spawns as Ally (faction 0) at (24, 10) -> (23, 10) alongside Civilian Katrina (Swordmaster at (24, 11) , who withdraws after dialogue).",
             "ja": "第40章 — 最終決戦にてティアと共に参戦。",
             "vi": "Chương 40 — Gia nhập trong Trận cuối cùng Tia."
-          }
+          },
+          "mapX": 24,
+          "mapY": 10
         },
         {
           "charId": 49,
@@ -10459,7 +10627,9 @@
             "en": "Turn 4 : Richard & Alfred arrive at (11..12, 0) -> (11..12, 2) ; Richard duels Guenchaos and dies handing Tia (— , Lv 22 Leda Princess, ★Bhaumastra) the Leda Sword at (10, 8) -> (10, 9) (converts to playable Ally via !).",
             "ja": "第40章 — 最終決戦にてセネトと共に参戦。",
             "vi": "Chương 40 — Gia nhập trong Trận cuối cùng Sennet."
-          }
+          },
+          "mapX": 10,
+          "mapY": 8
         },
         {
           "charId": 83,
@@ -10526,7 +10696,9 @@
             "en": "Turn 4 : Richard & Alfred arrive at (11..12, 0) -> (11..12, 2) ; Richard duels Guenchaos and dies handing Tia (— , Lv 22 Leda Princess, ★Bhaumastra) the Leda Sword at (10, 8) -> (10, 9) (converts to playable Ally via !).",
             "ja": "第40章 — 最終決戦にてセネト・ティアと共に参戦。",
             "vi": "Chương 40 — Gia nhập trong Trận cuối cùng Sennet & Tia."
-          }
+          },
+          "mapX": 12,
+          "mapY": 0
         }
       ],
       "bosses": [
@@ -10581,7 +10753,9 @@
             "en": "Guenchaos (— at (12, 9)): Lv 30 , Pontiff (Diabolist; Mov 4 , Mag/Agi/Skl cap 25 , HP cap 30). Bonuses: HP+30 Skl+10 Agi+15 Luk+13 Def+11 Mag+13 Wlv+15 . Skills: Life or Death, Warp (Life or Death , Warp).",
             "ja": "クラス: デアボリスト Lv30 ／ 技能: 死生の技・ワープ ／ 所持: ★ザッハーク(68)",
             "vi": "Lớp: DEAPOLIST Lv30 | Kỹ năng: Tử Sinh, Dịch Chuyển | Trang bị: *Zahhak (68)"
-          }
+          },
+          "mapX": 12,
+          "mapY": 9
         },
         {
           "charId": 255,
@@ -10656,7 +10830,9 @@
             "en": "(Note: On Turn 4 —or upon his defeat early via turn 139 —Guenchaos sacrifices/transforms into Gerxel at (12, 10) !)",
             "ja": "クラス: ダークドラゴン Lv30 ／ 技能: 辺境の戦士 ／ 所持: ★闇のブレス(0)・★ブラックレイン(0)・☆聖竜のウロコ(0)・☆ドラゴンメイル(0)",
             "vi": "Lớp: DARK DRAGON Lv30 | Kỹ năng: Chiến Binh Biên Cương | Trang bị: *Krsnakrsna-Prana (0), *Hắc vũ (0), Vảy Thánh long (0), Long giáp (0)"
-          }
+          },
+          "mapX": 12,
+          "mapY": 10
         },
         {
           "charId": 162,
@@ -10731,7 +10907,9 @@
             "en": "Carla (Carla — at (12, 12)): Lv 30 , Witch (Meteor, Earthquake, ★Dragon Scute, Elixir). Dies on Turn 1 (Guenchaos kills her with / cutscene, msg 571).",
             "ja": "クラス: まじょ Lv30 ／ 技能: 見切り ／ 所持: メティオール(15)・アースクエイク(10)・☆ドラゴンメイル(0)・いやしのしずく(3)",
             "vi": "Lớp: Ma nữ Lv30 | Kỹ năng: Nhìn Thấu | Trang bị: Tejah Samvartani (15), Địa chấn (10), Long giáp (0), Cam lồ (3)"
-          }
+          },
+          "mapX": 12,
+          "mapY": 12
         }
       ],
       "tactics": {

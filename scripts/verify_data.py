@@ -608,6 +608,7 @@ def main() -> int:
     jargon_pat = re.compile(r"sk=\[|team=|OP_2D|MasterCatalog\.cs|dropFlag=|blk-rom|ROM\s*/\s*Notes|terrainId=|eventSceneId=|Skills:\s*\[\]|\(\(\d+\s+uses\)\)|Baal\s*\(Baal\)|event\s*&amp;\)")
     stale_en_pat = re.compile(r"\b(?:Wellt|Kodda|Roose|Ruka|Domes|Dolk|Dorm|Ellis|Andere|Karla|Gwenchaos)\b|\(Codha\)|Pegasus Knight\s+Pegasus Knight")
     map_rosters_cache: dict[str, set[int]] = {}
+    map_meta_wh: dict[str, tuple[int, int]] = {}
     for ch in chapters:
         cid = ch.get("id", "?")
         assert_trilingual_field(ch.get("title"), f"walkthrough.{cid}.title", errors)
@@ -631,9 +632,22 @@ def main() -> int:
                 break
             assert_trilingual_field(rec.get("notes"), f"walkthrough.{cid}.recruits[{r_idx}].notes", errors)
         ch_mid = ch.get("mapId")
-        if ch_mid and ch_mid not in map_rosters_cache:
+        if ch_mid and ch_mid not in map_meta_wh:
             ch_mp = data_dir / "maps" / f"{ch_mid}.json"
-            map_rosters_cache[ch_mid] = {int(r["charId"]) for r in json.loads(ch_mp.read_text("utf-8")).get("rosters", [])} if ch_mp.exists() else set()
+            if ch_mp.exists():
+                m_obj = json.loads(ch_mp.read_text("utf-8"))
+                map_meta_wh[ch_mid] = (int(m_obj.get("tilesX") or 0), int(m_obj.get("tilesY") or 0))
+                if ch_mid not in map_rosters_cache:
+                    map_rosters_cache[ch_mid] = {int(r["charId"]) for r in m_obj.get("rosters", [])}
+        for u_list, u_lbl in ((ch.get("bosses") or [], "bosses"), (ch.get("recruits") or [], "recruits")):
+            for u_i, u_ent in enumerate(u_list):
+                mx, my = u_ent.get("mapX"), u_ent.get("mapY")
+                if (mx is None) != (my is None):
+                    errors.append(f"walkthrough.{cid}.{u_lbl}[{u_i}]: partial mapX/mapY ({mx!r}, {my!r})")
+                elif mx is not None and ch_mid in map_meta_wh:
+                    tw, th = map_meta_wh[ch_mid]
+                    if not (0 <= int(mx) < tw and 0 <= int(my) < th):
+                        errors.append(f"walkthrough.{cid}.{u_lbl}[{u_i}]: out-of-bounds ({mx},{my}) for {ch_mid} {tw}x{th}")
         for b_idx, bss in enumerate(ch.get("bosses") or []):
             assert_trilingual_field(bss.get("notes"), f"walkthrough.{cid}.bosses[{b_idx}].notes", errors)
             if bss.get("level") is None:
@@ -644,6 +658,14 @@ def main() -> int:
     map2_bosses = [(b.get("name") or {}).get("en") for b in (wt_by_cid.get("map-2-bm02-subduing-the-bandits", {}).get("bosses") or [])]
     if map2_bosses != ["Yazam"]:
         errors.append(f"walkthrough: Map 2 bosses expected ['Yazam'], got {map2_bosses}")
+    bm19_boss_xy = {b.get("charId"): (b.get("mapX"), b.get("mapY")) for b in (wt_by_cid.get("map-26b-the-black-scion", {}).get("bosses") or [])}
+    if bm19_boss_xy.get(116) != (7, 3):
+        errors.append(f"walkthrough: Map 26B Golgotha (#116) expected (7, 3), got {bm19_boss_xy.get(116)}")
+    bm28_ch = wt_by_cid.get("map-25-desert-storm", {})
+    bm28_zepp = next(((b.get("mapX"), b.get("mapY")) for b in (bm28_ch.get("bosses") or []) if b.get("charId") == 169), None)
+    bm28_letena = next(((r.get("mapX"), r.get("mapY")) for r in (bm28_ch.get("recruits") or []) if r.get("charId") == 31), None)
+    if bm28_zepp != (24, 2) or bm28_letena != (7, 22):
+        errors.append(f"walkthrough: Map 25 pins expected Zepp=(24, 2) Letena=(7, 22), got {bm28_zepp} / {bm28_letena}")
     for empty_rec_cid in ("map-3-bm03-the-encounter", "map-14-holmes-the-hero-town-of-oaks", "map-33-sacred-sword-salia", "map-38-fading-life", "map-39-within-the-darkness"):
         if wt_by_cid.get(empty_rec_cid, {}).get("recruits"):
             errors.append(f"walkthrough.{empty_rec_cid}: expected recruits == [], got {[r.get('charId') for r in wt_by_cid[empty_rec_cid]['recruits']]}")
