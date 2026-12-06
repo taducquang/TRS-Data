@@ -2287,6 +2287,16 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             "MG1_GEVMSG33",
             334,
         ),
+        _fact(
+            ("Water Dragon Maiden & Ring of Reeve", "水の竜の巫女・リーヴェの腕輪とバルナストラ", "Thánh nữ Thủy Long & Nhẫn Reeve"),
+            (
+                "One of Yutona’s four daughters chosen as the Water Maiden and bound to Water Dragon {char:252} through the Ring of Reeve forged by Yutona; after {char:139} seized her from the Water Shrine until {char:50} and Octavus rescued her, she entrusts the Ring to {char:1} to awaken *Varunastra and calls upon {char:252} in crisis.",
+                "ユトナの四巫女の一人として水の神殿を守り、リーヴェの腕輪を通じて水竜{char:252}と結ばれています。一度は{char:139}に囚われ腕輪を奪われるも{char:50}らに救出され、後に聖剣バルナストラを蘇らせるため腕輪を{char:1}へ託しました。",
+                "Là một trong Tứ Thánh Nữ của Yutona mang ấn Thủy Long {char:252} qua chiếc Nhẫn Reeve do chính Yutona rèn. Từng bị {char:139} bắt giữ từ Thần điện Nước trước khi được {char:50} và Octavus giải cứu, cô trao Nhẫn lại cho {char:1} để thức tỉnh *Varunastra.",
+            ),
+            "MB1_MB30",
+            65545,
+        ),
     ],
     1: [
         _fact(
@@ -2567,6 +2577,16 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             "MB1_MB122",
             3,
         ),
+        _fact(
+            ("Ring of Salia & Transforming into Fire Dragon Neuron", "サリアの腕輪と炎の竜ニューロンへの竜化", "Nhẫn Salia & Hóa thân thành Hỏa Long Neuron"),
+            (
+                "Bound by blood to Fire Dragon {char:253} and entrusted by {char:88} with Yutona’s Ring of Salia; using the bracelet transforms {char:20} into {char:253} to incinerate foes (as in Map 8), until Claris reveals in Map 23 that Yutona forged the Rings so shamans could control their dragons—and {char:20} entrusts the Ring to {char:37} to awaken *Agneyastra.",
+                "ユトナが巫女に守護竜を操らせるために鍛えた「サリアの腕輪」を{char:88}から託されており、第8章などで祈りを捧げると炎の守護竜{char:253}へと変身します。第23章でクラリスから真実を知らされた後、聖剣アグニストラを覚醒させるため腕輪を{char:37}へ託しました。",
+                "Mang Nhẫn Salia do Yutona rèn (được {char:88} trao từ thuở nhỏ) để chế ngự sức mạnh của Hỏa Long {char:253}. Khi cầu nguyện bên chiếc nhẫn trong cơn nguy cấp (như ở Màn 8), {char:20} hóa thân thành {char:253} thiêu rụi kẻ địch, rồi sau đó trao Nhẫn cho {char:37} thức tỉnh *Agneyastra.",
+            ),
+            "MB1_MB132",
+            2,
+        ),
     ],
     47: [
         _fact(
@@ -2608,6 +2628,16 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             ),
             "MB1_MB58",
             0,
+        ),
+        _fact(
+            ("Earth Maiden Bound to Kranion & Ring of Leda", "大地の巫女・魔竜クラニオンとレダの腕輪", "Thánh nữ Đất, Ma Long Kranion & Nhẫn Leda"),
+            (
+                "Descendant of Leda’s royal line bound to Earth Dragon {char:254} and the Ring of Leda—the very lineage whose 15-year-old Princess Tita (her grandmother’s sister and {char:139}’s own sister) was forced by King Grauss into becoming {char:254} during the War of Destruction before {char:49} takes up *Bhaumastra to end the curse.",
+                "レダ王家に連なる大地の巫女であり、レダの腕輪と守護竜{char:254}の宿命を受け継ぐ存在。かつて破壊戦争でグラウス王が妹ティータ（{char:49}の縁者で{char:139}の妹）を{char:254}へ強制竜化させた悲劇を乗り越え、聖剣バウマストラで呪縛に終止符を打ちます。",
+                "Hậu duệ hoàng tộc Leda mang sứ mệnh Thánh nữ Đất gắn với Nhẫn Leda và Địa Long {char:254}. Gia tộc cô mang bi kịch từ Cuộc chiến Hủy diệt khi Vua Grauss ép Công chúa Tita năm 15 tuổi (em gái của {char:139} và bà cố họ của {char:49}) hóa thành {char:254}, trước khi {char:49} cầm *Bhaumastra chấm dứt lời nguyền.",
+            ),
+            "MG1_GEVMSG63",
+            65708,
         ),
     ],
     63: [
@@ -2791,6 +2821,16 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             "MG1_GEVMSG32",
             326,
         ),
+        _fact(
+            ("Wind Dragon Maiden Forced to Become Rachis", "風の竜の巫女・ラキスへ強制竜化された宿命", "Thánh nữ Phong Long bị ép hóa thành Rachis"),
+            (
+                "One of Yutona’s four shamans, bound to the Ring of Canaan and Wind Dragon {char:251}; abducted by {char:139}, who uses Yutona’s bracelet to force {char:48} into {char:251} during Maps 17 and 36 until {char:47} breaks her free and claims *Vayavyastra.",
+                "カナンの腕輪を通じて風竜{char:251}の力を宿す風の巫女。{char:139}に連れ去られ、第17章や第36章で腕輪の力によって{char:251}へと変身させられてしまいますが、兄{char:47}の呼びかけと聖剣バヤストラの力で救い出されます。",
+                "Một trong Tứ Thánh Nữ mang Nhẫn Canaan và sức mạnh Phong Long {char:251}. Bị {char:139} bắt giữ và lợi dụng chiếc nhẫn để ép biến thành {char:251} tại Màn 17 và Màn 36, cho đến khi anh trai {char:47} giành lại Nhẫn và thức tỉnh *Vayavyastra.",
+            ),
+            "MB1_MB51",
+            1,
+        ),
     ],
     33: [
         _fact(
@@ -2895,6 +2935,54 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
                 "Formerly trained alongside Wind Sage {char:50} under White Sage Morse before Kranion’s slaughter killed every other cleric at Leda’s Earth Shrine, including his sister Tita ({char:49}’s kin).",
                 "かつて風の賢者{char:50}と共に白の賢者モースの門下で修業していましたが、魔竜クラニオンの襲撃で妹ティータ（{char:49}の縁者）を含む一族を失い闇へ墜ちました。",
                 "Xưa từng đồng môn với Hiền triết Gió {char:50} dưới trướng Bạch Hiền triết Morse, trước khi thảm họa Kranion cướp đi toàn bộ người thân ở Đền Đất bao gồm em gái Tita (họ hàng của {char:49}).",
+            ),
+            "MG1_GEVMSG63",
+            65708,
+        ),
+    ],
+    251: [
+        _fact(
+            ("Wind Guardian Dragon Bound to Neyfa", "風の守護竜・ネイファとカナンの腕輪", "Phong Hộ Long gắn với Neyfa & Nhẫn Canaan"),
+            (
+                "Wind Guardian Dragon tied to Yutona’s Ring of Canaan and Wind Maiden {char:48}; {char:139} weaponizes the bracelet to force {char:48} to transform into {char:251} in Maps 17 and 36 until {char:47} recovers the Ring and awakens *Vayavyastra.",
+                "カナンの腕輪と風の巫女{char:48}に結びつく風の守護竜。{char:139}は腕輪の力で第17章・第36章において{char:48}を{char:251}へと強制竜化させますが、{char:47}が腕輪を取り戻して聖剣バヤストラを覚醒させることで解放されます。",
+                "Phong Hộ Long gắn liền với Nhẫn Canaan do Yutona rèn và Thánh nữ Gió {char:48}. Bị {char:139} lợi dụng chiếc nhẫn để ép {char:48} hóa thành {char:251} trong Màn 17 và Màn 36, cho tới khi {char:47} đoạt lại Nhẫn và rút thanh *Vayavyastra.",
+            ),
+            "MB1_MB51",
+            1,
+        ),
+    ],
+    252: [
+        _fact(
+            ("Water Guardian Dragon Bound to Enteh", "水の守護竜・エンテとリーヴェの腕輪", "Thủy Hộ Long gắn với Enteh & Nhẫn Reeve"),
+            (
+                "Water Guardian Dragon bound to Water Maiden {char:10} and Yutona’s Ring of Reeve; protects the Water Shrine and appears beside {char:10} in crisis (and Ruins of Norzelia, Map 27), while the Ring of Reeve later unseals *Varunastra for {char:1}.",
+                "リーヴェの腕輪と水の巫女{char:10}に結びつく水の守護竜。水の神殿を守護し、第27章ノーザリアの遺跡などで{char:10}の危機に応じて顕現するほか、リーヴェの腕輪は{char:1}の聖剣バルナストラ覚醒にも用いられます。",
+                "Thủy Hộ Long gắn với Thánh nữ Nước {char:10} và Nhẫn Reeve do Yutona tạo ra; hộ vệ Thần điện Nước, hiển linh khi {char:10} gặp nguy hiểm (kể cả tại Màn 27) và chiếc Nhẫn Reeve là chìa khóa khai ấn *Varunastra cho {char:1}.",
+            ),
+            "MB1_MB54",
+            1,
+        ),
+    ],
+    253: [
+        _fact(
+            ("Fire Guardian Dragon & Katri’s Transformation", "炎の守護竜・カトリの竜化とサリアの腕輪", "Hỏa Hộ Long & Biến hình của Katri qua Nhẫn Salia"),
+            (
+                "Fire Guardian Dragon bound to Fire Maiden {char:20} via the Ring of Salia; forged by Yutona as one of four bracelets allowing her maidens to command the Guardian Dragons ({char:20} transforms directly into {char:253} on Map 8), before the Ring awakens *Agneyastra for {char:37}.",
+                "ユトナが巫女に守護竜の力を振るわせるために鍛えた「サリアの腕輪」を通じて、炎の巫女{char:20}と結びつく炎の守護竜。第8章では{char:20}自身が{char:253}へと変身し、後に腕輪の力で{char:37}が聖剣アグニストラを覚醒させます。",
+                "Hỏa Hộ Long gắn với Thánh nữ Lửa {char:20} qua Nhẫn Salia—một trong bốn chiếc nhẫn Yutona rèn để các Thánh nữ điều khiển Hộ Long. Ở Màn 8, {char:20} dùng nhẫn hóa thành chính {char:253}, và sau đó Nhẫn Salia mở phong ấn *Agneyastra cho {char:37}.",
+            ),
+            "MB1_MB132",
+            2,
+        ),
+    ],
+    254: [
+        _fact(
+            ("Earth Guardian Dragon & Tragedy of Princess Tita", "大地の守護竜・ティータ王女の悲劇とレダの腕輪", "Địa Hộ Long & Bi kịch Công chúa Tita"),
+            (
+                "Earth Guardian Dragon bound to Leda’s Ring and Earth Maiden lineage; during the War of Destruction, Leda’s King Grauss forced 15-year-old Princess Tita ({char:139}’s younger sister and {char:49}’s great-aunt) to transform into {char:254}, slaughtering the Earth Shrine clerics and driving {char:139} to seek Gerxel’s Dark Shrine—until {char:49} confronts it with *Bhaumastra.",
+                "レダの腕輪と大地の巫女の血筋に結びつく大地の守護竜。破壊戦争の際、レダ国王グラウスが15歳の王女ティータ（{char:139}の妹であり{char:49}の縁者）を{char:254}へ強制竜化させた結果、大地の神殿の神官たちは全滅し{char:139}が闇に堕ちる引き金となりました。",
+                "Địa Hộ Long gắn với Nhẫn Leda và huyết thống Thánh nữ Đất. Trong Cuộc chiến Hủy diệt, Vua Grauss ép Công chúa Tita mới 15 tuổi (em gái {char:139} và họ hàng của {char:49}) hóa thành {char:254}, tàn sát các tu sĩ Đền Đất khiến {char:139} sa ngã trước khi {char:49} dùng *Bhaumastra khép lại bi kịch.",
             ),
             "MG1_GEVMSG63",
             65708,

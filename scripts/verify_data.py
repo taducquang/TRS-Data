@@ -476,6 +476,21 @@ def main() -> int:
     for it in active_items:
         assert_trilingual_field(it.get("name"), f"item#{it.get('id')}.name", errors)
         assert_trilingual_field(it.get("description"), f"item#{it.get('id')}.description", errors)
+    for ring_id, ring_owner in ((143, 48), (144, 10), (145, 20), (146, 49)):
+        r_row = item_by_id_chk.get(ring_id, {})
+        if r_row.get("exclusiveCharId") != ring_owner:
+            errors.append(f"items.json: ring#{ring_id} expected exclusiveCharId={ring_owner}, got {r_row.get('exclusiveCharId')!r}")
+        if not r_row.get("relatedCharIds"):
+            errors.append(f"items.json: ring#{ring_id} missing relatedCharIds")
+        assert_trilingual_field(r_row.get("usageNote"), f"item#{ring_id}.usageNote", errors)
+    for sw_id, sw_owner in ((27, 1), (28, 47), (29, 37), (30, 49)):
+        s_row = item_by_id_chk.get(sw_id, {})
+        if s_row.get("exclusiveCharId") != sw_owner:
+            errors.append(f"items.json: sacredSword#{sw_id} expected exclusiveCharId={sw_owner}, got {s_row.get('exclusiveCharId')!r}")
+        assert_trilingual_field(s_row.get("usageNote"), f"item#{sw_id}.usageNote", errors)
+    if item_by_id_chk.get(174, {}).get("exclusiveCharId") != 5:
+        errors.append(f"items.json: item#174 (*Pegasus Flute) expected exclusiveCharId=5")
+    assert_trilingual_field(item_by_id_chk.get(174, {}).get("usageNote"), "item#174.usageNote", errors)
 
     # 3b. Authentic PS1 items_sheet.webp & exact iconIndex checks
     item_sheet_p = static_dir / "assets/ui/icons/items_sheet.webp"
@@ -684,11 +699,16 @@ def main() -> int:
     if fact_chars_cnt < 20:
         errors.append(f"characters.json: expected >=20 characters with curated lore.facts, got {fact_chars_cnt}")
     for req_fcid in (
-        37, 5, 1002, 38, 156, 20, 88, 89, 266, 1004,
+        37, 5, 1002, 38, 156, 10, 20, 47, 49, 88, 89, 266, 1004,
         25, 9, 162, 72, 33, 131, 48, 50, 263, 15, 34, 73, 127, 81, 79, 139,
+        251, 252, 253, 254,
     ):
         if not ((char_by_id.get(req_fcid, {}).get("lore") or {}).get("facts")):
             errors.append(f"characters.json: expected curated lore.facts on character #{req_fcid}")
+    for m_cid in (10, 20, 48, 49):
+        m_facts = (char_by_id.get(m_cid, {}).get("lore") or {}).get("facts") or []
+        if len(m_facts) < 2:
+            errors.append(f"characters.json: Maiden #{m_cid} expected >=2 facts, got {len(m_facts)}")
     katri_facts = (char_by_id.get(20, {}).get("lore") or {}).get("facts") or []
     katri_text_blob = " ".join(str((ft.get("text") or {}).get("en") or "") for ft in katri_facts)
     if len(katri_facts) < 2 or not all(tag in katri_text_blob for tag in ("{char:89}", "{char:266}", "{char:1004}")):
@@ -1359,6 +1379,12 @@ def main() -> int:
             for iid in sn.get("itemIds") or []:
                 if iid not in item_ids_set:
                     errors.append(f"mechanics.json: specialNote.{nid} unknown itemId {iid}")
+        note_by_id = {sn.get("id"): sn for sn in m_notes}
+        if "sacred_swords_rings" not in note_by_id:
+            errors.append("mechanics.json: missing specialNote 'sacred_swords_rings'")
+        enteh_katri_note = note_by_id.get("enteh_katri_dragons") or {}
+        if "White Dragon" in str((enteh_katri_note.get("summary") or {}).get("en") or "") or 253 not in (enteh_katri_note.get("charIds") or []) or 145 not in (enteh_katri_note.get("itemIds") or []):
+            errors.append("mechanics.json: specialNote 'enteh_katri_dragons' must reference Fire Dragon Neuron (#253) and Ring of Salia (#145)")
         mech_raw = mech_path.read_text("utf-8")
         if re.search(r"SLPS_031\.77|0x[0-9A-Fa-f]{4,}|TRS-Remake|MasterCatalog\.cs|CombatResolver\.cs", mech_raw):
             errors.append("mechanics.json: contains developer/ROM jargon")
