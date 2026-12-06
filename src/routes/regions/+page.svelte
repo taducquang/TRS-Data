@@ -175,6 +175,8 @@
 	let accessiblePlacesCount = $derived(regionPlaces.filter((p) => p.accessible).length);
 	let inaccessiblePlacesCount = $derived(regionPlaces.filter((p) => !p.accessible).length);
 
+	const ROSTER_GROUP_ORDER: Record<string, number> = { playable: 0, boss: 1, npc: 2 };
+
 	function getPlaceCharacters(place: RegionPlace): Character[] {
 		const list: Character[] = [];
 		for (const cid of place.characterIds ?? []) {
@@ -183,6 +185,12 @@
 				list.push(ch);
 			}
 		}
+		list.sort((a, b) => {
+			const ra = ROSTER_GROUP_ORDER[a.rosterGroup ?? 'npc'] ?? 9;
+			const rb = ROSTER_GROUP_ORDER[b.rosterGroup ?? 'npc'] ?? 9;
+			if (ra !== rb) return ra - rb;
+			return loc(a.name).localeCompare(loc(b.name));
+		});
 		return list;
 	}
 

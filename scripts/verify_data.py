@@ -1404,12 +1404,16 @@ def main() -> int:
             elif ch.get("rosterGroup") not in ("playable", "boss", "npc"):
                 errors.append(f"regions.json: {rid} disallowed rosterGroup '{ch.get('rosterGroup')}' for charId {cid}")
         populated_places = 0
+        roster_rank = {"playable": 0, "boss": 1, "npc": 2}
         for p in places:
             pid = p.get("id", "?")
             assert_trilingual_field(p.get("name"), f"regions.{rid}.places.{pid}.name", errors)
             assert_trilingual_field(p.get("note"), f"regions.{rid}.places.{pid}.note", errors)
             if p.get("fact") is not None:
                 assert_trilingual_field(p.get("fact"), f"regions.{rid}.places.{pid}.fact", errors)
+            pname_en = (p.get("name") or {}).get("en") or ""
+            if "(BM" in pname_en or "Unfinished" in pname_en:
+                errors.append(f"regions.json: {rid}.places.{pid} name contains raw/unfinished label '{pname_en}'")
             px, py = p.get("x"), p.get("y")
             if not isinstance(px, (int, float)) or not isinstance(py, (int, float)):
                 errors.append(f"regions.json: {rid}.places.{pid} missing numeric x/y coords")
@@ -1424,12 +1428,18 @@ def main() -> int:
             pcids = p.get("characterIds") or []
             if pcids:
                 populated_places += 1
+            prev_rank = -1
             for cid in pcids:
                 ch = char_by_id.get(cid)
                 if not ch:
                     errors.append(f"regions.json: {rid}.places.{pid} unknown charId {cid}")
                 elif ch.get("rosterGroup") not in ("playable", "boss", "npc"):
                     errors.append(f"regions.json: {rid}.places.{pid} disallowed rosterGroup '{ch.get('rosterGroup')}' for charId {cid}")
+                else:
+                    rk = roster_rank[ch.get("rosterGroup")]
+                    if rk < prev_rank:
+                        errors.append(f"regions.json: {rid}.places.{pid} characterIds not sorted playable -> boss -> npc (charId {cid})")
+                    prev_rank = rk
     if inaccessible_count < 9:
         errors.append(f"regions.json: expected >= 9 inaccessible/unfinished-story places, got {inaccessible_count}")
     all_place_cids = {
@@ -1453,6 +1463,13 @@ def main() -> int:
     )
     if missing_playable_origins:
         errors.append(f"regions.json: playable characters missing from place origins: {missing_playable_origins}")
+    missing_boss_places = sorted(
+        ch["id"]
+        for ch in chars
+        if ch.get("rosterGroup") == "boss" and ch["id"] not in all_place_cids
+    )
+    if missing_boss_places:
+        errors.append(f"regions.json: boss characters missing from places: {missing_boss_places}")
     reg_by_id = {r.get("id"): r for r in reg_list}
     welt_places = {pl.get("id"): pl for pl in (reg_by_id.get("welt", {}).get("places") or [])}
     saura_pl = welt_places.get("welt_saura") or {}
@@ -1489,6 +1506,8 @@ def main() -> int:
     isla_places = {pl.get("id"): pl for pl in (reg_by_id.get("isla", {}).get("places") or [])}
     if "isla_taurus" in isla_places or any(pl.get("mapId") == "BM61" for pl in isla_places.values()):
         errors.append("regions.json: isla must not contain Taurus Caverns (BM61)")
+    if (isla_places.get("isla_cut_atolls") or {}).get("accessible") is not True:
+        errors.append("regions.json: isla.isla_cut_atolls must be accessible=True (Southern Sea & Outer Isles)")
     neuron_pl = isla_places.get("isla_neuron") or {}
     if neuron_pl.get("mapId") != "BM08" or (neuron_pl.get("x"), neuron_pl.get("y")) != (44.2, 64.5):
         errors.append(f"regions.json: isla.isla_neuron expected BM08 at (44.2, 64.5), got {neuron_pl}")
