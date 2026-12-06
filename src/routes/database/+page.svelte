@@ -36,6 +36,7 @@
 	} from '$lib/utils/icons';
 	import type {
 		Character,
+		LocalizedText,
 		ShopMapRef,
 		SkillLearnerCharacter,
 		TrsClass,
@@ -446,6 +447,54 @@
 			return 'text-[#9a5b13]';
 		}
 		return 'text-trs-heading';
+	}
+
+	const SKILL_BOOK_SKILL_ID: Record<number, number> = {
+		175: 0, // Earth Saint (Terra)
+		176: 1, // Dragon Saint (Astra)
+		177: 2, // Heaven Saint (Sol)
+		178: 3, // Geomancy (Luna)
+		179: 4, // Blazing Wind
+		180: 5, // Gale (Vantage)
+		181: 6, // Big Shield (Pavise)
+		182: 7, // Awareness (Nihil)
+		183: 8, // Life or Death (Wrath)
+		184: 9, // Continue (Adept)
+		185: 10, // Rising Dragon (Draco)
+		186: 11, // Steal
+		187: 12, // Warp
+		188: 18, // Mug
+		189: 19, // Picklock (Locktouch)
+		190: 20, // Charge (Flurry)
+		191: 17, // Re-move (Canto)
+		192: 22, // Elite (Paragon)
+		193: 41, // Anti-Evil (Slayer)
+		194: 32, // Forest Fighter (Forester)
+		195: 33, // Plain Fighter (Plainsman)
+		196: 34, // Mountain Fighter (Mountaineer)
+		197: 35, // Sea Fighter (Seafarer)
+		198: 36, // Frontier Fighter (Frontiersman)
+		200: 38 // City Fighter (Urbanite)
+	};
+
+	function getTaughtSkillInfo(
+		itemId: number
+	): { iconIndex: number; name: LocalizedText; skill?: TrsSkill } | null {
+		if (itemId === 199) {
+			return {
+				iconIndex: 20,
+				name: { en: 'Desert Fighter', ja: '砂漠の戦士', vi: 'Chiến Binh Sa Mạc' }
+			};
+		}
+		const sid = SKILL_BOOK_SKILL_ID[itemId];
+		if (sid === undefined) return null;
+		const sk = skillsById.get(sid);
+		if (!sk) return null;
+		return {
+			iconIndex: sk.iconIndex ?? 208,
+			name: sk.name,
+			skill: sk
+		};
 	}
 
 	let terrainColumns = $derived<DataTableColumn<TrsTerrain>[]>([
@@ -885,6 +934,7 @@
 													{#if col.key === 'id'}
 														<span class="font-mono text-xs text-trs-muted">#{row.id}</span>
 													{:else if col.key === 'name'}
+														{@const taughtSkill = getTaughtSkillInfo(row.id)}
 														<div class="flex items-center gap-3">
 															{#if row.artworkPath}
 																<img
@@ -916,8 +966,20 @@
 																		<span class="rounded bg-trs-surface-alt px-1 text-[10px] text-trs-muted">stub</span>
 																	{/if}
 																</div>
-																<div class="mt-0.5 max-w-md truncate text-[11px] text-trs-muted">
-																	{loc(row.description)}
+																<div class="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-trs-muted">
+																	<span class="max-w-md truncate">{loc(row.description)}</span>
+																	{#if taughtSkill}
+																		<span
+																			class="inline-flex shrink-0 items-center gap-1 rounded border border-[#b8a567] bg-[#f6efd9] px-1.5 py-0.5 text-[10px] font-bold text-[#6e440c]"
+																		>
+																			<span
+																				class="pixelated inline-block shrink-0"
+																				style={skillIconStyle(taughtSkill.iconIndex, 1)}
+																				aria-hidden="true"
+																			></span>
+																			<span>{loc(taughtSkill.name)}</span>
+																		</span>
+																	{/if}
 																</div>
 															</div>
 														</div>
@@ -1540,6 +1602,7 @@
 {#if hoveredItem}
 	{@const owner = hoveredItem.exclusiveCharId ? charsById.get(hoveredItem.exclusiveCharId) : undefined}
 	{@const isWeapon = isWeaponItem(hoveredItem)}
+	{@const hoveredTaughtSkill = getTaughtSkillInfo(hoveredItem.id)}
 	<div
 		role="tooltip"
 		style="left: {hoverPos.left}px; top: {hoverPos.top}px;"
@@ -1653,9 +1716,26 @@
 			</div>
 		{/if}
 
-		<p class="mt-2.5 rounded-lg border border-trs-border/70 bg-trs-surface px-2.5 py-2 leading-relaxed text-trs-ink">
-			{loc(hoveredItem.description) || '—'}
-		</p>
+		<div class="mt-2.5 rounded-lg border border-trs-border/70 bg-trs-surface px-2.5 py-2 leading-relaxed text-trs-ink">
+			<p>{loc(hoveredItem.description) || '—'}</p>
+			{#if hoveredTaughtSkill}
+				<div class="mt-2 flex items-start gap-2 border-t border-trs-border/60 pt-2">
+					<span class="inline-flex shrink-0 items-center rounded border border-[#b8a567] bg-[#f6efd9] p-0.5">
+						<span
+							class="pixelated inline-block"
+							style={skillIconStyle(hoveredTaughtSkill.iconIndex, 1)}
+							aria-hidden="true"
+						></span>
+					</span>
+					<div class="min-w-0">
+						<div class="text-[11px] font-bold text-trs-heading">{loc(hoveredTaughtSkill.name)}</div>
+						{#if hoveredTaughtSkill.skill}
+							<p class="text-[11px] text-trs-muted">{loc(hoveredTaughtSkill.skill.description)}</p>
+						{/if}
+					</div>
+				</div>
+			{/if}
+		</div>
 	</div>
 {/if}
 
