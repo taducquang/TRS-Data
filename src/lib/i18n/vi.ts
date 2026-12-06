@@ -116,7 +116,7 @@ const vi: Record<string, string> = {
 	'chars.tabNpc': 'NPC Cốt truyện',
 	'chars.tabTrial': 'Nhân vật Thử thách',
 	'chars.tabCommonEnemy': 'Kẻ địch thường',
-	'chars.tabNamedNoPortrait': 'Có tên (Không ảnh)',
+	'chars.tabNamedNoPortrait': 'Chưa dùng',
 	'chars.tabAll': 'Tất cả',
 	'chars.growths': 'Tỷ Lệ Tăng Chỉ Số',
 	'chars.skills': 'Kỹ Năng Theo Cấp',

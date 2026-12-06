@@ -3069,9 +3069,10 @@ def main():
         # Accurate 6-way rosterGroup classification for Characters page tabs
         STORY_NPC_IDS = {48, 50, 76, 78, 89, 122, 130, 131, 132, 261, 263, 264, 266}
         NAMED_CLASS_CARD_BOSS_IDS = {105, 251, 252, 253, 254, 255}
+        UNUSED_UNIT_IDS = {111, 112, 113, 114}
         if wt_row is not None:
             role = "playable"
-        elif cid in STORY_NPC_IDS:
+        elif cid in STORY_NPC_IDS or cid in UNUSED_UNIT_IDS:
             role = "npc"
         elif cid in wt_boss_ids or (canon_u and (canon_u.get("hasTitle") or (canon_u.get("imgId", 0) > 0 and cid < 180))):
             role = "boss"
@@ -3085,6 +3086,8 @@ def main():
             roster_group = "playable"
         elif cid in STORY_NPC_IDS:
             roster_group = "npc"
+        elif cid in UNUSED_UNIT_IDS:
+            roster_group = "named_no_portrait"
         elif (primary_pid is not None and primary_pid < 500) and is_trial_only:
             roster_group = "trial"
         elif (primary_pid is not None and primary_pid < 500) or cid in NAMED_CLASS_CARD_BOSS_IDS:

@@ -99,11 +99,19 @@
 	function applyHashFromLocation() {
 		if (!browser) return;
 		const h = readHash();
+		if (h === 'unused') {
+			roleTab = 'named_no_portrait';
+			return;
+		}
 		if (h && (VALID_ROLE_TABS as readonly string[]).includes(h)) {
 			roleTab = h as RoleTab;
 			return;
 		}
 		const rawTab = page.url.searchParams.get('tab') ?? page.url.searchParams.get('role');
+		if (rawTab === 'unused') {
+			roleTab = 'named_no_portrait';
+			return;
+		}
 		if (rawTab && (VALID_ROLE_TABS as readonly string[]).includes(rawTab)) {
 			roleTab = rawTab as RoleTab;
 		}
@@ -218,7 +226,7 @@
 		if (group === 'boss') return loc({ en: 'Boss', ja: 'ボス', vi: 'Boss' });
 		if (group === 'trial') return loc({ en: 'Trial', ja: 'トライアル', vi: 'Thử thách' });
 		if (group === 'common_enemy') return loc({ en: 'Enemy', ja: '一般敵', vi: 'Địch' });
-		if (group === 'named_no_portrait') return loc({ en: 'Named', ja: '名前のみ', vi: 'Không ảnh' });
+		if (group === 'named_no_portrait') return loc({ en: 'Unused', ja: '未使用', vi: 'Chưa dùng' });
 		return loc({ en: 'NPC', ja: 'NPC', vi: 'NPC' });
 	}
 

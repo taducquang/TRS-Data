@@ -1440,8 +1440,8 @@ def main() -> int:
                     if rk < prev_rank:
                         errors.append(f"regions.json: {rid}.places.{pid} characterIds not sorted playable -> boss -> npc (charId {cid})")
                     prev_rank = rk
-    if inaccessible_count < 5:
-        errors.append(f"regions.json: expected >= 5 inaccessible/unfinished-story places, got {inaccessible_count}")
+    if inaccessible_count < 3:
+        errors.append(f"regions.json: expected >= 3 inaccessible/unfinished-story places, got {inaccessible_count}")
     all_place_cids = {
         cid
         for r in reg_list
@@ -1626,6 +1626,23 @@ def main() -> int:
         got_map = ((char_by_id.get(jcid) or {}).get("joinInfo") or {}).get("mapId")
         if got_map != exp_map:
             errors.append(f"characters.json: #{jcid} joinInfo.mapId expected {exp_map!r}, got {got_map!r}")
+
+    # Unused Arena units (#111-#114) must be in named_no_portrait ("Unused"), not Bosses or Brahd
+    brahd_cids = set((salia_places.get("salia_brahd") or {}).get("characterIds") or [])
+    for un_cid in (111, 112, 113, 114):
+        un_ch = char_by_id.get(un_cid) or {}
+        if un_ch.get("rosterGroup") != "named_no_portrait":
+            errors.append(f"characters.json: #{un_cid} expected rosterGroup='named_no_portrait', got {un_ch.get('rosterGroup')!r}")
+        if un_cid in brahd_cids or un_cid in all_place_cids:
+            errors.append(f"regions.json: unused unit #{un_cid} must not appear in salia_brahd or any region place")
+
+    norzelia_pl = reeve_places.get("reeve_norzelia") or {}
+    if norzelia_pl.get("accessible") is not True or norzelia_pl.get("mapId") != "BM29":
+        errors.append(f"regions.json: reeve.reeve_norzelia expected accessible=True and mapId='BM29', got {norzelia_pl}")
+    if (marl_places.get("marl_palace") or {}).get("accessible") is not True:
+        errors.append("regions.json: marl.marl_palace expected accessible=True")
+    if (zoa_places.get("zoa_zemselia") or {}).get("mapId") is not None:
+        errors.append(f"regions.json: zoa.zoa_zemselia expected mapId=None (BM29 moved to Norzelia), got {zoa_places.get('zoa_zemselia')}")
 
     # 11. Size budgets (<250 MB total static/, <25 MB max single file)
     total_bytes = 0

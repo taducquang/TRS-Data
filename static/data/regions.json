@@ -647,10 +647,6 @@
             30,
             33,
             88,
-            114,
-            111,
-            112,
-            113,
             131
           ]
         },
@@ -749,11 +745,7 @@
         88,
         155,
         238,
-        114,
-        111,
-        112,
         127,
-        113,
         144,
         101,
         1010,
@@ -1082,7 +1074,7 @@
         {
           "id": "marl_palace",
           "kind": "capital",
-          "accessible": false,
+          "accessible": true,
           "mapId": null,
           "x": 22.8,
           "y": 25.4,
@@ -1092,9 +1084,9 @@
             "vi": "Hoàng cung Marl"
           },
           "note": {
-            "en": "Inaccessible: capital of independent Marl where Prince Richard and Sir Albert rescue Princess Tia off-screen.",
-            "ja": "進入不可：独立国マールの王都。リチャード王子とアルバート卿が本編の裏でティーエ王女を救出します。",
-            "vi": "Chưa thể tới: kinh đô của vương quốc độc lập Marl nơi Hoàng tử Richard giải cứu Công chúa Tia ngoài màn hình chính."
+            "en": "Capital palace of independent Mahl (Runan & Holmes interludes), where Prince Richard and Sir Albert receive both armies and rescue Princess Tia.",
+            "ja": "独立国マールの王都（幕間イベントで訪問）。リチャード王子とアルバート卿がリュナン・ホームズ両軍を迎え、ティーエ王女を保護します。",
+            "vi": "Kinh đô vương quốc độc lập Mahl (ghé thăm qua hoạt cảnh giữa màn), nơi Hoàng tử Richard và Ngài Albert tiếp đón hai lộ quân và giải cứu Công chúa Tia."
           },
           "fact": {
             "en": "Shown as a fortified castle north of Granada on the mainland coast.",
@@ -1164,7 +1156,7 @@
         "w": 38,
         "h": 21
       },
-      "chapters": "Maps 24, 26A/B, 35, 37",
+      "chapters": "Maps 24, 26A/B, 35–37",
       "name": {
         "en": "Kingdom of Reeve",
         "ja": "リーヴェ王国",
@@ -1333,8 +1325,8 @@
         {
           "id": "reeve_norzelia",
           "kind": "city",
-          "accessible": false,
-          "mapId": null,
+          "accessible": true,
+          "mapId": "BM29",
           "x": 29.5,
           "y": 14.2,
           "name": {
@@ -1343,9 +1335,9 @@
             "vi": "Phế tích Norzelia"
           },
           "note": {
-            "en": "Inaccessible: burned to ashes in dragonfire two years before the war during the Tragedy of Norzelia.",
-            "ja": "進入不可：約2年前の「ノルゼリアの悲劇」で聖竜ミュースの炎に焼かれ廃墟となったため訪問できません。",
-            "vi": "Chưa thể tới: đã bị thiêu rụi trong Bi kịch Norzelia hai năm trước khi cuộc chiến bắt đầu."
+            "en": "Ruined northern city (Map 36 — City of Love & Sorrow) burned two years earlier by Guardian Dragon Mousa, where Runan and Sennet unite against Guenchaos, Rachis appears, and Enteh awakens Mousa.",
+            "ja": "第36章「愛と哀しみの都」。2年前に聖竜ミュースの炎で廃墟となった北方の都。リュナンとセネトが合流し、グエンカオスが操るラキスと戦う中でエンテがミュースを覚醒させる。",
+            "vi": "Cố đô phương Bắc (Màn 36 — Thành phố Tình yêu & Bi thương) từng bị Thánh long Mousa thiêu rụi hai năm trước, nơi Runan và Sennet hội quân đối đầu Guenchaos và Rachis trước khi Enteh thức tỉnh Mousa."
           },
           "fact": {
             "en": "Drawn with rising smoke on the northern peaks; the summit massacre of Duke Gramud and Prince Arless ignited the continental war.",
@@ -1737,7 +1729,7 @@
         "w": 39,
         "h": 33
       },
-      "chapters": "Maps 36, 38–40",
+      "chapters": "Maps 38–40",
       "name": {
         "en": "Zoa Empire & Temple of Gerxel",
         "ja": "ゾーア帝国・ガーゼル神殿",
@@ -1756,9 +1748,9 @@
           "vi": "Lịch sử bị xua đuổi lên vùng núi Đông Bắc khắc nghiệt khiến Hoàng đế Guenchaos lập giao ước hồi sinh Tà thần Gerxel."
         },
         {
-          "en": "Map 36 (Zemselia) leads directly into Map 38 (Temple of Fire), Map 39 (Corridor of Darkness), and Map 40 (Inner Temple of Gerxel).",
-          "ja": "第36章ゼムセリアを経て、第38章火の神殿・第39章暗黒の回廊・第40章ガーゼル祭壇の連続決戦へ突入します。",
-          "vi": "Từ Màn 36 Zemselia, đại quân tiến thẳng vào Màn 38 (Đền Lửa), Màn 39 (Hành lang Bóng tối) và Màn 40 (Tế đàn Gerxel)."
+          "en": "Following the battle at Norzelia (Map 36) and the Holy Water Shrine (Map 37), the final march storms Map 38 (Temple of Fire), Map 39 (Corridor of Darkness), and Map 40 (Inner Temple of Gerxel).",
+          "ja": "第36章ノルゼリアと第37章聖水の祠を経て、第38章火の神殿・第39章暗黒の回廊・第40章ガーゼル祭壇の連続決戦へ突入します。",
+          "vi": "Sau trận Norzelia (Màn 36) và Thánh thủy từ đường (Màn 37), đại quân tiến thẳng vào Màn 38 (Đền Lửa), Màn 39 (Hành lang Bóng tối) và Màn 40 (Tế đàn Gerxel)."
         },
         {
           "en": "In Map 40, all four heroes bearing *Yutona Sacred Swords (Runan, Holmes, Sennet, Tia) unite to shatter Gerxel’s dark barrier.",
@@ -1771,7 +1763,7 @@
           "id": "zoa_zemselia",
           "kind": "city",
           "accessible": true,
-          "mapId": "BM29",
+          "mapId": null,
           "x": 85.0,
           "y": 37.4,
           "name": {
@@ -1780,14 +1772,14 @@
             "vi": "Thành phố Zemselia"
           },
           "note": {
-            "en": "Ancient imperial city (Map 36 — City of Love & Sorrow) torn by monster hordes and dark sorcery.",
-            "ja": "第36章「愛と哀しみの都」。邪神教団の魔物が溢れる帝国の都。",
-            "vi": "Cố đô đế quốc (Màn 36 — Thành phố Tình yêu & Bi thương) bị quái vật và tà giáo tràn ngập."
+            "en": "Imperial city of Zoa referenced across the eastern campaign; ruled by the house of Duke Dholm, Lentzenheimer, and Imperial forces.",
+            "ja": "東部戦線の物語で語られるゾーア帝国の都。ドールム公爵家やレンツェンハイマーをはじめとする帝国諸侯の本拠地。",
+            "vi": "Đô thành của Đế quốc Zoa được nhắc tới suốt chiến dịch phương Đông, nơi đóng giữ của gia tộc Công tước Dholm và Lentzenheimer."
           },
           "fact": {
-            "en": "Defeating Rachis and clearing the demonic garrison opens the road north into Gerxel’s outer temples.",
-            "ja": "守備のラキスと魔物軍を退け、神殿中枢へと続く最終進軍路を切り拓きます。",
-            "vi": "Đánh bại Rachis và dọn sạch quân ma để tiến lên phía Bắc vào khu thánh địa."
+            "en": "Following the victory at Norzelia, the coalition bypasses Zemselia’s garrisons and marches straight into Gerxel’s outer temples.",
+            "ja": "ノルゼリアの戦いを経て、同盟軍はゼムセリア方面の帝国防衛網を抜けてガーゼル神殿外郭へと進軍します。",
+            "vi": "Sau chiến thắng ở Norzelia, liên quân vượt qua tuyến phòng thủ phía Zemselia để tiến thẳng vào Thần điện Gerxel."
           },
           "characterIds": [
             143,

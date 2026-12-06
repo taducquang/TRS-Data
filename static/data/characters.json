@@ -58210,8 +58210,8 @@
       "ja": "フィリップ",
       "vi": "PHILIP"
     },
-    "role": "boss",
-    "rosterGroup": "boss",
+    "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -58392,8 +58392,8 @@
       "ja": "ジン",
       "vi": "JIN"
     },
-    "role": "boss",
-    "rosterGroup": "boss",
+    "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -58512,8 +58512,8 @@
       "ja": "カイル",
       "vi": "KAIL"
     },
-    "role": "boss",
-    "rosterGroup": "boss",
+    "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,
@@ -58632,8 +58632,8 @@
       "ja": "サイス",
       "vi": "CYSS"
     },
-    "role": "boss",
-    "rosterGroup": "boss",
+    "role": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isFemale": false,
     "rosterOrder": null,

@@ -116,7 +116,7 @@ const en: Record<string, string> = {
 	'chars.tabNpc': 'NPCs',
 	'chars.tabTrial': 'Trial Characters',
 	'chars.tabCommonEnemy': 'Common Enemies',
-	'chars.tabNamedNoPortrait': 'Named (No Portrait)',
+	'chars.tabNamedNoPortrait': 'Unused',
 	'chars.tabAll': 'All',
 	'chars.growths': 'Growth Rates',
 	'chars.skills': 'Conditional Skills',

@@ -116,7 +116,7 @@ const ja: Record<string, string> = {
 	'chars.tabNpc': 'NPC・重要人物',
 	'chars.tabTrial': 'トライアル専用',
 	'chars.tabCommonEnemy': '一般敵ユニット',
-	'chars.tabNamedNoPortrait': '名前のみ（顔なし）',
+	'chars.tabNamedNoPortrait': '未使用',
 	'chars.tabAll': 'すべて',
 	'chars.growths': '成長率',
 	'chars.skills': '習得スキル',
