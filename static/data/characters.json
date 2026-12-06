@@ -10905,6 +10905,29 @@
         ]
       },
       {
+        "file": "UDATAE83.DAT",
+        "mapId": "BM27",
+        "chapterTitle": {
+          "en": "Map 40 (BM27) — Evil God and Goddess",
+          "ja": "第40章 (BM27) — 邪神と女神",
+          "vi": "Chương 40 (BM27) — Tà thần và Nữ thần"
+        },
+        "index": 5,
+        "level": 2,
+        "classId": 110,
+        "aiByte": 1,
+        "items": [
+          {
+            "itemId": 113,
+            "uses": 22
+          },
+          {
+            "itemId": 115,
+            "uses": 18
+          }
+        ]
+      },
+      {
         "file": "UDATAD01.DAT",
         "mapId": null,
         "chapterTitle": {
@@ -17749,6 +17772,29 @@
         "index": 0,
         "level": 1,
         "classId": 146,
+        "aiByte": 1,
+        "items": [
+          {
+            "itemId": 122,
+            "uses": 12
+          },
+          {
+            "itemId": 145,
+            "uses": 0
+          }
+        ]
+      },
+      {
+        "file": "UDATAE83.DAT",
+        "mapId": "BM27",
+        "chapterTitle": {
+          "en": "Map 40 (BM27) — Evil God and Goddess",
+          "ja": "第40章 (BM27) — 邪神と女神",
+          "vi": "Chương 40 (BM27) — Tà thần và Nữ thần"
+        },
+        "index": 3,
+        "level": 1,
+        "classId": 110,
         "aiByte": 1,
         "items": [
           {
@@ -40143,6 +40189,20 @@
         "level": 8,
         "classId": 110,
         "aiByte": 5,
+        "items": []
+      },
+      {
+        "file": "UDATAE83.DAT",
+        "mapId": "BM27",
+        "chapterTitle": {
+          "en": "Map 40 (BM27) — Evil God and Goddess",
+          "ja": "第40章 (BM27) — 邪神と女神",
+          "vi": "Chương 40 (BM27) — Tà thần và Nữ thần"
+        },
+        "index": 4,
+        "level": 8,
+        "classId": 110,
+        "aiByte": 1,
         "items": []
       },
       {
@@ -111338,7 +111398,7 @@
       "vi": "Luna"
     },
     "role": "npc",
-    "rosterGroup": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isPortraitOnlyNpc": true,
     "isFemale": true,
@@ -112049,7 +112109,7 @@
       "vi": "Boyce"
     },
     "role": "npc",
-    "rosterGroup": "npc",
+    "rosterGroup": "named_no_portrait",
     "isPlayable": false,
     "isPortraitOnlyNpc": true,
     "isFemale": false,

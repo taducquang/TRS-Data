@@ -308,6 +308,7 @@ STORY_NPCS: list[dict[str, Any]] = [
         "id": 1011,
         "portraitNum": 4,
         "isFemale": True,
+        "rosterGroup": "named_no_portrait",
         "name": {"en": "Luna", "ja": "ルナ", "vi": "Luna"},
         "origin": {"en": "Wandering Fortune-Teller", "ja": "各地を旅する星占い師", "vi": "Thầy bói du hành"},
         "roleSummary": {
@@ -390,6 +391,7 @@ STORY_NPCS: list[dict[str, Any]] = [
         "id": 1014,
         "portraitNum": 247,
         "isFemale": False,
+        "rosterGroup": "named_no_portrait",
         "name": {"en": "Boyce", "ja": "ボイス", "vi": "Boyce"},
         "origin": {"en": "Verje / Mercenary Guild", "ja": "ヴェルジェの傭兵", "vi": "Lính đánh thuê tại Verje"},
         "roleSummary": {

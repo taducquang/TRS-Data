@@ -4624,9 +4624,14 @@ def main():
 
         EXPLICIT_MAP_EXTRA_SPAWNS = {
             "BM02": [
-                (10, "UDATAE00.DAT", "player", "Map Start (pg0)"),
-                (8, "UDATAE00.DAT", "player", "Map Start (pg0)"),
-                (65, "UDATAE00.DAT", "player", "House (23,22) — Visit with Enteh"),
+                (10, "UDATAE00.DAT", "player", "Map Start (pg0)", None, None),
+                (8, "UDATAE00.DAT", "player", "Map Start (pg0)", None, None),
+                (65, "UDATAE00.DAT", "player", "House (23,22) — Visit with Enteh", None, None),
+            ],
+            "BM27": [
+                (20, "UDATAE83.DAT", "npc", "Map Start — Altar Captive (G5)", 11, 8),
+                (48, "UDATAE83.DAT", "npc", "Map Start — Altar Captive (G5)", 14, 8),
+                (10, "UDATAE83.DAT", "npc", "Map Start — Altar Captive (G5)", 13, 8),
             ],
         }
         MAP_UNIT_FACTION_OVERRIDES = {
@@ -4659,7 +4664,7 @@ def main():
             if (map_id, sp_cid) in MAP_UNIT_FACTION_OVERRIDES:
                 sp_row["faction"] = MAP_UNIT_FACTION_OVERRIDES[(map_id, sp_cid)]
             dedup_spawns.append(sp_row)
-        for ex_cid, ex_uf, ex_fac, ex_note in EXPLICIT_MAP_EXTRA_SPAWNS.get(map_id, []):
+        for ex_cid, ex_uf, ex_fac, ex_note, ex_x, ex_y in EXPLICIT_MAP_EXTRA_SPAWNS.get(map_id, []):
             if any(int(r["charId"]) == ex_cid for r in dedup_spawns):
                 continue
             ex_rec = next((r for r in udata_cache.get(ex_uf, []) if _rec_cid(r) == ex_cid), None)
@@ -4674,6 +4679,8 @@ def main():
                         "aiByte": ex_rec.get("decodedAiByte", 0),
                         "items": ex_rec.get("decodedItems", []),
                         "faction": ex_fac,
+                        **({"x": ex_x} if ex_x is not None else {}),
+                        **({"y": ex_y} if ex_y is not None else {}),
                         "spawnNote": ex_note,
                     }
                 )
@@ -4684,6 +4691,21 @@ def main():
         spot_events_enriched = [enrich_spot(se, map_id, dlg_fid, sc_by_id) for se in events.get("spotEvents", [])]
         ch_order = bm_chapter_order.get(map_id)
 
+        norm_groups = []
+        for pg in meta.get("placementGroups", []):
+            gi = int(pg.get("groupIndex", -1))
+            if gi <= 3:
+                pg_role = "Ally"
+            elif gi == 12:
+                pg_role = "PlayerEntry"
+            elif gi == 13:
+                pg_role = "EscapeExit"
+            elif map_id == "BM27" and gi == 5:
+                pg_role = "Npc"
+            else:
+                pg_role = "EnemyOrNpc"
+            norm_groups.append({**pg, "role": pg_role})
+
         map_payload = {
             "mapId": map_id,
             "chapterOrder": ch_order,
@@ -4693,7 +4715,7 @@ def main():
             "tilesX": meta["tilesX"],
             "tilesY": meta["tilesY"],
             "dialogueFileId": dlg_fid,
-            "placementGroups": meta.get("placementGroups", []),
+            "placementGroups": norm_groups,
             "interactiveSpots": spots_enriched,
             "objects": meta.get("objects", []),
             "turnEvents": events.get("turnEvents", []),

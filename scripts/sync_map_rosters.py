@@ -105,11 +105,17 @@ EXCLUDED_APPEARANCE_FILES: set[str] = {
 }
 
 # Explicit event-only spawns not emitted as SPAWN_UNIT opcodes in BM*.events.json
-EXPLICIT_MAP_EXTRA_SPAWNS: dict[str, list[tuple[int, str, str, str]]] = {
+# Format: (charId, udataFile, faction, spawnNote, x, y)
+EXPLICIT_MAP_EXTRA_SPAWNS: dict[str, list[tuple[int, str, str, str, int | None, int | None]]] = {
     "BM02": [
-        (10, "UDATAE00.DAT", "player", "Map Start (pg0)"),
-        (8, "UDATAE00.DAT", "player", "Map Start (pg0)"),
-        (65, "UDATAE00.DAT", "player", "House (23,22) — Visit with Enteh"),
+        (10, "UDATAE00.DAT", "player", "Map Start (pg0)", None, None),
+        (8, "UDATAE00.DAT", "player", "Map Start (pg0)", None, None),
+        (65, "UDATAE00.DAT", "player", "House (23,22) — Visit with Enteh", None, None),
+    ],
+    "BM27": [
+        (20, "UDATAE83.DAT", "npc", "Map Start — Altar Captive (G5)", 11, 8),
+        (48, "UDATAE83.DAT", "npc", "Map Start — Altar Captive (G5)", 14, 8),
+        (10, "UDATAE83.DAT", "npc", "Map Start — Altar Captive (G5)", 13, 8),
     ],
 }
 
@@ -135,6 +141,27 @@ MAP_UNIT_FACTION_OVERRIDES: dict[tuple[str, int], str] = {
 
 def rec_char_id(rec: dict[str, Any]) -> int:
     return int((rec.get("unit") or {}).get("nameId") or rec.get("decodedCharId") or 0)
+
+
+def normalize_placement_groups(map_id: str, groups: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Assign accurate PS1 MI.BD semantics to placementGroups (0..13)."""
+    out: list[dict[str, Any]] = []
+    for pg in groups:
+        gi = int(pg.get("groupIndex", -1))
+        if gi <= 3:
+            role = "Ally"
+        elif gi == 12:
+            role = "PlayerEntry"
+        elif gi == 13:
+            role = "EscapeExit"
+        elif map_id == "BM27" and gi == 5:
+            role = "Npc"
+        else:
+            role = "EnemyOrNpc"
+        pg_copy = dict(pg)
+        pg_copy["role"] = role
+        out.append(pg_copy)
+    return out
 
 
 def main() -> None:
@@ -295,7 +322,7 @@ def main() -> None:
                 spawned_pool_pairs.add((sp_row["udataFile"], sp_cid))
                 spawned_udata_to_bms.setdefault((sp_row["udataFile"], sp_cid), map_id)
 
-        for ex_cid, ex_uf, ex_fac, ex_note in EXPLICIT_MAP_EXTRA_SPAWNS.get(map_id, []):
+        for ex_cid, ex_uf, ex_fac, ex_note, ex_x, ex_y in EXPLICIT_MAP_EXTRA_SPAWNS.get(map_id, []):
             if any(int(r["charId"]) == ex_cid for r in dedup_spawns):
                 continue
             ex_rec = next((r for r in udata_cache.get(ex_uf, []) if rec_char_id(r) == ex_cid), None)
@@ -310,6 +337,8 @@ def main() -> None:
                         "aiByte": ex_rec.get("decodedAiByte", 0),
                         "items": ex_rec.get("decodedItems", []),
                         "faction": ex_fac,
+                        **({"x": ex_x} if ex_x is not None else {}),
+                        **({"y": ex_y} if ex_y is not None else {}),
                         "spawnNote": ex_note,
                     }
                 )
@@ -317,6 +346,9 @@ def main() -> None:
                     spawned_pool_pairs.add((ex_uf, ex_cid))
                     spawned_udata_to_bms.setdefault((ex_uf, ex_cid), map_id)
 
+        mp_data["placementGroups"] = normalize_placement_groups(
+            map_id, mp_data.get("placementGroups") or []
+        )
         mp_data["udataFiles"] = linked_udata
         mp_data["rosters"] = dedup_spawns
         mp_path.write_text(json.dumps(mp_data, ensure_ascii=False), encoding="utf-8")
@@ -359,6 +391,30 @@ def main() -> None:
                 if true_bm in wt_title_by_map:
                     ap["chapterTitle"] = wt_title_by_map[true_bm]
             new_apps.append(ap)
+        # Ensure explicit map extra spawns (e.g. BM27 altar Shamans #10/#20/#48) have their map appearance
+        for ex_bm, ex_rows in EXPLICIT_MAP_EXTRA_SPAWNS.items():
+            for ex_cid, ex_uf, _ex_fac, _ex_note, _ex_x, _ex_y in ex_rows:
+                if ex_cid != cid or ex_uf == "UDATAE00.DAT":
+                    continue
+                if not any(a.get("mapId") == ex_bm and str(a.get("file") or "").upper() == ex_uf for a in new_apps):
+                    ex_rec = next((r for r in udata_cache.get(ex_uf, []) if rec_char_id(r) == ex_cid), None)
+                    if ex_rec is not None:
+                        new_app: dict[str, Any] = {
+                            "file": ex_uf,
+                            "mapId": ex_bm,
+                        }
+                        if ex_bm in wt_title_by_map:
+                            new_app["chapterTitle"] = wt_title_by_map[ex_bm]
+                        new_app.update(
+                            {
+                                "index": ex_rec["index"],
+                                "level": ex_rec.get("decodedLevel", 1),
+                                "classId": ex_rec.get("decodedClassId", 0),
+                                "aiByte": ex_rec.get("decodedAiByte", 0),
+                                "items": ex_rec.get("decodedItems", []),
+                            }
+                        )
+                        new_apps.insert(0, new_app)
         ch["appearances"] = new_apps
     chars_path.write_text(json.dumps(chars, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

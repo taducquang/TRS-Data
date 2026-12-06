@@ -183,7 +183,6 @@
 		dragStartY = e.clientY;
 		panStartX = panX;
 		panStartY = panY;
-		(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
 	}
 
 	function handlePointerMove(e: PointerEvent) {
@@ -209,11 +208,18 @@
 		if (!isDragging) return;
 		const dx = e.clientX - dragStartX;
 		const dy = e.clientY - dragStartY;
-		if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
+		if (!dragMoved && (Math.abs(dx) > 3 || Math.abs(dy) > 3)) {
 			dragMoved = true;
+			try {
+				(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+			} catch {
+				// Ignore if pointer already released
+			}
 		}
-		panX = panStartX + dx;
-		panY = panStartY + dy;
+		if (dragMoved) {
+			panX = panStartX + dx;
+			panY = panStartY + dy;
+		}
 	}
 
 	function handlePointerUp(e: PointerEvent) {
@@ -224,7 +230,8 @@
 		} catch {
 			// Ignore if not captured
 		}
-		if (!dragMoved && hoverTile) {
+		const targetEl = e.target as Element | null;
+		if (!dragMoved && hoverTile && !targetEl?.closest?.('[role="button"]')) {
 			onSelect?.({ type: 'tile', ...hoverTile });
 		}
 	}
@@ -314,6 +321,59 @@
 		if (faction === 'player') return { fill: '#2563eb', stroke: '#ffffff', tag: 'P' };
 		if (faction === 'npc') return { fill: '#10b981', stroke: '#fde047', tag: 'N' };
 		return { fill: '#dc2626', stroke: '#ffffff', tag: 'E' };
+	}
+
+	function slotMarkerStyle(slot: MapSlotMarker): {
+		shape: 'circle' | 'rect';
+		fill: string;
+		stroke: string;
+		label: string;
+		title: string;
+	} {
+		const role = slot.role;
+		if (role === 'Ally' || slot.groupIndex <= 3) {
+			return {
+				shape: 'circle',
+				fill: '#2563eb',
+				stroke: '#ffffff',
+				label: `A${slot.slotIndex + 1}`,
+				title: `Player Deployment (G${slot.groupIndex} · Slot ${slot.slotIndex + 1}) at (${slot.x},${slot.y})`
+			};
+		}
+		if (role === 'Npc') {
+			return {
+				shape: 'circle',
+				fill: '#059669',
+				stroke: '#fde047',
+				label: `N${slot.slotIndex + 1}`,
+				title: `NPC / Neutral Placement (G${slot.groupIndex} · Slot ${slot.slotIndex + 1}) at (${slot.x},${slot.y})`
+			};
+		}
+		if (role === 'PlayerEntry' || slot.groupIndex === 12) {
+			return {
+				shape: 'rect',
+				fill: '#0284c7',
+				stroke: '#e0f2fe',
+				label: 'IN',
+				title: `Player Army Entry Point (G12) at (${slot.x},${slot.y}) — Allies march onto map from here`
+			};
+		}
+		if (role === 'EscapeExit' || slot.groupIndex === 13) {
+			return {
+				shape: 'rect',
+				fill: '#d97706',
+				stroke: '#fef3c7',
+				label: 'ESC',
+				title: `Enemy Escape / Exit Tile (G13) at (${slot.x},${slot.y})`
+			};
+		}
+		return {
+			shape: 'circle',
+			fill: '#b91c1c',
+			stroke: '#ffffff',
+			label: `G${slot.groupIndex}`,
+			title: `Enemy Placement (G${slot.groupIndex} · Slot ${slot.slotIndex + 1}) at (${slot.x},${slot.y})`
+		};
 	}
 
 	let objectMarkers = $derived.by<MapObjectMarker[]>(() =>
@@ -582,7 +642,7 @@
 				<!-- Placement Group Slots -->
 				{#if showPlacements}
 					{#each flatSlots as slot}
-						{@const isAlly = slot.role.toLowerCase().includes('ally')}
+						{@const sStyle = slotMarkerStyle(slot)}
 						{@const cx = (slot.x + 0.5) * tileW}
 						{@const cy = (slot.y + 0.5) * tileH}
 						{@const isSelected =
@@ -593,7 +653,7 @@
 							class="cursor-pointer"
 							role="button"
 							tabindex="0"
-							aria-label={`${slot.role} slot ${slot.groupIndex}:${slot.slotIndex}`}
+							aria-label={sStyle.title}
 							onclick={(e) => {
 								e.stopPropagation();
 								onSelect?.({ type: 'slot', data: slot });
@@ -608,27 +668,43 @@
 							{#if isSelected}
 								<circle cx={cx} cy={cy} r={tileW * 0.48} fill="none" stroke="#fde047" stroke-width="2" />
 							{/if}
-							<circle
-								cx={cx}
-								cy={cy}
-								r={Math.min(tileW, tileH) * 0.34}
-								fill={isAlly ? '#2563eb' : '#b91c1c'}
-								fill-opacity="0.88"
-								stroke="#ffffff"
-								stroke-width="1.2"
-							/>
+							{#if sStyle.shape === 'rect'}
+								{@const rw = Math.min(tileW, tileH) * 0.74}
+								<rect
+									x={cx - rw / 2}
+									y={cy - rw / 2}
+									width={rw}
+									height={rw}
+									rx="3"
+									fill={sStyle.fill}
+									fill-opacity="0.92"
+									stroke={sStyle.stroke}
+									stroke-width="1.3"
+								/>
+							{:else}
+								<circle
+									cx={cx}
+									cy={cy}
+									r={Math.min(tileW, tileH) * 0.34}
+									fill={sStyle.fill}
+									fill-opacity="0.88"
+									stroke={sStyle.stroke}
+									stroke-width="1.2"
+								/>
+							{/if}
 							<text
 								x={cx}
 								y={cy + 3}
 								text-anchor="middle"
 								fill="#ffffff"
-								font-size="7.5"
+								font-size={sStyle.label.length >= 3 ? '6.5' : '7.5'}
 								font-weight="700"
 								font-family="monospace"
 								pointer-events="none"
 							>
-								{isAlly ? `A${slot.slotIndex + 1}` : `G${slot.groupIndex}`}
+								{sStyle.label}
 							</text>
+							<title>{sStyle.title}</title>
 						</g>
 					{/each}
 
@@ -707,6 +783,12 @@
 				</span>
 				<span class="inline-flex items-center gap-1">
 					<span class="size-2.5 rounded-full bg-red-600 ring-1 ring-white"></span> Enemy
+				</span>
+				<span class="inline-flex items-center gap-1">
+					<span class="size-2.5 rounded-xs bg-sky-600 ring-1 ring-sky-100"></span> Entry (IN)
+				</span>
+				<span class="inline-flex items-center gap-1">
+					<span class="size-2.5 rounded-xs bg-amber-600 ring-1 ring-amber-100"></span> Exit (ESC)
 				</span>
 				<span class="inline-flex items-center gap-1">
 					<span class="size-2.5 rounded-xs bg-red-600"></span> Armory (W)

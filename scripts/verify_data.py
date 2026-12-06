@@ -346,7 +346,7 @@ def main() -> int:
     if len(story_npcs) != 14:
         errors.append(f"characters.json: expected 14 portrait-only Story NPCs, got {len(story_npcs)}")
     for snpc in story_npcs:
-        expected_rg = "named_no_portrait" if snpc.get("id") == 1010 else "npc"
+        expected_rg = "named_no_portrait" if snpc.get("id") in (1010, 1011, 1014) else "npc"
         if snpc.get("rosterGroup") != expected_rg or snpc.get("role") != "npc" or snpc.get("isPlayable"):
             errors.append(f"characters.json: Story NPC #{snpc.get('id')} invalid rosterGroup/role/isPlayable (got {snpc.get('rosterGroup')!r}, expected {expected_rg!r})")
         if snpc.get("titles"):
@@ -1291,18 +1291,21 @@ def main() -> int:
         errors.append(f"maps/BM27.json: Richard (#129) expected single 'npc' entry, got {bm27_by_cid.get(129)}")
     if len(bm27_by_cid.get(49, [])) != 1 or bm27_by_cid[49][0].get("faction") != "npc":
         errors.append(f"maps/BM27.json: Tia (#49) expected single 'npc' entry, got {bm27_by_cid.get(49)}")
-    for bad_en27 in (10, 20, 48):
-        if bad_en27 in bm27_by_cid:
-            errors.append(f"maps/BM27.json: unspawned dummy #{bad_en27} must not appear in rosters")
     for req_en27 in (139, 162, 255):
         if not any(r.get("faction") == "enemy" for r in bm27_by_cid.get(req_en27, [])):
             errors.append(f"maps/BM27.json: missing enemy boss #{req_en27}")
     for req_pl27 in (47, 83):
         if not any(r.get("faction") == "player" for r in bm27_by_cid.get(req_pl27, [])):
             errors.append(f"maps/BM27.json: missing player #{req_pl27}")
-    for req_np27 in (49, 127, 129, 132):
+    for req_np27 in (10, 20, 48, 49, 127, 129, 132):
         if not any(r.get("faction") == "npc" for r in bm27_by_cid.get(req_np27, [])):
             errors.append(f"maps/BM27.json: missing npc #{req_np27}")
+    bm27_pgs = {int(pg["groupIndex"]): pg for pg in (bm27.get("placementGroups") or [])}
+    if (bm27_pgs.get(5) or {}).get("role") != "Npc":
+        errors.append(f"maps/BM27.json: placementGroup 5 expected role='Npc', got {bm27_pgs.get(5)}")
+    g12_coords_27 = {(s["x"], s["y"]) for s in ((bm27_pgs.get(12) or {}).get("slots") or [])}
+    if (bm27_pgs.get(12) or {}).get("role") != "PlayerEntry" or g12_coords_27 != {(12, 23), (0, 10)}:
+        errors.append(f"maps/BM27.json: placementGroup 12 expected role='PlayerEntry' at {{(12,23),(0,10)}}, got {bm27_pgs.get(12)}")
 
     bm18 = json.loads((data_dir / "maps/BM18.json").read_text("utf-8"))
     if any(int(r["charId"]) == 36 for r in bm18.get("rosters") or []):
@@ -1313,8 +1316,22 @@ def main() -> int:
 
     dlg_rec_cache: dict[str, set[int]] = {}
     no_dlg_spot_kinds = {"Chest", "Door", "WeaponShop", "ItemShop", "SecretShop", "Arena", "GuildShop", "Storage", "Armory", "Vendor"}
+    player_entry_maps = 0
+    escape_exit_maps = 0
     for mp_file in sorted((data_dir / "maps").glob("BM*.json")):
         mp_obj = json.loads(mp_file.read_text("utf-8"))
+        for pg_m in mp_obj.get("placementGroups") or []:
+            gi_m = int(pg_m.get("groupIndex", -1))
+            if gi_m == 12:
+                if pg_m.get("role") != "PlayerEntry":
+                    errors.append(f"{mp_file.name}: placementGroup 12 must have role='PlayerEntry', got {pg_m.get('role')!r}")
+                if pg_m.get("slots"):
+                    player_entry_maps += 1
+            elif gi_m == 13:
+                if pg_m.get("role") != "EscapeExit":
+                    errors.append(f"{mp_file.name}: placementGroup 13 must have role='EscapeExit', got {pg_m.get('role')!r}")
+                if pg_m.get("slots"):
+                    escape_exit_maps += 1
         mp_by_cid: dict[int, list[dict[str, Any]]] = {}
         for r_mp in mp_obj.get("rosters") or []:
             mp_by_cid.setdefault(int(r_mp["charId"]), []).append(r_mp)
@@ -1344,6 +1361,8 @@ def main() -> int:
                     if missing_ids:
                         errors.append(f"{mp_file.name}: {sp_list_name} ({sp.get('x')},{sp.get('y')}) missing recordIds {missing_ids} in {s_fid}")
                         break
+    if player_entry_maps != 73 or escape_exit_maps != 9:
+        errors.append(f"maps/*.json: expected 73 PlayerEntry and 9 EscapeExit maps, got {player_entry_maps}/{escape_exit_maps}")
 
     # 10b. Unused.json truthfulness, portrait attribution & rich metadata across all categories
     unused_json = json.loads((data_dir / "unused.json").read_text("utf-8"))
@@ -1669,6 +1688,14 @@ def main() -> int:
     salia_senay = salia_places.get("salia_senay") or {}
     if 1010 in (salia_reg.get("characterIds") or []) or 1010 in (salia_senay.get("characterIds") or []) or "carina" in str((salia_senay.get("note") or {}).get("en") or "").lower():
         errors.append("regions.json: Carina (#1010) must be removed from Salia / salia_senay")
+    salia_village = salia_places.get("salia_village") or {}
+    if 1011 in (salia_reg.get("characterIds") or []) or 1011 in (salia_village.get("characterIds") or []):
+        errors.append("regions.json: unused Luna (#1011) must be removed from Salia / salia_village")
+    welt_reg = reg_by_id.get("welt") or {}
+    welt_places = {pl.get("id"): pl for pl in (welt_reg.get("places") or [])}
+    welt_verje = welt_places.get("welt_verje") or {}
+    if 1014 in (welt_reg.get("characterIds") or []) or 1014 in (welt_verje.get("characterIds") or []):
+        errors.append("regions.json: unused Boyce (#1014) must be removed from Welt / welt_verje")
     isla_places = {pl.get("id"): pl for pl in (reg_by_id.get("isla", {}).get("places") or [])}
     if "isla_taurus" in isla_places or any(pl.get("mapId") == "BM61" for pl in isla_places.values()):
         errors.append("regions.json: isla must not contain Taurus Caverns (BM61)")

@@ -405,6 +405,42 @@
 		});
 	});
 
+	function slotRoleLabel(role: string, groupIndex: number): string {
+		if (role === 'PlayerEntry' || groupIndex === 12) {
+			return loc({
+				en: 'Player Army Entry (March-In)',
+				ja: '味方軍進軍開始地点',
+				vi: 'Điểm xuất phát hành quân (Phe ta)'
+			});
+		}
+		if (role === 'EscapeExit' || groupIndex === 13) {
+			return loc({
+				en: 'Enemy Escape / Exit Tile',
+				ja: '敵ユニット離脱・脱出地点',
+				vi: 'Ô thoát chạy của địch'
+			});
+		}
+		if (role === 'Npc') {
+			return loc({
+				en: 'NPC / Neutral Placement',
+				ja: '中立・NPC初期配置',
+				vi: 'Vị trí xuất hiện NPC / Trung lập'
+			});
+		}
+		if (role === 'Ally' || groupIndex <= 3) {
+			return loc({
+				en: 'Player Deployment',
+				ja: '味方初期配置',
+				vi: 'Vị trí triển khai phe ta'
+			});
+		}
+		return loc({
+			en: 'Enemy Deployment',
+			ja: '敵・その他初期配置',
+			vi: 'Vị trí triển khai phe địch'
+		});
+	}
+
 	function factionLabel(faction?: 'player' | 'npc' | 'enemy'): string {
 		if (faction === 'player') return t('maps.factionPlayer');
 		if (faction === 'npc') return t('maps.factionNpc');
@@ -951,9 +987,9 @@
 					{:else if selected.type === 'slot'}
 						{@const sl = selected.data}
 						<dl class="space-y-2 text-xs">
-							<div class="flex justify-between border-b border-trs-border/60 pb-1">
+							<div class="flex justify-between gap-2 border-b border-trs-border/60 pb-1">
 								<dt class="text-trs-muted">Faction Role</dt>
-								<dd class="font-bold text-trs-heading">{sl.role}</dd>
+								<dd class="text-right font-bold text-trs-heading">{slotRoleLabel(sl.role, sl.groupIndex)}</dd>
 							</div>
 							<div class="flex justify-between border-b border-trs-border/60 pb-1">
 								<dt class="text-trs-muted">Group / Slot</dt>
