@@ -103093,7 +103093,7 @@
       }
     ],
     "defaultClassId": 134,
-    "baseLevel": 1,
+    "baseLevel": 8,
     "baseStats": {
       "hp": 60,
       "str": 10,
@@ -103114,13 +103114,13 @@
     "promotionSkills": [],
     "startingWeapons": [
       {
-        "itemId": 112,
+        "itemId": 110,
         "uses": 0,
         "kills": 0,
         "dropFlag": false
       },
       {
-        "itemId": 110,
+        "itemId": 112,
         "uses": 0,
         "kills": 0,
         "dropFlag": false
@@ -103128,7 +103128,7 @@
     ],
     "startingItems": [
       {
-        "itemId": 158,
+        "itemId": 159,
         "uses": 0,
         "kills": 0,
         "dropFlag": false
@@ -103729,15 +103729,15 @@
       }
     ],
     "defaultClassId": 136,
-    "baseLevel": 1,
+    "baseLevel": 30,
     "baseStats": {
       "hp": 60,
-      "str": 10,
+      "str": 18,
       "mag": 10,
-      "skl": 10,
-      "agi": 10,
-      "luk": 0,
-      "def": 10,
+      "skl": 17,
+      "agi": 17,
+      "luk": 3,
+      "def": 17,
       "wlv": 1,
       "mov": 4
     },
@@ -103750,13 +103750,13 @@
     "promotionSkills": [],
     "startingWeapons": [
       {
-        "itemId": 112,
+        "itemId": 110,
         "uses": 0,
         "kills": 0,
         "dropFlag": false
       },
       {
-        "itemId": 110,
+        "itemId": 112,
         "uses": 0,
         "kills": 0,
         "dropFlag": false

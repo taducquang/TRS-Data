@@ -1771,6 +1771,27 @@ def main() -> int:
     if len(kran_facts) < 2 or "Princess Tita" not in kran_blob or "Map 21" not in kran_blob or "eternal rest" not in kran_blob:
         errors.append("characters.json: #254 Kranion must have >=2 facts explaining Princess Tita in Map 21 and eternal rest (MB1_MB74)")
 
+    expected_dragon_gear = {
+        251: (8, None, [110, 112], [159]),
+        252: (1, None, [112, 110], [159]),
+        253: (1, None, [112, 110], [159]),
+        254: (30, {"hp": 60, "str": 18, "mag": 10, "skl": 17, "agi": 17, "luk": 3, "def": 17, "wlv": 1, "mov": 4}, [110, 112], [159]),
+        255: (30, None, [111, 105], [159, 158]),
+    }
+    for d_cid, (exp_lv, exp_stats, exp_weaps, exp_items) in expected_dragon_gear.items():
+        d_ch = char_by_id.get(d_cid) or {}
+        d_weaps = [w.get("itemId") for w in (d_ch.get("startingWeapons") or [])]
+        d_items = [it.get("itemId") for it in (d_ch.get("startingItems") or [])]
+        if d_ch.get("baseLevel") != exp_lv or d_weaps != exp_weaps or d_items != exp_items:
+            errors.append(
+                f"characters.json: #{d_cid} expected lv={exp_lv} weapons={exp_weaps} items={exp_items}, "
+                f"got lv={d_ch.get('baseLevel')} weapons={d_weaps} items={d_items}"
+            )
+        if d_cid == 251 and 158 in d_items:
+            errors.append("characters.json: #251 Rachis must not carry unused UDATAS07 #158 *Dragon Scute")
+        if exp_stats is not None and d_ch.get("baseStats") != exp_stats:
+            errors.append(f"characters.json: #{d_cid} expected baseStats={exp_stats}, got {d_ch.get('baseStats')}")
+
     # 11. Size budgets (<250 MB total static/, <25 MB max single file)
     total_bytes = 0
     max_file = ("", 0)

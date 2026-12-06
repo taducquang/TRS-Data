@@ -2778,7 +2778,10 @@ def main():
     def pick_canonical_udata(cid: int, recs: list[tuple[str, int, dict[str, Any]]]) -> tuple[str, int, dict[str, Any]]:
         campaign = [
             r for r in recs
-            if not r[0].startswith("UDATAV") and not r[0].startswith("UDATAT") and r[0] != "UDATAE94.json"
+            if not r[0].startswith("UDATAV")
+            and not r[0].startswith("UDATAT")
+            and r[0] not in ("UDATAE94.json", "UDATAS07.json")
+            and not (cid == 254 and r[0] == "UDATAS01.json")
         ]
         pool = campaign or recs
         # For generic/common enemy units (cid >= 180 and non-playable/non-boss), prefer most frequent classId
