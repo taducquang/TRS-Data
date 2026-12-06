@@ -686,11 +686,16 @@ def main() -> int:
             assert_trilingual_field(ft.get("title"), f"character#{ch_f['id']}.lore.facts[{fi}].title", errors)
             assert_trilingual_field(ft.get("text"), f"character#{ch_f['id']}.lore.facts[{fi}].text", errors)
             for lang_k in ("en", "ja", "vi"):
-                txt_val = str((ft.get("text") or {}).get(lang_k) or "")
-                for cm in re.finditer(r"\{char:(\d+)\}", txt_val):
-                    ref_cid = int(cm.group(1))
-                    if ref_cid not in char_by_id:
-                        errors.append(f"character#{ch_f['id']}.lore.facts[{fi}]: unknown inline char ref {ref_cid}")
+                for fld in ("title", "text"):
+                    txt_val = str((ft.get(fld) or {}).get(lang_k) or "")
+                    for cm in re.finditer(r"\{char:(\d+)\}", txt_val):
+                        ref_cid = int(cm.group(1))
+                        if ref_cid not in char_by_id:
+                            errors.append(f"character#{ch_f['id']}.lore.facts[{fi}].{fld}: unknown inline char ref {ref_cid}")
+                    for im in re.finditer(r"\{item:(\d+)\}", txt_val):
+                        ref_iid = int(im.group(1))
+                        if ref_iid not in item_ids_set:
+                            errors.append(f"character#{ch_f['id']}.lore.facts[{fi}].{fld}: unknown inline item ref {ref_iid}")
             dr = ft.get("dialogueRef")
             if dr:
                 dfid = str(dr.get("fileId") or "")
@@ -719,8 +724,12 @@ def main() -> int:
             errors.append(f"characters.json: Maiden #{m_cid} expected >=2 facts, got {len(m_facts)}")
     katri_facts = (char_by_id.get(20, {}).get("lore") or {}).get("facts") or []
     katri_text_blob = " ".join(str((ft.get("text") or {}).get("en") or "") for ft in katri_facts)
-    if len(katri_facts) < 2 or not all(tag in katri_text_blob for tag in ("{char:89}", "{char:266}", "{char:1004}")):
-        errors.append(f"characters.json: Katri (#20) must have >=2 facts referencing {{char:89}}, {{char:266}}, and {{char:1004}}, got {katri_facts}")
+    if len(katri_facts) < 2 or not all(tag in katri_text_blob for tag in ("{char:89}", "{char:266}", "{char:1004}", "{item:145}")):
+        errors.append(f"characters.json: Katri (#20) must have >=2 facts referencing {{char:89}}, {{char:266}}, {{char:1004}}, and {{item:145}}, got {katri_facts}")
+    tia_facts = (char_by_id.get(49, {}).get("lore") or {}).get("facts") or []
+    tia_blob = " ".join(f"{(ft.get('title') or {}).get(lk, '')} {(ft.get('text') or {}).get(lk, '')}" for ft in tia_facts for lk in ("en", "ja", "vi"))
+    if "{item:30}" not in tia_blob or "{item:146}" not in tia_blob or "*Salia" in tia_blob or "聖剣サリア" in tia_blob:
+        errors.append("characters.json: Tia (#49) facts must reference {item:30} and {item:146} without stale *Salia text")
     law_facts = (char_by_id.get(1004, {}).get("lore") or {}).get("facts") or []
     if len(law_facts) < 2:
         errors.append(f"characters.json: Bishop Law (#1004) expected >=2 facts, got {len(law_facts)}")

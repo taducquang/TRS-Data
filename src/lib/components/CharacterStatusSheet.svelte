@@ -35,6 +35,7 @@
 		Character,
 		CharacterDialogueRef,
 		CharacterItemSlot,
+		LocalizedText,
 		RelationshipsData,
 		TrsClass,
 		TrsItem,
@@ -86,22 +87,50 @@
 
 	function parseFactSegments(
 		raw: string
-	): Array<{ kind: 'text'; value: string } | { kind: 'char'; charId: number }> {
-		const out: Array<{ kind: 'text'; value: string } | { kind: 'char'; charId: number }> = [];
-		const re = /\{char:(\d+)\}/g;
+	): Array<
+		| { kind: 'text'; value: string }
+		| { kind: 'char'; charId: number }
+		| { kind: 'item'; itemId: number }
+	> {
+		const out: Array<
+			| { kind: 'text'; value: string }
+			| { kind: 'char'; charId: number }
+			| { kind: 'item'; itemId: number }
+		> = [];
+		const re = /\{(char|item):(\d+)\}/g;
 		let lastIdx = 0;
 		let m: RegExpExecArray | null;
 		while ((m = re.exec(raw)) !== null) {
 			if (m.index > lastIdx) {
 				out.push({ kind: 'text', value: raw.slice(lastIdx, m.index) });
 			}
-			out.push({ kind: 'char', charId: Number(m[1]) });
+			if (m[1] === 'char') {
+				out.push({ kind: 'char', charId: Number(m[2]) });
+			} else {
+				out.push({ kind: 'item', itemId: Number(m[2]) });
+			}
 			lastIdx = re.lastIndex;
 		}
 		if (lastIdx < raw.length) {
 			out.push({ kind: 'text', value: raw.slice(lastIdx) });
 		}
 		return out;
+	}
+
+	function resolveFactPlain(raw: string, lang: 'en' | 'ja' | 'vi'): string {
+		return raw.replace(/\{(char|item):(\d+)\}/g, (_m, kind: string, idStr: string) => {
+			const id = Number(idStr);
+			if (kind === 'char') return charMap.get(id)?.name[lang] ?? `#${id}`;
+			return itemMap.get(id)?.name[lang] ?? `#${id}`;
+		});
+	}
+
+	function formatFactPlainTitle(lt: LocalizedText): LocalizedText {
+		return {
+			en: resolveFactPlain(lt.en, 'en'),
+			ja: resolveFactPlain(lt.ja, 'ja'),
+			vi: resolveFactPlain(lt.vi, 'vi')
+		};
 	}
 
 	$effect(() => {
@@ -1525,14 +1554,61 @@
 								</div>
 								{#each loreFacts as fact, fidx (fidx)}
 									<div class="space-y-2 rounded-md border border-[#b8a567] border-l-4 border-l-[#c89a3c] bg-[#faf4e2] p-2.5">
-										<div class="flex items-center gap-1.5 font-display text-xs font-bold text-[#6e440c]">
-											<Sparkles class="size-3.5 shrink-0 text-[#c89a3c]" aria-hidden="true" />
-											<span>{loc(fact.title)}</span>
+										<div class="flex items-start gap-1.5 font-display text-xs font-bold text-[#6e440c]">
+											<Sparkles class="mt-0.5 size-3.5 shrink-0 text-[#c89a3c]" aria-hidden="true" />
+											<span class="leading-snug">
+												{#each parseFactSegments(loc(fact.title)) as tseg, tsidx (tsidx)}
+													{#if tseg.kind === 'text'}
+														<span>{tseg.value}</span>
+													{:else if tseg.kind === 'char'}
+														{@const tChar = charMap.get(tseg.charId)}
+														<span>{tChar ? loc(tChar.name) : `#${tseg.charId}`}</span>
+													{:else}
+														{@const tItem = itemMap.get(tseg.itemId)}
+														{#if tItem}
+															{@const tTab = tItem.itemGroup === 'weapon' || (!tItem.itemGroup && tItem.type <= 9) ? 'weapons' : 'items'}
+															<a
+																href="{base}/database/?tab={tTab}&q={encodeURIComponent(tItem.name.en)}"
+																title={loc(tItem.description) || loc(tItem.name)}
+																class="mx-0.5 inline-flex items-center gap-1 rounded border border-[#b8a567] bg-[#f6efd9] px-1.5 py-0.5 align-middle font-sans text-[11px] font-bold text-[#6e440c] transition hover:border-[#2c2010] hover:bg-[#eee4c4]"
+															>
+																<span
+																	class="pixelated inline-block shrink-0"
+																	style={spriteIconStyle(itemIconIndex(tItem), 1)}
+																	aria-hidden="true"
+																></span>
+																<span>{loc(tItem.name)}</span>
+															</a>
+														{:else}
+															<span>#{tseg.itemId}</span>
+														{/if}
+													{/if}
+												{/each}
+											</span>
 										</div>
 										<div class="text-xs leading-relaxed text-[#2b1e10]">
 											{#each parseFactSegments(loc(fact.text)) as seg, sidx (sidx)}
 												{#if seg.kind === 'text'}
 													<span>{seg.value}</span>
+												{:else if seg.kind === 'item'}
+													{@const refItem = itemMap.get(seg.itemId)}
+													{#if refItem}
+														{@const iTab = refItem.itemGroup === 'weapon' || (!refItem.itemGroup && refItem.type <= 9) ? 'weapons' : 'items'}
+														<a
+															href="{base}/database/?tab={iTab}&q={encodeURIComponent(refItem.name.en)}"
+															title={loc(refItem.description) || loc(refItem.name)}
+															class="mx-0.5 inline-flex items-center gap-1 rounded border border-[#b8a567] bg-[#f6efd9] px-1.5 py-0.5 align-middle text-[11px] font-bold text-[#6e440c] transition hover:border-[#2c2010] hover:bg-[#eee4c4]"
+														>
+															<span
+																class="pixelated inline-block shrink-0"
+																style={spriteIconStyle(itemIconIndex(refItem), 1)}
+																aria-hidden="true"
+															></span>
+															<span>{loc(refItem.name)}</span>
+														</a>
+													{:else}
+														<span class="font-semibold">#{seg.itemId}</span>
+													{/if}
 												{:else}
 													{@const refChar = charMap.get(seg.charId)}
 													{#if refChar}
@@ -1592,7 +1668,7 @@
 														(activeDialogue = {
 															fileId: dref.fileId,
 															recordId: dref.sceneId,
-															title: fact.title,
+															title: formatFactPlainTitle(fact.title),
 															singleSceneOnly: true
 														})}
 													class="inline-flex items-center gap-1 rounded border border-[#b8a567] bg-[#eee4c4] px-2 py-0.5 text-[10px] font-bold text-[#6e440c] transition hover:border-[#2c2010] hover:bg-[#c89a3c] hover:text-[#2b1e10]"

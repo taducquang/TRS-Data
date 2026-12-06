@@ -4379,14 +4379,14 @@
       "facts": [
         {
           "title": {
-            "en": "Wielder of *Varunastra & Childhood Friends",
-            "ja": "聖剣バルナストラと幼馴染の絆",
-            "vi": "Chủ nhân *Varunastra & Tình bạn thời thơ ấu"
+            "en": "Wielder of {item:27} & Childhood Friends",
+            "ja": "{item:27}と幼馴染の絆",
+            "vi": "Chủ nhân {item:27} & Tình bạn thời thơ ấu"
           },
           "text": {
-            "en": "Lifelong friends with {char:37} and guided by faithful retainer {char:1001}, {char:1} claims *Varunastra in Map 37 and unites with {char:37}, {char:47}, and {char:49} to vanquish {char:255}.",
-            "ja": "{char:37}とは無二の親友であり、忠臣{char:1001}に支えられながら第37章で聖剣バルナストラを覚醒させ{char:255}に挑みます。",
-            "vi": "Là bạn tri kỷ từ nhỏ của {char:37} dưới sự phò tá của {char:1001}, {char:1} rút thanh *Varunastra ở Màn 37 và cùng {char:37}, {char:47}, {char:49} hạ {char:255}."
+            "en": "Lifelong friends with {char:37} and guided by faithful retainer {char:1001}, {char:1} claims {item:27} in Map 37 and unites with {char:37}, {char:47}, and {char:49} to vanquish {char:255}.",
+            "ja": "{char:37}とは無二の親友であり、忠臣{char:1001}に支えられながら第37章で{item:27}を覚醒させ{char:255}に挑みます。",
+            "vi": "Là bạn tri kỷ từ nhỏ của {char:37} dưới sự phò tá của {char:1001}, {char:1} rút thanh {item:27} ở Màn 37 và cùng {char:37}, {char:47}, {char:49} hạ {char:255}."
           }
         }
       ]
@@ -11928,14 +11928,14 @@
         },
         {
           "title": {
-            "en": "Water Dragon Maiden & Ring of Reeve",
-            "ja": "水の竜の巫女・リーヴェの腕輪とバルナストラ",
-            "vi": "Thánh nữ Thủy Long & Nhẫn Reeve"
+            "en": "Water Dragon Maiden & {item:144}",
+            "ja": "水の竜の巫女・{item:144}と{item:27}",
+            "vi": "Thánh nữ Thủy Long & {item:144}"
           },
           "text": {
-            "en": "One of Yutona’s four daughters chosen as the Water Maiden and bound to Water Dragon {char:252} through the Ring of Reeve forged by Yutona; after {char:139} seized her from the Water Shrine until {char:50} and Octavus rescued her, she entrusts the Ring to {char:1} to awaken *Varunastra and calls upon {char:252} in crisis.",
-            "ja": "ユトナの四巫女の一人として水の神殿を守り、リーヴェの腕輪を通じて水竜{char:252}と結ばれています。一度は{char:139}に囚われ腕輪を奪われるも{char:50}らに救出され、後に聖剣バルナストラを蘇らせるため腕輪を{char:1}へ託しました。",
-            "vi": "Là một trong Tứ Thánh Nữ của Yutona mang ấn Thủy Long {char:252} qua chiếc Nhẫn Reeve do chính Yutona rèn. Từng bị {char:139} bắt giữ từ Thần điện Nước trước khi được {char:50} và Octavus giải cứu, cô trao Nhẫn lại cho {char:1} để thức tỉnh *Varunastra."
+            "en": "One of Yutona’s four daughters chosen as the Water Maiden and bound to Water Dragon {char:252} through the {item:144} forged by Yutona; after {char:139} seized her from the Water Shrine until {char:50} and Octavus rescued her, she entrusts the Ring to {char:1} to awaken {item:27} and calls upon {char:252} in crisis.",
+            "ja": "ユトナの四巫女の一人として水の神殿を守り、{item:144}を通じて水竜{char:252}と結ばれています。一度は{char:139}に囚われ腕輪を奪われるも{char:50}らに救出され、後に{item:27}を蘇らせるため腕輪を{char:1}へ託しました。",
+            "vi": "Là một trong Tứ Thánh Nữ của Yutona mang ấn Thủy Long {char:252} qua chiếc {item:144} do chính Yutona rèn. Từng bị {char:139} bắt giữ từ Thần điện Nước trước khi được {char:50} và Octavus giải cứu, cô trao Nhẫn lại cho {char:1} để thức tỉnh {item:27}."
           },
           "dialogueRef": {
             "fileId": "MB1_MB30",
@@ -19264,9 +19264,9 @@
             "vi": "Thánh nữ Hỏa Long của hải đoàn Holmes"
           },
           "text": {
-            "en": "Watched over like family by {char:37}, {char:29}, and {char:53}, {char:20} holds the Fire Dragon’s seal — and if she uses her *Salia ring recklessly early on, dragons burn through enemies in Map 8!",
-            "ja": "{char:37}・{char:29}・{char:53}らに見守られて育った炎の巫女。第8章で危険を顧みずサリアの指輪に祈る象徴的な場面を持ちます。",
-            "vi": "Được {char:37}, {char:29} và {char:53} chở che như người nhà, {char:20} mang ấn ký Hỏa Long thức tỉnh vào thời khắc sinh tử."
+            "en": "Watched over like family by {char:37}, {char:29}, and {char:53}, {char:20} holds the Fire Dragon’s seal — and if she uses her {item:145} recklessly early on, dragons burn through enemies in Map 8!",
+            "ja": "{char:37}・{char:29}・{char:53}らに見守られて育った炎の巫女。第8章で危険を顧みず{item:145}に祈る象徴的な場面を持ちます。",
+            "vi": "Được {char:37}, {char:29} và {char:53} chở che như người nhà, {char:20} mang ấn ký Hỏa Long thức tỉnh qua chiếc {item:145} vào thời khắc sinh tử ở Màn 8."
           }
         },
         {
@@ -19276,9 +19276,9 @@
             "vi": "Thân thế thật: Công chúa Maria xứ Salia"
           },
           "text": {
-            "en": "{char:20} is actually Princess Maria, daughter of King {char:89} and Queen {char:266} and niece of {char:25}. Fifteen years before the war, General {char:88} defied {char:155}’s execution order, gave her the Ring of Salia, and entrusted her to {char:1004}, who raised her as 'Katri' before {char:37} freed her parents in Map 23.",
-            "ja": "真の正体は{char:89}王と{char:266}王妃の実娘（{char:25}の姪）であるサリア王女マリア。15年前に{char:155}の暗殺命令に背いた{char:88}がサリアの指輪と共に救い出し、{char:1004}に「カトリ」として託された後、第23章で{char:37}と共に牢の両親と再会しました。",
-            "vi": "{char:20} thực chất là Công chúa Maria, con gái ruột của Vua {char:89} và Hoàng hậu {char:266}, đồng thời là cháu gái của {char:25}. Mười lăm năm trước, Tướng {char:88} trái lệnh xử tử của {char:155}, mang theo Nhẫn Salia gửi gắm cô cho {char:1004} nuôi dưỡng dưới tên 'Katri', rồi đoàn tụ cha mẹ ở Màn 23 cùng {char:37}."
+            "en": "{char:20} is actually Princess Maria, daughter of King {char:89} and Queen {char:266} and niece of {char:25}. Fifteen years before the war, General {char:88} defied {char:155}’s execution order, gave her the {item:145}, and entrusted her to {char:1004}, who raised her as 'Katri' before {char:37} freed her parents in Map 23.",
+            "ja": "真の正体は{char:89}王と{char:266}王妃の実娘（{char:25}の姪）であるサリア王女マリア。15年前に{char:155}の暗殺命令に背いた{char:88}が{item:145}と共に救い出し、{char:1004}に「カトリ」として託された後、第23章で{char:37}と共に牢の両親と再会しました。",
+            "vi": "{char:20} thực chất là Công chúa Maria, con gái ruột của Vua {char:89} và Hoàng hậu {char:266}, đồng thời là cháu gái của {char:25}. Mười lăm năm trước, Tướng {char:88} trái lệnh xử tử của {char:155}, mang theo {item:145} gửi gắm cô cho {char:1004} nuôi dưỡng dưới tên 'Katri', rồi đoàn tụ cha mẹ ở Màn 23 cùng {char:37}."
           },
           "dialogueRef": {
             "fileId": "MB1_MB122",
@@ -19287,14 +19287,14 @@
         },
         {
           "title": {
-            "en": "Ring of Salia & Transforming into Fire Dragon Neuron",
-            "ja": "サリアの腕輪と炎の竜ニューロンへの竜化",
-            "vi": "Nhẫn Salia & Hóa thân thành Hỏa Long Neuron"
+            "en": "{item:145} & Transforming into Fire Dragon Neuron",
+            "ja": "{item:145}と炎の竜ニューロンへの竜化",
+            "vi": "{item:145} & Hóa thân thành Hỏa Long Neuron"
           },
           "text": {
-            "en": "Bound by blood to Fire Dragon {char:253} and entrusted by {char:88} with Yutona’s Ring of Salia; using the bracelet transforms {char:20} into {char:253} to incinerate foes (as in Map 8), until Claris reveals in Map 23 that Yutona forged the Rings so shamans could control their dragons—and {char:20} entrusts the Ring to {char:37} to awaken *Agneyastra.",
-            "ja": "ユトナが巫女に守護竜を操らせるために鍛えた「サリアの腕輪」を{char:88}から託されており、第8章などで祈りを捧げると炎の守護竜{char:253}へと変身します。第23章でクラリスから真実を知らされた後、聖剣アグニストラを覚醒させるため腕輪を{char:37}へ託しました。",
-            "vi": "Mang Nhẫn Salia do Yutona rèn (được {char:88} trao từ thuở nhỏ) để chế ngự sức mạnh của Hỏa Long {char:253}. Khi cầu nguyện bên chiếc nhẫn trong cơn nguy cấp (như ở Màn 8), {char:20} hóa thân thành {char:253} thiêu rụi kẻ địch, rồi sau đó trao Nhẫn cho {char:37} thức tỉnh *Agneyastra."
+            "en": "Bound by blood to Fire Dragon {char:253} and entrusted by {char:88} with Yutona’s {item:145}; using the bracelet transforms {char:20} into {char:253} to incinerate foes (as in Map 8), until Claris reveals in Map 23 that Yutona forged the Rings so shamans could control their dragons—and {char:20} entrusts it to {char:37} to awaken {item:29}.",
+            "ja": "ユトナが巫女に守護竜を操らせるために鍛えた{item:145}を{char:88}から託されており、第8章などで祈りを捧げると炎の守護竜{char:253}へと変身します。第23章でクラリスから真実を知らされた後、{item:29}を覚醒させるため腕輪を{char:37}へ託しました。",
+            "vi": "Mang {item:145} do Yutona rèn (được {char:88} trao từ thuở nhỏ) để chế ngự sức mạnh của Hỏa Long {char:253}. Khi cầu nguyện bên chiếc nhẫn trong cơn nguy cấp (như ở Màn 8), {char:20} hóa thân thành {char:253} thiêu rụi kẻ địch, rồi sau đó trao Nhẫn cho {char:37} thức tỉnh {item:29}."
           },
           "dialogueRef": {
             "fileId": "MB1_MB132",
@@ -20188,9 +20188,9 @@
             "vi": "Con gái Hiền triết Alfred & Chị gái Maruj"
           },
           "text": {
-            "en": "Discovers on the continent that legendary Sage {char:83} is her father alongside younger brother {char:7}; visiting her grandfather {char:50}’s Mars Temple with {char:21} also unlocks a *Magic Staff event.",
-            "ja": "実父が賢者{char:83}で{char:7}が弟であると知り、祖父{char:50}のマルス神殿イベントを通じて☆魔力の杖も入手できます。",
-            "vi": "Phát hiện mình là con gái của Hiền triết {char:83} và chị gái của {char:7}; đồng thời có sự kiện tại Đền Mars của ông ngoại {char:50} nhận gậy *Magic Staff."
+            "en": "Discovers on the continent that legendary Sage {char:83} is her father alongside younger brother {char:7}; visiting her grandfather {char:50}’s Mars Temple with {char:21} also unlocks an {item:121} staff event.",
+            "ja": "実父が賢者{char:83}で{char:7}が弟であると知り、祖父{char:50}のマルス神殿イベントを通じて{item:121}も入手できます。",
+            "vi": "Phát hiện mình là con gái của Hiền triết {char:83} và chị gái của {char:7}; đồng thời có sự kiện tại Đền Mars của ông ngoại {char:50} nhận gậy {item:121}."
           },
           "dialogueRef": {
             "fileId": "MG1_GEVMSG37",
@@ -23895,14 +23895,14 @@
       "facts": [
         {
           "title": {
-            "en": "Fort Balt Canto Scroll & Map 34 Recruitment",
-            "ja": "バルト再移動の書・ハガー説得",
-            "vi": "Sách Canto Scroll & Thu phục Hagar"
+            "en": "Fort Balt {item:191} & Map 34 Recruitment",
+            "ja": "バルト{item:191}・ハガー説得",
+            "vi": "Sách {item:191} & Thu phục Hagar"
           },
           "text": {
-            "en": "Visiting {char:1012} at Map 18 house (12, 12) with {char:28} rewards a precious Canto Scroll (Re-Move), and on Map 34 {char:28} personally recruits ballistician {char:77}.",
-            "ja": "第18章(12, 12)の{char:1012}の家を{char:28}で訪ねると「再移動の書」を授かり、第34章では旧友{char:77}の説得にも不可欠です。",
-            "vi": "Đưa {char:28} ghé nhà của {char:1012} tại (12, 12) Màn 18 sẽ nhận sách Canto Scroll; tới Màn 34 {char:28} cũng là người duy nhất thu phục được {char:77}."
+            "en": "Visiting {char:1012} at Map 18 house (12, 12) with {char:28} rewards a precious {item:191} (Re-Move), and on Map 34 {char:28} personally recruits ballistician {char:77}.",
+            "ja": "第18章(12, 12)の{char:1012}の家を{char:28}で訪ねると{item:191}を授かり、第34章では旧友{char:77}の説得にも不可欠です。",
+            "vi": "Đưa {char:28} ghé nhà của {char:1012} tại (12, 12) Màn 18 sẽ nhận sách {item:191}; tới Màn 34 {char:28} cũng là người duy nhất thu phục được {char:77}."
           },
           "dialogueRef": {
             "fileId": "MB1_MB17",
@@ -25636,9 +25636,9 @@
             "vi": "Chuỗi chiêu mộ ẩn phức tạp nhất game"
           },
           "text": {
-            "en": "Recruiting {char:31} requires buying Verje’s *Herb / *Gold Amulet, gifting through {char:3} and {char:4}, rescuing her family’s village in Map 23, and surviving Map 25 — though {char:3} can also depart with her after Razelia!",
-            "ja": "{char:3}や{char:4}を通じてお守りイベントを進め第23章の村を救う必要があり、ラゼリア解放後に{char:3}が彼女と共に離脱する分岐も存在します。",
-            "vi": "Chiêu mộ {char:31} đòi hỏi một chuỗi dài tặng bùa qua {char:3} và {char:4}, cứu làng ở Màn 23; sau giải phóng Razelia, {char:3} có thể chọn rời quân cùng cô."
+            "en": "Recruiting {char:31} requires buying Verje’s {item:129} / {item:132}, gifting through {char:3} and {char:4}, rescuing her family’s village in Map 23, and surviving Map 25 — though {char:3} can also depart with her after Razelia!",
+            "ja": "{char:3}や{char:4}を通じて{item:129}・{item:132}イベントを進め第23章の村を救う必要があり、ラゼリア解放後に{char:3}が彼女と共に離脱する分岐も存在します。",
+            "vi": "Chiêu mộ {char:31} đòi hỏi một chuỗi dài tặng {item:129} và {item:132} qua {char:3} và {char:4}, cứu làng ở Màn 23; sau giải phóng Razelia, {char:3} có thể chọn rời quân cùng cô."
           },
           "dialogueRef": {
             "fileId": "MG1_GEVMSG66",
@@ -27946,14 +27946,14 @@
       "facts": [
         {
           "title": {
-            "en": "Younger Brother of Meriel & *Sunflame Owner",
-            "ja": "メリエルの弟・専用魔法★サンフレイム",
-            "vi": "Em trai của Meriel & Chủ nhân phép *Sunflame"
+            "en": "Younger Brother of Meriel & {item:95} Owner",
+            "ja": "メリエルの弟・専用魔法{item:95}",
+            "vi": "Em trai của Meriel & Chủ nhân phép {item:95}"
           },
           "text": {
-            "en": "A proud Salian noble saved by {char:37} and {char:13} in Map 23; {char:35} wields the exclusive *Sunflame tome (grants massive +Def!) alongside his sister {char:22}.",
-            "ja": "第23章で{char:37}や{char:13}に救出され、姉{char:22}と合流。守備大幅上昇の専用魔法★サンフレイムを操ります。",
-            "vi": "Sau khi được {char:37} và {char:13} giải cứu ở Màn 23, {char:35} đoàn tụ với chị gái {char:22} cùng quyển phép *Sunflame tăng thủ cực mạnh."
+            "en": "A proud Salian noble saved by {char:37} and {char:13} in Map 23; {char:35} wields the exclusive {item:95} tome (grants massive +Def!) alongside his sister {char:22}.",
+            "ja": "第23章で{char:37}や{char:13}に救出され、姉{char:22}と合流。守備大幅上昇の専用魔法{item:95}を操ります。",
+            "vi": "Sau khi được {char:37} và {char:13} giải cứu ở Màn 23, {char:35} đoàn tụ với chị gái {char:22} cùng quyển phép {item:95} tăng thủ cực mạnh."
           }
         }
       ]
@@ -33176,14 +33176,14 @@
         },
         {
           "title": {
-            "en": "Heir of Salia & *Agneyastra",
-            "ja": "サリア王家の血脈と聖剣アグネアストラ",
-            "vi": "Huyết thống Salia & Thánh kiếm *Agneyastra"
+            "en": "Heir of Salia & {item:29}",
+            "ja": "サリア王家の血脈と{item:29}",
+            "vi": "Huyết thống Salia & Thánh kiếm {item:29}"
           },
           "text": {
-            "en": "On Map 33 at the Temple of Salia, {char:37} draws the Sacred Sword *Agneyastra and fights beside {char:1}, {char:47}, and {char:49} to shatter {char:255}’s barrier in Map 40.",
-            "ja": "第33章のサリア神殿で聖剣アグネアストラを引き抜き、最終決戦では{char:1}・{char:47}・{char:49}と共に{char:255}の結界を打ち破ります。",
-            "vi": "Ở Màn 33 tại Thần điện Salia, {char:37} rút thanh *Agneyastra và cùng {char:1}, {char:47}, {char:49} phá lá chắn của {char:255} ở Màn 40."
+            "en": "On Map 33 at the Temple of Salia, {char:37} draws the Sacred Sword {item:29} and fights beside {char:1}, {char:47}, and {char:49} to shatter {char:255}’s barrier in Map 40.",
+            "ja": "第33章のサリア神殿で{item:29}を引き抜き、最終決戦では{char:1}・{char:47}・{char:49}と共に{char:255}の結界を打ち破ります。",
+            "vi": "Ở Màn 33 tại Thần điện Salia, {char:37} rút thanh {item:29} và cùng {char:1}, {char:47}, {char:49} phá lá chắn của {char:255} ở Màn 40."
           }
         },
         {
@@ -34957,9 +34957,9 @@
             "vi": "Con ruột Ma nữ Carla & Mối tình với Sierra"
           },
           "text": {
-            "en": "Named 'Teo' at birth by his mother, Gerxel Dark Witch {char:162}, {char:38} was raised by Swordmaster {char:69} alongside {char:9} on Il Island — and shares a deep romantic bond with {char:156}, who can resurrect him via the *Dullahan event.",
-            "ja": "母である魔女{char:162}から「テオ」と名付けられた後、イル島の剣聖{char:69}に{char:9}と共に育てられました。また{char:156}とは深い恋愛関係にあり、魔剣デュラハンを巡る蘇生イベントで結ばれます。",
-            "vi": "Vốn được mẹ ruột là Ma nữ {char:162} đặt tên 'Teo', {char:38} được Kiếm thánh {char:69} nuôi lớn cùng {char:9} trên Đảo Il — và có mối tình sâu đậm với {char:156}, người có thể hồi sinh anh qua sự kiện kiếm *Dullahan."
+            "en": "Named 'Teo' at birth by his mother, Gerxel Dark Witch {char:162}, {char:38} was raised by Swordmaster {char:69} alongside {char:9} on Il Island — and shares a deep romantic bond with {char:156}, who can resurrect him via the {item:23} event.",
+            "ja": "母である魔女{char:162}から「テオ」と名付けられた後、イル島の剣聖{char:69}に{char:9}と共に育てられました。また{char:156}とは深い恋愛関係にあり、{item:23}を巡る蘇生イベントで結ばれます。",
+            "vi": "Vốn được mẹ ruột là Ma nữ {char:162} đặt tên 'Teo', {char:38} được Kiếm thánh {char:69} nuôi lớn cùng {char:9} trên Đảo Il — và có mối tình sâu đậm với {char:156}, người có thể hồi sinh anh qua sự kiện kiếm {item:23}."
           },
           "dialogueRef": {
             "fileId": "MB1_MB62",
@@ -34968,14 +34968,14 @@
         },
         {
           "title": {
-            "en": "Raised by Yoda & *Dullahan Revival",
-            "ja": "剣聖ヨーダの養子と魔剣デュラハン",
-            "vi": "Con nuôi Kiếm thánh Yoda & Kiếm *Dullahan"
+            "en": "Raised by Yoda & {item:23} Revival",
+            "ja": "剣聖ヨーダの養子と{item:23}",
+            "vi": "Con nuôi Kiếm thánh Yoda & Kiếm {item:23}"
           },
           "text": {
-            "en": "Il Village’s legendary master {char:69} raised {char:38} and taught him his blade; if {char:38} falls carrying *Dullahan without {char:156} in the army, she triggers a secret resurrection arc!",
-            "ja": "イルの村の達人{char:69}が{char:38}を育てて剣を授けました。もし{char:156}未加入の状態で魔剣デュラハンを持って戦死すると特別な蘇生イベントが発生します。",
-            "vi": "Kiếm Thánh {char:69} ở làng Il đã nuôi dưỡng và truyền kiếm cho {char:38}; nếu {char:38} tử trận khi cầm *Dullahan mà chưa có {char:156}, sự kiện hồi sinh ẩn sẽ kích hoạt."
+            "en": "Il Village’s legendary master {char:69} raised {char:38} and taught him his blade; if {char:38} falls carrying {item:23} without {char:156} in the army, she triggers a secret resurrection arc!",
+            "ja": "イルの村の達人{char:69}が{char:38}を育てて剣を授けました。もし{char:156}未加入の状態で{item:23}を持って戦死すると特別な蘇生イベントが発生します。",
+            "vi": "Kiếm Thánh {char:69} ở làng Il đã nuôi dưỡng và truyền kiếm cho {char:38}; nếu {char:38} tử trận khi cầm {item:23} mà chưa có {char:156}, sự kiện hồi sinh ẩn sẽ kích hoạt."
           },
           "dialogueRef": {
             "fileId": "MB1_MB124",
@@ -37516,9 +37516,9 @@
             "vi": "Em trai của nữ cung thủ Raquel"
           },
           "text": {
-            "en": "Sending {char:44} into house (2, 2) on Map 4 earns a free Wooden Bow from {char:74} without ending the recruitment trigger — {char:5} or {char:1} can recruit her right after.",
-            "ja": "第4章の民家(2, 2)へ姉{char:74}の勧誘前に訪問すると、追加で木の弓を受け取ることができます。",
-            "vi": "Nếu cho {char:44} ghé nhà (2, 2) ở Màn 4 trước khi {char:5} hoặc {char:1} tới, chị gái {char:74} sẽ tặng riêng một cây cung Wooden Bow."
+            "en": "Sending {char:44} into house (2, 2) on Map 4 earns a free {item:64} from {char:74} without ending the recruitment trigger — {char:5} or {char:1} can recruit her right after.",
+            "ja": "第4章の民家(2, 2)へ姉{char:74}の勧誘前に訪問すると、追加で{item:64}を受け取ることができます。",
+            "vi": "Nếu cho {char:44} ghé nhà (2, 2) ở Màn 4 trước khi {char:5} hoặc {char:1} tới, chị gái {char:74} sẽ tặng riêng một cây {item:64}."
           }
         }
       ]
@@ -40036,9 +40036,9 @@
             "vi": "Thánh nữ Phong Long bị ép hóa thành Rachis"
           },
           "text": {
-            "en": "One of Yutona’s four shamans, bound to the Ring of Canaan and Wind Dragon {char:251}; abducted by {char:139}, who uses Yutona’s bracelet to force {char:48} into {char:251} during Maps 17 and 36 until {char:47} breaks her free and claims *Vayavyastra.",
-            "ja": "カナンの腕輪を通じて風竜{char:251}の力を宿す風の巫女。{char:139}に連れ去られ、第17章や第36章で腕輪の力によって{char:251}へと変身させられてしまいますが、兄{char:47}の呼びかけと聖剣バヤストラの力で救い出されます。",
-            "vi": "Một trong Tứ Thánh Nữ mang Nhẫn Canaan và sức mạnh Phong Long {char:251}. Bị {char:139} bắt giữ và lợi dụng chiếc nhẫn để ép biến thành {char:251} tại Màn 17 và Màn 36, cho đến khi anh trai {char:47} giành lại Nhẫn và thức tỉnh *Vayavyastra."
+            "en": "One of Yutona’s four shamans, bound to the {item:143} and Wind Dragon {char:251}; abducted by {char:139}, who uses Yutona’s bracelet to force {char:48} into {char:251} during Maps 17 and 36 until {char:47} breaks her free and claims {item:28}.",
+            "ja": "{item:143}を通じて風竜{char:251}の力を宿す風の巫女。{char:139}に連れ去られ、第17章や第36章で腕輪の力によって{char:251}へと変身させられてしまいますが、兄{char:47}の呼びかけと{item:28}の力で救い出されます。",
+            "vi": "Một trong Tứ Thánh Nữ mang {item:143} và sức mạnh Phong Long {char:251}. Bị {char:139} bắt giữ và lợi dụng chiếc nhẫn để ép biến thành {char:251} tại Màn 17 và Màn 36, cho đến khi anh trai {char:47} giành lại Nhẫn và thức tỉnh {item:28}."
           },
           "dialogueRef": {
             "fileId": "MB1_MB51",
@@ -40886,9 +40886,9 @@
             "vi": "Thánh nữ Địa Long bên cạnh Sennet"
           },
           "text": {
-            "en": "Protected since infancy by sage {char:83} alongside {char:47}, joining at the climax with her Sacred Sword *Salia to seal {char:255}.",
-            "ja": "大賢者{char:83}の庇護のもと{char:47}と共に成長し、最終決戦では聖剣サリアを携えて{char:255}に立ち向かいます。",
-            "vi": "Lớn lên dưới sự bảo bọc của hiền triết {char:83} cùng {char:47}, tham gia trận cuối cùng thanh Thánh kiếm *Salia."
+            "en": "Protected since infancy by sage {char:83} alongside {char:47}, joining at the climax with her Sacred Sword {item:30} to seal {char:255}.",
+            "ja": "大賢者{char:83}の庇護のもと{char:47}と共に成長し、最終決戦では{item:30}を携えて{char:255}に立ち向かいます。",
+            "vi": "Lớn lên dưới sự bảo bọc của hiền triết {char:83} cùng {char:47}, tham gia trận cuối cùng với thanh Thánh kiếm {item:30}."
           }
         },
         {
@@ -40909,14 +40909,14 @@
         },
         {
           "title": {
-            "en": "Earth Maiden Bound to Kranion & Ring of Leda",
-            "ja": "大地の巫女・魔竜クラニオンとレダの腕輪",
-            "vi": "Thánh nữ Đất, Ma Long Kranion & Nhẫn Leda"
+            "en": "Earth Maiden Bound to Kranion & {item:146}",
+            "ja": "大地の巫女・魔竜クラニオンと{item:146}",
+            "vi": "Thánh nữ Đất, Ma Long Kranion & {item:146}"
           },
           "text": {
-            "en": "Descendant of Leda’s royal line bound to Earth Dragon {char:254} and the Ring of Leda—the very lineage whose 15-year-old Princess Tita (her grandmother’s sister and {char:139}’s own sister) was forced by King Grauss into becoming {char:254} during the War of Destruction before {char:49} takes up *Bhaumastra to end the curse.",
-            "ja": "レダ王家に連なる大地の巫女であり、レダの腕輪と守護竜{char:254}の宿命を受け継ぐ存在。かつて破壊戦争でグラウス王が妹ティータ（{char:49}の縁者で{char:139}の妹）を{char:254}へ強制竜化させた悲劇を乗り越え、聖剣バウマストラで呪縛に終止符を打ちます。",
-            "vi": "Hậu duệ hoàng tộc Leda mang sứ mệnh Thánh nữ Đất gắn với Nhẫn Leda và Địa Long {char:254}. Gia tộc cô mang bi kịch từ Cuộc chiến Hủy diệt khi Vua Grauss ép Công chúa Tita năm 15 tuổi (em gái của {char:139} và bà cố họ của {char:49}) hóa thành {char:254}, trước khi {char:49} cầm *Bhaumastra chấm dứt lời nguyền."
+            "en": "Descendant of Leda’s royal line bound to Earth Dragon {char:254} and the {item:146}—the very lineage whose 15-year-old Princess Tita (her grandmother’s sister and {char:139}’s own sister) was forced by King Grauss into becoming {char:254} during the War of Destruction before {char:49} takes up {item:30} to end the curse.",
+            "ja": "レダ王家に連なる大地の巫女であり、{item:146}と守護竜{char:254}の宿命を受け継ぐ存在。かつて破壊戦争でグラウス王が妹ティータ（{char:49}の縁者で{char:139}の妹）を{char:254}へ強制竜化させた悲劇を乗り越え、{item:30}で呪縛に終止符を打ちます。",
+            "vi": "Hậu duệ hoàng tộc Leda mang sứ mệnh Thánh nữ Đất gắn với {item:146} và Địa Long {char:254}. Gia tộc cô mang bi kịch từ Cuộc chiến Hủy diệt khi Vua Grauss ép Công chúa Tita năm 15 tuổi (em gái của {char:139} và bà cố họ của {char:49}) hóa thành {char:254}, trước khi {char:49} cầm {item:30} chấm dứt lời nguyền."
           },
           "dialogueRef": {
             "fileId": "MG1_GEVMSG63",
@@ -44892,14 +44892,14 @@
       "facts": [
         {
           "title": {
-            "en": "Dancer Transformation & *Defense Staff Chain",
-            "ja": "踊り子イベント・☆守護の杖",
-            "vi": "Chuỗi sự kiện Vũ công & Gậy *Defense Staff"
+            "en": "Dancer Transformation & {item:117} Chain",
+            "ja": "踊り子イベント・{item:117}",
+            "vi": "Chuỗi sự kiện Vũ công & Gậy {item:117}"
           },
           "text": {
-            "en": "Rescuing {char:65} with {char:8} on Map 2, rescuing her again in Oaks’ tavern (Map 14), and returning to Verje unlocks her unique Dancer class and the priceless *Defense Staff.",
-            "ja": "第2章での救出後、第14章オークス酒場とヴェルジェでの連続イベントを経ることで踊り子への転職と☆守護の杖を習得できます。",
-            "vi": "Cứu {char:65} cùng {char:8} ở Màn 2, giải thoát lần nữa tại Oaks (Màn 14) rồi quay lại Verje sẽ giúp cô thăng cấp Vũ công và nhận *Defense Staff."
+            "en": "Rescuing {char:65} with {char:8} on Map 2, rescuing her again in Oaks’ tavern (Map 14), and returning to Verje unlocks her unique Dancer class and the priceless {item:117}.",
+            "ja": "第2章での救出後、第14章オークス酒場とヴェルジェでの連続イベントを経ることで踊り子への転職と{item:117}を習得できます。",
+            "vi": "Cứu {char:65} cùng {char:8} ở Màn 2, giải thoát lần nữa tại Oaks (Màn 14) rồi quay lại Verje sẽ giúp cô thăng cấp Vũ công và nhận {item:117}."
           }
         }
       ]
@@ -48388,14 +48388,14 @@
       "facts": [
         {
           "title": {
-            "en": "Non-Lethal Vow & Luca’s Bonus Bow",
+            "en": "Non-Lethal Vow & Luca’s Bonus {item:64}",
             "ja": "不殺の誓いと弟ルカからのボーナス",
             "vi": "Lời thề bất sát & Cây cung tặng kèm của Luca"
           },
           "text": {
-            "en": "Never finishes off human foes (Always leaves them at 1 HP!), making {char:74} safe for weakening bosses cleanly. Have her brother {char:44} visit Map 4 house (2, 2) first for a Wooden Bow before {char:5} recruits her!",
-            "ja": "人間敵にトドメを刺せない固有仕様（HP1残し）を持つため削り役に最適。第4章の民家(2, 2)は先に弟{char:44}で訪れるのが得策です。",
-            "vi": "{char:74} luôn chừa lại 1 HP cho kẻ địch là con người nên cực tốt để nhường EXP. Ở Màn 4, hãy cho em trai {char:44} ghé nhà (2, 2) trước rồi dùng {char:5} thu phục cô!"
+            "en": "Never finishes off human foes (Always leaves them at 1 HP!), making {char:74} safe for weakening bosses cleanly. Have her brother {char:44} visit Map 4 house (2, 2) first for a {item:64} before {char:5} recruits her!",
+            "ja": "人間敵にトドメを刺せない固有仕様（HP1残し）を持つため削り役に最適。第4章の民家(2, 2)は先に弟{char:44}で訪れると{item:64}がもらえて得策です。",
+            "vi": "{char:74} luôn chừa lại 1 HP cho kẻ địch là con người nên cực tốt để nhường EXP. Ở Màn 4, hãy cho em trai {char:44} ghé nhà (2, 2) nhận {item:64} trước rồi dùng {char:5} thu phục cô!"
           }
         }
       ]
@@ -54810,9 +54810,9 @@
             "vi": "Ân nhân cứu Công chúa Maria (Katri) thuở sơ sinh"
           },
           "text": {
-            "en": "Fifteen years before the story, {char:88} defied King’s brother {char:155}’s order to kill newborn {char:20}, stole the Ring of Salia, and entrusted her to priest {char:1004} while secretly keeping {char:89} and {char:266} alive in Castle Salia’s dungeons.",
-            "ja": "15年前、赤子の{char:20}を殺せという{char:155}の命に背いてサリアの指輪ごと彼女を逃がし、{char:1004}に託した張本人。幽閉された{char:89}夫妻の命も15年間密かに守り続けました。",
-            "vi": "Mười lăm năm trước, {char:88} cãi lệnh sát hại bé {char:20} của {char:155}, mang theo Nhẫn Salia gửi cô cho {char:1004}, đồng thời âm thầm tiếp tế giữ mạng cho vợ chồng Vua {char:89} và {char:266} suốt 15 năm."
+            "en": "Fifteen years before the story, {char:88} defied King’s brother {char:155}’s order to kill newborn {char:20}, stole the {item:145}, and entrusted her to priest {char:1004} while secretly keeping {char:89} and {char:266} alive in Castle Salia’s dungeons.",
+            "ja": "15年前、赤子の{char:20}を殺せという{char:155}の命に背いて{item:145}ごと彼女を逃がし、{char:1004}に託した張本人。幽閉された{char:89}夫妻の命も15年間密かに守り続けました。",
+            "vi": "Mười lăm năm trước, {char:88} cãi lệnh sát hại bé {char:20} của {char:155}, mang theo {item:145} gửi cô cho {char:1004}, đồng thời âm thầm tiếp tế giữ mạng cho vợ chồng Vua {char:89} và {char:266} suốt 15 năm."
           },
           "dialogueRef": {
             "fileId": "MB1_MB121",
@@ -103260,13 +103260,13 @@
         {
           "title": {
             "en": "Wind Guardian Dragon Bound to Neyfa",
-            "ja": "風の守護竜・ネイファとカナンの腕輪",
-            "vi": "Phong Hộ Long gắn với Neyfa & Nhẫn Canaan"
+            "ja": "風の守護竜・ネイファと{item:143}",
+            "vi": "Phong Hộ Long gắn với Neyfa & {item:143}"
           },
           "text": {
-            "en": "Wind Guardian Dragon tied to Yutona’s Ring of Canaan and Wind Maiden {char:48}; {char:139} weaponizes the bracelet to force {char:48} to transform into {char:251} in Maps 17 and 36 until {char:47} recovers the Ring and awakens *Vayavyastra.",
-            "ja": "カナンの腕輪と風の巫女{char:48}に結びつく風の守護竜。{char:139}は腕輪の力で第17章・第36章において{char:48}を{char:251}へと強制竜化させますが、{char:47}が腕輪を取り戻して聖剣バヤストラを覚醒させることで解放されます。",
-            "vi": "Phong Hộ Long gắn liền với Nhẫn Canaan do Yutona rèn và Thánh nữ Gió {char:48}. Bị {char:139} lợi dụng chiếc nhẫn để ép {char:48} hóa thành {char:251} trong Màn 17 và Màn 36, cho tới khi {char:47} đoạt lại Nhẫn và rút thanh *Vayavyastra."
+            "en": "Wind Guardian Dragon tied to Yutona’s {item:143} and Wind Maiden {char:48}; {char:139} weaponizes the bracelet to force {char:48} to transform into {char:251} in Maps 17 and 36 until {char:47} recovers the Ring and awakens {item:28}.",
+            "ja": "{item:143}と風の巫女{char:48}に結びつく風の守護竜。{char:139}は腕輪の力で第17章・第36章において{char:48}を{char:251}へと強制竜化させますが、{char:47}が腕輪を取り戻して{item:28}を覚醒させることで解放されます。",
+            "vi": "Phong Hộ Long gắn liền với {item:143} do Yutona rèn và Thánh nữ Gió {char:48}. Bị {char:139} lợi dụng chiếc nhẫn để ép {char:48} hóa thành {char:251} trong Màn 17 và Màn 36, cho tới khi {char:47} đoạt lại Nhẫn và rút thanh {item:28}."
           },
           "dialogueRef": {
             "fileId": "MB1_MB51",
@@ -103481,13 +103481,13 @@
         {
           "title": {
             "en": "Water Guardian Dragon Bound to Enteh",
-            "ja": "水の守護竜・エンテとリーヴェの腕輪",
-            "vi": "Thủy Hộ Long gắn với Enteh & Nhẫn Reeve"
+            "ja": "水の守護竜・エンテと{item:144}",
+            "vi": "Thủy Hộ Long gắn với Enteh & {item:144}"
           },
           "text": {
-            "en": "Water Guardian Dragon bound to Water Maiden {char:10} and Yutona’s Ring of Reeve; protects the Water Shrine and appears beside {char:10} in crisis (and Ruins of Norzelia, Map 27), while the Ring of Reeve later unseals *Varunastra for {char:1}.",
-            "ja": "リーヴェの腕輪と水の巫女{char:10}に結びつく水の守護竜。水の神殿を守護し、第27章ノーザリアの遺跡などで{char:10}の危機に応じて顕現するほか、リーヴェの腕輪は{char:1}の聖剣バルナストラ覚醒にも用いられます。",
-            "vi": "Thủy Hộ Long gắn với Thánh nữ Nước {char:10} và Nhẫn Reeve do Yutona tạo ra; hộ vệ Thần điện Nước, hiển linh khi {char:10} gặp nguy hiểm (kể cả tại Màn 27) và chiếc Nhẫn Reeve là chìa khóa khai ấn *Varunastra cho {char:1}."
+            "en": "Water Guardian Dragon bound to Water Maiden {char:10} and Yutona’s {item:144}; protects the Water Shrine and appears beside {char:10} in crisis (and Ruins of Norzelia, Map 27), while the ring later unseals {item:27} for {char:1}.",
+            "ja": "{item:144}と水の巫女{char:10}に結びつく水の守護竜。水の神殿を守護し、第27章ノーザリアの遺跡などで{char:10}の危機に応じて顕現するほか、腕輪は{char:1}の{item:27}覚醒にも用いられます。",
+            "vi": "Thủy Hộ Long gắn với Thánh nữ Nước {char:10} và {item:144} do Yutona tạo ra; hộ vệ Thần điện Nước, hiển linh khi {char:10} gặp nguy hiểm (kể cả tại Màn 27) và chiếc nhẫn là chìa khóa khai ấn {item:27} cho {char:1}."
           },
           "dialogueRef": {
             "fileId": "MB1_MB54",
@@ -103675,13 +103675,13 @@
         {
           "title": {
             "en": "Fire Guardian Dragon & Katri’s Transformation",
-            "ja": "炎の守護竜・カトリの竜化とサリアの腕輪",
-            "vi": "Hỏa Hộ Long & Biến hình của Katri qua Nhẫn Salia"
+            "ja": "炎の守護竜・カトリの竜化と{item:145}",
+            "vi": "Hỏa Hộ Long & Biến hình của Katri qua {item:145}"
           },
           "text": {
-            "en": "Fire Guardian Dragon bound to Fire Maiden {char:20} via the Ring of Salia; forged by Yutona as one of four bracelets allowing her maidens to command the Guardian Dragons ({char:20} transforms directly into {char:253} on Map 8), before the Ring awakens *Agneyastra for {char:37}.",
-            "ja": "ユトナが巫女に守護竜の力を振るわせるために鍛えた「サリアの腕輪」を通じて、炎の巫女{char:20}と結びつく炎の守護竜。第8章では{char:20}自身が{char:253}へと変身し、後に腕輪の力で{char:37}が聖剣アグニストラを覚醒させます。",
-            "vi": "Hỏa Hộ Long gắn với Thánh nữ Lửa {char:20} qua Nhẫn Salia—một trong bốn chiếc nhẫn Yutona rèn để các Thánh nữ điều khiển Hộ Long. Ở Màn 8, {char:20} dùng nhẫn hóa thành chính {char:253}, và sau đó Nhẫn Salia mở phong ấn *Agneyastra cho {char:37}."
+            "en": "Fire Guardian Dragon bound to Fire Maiden {char:20} via the {item:145}; forged by Yutona as one of four bracelets allowing her maidens to command the Guardian Dragons ({char:20} transforms directly into {char:253} on Map 8), before it awakens {item:29} for {char:37}.",
+            "ja": "ユトナが巫女に守護竜の力を振るわせるために鍛えた{item:145}を通じて、炎の巫女{char:20}と結びつく炎の守護竜。第8章では{char:20}自身が{char:253}へと変身し、後に腕輪の力で{char:37}が{item:29}を覚醒させます。",
+            "vi": "Hỏa Hộ Long gắn với Thánh nữ Lửa {char:20} qua {item:145}—một trong bốn chiếc nhẫn Yutona rèn để các Thánh nữ điều khiển Hộ Long. Ở Màn 8, {char:20} dùng nhẫn hóa thành chính {char:253}, và sau đó nhẫn mở phong ấn {item:29} cho {char:37}."
           },
           "dialogueRef": {
             "fileId": "MB1_MB132",
@@ -103896,13 +103896,13 @@
         {
           "title": {
             "en": "Earth Guardian Dragon & Tragedy of Princess Tita",
-            "ja": "大地の守護竜・ティータ王女の悲劇とレダの腕輪",
+            "ja": "大地の守護竜・ティータ王女の悲劇と{item:146}",
             "vi": "Địa Hộ Long & Bi kịch Công chúa Tita"
           },
           "text": {
-            "en": "Earth Guardian Dragon bound to Leda’s Ring and Earth Maiden lineage; during the War of Destruction, Leda’s King Grauss forced 15-year-old Princess Tita ({char:139}’s younger sister and {char:49}’s great-aunt) to transform into {char:254}, slaughtering the Earth Shrine clerics and driving {char:139} to seek Gerxel’s Dark Shrine—until {char:49} confronts it with *Bhaumastra.",
-            "ja": "レダの腕輪と大地の巫女の血筋に結びつく大地の守護竜。破壊戦争の際、レダ国王グラウスが15歳の王女ティータ（{char:139}の妹であり{char:49}の縁者）を{char:254}へ強制竜化させた結果、大地の神殿の神官たちは全滅し{char:139}が闇に堕ちる引き金となりました。",
-            "vi": "Địa Hộ Long gắn với Nhẫn Leda và huyết thống Thánh nữ Đất. Trong Cuộc chiến Hủy diệt, Vua Grauss ép Công chúa Tita mới 15 tuổi (em gái {char:139} và họ hàng của {char:49}) hóa thành {char:254}, tàn sát các tu sĩ Đền Đất khiến {char:139} sa ngã trước khi {char:49} dùng *Bhaumastra khép lại bi kịch."
+            "en": "Earth Guardian Dragon bound to the {item:146} and Earth Maiden lineage; during the War of Destruction, Leda’s King Grauss forced 15-year-old Princess Tita ({char:139}’s younger sister and {char:49}’s great-aunt) to transform into {char:254}, slaughtering the Earth Shrine clerics and driving {char:139} to seek Gerxel’s Dark Shrine—until {char:49} confronts it with {item:30}.",
+            "ja": "{item:146}と大地の巫女の血筋に結びつく大地の守護竜。破壊戦争の際、レダ国王グラウスが15歳の王女ティータ（{char:139}の妹であり{char:49}の縁者）を{char:254}へ強制竜化させた結果、大地の神殿の神官たちは全滅し{char:139}が闇に堕ちる引き金となりました。",
+            "vi": "Địa Hộ Long gắn với {item:146} và huyết thống Thánh nữ Đất. Trong Cuộc chiến Hủy diệt, Vua Grauss ép Công chúa Tita mới 15 tuổi (em gái {char:139} và họ hàng của {char:49}) hóa thành {char:254}, tàn sát các tu sĩ Đền Đất khiến {char:139} sa ngã trước khi {char:49} dùng {item:30} khép lại bi kịch."
           },
           "dialogueRef": {
             "fileId": "MG1_GEVMSG63",
@@ -111306,14 +111306,14 @@
       "facts": [
         {
           "title": {
-            "en": "Fort Balt’s Canto Scroll Housekeeper",
-            "ja": "バルトの民家で再移動の書を託す女性",
-            "vi": "Chủ nhân ngôi nhà tặng Canto Scroll ở Balt"
+            "en": "Fort Balt’s {item:191} Housekeeper",
+            "ja": "バルトの民家で{item:191}を託す女性",
+            "vi": "Chủ nhân ngôi nhà tặng {item:191} ở Balt"
           },
           "text": {
-            "en": "Gives {char:28} a piece of her mind when he turns up at her Map 18 house (12, 12), yet still hands over the prized Canto Scroll (Re-Move) for his troop.",
-            "ja": "第18章(12, 12)の民家へ{char:28}が顔を出した際、皮肉を言いつつも貴重な「再移動の書」を託してくれます。",
-            "vi": "Ghé thăm nhà {char:1012} tại (12, 12) Màn 18 bằng {char:28} sẽ được nghe màn trách móc thẳng thắn trước khi nhận sách kỹ năng Canto Scroll."
+            "en": "Gives {char:28} a piece of her mind when he turns up at her Map 18 house (12, 12), yet still hands over the prized {item:191} (Re-Move) for his troop.",
+            "ja": "第18章(12, 12)の民家へ{char:28}が顔を出した際、皮肉を言いつつも貴重な{item:191}を託してくれます。",
+            "vi": "Ghé thăm nhà {char:1012} tại (12, 12) Màn 18 bằng {char:28} sẽ được nghe màn trách móc thẳng thắn trước khi nhận sách kỹ năng {item:191}."
           },
           "dialogueRef": {
             "fileId": "MB1_MB17",
