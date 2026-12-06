@@ -21,6 +21,7 @@
 	import { itemIconIndex, spriteIconStyle } from '$lib/utils/icons';
 	import type {
 		AnimationsManifest,
+		BattlePalettesData,
 		BattleSpriteMapData,
 		Character,
 		LocalizedText,
@@ -87,6 +88,7 @@
 	let duelTerrains = $state<TrsTerrain[] | null>(null);
 	let duelAnimations = $state<AnimationsManifest | null>(null);
 	let duelSpriteMap = $state<BattleSpriteMapData | null>(null);
+	let duelPalettes = $state<BattlePalettesData | null>(null);
 
 	let activeTab = $state<MechTab>('stats');
 	let formulaFilter = $state<FormulaCategory>('all');
@@ -167,14 +169,16 @@
 		duelLoading = true;
 		duelError = null;
 		try {
-			const [terrData, animData, spriteMapData] = await Promise.all([
+			const [terrData, animData, spriteMapData, palettesData] = await Promise.all([
 				fetchData<TrsTerrain[]>('terrains.json'),
 				fetchData<AnimationsManifest>('animations.json'),
-				fetchData<BattleSpriteMapData>('battle_sprites_map.json')
+				fetchData<BattleSpriteMapData>('battle_sprites_map.json'),
+				fetchData<BattlePalettesData>('battle_palettes.json').catch(() => null)
 			]);
 			duelTerrains = terrData;
 			duelAnimations = animData;
 			duelSpriteMap = spriteMapData;
+			duelPalettes = palettesData;
 		} catch (e) {
 			duelError = e instanceof Error ? e.message : t('app.error');
 		} finally {
@@ -1132,6 +1136,7 @@
 					terrains={duelTerrains}
 					animations={duelAnimations}
 					spriteMap={duelSpriteMap}
+					palettes={duelPalettes}
 					{calcParams}
 					onSelectCharacter={(ch) => (selectedCharacter = ch)}
 				/>

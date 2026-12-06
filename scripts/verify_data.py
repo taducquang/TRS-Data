@@ -1792,6 +1792,21 @@ def main() -> int:
         if exp_stats is not None and d_ch.get("baseStats") != exp_stats:
             errors.append(f"characters.json: #{d_cid} expected baseStats={exp_stats}, got {d_ch.get('baseStats')}")
 
+    # Battle sprite map & UPAL palettes checks (B.BIN 0x75114)
+    bsmap = json.loads((data_dir / "battle_sprites_map.json").read_text("utf-8"))
+    cls9_bus = {(e.get("charId"), e.get("weaponKey"), e.get("gender"), e.get("buId")) for e in (bsmap.get("classes", {}).get("9") or [])}
+    if (0, 234, 1, "BU056") not in cls9_bus or (0, 233, 1, "BU603") not in cls9_bus:
+        errors.append(f"battle_sprites_map.json: class 9 missing female Cavalier entries BU056/BU603, got {sorted(cls9_bus)}")
+    cls92_bus = {(e.get("charId"), e.get("weaponKey"), e.get("buId")) for e in (bsmap.get("classes", {}).get("92") or [])}
+    if (38, 233, "BU227") not in cls92_bus or (14, 233, "BU227") not in cls92_bus:
+        errors.append("battle_sprites_map.json: class 92 missing Shigen (#38) or Vega (#14) BU227 entries")
+    cls92_pals = {(p.get("charId"), p.get("upalId")) for p in (bsmap.get("palettes", {}).get("92") or [])}
+    if (38, 57) not in cls92_pals:
+        errors.append(f"battle_sprites_map.json: class 92 missing Shigen (#38) UPAL 57 palette, got {sorted(cls92_pals)}")
+    bpal = json.loads((data_dir / "battle_palettes.json").read_text("utf-8"))
+    if len(bpal.get("upals") or {}) < 180 or len(bpal.get("buCluts") or {}) < 300:
+        errors.append(f"battle_palettes.json: expected >=180 upals and >=300 buCluts, got {len(bpal.get('upals') or {})}/{len(bpal.get('buCluts') or {})}")
+
     # 11. Size budgets (<250 MB total static/, <25 MB max single file)
     total_bytes = 0
     max_file = ("", 0)

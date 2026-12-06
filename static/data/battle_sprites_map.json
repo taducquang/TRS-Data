@@ -4,11 +4,13 @@
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU219"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU220"
       }
     ],
@@ -16,187 +18,187 @@
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU048"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU049"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 233,
-        "buId": "BU002"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 13,
-        "buId": "BU003"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 80,
-        "buId": "BU004"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 81,
-        "buId": "BU005"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 82,
-        "buId": "BU006"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 83,
-        "buId": "BU007"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 85,
-        "buId": "BU008"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 86,
-        "buId": "BU009"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 87,
-        "buId": "BU010"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 88,
-        "buId": "BU011"
       }
     ],
     "3": [
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU002"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU003"
       },
       {
         "charId": 0,
         "weaponKey": 80,
+        "gender": 2,
         "buId": "BU004"
       },
       {
         "charId": 0,
         "weaponKey": 81,
+        "gender": 2,
         "buId": "BU005"
       },
       {
         "charId": 0,
         "weaponKey": 82,
+        "gender": 2,
         "buId": "BU006"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 83,
+        "gender": 2,
+        "buId": "BU007"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 85,
+        "gender": 2,
+        "buId": "BU008"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 86,
+        "gender": 2,
+        "buId": "BU009"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 87,
+        "gender": 2,
+        "buId": "BU010"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 88,
+        "gender": 2,
+        "buId": "BU011"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 90,
+        "gender": 2,
+        "buId": "BU012"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 91,
+        "gender": 2,
+        "buId": "BU013"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 94,
+        "gender": 2,
+        "buId": "BU014"
       }
     ],
     "4": [
       {
         "charId": 0,
         "weaponKey": 80,
+        "gender": 2,
         "buId": "BU305"
       },
       {
         "charId": 0,
         "weaponKey": 81,
+        "gender": 2,
         "buId": "BU306"
       },
       {
         "charId": 0,
         "weaponKey": 82,
+        "gender": 2,
         "buId": "BU307"
       },
       {
         "charId": 0,
         "weaponKey": 83,
+        "gender": 2,
         "buId": "BU308"
       },
       {
         "charId": 0,
         "weaponKey": 95,
+        "gender": 2,
         "buId": "BU291"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 233,
-        "buId": "BU016"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 13,
-        "buId": "BU017"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 113,
-        "buId": "BU018"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 114,
-        "buId": "BU019"
       }
     ],
     "5": [
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU016"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU017"
       },
       {
         "charId": 0,
         "weaponKey": 113,
+        "gender": 2,
         "buId": "BU018"
       },
       {
         "charId": 0,
         "weaponKey": 114,
+        "gender": 2,
         "buId": "BU019"
       },
       {
         "charId": 0,
         "weaponKey": 116,
+        "gender": 2,
         "buId": "BU020"
       },
       {
         "charId": 0,
         "weaponKey": 117,
+        "gender": 2,
         "buId": "BU021"
       },
       {
         "charId": 0,
         "weaponKey": 119,
+        "gender": 2,
         "buId": "BU022"
       },
       {
         "charId": 0,
         "weaponKey": 120,
+        "gender": 2,
         "buId": "BU023"
       },
       {
         "charId": 0,
         "weaponKey": 121,
+        "gender": 2,
         "buId": "BU024"
       },
       {
         "charId": 0,
         "weaponKey": 128,
+        "gender": 2,
         "buId": "BU025"
       }
     ],
@@ -204,203 +206,295 @@
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU027"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU028"
       },
       {
         "charId": 0,
         "weaponKey": 113,
+        "gender": 2,
         "buId": "BU029"
       },
       {
         "charId": 0,
         "weaponKey": 114,
+        "gender": 2,
         "buId": "BU030"
       },
       {
         "charId": 0,
         "weaponKey": 116,
+        "gender": 2,
         "buId": "BU031"
       },
       {
         "charId": 0,
         "weaponKey": 117,
+        "gender": 2,
         "buId": "BU032"
       },
       {
         "charId": 0,
         "weaponKey": 119,
+        "gender": 2,
         "buId": "BU033"
       },
       {
         "charId": 0,
         "weaponKey": 120,
+        "gender": 2,
         "buId": "BU034"
       },
       {
         "charId": 0,
         "weaponKey": 121,
+        "gender": 2,
         "buId": "BU035"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 128,
+        "gender": 2,
+        "buId": "BU036"
       }
     ],
     "7": [
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 0,
         "buId": "BU038"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 0,
         "buId": "BU039"
       },
       {
         "charId": 0,
         "weaponKey": 37,
+        "gender": 0,
         "buId": "BU040"
       },
       {
         "charId": 0,
         "weaponKey": 234,
+        "gender": 0,
         "buId": "BU041"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "gender": 1,
+        "buId": "BU043"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "gender": 1,
+        "buId": "BU044"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 37,
+        "gender": 1,
+        "buId": "BU045"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 234,
+        "gender": 1,
+        "buId": "BU046"
       }
     ],
     "8": [
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 0,
         "buId": "BU048"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 0,
         "buId": "BU049"
       },
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 1,
         "buId": "BU188"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 1,
         "buId": "BU189"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 233,
-        "buId": "BU051"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 13,
-        "buId": "BU052"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 37,
-        "buId": "BU053"
       }
     ],
     "9": [
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 0,
         "buId": "BU051"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 0,
         "buId": "BU052"
       },
       {
         "charId": 0,
         "weaponKey": 37,
+        "gender": 0,
         "buId": "BU053"
       },
       {
         "charId": 0,
         "weaponKey": 234,
+        "gender": 0,
         "buId": "BU054"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "gender": 1,
+        "buId": "BU603"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "gender": 1,
+        "buId": "BU604"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 37,
+        "gender": 1,
+        "buId": "BU055"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 234,
+        "gender": 1,
+        "buId": "BU056"
       }
     ],
     "10": [
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 0,
         "buId": "BU057"
       },
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 0,
         "buId": "BU058"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 0,
         "buId": "BU059"
       },
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 1,
         "buId": "BU027"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 1,
         "buId": "BU028"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 233,
-        "buId": "BU061"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 13,
-        "buId": "BU062"
       }
     ],
     "11": [
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU061"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU062"
       },
       {
         "charId": 0,
         "weaponKey": 37,
+        "gender": 2,
         "buId": "BU063"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 234,
+        "gender": 2,
+        "buId": "BU064"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 48,
+        "gender": 2,
+        "buId": "BU065"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 235,
+        "gender": 2,
+        "buId": "BU066"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 236,
+        "gender": 2,
+        "buId": "BU067"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 72,
+        "gender": 2,
+        "buId": "BU068"
       }
     ],
     "12": [
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU151"
       },
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU152"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU153"
       },
       {
         "charId": 129,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU617"
       }
     ],
@@ -408,21 +502,25 @@
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU071"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU072"
       },
       {
         "charId": 0,
         "weaponKey": 37,
+        "gender": 2,
         "buId": "BU073"
       },
       {
         "charId": 0,
         "weaponKey": 234,
+        "gender": 2,
         "buId": "BU074"
       }
     ],
@@ -430,156 +528,197 @@
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU075"
       },
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU076"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU077"
       },
       {
         "charId": 0,
         "weaponKey": 37,
+        "gender": 2,
         "buId": "BU572"
       },
       {
         "charId": 0,
         "weaponKey": 234,
+        "gender": 2,
         "buId": "BU573"
-      },
-      {
-        "charId": 143,
-        "weaponKey": 233,
-        "buId": "BU090"
-      },
-      {
-        "charId": 143,
-        "weaponKey": 13,
-        "buId": "BU091"
-      },
-      {
-        "charId": 143,
-        "weaponKey": 37,
-        "buId": "BU092"
-      },
-      {
-        "charId": 143,
-        "weaponKey": 234,
-        "buId": "BU093"
       }
     ],
     "15": [
       {
         "charId": 143,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU090"
       },
       {
         "charId": 143,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU091"
+      },
+      {
+        "charId": 143,
+        "weaponKey": 37,
+        "gender": 2,
+        "buId": "BU092"
+      },
+      {
+        "charId": 143,
+        "weaponKey": 234,
+        "gender": 2,
+        "buId": "BU093"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "gender": 2,
+        "buId": "BU081"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "gender": 2,
+        "buId": "BU082"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 37,
+        "gender": 2,
+        "buId": "BU083"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 234,
+        "gender": 2,
+        "buId": "BU084"
       }
     ],
     "16": [
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU048"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU049"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 233,
-        "buId": "BU105"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 13,
-        "buId": "BU106"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 37,
-        "buId": "BU107"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 234,
-        "buId": "BU108"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 233,
-        "buId": "BU613"
       }
     ],
     "17": [
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 0,
         "buId": "BU105"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 0,
         "buId": "BU106"
       },
       {
         "charId": 0,
         "weaponKey": 37,
+        "gender": 0,
         "buId": "BU107"
       },
       {
         "charId": 0,
         "weaponKey": 234,
+        "gender": 0,
         "buId": "BU108"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "gender": 1,
+        "buId": "BU613"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "gender": 1,
+        "buId": "BU614"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 37,
+        "gender": 1,
+        "buId": "BU615"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 234,
+        "gender": 1,
+        "buId": "BU616"
       }
     ],
     "18": [
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 0,
         "buId": "BU048"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 0,
         "buId": "BU049"
       },
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 1,
         "buId": "BU194"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "gender": 1,
+        "buId": "BU195"
       }
     ],
     "19": [
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU606"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU607"
       },
       {
         "charId": 0,
         "weaponKey": 236,
+        "gender": 2,
         "buId": "BU114"
       },
       {
         "charId": 0,
         "weaponKey": 72,
+        "gender": 2,
         "buId": "BU115"
       }
     ],
@@ -587,23 +726,39 @@
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU194"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU195"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 236,
+        "gender": 2,
+        "buId": "BU196"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 72,
+        "gender": 2,
+        "buId": "BU608"
       }
     ],
     "21": [
       {
         "charId": 0,
         "weaponKey": 236,
+        "gender": 2,
         "buId": "BU117"
       },
       {
         "charId": 0,
         "weaponKey": 72,
+        "gender": 2,
         "buId": "BU118"
       }
     ],
@@ -611,69 +766,93 @@
       {
         "charId": 0,
         "weaponKey": 236,
+        "gender": 2,
         "buId": "BU120"
       },
       {
         "charId": 0,
         "weaponKey": 72,
+        "gender": 2,
         "buId": "BU121"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 233,
-        "buId": "BU123"
       }
     ],
     "23": [
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU123"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU124"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 236,
+        "gender": 2,
+        "buId": "BU125"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 72,
+        "gender": 2,
+        "buId": "BU126"
       }
     ],
     "24": [
       {
         "charId": 0,
         "weaponKey": 236,
+        "gender": 2,
         "buId": "BU128"
       },
       {
         "charId": 0,
         "weaponKey": 72,
+        "gender": 2,
         "buId": "BU129"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 233,
-        "buId": "BU110"
       }
     ],
     "25": [
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU110"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU111"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 236,
+        "gender": 2,
+        "buId": "BU112"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 72,
+        "gender": 2,
+        "buId": "BU113"
       }
     ],
     "26": [
       {
         "charId": 0,
         "weaponKey": 236,
+        "gender": 2,
         "buId": "BU185"
       },
       {
         "charId": 0,
         "weaponKey": 72,
+        "gender": 2,
         "buId": "BU186"
       }
     ],
@@ -681,11 +860,13 @@
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU538"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU539"
       }
     ],
@@ -693,48 +874,45 @@
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU302"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU303"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 0,
-        "buId": "BU564"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 233,
-        "buId": "BU565"
       }
     ],
     "29": [
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU564"
       },
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU565"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU566"
       },
       {
         "charId": 0,
         "weaponKey": 37,
+        "gender": 2,
         "buId": "BU567"
       },
       {
         "charId": 0,
         "weaponKey": 234,
+        "gender": 2,
         "buId": "BU568"
       }
     ],
@@ -742,26 +920,31 @@
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU569"
       },
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU570"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU571"
       },
       {
         "charId": 0,
         "weaponKey": 37,
+        "gender": 2,
         "buId": "BU572"
       },
       {
         "charId": 0,
         "weaponKey": 234,
+        "gender": 2,
         "buId": "BU573"
       }
     ],
@@ -769,187 +952,233 @@
       {
         "charId": 0,
         "weaponKey": 37,
+        "gender": 2,
         "buId": "BU171"
       },
       {
         "charId": 0,
         "weaponKey": 234,
+        "gender": 2,
         "buId": "BU172"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 48,
+        "gender": 2,
+        "buId": "BU173"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 235,
+        "gender": 2,
+        "buId": "BU174"
       }
     ],
     "32": [
       {
         "charId": 0,
         "weaponKey": 37,
+        "gender": 2,
         "buId": "BU217"
       },
       {
         "charId": 0,
         "weaponKey": 234,
+        "gender": 2,
         "buId": "BU218"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 0,
-        "buId": "BU130"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 233,
-        "buId": "BU131"
       }
     ],
     "33": [
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU130"
       },
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU131"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU132"
       },
       {
         "charId": 0,
         "weaponKey": 37,
+        "gender": 2,
         "buId": "BU133"
       },
       {
         "charId": 0,
         "weaponKey": 234,
+        "gender": 2,
         "buId": "BU134"
-      },
-      {
-        "charId": 5,
-        "weaponKey": 0,
-        "buId": "BU197"
       }
     ],
     "34": [
       {
         "charId": 5,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU197"
       },
       {
         "charId": 5,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU198"
       },
       {
         "charId": 5,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU199"
       },
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU135"
       },
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU136"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "gender": 2,
+        "buId": "BU137"
       }
     ],
     "35": [
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU138"
       },
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU139"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU140"
       },
       {
         "charId": 0,
         "weaponKey": 37,
+        "gender": 2,
         "buId": "BU141"
       },
       {
         "charId": 0,
         "weaponKey": 234,
+        "gender": 2,
         "buId": "BU142"
-      },
-      {
-        "charId": 5,
-        "weaponKey": 0,
-        "buId": "BU197"
       }
     ],
     "36": [
       {
         "charId": 5,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU197"
       },
       {
         "charId": 5,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU198"
       },
       {
         "charId": 5,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU199"
       },
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU144"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "gender": 2,
+        "buId": "BU145"
       }
     ],
     "37": [
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU146"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "gender": 2,
+        "buId": "BU147"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "gender": 2,
+        "buId": "BU148"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 37,
+        "gender": 2,
+        "buId": "BU149"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 234,
+        "gender": 2,
+        "buId": "BU150"
       }
     ],
     "38": [
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU151"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 0,
-        "buId": "BU154"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 37,
-        "buId": "BU155"
       }
     ],
     "39": [
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU154"
       },
       {
         "charId": 0,
         "weaponKey": 37,
+        "gender": 2,
         "buId": "BU155"
       },
       {
         "charId": 0,
         "weaponKey": 234,
+        "gender": 2,
         "buId": "BU156"
       }
     ],
@@ -957,16 +1186,19 @@
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU157"
       },
       {
         "charId": 0,
         "weaponKey": 37,
+        "gender": 2,
         "buId": "BU158"
       },
       {
         "charId": 0,
         "weaponKey": 234,
+        "gender": 2,
         "buId": "BU159"
       }
     ],
@@ -974,11 +1206,13 @@
       {
         "charId": 0,
         "weaponKey": 37,
+        "gender": 2,
         "buId": "BU161"
       },
       {
         "charId": 0,
         "weaponKey": 234,
+        "gender": 2,
         "buId": "BU162"
       }
     ],
@@ -986,11 +1220,13 @@
       {
         "charId": 0,
         "weaponKey": 236,
+        "gender": 2,
         "buId": "BU164"
       },
       {
         "charId": 0,
         "weaponKey": 72,
+        "gender": 2,
         "buId": "BU165"
       }
     ],
@@ -998,137 +1234,175 @@
       {
         "charId": 0,
         "weaponKey": 48,
+        "gender": 2,
         "buId": "BU168"
       },
       {
         "charId": 0,
         "weaponKey": 235,
+        "gender": 2,
         "buId": "BU169"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 37,
-        "buId": "BU171"
       }
     ],
     "44": [
       {
         "charId": 0,
         "weaponKey": 37,
+        "gender": 2,
         "buId": "BU171"
       },
       {
         "charId": 0,
         "weaponKey": 234,
+        "gender": 2,
         "buId": "BU172"
       },
       {
         "charId": 0,
         "weaponKey": 48,
+        "gender": 2,
         "buId": "BU173"
       },
       {
         "charId": 0,
         "weaponKey": 235,
+        "gender": 2,
         "buId": "BU174"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 113,
-        "buId": "BU176"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 114,
-        "buId": "BU177"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 116,
-        "buId": "BU178"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 117,
-        "buId": "BU179"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 119,
-        "buId": "BU180"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 120,
-        "buId": "BU181"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 121,
-        "buId": "BU182"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 128,
-        "buId": "BU183"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 80,
-        "buId": "BU552"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 81,
-        "buId": "BU553"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 82,
-        "buId": "BU554"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 83,
-        "buId": "BU555"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 85,
-        "buId": "BU556"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 86,
-        "buId": "BU557"
       }
     ],
     "45": [
       {
         "charId": 0,
         "weaponKey": 113,
+        "gender": 2,
         "buId": "BU176"
       },
       {
         "charId": 0,
         "weaponKey": 114,
+        "gender": 2,
         "buId": "BU177"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 116,
+        "gender": 2,
+        "buId": "BU178"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 117,
+        "gender": 2,
+        "buId": "BU179"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 119,
+        "gender": 2,
+        "buId": "BU180"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 120,
+        "gender": 2,
+        "buId": "BU181"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 121,
+        "gender": 2,
+        "buId": "BU182"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 128,
+        "gender": 2,
+        "buId": "BU183"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 80,
+        "gender": 2,
+        "buId": "BU552"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 81,
+        "gender": 2,
+        "buId": "BU553"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 82,
+        "gender": 2,
+        "buId": "BU554"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 83,
+        "gender": 2,
+        "buId": "BU555"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 85,
+        "gender": 2,
+        "buId": "BU556"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 86,
+        "gender": 2,
+        "buId": "BU557"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 87,
+        "gender": 2,
+        "buId": "BU558"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 88,
+        "gender": 2,
+        "buId": "BU559"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 90,
+        "gender": 2,
+        "buId": "BU560"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 91,
+        "gender": 2,
+        "buId": "BU561"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 94,
+        "gender": 2,
+        "buId": "BU563"
       }
     ],
     "46": [
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU569"
       },
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU570"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU571"
       }
     ],
@@ -1136,11 +1410,13 @@
       {
         "charId": 0,
         "weaponKey": 236,
+        "gender": 2,
         "buId": "BU185"
       },
       {
         "charId": 0,
         "weaponKey": 72,
+        "gender": 2,
         "buId": "BU186"
       }
     ],
@@ -1148,158 +1424,199 @@
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU569"
       },
       {
         "charId": 0,
         "weaponKey": 37,
+        "gender": 2,
         "buId": "BU572"
       },
       {
         "charId": 0,
         "weaponKey": 234,
+        "gender": 2,
         "buId": "BU573"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 233,
-        "buId": "BU188"
       }
     ],
     "49": [
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU188"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU189"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 236,
+        "gender": 2,
+        "buId": "BU190"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 72,
+        "gender": 2,
+        "buId": "BU191"
       }
     ],
     "50": [
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU569"
       },
       {
         "charId": 0,
         "weaponKey": 48,
+        "gender": 2,
         "buId": "BU574"
       },
       {
         "charId": 0,
         "weaponKey": 235,
+        "gender": 2,
         "buId": "BU575"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 233,
-        "buId": "BU570"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 13,
-        "buId": "BU571"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 37,
-        "buId": "BU572"
       }
     ],
     "51": [
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU569"
       },
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU570"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU571"
       },
       {
         "charId": 0,
         "weaponKey": 37,
+        "gender": 2,
         "buId": "BU572"
       },
       {
         "charId": 0,
         "weaponKey": 234,
+        "gender": 2,
         "buId": "BU573"
       },
       {
         "charId": 0,
         "weaponKey": 48,
+        "gender": 2,
         "buId": "BU574"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 235,
+        "gender": 2,
+        "buId": "BU575"
       }
     ],
     "52": [
       {
         "charId": 0,
         "weaponKey": 236,
+        "gender": 0,
         "buId": "BU267"
       },
       {
         "charId": 0,
         "weaponKey": 72,
+        "gender": 0,
         "buId": "BU268"
       },
       {
         "charId": 0,
         "weaponKey": 236,
+        "gender": 1,
         "buId": "BU270"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 72,
+        "gender": 1,
+        "buId": "BU271"
       }
     ],
     "53": [
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU099"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU225"
       },
       {
         "charId": 107,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU223"
       },
       {
         "charId": 107,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU224"
-      },
-      {
-        "charId": 76,
-        "weaponKey": 0,
-        "buId": "BU621"
       }
     ],
     "54": [
       {
         "charId": 76,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU621"
       },
       {
         "charId": 76,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU622"
       },
       {
         "charId": 76,
         "weaponKey": 13,
+        "gender": 2,
+        "buId": "BU199"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "gender": 2,
+        "buId": "BU197"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "gender": 2,
+        "buId": "BU198"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "gender": 2,
         "buId": "BU199"
       }
     ],
@@ -1307,30 +1624,63 @@
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU201"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU202"
+      }
+    ],
+    "56": [
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "gender": 2,
+        "buId": "BU204"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "gender": 2,
+        "buId": "BU205"
       }
     ],
     "57": [
       {
         "charId": 0,
-        "weaponKey": 233,
+        "weaponKey": 0,
+        "gender": 2,
         "buId": "BU207"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "gender": 2,
+        "buId": "BU208"
+      }
+    ],
+    "58": [
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "gender": 2,
+        "buId": "BU207"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "gender": 2,
+        "buId": "BU208"
       }
     ],
     "59": [
       {
         "charId": 0,
         "weaponKey": 0,
-        "buId": "BU209"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 236,
+        "gender": 2,
         "buId": "BU209"
       }
     ],
@@ -1338,16 +1688,19 @@
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU209"
       },
       {
         "charId": 0,
         "weaponKey": 236,
+        "gender": 2,
         "buId": "BU209"
       },
       {
         "charId": 0,
         "weaponKey": 72,
+        "gender": 2,
         "buId": "BU209"
       }
     ],
@@ -1355,11 +1708,13 @@
       {
         "charId": 0,
         "weaponKey": 37,
+        "gender": 2,
         "buId": "BU211"
       },
       {
         "charId": 0,
         "weaponKey": 234,
+        "gender": 2,
         "buId": "BU212"
       }
     ],
@@ -1367,11 +1722,13 @@
       {
         "charId": 0,
         "weaponKey": 236,
+        "gender": 2,
         "buId": "BU214"
       },
       {
         "charId": 0,
         "weaponKey": 72,
+        "gender": 2,
         "buId": "BU215"
       }
     ],
@@ -1379,11 +1736,13 @@
       {
         "charId": 0,
         "weaponKey": 236,
+        "gender": 2,
         "buId": "BU528"
       },
       {
         "charId": 0,
         "weaponKey": 72,
+        "gender": 2,
         "buId": "BU529"
       }
     ],
@@ -1391,88 +1750,69 @@
       {
         "charId": 0,
         "weaponKey": 37,
+        "gender": 2,
         "buId": "BU217"
       },
       {
         "charId": 0,
         "weaponKey": 234,
+        "gender": 2,
         "buId": "BU218"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 0,
-        "buId": "BU221"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 236,
-        "buId": "BU221"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 72,
-        "buId": "BU221"
-      },
-      {
-        "charId": 17,
-        "weaponKey": 0,
-        "buId": "BU618"
-      },
-      {
-        "charId": 17,
-        "weaponKey": 236,
-        "buId": "BU618"
-      },
-      {
-        "charId": 17,
-        "weaponKey": 72,
-        "buId": "BU618"
       }
     ],
     "65": [
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU221"
       },
       {
         "charId": 0,
         "weaponKey": 236,
+        "gender": 2,
         "buId": "BU221"
       },
       {
         "charId": 0,
         "weaponKey": 72,
+        "gender": 2,
         "buId": "BU221"
       },
       {
         "charId": 17,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU618"
       },
       {
         "charId": 17,
         "weaponKey": 236,
+        "gender": 2,
         "buId": "BU618"
       },
       {
         "charId": 17,
         "weaponKey": 72,
+        "gender": 2,
         "buId": "BU618"
       },
       {
         "charId": 77,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU618"
       },
       {
         "charId": 77,
         "weaponKey": 236,
+        "gender": 2,
         "buId": "BU618"
       },
       {
         "charId": 77,
         "weaponKey": 72,
+        "gender": 2,
         "buId": "BU618"
       }
     ],
@@ -1480,33 +1820,75 @@
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU222"
       },
       {
         "charId": 0,
         "weaponKey": 236,
+        "gender": 2,
         "buId": "BU222"
       },
       {
         "charId": 0,
         "weaponKey": 72,
+        "gender": 2,
         "buId": "BU222"
+      },
+      {
+        "charId": 17,
+        "weaponKey": 0,
+        "gender": 2,
+        "buId": "BU619"
+      },
+      {
+        "charId": 17,
+        "weaponKey": 236,
+        "gender": 2,
+        "buId": "BU619"
+      },
+      {
+        "charId": 17,
+        "weaponKey": 72,
+        "gender": 2,
+        "buId": "BU619"
+      },
+      {
+        "charId": 77,
+        "weaponKey": 0,
+        "gender": 2,
+        "buId": "BU619"
+      },
+      {
+        "charId": 77,
+        "weaponKey": 236,
+        "gender": 2,
+        "buId": "BU619"
+      },
+      {
+        "charId": 77,
+        "weaponKey": 72,
+        "gender": 2,
+        "buId": "BU619"
       }
     ],
     "67": [
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU223"
       },
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU224"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU225"
       }
     ],
@@ -1514,259 +1896,427 @@
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU223"
       },
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU224"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU225"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 0,
-        "buId": "BU261"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 233,
-        "buId": "BU262"
       }
     ],
     "69": [
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU261"
       },
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU262"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU263"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 236,
+        "gender": 2,
+        "buId": "BU264"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 72,
+        "gender": 2,
+        "buId": "BU265"
       }
     ],
     "70": [
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU223"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "gender": 2,
+        "buId": "BU224"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "gender": 2,
+        "buId": "BU225"
       }
     ],
     "80": [
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU232"
       },
       {
         "charId": 0,
-        "weaponKey": 233,
+        "weaponKey": 0,
+        "gender": 2,
         "buId": "BU233"
       },
       {
         "charId": 0,
-        "weaponKey": 13,
+        "weaponKey": 0,
+        "gender": 2,
         "buId": "BU234"
       },
       {
         "charId": 0,
-        "weaponKey": 80,
+        "weaponKey": 0,
+        "gender": 2,
         "buId": "BU235"
       },
       {
         "charId": 0,
-        "weaponKey": 81,
+        "weaponKey": 0,
+        "gender": 2,
         "buId": "BU236"
       },
       {
         "charId": 0,
-        "weaponKey": 82,
+        "weaponKey": 0,
+        "gender": 2,
         "buId": "BU237"
       },
       {
         "charId": 0,
-        "weaponKey": 83,
+        "weaponKey": 0,
+        "gender": 2,
         "buId": "BU238"
       },
       {
         "charId": 0,
-        "weaponKey": 85,
+        "weaponKey": 0,
+        "gender": 2,
         "buId": "BU239"
       },
       {
         "charId": 0,
-        "weaponKey": 86,
+        "weaponKey": 0,
+        "gender": 2,
         "buId": "BU240"
       },
       {
         "charId": 0,
-        "weaponKey": 87,
+        "weaponKey": 0,
+        "gender": 2,
         "buId": "BU241"
       },
       {
         "charId": 0,
-        "weaponKey": 88,
+        "weaponKey": 0,
+        "gender": 2,
         "buId": "BU242"
       },
       {
         "charId": 0,
-        "weaponKey": 90,
+        "weaponKey": 0,
+        "gender": 2,
         "buId": "BU243"
       },
       {
         "charId": 0,
-        "weaponKey": 91,
+        "weaponKey": 0,
+        "gender": 2,
         "buId": "BU244"
       },
       {
         "charId": 0,
-        "weaponKey": 94,
+        "weaponKey": 0,
+        "gender": 2,
         "buId": "BU245"
       },
       {
         "charId": 0,
-        "weaponKey": 95,
+        "weaponKey": 0,
+        "gender": 2,
         "buId": "BU246"
       },
       {
         "charId": 0,
-        "weaponKey": 96,
+        "weaponKey": 0,
+        "gender": 2,
         "buId": "BU247"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 97,
-        "buId": "BU100"
       }
     ],
     "81": [
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU232"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "gender": 2,
+        "buId": "BU233"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "gender": 2,
+        "buId": "BU234"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 80,
+        "gender": 2,
+        "buId": "BU235"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 81,
+        "gender": 2,
+        "buId": "BU236"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 82,
+        "gender": 2,
+        "buId": "BU237"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 83,
+        "gender": 2,
+        "buId": "BU238"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 85,
+        "gender": 2,
+        "buId": "BU239"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 86,
+        "gender": 2,
+        "buId": "BU240"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 87,
+        "gender": 2,
+        "buId": "BU241"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 88,
+        "gender": 2,
+        "buId": "BU242"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 90,
+        "gender": 2,
+        "buId": "BU243"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 91,
+        "gender": 2,
+        "buId": "BU244"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 94,
+        "gender": 2,
+        "buId": "BU245"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 95,
+        "gender": 2,
+        "buId": "BU246"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 96,
+        "gender": 2,
+        "buId": "BU247"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 97,
+        "gender": 2,
+        "buId": "BU100"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 98,
+        "gender": 2,
+        "buId": "BU248"
       }
     ],
     "83": [
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU249"
       },
       {
         "charId": 0,
-        "weaponKey": 233,
+        "weaponKey": 0,
+        "gender": 2,
         "buId": "BU250"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "gender": 2,
+        "buId": "BU251"
       }
     ],
     "84": [
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU249"
       },
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU250"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU251"
-      },
-      {
-        "charId": 69,
-        "weaponKey": 0,
-        "buId": "BU252"
-      },
-      {
-        "charId": 69,
-        "weaponKey": 233,
-        "buId": "BU253"
-      },
-      {
-        "charId": 69,
-        "weaponKey": 13,
-        "buId": "BU254"
-      },
-      {
-        "charId": 116,
-        "weaponKey": 0,
-        "buId": "BU252"
-      },
-      {
-        "charId": 116,
-        "weaponKey": 233,
-        "buId": "BU253"
-      },
-      {
-        "charId": 116,
-        "weaponKey": 13,
-        "buId": "BU254"
-      },
-      {
-        "charId": 81,
-        "weaponKey": 0,
-        "buId": "BU252"
-      },
-      {
-        "charId": 81,
-        "weaponKey": 233,
-        "buId": "BU253"
-      },
-      {
-        "charId": 81,
-        "weaponKey": 13,
-        "buId": "BU254"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 233,
-        "buId": "BU601"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 13,
-        "buId": "BU623"
       }
     ],
     "85": [
       {
         "charId": 69,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU252"
+      },
+      {
+        "charId": 69,
+        "weaponKey": 233,
+        "gender": 2,
+        "buId": "BU253"
+      },
+      {
+        "charId": 69,
+        "weaponKey": 13,
+        "gender": 2,
+        "buId": "BU254"
+      },
+      {
+        "charId": 116,
+        "weaponKey": 0,
+        "gender": 2,
+        "buId": "BU252"
+      },
+      {
+        "charId": 116,
+        "weaponKey": 233,
+        "gender": 2,
+        "buId": "BU253"
+      },
+      {
+        "charId": 116,
+        "weaponKey": 13,
+        "gender": 2,
+        "buId": "BU254"
+      },
+      {
+        "charId": 81,
+        "weaponKey": 0,
+        "gender": 2,
+        "buId": "BU252"
+      },
+      {
+        "charId": 81,
+        "weaponKey": 233,
+        "gender": 2,
+        "buId": "BU253"
+      },
+      {
+        "charId": 81,
+        "weaponKey": 13,
+        "gender": 2,
+        "buId": "BU254"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "gender": 0,
+        "buId": "BU601"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "gender": 0,
+        "buId": "BU623"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "gender": 1,
+        "buId": "BU258"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "gender": 1,
+        "buId": "BU259"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "gender": 1,
+        "buId": "BU260"
       }
     ],
     "86": [
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU261"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 48,
-        "buId": "BU547"
       }
     ],
     "87": [
       {
         "charId": 0,
         "weaponKey": 48,
+        "gender": 2,
         "buId": "BU547"
       },
       {
         "charId": 0,
         "weaponKey": 235,
+        "gender": 2,
         "buId": "BU548"
       }
     ],
@@ -1774,11 +2324,13 @@
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU541"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU542"
       }
     ],
@@ -1786,16 +2338,19 @@
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU261"
       },
       {
         "charId": 0,
         "weaponKey": 236,
+        "gender": 2,
         "buId": "BU264"
       },
       {
         "charId": 0,
         "weaponKey": 72,
+        "gender": 2,
         "buId": "BU265"
       }
     ],
@@ -1803,11 +2358,13 @@
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU273"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU274"
       }
     ],
@@ -1815,190 +2372,209 @@
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU255"
       },
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU256"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU257"
-      },
-      {
-        "charId": 14,
-        "weaponKey": 0,
-        "buId": "BU226"
-      },
-      {
-        "charId": 14,
-        "weaponKey": 233,
-        "buId": "BU227"
-      },
-      {
-        "charId": 14,
-        "weaponKey": 13,
-        "buId": "BU228"
-      },
-      {
-        "charId": 38,
-        "weaponKey": 0,
-        "buId": "BU226"
-      },
-      {
-        "charId": 38,
-        "weaponKey": 233,
-        "buId": "BU227"
-      },
-      {
-        "charId": 38,
-        "weaponKey": 13,
-        "buId": "BU228"
-      },
-      {
-        "charId": 13,
-        "weaponKey": 0,
-        "buId": "BU226"
-      },
-      {
-        "charId": 13,
-        "weaponKey": 233,
-        "buId": "BU227"
-      },
-      {
-        "charId": 13,
-        "weaponKey": 13,
-        "buId": "BU228"
-      },
-      {
-        "charId": 92,
-        "weaponKey": 0,
-        "buId": "BU226"
-      },
-      {
-        "charId": 92,
-        "weaponKey": 233,
-        "buId": "BU227"
-      },
-      {
-        "charId": 92,
-        "weaponKey": 13,
-        "buId": "BU228"
-      },
-      {
-        "charId": 82,
-        "weaponKey": 0,
-        "buId": "BU255"
-      },
-      {
-        "charId": 82,
-        "weaponKey": 233,
-        "buId": "BU256"
-      },
-      {
-        "charId": 82,
-        "weaponKey": 13,
-        "buId": "BU257"
-      },
-      {
-        "charId": 87,
-        "weaponKey": 0,
-        "buId": "BU579"
-      },
-      {
-        "charId": 87,
-        "weaponKey": 233,
-        "buId": "BU580"
-      },
-      {
-        "charId": 87,
-        "weaponKey": 13,
-        "buId": "BU581"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 233,
-        "buId": "BU601"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 13,
-        "buId": "BU623"
       }
     ],
     "92": [
       {
         "charId": 14,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU226"
       },
       {
         "charId": 14,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU227"
       },
       {
         "charId": 14,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU228"
       },
       {
         "charId": 38,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU226"
       },
       {
         "charId": 38,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU227"
       },
       {
         "charId": 38,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU228"
       },
       {
         "charId": 13,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU226"
       },
       {
         "charId": 13,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU227"
       },
       {
         "charId": 13,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU228"
       },
       {
         "charId": 92,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU226"
       },
       {
         "charId": 92,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU227"
       },
       {
         "charId": 92,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU228"
+      },
+      {
+        "charId": 82,
+        "weaponKey": 0,
+        "gender": 2,
+        "buId": "BU255"
+      },
+      {
+        "charId": 82,
+        "weaponKey": 233,
+        "gender": 2,
+        "buId": "BU256"
+      },
+      {
+        "charId": 82,
+        "weaponKey": 13,
+        "gender": 2,
+        "buId": "BU257"
+      },
+      {
+        "charId": 87,
+        "weaponKey": 0,
+        "gender": 2,
+        "buId": "BU579"
+      },
+      {
+        "charId": 87,
+        "weaponKey": 233,
+        "gender": 2,
+        "buId": "BU580"
+      },
+      {
+        "charId": 87,
+        "weaponKey": 13,
+        "gender": 2,
+        "buId": "BU581"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "gender": 0,
+        "buId": "BU601"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "gender": 0,
+        "buId": "BU623"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "gender": 1,
+        "buId": "BU229"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "gender": 1,
+        "buId": "BU230"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "gender": 1,
+        "buId": "BU231"
       }
     ],
     "93": [
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU103"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
+        "buId": "BU277"
+      },
+      {
+        "charId": 13,
+        "weaponKey": 233,
+        "gender": 2,
+        "buId": "BU276"
+      },
+      {
+        "charId": 13,
+        "weaponKey": 13,
+        "gender": 2,
+        "buId": "BU277"
+      },
+      {
+        "charId": 29,
+        "weaponKey": 233,
+        "gender": 2,
+        "buId": "BU276"
+      },
+      {
+        "charId": 29,
+        "weaponKey": 13,
+        "gender": 2,
+        "buId": "BU277"
+      },
+      {
+        "charId": 85,
+        "weaponKey": 233,
+        "gender": 2,
+        "buId": "BU276"
+      },
+      {
+        "charId": 85,
+        "weaponKey": 13,
+        "gender": 2,
         "buId": "BU277"
       }
     ],
@@ -2006,43 +2582,39 @@
       {
         "charId": 0,
         "weaponKey": 48,
+        "gender": 2,
         "buId": "BU544"
       },
       {
         "charId": 0,
         "weaponKey": 235,
+        "gender": 2,
         "buId": "BU545"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 236,
-        "buId": "BU279"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 72,
-        "buId": "BU280"
       }
     ],
     "95": [
       {
         "charId": 0,
         "weaponKey": 236,
+        "gender": 0,
         "buId": "BU279"
       },
       {
         "charId": 0,
         "weaponKey": 72,
+        "gender": 0,
         "buId": "BU280"
       },
       {
         "charId": 0,
         "weaponKey": 236,
+        "gender": 1,
         "buId": "BU282"
       },
       {
         "charId": 0,
         "weaponKey": 72,
+        "gender": 1,
         "buId": "BU283"
       }
     ],
@@ -2050,23 +2622,39 @@
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 0,
         "buId": "BU285"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 0,
         "buId": "BU286"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "gender": 1,
+        "buId": "BU288"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "gender": 1,
+        "buId": "BU289"
       }
     ],
     "97": [
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU601"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU623"
       }
     ],
@@ -2074,11 +2662,13 @@
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU291"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU292"
       }
     ],
@@ -2086,11 +2676,13 @@
       {
         "charId": 0,
         "weaponKey": 236,
+        "gender": 2,
         "buId": "BU309"
       },
       {
         "charId": 0,
         "weaponKey": 72,
+        "gender": 2,
         "buId": "BU309"
       }
     ],
@@ -2098,11 +2690,13 @@
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU294"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU295"
       }
     ],
@@ -2110,45 +2704,59 @@
       {
         "charId": 0,
         "weaponKey": 48,
+        "gender": 2,
         "buId": "BU297"
       },
       {
         "charId": 0,
         "weaponKey": 235,
+        "gender": 2,
         "buId": "BU298"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 48,
-        "buId": "BU300"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 235,
-        "buId": "BU310"
       }
     ],
     "102": [
       {
         "charId": 0,
         "weaponKey": 48,
+        "gender": 2,
         "buId": "BU300"
       },
       {
         "charId": 0,
         "weaponKey": 235,
+        "gender": 2,
         "buId": "BU310"
+      },
+      {
+        "charId": 2,
+        "weaponKey": 0,
+        "gender": 2,
+        "buId": "BU576"
+      },
+      {
+        "charId": 2,
+        "weaponKey": 48,
+        "gender": 2,
+        "buId": "BU577"
+      },
+      {
+        "charId": 2,
+        "weaponKey": 235,
+        "gender": 2,
+        "buId": "BU578"
       }
     ],
     "103": [
       {
         "charId": 0,
         "weaponKey": 48,
+        "gender": 2,
         "buId": "BU550"
       },
       {
         "charId": 0,
         "weaponKey": 235,
+        "gender": 2,
         "buId": "BU551"
       }
     ],
@@ -2156,11 +2764,13 @@
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU312"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU313"
       }
     ],
@@ -2168,735 +2778,759 @@
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU315"
       },
       {
         "charId": 0,
         "weaponKey": 13,
+        "gender": 2,
         "buId": "BU316"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 113,
-        "buId": "BU318"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 114,
-        "buId": "BU319"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 116,
-        "buId": "BU320"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 117,
-        "buId": "BU321"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 119,
-        "buId": "BU322"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 120,
-        "buId": "BU323"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 121,
-        "buId": "BU324"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 128,
-        "buId": "BU325"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 80,
-        "buId": "BU326"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 81,
-        "buId": "BU327"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 82,
-        "buId": "BU328"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 83,
-        "buId": "BU329"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 85,
-        "buId": "BU330"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 86,
-        "buId": "BU331"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 87,
-        "buId": "BU332"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 88,
-        "buId": "BU333"
       }
     ],
     "106": [
       {
         "charId": 0,
         "weaponKey": 113,
+        "gender": 2,
         "buId": "BU318"
       },
       {
         "charId": 0,
         "weaponKey": 114,
+        "gender": 2,
         "buId": "BU319"
       },
       {
         "charId": 0,
         "weaponKey": 116,
+        "gender": 2,
         "buId": "BU320"
       },
       {
         "charId": 0,
         "weaponKey": 117,
+        "gender": 2,
         "buId": "BU321"
       },
       {
         "charId": 0,
         "weaponKey": 119,
+        "gender": 2,
         "buId": "BU322"
       },
       {
         "charId": 0,
         "weaponKey": 120,
+        "gender": 2,
         "buId": "BU323"
       },
       {
         "charId": 0,
         "weaponKey": 121,
+        "gender": 2,
         "buId": "BU324"
       },
       {
         "charId": 0,
         "weaponKey": 128,
+        "gender": 2,
         "buId": "BU325"
       },
       {
         "charId": 0,
         "weaponKey": 80,
+        "gender": 2,
         "buId": "BU326"
       },
       {
         "charId": 0,
         "weaponKey": 81,
+        "gender": 2,
         "buId": "BU327"
       },
       {
         "charId": 0,
         "weaponKey": 82,
+        "gender": 2,
         "buId": "BU328"
       },
       {
         "charId": 0,
         "weaponKey": 83,
+        "gender": 2,
         "buId": "BU329"
       },
       {
         "charId": 0,
         "weaponKey": 85,
+        "gender": 2,
         "buId": "BU330"
       },
       {
         "charId": 0,
         "weaponKey": 86,
+        "gender": 2,
         "buId": "BU331"
       },
       {
         "charId": 0,
         "weaponKey": 87,
+        "gender": 2,
         "buId": "BU332"
       },
       {
         "charId": 0,
         "weaponKey": 88,
+        "gender": 2,
         "buId": "BU333"
       },
       {
         "charId": 0,
         "weaponKey": 90,
+        "gender": 2,
         "buId": "BU334"
       },
       {
         "charId": 0,
         "weaponKey": 91,
+        "gender": 2,
         "buId": "BU335"
       },
       {
         "charId": 0,
         "weaponKey": 94,
+        "gender": 2,
         "buId": "BU336"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 80,
-        "buId": "BU338"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 81,
-        "buId": "BU339"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 82,
-        "buId": "BU340"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 83,
-        "buId": "BU341"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 85,
-        "buId": "BU342"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 86,
-        "buId": "BU343"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 87,
-        "buId": "BU344"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 88,
-        "buId": "BU345"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 90,
-        "buId": "BU346"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 91,
-        "buId": "BU347"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 92,
-        "buId": "BU348"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 94,
-        "buId": "BU349"
       }
     ],
     "107": [
       {
         "charId": 0,
         "weaponKey": 80,
+        "gender": 0,
         "buId": "BU338"
       },
       {
         "charId": 0,
         "weaponKey": 81,
+        "gender": 0,
         "buId": "BU339"
       },
       {
         "charId": 0,
         "weaponKey": 82,
+        "gender": 0,
         "buId": "BU340"
       },
       {
         "charId": 0,
         "weaponKey": 83,
+        "gender": 0,
         "buId": "BU341"
       },
       {
         "charId": 0,
         "weaponKey": 85,
+        "gender": 0,
         "buId": "BU342"
       },
       {
         "charId": 0,
         "weaponKey": 86,
+        "gender": 0,
         "buId": "BU343"
       },
       {
         "charId": 0,
         "weaponKey": 87,
+        "gender": 0,
         "buId": "BU344"
       },
       {
         "charId": 0,
         "weaponKey": 88,
+        "gender": 0,
         "buId": "BU345"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 90,
+        "gender": 0,
+        "buId": "BU346"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 91,
+        "gender": 0,
+        "buId": "BU347"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 92,
+        "gender": 0,
+        "buId": "BU348"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 94,
+        "gender": 0,
+        "buId": "BU349"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 95,
+        "gender": 0,
+        "buId": "BU350"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 96,
+        "gender": 0,
+        "buId": "BU351"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 97,
+        "gender": 0,
+        "buId": "BU352"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 98,
+        "gender": 0,
+        "buId": "BU353"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 80,
+        "gender": 1,
+        "buId": "BU326"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 81,
+        "gender": 1,
+        "buId": "BU327"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 82,
+        "gender": 1,
+        "buId": "BU328"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 83,
+        "gender": 1,
+        "buId": "BU329"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 85,
+        "gender": 1,
+        "buId": "BU330"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 86,
+        "gender": 1,
+        "buId": "BU331"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 87,
+        "gender": 1,
+        "buId": "BU332"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 88,
+        "gender": 1,
+        "buId": "BU333"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 90,
+        "gender": 1,
+        "buId": "BU334"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 91,
+        "gender": 1,
+        "buId": "BU335"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 94,
+        "gender": 1,
+        "buId": "BU336"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 95,
+        "gender": 1,
+        "buId": "BU354"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 96,
+        "gender": 1,
+        "buId": "BU355"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 97,
+        "gender": 1,
+        "buId": "BU356"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 98,
+        "gender": 1,
+        "buId": "BU357"
       }
     ],
     "108": [
       {
         "charId": 0,
         "weaponKey": 113,
+        "gender": 2,
         "buId": "BU359"
       },
       {
         "charId": 0,
         "weaponKey": 114,
+        "gender": 2,
         "buId": "BU360"
       },
       {
         "charId": 0,
         "weaponKey": 116,
+        "gender": 2,
         "buId": "BU361"
       },
       {
         "charId": 0,
         "weaponKey": 117,
+        "gender": 2,
         "buId": "BU362"
       },
       {
         "charId": 0,
         "weaponKey": 119,
+        "gender": 2,
         "buId": "BU363"
       },
       {
         "charId": 0,
         "weaponKey": 120,
+        "gender": 2,
         "buId": "BU364"
       },
       {
         "charId": 0,
         "weaponKey": 121,
+        "gender": 2,
         "buId": "BU365"
       },
       {
         "charId": 0,
         "weaponKey": 128,
+        "gender": 2,
         "buId": "BU366"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 85,
-        "buId": "BU368"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 86,
-        "buId": "BU369"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 87,
-        "buId": "BU370"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 88,
-        "buId": "BU371"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 90,
-        "buId": "BU372"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 91,
-        "buId": "BU373"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 92,
-        "buId": "BU374"
       }
     ],
     "109": [
       {
         "charId": 0,
         "weaponKey": 85,
+        "gender": 0,
         "buId": "BU368"
       },
       {
         "charId": 0,
         "weaponKey": 86,
+        "gender": 0,
         "buId": "BU369"
       },
       {
         "charId": 0,
         "weaponKey": 87,
+        "gender": 0,
         "buId": "BU370"
       },
       {
         "charId": 0,
         "weaponKey": 88,
+        "gender": 0,
         "buId": "BU371"
       },
       {
         "charId": 0,
         "weaponKey": 90,
+        "gender": 0,
         "buId": "BU372"
       },
       {
         "charId": 0,
         "weaponKey": 91,
+        "gender": 0,
         "buId": "BU373"
       },
       {
         "charId": 0,
         "weaponKey": 92,
+        "gender": 0,
         "buId": "BU374"
       },
       {
         "charId": 0,
         "weaponKey": 94,
+        "gender": 0,
         "buId": "BU375"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 85,
+        "gender": 1,
+        "buId": "BU583"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 86,
+        "gender": 1,
+        "buId": "BU584"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 87,
+        "gender": 1,
+        "buId": "BU585"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 88,
+        "gender": 1,
+        "buId": "BU586"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 90,
+        "gender": 1,
+        "buId": "BU587"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 91,
+        "gender": 1,
+        "buId": "BU588"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 94,
+        "gender": 1,
+        "buId": "BU589"
       }
     ],
     "110": [
       {
         "charId": 0,
         "weaponKey": 113,
+        "gender": 2,
         "buId": "BU377"
       },
       {
         "charId": 0,
         "weaponKey": 114,
+        "gender": 2,
         "buId": "BU378"
       },
       {
         "charId": 0,
         "weaponKey": 116,
+        "gender": 2,
         "buId": "BU379"
       },
       {
         "charId": 0,
         "weaponKey": 117,
+        "gender": 2,
         "buId": "BU380"
       },
       {
         "charId": 0,
         "weaponKey": 119,
+        "gender": 2,
         "buId": "BU381"
       },
       {
         "charId": 0,
         "weaponKey": 120,
+        "gender": 2,
         "buId": "BU382"
       },
       {
         "charId": 0,
         "weaponKey": 121,
+        "gender": 2,
         "buId": "BU383"
       },
       {
         "charId": 0,
         "weaponKey": 128,
+        "gender": 2,
         "buId": "BU384"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 0,
-        "buId": "BU620"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 80,
-        "buId": "BU590"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 81,
-        "buId": "BU591"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 82,
-        "buId": "BU592"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 83,
-        "buId": "BU593"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 95,
-        "buId": "BU594"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 96,
-        "buId": "BU595"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 97,
-        "buId": "BU596"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 98,
-        "buId": "BU597"
       }
     ],
     "111": [
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 0,
         "buId": "BU620"
       },
       {
         "charId": 0,
         "weaponKey": 80,
+        "gender": 0,
         "buId": "BU590"
       },
       {
         "charId": 0,
         "weaponKey": 81,
+        "gender": 0,
         "buId": "BU591"
       },
       {
         "charId": 0,
         "weaponKey": 82,
+        "gender": 0,
         "buId": "BU592"
       },
       {
         "charId": 0,
         "weaponKey": 83,
+        "gender": 0,
         "buId": "BU593"
       },
       {
         "charId": 0,
         "weaponKey": 95,
+        "gender": 0,
         "buId": "BU594"
       },
       {
         "charId": 0,
         "weaponKey": 96,
+        "gender": 0,
         "buId": "BU595"
       },
       {
         "charId": 0,
         "weaponKey": 97,
+        "gender": 0,
         "buId": "BU596"
       },
       {
         "charId": 0,
         "weaponKey": 98,
+        "gender": 0,
         "buId": "BU597"
       },
       {
         "charId": 0,
         "weaponKey": 80,
+        "gender": 1,
         "buId": "BU386"
       },
       {
         "charId": 0,
         "weaponKey": 81,
+        "gender": 1,
         "buId": "BU387"
       },
       {
         "charId": 0,
         "weaponKey": 82,
+        "gender": 1,
         "buId": "BU388"
       },
       {
         "charId": 0,
         "weaponKey": 83,
+        "gender": 1,
         "buId": "BU389"
       },
       {
         "charId": 0,
         "weaponKey": 95,
+        "gender": 1,
         "buId": "BU390"
       },
       {
         "charId": 0,
         "weaponKey": 96,
+        "gender": 1,
         "buId": "BU391"
       },
       {
         "charId": 0,
         "weaponKey": 97,
+        "gender": 1,
         "buId": "BU392"
       },
       {
         "charId": 0,
         "weaponKey": 98,
+        "gender": 1,
         "buId": "BU393"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 113,
-        "buId": "BU395"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 114,
-        "buId": "BU396"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 116,
-        "buId": "BU397"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 117,
-        "buId": "BU398"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 119,
-        "buId": "BU399"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 120,
-        "buId": "BU400"
       }
     ],
     "112": [
       {
         "charId": 0,
         "weaponKey": 113,
+        "gender": 2,
         "buId": "BU395"
       },
       {
         "charId": 0,
         "weaponKey": 114,
+        "gender": 2,
         "buId": "BU396"
       },
       {
         "charId": 0,
         "weaponKey": 116,
+        "gender": 2,
         "buId": "BU397"
       },
       {
         "charId": 0,
         "weaponKey": 117,
+        "gender": 2,
         "buId": "BU398"
       },
       {
         "charId": 0,
         "weaponKey": 119,
+        "gender": 2,
         "buId": "BU399"
       },
       {
         "charId": 0,
         "weaponKey": 120,
+        "gender": 2,
         "buId": "BU400"
       },
       {
         "charId": 0,
         "weaponKey": 121,
+        "gender": 2,
         "buId": "BU401"
       },
       {
         "charId": 0,
         "weaponKey": 128,
+        "gender": 2,
         "buId": "BU402"
       },
       {
         "charId": 0,
         "weaponKey": 80,
+        "gender": 2,
         "buId": "BU403"
       },
       {
         "charId": 0,
         "weaponKey": 81,
+        "gender": 2,
         "buId": "BU404"
       },
       {
         "charId": 0,
         "weaponKey": 82,
+        "gender": 2,
         "buId": "BU405"
       },
       {
         "charId": 0,
         "weaponKey": 83,
+        "gender": 2,
         "buId": "BU406"
       },
       {
         "charId": 0,
         "weaponKey": 85,
+        "gender": 2,
         "buId": "BU407"
       },
       {
         "charId": 0,
         "weaponKey": 86,
+        "gender": 2,
         "buId": "BU408"
       },
       {
         "charId": 0,
         "weaponKey": 87,
+        "gender": 2,
         "buId": "BU409"
       },
       {
         "charId": 0,
         "weaponKey": 88,
+        "gender": 2,
         "buId": "BU410"
       },
       {
         "charId": 0,
         "weaponKey": 90,
+        "gender": 2,
         "buId": "BU411"
       },
       {
         "charId": 0,
         "weaponKey": 91,
+        "gender": 2,
         "buId": "BU412"
       },
       {
         "charId": 0,
         "weaponKey": 94,
+        "gender": 2,
         "buId": "BU413"
       },
       {
         "charId": 0,
         "weaponKey": 100,
+        "gender": 2,
         "buId": "BU414"
       },
       {
         "charId": 0,
         "weaponKey": 101,
+        "gender": 2,
         "buId": "BU415"
       },
       {
         "charId": 0,
         "weaponKey": 102,
+        "gender": 2,
         "buId": "BU416"
       },
       {
         "charId": 0,
         "weaponKey": 103,
+        "gender": 2,
         "buId": "BU417"
       },
       {
         "charId": 0,
         "weaponKey": 104,
+        "gender": 2,
         "buId": "BU418"
       }
     ],
@@ -2904,303 +3538,505 @@
       {
         "charId": 0,
         "weaponKey": 113,
+        "gender": 2,
         "buId": "BU420"
       },
       {
         "charId": 0,
         "weaponKey": 114,
+        "gender": 2,
         "buId": "BU421"
       },
       {
         "charId": 0,
         "weaponKey": 116,
+        "gender": 2,
         "buId": "BU422"
       },
       {
         "charId": 0,
         "weaponKey": 117,
+        "gender": 2,
         "buId": "BU423"
       },
       {
         "charId": 0,
         "weaponKey": 119,
+        "gender": 2,
         "buId": "BU424"
       },
       {
         "charId": 0,
         "weaponKey": 120,
+        "gender": 2,
         "buId": "BU425"
       },
       {
         "charId": 0,
         "weaponKey": 121,
+        "gender": 2,
         "buId": "BU426"
       },
       {
         "charId": 0,
         "weaponKey": 128,
+        "gender": 2,
         "buId": "BU427"
       },
       {
         "charId": 0,
         "weaponKey": 80,
+        "gender": 2,
         "buId": "BU428"
       },
       {
         "charId": 0,
         "weaponKey": 81,
+        "gender": 2,
         "buId": "BU429"
       },
       {
         "charId": 0,
         "weaponKey": 82,
+        "gender": 2,
         "buId": "BU430"
       },
       {
         "charId": 0,
         "weaponKey": 83,
+        "gender": 2,
         "buId": "BU431"
       },
       {
         "charId": 0,
         "weaponKey": 85,
+        "gender": 2,
         "buId": "BU432"
       },
       {
         "charId": 0,
         "weaponKey": 86,
+        "gender": 2,
         "buId": "BU433"
       },
       {
         "charId": 0,
         "weaponKey": 87,
+        "gender": 2,
         "buId": "BU434"
       },
       {
         "charId": 0,
         "weaponKey": 88,
+        "gender": 2,
         "buId": "BU435"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 90,
+        "gender": 2,
+        "buId": "BU436"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 91,
+        "gender": 2,
+        "buId": "BU437"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 94,
+        "gender": 2,
+        "buId": "BU438"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 100,
+        "gender": 2,
+        "buId": "BU439"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 101,
+        "gender": 2,
+        "buId": "BU440"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 102,
+        "gender": 2,
+        "buId": "BU441"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 103,
+        "gender": 2,
+        "buId": "BU442"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 104,
+        "gender": 2,
+        "buId": "BU443"
       }
     ],
     "114": [
       {
         "charId": 0,
         "weaponKey": 80,
+        "gender": 2,
         "buId": "BU445"
       },
       {
         "charId": 0,
         "weaponKey": 81,
+        "gender": 2,
         "buId": "BU446"
       },
       {
         "charId": 0,
         "weaponKey": 82,
+        "gender": 2,
         "buId": "BU447"
       },
       {
         "charId": 0,
         "weaponKey": 83,
+        "gender": 2,
         "buId": "BU448"
       },
       {
         "charId": 0,
         "weaponKey": 85,
+        "gender": 2,
         "buId": "BU449"
       },
       {
         "charId": 0,
         "weaponKey": 86,
+        "gender": 2,
         "buId": "BU450"
       },
       {
         "charId": 0,
         "weaponKey": 87,
+        "gender": 2,
         "buId": "BU451"
       },
       {
         "charId": 0,
         "weaponKey": 88,
+        "gender": 2,
         "buId": "BU452"
       },
       {
         "charId": 0,
         "weaponKey": 90,
+        "gender": 2,
         "buId": "BU453"
       },
       {
         "charId": 0,
         "weaponKey": 91,
+        "gender": 2,
         "buId": "BU454"
       },
       {
         "charId": 0,
         "weaponKey": 94,
+        "gender": 2,
         "buId": "BU455"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 100,
+        "gender": 2,
+        "buId": "BU456"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 101,
+        "gender": 2,
+        "buId": "BU457"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 102,
+        "gender": 2,
+        "buId": "BU458"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 103,
+        "gender": 2,
+        "buId": "BU459"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 104,
+        "gender": 2,
+        "buId": "BU460"
       }
     ],
     "115": [
       {
         "charId": 0,
         "weaponKey": 80,
+        "gender": 2,
         "buId": "BU462"
       },
       {
         "charId": 0,
         "weaponKey": 81,
+        "gender": 2,
         "buId": "BU463"
       },
       {
         "charId": 0,
         "weaponKey": 82,
+        "gender": 2,
         "buId": "BU464"
       },
       {
         "charId": 0,
         "weaponKey": 83,
+        "gender": 2,
         "buId": "BU465"
       },
       {
         "charId": 0,
         "weaponKey": 85,
+        "gender": 2,
         "buId": "BU466"
       },
       {
         "charId": 0,
         "weaponKey": 86,
+        "gender": 2,
         "buId": "BU467"
       },
       {
         "charId": 0,
         "weaponKey": 87,
+        "gender": 2,
         "buId": "BU468"
       },
       {
         "charId": 0,
         "weaponKey": 88,
+        "gender": 2,
         "buId": "BU469"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 90,
+        "gender": 2,
+        "buId": "BU470"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 91,
+        "gender": 2,
+        "buId": "BU471"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 94,
+        "gender": 2,
+        "buId": "BU473"
       }
     ],
     "116": [
       {
         "charId": 0,
         "weaponKey": 113,
+        "gender": 2,
         "buId": "BU475"
       },
       {
         "charId": 0,
         "weaponKey": 114,
+        "gender": 2,
         "buId": "BU476"
       },
       {
         "charId": 0,
         "weaponKey": 116,
+        "gender": 2,
         "buId": "BU477"
       },
       {
         "charId": 0,
         "weaponKey": 117,
+        "gender": 2,
         "buId": "BU478"
       },
       {
         "charId": 0,
         "weaponKey": 119,
+        "gender": 2,
         "buId": "BU479"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 120,
+        "gender": 2,
+        "buId": "BU480"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 121,
+        "gender": 2,
+        "buId": "BU481"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 128,
+        "gender": 2,
+        "buId": "BU482"
       }
     ],
     "117": [
       {
         "charId": 0,
         "weaponKey": 100,
+        "gender": 2,
         "buId": "BU489"
       },
       {
         "charId": 0,
         "weaponKey": 101,
+        "gender": 2,
         "buId": "BU490"
       },
       {
         "charId": 0,
         "weaponKey": 102,
+        "gender": 2,
         "buId": "BU491"
       },
       {
         "charId": 0,
         "weaponKey": 103,
+        "gender": 2,
         "buId": "BU492"
       },
       {
         "charId": 0,
         "weaponKey": 104,
+        "gender": 2,
         "buId": "BU493"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 80,
-        "buId": "BU495"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 81,
-        "buId": "BU496"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 82,
-        "buId": "BU497"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 83,
-        "buId": "BU498"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 85,
-        "buId": "BU499"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 86,
-        "buId": "BU500"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 87,
-        "buId": "BU501"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 88,
-        "buId": "BU502"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 90,
-        "buId": "BU503"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 91,
-        "buId": "BU504"
       }
     ],
     "118": [
       {
         "charId": 0,
         "weaponKey": 80,
+        "gender": 2,
         "buId": "BU495"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 81,
+        "gender": 2,
+        "buId": "BU496"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 82,
+        "gender": 2,
+        "buId": "BU497"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 83,
+        "gender": 2,
+        "buId": "BU498"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 85,
+        "gender": 2,
+        "buId": "BU499"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 86,
+        "gender": 2,
+        "buId": "BU500"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 87,
+        "gender": 2,
+        "buId": "BU501"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 88,
+        "gender": 2,
+        "buId": "BU502"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 90,
+        "gender": 2,
+        "buId": "BU503"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 91,
+        "gender": 2,
+        "buId": "BU504"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 94,
+        "gender": 2,
+        "buId": "BU506"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 100,
+        "gender": 2,
+        "buId": "BU507"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 101,
+        "gender": 2,
+        "buId": "BU508"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 102,
+        "gender": 2,
+        "buId": "BU509"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 103,
+        "gender": 2,
+        "buId": "BU510"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 104,
+        "gender": 2,
+        "buId": "BU511"
       }
     ],
     "119": [
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU512"
       },
       {
         "charId": 0,
         "weaponKey": 235,
+        "gender": 2,
         "buId": "BU512"
       }
     ],
@@ -3208,11 +4044,13 @@
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU513"
       },
       {
         "charId": 0,
         "weaponKey": 235,
+        "gender": 2,
         "buId": "BU513"
       }
     ],
@@ -3220,11 +4058,13 @@
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU514"
       },
       {
         "charId": 0,
         "weaponKey": 235,
+        "gender": 2,
         "buId": "BU514"
       }
     ],
@@ -3232,11 +4072,13 @@
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU515"
       },
       {
         "charId": 0,
         "weaponKey": 235,
+        "gender": 2,
         "buId": "BU515"
       }
     ],
@@ -3244,11 +4086,13 @@
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU516"
       },
       {
         "charId": 0,
         "weaponKey": 233,
+        "gender": 2,
         "buId": "BU516"
       }
     ],
@@ -3256,6 +4100,13 @@
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
+        "buId": "BU517"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "gender": 2,
         "buId": "BU517"
       }
     ],
@@ -3263,45 +4114,71 @@
       {
         "charId": 0,
         "weaponKey": 0,
-        "buId": "BU521"
-      },
-      {
-        "charId": 0,
-        "weaponKey": 85,
+        "gender": 2,
         "buId": "BU518"
       },
       {
         "charId": 0,
-        "weaponKey": 86,
+        "weaponKey": 0,
+        "gender": 2,
         "buId": "BU519"
       },
       {
         "charId": 0,
-        "weaponKey": 87,
+        "weaponKey": 0,
+        "gender": 2,
         "buId": "BU520"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "gender": 2,
+        "buId": "BU521"
       }
     ],
     "126": [
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU521"
       },
       {
         "charId": 0,
         "weaponKey": 85,
+        "gender": 2,
         "buId": "BU518"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 86,
+        "gender": 2,
+        "buId": "BU519"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 87,
+        "gender": 2,
+        "buId": "BU520"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 88,
+        "gender": 2,
+        "buId": "BU521"
       }
     ],
     "127": [
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU522"
       },
       {
         "charId": 0,
         "weaponKey": 236,
+        "gender": 2,
         "buId": "BU522"
       }
     ],
@@ -3309,6 +4186,7 @@
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU532"
       }
     ],
@@ -3316,12 +4194,970 @@
       {
         "charId": 0,
         "weaponKey": 0,
+        "gender": 2,
         "buId": "BU532"
       },
       {
         "charId": 0,
         "weaponKey": 112,
+        "gender": 2,
         "buId": "BU532"
+      }
+    ]
+  },
+  "palettes": {
+    "4": [
+      {
+        "charId": 35,
+        "upalId": 242
+      }
+    ],
+    "6": [
+      {
+        "charId": 94,
+        "upalId": 158
+      }
+    ],
+    "7": [
+      {
+        "charId": 36,
+        "upalId": 10
+      },
+      {
+        "charId": 40,
+        "upalId": 227
+      }
+    ],
+    "8": [
+      {
+        "charId": 36,
+        "upalId": 11
+      },
+      {
+        "charId": 41,
+        "upalId": 138
+      },
+      {
+        "charId": 40,
+        "upalId": 228
+      }
+    ],
+    "9": [
+      {
+        "charId": 16,
+        "upalId": 9
+      },
+      {
+        "charId": 36,
+        "upalId": 5
+      },
+      {
+        "charId": 42,
+        "upalId": 90
+      },
+      {
+        "charId": 4,
+        "upalId": 217
+      },
+      {
+        "charId": 3,
+        "upalId": 221
+      },
+      {
+        "charId": 40,
+        "upalId": 225
+      },
+      {
+        "charId": 13,
+        "upalId": 164
+      }
+    ],
+    "10": [
+      {
+        "charId": 33,
+        "upalId": 140
+      },
+      {
+        "charId": 36,
+        "upalId": 8
+      },
+      {
+        "charId": 42,
+        "upalId": 91
+      },
+      {
+        "charId": 4,
+        "upalId": 218
+      },
+      {
+        "charId": 3,
+        "upalId": 222
+      },
+      {
+        "charId": 40,
+        "upalId": 226
+      },
+      {
+        "charId": 13,
+        "upalId": 165
+      }
+    ],
+    "13": [
+      {
+        "charId": 150,
+        "upalId": 13
+      },
+      {
+        "charId": 4,
+        "upalId": 219
+      },
+      {
+        "charId": 3,
+        "upalId": 223
+      },
+      {
+        "charId": 45,
+        "upalId": 231
+      }
+    ],
+    "14": [
+      {
+        "charId": 150,
+        "upalId": 14
+      },
+      {
+        "charId": 4,
+        "upalId": 220
+      },
+      {
+        "charId": 3,
+        "upalId": 224
+      },
+      {
+        "charId": 45,
+        "upalId": 232
+      },
+      {
+        "charId": 191,
+        "upalId": 168
+      }
+    ],
+    "15": [
+      {
+        "charId": 16,
+        "upalId": 1
+      },
+      {
+        "charId": 129,
+        "upalId": 170
+      }
+    ],
+    "16": [
+      {
+        "charId": 16,
+        "upalId": 4
+      },
+      {
+        "charId": 13,
+        "upalId": 4
+      },
+      {
+        "charId": 129,
+        "upalId": 171
+      },
+      {
+        "charId": 143,
+        "upalId": 67
+      }
+    ],
+    "17": [
+      {
+        "charId": 28,
+        "upalId": 20
+      },
+      {
+        "charId": 33,
+        "upalId": 253
+      },
+      {
+        "charId": 13,
+        "upalId": 20
+      }
+    ],
+    "18": [
+      {
+        "charId": 28,
+        "upalId": 7
+      },
+      {
+        "charId": 33,
+        "upalId": 254
+      },
+      {
+        "charId": 131,
+        "upalId": 144
+      },
+      {
+        "charId": 13,
+        "upalId": 7
+      }
+    ],
+    "19": [
+      {
+        "charId": 40,
+        "upalId": 135
+      },
+      {
+        "charId": 41,
+        "upalId": 238
+      }
+    ],
+    "20": [
+      {
+        "charId": 40,
+        "upalId": 6
+      },
+      {
+        "charId": 41,
+        "upalId": 239
+      }
+    ],
+    "21": [
+      {
+        "charId": 27,
+        "upalId": 25
+      }
+    ],
+    "22": [
+      {
+        "charId": 27,
+        "upalId": 249
+      },
+      {
+        "charId": 191,
+        "upalId": 174
+      }
+    ],
+    "23": [
+      {
+        "charId": 27,
+        "upalId": 26
+      }
+    ],
+    "24": [
+      {
+        "charId": 27,
+        "upalId": 27
+      }
+    ],
+    "26": [
+      {
+        "charId": 191,
+        "upalId": 12
+      }
+    ],
+    "27": [
+      {
+        "charId": 19,
+        "upalId": 235
+      }
+    ],
+    "28": [
+      {
+        "charId": 19,
+        "upalId": 236
+      }
+    ],
+    "29": [
+      {
+        "charId": 170,
+        "upalId": 98
+      },
+      {
+        "charId": 171,
+        "upalId": 99
+      },
+      {
+        "charId": 172,
+        "upalId": 100
+      },
+      {
+        "charId": 173,
+        "upalId": 101
+      },
+      {
+        "charId": 174,
+        "upalId": 102
+      },
+      {
+        "charId": 134,
+        "upalId": 154
+      },
+      {
+        "charId": 133,
+        "upalId": 155
+      },
+      {
+        "charId": 45,
+        "upalId": 233
+      }
+    ],
+    "30": [
+      {
+        "charId": 45,
+        "upalId": 234
+      },
+      {
+        "charId": 170,
+        "upalId": 72
+      },
+      {
+        "charId": 171,
+        "upalId": 79
+      },
+      {
+        "charId": 173,
+        "upalId": 83
+      },
+      {
+        "charId": 174,
+        "upalId": 86
+      },
+      {
+        "charId": 172,
+        "upalId": 93
+      },
+      {
+        "charId": 191,
+        "upalId": 2
+      }
+    ],
+    "31": [
+      {
+        "charId": 12,
+        "upalId": 246
+      }
+    ],
+    "32": [
+      {
+        "charId": 12,
+        "upalId": 247
+      }
+    ],
+    "33": [
+      {
+        "charId": 73,
+        "upalId": 28
+      },
+      {
+        "charId": 34,
+        "upalId": 29
+      },
+      {
+        "charId": 5,
+        "upalId": 30
+      }
+    ],
+    "34": [
+      {
+        "charId": 73,
+        "upalId": 31
+      },
+      {
+        "charId": 34,
+        "upalId": 32
+      }
+    ],
+    "35": [
+      {
+        "charId": 73,
+        "upalId": 34
+      },
+      {
+        "charId": 34,
+        "upalId": 35
+      },
+      {
+        "charId": 5,
+        "upalId": 36
+      },
+      {
+        "charId": 78,
+        "upalId": 179
+      },
+      {
+        "charId": 80,
+        "upalId": 34
+      }
+    ],
+    "36": [
+      {
+        "charId": 73,
+        "upalId": 37
+      },
+      {
+        "charId": 34,
+        "upalId": 38
+      },
+      {
+        "charId": 78,
+        "upalId": 180
+      },
+      {
+        "charId": 80,
+        "upalId": 37
+      }
+    ],
+    "45": [
+      {
+        "charId": 39,
+        "upalId": 84
+      },
+      {
+        "charId": 50,
+        "upalId": 105
+      },
+      {
+        "charId": 151,
+        "upalId": 106
+      }
+    ],
+    "48": [
+      {
+        "charId": 11,
+        "upalId": 131
+      }
+    ],
+    "49": [
+      {
+        "charId": 40,
+        "upalId": 15
+      },
+      {
+        "charId": 41,
+        "upalId": 237
+      }
+    ],
+    "50": [
+      {
+        "charId": 43,
+        "upalId": 43
+      }
+    ],
+    "51": [
+      {
+        "charId": 24,
+        "upalId": 3
+      },
+      {
+        "charId": 43,
+        "upalId": 46
+      },
+      {
+        "charId": 46,
+        "upalId": 142
+      },
+      {
+        "charId": 136,
+        "upalId": 152
+      },
+      {
+        "charId": 148,
+        "upalId": 52
+      },
+      {
+        "charId": 11,
+        "upalId": 132
+      },
+      {
+        "charId": 191,
+        "upalId": 156
+      }
+    ],
+    "52": [
+      {
+        "charId": 8,
+        "upalId": 63
+      },
+      {
+        "charId": 74,
+        "upalId": 64
+      },
+      {
+        "charId": 44,
+        "upalId": 241
+      }
+    ],
+    "53": [
+      {
+        "charId": 107,
+        "upalId": 215
+      },
+      {
+        "charId": 109,
+        "upalId": 216
+      }
+    ],
+    "55": [
+      {
+        "charId": 19,
+        "upalId": 49
+      },
+      {
+        "charId": 152,
+        "upalId": 107
+      },
+      {
+        "charId": 24,
+        "upalId": 24
+      }
+    ],
+    "56": [
+      {
+        "charId": 19,
+        "upalId": 51
+      },
+      {
+        "charId": 88,
+        "upalId": 145
+      },
+      {
+        "charId": 140,
+        "upalId": 108
+      },
+      {
+        "charId": 160,
+        "upalId": 109
+      },
+      {
+        "charId": 158,
+        "upalId": 110
+      },
+      {
+        "charId": 147,
+        "upalId": 111
+      },
+      {
+        "charId": 169,
+        "upalId": 112
+      },
+      {
+        "charId": 24,
+        "upalId": 33
+      },
+      {
+        "charId": 135,
+        "upalId": 39
+      }
+    ],
+    "58": [
+      {
+        "charId": 141,
+        "upalId": 113
+      },
+      {
+        "charId": 154,
+        "upalId": 114
+      },
+      {
+        "charId": 144,
+        "upalId": 115
+      },
+      {
+        "charId": 145,
+        "upalId": 116
+      },
+      {
+        "charId": 164,
+        "upalId": 117
+      },
+      {
+        "charId": 155,
+        "upalId": 146
+      }
+    ],
+    "60": [
+      {
+        "charId": 17,
+        "upalId": 53
+      },
+      {
+        "charId": 77,
+        "upalId": 54
+      }
+    ],
+    "63": [
+      {
+        "charId": 135,
+        "upalId": 250
+      }
+    ],
+    "65": [
+      {
+        "charId": 77,
+        "upalId": 147
+      }
+    ],
+    "66": [
+      {
+        "charId": 77,
+        "upalId": 148
+      }
+    ],
+    "67": [
+      {
+        "charId": 1,
+        "upalId": 42
+      },
+      {
+        "charId": 13,
+        "upalId": 42
+      }
+    ],
+    "68": [
+      {
+        "charId": 1,
+        "upalId": 45
+      },
+      {
+        "charId": 13,
+        "upalId": 45
+      }
+    ],
+    "70": [
+      {
+        "charId": 47,
+        "upalId": 48
+      }
+    ],
+    "84": [
+      {
+        "charId": 29,
+        "upalId": 58
+      },
+      {
+        "charId": 26,
+        "upalId": 59
+      },
+      {
+        "charId": 85,
+        "upalId": 94
+      }
+    ],
+    "85": [
+      {
+        "charId": 116,
+        "upalId": 16
+      },
+      {
+        "charId": 87,
+        "upalId": 133
+      },
+      {
+        "charId": 127,
+        "upalId": 185
+      },
+      {
+        "charId": 81,
+        "upalId": 60
+      }
+    ],
+    "87": [
+      {
+        "charId": 84,
+        "upalId": 88
+      },
+      {
+        "charId": 8,
+        "upalId": 230
+      }
+    ],
+    "89": [
+      {
+        "charId": 37,
+        "upalId": 85
+      }
+    ],
+    "91": [
+      {
+        "charId": 38,
+        "upalId": 61
+      }
+    ],
+    "92": [
+      {
+        "charId": 38,
+        "upalId": 57
+      },
+      {
+        "charId": 60,
+        "upalId": 188
+      },
+      {
+        "charId": 166,
+        "upalId": 188
+      }
+    ],
+    "93": [
+      {
+        "charId": 85,
+        "upalId": 95
+      }
+    ],
+    "94": [
+      {
+        "charId": 84,
+        "upalId": 89
+      },
+      {
+        "charId": 8,
+        "upalId": 229
+      }
+    ],
+    "95": [
+      {
+        "charId": 8,
+        "upalId": 68
+      },
+      {
+        "charId": 74,
+        "upalId": 69
+      },
+      {
+        "charId": 44,
+        "upalId": 240
+      }
+    ],
+    "96": [
+      {
+        "charId": 13,
+        "upalId": 70
+      },
+      {
+        "charId": 32,
+        "upalId": 248
+      }
+    ],
+    "97": [
+      {
+        "charId": 116,
+        "upalId": 151
+      }
+    ],
+    "100": [
+      {
+        "charId": 71,
+        "upalId": 71
+      },
+      {
+        "charId": 137,
+        "upalId": 120
+      },
+      {
+        "charId": 146,
+        "upalId": 121
+      },
+      {
+        "charId": 168,
+        "upalId": 122
+      }
+    ],
+    "106": [
+      {
+        "charId": 70,
+        "upalId": 73
+      },
+      {
+        "charId": 31,
+        "upalId": 23
+      },
+      {
+        "charId": 30,
+        "upalId": 22
+      },
+      {
+        "charId": 13,
+        "upalId": 192
+      }
+    ],
+    "107": [
+      {
+        "charId": 83,
+        "upalId": 123
+      },
+      {
+        "charId": 72,
+        "upalId": 137
+      },
+      {
+        "charId": 35,
+        "upalId": 243
+      }
+    ],
+    "108": [
+      {
+        "charId": 65,
+        "upalId": 75
+      },
+      {
+        "charId": 75,
+        "upalId": 143
+      },
+      {
+        "charId": 30,
+        "upalId": 17
+      },
+      {
+        "charId": 31,
+        "upalId": 21
+      }
+    ],
+    "109": [
+      {
+        "charId": 72,
+        "upalId": 136
+      },
+      {
+        "charId": 96,
+        "upalId": 196
+      }
+    ],
+    "110": [
+      {
+        "charId": 20,
+        "upalId": 76
+      },
+      {
+        "charId": 48,
+        "upalId": 77
+      },
+      {
+        "charId": 67,
+        "upalId": 198
+      },
+      {
+        "charId": 49,
+        "upalId": 125
+      }
+    ],
+    "111": [
+      {
+        "charId": 22,
+        "upalId": 78
+      }
+    ],
+    "113": [
+      {
+        "charId": 35,
+        "upalId": 80
+      },
+      {
+        "charId": 138,
+        "upalId": 127
+      },
+      {
+        "charId": 161,
+        "upalId": 128
+      },
+      {
+        "charId": 101,
+        "upalId": 149
+      },
+      {
+        "charId": 12,
+        "upalId": 252
+      }
+    ],
+    "114": [
+      {
+        "charId": 35,
+        "upalId": 87
+      }
+    ],
+    "116": [
+      {
+        "charId": 163,
+        "upalId": 129
+      },
+      {
+        "charId": 167,
+        "upalId": 150
+      }
+    ],
+    "117": [
+      {
+        "charId": 176,
+        "upalId": 130
+      },
+      {
+        "charId": 177,
+        "upalId": 130
+      },
+      {
+        "charId": 178,
+        "upalId": 130
+      },
+      {
+        "charId": 238,
+        "upalId": 130
+      },
+      {
+        "charId": 239,
+        "upalId": 130
+      },
+      {
+        "charId": 100,
+        "upalId": 130
+      }
+    ],
+    "118": [
+      {
+        "charId": 156,
+        "upalId": 81
+      },
+      {
+        "charId": 162,
+        "upalId": 82
+      }
+    ],
+    "146": [
+      {
+        "charId": 20,
+        "upalId": 212
+      },
+      {
+        "charId": 48,
+        "upalId": 213
+      }
+    ],
+    "148": [
+      {
+        "charId": 20,
+        "upalId": 212
+      },
+      {
+        "charId": 48,
+        "upalId": 213
+      }
+    ],
+    "150": [
+      {
+        "charId": 20,
+        "upalId": 212
+      },
+      {
+        "charId": 48,
+        "upalId": 213
+      }
+    ],
+    "152": [
+      {
+        "charId": 20,
+        "upalId": 212
+      },
+      {
+        "charId": 48,
+        "upalId": 213
       }
     ]
   }

@@ -5073,7 +5073,7 @@ def main():
     battle_anims: list[dict[str, Any]] = []
     img_tasks: list[tuple[pathlib.Path, pathlib.Path, bool, int]] = []
 
-    # Build battleGroups from B.BIN 0x75128 (153 classes) + <90 header cluster inheritance
+    # Build battleGroups from B.BIN 0x75114 (D_8016611C, 1-based classes) + <90 header cluster inheritance
     bu_frames: dict[int, int] = {}
     for bdir in sorted((extracted / "sprites/battle").glob("BU*")):
         aj = bdir / "animations.json"
@@ -5085,18 +5085,19 @@ def main():
     bu_to_class_ids: dict[int, list[int]] = {}
     class_to_bus: dict[int, list[int]] = {}
     base_va_b = int(bbin_jp.get("baseVa", 0x800F1008))
-    if len(bbin_jp_bin) >= 0x75128 + 153 * 12:
-        w0_rows = [struct.unpack_from("<III", bbin_jp_bin, 0x75128 + c_i * 12) for c_i in range(153)]
-        sorted_w0 = sorted({w0 for w0, _, _ in w0_rows if base_va_b <= w0 < base_va_b + len(bbin_jp_bin)})
-        next_w0 = {v: (sorted_w0[idx_w + 1] if idx_w + 1 < len(sorted_w0) else v + 32) for idx_w, v in enumerate(sorted_w0)}
-        for cls_idx_b, (w0, _w1, _w2) in enumerate(w0_rows):
-            if not (base_va_b <= w0 < base_va_b + len(bbin_jp_bin)):
+    if len(bbin_jp_bin) >= 0x75114 + 153 * 12:
+        w0_rows = [struct.unpack_from("<III", bbin_jp_bin, 0x75114 + c_i * 12) for c_i in range(153)]
+        for cls_idx_b, (w0, _pal_ptr, bu_ptr) in enumerate(w0_rows):
+            if cls_idx_b == 0:
                 continue
-            fo = w0 - base_va_b
-            span = min(next_w0.get(w0, w0 + 16) - w0, 64)
-            for k_b in range(0, span, 4):
-                if fo + k_b + 4 <= len(bbin_jp_bin):
-                    _wb, _b1, bu_w = struct.unpack_from("<BBH", bbin_jp_bin, fo + k_b)
+            bu_cnt = w0 & 0xFF
+            if not (base_va_b <= bu_ptr < base_va_b + len(bbin_jp_bin)):
+                continue
+            fo = bu_ptr - base_va_b
+            for k_b in range(bu_cnt):
+                off = fo + k_b * 4
+                if off + 4 <= len(bbin_jp_bin):
+                    _wb, _b1, bu_w = struct.unpack_from("<BBH", bbin_jp_bin, off)
                     bid = bu_w & 0x0FFF
                     class_to_bus.setdefault(cls_idx_b, [])
                     if bid not in class_to_bus[cls_idx_b]:

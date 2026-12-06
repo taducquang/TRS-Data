@@ -777,9 +777,22 @@ export interface MechanicsData {
 export interface BattleSpriteMapEntry {
 	charId: number;
 	weaponKey: number;
+	gender?: number;
 	buId: string;
+}
+
+export interface BattlePaletteMapEntry {
+	charId: number;
+	upalId: number;
 }
 
 export interface BattleSpriteMapData {
 	classes: Record<string, BattleSpriteMapEntry[]>;
+	palettes?: Record<string, BattlePaletteMapEntry[]>;
+}
+
+export interface BattlePalettesData {
+	colorCount: number;
+	upals: Record<string, string>;
+	buCluts: Record<string, string>;
 }

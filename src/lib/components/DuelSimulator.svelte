@@ -18,6 +18,12 @@
 	import { assetUrl } from '$lib/utils/assets';
 	import { itemIconIndex, spriteIconStyle } from '$lib/utils/icons';
 	import {
+		drawPs1BattleScript,
+		getRecoloredSpriteSource,
+		getScriptDurationTicks,
+		type BattleAnimJson
+	} from '$lib/utils/ps1BattleAnim';
+	import {
 		DUEL_PRESETS,
 		computeForecast,
 		getFighterSkillIds,
@@ -37,6 +43,7 @@
 	import type {
 		AnimationsManifest,
 		BattleAnimationManifestItem,
+		BattlePalettesData,
 		BattleSpriteMapData,
 		Character,
 		LocalizedText,
@@ -55,45 +62,14 @@
 		terrains: TrsTerrain[];
 		animations: AnimationsManifest;
 		spriteMap: BattleSpriteMapData;
+		palettes?: BattlePalettesData | null;
 		calcParams?: MechanicsCalculatorParams;
 		onSelectCharacter?: (ch: Character) => void;
 	}
 
-	interface TrackStep {
-		flags: number;
-		seqIndex: number;
-		durationTicks: number;
-		frameIndex: number;
-		frameFlags: number;
-	}
-
-	interface AnimTrack {
-		trackIndex: number;
-		active: boolean;
-		anchorX: number;
-		anchorY: number;
-		steps: TrackStep[];
-	}
-
-	interface AnimScript {
-		name: string;
-		action: string;
-		totalDurationTicks: number;
-		tracks: AnimTrack[];
-	}
-
-	interface BattleAnimJson {
-		unitId: string;
-		frameWidth: number;
-		frameHeight: number;
-		cols: number;
-		rows: number;
-		frameCount: number;
-		scripts: Record<string, AnimScript>;
-	}
-
 	interface LoadedSpriteAssets {
 		meta: BattleAnimationManifestItem;
+		upalId: number;
 		json: BattleAnimJson | null;
 		img: HTMLImageElement | null;
 	}
@@ -152,6 +128,7 @@
 		terrains,
 		animations,
 		spriteMap,
+		palettes = null,
 		calcParams,
 		onSelectCharacter
 	}: Props = $props();
@@ -336,6 +313,7 @@
 			leftWeapon,
 			animations,
 			spriteMap,
+			leftChar?.isFemale ?? false,
 			leftConfig.spriteOverride || undefined
 		)
 	);
@@ -347,15 +325,17 @@
 			rightWeapon,
 			animations,
 			spriteMap,
+			rightChar?.isFemale ?? false,
 			rightConfig.spriteOverride || undefined
 		)
 	);
 
-	const sameSpriteSheet = $derived(
+	const sameSpriteAndPalette = $derived(
 		Boolean(
 			leftSpriteMatch.item &&
 				rightSpriteMatch.item &&
-				leftSpriteMatch.item.id === rightSpriteMatch.item.id
+				leftSpriteMatch.item.id === rightSpriteMatch.item.id &&
+				leftSpriteMatch.upalId === rightSpriteMatch.upalId
 		)
 	);
 
@@ -391,6 +371,7 @@
 
 	async function loadSpriteAssets(
 		item: BattleAnimationManifestItem | null,
+		upalId: number,
 		setter: (v: LoadedSpriteAssets | null) => void,
 		isCancelled: () => boolean
 	) {
@@ -402,7 +383,7 @@
 		let json = spriteJsonCache.get(item.id) ?? null;
 
 		if (img && json) {
-			setter({ meta: item, json, img });
+			setter({ meta: item, upalId, json, img });
 			return;
 		}
 
@@ -430,15 +411,17 @@
 
 		const [loadedImg, loadedJson] = await Promise.all([imgPromise, jsonPromise]);
 		if (!isCancelled()) {
-			setter({ meta: item, json: loadedJson, img: loadedImg });
+			setter({ meta: item, upalId, json: loadedJson, img: loadedImg });
 		}
 	}
 
 	$effect(() => {
 		const item = leftSpriteMatch.item;
+		const upalId = leftSpriteMatch.upalId;
 		let cancelled = false;
 		loadSpriteAssets(
 			item,
+			upalId,
 			(v) => (leftSpriteAssets = v),
 			() => cancelled
 		);
@@ -449,9 +432,11 @@
 
 	$effect(() => {
 		const item = rightSpriteMatch.item;
+		const upalId = rightSpriteMatch.upalId;
 		let cancelled = false;
 		loadSpriteAssets(
 			item,
+			upalId,
 			(v) => (rightSpriteAssets = v),
 			() => cancelled
 		);
@@ -648,15 +633,7 @@
 	}
 
 	function scriptDurationTicks(assets: LoadedSpriteAssets | null, scriptName: string): number {
-		const sc = assets?.json?.scripts?.[scriptName];
-		if (!sc) return 28;
-		const maxTr = Math.max(
-			1,
-			...(sc.tracks ?? [])
-				.filter((t) => t.active)
-				.map((t) => t.steps.reduce((acc, s) => acc + Math.max(1, s.durationTicks || 1), 0))
-		);
-		return Math.max(16, sc.totalDurationTicks || maxTr);
+		return getScriptDurationTicks(assets?.json, scriptName);
 	}
 
 	function beginStrikeAtIndex(idx: number) {
@@ -686,7 +663,7 @@
 		arena.impactFired = false;
 
 		const atkAssets = strike.attacker === 'left' ? leftSpriteAssets : rightSpriteAssets;
-		const approachScript = pickScriptName(atkAssets, ['M2_0', 'M0_1', 'M0_0']);
+		const approachScript = pickScriptName(atkAssets, ['M0_1', 'M0_0']);
 		if (strike.attacker === 'left') {
 			arena.leftScript = approachScript;
 			arena.leftTick = 0;
@@ -852,17 +829,11 @@
 		}
 	}
 
-	function resolveStepAtTick(tr: AnimTrack, tVal: number): TrackStep | null {
-		if (!tr.active || !tr.steps.length) return null;
-		const total = tr.steps.reduce((acc, s) => acc + Math.max(1, s.durationTicks || 1), 0);
-		if (total <= 0) return null;
-		let cur = tVal % total;
-		for (const st of tr.steps) {
-			const dur = Math.max(1, st.durationTicks || 1);
-			if (cur < dur) return st;
-			cur -= dur;
-		}
-		return tr.steps[tr.steps.length - 1] ?? null;
+	const LOOPING_SCRIPTS = new Set(['M0_0', 'M0_1', 'M0_7']);
+
+	function getOriginOffsetY(assets: LoadedSpriteAssets | null): number {
+		const pivY = assets?.json?.bset?.pivotY ?? 64;
+		return pivY >= 86 ? -46 : -34;
 	}
 
 	function drawFighterSprite(
@@ -877,50 +848,15 @@
 		alpha: number
 	) {
 		if (!assets?.img || alpha <= 0.01) return;
-		const fw = assets.json?.frameWidth ?? assets.meta.frameWidth;
-		const fh = assets.json?.frameHeight ?? assets.meta.frameHeight;
-		const cols = assets.json?.cols ?? assets.meta.cols;
-		const frameCount = assets.json?.frameCount ?? assets.meta.frameCount;
-
-		const script = assets.json?.scripts?.[scriptName] ?? assets.json?.scripts?.['M0_0'];
-		const drawSingle = (frameIdx: number, ox: number, oy: number, stepFlip: boolean) => {
-			if (frameIdx < 0 || frameIdx >= frameCount) return;
-			const col = frameIdx % cols;
-			const row = Math.floor(frameIdx / cols);
-			const sx = col * fw;
-			const sy = row * fh;
-			// Anchor sprite feet near groundY (pivotY in TRS sprites is around 92px of 128px)
-			const baseDrawY = groundY - 94 + oy;
-
-			ctx.save();
-			ctx.globalAlpha = alpha;
-			if (tintFilter) ctx.filter = tintFilter;
-			if (flip !== stepFlip) {
-				ctx.translate(Math.round(centerX + ox), 0);
-				ctx.scale(-1, 1);
-				ctx.drawImage(assets.img!, sx, sy, fw, fh, -fw / 2, baseDrawY, fw, fh);
-			} else {
-				ctx.drawImage(assets.img!, sx, sy, fw, fh, Math.round(centerX - fw / 2 + ox), baseDrawY, fw, fh);
-			}
-			ctx.restore();
-		};
-
-		if (!script) {
-			drawSingle(0, 0, 0, false);
-			return;
-		}
-
-		const activeTracks = (script.tracks ?? []).filter((t) => t.active);
-		const baseAx = activeTracks[0]?.anchorX ?? fw / 2;
-		const baseAy = activeTracks[0]?.anchorY ?? fh / 2;
-		for (const tr of activeTracks) {
-			const st = resolveStepAtTick(tr, tVal);
-			if (!st || st.flags === 0) continue;
-			const ox = (tr.anchorX - baseAx) * (flip ? -1 : 1);
-			const oy = tr.anchorY - baseAy;
-			const stepFlip = Boolean(st.frameFlags & 4);
-			drawSingle(st.frameIndex, ox, oy, stepFlip);
-		}
+		const source = getRecoloredSpriteSource(assets.img, assets.meta.id, assets.upalId, palettes);
+		const originY = groundY + getOriginOffsetY(assets);
+		drawPs1BattleScript(ctx, source, assets.json, scriptName, tVal, centerX, originY, {
+			flipX: flip,
+			filter: tintFilter,
+			alpha,
+			includeChained: true,
+			loop: LOOPING_SCRIPTS.has(scriptName)
+		});
 	}
 
 	// Main 60fps Battle Canvas Loop
@@ -975,7 +911,7 @@
 				const strikeTicks = scriptDurationTicks(atkAssets, curStrike.scriptName);
 				const strikeDur = Math.max(580, strikeTicks * tickIntervalMs);
 				const returnDur = isRangedStrike ? 180 : 300;
-				const meleeReach = 96; // Brings fighters nose-to-nose at strike point
+				const meleeReach = 114; // Brings fighters into proper weapon striking distance
 
 				if (arena.phase === 'approach') {
 					const p = Math.min(1, arena.phaseElapsedMs / approachDur);
@@ -1034,7 +970,7 @@
 					if (p >= 1) {
 						arena.phase = 'return';
 						arena.phaseElapsedMs = 0;
-						const retScript = pickScriptName(atkAssets, ['M0_1', 'M0_0']);
+						const retScript = pickScriptName(atkAssets, ['M0_7', 'M0_1', 'M0_0']);
 						if (curStrike.attacker === 'left') {
 							arena.leftScript = retScript;
 							arena.leftTick = 0;
@@ -1094,9 +1030,14 @@
 			ctx.save();
 			ctx.translate(shakeX, shakeY);
 
-			// Background
+			// Background (PS1 battle BGs are 640x240 panoramic; crop center 480x240 for true 1:1 aspect ratio)
 			if (bgImg) {
-				ctx.drawImage(bgImg, 0, 0, cw, ch);
+				if (bgImg.width >= 600 && bgImg.height >= 240) {
+					const cropX = Math.round((bgImg.width - cw) / 2);
+					ctx.drawImage(bgImg, cropX, 0, cw, ch, 0, 0, cw, ch);
+				} else {
+					ctx.drawImage(bgImg, 0, 0, cw, ch);
+				}
 				ctx.fillStyle = 'rgba(20, 14, 8, 0.14)';
 				ctx.fillRect(0, 0, cw, ch);
 			} else {
@@ -1122,7 +1063,7 @@
 
 			const leftAlpha = arena.koSide === 'left' || (!isPlaying && leftStats.hp <= 0) ? 0.25 : 1;
 			const rightAlpha = arena.koSide === 'right' || (!isPlaying && rightStats.hp <= 0) ? 0.25 : 1;
-			const p2Filter = distinctTint && sameSpriteSheet ? 'hue-rotate(155deg) saturate(1.15)' : '';
+			const p2Filter = distinctTint && sameSpriteAndPalette ? 'hue-rotate(155deg) saturate(1.15)' : '';
 
 			const attackerIsRight = curStrike?.attacker === 'right';
 			if (attackerIsRight) {
@@ -1337,7 +1278,7 @@
 					<span>{loc({ en: 'First:', ja: '先攻:', vi: 'Đánh trước:' })}</span>
 					<select
 						bind:value={firstAttacker}
-						class="rounded-lg border border-[#b8a567] bg-[#f6efd9] px-2 py-1 text-xs font-semibold text-[#2b1e10]"
+						class="rounded-lg border border-[#b8a567] bg-[#f6efd9] py-1 pr-8 pl-2.5 text-xs font-semibold text-[#2b1e10]"
 					>
 						<option value="left">{loc(leftChar?.name ?? { en: 'Left', ja: '左', vi: 'Trái' })}</option>
 						<option value="right">{loc(rightChar?.name ?? { en: 'Right', ja: '右', vi: 'Phải' })}</option>
@@ -1348,7 +1289,7 @@
 					<span>{loc({ en: 'Range:', ja: '射程:', vi: 'Tầm:' })}</span>
 					<select
 						bind:value={range}
-						class="rounded-lg border border-[#b8a567] bg-[#f6efd9] px-2 py-1 text-xs font-semibold text-[#2b1e10]"
+						class="rounded-lg border border-[#b8a567] bg-[#f6efd9] py-1 pr-8 pl-2.5 text-xs font-semibold text-[#2b1e10]"
 					>
 						<option value={1}>1</option>
 						<option value={2}>2</option>
@@ -1359,7 +1300,7 @@
 					<span>{loc({ en: 'Speed:', ja: '速度:', vi: 'Tốc độ:' })}</span>
 					<select
 						bind:value={speed}
-						class="rounded-lg border border-[#b8a567] bg-[#f6efd9] px-2 py-1 text-xs font-semibold text-[#2b1e10]"
+						class="rounded-lg border border-[#b8a567] bg-[#f6efd9] py-1 pr-8 pl-2.5 text-xs font-semibold text-[#2b1e10]"
 					>
 						<option value={0.5}>0.5×</option>
 						<option value={1}>1×</option>
@@ -1372,7 +1313,7 @@
 					<span>{loc({ en: 'BG:', ja: '背景:', vi: 'Nền:' })}</span>
 					<select
 						bind:value={selectedBg}
-						class="rounded-lg border border-[#b8a567] bg-[#f6efd9] px-2 py-1 text-xs font-semibold text-[#2b1e10]"
+						class="rounded-lg border border-[#b8a567] bg-[#f6efd9] py-1 pr-8 pl-2.5 text-xs font-semibold text-[#2b1e10]"
 					>
 						{#each cleanBgs as bg (bg)}
 							<option value={bg}>{bg}</option>
@@ -1557,7 +1498,7 @@
 						<select
 							value={cfg.charId}
 							onchange={(e) => onSelectCharacterForSide(side, Number(e.currentTarget.value))}
-							class="mt-1 w-full rounded-xl border border-[#b8a567] bg-[#eee4c4] px-2.5 py-1.5 text-xs font-semibold text-[#2b1e10]"
+							class="mt-1 w-full truncate rounded-xl border border-[#b8a567] bg-[#eee4c4] py-1.5 pr-8 pl-2.5 text-xs font-semibold text-[#2b1e10]"
 						>
 							{#each selectableCharacters as cand (cand.id)}
 								<option value={cand.id}>
@@ -1572,7 +1513,7 @@
 						<select
 							value={cfg.classId}
 							onchange={(e) => onChangeClass(side, Number(e.currentTarget.value))}
-							class="mt-1 w-full rounded-xl border border-[#b8a567] bg-[#eee4c4] px-2.5 py-1.5 text-xs font-semibold text-[#2b1e10]"
+							class="mt-1 w-full truncate rounded-xl border border-[#b8a567] bg-[#eee4c4] py-1.5 pr-8 pl-2.5 text-xs font-semibold text-[#2b1e10]"
 						>
 							{#each sideClasses as cl (cl.id)}
 								<option value={cl.id}>#{cl.id} {loc(cl.name)}</option>
@@ -1604,7 +1545,7 @@
 								if (isLeft) leftConfig = { ...leftConfig, weaponId: wid };
 								else rightConfig = { ...rightConfig, weaponId: wid };
 							}}
-							class="mt-1 w-full rounded-xl border border-[#b8a567] bg-[#eee4c4] px-2.5 py-1.5 text-xs font-semibold text-[#2b1e10]"
+							class="mt-1 w-full truncate rounded-xl border border-[#b8a567] bg-[#eee4c4] py-1.5 pr-8 pl-2.5 text-xs font-semibold text-[#2b1e10]"
 						>
 							{#each sideWeapons as wpn (wpn.id)}
 								<option value={wpn.id}>
@@ -1623,7 +1564,7 @@
 								if (isLeft) leftConfig = { ...leftConfig, terrainId: tid };
 								else rightConfig = { ...rightConfig, terrainId: tid };
 							}}
-							class="mt-1 w-full rounded-xl border border-[#b8a567] bg-[#eee4c4] px-2.5 py-1.5 text-xs font-semibold text-[#2b1e10]"
+							class="mt-1 w-full truncate rounded-xl border border-[#b8a567] bg-[#eee4c4] py-1.5 pr-8 pl-2.5 text-xs font-semibold text-[#2b1e10]"
 						>
 							{#each terrains as ter (ter.id)}
 								<option value={ter.id}>{loc(ter.name)} (+{ter.avoid}% Avo, +{ter.def} Def)</option>
@@ -1633,7 +1574,7 @@
 				</div>
 
 				<!-- Level / Kills / Support / Sprite / Facing row -->
-				<div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+				<div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-[78px_78px_86px_minmax(0,1fr)]">
 					<label class="block text-xs">
 						<span class="font-semibold text-[#523e24]">Level (1–40)</span>
 						<input
@@ -1696,7 +1637,7 @@
 								if (isLeft) leftConfig = { ...leftConfig, spriteOverride: ov };
 								else rightConfig = { ...rightConfig, spriteOverride: ov };
 							}}
-							class="mt-1 w-full rounded-lg border border-[#b8a567] bg-[#eee4c4] px-1.5 py-1 font-mono text-[11px] text-[#2b1e10]"
+							class="mt-1 w-full truncate rounded-lg border border-[#b8a567] bg-[#eee4c4] py-1 pr-8 pl-2 font-mono text-[11px] text-[#2b1e10]"
 						>
 							<option value="">Auto ({spriteMatch.item?.id ?? '—'})</option>
 							{#each spriteMatch.candidates as cand (cand.id)}

@@ -10,7 +10,9 @@
 	import type {
 		AnimationsManifest,
 		BattleAnimationManifestItem,
+		BattlePalettesData,
 		BattleSpriteGroup,
+		BattleSpriteMapData,
 		Character,
 		PortraitAnimEntry
 	} from '$lib/types';
@@ -53,6 +55,9 @@
 	let error = $state('');
 	let manifest = $state<AnimationsManifest | null>(null);
 	let characters = $state<Character[]>([]);
+	let battleSpriteMap = $state<BattleSpriteMapData | null>(null);
+	let battlePalettes = $state<BattlePalettesData | null>(null);
+	let selectedUpalId = $state(0);
 
 	let activeTab = $state<'battle' | 'units' | 'portraits'>('battle');
 	const VALID_TABS = new Set(['battle', 'units', 'portraits']);
@@ -100,13 +105,17 @@
 		let cancelled = false;
 		(async () => {
 			try {
-				const [animData, charData] = await Promise.all([
+				const [animData, charData, smapData, palData] = await Promise.all([
 					fetchData<AnimationsManifest>('animations.json'),
-					fetchData<Character[]>('characters.json')
+					fetchData<Character[]>('characters.json'),
+					fetchData<BattleSpriteMapData>('battle_sprites_map.json').catch(() => null),
+					fetchData<BattlePalettesData>('battle_palettes.json').catch(() => null)
 				]);
 				if (cancelled) return;
 				manifest = animData;
 				characters = charData;
+				battleSpriteMap = smapData;
+				battlePalettes = palData;
 				const defaultGroup =
 					animData.battleGroups?.find((g) => g.id === selectedGroupId) ??
 					animData.battleGroups?.[0] ??
@@ -216,8 +225,26 @@
 		return battleById.get(selectedBattleId) ?? manifest?.battle[0] ?? null;
 	});
 
+	let charsById = $derived(new Map(characters.map((c) => [c.id, c])));
+
+	let activePaletteOptions = $derived.by(() => {
+		const opts: Array<{ upalId: number; label: string }> = [{ upalId: 0, label: 'Class Default' }];
+		const cid = activeBattleGroup?.classId;
+		if (!cid || !battleSpriteMap?.palettes?.[String(cid)]) return opts;
+		const seen = new Set<number>([0]);
+		for (const p of battleSpriteMap.palettes[String(cid)]) {
+			if (seen.has(p.upalId)) continue;
+			seen.add(p.upalId);
+			const ch = charsById.get(p.charId);
+			const cname = ch ? loc(ch.name) : `#${p.charId}`;
+			opts.push({ upalId: p.upalId, label: `${cname} (UPAL ${String(p.upalId).padStart(3, '0')})` });
+		}
+		return opts;
+	});
+
 	function selectBattleGroup(group: BattleSpriteGroup) {
 		selectedGroupId = group.id;
+		selectedUpalId = 0;
 		const q = battleSearch.trim().toLowerCase();
 		const qMatch = q ? group.variants.find((v) => v.toLowerCase().includes(q)) : undefined;
 		selectedBattleId = qMatch ?? group.variants[0] ?? selectedBattleId;
@@ -556,7 +583,18 @@
 									</div>
 								</div>
 
-								<div class="flex items-center gap-2">
+								<div class="flex flex-wrap items-center gap-2">
+									{#if activePaletteOptions.length > 1}
+										<select
+											bind:value={selectedUpalId}
+											aria-label="Character Palette"
+											class="rounded-lg border border-trs-border bg-trs-bg/60 py-1.5 pr-8 pl-3 text-xs font-semibold text-trs-ink focus:border-trs-gold"
+										>
+											{#each activePaletteOptions as po}
+												<option value={po.upalId}>{po.label}</option>
+											{/each}
+										</select>
+									{/if}
 									<ImageIcon class="size-4 text-trs-gold" />
 									<select
 										bind:value={selectedBg}
@@ -604,7 +642,12 @@
 					{/if}
 
 					{#if activeBattleUnit}
-						<BattleAnimPlayer unit={activeBattleUnit} battleBg={selectedBg} />
+						<BattleAnimPlayer
+							unit={activeBattleUnit}
+							battleBg={selectedBg}
+							palettes={battlePalettes}
+							upalId={selectedUpalId}
+						/>
 					{/if}
 				</section>
 			</div>

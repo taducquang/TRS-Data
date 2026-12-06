@@ -127,6 +127,11 @@
 	.font-serif {
 		font-family: var(--font-serif);
 	}
+
+	select:not([multiple]):not([size]) {
+		-webkit-appearance: none;
+		appearance: none;
+	}
 }
 
 html[lang="vi"] {

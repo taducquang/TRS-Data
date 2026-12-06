@@ -291,7 +291,6 @@ export const DUEL_PRESETS: DuelPreset[] = [
 
 const COMBAT_PROC_SKILL_IDS = [0, 1, 2, 4, 10] as const; // Earth, Dragon, Heaven, Blazing Wind, Rising Dragon
 const BRAVE_WEAPON_IDS = new Set([12, 38, 53, 68, 87]); // Master Sword/Spear/Axe/Bow + *Dire Thunder
-const HEAVY_SWORD_IDS = new Set([7, 8, 13, 14, 16, 17, 18, 22, 23, 27, 28, 29, 30]);
 
 function clamp(v: number, lo: number, hi: number): number {
 	return Math.max(lo, Math.min(hi, v));
@@ -408,32 +407,45 @@ function computeEffectiveMultiplier(
 }
 
 /**
- * Resolve B.BIN weapon key used inside battle_sprites_map.json.
+ * Resolve PS1 B.BIN exact weapon ID and category key for sprite lookup (b_func_8014D2A0).
  */
-function inferWeaponSpriteKey(weapon: TrsItem | null | undefined): number {
-	if (!weapon) return 0;
-	if (weapon.type === 0) {
-		return weapon.weight >= 8 || HEAVY_SWORD_IDS.has(weapon.id) ? 13 : 233;
+function resolvePs1WeaponKeys(weapon: TrsItem | null | undefined): { wId: number; catKey: number } {
+	if (!weapon) return { wId: 0, catKey: 0 };
+	let wId = weapon.id;
+	if (weapon.type === 1 && weapon.maxRange >= 2) {
+		wId = 37; // Javelin / ranged spear
+	} else if (weapon.type === 2 && weapon.maxRange >= 2) {
+		wId = 48; // Hand Axe / ranged axe
+	} else if (wId >= 73 && wId <= 76) {
+		wId = 72; // Crossbow / Repeating Crossbow / Arbalest
 	}
-	if (weapon.type === 1) {
-		return weapon.maxRange >= 2 ? 37 : 234;
+	const catKey = 233 + weapon.type;
+	return { wId, catKey };
+}
+
+/**
+ * Resolve PS1 UPAL palette ID for a character in a class from B.BIN D_8016611C (b_func_80151830).
+ */
+export function resolveCharacterUpal(
+	charId: number,
+	classId: number,
+	spriteMap: BattleSpriteMapData | null | undefined
+): number {
+	const palEntries = spriteMap?.palettes?.[String(classId)] ?? [];
+	for (const p of palEntries) {
+		if (p.charId === charId) return p.upalId;
 	}
-	if (weapon.type === 2) {
-		return 235;
-	}
-	if (weapon.type === 3) {
-		return weapon.name.en.toLowerCase().includes('crossbow') || weapon.name.en.toLowerCase().includes('arbalest')
-			? 72
-			: 236;
-	}
-	if (weapon.type >= 4) {
-		return weapon.id;
+	// Fallback 0xBF (191 = Imperial generic) for enemy generics >= 180
+	if (charId >= 180) {
+		for (const p of palEntries) {
+			if (p.charId === 191) return p.upalId;
+		}
 	}
 	return 0;
 }
 
 /**
- * Find the best matching >=90-frame BUxxx battle sprite for a fighter + class + weapon.
+ * Find the exact PS1 >=90-frame BUxxx battle sprite and UPAL palette via B.BIN 6-pass lookup (b_func_8014D2A0).
  */
 export function resolveBattleSprite(
 	charId: number,
@@ -441,10 +453,12 @@ export function resolveBattleSprite(
 	weapon: TrsItem | null | undefined,
 	anims: AnimationsManifest | null,
 	spriteMap: BattleSpriteMapData | null,
+	isFemale = false,
 	overrideBuId?: string
-): { item: BattleAnimationManifestItem | null; candidates: BattleAnimationManifestItem[] } {
+): { item: BattleAnimationManifestItem | null; upalId: number; candidates: BattleAnimationManifestItem[] } {
+	const upalId = resolveCharacterUpal(charId, classId, spriteMap);
 	if (!anims?.battle?.length) {
-		return { item: null, candidates: [] };
+		return { item: null, upalId, candidates: [] };
 	}
 	const byId = new Map(anims.battle.map((b) => [b.id, b]));
 	const candidates: BattleAnimationManifestItem[] = [];
@@ -459,20 +473,33 @@ export function resolveBattleSprite(
 	};
 
 	const entries = spriteMap?.classes?.[String(classId)] ?? [];
-	const wKey = inferWeaponSpriteKey(weapon);
+	const { wId, catKey } = resolvePs1WeaponKeys(weapon);
+	const fem = isFemale ? 1 : 0;
 
-	// Order candidates: exact char+weapon -> generic+weapon -> exact char -> generic -> class group
-	for (const e of entries) if (e.charId === charId && e.weaponKey === wKey) pushId(e.buId);
-	for (const e of entries) if (e.charId === 0 && e.weaponKey === wKey) pushId(e.buId);
-	for (const e of entries) if (e.charId === charId) pushId(e.buId);
-	for (const e of entries) if (e.charId === 0) pushId(e.buId);
+	// Exact PS1 b_func_8014D2A0 6-pass priority search within class:
+	// 1) exact charId + specific weaponId
+	for (const e of entries) if (e.charId === charId && e.weaponKey === wId) pushId(e.buId);
+	// 2) exact charId + weapon category key (233 + type)
+	for (const e of entries) if (e.charId === charId && e.weaponKey === catKey) pushId(e.buId);
+	// 3) generic (charId=0) + matching gender + specific weaponId
+	for (const e of entries) if (e.charId === 0 && (e.gender ?? 2) === fem && e.weaponKey === wId) pushId(e.buId);
+	// 4) generic (charId=0) + matching gender + weapon category key
+	for (const e of entries) if (e.charId === 0 && (e.gender ?? 2) === fem && e.weaponKey === catKey) pushId(e.buId);
+	// 5) generic (charId=0) + unisex (gender=2) or any + specific weaponId
+	for (const e of entries) if (e.charId === 0 && (e.gender ?? 2) === 2 && e.weaponKey === wId) pushId(e.buId);
+	for (const e of entries) if (e.charId === 0 && e.weaponKey === wId) pushId(e.buId);
+	// 6) generic (charId=0) + unisex (gender=2) or any + weapon category key
+	for (const e of entries) if (e.charId === 0 && (e.gender ?? 2) === 2 && e.weaponKey === catKey) pushId(e.buId);
+	for (const e of entries) if (e.charId === 0 && e.weaponKey === catKey) pushId(e.buId);
+	// 7) remaining entries in class preferring matching/unisex gender
+	for (const e of entries) if ((e.gender ?? 2) === fem || (e.gender ?? 2) === 2) pushId(e.buId);
 	for (const e of entries) pushId(e.buId);
 
-	// Also look up character-specific overrides across related classes (e.g. Shigen/Vega promoted Swordmaster)
+	// Also surface character-specific entries from related classes in candidate list (after primary class matches)
 	if (charId > 0 && spriteMap?.classes) {
 		for (const list of Object.values(spriteMap.classes)) {
 			for (const e of list) {
-				if (e.charId === charId && e.weaponKey === wKey) pushId(e.buId);
+				if (e.charId === charId && (e.weaponKey === wId || e.weaponKey === catKey)) pushId(e.buId);
 			}
 		}
 		for (const list of Object.values(spriteMap.classes)) {
@@ -487,14 +514,14 @@ export function resolveBattleSprite(
 
 	if (overrideBuId && byId.has(overrideBuId)) {
 		pushId(overrideBuId);
-		return { item: byId.get(overrideBuId) ?? null, candidates };
+		return { item: byId.get(overrideBuId) ?? null, upalId, candidates };
 	}
 
 	if (candidates.length > 0) {
-		return { item: candidates[0], candidates };
+		return { item: candidates[0], upalId, candidates };
 	}
 
-	// Sensible fallback sprite by weapon category if a special class lacks battle sheets (e.g. Demon Dragon)
+	// Fallback sprite by weapon category if a special class lacks battle sheets (e.g. Demon Dragon)
 	const fallbackId =
 		weapon?.type === 3
 			? 'BU264'
@@ -502,7 +529,7 @@ export function resolveBattleSprite(
 				? 'BU338'
 				: 'BU224';
 	pushId(fallbackId);
-	return { item: candidates[0] ?? anims.battle[0] ?? null, candidates };
+	return { item: candidates[0] ?? anims.battle[0] ?? null, upalId, candidates };
 }
 
 /**

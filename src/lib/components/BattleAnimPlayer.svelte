@@ -9,47 +9,22 @@
 		RotateCcw
 	} from 'lucide-svelte';
 	import { assetUrl } from '$lib/utils/assets';
-	import type { BattleAnimationManifestItem } from '$lib/types';
-
-	interface TrackStep {
-		flags: number;
-		seqIndex: number;
-		durationTicks: number;
-		frameIndex: number;
-		frameFlags: number;
-	}
-
-	interface AnimTrack {
-		trackIndex: number;
-		active: boolean;
-		anchorX: number;
-		anchorY: number;
-		steps: TrackStep[];
-	}
-
-	interface AnimScript {
-		name: string;
-		action: string;
-		totalDurationTicks: number;
-		tracks: AnimTrack[];
-	}
-
-	interface BattleAnimJson {
-		unitId: string;
-		frameWidth: number;
-		frameHeight: number;
-		cols: number;
-		rows: number;
-		frameCount: number;
-		scripts: Record<string, AnimScript>;
-	}
+	import {
+		drawPs1BattleScript,
+		getRecoloredSpriteSource,
+		getScriptDurationTicks,
+		type BattleAnimJson
+	} from '$lib/utils/ps1BattleAnim';
+	import type { BattleAnimationManifestItem, BattlePalettesData } from '$lib/types';
 
 	interface Props {
 		unit: BattleAnimationManifestItem;
 		battleBg?: string;
+		palettes?: BattlePalettesData | null;
+		upalId?: number;
 	}
 
-	let { unit, battleBg = '' }: Props = $props();
+	let { unit, battleBg = '', palettes = null, upalId = 0 }: Props = $props();
 
 	let canvasEl = $state<HTMLCanvasElement | null>(null);
 	let animJson = $state<BattleAnimJson | null>(null);
@@ -70,15 +45,16 @@
 
 	const SCRIPT_LABELS: Record<string, string> = {
 		M0_0: 'M0_0 · Idle',
-		M0_1: 'M0_1 · Run / Recoil',
+		M0_1: 'M0_1 · Run / Approach',
 		M0_4: 'M0_4 · Dodge',
+		M0_7: 'M0_7 · Return / Recoil',
 		M1_0: 'M1_0 · Attack',
 		M1_1: 'M1_1 · Critical',
 		M1_8: 'M1_8 · Special',
-		M2_0: 'M2_0 · Approach',
-		M2_1: 'M2_1 · VFX 1',
-		M2_2: 'M2_2 · VFX 2',
-		M2_3: 'M2_3 · VFX 3'
+		M2_0: 'M2_0 · Overlay 0',
+		M2_1: 'M2_1 · Overlay 1',
+		M2_2: 'M2_2 · Overlay 2',
+		M2_3: 'M2_3 · Overlay 3'
 	};
 
 	// Load sheet image & animations.json when unit changes
@@ -143,24 +119,9 @@
 		};
 	});
 
-	let currentScript = $derived<AnimScript | null>(
-		animJson?.scripts?.[activeScriptName] ?? null
-	);
+	let currentScript = $derived(animJson?.scripts?.[activeScriptName] ?? null);
 
-	function trackTotalTicks(tr: AnimTrack): number {
-		let sum = 0;
-		for (const s of tr.steps) sum += Math.max(1, s.durationTicks || 1);
-		return sum;
-	}
-
-	let scriptDuration = $derived.by(() => {
-		if (!currentScript) return 1;
-		const maxTrack = Math.max(
-			1,
-			...(currentScript.tracks ?? []).filter((t) => t.active).map(trackTotalTicks)
-		);
-		return Math.max(1, currentScript.totalDurationTicks || maxTrack);
-	});
+	let scriptDuration = $derived(getScriptDurationTicks(animJson, activeScriptName));
 
 	// Animation loop (30 ticks/sec base)
 	$effect(() => {
@@ -192,19 +153,6 @@
 		return () => cancelAnimationFrame(rafId);
 	});
 
-	function resolveStepAtTick(tr: AnimTrack, tVal: number): TrackStep | null {
-		if (!tr.active || !tr.steps.length) return null;
-		const total = trackTotalTicks(tr);
-		if (total <= 0) return null;
-		let cur = tVal % total;
-		for (const st of tr.steps) {
-			const dur = Math.max(1, st.durationTicks || 1);
-			if (cur < dur) return st;
-			cur -= dur;
-		}
-		return tr.steps[tr.steps.length - 1] ?? null;
-	}
-
 	// Render frame to HTML5 Canvas
 	$effect(() => {
 		const canvas = canvasEl;
@@ -219,6 +167,8 @@
 		const script = currentScript;
 		const isFlip = flipX;
 		const crosshair = showCrosshair;
+		const activeUpal = upalId;
+		const pals = palettes;
 
 		if (!canvas) return;
 		const ctx = canvas.getContext('2d');
@@ -229,9 +179,9 @@
 		ctx.imageSmoothingEnabled = false;
 		ctx.clearRect(0, 0, cw, ch);
 
-		// Backdrop
+		// Backdrop (PS1 battle BG is 640x240, crop/fit center 320px region into 256x192 stage)
 		if (bg) {
-			ctx.drawImage(bg, 0, 0, cw, ch);
+			ctx.drawImage(bg, 160, 0, 320, 240, 0, 0, cw, ch);
 		} else {
 			const grad = ctx.createLinearGradient(0, 0, 0, ch);
 			grad.addColorStop(0, '#101522');
@@ -247,51 +197,39 @@
 		}
 
 		if (!img) return;
+		const source = getRecoloredSpriteSource(img, unit.id, activeUpal, pals);
 
-		const drawFrameIndex = (frameIdx: number, ox: number, oy: number, stepFlip: boolean) => {
-			if (frameIdx < 0 || frameIdx >= unit.frameCount) return;
-			const col = frameIdx % cols;
-			const row = Math.floor(frameIdx / cols);
-			const sx = col * fw;
-			const sy = row * fh;
-			const dx = Math.round(cw / 2 - fw / 2 + ox);
-			const dy = Math.round(ch / 2 - fh / 2 + oy);
-
-			ctx.save();
-			if (isFlip !== stepFlip) {
-				ctx.translate(cw / 2 + ox, 0);
-				ctx.scale(-1, 1);
-				ctx.drawImage(img, sx, sy, fw, fh, -fw / 2, dy, fw, fh);
-			} else {
-				ctx.drawImage(img, sx, sy, fw, fh, dx, dy, fw, fh);
-			}
-			ctx.restore();
-		};
+		const originX = Math.round(cw / 2);
+		const originY = Math.round(ch * 0.62);
 
 		if (curMode === 'frame') {
-			drawFrameIndex(curFrame, 0, 0, false);
-		} else if (script) {
-			const activeTracks = (script.tracks ?? []).filter((t) => t.active);
-			const baseAnchorX = activeTracks[0]?.anchorX ?? fw / 2;
-			const baseAnchorY = activeTracks[0]?.anchorY ?? fh / 2;
-			for (const tr of activeTracks) {
-				const st = resolveStepAtTick(tr, curTick);
-				if (!st || st.flags === 0) continue;
-				const ox = (tr.anchorX - baseAnchorX) * (isFlip ? -1 : 1);
-				const oy = tr.anchorY - baseAnchorY;
-				const stepFlip = Boolean(st.frameFlags & 4);
-				drawFrameIndex(st.frameIndex, ox, oy, stepFlip);
+			if (curFrame >= 0 && curFrame < unit.frameCount) {
+				const col = curFrame % cols;
+				const row = Math.floor(curFrame / cols);
+				const sx = col * fw;
+				const sy = row * fh;
+				ctx.save();
+				ctx.translate(originX, Math.round(ch / 2));
+				if (isFlip) ctx.scale(-1, 1);
+				ctx.drawImage(source, sx, sy, fw, fh, -fw / 2, -fh / 2, fw, fh);
+				ctx.restore();
 			}
+		} else if (script) {
+			drawPs1BattleScript(ctx, source, animJson, activeScriptName, curTick, originX, originY, {
+				flipX: isFlip,
+				includeChained: true,
+				loop: true
+			});
 		}
 
 		if (crosshair) {
 			ctx.strokeStyle = 'rgba(242, 207, 120, 0.45)';
 			ctx.lineWidth = 1;
 			ctx.beginPath();
-			ctx.moveTo(cw / 2, 0);
-			ctx.lineTo(cw / 2, ch);
-			ctx.moveTo(0, ch / 2);
-			ctx.lineTo(cw, ch / 2);
+			ctx.moveTo(originX, 0);
+			ctx.lineTo(originX, ch);
+			ctx.moveTo(0, originY);
+			ctx.lineTo(cw, originY);
 			ctx.stroke();
 		}
 	});
@@ -438,7 +376,7 @@
 					<span>Speed</span>
 					<select
 						bind:value={speed}
-						class="rounded-md border border-trs-border bg-trs-bg/60 py-1 pr-6 pl-2 text-xs font-semibold text-trs-ink"
+						class="rounded-md border border-trs-border bg-trs-bg/60 py-1 pr-8 pl-2.5 text-xs font-semibold text-trs-ink"
 					>
 						<option value={0.25}>0.25×</option>
 						<option value={0.5}>0.5×</option>
@@ -452,7 +390,7 @@
 					<span>Zoom</span>
 					<select
 						bind:value={zoom}
-						class="rounded-md border border-trs-border bg-trs-bg/60 py-1 pr-6 pl-2 text-xs font-semibold text-trs-ink"
+						class="rounded-md border border-trs-border bg-trs-bg/60 py-1 pr-8 pl-2.5 text-xs font-semibold text-trs-ink"
 					>
 						<option value={1}>1×</option>
 						<option value={1.5}>1.5×</option>
