@@ -1557,6 +1557,76 @@ def main() -> int:
     if 37 in ((leda_places.get("leda_ligria") or {}).get("characterIds") or []):
         errors.append("regions.json: leda.leda_ligria must not include visiting Holmes (#37)")
 
+    # 10c. Anti-hallucination lore, region origin & joinInfo.mapId regression checks
+    welt_places = {pl.get("id"): pl for pl in (reg_by_id.get("welt", {}).get("places") or [])}
+    marl_places = {pl.get("id"): pl for pl in (reg_by_id.get("marl", {}).get("places") or [])}
+    mars_cids = set((welt_places.get("welt_mars_temple") or {}).get("characterIds") or [])
+    oaks_cids = set((salia_places.get("salia_oaks") or {}).get("characterIds") or [])
+    for cid in (50, 263):
+        if cid not in mars_cids or cid in oaks_cids:
+            errors.append(f"regions.json: #{cid} must belong to welt.welt_mars_temple, not salia.salia_oaks")
+        bio_en = str(((char_by_id.get(cid) or {}).get("lore") or {}).get("biography", {}).get("en") or "")
+        if "Temple of Mars" not in bio_en or any(bad in bio_en for bad in ("Oaks", "traffick", "Map 14")):
+            errors.append(f"characters.json: #{cid} biography contains stale/fabricated Oaks lore or misses Temple of Mars")
+
+    neyfa_bio = str(((char_by_id.get(48) or {}).get("lore") or {}).get("biography", {}).get("en") or "")
+    canaan_cap_cids = set((canaan_places.get("canaan_capital") or {}).get("characterIds") or [])
+    if 48 not in canaan_cap_cids or 48 in set((marl_places.get("marl_selba") or {}).get("characterIds") or []):
+        errors.append("regions.json: Neyfa (#48) must belong to canaan.canaan_capital, not marl.marl_selba")
+    if "Sennet" not in neyfa_bio or any(bad in neyfa_bio for bad in ("Lionheart", "betrothed")):
+        errors.append("characters.json: Neyfa (#48) biography must reference Sennet, not Lionheart/betrothed")
+
+    for cid in (89, 266):
+        mb_bio = str(((char_by_id.get(cid) or {}).get("lore") or {}).get("biography", {}).get("en") or "")
+        if ("Maria" not in mb_bio and "Katri" not in mb_bio) or any(bad in mb_bio for bad in ("Tia", "slain")):
+            errors.append(f"characters.json: #{cid} biography must reference Maria/Katri, not Tia/slain")
+
+    silva_bio = str(((char_by_id.get(131) or {}).get("lore") or {}).get("biography", {}).get("en") or "")
+    if 131 not in set((salia_places.get("salia_brahd") or {}).get("characterIds") or []) or "mother" not in silva_bio.lower():
+        errors.append("regions/characters: Silva (#131) must belong to salia.salia_brahd and note San's mother")
+
+    if 261 not in set((isla_places.get("isla_morse") or {}).get("characterIds") or []):
+        errors.append("regions.json: Mimae (#261) must belong to isla.isla_morse")
+
+    for cid in (169, 170, 171, 172, 173, 174):
+        c_bio = str(((char_by_id.get(cid) or {}).get("lore") or {}).get("biography", {}).get("en") or "")
+        if "Map 25" not in c_bio or any(bad in c_bio for bad in ("Map 14", "Oaks", "Eisenbach")):
+            errors.append(f"characters.json: #{cid} biography must reference Map 25, not Map 14/Oaks/Eisenbach")
+
+    lentz_bio = str(((char_by_id.get(175) or {}).get("lore") or {}).get("biography", {}).get("en") or "")
+    if "Map 26" not in lentz_bio or any(bad in lentz_bio for bad in ("Map 25", "Crown Prince")):
+        errors.append("characters.json: Lentzenheimer (#175) biography must reference Map 26, not Map 25/Crown Prince")
+
+    for cid in (38, 156):
+        for ft in (((char_by_id.get(cid) or {}).get("lore") or {}).get("facts") or []):
+            ft_all = f"{(ft.get('title') or {}).get('en', '')} {(ft.get('text') or {}).get('en', '')}"
+            if "half-sister" in ft_all.lower() or "half sister" in ft_all.lower():
+                errors.append(f"characters.json: #{cid} lore.facts must not claim Half-Sister")
+
+    expected_join_maps = {
+        7: "BM05",
+        14: "BM04",
+        15: "BM04",
+        19: "BM06",
+        21: "BM06",
+        25: "BM11",
+        30: "BM105",
+        35: "BM103",
+        37: "BM08",
+        68: "BM92",
+        69: "BM76",
+        72: "BM61",
+        74: "BM04",
+        84: "BM61",
+        85: "BM65",
+        87: "BM106",
+        88: "BM108",
+    }
+    for jcid, exp_map in expected_join_maps.items():
+        got_map = ((char_by_id.get(jcid) or {}).get("joinInfo") or {}).get("mapId")
+        if got_map != exp_map:
+            errors.append(f"characters.json: #{jcid} joinInfo.mapId expected {exp_map!r}, got {got_map!r}")
+
     # 11. Size budgets (<250 MB total static/, <25 MB max single file)
     total_bytes = 0
     max_file = ("", 0)

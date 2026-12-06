@@ -148,9 +148,7 @@
             "ja": "MAP11（BM61）— トーラス村のすぐ西に位置する山岳洞窟。ホームズ軍がヤザム山賊団からエリシャとサムソンを救出し、クリア後はウエルト周辺の山賊遭遇戦が止む。",
             "vi": "Chương 11 (BM61) — Hang núi nằm ngay phía tây Làng Torus, nơi Holmes giải cứu Alicia và Samson khỏi băng cướp Yazam; hoàn thành màn này sẽ chấm dứt các trận đụng độ sơn tặc Taurus quanh Welt."
           },
-          "characterIds": [
-            161
-          ],
+          "characterIds": [],
           "fact": {
             "en": "Holmes’s first land battle after leaving Port Torus, opening sea travel south to Isla Island.",
             "ja": "トーラス分岐後最初のホームズ隊戦場で、イスラ島への航路を開きます。",
@@ -236,7 +234,9 @@
           "characterIds": [
             7,
             21,
-            138
+            138,
+            50,
+            263
           ]
         },
         {
@@ -347,7 +347,6 @@
         17,
         160,
         141,
-        161,
         138,
         140,
         167,
@@ -356,9 +355,11 @@
         137,
         1014,
         1013,
+        50,
         1005,
         122,
-        1002
+        1002,
+        263
       ]
     },
     {
@@ -615,9 +616,7 @@
             "vi": "Kết hợp Kho báu Thị trưởng và Đấu trường giúp đội Holmes tăng tiến sức mạnh vượt bậc."
           },
           "characterIds": [
-            50,
-            264,
-            263
+            264
           ]
         },
         {
@@ -651,7 +650,8 @@
             114,
             111,
             112,
-            113
+            113,
+            131
           ]
         },
         {
@@ -706,8 +706,8 @@
             "vi": "Holmes rút thanh Thánh kiếm *Agneyastra ở Màn 33, xác nhận huyết thống hoàng gia Salia."
           },
           "characterIds": [
-            101,
-            261
+            238,
+            101
           ]
         },
         {
@@ -748,6 +748,7 @@
         33,
         88,
         155,
+        238,
         114,
         111,
         112,
@@ -758,11 +759,9 @@
         1010,
         130,
         89,
-        50,
         264,
-        261,
         266,
-        263
+        131
       ]
     },
     {
@@ -911,6 +910,7 @@
             "vi": "Địa điểm cày cấp và cày sao ★ vũ khí an toàn nhất mà không lo mất tướng như Đấu trường."
           },
           "characterIds": [
+            261,
             132
           ]
         },
@@ -947,6 +947,7 @@
         69,
         253,
         1015,
+        261,
         132
       ]
     },
@@ -1020,9 +1021,7 @@
             27,
             145,
             151,
-            168,
-            81,
-            48
+            168
           ]
         },
         {
@@ -1076,6 +1075,7 @@
             "vi": "Giữ được 3 ngôi nhà phía trên để nhận Bolganone, Physic và Silver Axe ngay trước lần chia quân thứ hai."
           },
           "characterIds": [
+            161,
             1011
           ]
         },
@@ -1102,6 +1102,7 @@
             "vi": "Hiện rõ là tòa thành ven biển phía Tây Bắc Granada."
           },
           "characterIds": [
+            129,
             1004,
             1008
           ]
@@ -1141,14 +1142,14 @@
         27,
         14,
         145,
+        161,
         163,
         151,
         168,
-        81,
+        129,
         1004,
         1011,
         1012,
-        48,
         1008
       ]
     },
@@ -1222,6 +1223,7 @@
             36,
             13,
             1,
+            116,
             1001
           ]
         },
@@ -1390,6 +1392,7 @@
         13,
         1,
         164,
+        116,
         105,
         252,
         239,
@@ -1502,8 +1505,8 @@
             63,
             148,
             80,
-            129,
             133,
+            48,
             1009,
             76,
             78
@@ -1531,9 +1534,7 @@
             "ja": "民家(6, 8)・(17, 7)で「ギルドの鍵」を使うと闇魔法の秘密の店が開きます。",
             "vi": "Mang Guild Key vào nhà (6, 8) / (17, 7) để mua các quyển phép Hắc ám độc quyền."
           },
-          "characterIds": [
-            116
-          ]
+          "characterIds": []
         }
       ],
       "characterIds": [
@@ -1545,17 +1546,16 @@
         179,
         147,
         79,
-        116,
         63,
         174,
         172,
         148,
         80,
-        129,
         170,
         173,
         133,
         169,
+        48,
         1009,
         76,
         78
@@ -1650,7 +1650,9 @@
             "ja": "不要な仲間を店員にすると武器屋・道具屋が半額になるほか、ギルドの鍵の合成もここで行えます。",
             "vi": "Cử 2 nhân vật làm thuê để mở ưu đãi giảm giá 50% vĩnh viễn hoặc rèn Thief’s Dagger + Bridge Key thành Guild Key."
           },
-          "characterIds": []
+          "characterIds": [
+            81
+          ]
         },
         {
           "id": "leda_kranion",
@@ -1720,7 +1722,8 @@
         84,
         49,
         73,
-        254
+        254,
+        81
       ]
     },
     {
@@ -1788,8 +1791,7 @@
           },
           "characterIds": [
             143,
-            175,
-            131
+            175
           ]
         },
         {
@@ -1869,7 +1871,6 @@
             "vi": "Trùm cuối Gerxel chỉ chịu sát thương quyết định từ 4 thanh Thánh kiếm của Runan, Holmes, Sennet và Tia."
           },
           "characterIds": [
-            238,
             255,
             139,
             251
@@ -1879,15 +1880,13 @@
       "characterIds": [
         156,
         12,
-        238,
         162,
         143,
         100,
         255,
         139,
         175,
-        251,
-        131
+        251
       ]
     }
   ],

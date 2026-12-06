@@ -127,22 +127,22 @@ PLAYABLE_LORE: dict[int, tuple[tuple[str, str, str], tuple[str, str, str], tuple
         ),
     ),
     7: (
-        ("Verje / Kingdom of Welt", "ヴェルジェ", "Verje / Vương quốc Welt"),
-        ("Apprentice Wind Mage & Grandson of Eisenbach", "アイゼンバッハ司祭の孫・見習い魔道士", "Pháp sư gió tập sự & Cháu của Tư tế Eisenbach"),
+        ("Temple of Mars / Kingdom of Welt", "マルス神殿／ウェルト王国", "Thần điện Mars / Vương quốc Welt"),
+        ("Apprentice Wind Mage & Grandson of Eisenbach", "アイゼンバッハ司祭の孫・見習い魔道士", "Pháp sư gió tập sự & Cháu của Hiền triết Eisenbach"),
         (
-            "Grandson and apprentice of Bishop Eisenbach of the Mars Shrine in Verje. Though inexperienced and timid at first, he carries his grandfather's cherished Sylphid wind tome into battle after tragedy strikes the temple.",
-            "ヴェルジェのマルス神殿を預かるアイゼンバッハ司祭の孫にして弟子。気弱な少年ながら、神殿に迫る悲劇を前に祖父から託された風の聖書シルフィードを手に立ち上がる。",
-            "Cháu trai và đệ tử của Tư tế trưởng Eisenbach tại Thần điện Mars vùng Verje. Dù ban đầu còn rụt rè, cậu đã kế thừa cuốn ma pháp gió Sylphid sau biến cố tại thần điện."
+            "Grandson and apprentice of Master Eisenbach of the Temple of Mars in Welt, and son of Sylphis and Sage Alfred. Carrying his grandfather's cherished Sylphid wind tome, he joins Runan after the temple is attacked.",
+            "ウェルトのマルス神殿を守る賢者アイゼンバッハの孫であり、シルフィーゼとアルフレッドの息子。神殿を襲った悲劇のあと、祖父が託した風の聖書シルフィードを手にリュナン軍に加わる。",
+            "Cháu ngoại của Hiền triết Eisenbach tại Thần điện Mars ở Welt, đồng thời là con trai của Sylphis và Hiền triết Alfred. Mang theo ma pháp gió Sylphid do ông truyền lại, cậu gia nhập Runan sau khi thần điện bị tập kích."
         ),
         (
-            "Joins alongside Zieg on Turn 1 of Map 5 when Dagon's imperial forces storm Eisenbach's shrine.",
-            "第5章1ターン目にジークと共に加入。祖父アイゼンバッハの想いを継ぎ、魔道ユニットとして成長していく。",
+            "Joins alongside Zieg on Turn 1 of Map 5 when Dagon's cult forces storm the Temple of Mars.",
+            "第5章1ターン目にジークと共に加入。祖父アイゼンバッハの遺志を継ぎ、風魔道士として戦う。",
             "Gia nhập ở Lượt 1 Chương 5 cùng Zieg khi quân Dagon tấn công Thần điện Mars."
         ),
         (
-            "Succeeds Eisenbach as steward of Verje's shrine and becomes a renowned scholar of wind magic.",
-            "戦後は祖父の後を継いでヴェルジェの神殿を守り、高名な風魔道士として慕われた。",
-            "Kế nhiệm ông nội trông coi thần điện tại Verje và trở thành bậc hiền triết ma pháp gió nổi danh."
+            "Returns to his mother Sylphis at the Temple of Mars after the war and reunites with his father Alfred.",
+            "戦後は母シルフィーゼの待つマルス神殿へ戻り、生還した父アルフレッドとの再会を果たす。",
+            "Sau chiến tranh, cậu trở về Thần điện Mars bên mẹ Sylphis và đoàn tụ cùng cha ruột Alfred."
         ),
     ),
     8: (
@@ -165,22 +165,22 @@ PLAYABLE_LORE: dict[int, tuple[tuple[str, str, str], tuple[str, str, str], tuple
         ),
     ),
     9: (
-        ("Taurus / Reeve Border", "トーラス周辺", "Vùng biên giới Taurus"),
-        ("Crimson-Haired Swordswoman Seeking Vengeance", "赤い髪の女剣士", "Nữ kiếm sĩ tóc đỏ tìm đường báo thù"),
+        ("Il Village", "イルの村", "Làng Il"),
+        ("Daughter of Yoda & Wandering Swordswoman", "ヨーダの娘・流浪の女剣士", "Con gái Kiếm thánh Yoda & Nữ kiếm sĩ"),
         (
-            "A solitary, fierce swordfighter roaming Welt while searching for the brigands who destroyed her life. Her fiery skill with a blade masks deep loyalty once she places trust in allies like Enteh and Vega.",
-            "かつての仇を追いながらウェルトを放浪していた赤髪の女剣士。口数は少なく鋭い剣技を誇るが、エンテやヴェガとの交流を通じて次第に心を開いていく。",
-            "Nữ kiếm sĩ tóc đỏ đơn độc lang bạt khắp Welt để truy tìm kẻ thù năm xưa. Đằng sau những đường kiếm sắc lạnh là trái tim trượng nghĩa khi tìm thấy đồng đội như Enteh và Vega."
+            "Daughter of Swordmaster Yoda who left Il Island behind to hone her sword across Welt while befriending Torus villagers and Enteh. Raised alongside Shigen as an honorary sibling, she fights beside both Runan and Holmes.",
+            "剣聖ヨーダの実娘。イル島を飛び出してトーラス村の人々やエンテに恩義を感じて剣を振るう女剣士で、同じ門下で育ったシゲンとは兄妹同然の間柄。",
+            "Con gái ruột của Kiếm thánh Yoda, rời Đảo Il sang Welt rèn luyện kiếm thuật và giúp đỡ dân làng Torus cùng Enteh. Lớn lên thân thiết như anh em cùng Shigen, cô chiến đấu qua cả hai tuyến."
         ),
         (
-            "Joins Runan on Map 2 with Bartz and is mandatory for recruiting the deadly mercenary Vega in Map 4.",
-            "第2章でバーツらと共に加入。第4章では強敵ヴェガを説得・仲間にするための必須キャラクターとなる。",
-            "Gia nhập quân Runan ở Chương 2 cùng Bartz và là nhân vật bắt buộc để thuyết phục kiếm sĩ Vega tại Chương 4."
+            "Joins Runan on Map 2 with Bartz and is required to recruit the mercenary Vega in Map 4.",
+            "第2章でバーツらと共に加入。第4章では傭兵ヴェガを説得・仲間にするための必須キャラクターとなる。",
+            "Gia nhập quân Runan ở Chương 2 cùng Bartz và là người duy nhất thuyết phục được Vega tại Chương 4."
         ),
         (
-            "Travels Lieberia as a wandering swordmaster, occasionally crossing blades with fellow duelists such as Vega and Yoda.",
-            "戦後は旅の剣士として各地を巡り、ヴェガやヨーダら名だたる剣豪と剣を交えたという。",
-            "Tiếp tục hành trình kiếm khách khắp Lieberia, đôi khi so tài cùng các cao thủ như Vega hay Yoda."
+            "Returns to Il Island alongside Shigen once peace returns to Lieberia.",
+            "戦後はシゲンと共に故郷イル島へと帰り、修業と穏やかな日々を送った。",
+            "Cùng Shigen trở về quê hương Đảo Il khi hòa bình lập lại trên lục địa."
         ),
     ),
     10: (
@@ -204,16 +204,16 @@ PLAYABLE_LORE: dict[int, tuple[tuple[str, str, str], tuple[str, str, str], tuple
     ),
     11: (
         ("Kingdom of Welt", "ウェルト王国", "Vương quốc Welt"),
-        ("Ambitious Spearman of Welt Palace", "ウェルト王宮の若き槍使い", "Thương binh trẻ đầy hoài bão của Hoàng cung Welt"),
+        ("Ambitious Spearman of Verje", "ヴェルジェの若き槍使い", "Thương binh trẻ đầy hoài bão xứ Verje"),
         (
-            "One of four palace retainers offered to Runan by Queen Liza after Map 1. Eager to prove himself beyond garrison drills, he wields lances on foot with surprising agility and dreams of rising to command.",
-            "第1章クリア後にリーザ王妃から選べる4人の家臣の一人。単調な城番を抜け出し実戦で名を上げることを望む野心的な槍兵で、歩兵ながら高い機動力と成長力を誇る。",
-            "Một trong bốn cận thần tại Hoàng cung Welt được Vương hậu Liza cử đi theo Runan. Ôm khát vọng lập công ngoài chiến trường, anh sử dụng thương thành thạo với tốc độ ấn tượng."
+            "One of four Verje volunteers offered by Count Marlon to assist Runan's campaign. Eager to prove himself beyond garrison drills, he wields lances on foot with high agility and dreams of rising to command.",
+            "マーロン伯から選べる4人の志願兵の一人。退屈な守備隊を抜け出し実戦で名を上げることを望む野心的な槍兵で、歩兵ながら高い機動力と成長力を誇る。",
+            "Một trong bốn tình nguyện viên tại Verje được Bá tước Marlon tiến cử cho chiến dịch. Ôm khát vọng lập công ngoài chiến trường, anh sử dụng thương thành thạo với tốc độ ấn tượng."
         ),
         (
-            "Recruitable either during the First Pick at Welt Palace after Map 1 or at the later Second Pick interlude.",
-            "第1章後のウェルト王宮（または第2回選択）で4名の中から1人として選択加入可能。",
-            "Có thể chiêu mộ ở Lựa chọn Đầu tiên tại Hoàng cung Welt sau Chương 1 hoặc ở lần chọn thứ hai."
+            "Recruitable from Count Marlon's Verje pool at the First Pick (after Map 1) or Second Pick interlude.",
+            "第1章後のヴェルジェ（または第2回選択）で4名の中から1人として選択加入可能。",
+            "Có thể chọn từ nhóm quân Verje của Bá tước Marlon ở Lựa chọn Đầu tiên hoặc Thứ hai."
         ),
         (
             "Serves with distinction in Welt's reformed royal army and earns the knighthood he fought to achieve.",
@@ -299,16 +299,16 @@ PLAYABLE_LORE: dict[int, tuple[tuple[str, str, str], tuple[str, str, str], tuple
     ),
     16: (
         ("Kingdom of Welt", "ウェルト王国", "Vương quốc Welt"),
-        ("Eager Young Knight of Welt", "ウェルトの若き新米騎士", "Tân binh Kỵ sĩ trẻ xứ Welt"),
+        ("Eager Young Knight of Verje", "ヴェルジェの若き新米騎士", "Tân binh Kỵ sĩ trẻ xứ Verje"),
         (
-            "An untested yet astonishingly gifted squire serving Queen Liza at Welt Palace. Though mocked as green by veteran knights, his natural talent and elite growth allow him to blossom into the finest Gold Knight in the realm.",
-            "ウェルト王宮の若き見習い騎士。当初は未熟と見なされていたが、「エリート」の資質による圧倒的な成長力を秘めており、鍛え上げれば大陸最強格のゴールドナイトへ大成する。",
-            "Chàng cận vệ trẻ tuổi tại Hoàng cung Welt. Dù khởi đầu còn non nớt, cậu sở hữu thiên phú Elite hiếm có giúp thăng tiến vượt bậc thành Gold Knight hùng mạnh bậc nhất toàn game."
+            "An untested yet astonishingly gifted squire serving Count Marlon in Verje. Though underestimated at first, his natural talent and Paragon skill allow him to blossom into one of the finest Gold Knights in Lieberia.",
+            "マーロン伯のもとで鍛錬を積むヴェルジェの若き見習い騎士。当初は未熟と見なされていたが、「エリート」の資質による圧倒的な成長力を秘めており、鍛え上げれば屈指のゴールドナイトへ大成する。",
+            "Chàng cận vệ trẻ dưới trướng Bá tước Marlon tại Verje. Dù khởi đầu còn non nớt, cậu sở hữu kỹ năng Elite hiếm có giúp thăng tiến vượt bậc thành Gold Knight hùng mạnh."
         ),
         (
-            "One of the four First Pick candidates offered by Queen Liza after Map 1 at Welt Palace.",
-            "第1章クリア後のウェルト王宮で選べる4名の有力候補の1人として加入。",
-            "Là một trong bốn lựa chọn sáng giá nhất tại Hoàng cung Welt sau Chương 1."
+            "One of Count Marlon's four First Pick candidates offered in Verje after Map 1 (or Second Pick later).",
+            "第1章クリア後のヴェルジェでマーロン伯から選べる4名の候補の1人として加入。",
+            "Là một trong bốn ứng viên tại Verje được Bá tước Marlon giới thiệu sau Chương 1 (hoặc lần chọn 2)."
         ),
         (
             "Earns renown as Welt's foremost Gold Knight, proving that talent paired with perseverance conquers any doubt.",
@@ -344,9 +344,9 @@ PLAYABLE_LORE: dict[int, tuple[tuple[str, str, str], tuple[str, str, str], tuple
             "Vị Paladin trọng danh dự của Welt bị điều động trấn giữ tiền tuyến cùng người yêu Mel. Từ chối làm hại dân lành, ông chọn đứng về phía công lý và tình yêu khi Mel thuyết phục."
         ),
         (
-            "Must be spared on both Map 4 and Map 6 before Mel speaks with him on Map 7 to secure his loyalty.",
-            "第4章・第6章では倒さずに見逃す必要があり、第7章でメルが話しかけることで正式に仲間となる。",
-            "Phải giữ mạng cho ông ở cả Chương 4 và Chương 6, rồi dùng Mel nói chuyện ở Chương 7 để thu phục."
+            "Must be spared on Map 4 before Mel speaks with him on Map 7 to secure his loyalty.",
+            "第4章では倒さずに見逃す必要があり、第7章でメルが話しかけることで正式に仲間となる。",
+            "Phải giữ mạng cho ông ở Chương 4, rồi dùng Mel nói chuyện ở Chương 7 để thu phục."
         ),
         (
             "Marries Mel once peace returns to Welt and becomes one of Queen Sasha's pillar knights.",
@@ -603,11 +603,11 @@ PLAYABLE_LORE: dict[int, tuple[tuple[str, str, str], tuple[str, str, str], tuple
     ),
     33: (
         ("Brahd Desert", "ブラード", "Sa mạc Brahd"),
-        ("Daughter of Silva & Proud Knight of Brahd", "シルバの娘・ブラードの騎士", "Con gái của Silva & Nữ kỵ sĩ xứ Brahd"),
+        ("Daughter of General Silva & Knight of Brahd", "シルヴァの娘・ブラードの騎士", "Con gái Tướng Silva & Nữ kỵ sĩ xứ Brahd"),
         (
-            "Daughter of General Silva of Brahd and twin-spirited rival to Frau among the younger knights. Proud and eager to win her father's approval, she rides into Holmes's ranks alongside her friend Frau.",
-            "ブラードの名将シルバの娘。フラウの良き友人にしてライバルであり、父に認められる一人前の騎士となるべくホームズ隊で奮闘する。",
-            "Con gái của tướng Silva xứ Brahd và là bạn đồng môn của Frau. Kiêu hãnh và khao khát chứng tỏ bản thân trước cha, cô gia nhập Hải đoàn Holmes."
+            "Daughter of General Silva of Brahd and friend and rival to Frau among the younger knights. Proud and eager to earn her mother's recognition on the battlefield, she joins Holmes's ranks alongside Frau.",
+            "ブラードの名将シルヴァ（母）の娘。フラウの良き友人にしてライバルであり、母に認められる一人前の騎士となるべくホームズ隊で奮闘する。",
+            "Con gái của nữ tướng Silva xứ Brahd và là bạn đồng môn của Frau. Kiêu hãnh và khao khát được mẹ công nhận trên chiến trường, cô gia nhập đội Holmes cùng Frau."
         ),
         (
             "Recruitable at Brahd Oasis in Map 15 by having Frau speak to her.",
@@ -616,8 +616,8 @@ PLAYABLE_LORE: dict[int, tuple[tuple[str, str, str], tuple[str, str, str], tuple
         ),
         (
             "Takes her rightful place among Brahd's chevaliers, carrying forward General Silva's proud legacy.",
-            "戦後は父シルバの名誉を継ぎ、ブラード騎士団を牽引する一人前の騎士へと成長した。",
-            "Tiếp bước danh tiếng của cha Silva, trở thành nữ kỵ sĩ trụ cột bảo vệ vùng Brahd."
+            "戦後は母シルヴァの名誉を継ぎ、ブラード騎士団を牽引する一人前の騎士へと成長した。",
+            "Tiếp bước danh tiếng của mẹ Silva, trở thành nữ kỵ sĩ trụ cột bảo vệ vùng Brahd."
         ),
     ),
     34: (
@@ -719,14 +719,14 @@ PLAYABLE_LORE: dict[int, tuple[tuple[str, str, str], tuple[str, str, str], tuple
         ("Kingdom of Verje", "ヴェルジェ", "Vương quốc Verje"),
         ("Gentle Bishop of Verje", "ヴェルジェの温厚な司祭", "Giám mục nhân từ xứ Verje"),
         (
-            "A serene, scholarly bishop from Verje among the four retainers offered at Welt Palace. Bringing rare Defense/Enarmor support staves and steady healing, he stabilizes Runan's vanguard through punishing mid-game maps.",
-            "ウェルト王宮の選択候補の中で唯一の司祭。「まもりの杖」などの希少な補助杖と安定した回復能力で、難所の続く中盤のリュナン軍を鉄壁に支える。",
-            "Vị giám mục điềm đạm từ Verje trong bốn tùy tùng tại Hoàng cung Welt. Sở hữu cây gậy ★Enarmor tăng phòng thủ hiếm có, ông giúp đội hình Runan trụ vững qua nhiều ải khó."
+            "A serene minister in service of Count Marlon at Verje, offered among the four First Pick volunteers after Map 1. Bringing rare Defense/Enarmor support staves and steady healing, he stabilizes Runan's vanguard.",
+            "マーロン伯に仕えるヴェルジェの温厚な司祭。選択候補の中で希少な「まもりの杖」と安定した回復能力を持ち、難所の続く中盤のリュナン軍を鉄壁に支える。",
+            "Vị tư tế điềm đạm phụng sự Bá tước Marlon tại Verje, một trong bốn tùy tùng tình nguyện sau Chương 1. Sở hữu cây gậy ★Enarmor tăng thủ quý giá, ông giúp đội hình Runan trụ vững qua nhiều ải khó."
         ),
         (
-            "Select at the First Pick in Welt Palace (after Map 1) or Second Pick interlude to obtain him and his Defense Staff.",
-            "第1章後（または第2回選択）のウェルト王宮で選択すると、貴重な「まもりの杖」と共に仲間にできる。",
-            "Có thể chọn tại Hoàng cung Welt sau Chương 1 hoặc lần chọn thứ hai để nhận gậy ★Enarmor quý giá."
+            "Select from Count Marlon's First Pick in Verje (after Map 1) or Second Pick interlude for Lee and his Defense Staff.",
+            "第1章後（または第2回選択）のヴェルジェで選択すると、貴重な「まもりの杖」と共に仲間にできる。",
+            "Có thể chọn tại Verje sau Chương 1 hoặc lần chọn thứ hai để nhận gậy ★Enarmor quý giá."
         ),
         (
             "Returns to rebuild Verje's battered churches and tend to the faithful in peace.",
@@ -743,9 +743,9 @@ PLAYABLE_LORE: dict[int, tuple[tuple[str, str, str], tuple[str, str, str], tuple
             "Nữ kỵ sĩ trẻ đầy nhiệt huyết xứ Verje luôn hết lòng ngưỡng mộ và muốn chứng tỏ bản thân trước đội trưởng Raffin."
         ),
         (
-            "Automatically joins Runan's army on Turn 2 of Map 4 alongside Raffin.",
-            "第4章2ターン目にラフィンと共にリュナン軍の援軍として自動加入する。",
-            "Tự động gia nhập cùng Raffin ở Lượt 2 Chương 4."
+            "Automatically joins Runan's army at Verje after Map 1 / before Map 2 alongside Raffin.",
+            "第1章クリア後のヴェルジェにて、ラフィンと共にリュナン軍へ自動加入する。",
+            "Tự động gia nhập cùng Raffin tại Verje sau Chương 1 / trước Chương 2."
         ),
         (
             "Remains an enthusiastic knight in Verje's restored chivalry at Raffin's side.",
@@ -776,14 +776,14 @@ PLAYABLE_LORE: dict[int, tuple[tuple[str, str, str], tuple[str, str, str], tuple
         ("Kingdom of Verje", "ヴェルジェ", "Vương quốc Verje"),
         ("Vengeful Axe Knight of Verje", "誇り高きヴェルジェの斧騎士", "Kỵ sĩ Rìu quả cảm xứ Verje"),
         (
-            "A brooding, principled knight from Verje carrying quiet sorrow over his sister Letena's fate. Mastering axes on horseback and dismounted, he awaits a chance to confront the mercenaries who wronged his family.",
-            "妹レティーナの身の上を案じ、静かな怒りを胸に秘めるヴェルジェの斧騎士。不遇の境遇からウェルト王宮に仕えており、やがて再会を誓う。",
-            "Chàng kỵ sĩ rìu trầm tính xứ Verje luôn day dứt về tung tích em gái Letena. Dù trầm mặc ít nói, sức chiến đấu bền bỉ của anh giúp ích rất lớn trên tiền tuyến."
+            "A brooding, principled knight from Verje carrying quiet sorrow over his sister Letena's fate. Mastering axes on horseback and dismounted, he volunteers under Count Marlon to aid Runan's army.",
+            "妹レティーナの身の上を案じ、静かな怒りを胸に秘めるヴェルジェの斧騎士。マーロン伯のもとから志願兵として名乗りを上げ、やがて妹との再会を果たす。",
+            "Chàng kỵ sĩ rìu trầm tính xứ Verje luôn day dứt về em gái Letena. Anh tình nguyện gia nhập dưới lời tiến cử của Bá tước Marlon để tìm đường đoàn tụ cùng em gái."
         ),
         (
-            "Available during the Welt Palace First Pick (after Map 1) or Second Pick interlude.",
-            "第1章後（または第2回選択）のウェルト王宮で4名の候補の中から選択して仲間にできる。",
-            "Có mặt trong danh sách lựa chọn tại Hoàng cung Welt sau Chương 1 hoặc lần chọn thứ hai."
+            "Available from Count Marlon's First Pick in Verje (after Map 1) or Second Pick interlude.",
+            "第1章後（または第2回選択）のヴェルジェで4名の候補の中から選択して仲間にできる。",
+            "Có mặt trong danh sách lựa chọn tại Verje sau Chương 1 hoặc lần chọn thứ hai."
         ),
         (
             "Reconciles with his past and rebuilds Verje's lands if Letena finds happiness.",
@@ -800,9 +800,9 @@ PLAYABLE_LORE: dict[int, tuple[tuple[str, str, str], tuple[str, str, str], tuple
             "Em trai tận tụy của nữ cung thủ Raquel, tình nguyện gia nhập quân ngũ để bảo vệ chị gái. Cho cậu ghé nhà (2,2) ở Chương 4 trước sẽ nhận được cây cung gỗ đặc biệt."
         ),
         (
-            "Available at Welt Palace (First or Second Pick); rewards a special +30 Crit bow if he visits Raquel's Map 4 house first.",
-            "ウェルト王宮での選択加入候補。仲間にした状態で第4章(2,2)の民家を訪れると特別な弓を入手できる。",
-            "Có thể chọn tại Hoàng cung Welt; kích hoạt quà tặng cung đặc biệt nếu ghé nhà Raquel ở Chương 4."
+            "Available at Verje (First or Second Pick); rewards a Wooden Bow if he visits Raquel's Map 4 house first.",
+            "ヴェルジェでの選択加入候補。仲間にした状態で第4章(2,2)の民家を訪れると特別な弓を入手できる。",
+            "Có thể chọn tại Verje; kích hoạt quà tặng cung đặc biệt nếu ghé nhà Raquel ở Chương 4 trước."
         ),
         (
             "Watches over Gram's peaceful villages alongside Raquel once the war ends.",
@@ -819,9 +819,9 @@ PLAYABLE_LORE: dict[int, tuple[tuple[str, str, str], tuple[str, str, str], tuple
             "Vị kỵ sĩ mẫu mực từ Barge đồng hành cùng Esther giúp đỡ Quân Giải phóng. Đáng tin cậy ở mọi chiến địa và có thể thăng cấp thành Kỵ sĩ Rồng."
         ),
         (
-            "Joins automatically on Turn 2 of Map 4 together with Esther.",
-            "第4章2ターン目にエステルと共にリュナン軍へ自動加入する。",
-            "Tự động gia nhập ở Lượt 2 Chương 4 cùng Esther."
+            "Joins automatically at Verje after Map 1 / before Map 2 together with Esther.",
+            "第1章クリア後のヴェルジェにてエステルと共にリュナン軍へ自動加入する。",
+            "Tự động gia nhập ở Verje sau Chương 1 / trước Chương 2 cùng Esther."
         ),
         (
             "Helps unite Barge and Verje's chivalric orders in the post-war peace, mentoring Esther with pride.",
@@ -890,9 +890,9 @@ PLAYABLE_LORE: dict[int, tuple[tuple[str, str, str], tuple[str, str, str], tuple
         ("Taurus Frontier", "トーラス", "Vùng Taurus"),
         ("Gentle Priestess & Rescued Dancer", "心優しきシスター・プラム", "Nữ tu nhân hậu & Vũ công của đội"),
         (
-            "A timid yet resilient young girl sheltered by Bartz after escaping cruel slavers. Initially serving as a humble healer, she awakens her hidden talent as a Dancer after encountering an inspiring mentor in Town of Oaks.",
-            "人攫いから逃げ出しバーツに保護された気弱な少女。序盤は回復役のシスターとして旅を共にするが、第14章オークスの街での出会いを経て仲間を再行動させる「踊り子」へと開花する。",
-            "Cô gái nhút nhát được Bartz cứu thoát và bảo bọc. Khởi đầu là một nữ tu trị thương, nhưng biến cố tại Thị trấn Oaks (Chương 14) giúp cô thức tỉnh tài năng Vũ công tái lượt cho đồng đội."
+            "A timid yet resilient young girl raised by Bartz and their grandfather in Torus Village—later revealed to be Lord Lionheart's missing daughter. Initially a modest priestess, she awakens her Dance talent after surviving the theater master in Oaks (Map 14).",
+            "トーラス村でバーツと祖父に育てられた気弱な少女（実はレオンハートの娘）。序盤は回復役のシスターとして旅を共にするが、第14章オークスで踊りの師匠に囚われた事件を経て「踊り子」へと転身する。",
+            "Cô gái nhút nhát được Bartz và ông nội nuôi lớn tại Làng Torus, về sau được hé lộ là con gái thất lạc của Lionheart. Khởi đầu là tu nữ trị thương, cô thức tỉnh kỹ năng Vũ công sau sự kiện thoát khỏi tên bầu sô ở Oaks (Chương 14)."
         ),
         (
             "Joins alongside Bartz at Map 2 and gains the Dance ability via the House (8,8) event in Map 14.",
@@ -925,12 +925,12 @@ PLAYABLE_LORE: dict[int, tuple[tuple[str, str, str], tuple[str, str, str], tuple
         ),
     ),
     69: (
-        ("Zoa / Temple Guardians", "ゾーアの剣聖", "Kiếm thánh xứ Zoa"),
-        ("Legendary Master Swordsman", "伝説の剣聖・ヨーダ", "Kiếm thánh huyền thoại"),
+        ("Il Village", "イルの村", "Làng Il"),
+        ("Legendary Master Swordsman (Yoda the Runeblade)", "伝説の剣聖・ヨーダ", "Kiếm thánh huyền thoại"),
         (
-            "An enigmatic, peerless Swordmaster revered across Zoa and Lieberia whose past ties back to Shigen's training and forgotten blades. Testing Holmes's resolve in Map 30, he lends his unmatched Astra/Luna skill to the final march.",
-            "ゾーアに名を轟かせた伝説の剣聖であり、シゲンとも深い因縁を持つ孤高の達人。第30章でホームズの器量を見届けた後、老いてなお衰えぬ神業の剣を解放軍へと託す。",
-            "Bậc thầy Kiếm thánh lừng danh khắp Zoa và Lieberia, mang mối liên hệ sâu xa với Shigen. Sau khi chứng kiến bản lĩnh của Holmes ở Chương 30, ông gia nhập góp sức cho chặng cuối."
+            "Known as Yoda the Runeblade, the peerless Swordmaster of Il Village who fathered Julia and raised Shigen after Carla abandoned him. Testing Holmes's mettle in Map 30, he joins with unmatched Astra mastery.",
+            "「魔剣のヨーダ」の異名を持ち、イルの村の道場を守ってきた伝説の剣聖。ジュリアの実父であり、カルラに手放されたシゲンを引き取って育てた師匠として第30章からホームズ隊へ加わる。",
+            "Danh trấn với hiệu Yoda Ma Kiếm, bậc Kiếm thánh tại Làng Il, cha ruột của Julia và ân sư nuôi dưỡng Shigen từ nhỏ. Sau khi thử thách Holmes ở Chương 30, ông chính thức nhập đội."
         ),
         (
             "Joins Holmes automatically upon clearing Map 30, bringing elite Swordmaster stats and Astra/Luna prowess.",
@@ -963,12 +963,12 @@ PLAYABLE_LORE: dict[int, tuple[tuple[str, str, str], tuple[str, str, str], tuple
         ),
     ),
     72: (
-        ("Kingdom of Leda", "レダ王国", "Vương quốc Leda"),
-        ("Fierce Thunder Mage of Taurus", "雷の魔道士・エリシャ", "Nữ pháp sư Lôi hệ xứ Leda"),
+        ("Temple of Trente", "トレントの神殿", "Thần điện Trente"),
+        ("Thunder Priestess of Trente", "トレント神殿の雷魔道士・エリシャ", "Nữ tu Lôi pháp xứ Trente"),
         (
-            "A sharp-witted, independent Thunder Mage from Leda who gets cornered inside the bandit-infested Taurus Caves while searching for clues about her homeland. Saved by Holmes and Samson, she blasts monsters apart with lightning.",
-            "祖国レダの異変を調べる途上でトーラス洞窟の盗賊に襲われていた気丈な雷魔道士。ホームズとサムソンに救出された後、強力な雷魔法と毒舌でホームズ隊を支える。",
-            "Nữ pháp sư Lôi hệ thông minh, sắc sảo từ xứ Leda bị vây hãm trong hang Taurus khi đang điều tra biến cố quê hương. Được Holmes và Samson cứu giúp, cô gia nhập làm hỏa lực phép chủ lực."
+            "A sharp-witted Thunder Mage and priestess from the Temple of Trente, daughter of Nina and Sage Alfred, captured by bandits while traveling toward the Temple of Mars. Rescued by Samson and Holmes in Map 11, she brings thunder magic to the fleet.",
+            "トレント神殿出身の気丈な雷魔道士（ニーナと賢者アルフレッドの娘）。マルス神殿へ向かう途上で山賊に捕らわれていたところをサムソンとホームズに救出され、強力な雷魔法で仲間を支える。",
+            "Nữ tu sĩ Lôi hệ thông minh xuất thân từ Thần điện Trente, con gái của Nina và Hiền triết Alfred. Bị sơn tặc bắt khi đang trên đường tới Thần điện Mars, cô được Samson và Holmes giải cứu ở Chương 11."
         ),
         (
             "Starts trapped in Map 11 Taurus Caves; rescue and keep her alive to retain her in Holmes's squad.",
@@ -990,9 +990,9 @@ PLAYABLE_LORE: dict[int, tuple[tuple[str, str, str], tuple[str, str, str], tuple
             "Em út trong ba chị em Thiên mã cùng Martel và Frau, từng bị chia cắt trong chiến loạn. Nhờ tiếng gọi của hai chị gái ở trận Kranion, cô trở lại chiến đấu như một Kỵ sĩ Rồng thiện chiến."
         ),
         (
-            "Joins via Map 21 / Temple of Salia sibling encounter when Martel or Frau speaks with her.",
-            "第21章またはサリアの神殿イベントにて、姉のマーテルやフラウとの再会を経て仲間となる。",
-            "Gia nhập qua cuộc hội ngộ với chị gái Martel hoặc Frau ở Chương 21 / Thần điện Salia."
+            "Appears as an NPC in Map 21 and joins Runan's army in Map 34 Total War.",
+            "第21章でNPCとして登場したのち、第34章総力戦にてリュナン軍へ正式加入する。",
+            "Xuất hiện dưới dạng NPC ở Chương 21 và chính thức gia nhập quân Runan tại Chương 34."
         ),
         (
             "Celebrates her long-awaited reunion with Martel and Frau, soaring proudly across freed skies.",
@@ -1224,666 +1224,362 @@ STORY_BOSS_LORE: dict[int, dict[str, Any]] = {
         "endingNote": None,
     },
     48: {
-        "origin": {"en": "Duchy of Selba / Gerxel Cult", "ja": "セルバ公国／ガーゼル教団", "vi": "Công quốc Selba / Giáo phái Gerxel"},
-        "roleSummary": {"en": "Lost Shaman of Lieberia, Lionheart's Betrothed", "ja": "セルバ領主レオンハートの許嫁・謎の祈祷師", "vi": "Pháp sư mất tích, hôn thê của Lionheart"},
+        "origin": {"en": "Kingdom of Canaan", "ja": "カナン王国", "vi": "Vương quốc Canaan"},
+        "roleSummary": {"en": "Lost Shaman of Canaan & Younger Sister of Prince Sennet", "ja": "カナンの巫女・セネト王子の妹", "vi": "Thánh nữ Canaan & Em gái Hoàng tử Sennet"},
         "biography": {
-            "en": "The rightful lady and betrothed of Lionheart of Selba, Neyfa was abducted and raised within the Gerxel Cult as a vessel capable of controlling dark magic. Though she appears briefly on the Selba Plains and later in Barge, Holmes and Lionheart never manage to break her captivity before Guenchaos spirits her toward Canaan.",
-            "ja": "セルバ領主レオンハートの許嫁でありながら幼少期にガーゼル教団へ連れ去られた悲劇の女性。セルバ草原やバルジで姿を見せるものの、救出は叶わずグエンカオスによってカナンの地へと連れ去られます。",
-            "vi": "Là hôn thê của lãnh chúa Lionheart xứ Selba nhưng bị Giáo phái Gerxel bắt cóc làm vật chứa hắc ma pháp từ nhỏ. Dù thoáng xuất hiện tại thảo nguyên Selba và thành Barge, Holmes lẫn Lionheart đều lỡ nhịp giải cứu trước khi nàng bị Guenchaos đưa về Canaan.",
+            "en": "Younger sister of Prince Sennet of Canaan, abducted by Pontiff Guenchaos and raised within the Gerxel Cult to channel the Guardian Dragon Rachis. Appearing across Maps 17, 21, 36, 38, and 40, she surrenders the Ring of Canaan back to Sennet at Map 36 despite her captivity.",
+            "ja": "カナン王子セネトの妹でありながらグエンカオスに連れ去られ、守護竜ラキスを操る風の巫女として利用された悲劇の少女。第17章・第21章・第36章などに姿を見せ、第36章ではカナンの指輪をセネトに託します。",
+            "vi": "Em gái ruột của Hoàng tử Sennet xứ Canaan, bị Giáo hoàng Guenchaos bắt giữ từ nhỏ để thao túng Thánh Long Rachis. Nàng xuất hiện qua các Chương 17, 21, 36, 38, 40 và lén trao lại Nhẫn Canaan cho Sennet ở Chương 36."
         },
         "storyArc": {
-            "en": "Appears under guard in Map 17 (Selba Plains) and Map 36 (Barge); remains captive in Guenchaos's hands until the final climax.",
-            "ja": "第17章セルバ草原・第36章バルジに登場し、最終決戦直前まで教団に幽閉されます。",
-            "vi": "Xuất hiện ở Chương 17 (Thảo nguyên Selba) và Chương 36 (Barge); bị giam giữ cho tới cao trào cuối cùng.",
+            "en": "Captive Shaman tied to Rachis in Maps 17 (BM11), 21 (BM102), 36 (BM29), 38 (BM32), and 40 (BM27).",
+            "ja": "第17章（BM11）・第21章（BM102）・第36章（BM29）・第38章・第40章に登場する竜の巫女。",
+            "vi": "Thánh nữ gắn với rồng Rachis qua các Chương 17, 21, 36, 38 và 40."
         },
-        "endingNote": {
-            "en": "After Gerxel's defeat, her lingering trace spurs Lionheart on a lifelong quest across the continent to reunite with her.",
-            "ja": "邪神ガーゼル滅亡後も行方は定かではなく、レオンハートは生涯をかけて彼女を捜し続ける旅に出ます。",
-            "vi": "Sau khi Gerxel sụp đổ, tung tích nàng thúc đẩy Lionheart dấn thân vào hành trình tìm kiếm suốt phần đời còn lại.",
-        },
+        "endingNote": None,
     },
     50: {
-        "origin": {"en": "Town of Oaks, Free City-States", "ja": "自由都市オークス", "vi": "Thị trấn Oaks, Liên minh Tự do"},
-        "roleSummary": {"en": "Corrupt Bishop & Secret Slave Trafficker of Oaks", "ja": "オークスを裏で操る堕落司祭", "vi": "Giám mục sa đọa buôn nô lệ ở Oaks"},
+        "origin": {"en": "Temple of Mars, Kingdom of Welt", "ja": "ウェルト王国・マルス神殿", "vi": "Thần điện Mars, Vương quốc Welt"},
+        "roleSummary": {"en": "Sage of the Temple of Mars & Father of Sylphis", "ja": "マルス神殿の賢者・シルフィーゼの父", "vi": "Hiền triết Thần điện Mars & Cha của Sylphis"},
         "biography": {
-            "en": "Posing as a devout clergyman in the town of Oaks, Eisenbach covertly traffics orphaned girls—including Enteh's sisterly friend Katri—to the Gerxel Cult and mercenary slavers. Holmes confronts him in Map 14 after exposing the town's secret auction ring.",
-            "ja": "オークスの街で聖職者を装いながら、裏ではエンテやカトリら孤児をガーゼル教団や奴隷商へ売り渡していた偽善の司祭。第14章でホームズの怒りを買い討たれます。",
-            "vi": "Đội lốt giáo sĩ mộ đạo tại thị trấn Oaks nhưng ngấm ngầm buôn bán trẻ mồ côi và thiếu nữ cho Giáo phái Gerxel. Hắn bị Holmes vạch trần và trừng trị tại Chương 14.",
+            "en": "Revered Sage presiding over the Temple of Mars in Welt, father of Sylphis, grandfather of Maruj and Mel, and protector who sheltered Enteh. Mortally wounded when Guenchaos's dark sorcerers raid the Temple of Mars in Map 5, he entrusts Enteh and Sylphid to his family before passing in peace.",
+            "ja": "ウェルトのマルス神殿を守り続けてきた高潔な賢者。シルフィーゼの父でありマルジュとメルの祖父にあたり、エンテを温かく庇護していましたが、第5章のガーゼル教団襲撃で致命傷を負い、エンテの無事を見届けて安らかに旅立ちます。",
+            "vi": "Bậc hiền triết đức độ trông coi Thần điện Mars ở Welt, cha của Sylphis, ông ngoại của Maruj và Mel, đồng thời từng cưu mang Enteh. Khi giáo phái Gerxel đột kích Thần điện Mars ở Chương 5, ông tử nạn trong thanh thản sau khi thấy Enteh an toàn."
         },
         "storyArc": {
-            "en": "Map 14 (BM55) boss in the Town of Oaks alongside Sylphis and five Wyvern Knights.",
-            "ja": "第14章（BM55）オークスの街のボス。",
-            "vi": "Boss Chương 14 (BM55) tại thị trấn Oaks.",
+            "en": "Mentor at the Temple of Mars slain in Guenchaos's raid (Map 5, BM05; MB1_MB24).",
+            "ja": "第5章（BM05）マルス神殿襲撃で命を落とす賢者（MB1_MB24）。",
+            "vi": "Hiền triết Thần điện Mars hy sinh trong cuộc tập kích Chương 5 (BM05)."
         },
         "endingNote": None,
     },
     63: {
         "origin": {"en": "Kingdom of Canaan", "ja": "カナン王国", "vi": "Vương quốc Canaan"},
-        "roleSummary": {"en": "Third Prince of Canaan & Black Dragon Knight Commander", "ja": "カナン第三王子・黒竜騎士団長", "vi": "Tam hoàng tử Canaan, Tổng chỉ huy Hắc Long Kỵ sĩ"},
+        "roleSummary": {"en": "Prince of Canaan & Black Dragon Knight Commander", "ja": "カナンの王子・黒竜騎士団長", "vi": "Hoàng tử Canaan, Chỉ huy Hắc Long Kỵ sĩ"},
         "biography": {
-            "en": "The prideful yet deeply devoted youngest son of Emperor Bahanuk and younger brother of Barbarossa and Richard. Unbeknownst to Canaan's court, Julius loves Tia—whom Runan must guard—yet obeys the dark scheme to slay her to uphold his father's throne, leading his elite Wyvern Corps until the tragic clash at Barge Castle.",
-            "ja": "バハヌーク帝の三男にして黒竜騎士団を率いる若き英雄。ランの守護対象であるティーエと心を通わせながらも、父帝とカナンへの忠義から彼女を討つ運命を選び、バルジ城の戦いで散る悲劇の敵将です。",
-            "vi": "Tam hoàng tử kiêu hãnh của Canaan và thủ lĩnh Hắc Long Kỵ sĩ đoàn. Trớ trêu thay, Julius đem lòng yêu Tia—người được giao cho Runan bảo vệ—nhưng vẫn chọn gươm giáo vì phụ hoàng và vương triều, dẫn đến cái kết bi tráng tại thành Barge.",
+            "en": "Prideful youngest son of Emperor Bahanuk, brother of Prince Barker, and uncle to Prince Sennet. Defending Canaan's sovereignty amid Zoa's betrayal and refusing to abandon his father's house, Julius commands his army at Reeve Royal Palace in Map 35, entrusting Canaan to Barker and Sennet as he falls.",
+            "ja": "バハヌーク帝の末子、バルカ王子の弟、そしてセネトの叔父にあたるカナン王家の将。父帝と王家の誇りを背負い第35章リーヴェ王宮でリュナン軍を迎え撃ち、最期はバルカとセネトにカナンを託して散ります。",
+            "vi": "Hoàng tử út kiêu hãnh của Hoàng đế Bahanuk, em trai Hoàng tử Barker và chú của Sennet. Trấn giữ Hoàng cung Reeve tại Chương 35, ngài tử trận đầy bi tráng sau khi gửi gắm vận mệnh Canaan lại cho Barker và Sennet."
         },
         "storyArc": {
-            "en": "Recurring aerial rival in Maps 8, 22, 30, and decisive Map 35 (BM18) showdown; also fights Runan in Map 35 where Tia mourns him.",
-            "ja": "第8章・第22章・第30章などで度々戦場へ現れ、第35章バルジ城の決戦でリュナン軍と雌雄を決します。",
-            "vi": "Đối thủ xuyên suốt qua các Chương 8, 22, 30 và quyết chiến sinh tử tại thành Barge Chương 35 (BM18).",
+            "en": "Major Canaan commander and tragic boss of Map 35 (BM18) — Reeve Royal Palace.",
+            "ja": "第35章（BM18）リーヴェ王宮で立ち塞がるカナン軍の主将。",
+            "vi": "Tướng chỉ huy và trùm bi tráng tại Hoàng cung Reeve Chương 35 (BM18)."
         },
         "endingNote": None,
     },
     76: {
         "origin": {"en": "Kingdom of Canaan", "ja": "カナン王国", "vi": "Vương quốc Canaan"},
-        "roleSummary": {"en": "Princess of Canaan & Sister to the Four Princes", "ja": "カナン王女", "vi": "Công chúa vương quốc Canaan"},
+        "roleSummary": {"en": "Princess of Canaan, Daughter of Barker & Niece of Barbarossa", "ja": "バルカの娘・カナン王女", "vi": "Công chúa Canaan, con gái Hoàng tử Barker"},
         "biography": {
-            "en": "A gentle princess of the Canaan royal house whose lineage places her at the heart of the imperial succession crisis alongside Julius, Richard, and her brothers. She appears in court and event scenes surrounding Barge and Canaan's royal family.",
-            "ja": "カナン王家の血を引く王女で、バハヌーク帝の子どもたちを巡る悲劇の陰で王宮の運命を見守る存在です。",
-            "vi": "Công chúa hoàng gia Canaan, mang dòng máu hoàng tộc gắn liền với bi kịch tranh đoạt và sụp đổ của vương triều Bahanuk.",
+            "en": "Gentle princess of Canaan, daughter of Prince Barker and niece of General Barbarossa. Sheltered under Barbarossa's watch at Fort Balt in Map 18 and later present at Castle Canaan in Map 34, she grieves as war consumes her noble house.",
+            "ja": "バルカ王子の娘でありバルバロッサ将軍の姪にあたるカナン王女。第18章バルト要塞や第34章カナン王城に姿を見せ、戦火に呑まれていく一族の運命を見守ります。",
+            "vi": "Công chúa nhân hậu của Canaan, con gái Hoàng tử Barker và cháu gái Tướng Barbarossa. Xuất hiện tại Pháo đài Balt (Chương 18) và Thành Canaan (Chương 34)."
         },
         "storyArc": {
-            "en": "Story NPC in Canaan royal scenes during the Barge and Canaan Liberation chapters.",
-            "ja": "バルジ・カナン解放戦の王宮イベントに登場します。",
-            "vi": "Nhân vật cốt truyện trong các cảnh hoàng cung chiến dịch Canaan.",
+            "en": "Royal NPC at Fort Balt in Map 18 (BM12) and Castle Canaan in Map 34 (BM17).",
+            "ja": "第18章バルト要塞（BM12）および第34章（BM17）王城の物語NPC。",
+            "vi": "Nhân vật cốt truyện tại Pháo đài Balt Chương 18 và Thành Canaan Chương 34."
         },
         "endingNote": None,
     },
     78: {
-        "origin": {"en": "Kingdom of Canaan", "ja": "カナン王国", "vi": "Vương quốc Canaan"},
-        "roleSummary": {"en": "Commander of the Red Dragon Knights & Julius's Confidante", "ja": "赤竜騎士団長・ジュリアスの忠臣", "vi": "Thống lĩnh Xích Long Kỵ sĩ, tâm phúc của Julius"},
+        "origin": {"en": "Sophia / Kingdom of Canaan", "ja": "ソフィア／カナン王国", "vi": "Sophia / Vương quốc Canaan"},
+        "roleSummary": {"en": "Dragon Knight Commander & Older Sister of Xyon", "ja": "シオンの姉・ジュリアスの忠臣", "vi": "Nữ Long Kỵ sĩ, chị gái của Xyon"},
         "biography": {
-            "en": "A fierce Wyvern Knight fiercely loyal to Prince Julius, Theodora leads Canaan's Red Dragon wing and watches in quiet anguish as Julius marches toward doom over Tia. She stands guard with him at the gates of Barge in Map 35, ready to die beside her lord.",
-            "ja": "ジュリアス王子に密かな想いと揺るぎない忠誠を捧げる赤竜騎士団の女将軍。ティーエとの愛に苦悩する主君を最後まで支え、第35章バルジ城で命を懸けて戦います。",
-            "vi": "Nữ tướng Xích Long Kỵ sĩ hết mực trung thành và thầm thương Hoàng tử Julius. Nàng sát cánh bên chủ nhân tới tận trận tử chiến bảo vệ thành Barge ở Chương 35.",
+            "en": "Older sister of General Xyon from Sophia and fiercely devoted retainer of Prince Julius. After calling Xyon back in Map 29 to fight for Sophia's independence under Princess Resshea, she stands beside Julius to the bitter end at Reeve Royal Palace in Map 35.",
+            "ja": "ソフィア出身のシオン将軍の姉であり、ジュリアス王子に揺るぎない忠誠を捧げる竜騎士の将。第29章でシオンにソフィア独立を伝えたのち、第35章リーヴェ王宮ではジュリアスと運命を共にします。",
+            "vi": "Chị gái của Tướng Xyon xứ Sophia và cận thần trung thành tuyệt đối với Hoàng tử Julius. Sau khi gọi Xyon quay về phục vụ nền độc lập Sophia ở Chương 29, nàng chiến đấu bên cạnh Julius tới giờ phút cuối ở Hoàng cung Reeve Chương 35."
         },
         "storyArc": {
-            "en": "Co-boss beside Julius in Map 35 (BM18) — Julius.",
-            "ja": "第35章（BM18）でジュリアスと共に立ちはだかります。",
-            "vi": "Cùng Julius trấn giữ Chương 35 (BM18).",
+            "en": "Appears at Granada in Map 29 (BM105) and beside Julius at Reeve Palace in Map 35 (BM18).",
+            "ja": "第29章（BM105）および第35章（BM18）リーヴェ王宮に登場。",
+            "vi": "Xuất hiện ở Chương 29 (BM105) và sát cánh bên Julius tại Chương 35 (BM18)."
         },
         "endingNote": None,
     },
     79: {
-        "origin": {"en": "Kingdom of Canaan / Empire of Zemselia", "ja": "カナン王国／ゼムセリア帝国", "vi": "Canaan / Đế quốc Zemselia"},
-        "roleSummary": {"en": "Royal Knight & Senior Imperial Officer", "ja": "王宮騎士・カナン高官", "vi": "Kỵ sĩ Hoàng gia, võ tướng Canaan"},
+        "origin": {"en": "Kingdom of Canaan", "ja": "カナン王国", "vi": "Vương quốc Canaan"},
+        "roleSummary": {"en": "Prince of Canaan, Brother of Arless & Julius, Father of Stephanie", "ja": "カナン王子・エステファーネの父", "vi": "Hoàng tử Canaan, cha của Stephanie"},
         "biography": {
-            "en": "A proud senior Royal Knight serving Emperor Bahanuk and the Canaan high command during the continental war. Barker clashes with Runan's forces in royal court and defensive operations late in the campaign.",
-            "ja": "バハヌーク帝に仕えるカナン王国の老練な王宮騎士。帝国・カナン間の動乱において王命に従い戦場へ赴きます。",
-            "vi": "Kỵ sĩ Hoàng gia kỳ cựu phục vụ Hoàng đế Bahanuk trong hàng ngũ chỉ huy Canaan.",
+            "en": "Prince of Canaan, father of Stephanie, and one of the renowned 'Three Stars of Canaan' alongside his brothers Arless and Julius. Opposing the Gerxel Cult's grip over his father's court, Barker is framed by the witch Carla for Emperor Bahanuk's murder during the Empire's collapse.",
+            "ja": "エステファーネの父にして「カナンの三ツ星」と称えられたカナン王家の中核。ガーゼル教団の暗躍を警戒しながら戦局を支えましたが、最期は魔女カルラの謀略により皇帝殺害の濡れ衣を着せられます。",
+            "vi": "Hoàng tử Canaan, cha của Stephanie và là một trong 'Tam Tinh xứ Canaan' bên cạnh hai anh em Arless và Julius. Ông kiên quyết chống lại ảnh hưởng của Giáo phái Gerxel trước khi bị phù thủy Carla vu oan sát hại Hoàng đế."
         },
         "storyArc": {
-            "en": "Story antagonist and late-game Royal Knight officer in the Canaan theatre.",
-            "ja": "カナン戦線終盤のイベントおよび戦闘部隊に登場します。",
-            "vi": "Nhân vật phản diện và tướng lĩnh xuất hiện ở tuyến Canaan cuối game.",
+            "en": "Commanding prince in Canaan war councils and the tragic court betrayal scenes (MB1_MB49).",
+            "ja": "カナン陣営の指揮官であり、第4部の宮廷陰謀（MB1_MB49）で非業の死を遂げる王子。",
+            "vi": "Thống soái hoàng gia trong các cảnh hội nghị và bi kịch triều đình Canaan (MB1_MB49)."
         },
         "endingNote": None,
     },
     80: {
-        "origin": {"en": "Kingdom of Canaan / Dragon Knights", "ja": "カナン竜騎士団", "vi": "Long Kỵ sĩ đoàn Canaan"},
-        "roleSummary": {"en": "Wyvern Knight & Rival Sky Captain", "ja": "カナン竜騎士・シオンの戦友", "vi": "Nữ Long Kỵ sĩ Canaan"},
+        "origin": {"en": "Sophia / Allied Forces", "ja": "ソフィア王国", "vi": "Vương quốc Sophia"},
+        "roleSummary": {"en": "Princess of Sophia Leading the Revolt Against the Empire", "ja": "ソフィア王女レシエ", "vi": "Công chúa Resshea xứ Sophia"},
         "biography": {
-            "en": "A seasoned Wyvern Knight of Canaan deployed in aerial interception and border skirmishes, tied closely to the internal loyalties splitting the kingdom's dragon corps.",
-            "ja": "カナン竜騎士団に所属する精鋭竜騎士。王国上空の防空戦や辺境戦線に関わります。",
-            "vi": "Nữ Long Kỵ sĩ tinh nhuệ của Canaan tham gia phòng tuyến bầu trời và các sự kiện nội bộ quân đoàn rồng.",
+            "en": "Princess Resshea of Sophia, who declares Sophia's independence from the Empire and allies with the Liberation forces. Riding beside Prince Sennet, Verna, and Raffin's former comrades, she fights as an allied Wyvern Knight at Mt. Kranion in Map 21.",
+            "ja": "帝国からのソフィア独立を宣言し、解放軍側と手を結んだ気高き王女。第21章ではセネトやフェルナと共に援軍の竜騎士として駆け付けます。",
+            "vi": "Công chúa xứ Sophia tuyên bố độc lập khỏi Đế quốc và liên minh với lực lượng Giải phóng. Nàng sát cánh chiến đấu cùng Sennet và Verna dưới dạng đồng minh ở Chương 21."
         },
         "storyArc": {
-            "en": "Appears in BM93 and dragon-corps story dialogues alongside Temujin.",
-            "ja": "BM93および竜騎士関連の会話イベントに登場します。",
-            "vi": "Xuất hiện tại BM93 và các đoạn thoại của kỵ sĩ rồng.",
+            "en": "Allied NPC Wyvern Knight in Map 21 (BM102) and Sennet's special event scenes (BM93).",
+            "ja": "第21章（BM102）のNPC援軍および特殊イベント（BM93）に登場。",
+            "vi": "Kỵ sĩ Rồng NPC đồng minh tại Chương 21 (BM102) và sự kiện BM93."
         },
         "endingNote": None,
     },
     81: {
-        "origin": {"en": "Eastern Borderlands / Selba", "ja": "東方辺境／セルバ", "vi": "Biên ải phương Đông / Selba"},
-        "roleSummary": {"en": "Wandering Swordmaster & Vega/Shigen Event Rival", "ja": "孤高のソードマスター", "vi": "Kiếm thánh lang bạt"},
+        "origin": {"en": "Erial / Fort Ligria", "ja": "エリアル・リグリア砦", "vi": "Erial / Pháo đài Ligria"},
+        "roleSummary": {"en": "Lord of Erial & Samson's Commander", "ja": "エリアルの領主テムジン", "vi": "Lãnh chúa xứ Erial & Chủ tướng của Samson"},
         "biography": {
-            "en": "A formidable wandering Swordmaster encountered in special skirmish events and Canaan border duels, carrying fierce blade discipline and testing Runan's finest swordsmen.",
-            "ja": "特殊戦（BM93）などで姿を見せる凄腕のソードマスター。剣の道を極めた強敵として一行の前に立ちはだかります。",
-            "vi": "Kiếm thánh lừng danh xuất hiện tại trận đặc biệt BM93, đối thủ xứng tầm thách thức những kiếm sĩ mạnh nhất trong đoàn quân.",
+            "en": "Lord Temujin of Erial, commander of Fort Ligria and liege to Samson. Fighting to hold Erial's mountain passes against monsters and dark cultists, he joins Prince Sennet's vanguard as an allied Swordmaster in Map 21.",
+            "ja": "エリアル地方およびリグリア砦を治める領主にして、サムソンの主君。魔物や教団の脅威から領民を守り抜き、第21章ではセネト王子の前衛で剣を振るう味方NPCとして参戦します。",
+            "vi": "Lãnh chúa xứ Erial kiêm chủ tướng của Samson tại Pháo đài Ligria. Ngài bảo vệ vùng núi Erial khỏi quái vật và tham chiến hỗ trợ Hoàng tử Sennet dưới dạng đồng minh Kiếm thánh ở Chương 21."
         },
         "storyArc": {
-            "en": "Boss/duelist in special map BM93 alongside Resshea.",
-            "ja": "特殊マップBM93のボス級剣豪。",
-            "vi": "Boss kiếm sĩ tại bản đồ đặc biệt BM93.",
-        },
-        "endingNote": None,
-    },
-    86: {
-        "origin": {"en": "Grand Duchy of Welt / Pirates", "ja": "ウェルト公国周辺", "vi": "Vùng biển Đại công quốc Welt"},
-        "roleSummary": {"en": "Legendary Masked Duelist / Arena & Story Alias", "ja": "伝説の仮面剣士エルコンドル", "vi": "Huyền thoại kiếm sĩ mặt nạ"},
-        "biography": {
-            "en": "A storied masked figure celebrated in songs and tall tales across Welt and Granada, often cited in lore and banter between mercenaries.",
-            "ja": "ウェルトやグラナダ各地の酒場・伝説で語られる謎めいた人物。",
-            "vi": "Nhân vật truyền kỳ thường được nhắc tới trong các câu chuyện và lời đồn dọc vùng Welt và Granada.",
-        },
-        "storyArc": {
-            "en": "Background lore and character-table alias with no battle map spawn.",
-            "ja": "背景設定上の存在であり直接の出撃マップはありません。",
-            "vi": "Nhân vật thuộc phần truyền thuyết nền, không xuất chiến trực tiếp.",
+            "en": "Allied Swordmaster NPC in Sennet's company (Map 21, BM102) and Erial garrison events.",
+            "ja": "第21章（BM102）でセネト隊に同行する味方NPC剣豪。",
+            "vi": "Kiếm thánh đồng minh đi cùng đội Sennet ở Chương 21 (BM102)."
         },
         "endingNote": None,
     },
     89: {
         "origin": {"en": "Kingdom of Salia", "ja": "サリア王国", "vi": "Vương quốc Salia"},
-        "roleSummary": {"en": "Martyred King of Salia, Tia's Father", "ja": "サリア国王ダグネル（ティーエの父）", "vi": "Vua Dagnell xứ Salia, phụ thân của Tia"},
+        "roleSummary": {"en": "Captive King of Salia & Father of Katri (Maria)", "ja": "サリア国王ダグネル（カトリ＝マリアの父）", "vi": "Vua Dagnell xứ Salia (Cha của Katri / Maria)"},
         "biography": {
-            "en": "The noble ruler of Salia and father of Princess Tia and Queen Liza's court. When the Zemselian Empire and Gerxel Cult invaded Salia, King Dagnell was slain defending his realm, entrusting the Salian royal bloodline and the sacred dragon's secret to Runan and Holmes.",
-            "ja": "サリア王国を治めていた気高き国王にしてティーエの父。ゼムセリア帝国とガーゼル教団の侵略に抗って命を落とし、王家の血脈と未来を次代へ託しました。",
-            "vi": "Quân vương anh minh của vương quốc Salia và là phụ thân của Công chúa Tia. Ngài ngã xuống khi bảo vệ đất nước trước Đế quốc Zemselia và Giáo phái Gerxel, để lại sứ mệnh phục quốc cho hậu duệ.",
+            "en": "Rightful King of Salia, husband of Queen Maria, and father of Princess Maria (Katri). Imprisoned beneath Old Castle Salia by the traitor Viceroy Ahab for years, he is rescued alive alongside his queen when Holmes and Katri liberate the castle in Map 23.",
+            "ja": "サリア国王にしてマリア王妃の夫、そして生き別れた王女マリア（カトリ）の実父。反逆者アハブによってサリア古城の地下牢へ長年幽閉されていましたが、第23章でホームズとカトリの手によって無事救出されます。",
+            "vi": "Quốc vương hợp pháp của Salia, phu quân Vương hậu Maria và là cha ruột của Công chúa Maria (Katri). Bị tên phản thần Ahab giam cầm dưới ngục tối Thành cổ Salia suốt nhiều năm trước khi được Holmes và Katri giải cứu sống sót ở Chương 23."
         },
         "storyArc": {
-            "en": "Deceased backstory sovereign whose fall drives the Salia liberation and Tia's arc.",
-            "ja": "物語開始前の悲劇の王としてサリア解放戦の背景を成します。",
-            "vi": "Quốc vương quá cố làm nền tảng cho tuyến truyện giải phóng Salia của Tia.",
-        },
-        "endingNote": None,
-    },
-    90: {
-        "origin": {"en": "Duchy of Barge / Zemselia", "ja": "バルジ／ゼムセリア", "vi": "Công quốc Barge / Zemselia"},
-        "roleSummary": {"en": "Archival Noble Figure", "ja": "歴史設定人物", "vi": "Nhân vật lịch sử nền"},
-        "biography": {
-            "en": "Nietzsche sits in the royal backstory block alongside King Dagnell of Salia without an active battle unit record, preserving a historical or royal family reference in the ROM table.",
-            "ja": "サリア王ダグネル付近の人物テーブルに置かれた歴史設定人物で、戦闘ユニットとしての登場はありません。",
-            "vi": "Nhân vật nằm cạnh Quốc vương Dagnell trong bảng nhân vật lịch sử, giữ vai trò bối cảnh không trực tiếp xuất trận.",
-        },
-        "storyArc": {
-            "en": "Archival backstory character slot.",
-            "ja": "設定・歴史資料上の人物枠。",
-            "vi": "Ô nhân vật bối cảnh lịch sử.",
-        },
-        "endingNote": None,
-    },
-    99: {
-        "origin": {"en": "Tower of Morse", "ja": "モースの塔", "vi": "Tháp Morse"},
-        "roleSummary": {"en": "Ancient Sorcerer of the Six-Story Tower of Morse", "ja": "モースの塔を築いた伝説の大魔道士", "vi": "Đại pháp sư cổ đại của Tháp Morse"},
-        "biography": {
-            "en": "The ancient archmage who erected the towering six-floor sanctuary of Morse across Lieberia, sealing monsters, trials of resurrection, and forbidden relics inside its dark halls for Holmes's expedition to brave.",
-            "ja": "六層からなる試練の塔「モースの塔」を築き上げた太古の大魔道士。最深部には蘇生の秘法と魔物の試練が残されています。",
-            "vi": "Đại pháp sư cổ đại đã dựng nên ngọn Tháp Morse sáu tầng chứa đầy quái vật, thánh tích bị phong ấn và bí thuật hồi sinh chờ đoàn quân Holmes chinh phục.",
-        },
-        "storyArc": {
-            "en": "Namesake founder of the optional Tower of Morse dungeon explored by Holmes.",
-            "ja": "ホームズ隊が挑む「モースの塔」に名を残す伝説の術者。",
-            "vi": "Người sáng lập Tháp Morse, hầm ngục thử thách nổi tiếng ở tuyến Holmes.",
+            "en": "Rescued alive alongside Queen Maria in Old Castle Salia's dungeon (Map 23, BM103; MB1_MB122).",
+            "ja": "第23章（BM103）サリア古城の地下牢で生還を果たし、娘カトリと涙の再会を迎えます。",
+            "vi": "Được giải cứu sống sót cùng Vương hậu tại ngục tối Thành cổ Salia ở Chương 23 (BM103)."
         },
         "endingNote": None,
     },
     100: {
-        "origin": {"en": "Gerxel Cult / Kingdom of Salia", "ja": "ガーゼル教団／サリア占領軍", "vi": "Giáo phái Gerxel / Salia"},
-        "roleSummary": {"en": "Shadow Bishop Guarding the Sacred Sword Salia", "ja": "聖剣サリアの聖地を穢す暗黒司祭", "vi": "Hắc giám mục chiếm giữ Thánh kiếm Salia"},
+        "origin": {"en": "Gerxel Cult", "ja": "ガーゼル教団", "vi": "Giáo phái Gerxel"},
+        "roleSummary": {"en": "Shadow Bishop of Map 38 (Temple of Fire)", "ja": "第38章・炎の神殿の暗黒司祭", "vi": "Hắc giám mục Đền Lửa Chương 38"},
         "biography": {
-            "en": "A cruel Shadow Bishop of the Gerxel Cult who desecrates the royal shrine of Salia in Map 33, summoning monsters and slaughtering faithful defenders until Runan breaches the temple to claim the Sacred Sword Salia.",
-            "ja": "サリアの神殿を占拠したガーゼル教団の暗黒司祭。第33章で聖剣サリアの封印を守り、リュナン軍を闇の呪法と配下で迎え撃ちます。",
-            "vi": "Hắc giám mục tàn nhẫn của Giáo phái Gerxel chiếm đóng thánh địa Salia tại Chương 33, ngăn cản Runan đoạt lại Thánh kiếm Salia.",
+            "en": "A fanatical Shadow Bishop of the Gerxel Cult serving directly under Lady Carla inside the Temple of Fire. In Map 38 (Fading Life), Ezrael commands the outer cult defense trying to hold back Holmes's army.",
+            "ja": "炎の神殿で魔女カルラの指揮下にあるガーゼル教団の暗黒司祭。第38章「消えゆく命」にてホームズ隊の前に立ち塞がります。",
+            "vi": "Hắc giám mục dưới trướng Ma nữ Carla trấn giữ Đền Lửa ở Chương 38 (Sinh mệnh lụi tàn) nhằm ngăn cản đoàn quân Holmes."
         },
         "storyArc": {
-            "en": "Boss of Map 33 (BM30) — Sacred Sword Salia.",
-            "ja": "第33章（BM30）「聖剣サリア」のボス。",
-            "vi": "Boss Chương 33 (BM30) — Thánh kiếm Salia.",
-        },
-        "endingNote": None,
-    },
-    101: {
-        "origin": {"en": "Gerxel Cult / Salia Ruins", "ja": "ガーゼル教団", "vi": "Giáo phái Gerxel"},
-        "roleSummary": {"en": "Shadow Bishop of the Temple of Salia", "ja": "サリア神殿の守備暗黒司祭", "vi": "Hắc giám mục Đền thờ Salia"},
-        "biography": {
-            "en": "Commanding dark acolytes and undead legions within the outer Temple of Salia, Perishte defends the cult's foothold in Map 32 before Runan advances toward the Sacred Sword sanctuary.",
-            "ja": "第32章サリア神殿でアンデッドと教団兵を率い、リュナン軍の進軍を阻む暗黒司祭です。",
-            "vi": "Hắc giám mục chỉ huy tà tăng và quân bất tử canh giữ Đền thờ Salia ở Chương 32 trước khi Runan tiến vào nội điện.",
-        },
-        "storyArc": {
-            "en": "Boss of Map 32 (BM78) — Temple of Salia.",
-            "ja": "第32章（BM78）「サリア神殿」のボス。",
-            "vi": "Boss Chương 32 (BM78) — Đền thờ Salia.",
-        },
-        "endingNote": None,
-    },
-    105: {
-        "origin": {"en": "Mermel Caves", "ja": "メーメルの洞窟", "vi": "Hang động Mermel"},
-        "roleSummary": {"en": "Ancient Arch Mogall Ruling Mermel Caves", "ja": "メーメルの洞窟に巣食う邪眼の主", "vi": "Chúa tể Ma nhãn tại Hang động Mermel"},
-        "biography": {
-            "en": "A monstrous Arch Mogall brooding in the lightless depths of Mermel Caves. In Map 16, it guards dark treasures and ambushes Holmes's party alongside hordes of cavern beasts.",
-            "ja": "第16章メーメルの洞窟の深奥に棲む巨大なアークオープス。洞窟の魔物を統べ、侵入したホームズ隊に襲いかかります。",
-            "vi": "Con Arch Mogall khổng lồ ngự trị tầng sâu Hang động Mermel, dẫn dắt bầy quái vật bóng tối phục kích đoàn quân Holmes ở Chương 16.",
-        },
-        "storyArc": {
-            "en": "Boss of Map 16 (BM69) — Monsters from the Darkness / Mermel Caves.",
-            "ja": "第16章（BM69）「闇よりの魔物／メーメルの洞窟」のボス。",
-            "vi": "Boss Chương 16 (BM69) — Hang động Mermel.",
-        },
-        "endingNote": None,
-    },
-    115: {
-        "origin": {"en": "Kingdom of Reeve", "ja": "リーベ王国", "vi": "Vương quốc Reeve"},
-        "roleSummary": {"en": "Archival Noble / Reeve Reference", "ja": "リーベ関連人物枠", "vi": "Nhân vật nền xứ Reeve"},
-        "biography": {
-            "en": "Caluf is a background royal-court figure listed in the character table without a map spawn or combat portrait.",
-            "ja": "人物テーブルに名を残す背景人物で、戦闘マップでの出撃はありません。",
-            "vi": "Nhân vật bối cảnh ghi trong bảng nhân vật nhưng không xuất hiện trực tiếp trên bản đồ.",
-        },
-        "storyArc": {
-            "en": "Story-table background name without battle map deployment.",
-            "ja": "本編未出撃の設定人物。",
-            "vi": "Nhân vật dữ liệu nền, không tham chiến.",
+            "en": "Boss of Map 38 (BM32) — Fading Life (Temple of Fire).",
+            "ja": "第38章（BM32）「消えゆく命」のボス。",
+            "vi": "Boss Chương 38 (BM32) — Sinh mệnh lụi tàn."
         },
         "endingNote": None,
     },
     116: {
-        "origin": {"en": "Canaan / Zemselian Border", "ja": "カナン／ゼムセリア辺境", "vi": "Biên giới Canaan / Zemselia"},
-        "roleSummary": {"en": "Desert Swordmaster Fighting Under Lentzenheimer", "ja": "砂嵐の砂漠で戦う剣豪", "vi": "Kiếm thánh phục vụ dưới trướng Lentzenheimer"},
+        "origin": {"en": "Mercenary / Razelia Front", "ja": "傭兵・ラゼリア占領軍", "vi": "Lính đánh thuê / Chiến trường Razelia"},
+        "roleSummary": {"en": "Swordmaster Defending Occupied Razelia", "ja": "ラゼリア防衛の雇われ剣豪", "vi": "Kiếm thánh đánh thuê trấn giữ Razelia"},
         "biography": {
-            "en": "A deadly Swordmaster stationed amid the scorching dunes of Map 25, Golgotha executes precision ambushes against Runan's desert march alongside Prince Lentzenheimer's forces.",
-            "ja": "第25章「砂嵐」の砂漠戦に配された隻腕級の猛将ソードマスター。レンツェンハイマー軍の一翼としてリュナン軍を待ち受けます。",
-            "vi": "Kiếm thánh tinh nhuệ án ngữ giữa bão cát Chương 25, sát cánh cùng Hoàng tử Lentzenheimer phục kích đoàn quân Runan.",
+            "en": "A ruthless hired Swordmaster fighting for pay under Lentzenheimer's command in Map 26B (The Black Scion), blocking Runan's assault on Razelia.",
+            "ja": "第26章B「黒の御子」にて雇い主の命に従い、ラゼリア城へ迫るリュナン軍を待ち受ける凄腕の剣豪。",
+            "vi": "Kiếm thánh đánh thuê phục vụ dưới quyền Lentzenheimer tại Chương 26B — Hậu duệ Bóng tối, chặn đường tấn công vào thành Razelia."
         },
         "storyArc": {
-            "en": "Sub-boss Swordmaster in Map 25 (BM28) — Desert Storm.",
-            "ja": "第25章（BM28）「砂嵐」の強敵。",
-            "vi": "Phó tướng Kiếm thánh tại Chương 25 (BM28).",
-        },
-        "endingNote": None,
-    },
-    122: {
-        "origin": {"en": "County of Verje, Kingdom of Welt", "ja": "ウェルト王国・ヴェルジェ領", "vi": "Lãnh địa Verje, Vương quốc Welt"},
-        "roleSummary": {"en": "Count of Verje & Leader of the Welt Liberation Army", "ja": "ヴェルジェ領主・ウェルト解放軍の重鎮", "vi": "Bá tước xứ Verje & Thủ lĩnh Quân Giải phóng Welt"},
-        "biography": {
-            "en": "Loyal eastern noble of the Kingdom of Welt and steadfast supporter of Queen Liza and Princess Sasha against Chancellor Codha's tyranny. Count Marlon gives Runan's exiles sanctuary at Verje after Map 1, forms the Verje–Welt Liberation Army, and invites Runan to recruit his first reinforcement knight (Narron, Lee, Ezekiel, or Luca) during the Welt Palace / Verje First Pick interlude.",
-            "ja": "ウェルト王国東部の領主であり、宰相コッダの専横に抗うリーザ王妃とサーシャ王女の忠臣。第1章後にリュナン一行をヴェルジェへ迎え入れてウェルト解放軍を組織し、最初の志願兵選択（ナロン・リー・エゼキエル・ルカ）を仲介します。",
-            "vi": "Quý tộc trung thành miền Đông Vương quốc Welt, hết lòng phò tá Vương hậu Liza và Công chúa Sasha chống lại tể tướng Codha. Bá tước Marlon tiếp đón đoàn quân Runan tại Verje sau Màn 1, lập Quân Giải phóng Welt và cho phép chọn một trong bốn tướng tiếp viện đầu tiên (Narron, Lee, Ezekiel hoặc Luca).",
-        },
-        "storyArc": {
-            "en": "Key Welt allied NPC in Verje (Welt First Pick Interlude) and Welt liberation campaign.",
-            "ja": "ウェルト王宮・ヴェルジェ最初の選択（インターミッション）ほか序盤の重要味方NPC。",
-            "vi": "NPC đồng minh chủ chốt tại Verje (màn chọn tướng đầu tiên) và chiến dịch giải phóng Welt.",
+            "en": "Sub-boss Swordmaster in Map 26B (BM19) — The Black Scion.",
+            "ja": "第26章B（BM19）「黒の御子」の敵剣豪。",
+            "vi": "Phó tướng Kiếm thánh tại Chương 26B (BM19)."
         },
         "endingNote": None,
     },
     127: {
-        "origin": {"en": "Kingdom of Salia / Imperial Vassals", "ja": "サリア／帝国側", "vi": "Salia / Phe Đế quốc"},
-        "roleSummary": {"en": "Elite Swordmaster Guarding Gerxel's Inner Sanctum", "ja": "最終決戦の剣豪カティナ", "vi": "Nữ Kiếm thánh canh giữ nội điện Gerxel"},
+        "origin": {"en": "Allied Forces / Sennet's Company", "ja": "連合軍／セネト隊", "vi": "Quân đồng minh / Đội Sennet"},
+        "roleSummary": {"en": "Allied Swordmaster in Sennet's Guard & Samson's Partner", "ja": "セネト隊の女剣豪・サムソンの恋人", "vi": "Nữ Kiếm thánh đội Sennet & Bạn gái Samson"},
         "biography": {
-            "en": "A lethal Swordmaster stationed inside the Temple of Gerxel during Map 40. Katrina faces Runan and Holmes's combined liberation armies in the final battle against the Pretender God.",
-            "ja": "最終章・ガーゼル神殿の決戦に立ちはだかる凄腕のソードマスター。邪神復活の儀式を守る精鋭として戦います。",
-            "vi": "Nữ Kiếm thánh thiện chiến trấn giữ Thánh điện Gerxel ở Chương 40, đối đầu trực diện hai cánh quân Runan và Holmes trong trận chiến cuối cùng.",
+            "en": "A skilled allied Swordmaster serving in Prince Sennet's company and longtime romantic partner of the Erial mercenary Samson (greeting him warmly during their travels and even gifting him a well-made axe). She appears alongside Sennet in Map 21 and deploys with the final party in Map 40.",
+            "ja": "セネト王子に付き従う頼もしい女剣豪であり、エリアルの傭兵サムソンの恋人。第21章で援軍として姿を見せ、最終決戦（第40章）でも味方側ユニットとして戦列に並びます。",
+            "vi": "Nữ Kiếm thánh đồng minh đi cùng Hoàng tử Sennet và là người thương lâu năm của lính đánh thuê Samson (MB1_MB149). Cô hỗ trợ ở Chương 21 và đứng cùng đội hình đồng minh trong trận chiến cuối Chương 40."
         },
         "storyArc": {
-            "en": "Final-map elite Swordmaster in Map 40 (BM27) — Evil God and Goddess.",
-            "ja": "第40章（BM27）「邪神と女神」の精鋭ボス。",
-            "vi": "Tướng tinh nhuệ Chương 40 (BM27) — Tà thần và Nữ thần.",
+            "en": "Allied NPC in Map 21 (BM102) and player-side unit entry in Map 40 (BM27).",
+            "ja": "第21章（BM102）のNPCおよび第40章（BM27）の味方側参加枠。",
+            "vi": "Đồng minh NPC Chương 21 (BM102) và đơn vị phe ta Chương 40 (BM27)."
         },
         "endingNote": None,
     },
     129: {
-        "origin": {"en": "Kingdom of Canaan", "ja": "カナン王国", "vi": "Vương quốc Canaan"},
-        "roleSummary": {"en": "First Prince of Canaan & Husband of Tia's Sister / Tia's Rival", "ja": "カナン第一王子リチャード", "vi": "Đại hoàng tử Canaan"},
+        "origin": {"en": "Kingdom of Mahl", "ja": "マール王国", "vi": "Vương quốc Mahl"},
+        "roleSummary": {"en": "Prince of Mahl & Protector of Princess Tia", "ja": "マール王国王子リチャード", "vi": "Hoàng tử Vương quốc Mahl"},
         "biography": {
-            "en": "Eldest son of Emperor Bahanuk and reluctant regent caught between Canaan's dark alliance with Zemselia and his love for his homeland. Though burdened by court intrigue and Gerxel's shadow over his brothers, Richard steps forward in the final war to confront the truth behind Canaan's ruin.",
-            "ja": "バハヌーク帝の長男でありながら、父帝や弟たちと異なる立場でカナン王国の行く末に苦悩した第一王子。最終戦の場でも王家の責任と誇りを背負い続けます。",
-            "vi": "Đại hoàng tử của Canaan, người anh cả luôn giằng xé trước dã tâm của phụ hoàng Bahanuk và bóng tối từ Zemselia. Đến trận cuối cùng, Richard vẫn đối diện trách nhiệm vương thất.",
+            "en": "Prince Richard of the Kingdom of Mahl, who rallies his forces with General Lawrence and Sir Albert to liberate Mahl from the tyrant Pyron before marching alongside Princess Tia and Prince Sennet against the Gerxel Cult in Maps 21, 38, and 40.",
+            "ja": "ロレンス将軍やアルバート騎士らを率いて祖国マールを解放した王子。その後はティエ王女やセネト王子と行動を共にし、第21章・第38章・第40章を通じてガーゼル教団に抗う同盟軍の中核を担います。",
+            "vi": "Hoàng tử Vương quốc Mahl, người cùng Tướng Lawrence và Hiệp sĩ Albert giải phóng quê hương khỏi ách thống trị của Pyron trước khi liên minh với Công chúa Tia và Hoàng tử Sennet chống lại Giáo phái Gerxel suốt các Chương 21, 38 và 40."
         },
         "storyArc": {
-            "en": "Story leader in Canaan political scenes and deployed ally/boss entry in Map 40 (BM27).",
-            "ja": "カナン王宮の重要人物として物語を通じ登場し、最終章BM27にも名を連ねます。",
-            "vi": "Nhân vật trọng yếu tuyến chính trị Canaan, góp mặt tới tận Chương 40 (BM27).",
+            "en": "Prince of Mahl (GEVMSG11/20) and allied NPC/leader alongside Tia and Sennet in Maps 21, 38, and 40.",
+            "ja": "マール解放戦（GEVMSG11/20）および第21・38・40章でティエやセネトと共闘する重要人物。",
+            "vi": "Hoàng tử Mahl (GEVMSG11/20) đồng hành chiến đấu cùng Tia và Sennet qua Chương 21, 38, 40."
         },
         "endingNote": None,
     },
     130: {
-        "origin": {"en": "Kingdom of Salia / Razelia", "ja": "サリア王家／ラゼリア", "vi": "Hoàng tộc Salia / Razelia"},
-        "roleSummary": {"en": "High Saint & Guardian of Ancient Bloodlines", "ja": "大聖女クラリス", "vi": "Đại Thánh nữ giữ bí mật cổ đại"},
+        "origin": {"en": "Kingdom of Salia / Temple of Salia", "ja": "サリア王国・炎の神殿", "vi": "Vương quốc Salia / Đền Lửa"},
+        "roleSummary": {"en": "High Priestess & Mother of Martel, Frau & Verna", "ja": "大聖女・天馬三姉妹の母", "vi": "Đại Thánh nữ & Mẹ của Tam tỷ muội Thiên mã"},
         "biography": {
-            "en": "A revered Saint holding deep knowledge of the four holy dragons—Rachis, Mousa, Neuron, and Kranion—as well as the lineage of Yutona's chosen maidens. Claris guides Runan, Enteh, and Tia through the sacred mysteries binding Lieberia.",
-            "ja": "四聖竜とユトナの巫女たちにまつわる古代の真実を知る高潔な聖女。リュナンやエンテらに女神と邪神の秘密を解き明かします。",
-            "vi": "Bậc Thánh nữ nắm giữ chân lý về Tứ Thánh Long và dòng máu các Vu nữ của Yutona, dẫn lối Runan, Enteh và Tia khám phá bí mật cổ xưa của Lieberia.",
+            "en": "Revered High Priestess of the Fire Shrine in Salia, mother of the three Pegasus sisters Martel, Frau, and Verna, and keeper of lore concerning the Four Holy Dragons and Yutona's chosen maidens. She safeguards Katri during the Salian crisis and illuminates the legends of Agneyastra and Gerxel.",
+            "ja": "サリア神殿を守る高潔な大聖女であり、マーテル・フラウ・フェルナ三姉妹の母。四聖竜とユトナの巫女たちの真実を伝え、サリア動乱の中でカトリや解放軍を導きます。",
+            "vi": "Đại Thánh nữ canh giữ Đền Lửa Salia, mẹ của ba chị em Thiên mã Martel, Frau, Verna và người nắm giữ sử tích Tứ Thánh Long cùng Thánh kiếm *Agneyastra."
         },
         "storyArc": {
-            "en": "Pivotal lore Saint appearing in sacred-shrine dialogues and story pools across Acts 2–4.",
-            "ja": "中盤〜終盤の神殿イベントで真実を語る重要人物。",
-            "vi": "Nhân vật then chốt tiết lộ chân lý thần thoại trong các chương cuối.",
+            "en": "High Priestess in Salia & Temple dialogues across Acts 2–4 (MB1_MB110, MB1_MB132).",
+            "ja": "中盤〜終盤のサリア神殿・救出イベント（MB1_MB110・MB132）の重要人物。",
+            "vi": "Đại Thánh nữ xuất hiện trong chuỗi hội thoại Thần điện Salia ở Hồi 2–4."
         },
         "endingNote": None,
     },
     131: {
-        "origin": {"en": "Empire of Zemselia", "ja": "ゼムセリア帝国", "vi": "Đế quốc Zemselia"},
-        "roleSummary": {"en": "Black Paladin & Tragic Champion of Zemselia", "ja": "ゼムセリアの黒騎士シルヴァ", "vi": "Hắc Kỵ sĩ Silva xứ Zemselia"},
+        "origin": {"en": "Brahd / Kingdom of Salia", "ja": "ブラード／サリア王国", "vi": "Brahd / Vương quốc Salia"},
+        "roleSummary": {"en": "General Silva, Mother of San & Guardian of Tia", "ja": "サン（ブラード騎士）の母・女将軍シルヴァ", "vi": "Nữ tướng Silva, mẹ ruột của San"},
         "biography": {
-            "en": "A formidable Black Paladin of Zemselia riding alongside Kranion's awakening at Map 21. Bound by knightly duty and dark military orders, Silva crosses lances with Runan's vanguard before the Demon Dragon's altar.",
-            "ja": "第21章「魔竜クラニオン」にて黒き鎧を纏い立ちはだかるゼムセリアの騎士。邪竜覚醒の激戦区でリュナン軍を迎え撃ちます。",
-            "vi": "Hắc Kỵ sĩ lừng danh của Zemselia xuất trận bảo vệ tế đàn thức tỉnh Ma Long Kranion tại Chương 21.",
+            "en": "Stern female General from Brahd and biological mother of San, riding alongside Princess Tia and Prince Sennet as an allied NPC Paladin at Mt. Kranion in Map 21. During their emotional battlefield reunion, she reminds San that on the field they stand solely as proud soldiers.",
+            "ja": "ブラード出身の誇り高き女将軍にしてサンの実母。第21章ではティーエ王女とセネト王子を護衛する味方NPCとして駆け付け、再会した娘サンに「戦場に母娘はない」と厳しい軍人の矜持を示します。",
+            "vi": "Nữ tướng uy nghiêm xứ Brahd và là mẹ ruột của San. Tại Chương 21, bà hộ tống Công chúa Tia và Hoàng tử Sennet dưới dạng đồng minh NPC và căn dặn San phải giữ vững kỷ luật chiến trường."
         },
         "storyArc": {
-            "en": "Major Black Paladin boss in Map 21 (BM102) — The Demon Dragon Kranion.",
-            "ja": "第21章（BM102）「魔竜クラニオン」の主要ボス。",
-            "vi": "Boss chủ chốt Chương 21 (BM102) — Ma Long Kranion.",
-        },
-        "endingNote": None,
-    },
-    132: {
-        "origin": {"en": "Four Holy Dragons / Yutona Shrine", "ja": "聖神／ユトナの系譜", "vi": "Thánh thần / Truyền thuyết Yutona"},
-        "roleSummary": {"en": "Ancient Goddess & Divine Counterpart to Gerxel", "ja": "光の女神ミラドナ", "vi": "Nữ thần Ánh sáng Miradona"},
-        "biography": {
-            "en": "A radiant divine figure manifested in the final clash against Gerxel at Map 40, holding the unique Goddess class and sacred starlight power capable of opposing the Pretender God's darkness.",
-            "ja": "最終章「邪神と女神」の頂上決戦に関わる神秘の存在ミラドナ。邪神ガーゼルに対峙する女神の力を体現します。",
-            "vi": "Hóa thân Thần nữ huyền bí mang lớp nhân vật Nữ thần độc nhất, đối trọng ánh sáng thiêng liêng trước Tà thần Gerxel trong trận chiến cuối ở Chương 40.",
-        },
-        "storyArc": {
-            "en": "Divine figure linked to Map 40 (BM27) — Evil God and Goddess.",
-            "ja": "第40章（BM27）「邪神と女神」の象徴的存在。",
-            "vi": "Nhân vật thần thánh gắn với Chương 40 (BM27) — Tà thần và Nữ thần.",
+            "en": "Allied NPC Black Paladin guarding Princess Tia and speaking with San in Map 21 (BM102).",
+            "ja": "第21章（BM102）でティーエを守りサンと再会する味方NPC将軍。",
+            "vi": "Nữ tướng đồng minh bảo vệ Tia và hội ngộ con gái San ở Chương 21 (BM102)."
         },
         "endingNote": None,
     },
     133: {
-        "origin": {"en": "Kingdom of Canaan", "ja": "カナン王国", "vi": "Vương quốc Canaan"},
-        "roleSummary": {"en": "Canaan Wyvern Knight & Frontier Commander", "ja": "カナン竜騎士シオン", "vi": "Long Kỵ sĩ tiền tuyến Xyon"},
+        "origin": {"en": "Sophia / Kingdom of Canaan", "ja": "ソフィア／カナン軍", "vi": "Sophia / Quân Canaan"},
+        "roleSummary": {"en": "Canaan Wyvern Knight General & Brother of Theodora", "ja": "シオン将軍・セオドラの弟", "vi": "Đại tướng Long Kỵ sĩ, em trai Theodora"},
         "biography": {
-            "en": "An honorable Wyvern Knight commanding Canaan's frontier garrison in Map 20. Xyon clashes with Runan's vanguard as the Liberation Army pushes toward the imperial border.",
-            "ja": "第20章「国境の攻防」を守備するカナン竜騎士団の隊長。解放軍との激しい国境戦を指揮します。",
-            "vi": "Chỉ huy Long Kỵ sĩ trấn giữ biên giới Canaan ở Chương 20, trực tiếp giao chiến với tiên phong của Runan.",
+            "en": "Honorable Wyvern Knight General from Sophia and younger brother of Theodora. Stationed in Map 29 (Flag of the Sea Lion) to defend occupied Granada, Xyon holds his post with soldier's pride even as Holmes breaks through the harbor and Theodora arrives with word of Sophia's rebellion.",
+            "ja": "ソフィア出身の竜騎士将軍でありセオドラの弟。第29章「海獅子の旗」でグラナダ港を防衛し、ホームズ軍との激闘の中で姉セオドラからソフィア独立の報せを受けます。",
+            "vi": "Đại tướng Long Kỵ sĩ xuất thân từ Sophia và là em trai của Theodora. Ông chỉ huy phòng tuyến tại cảng Granada ở Chương 29 (Lá cờ Hải Sư) trước cuộc tổng tấn công của Holmes."
         },
         "storyArc": {
-            "en": "Boss of Map 20 (BM25) — Frontier Battle.",
-            "ja": "第20章（BM25）「国境の攻防」のボス。",
-            "vi": "Boss Chương 20 (BM25) — Chiến trận biên ải.",
+            "en": "Boss of Map 29 (BM105) — Flag of the Sea Lion (Granada).",
+            "ja": "第29章（BM105）「海獅子の旗」のボス。",
+            "vi": "Boss Chương 29 (BM105) — Lá cờ Hải Sư."
         },
         "endingNote": None,
     },
     134: {
-        "origin": {"en": "Kingdom of Canaan / Zemselia", "ja": "カナン竜騎士団", "vi": "Long Kỵ sĩ Canaan"},
-        "roleSummary": {"en": "Wyvern Knight Reinforcement Captain", "ja": "カナン竜騎士団・増援隊長シャルラン", "vi": "Đội trưởng viện binh Long Kỵ sĩ"},
+        "origin": {"en": "Sophia / Imperial Fleet", "ja": "ソフィア竜騎士隊", "vi": "Không quân Sophia"},
+        "roleSummary": {"en": "Wyvern Knight Reinforcement Captain from Sophia", "ja": "ソフィア出身の竜騎士隊長シャルラン", "vi": "Đội trưởng Long Kỵ sĩ viện binh xứ Sophia"},
         "biography": {
-            "en": "A flying captain leading Canaan's wyvern reinforcement wing in late-campaign engagements, swooping in to pressure Runan's flanks.",
-            "ja": "終盤の増援竜騎士隊を率いて空から解放軍を挟撃するカナン軍将校。",
-            "vi": "Sĩ quan chỉ huy phi đội viện binh rồng tấn công tập hậu quân giải phóng ở giai đoạn cuối chiến dịch.",
+            "en": "A fierce Wyvern Knight captain crying 'For Sophia!' as he leads a pincer aerial reinforcement squad against Holmes's ships during the Naval Battle of Granada in Map 28.",
+            "ja": "第28章「グラナダの海戦」にて「ソフィアのために！」と叫びながらホームズ艦隊を挟撃する増援竜騎士隊長。",
+            "vi": "Đội trưởng Long Kỵ sĩ hô vang danh dự quê hương Sophia khi dẫn phi đội đánh kẹp hạm đội Holmes trong trận Hải chiến Granada ở Chương 28."
         },
         "storyArc": {
-            "en": "Reinforcement Wyvern Knight commander in UDATAE90.",
-            "ja": "増援部隊（UDATAE90）の指揮官。",
-            "vi": "Chỉ huy quân tăng viện UDATAE90.",
+            "en": "Aerial reinforcement captain in Map 28 (BM107) — The Naval Battle of Granada.",
+            "ja": "第28章（BM107）「グラナダの海戦」の増援隊長。",
+            "vi": "Chỉ huy viện binh không chiến Chương 28 (BM107)."
         },
         "endingNote": None,
     },
     135: {
-        "origin": {"en": "Empire of Zemselia", "ja": "ゼムセリア帝国", "vi": "Đế quốc Zemselia"},
-        "roleSummary": {"en": "Imperial General Executing the Ghost Operation", "ja": "帝国将軍プラエバ", "vi": "Tướng Đế quốc chỉ huy Chiến dịch Bóng ma"},
+        "origin": {"en": "Empire of Zemselia / Imperial Navy", "ja": "ゼムセリア帝国海軍", "vi": "Hải quân Đế quốc Zemselia"},
+        "roleSummary": {"en": "General Commanding the Imperial Warships at Granada", "ja": "グラナダ海戦の帝国将軍プラエバ", "vi": "Tướng chỉ huy Hạm đội tại Hải chiến Granada"},
         "biography": {
-            "en": "A cold, calculating Zemselian General who orchestrates the deceptive night maneuver in Map 26A—staging phantom decoys and heavy siege lines to trap Runan's army.",
-            "ja": "第26章A「ゴースト作戦」を指揮する帝国将軍。偽装部隊と巧妙な包囲網でリュナン軍を翻弄します。",
-            "vi": "Vị tướng mưu mô của Zemselia chỉ huy Chiến dịch Bóng ma ở Chương 26A, dùng quân giả và hỏa lực vây hãm quân Runan.",
-        },
-        "storyArc": {
-            "en": "Boss of Map 26A (BM16) — Ghost Operation.",
-            "ja": "第26章A（BM16）「ゴースト作戦」のボス。",
-            "vi": "Boss Chương 26A (BM16) — Chiến dịch Bóng ma.",
-        },
-        "endingNote": None,
-    },
-    136: {
-        "origin": {"en": "Empire of Zemselia / Imperial Fleet", "ja": "ゼムセリア帝国海軍", "vi": "Hải quân Đế quốc Zemselia"},
-        "roleSummary": {"en": "Naval Commander at the Battle of Granada", "ja": "グラナダ海戦の帝国指揮官", "vi": "Chỉ huy hạm đội tại Hải chiến Granada"},
-        "biography": {
-            "en": "A hard-bitten Imperial Sergeant commanding boarding bridges and coastal artillery during the fierce sea battle off Granada in Map 28.",
-            "ja": "第28章「グラナダの海戦」で帝国艦隊を指揮し、ホームズ艦隊の上陸を迎え撃つ指揮官。",
-            "vi": "Chỉ huy lực lượng hải quân Đế quốc trong trận thủy chiến ác liệt tại vùng biển Granada ở Chương 28.",
+            "en": "Zemselian General commanding the heavily armed Imperial naval convoy off Granada in Map 28, facing Holmes's privateers at sea before falling aboard his flagship.",
+            "ja": "第28章「グラナダの海戦」で帝国艦隊を指揮し、ホームズ率いる海賊船団を海上で迎え撃つ帝国将軍。",
+            "vi": "Đại tướng Zemselia chỉ huy đoàn chiến hạm Đế quốc ngoài khơi Granada ở Chương 28, giao chiến ác liệt với thủy quân của Holmes."
         },
         "storyArc": {
             "en": "Boss of Map 28 (BM107) — The Naval Battle of Granada.",
             "ja": "第28章（BM107）「グラナダの海戦」のボス。",
-            "vi": "Boss Chương 28 (BM107) — Hải chiến Granada.",
+            "vi": "Boss Chương 28 (BM107) — Hải chiến Granada."
         },
         "endingNote": None,
     },
-    137: {
-        "origin": {"en": "Taurus Mountains, Welt", "ja": "ウェルト山岳地帯", "vi": "Vùng núi Taurus, Welt"},
-        "roleSummary": {"en": "Mountain Bandit Chief Preying on Welt Villages", "ja": "山賊の頭目ヤーザム", "vi": "Thủ lĩnh sơn tặc vùng Welt"},
+    136: {
+        "origin": {"en": "Kingdom of Canaan / Imperial Fleet", "ja": "カナン／帝国輸送船団", "vi": "Canaan / Hạm đội Đế quốc"},
+        "roleSummary": {"en": "Sergeant Guarding the Imperial Supply Ships", "ja": "西セネー海の守将ビスマルク", "vi": "Chỉ huy đoàn tàu tiếp vận Chương 27"},
         "biography": {
-            "en": "A ruthless brigand chieftain terrorizing Welt's frontier villages after the Kingdom's collapse. Yazam captures Enteh and blocks Runan's road in Map 2 until the liberation band storms his mountain gate.",
-            "ja": "ウェルト動乱に乗じて村々を襲う山賊団の首領。第2章で砦に立てこもり、エンテ救出と討伐に駆け付けたリュナンに討たれます。",
-            "vi": "Tên trùm sơn tặc lợi dụng thời loạn cướp phá làng mạc xứ Welt. Hắn cố thủ ở Chương 2 và bị đội quân non trẻ của Runan tiêu diệt.",
+            "en": "Dutiful Sergeant guarding the Imperial cargo fleet across the West Senay Sea in Map 27 (The Lion of the Sea), giving his life crying 'Long live Canaan!' as Holmes storms his ships.",
+            "ja": "第27章「海の獅子」で西セネー海を行く帝国輸送船団を守備し、「カナンに栄光あれ！」と叫んで散る忠義の守将。",
+            "vi": "Sĩ quan trung thành bảo vệ đoàn tàu tiếp vận trên Tây Biển Senay ở Chương 27 (Hải Sư), ngã xuống cùng tiếng hô 'Canaan vạn tuế!'."
         },
         "storyArc": {
-            "en": "Boss of Map 2 (BM02) — Subduing the Bandits.",
-            "ja": "第2章（BM02）「山賊討伐」のボス。",
-            "vi": "Boss Chương 2 (BM02) — Tiễu trừ sơn tặc.",
-        },
-        "endingNote": None,
-    },
-    138: {
-        "origin": {"en": "Gerxel Cult", "ja": "ガーゼル教団", "vi": "Giáo phái Gerxel"},
-        "roleSummary": {"en": "Shadow Bishop & Guenchaos's Right Hand", "ja": "グエンカオスの腹心・暗黒司祭ダゴン", "vi": "Hắc giám mục, tâm phúc của Guenchaos"},
-        "biography": {
-            "en": "An obsessive high priest of the Gerxel Cult who executes Guenchaos's kidnappings of sacred maidens across Welt and Salia. Dagon corners Runan at the cliffside fortress in Map 5 while seeking Enteh's hidden lineage.",
-            "ja": "教皇グエンカオスの側近としてユトナの巫女狩りを実行する冷酷な暗黒司祭。第5章「伝説を越えて」でリュナン軍の前に立ち塞がります。",
-            "vi": "Hắc giám mục tàn ác, cánh tay phải của Guenchaos trong âm mưu săn lùng các Vu nữ Yutona. Hắn chặn đánh Runan ở Chương 5.",
-        },
-        "storyArc": {
-            "en": "Boss of Map 5 (BM05) — Beyond the Legend.",
-            "ja": "第5章（BM05）「伝説を越えて」のボス。",
-            "vi": "Boss Chương 5 (BM05) — Vượt qua huyền thoại.",
-        },
-        "endingNote": None,
-    },
-    139: {
-        "origin": {"en": "Gerxel Cult", "ja": "ガーゼル教団", "vi": "Giáo phái Gerxel"},
-        "roleSummary": {"en": "Supreme Pontiff of Gerxel & Primary Antagonist", "ja": "ガーゼル教団教皇グエンカオス", "vi": "Giáo hoàng tối cao Giáo phái Gerxel"},
-        "biography": {
-            "en": "The cunning, manipulative Pontiff of the Gerxel Cult pulling the strings behind Zemselia's invasion and Canaan's civil strife. Desperate to shatter the ancient seal and resurrect the Pretender God Gerxel using the blood of the four maidens, Guenchaos orchestrates tragedies across the entire continent until his final defeat in Map 40.",
-            "ja": "ゼムセリア帝国とカナン王国を裏から操り、四人の巫女の力を奪って邪神ガーゼル復活を目論む教団最高指導者。物語全編を通じた最大の宿敵であり、第40章ガーゼル神殿で決着を迎えます。",
-            "vi": "Kẻ chủ mưu tối cao giật dây Đế quốc Zemselia và cuộc chiến toàn lục địa nhằm cướp đoạt huyết thống bốn Vu nữ để hồi sinh Tà thần Gerxel. Guenchaos là đối thủ truyền kiếp từ Chương 5 tới tận trận chiến cuối Chương 40.",
-        },
-        "storyArc": {
-            "en": "Main antagonist orchestrating the dark cult from Map 5 through the final confrontation in Map 40 (BM27).",
-            "ja": "第5章から最終章（BM27）まで大陸の裏で暗躍し続ける最大の黒幕。",
-            "vi": "Trùm phản diện xuyên suốt từ Chương 5 tới trận chiến cuối Chương 40 (BM27).",
-        },
-        "endingNote": None,
-    },
-    140: {
-        "origin": {"en": "Grand Duchy of Welt (Usurper Faction)", "ja": "ウェルト公国（コッダ派）", "vi": "Đại công quốc Welt (Phe phản nghịch)"},
-        "roleSummary": {"en": "Turncoat General Guarding the Welt River Crossing", "ja": "ドメス将軍", "vi": "Tướng phản bội trấn giữ bến sông Welt"},
-        "biography": {
-            "en": "A ruthless general serving Duke Codha's treasonous regime in Welt, Dommes commands heavy knights along the river fortifications in Map 6 to block Runan and Sasha from reaching the capital.",
-            "ja": "コッダ公に組してウェルト王都への道を閉ざす将軍。第6章「川を越えて」の橋頭堡を守り、リュナンとサシャの前進を阻みます。",
-            "vi": "Tướng dưới trướng Công tước Codha án ngữ phòng tuyến sông tại Chương 6 nhằm ngăn Runan và Công chúa Sasha trở về thủ đô Welt.",
-        },
-        "storyArc": {
-            "en": "Boss of Map 6 (BM06) — Across the River.",
-            "ja": "第6章（BM06）「川を越えて」のボス。",
-            "vi": "Boss Chương 6 (BM06) — Vượt sông.",
-        },
-        "endingNote": None,
-    },
-    141: {
-        "origin": {"en": "Grand Duchy of Welt", "ja": "ウェルト公国", "vi": "Đại công quốc Welt"},
-        "roleSummary": {"en": "Treacherous Minister Who Usurped the Throne of Welt", "ja": "ウェルト公国の簒奪者コッダ公", "vi": "Công tước phản thần cướp ngôi xứ Welt"},
-        "biography": {
-            "en": "Duke Codha exploited King Raphael's prolonged absence to stage a coup in Welt with Zemselian backing, forcing Princess Sasha and Queen Liza into exile. Runan liberates the capital in Map 7, breaking Codha's tyranny.",
-            "ja": "ゼムセリア帝国と通じ、国王ロファール不在の隙を突いてウェルトの政権を簒奪した逆臣。第7章「ウェルト解放」にてリュナンとサシャに王都を奪還され滅びます。",
-            "vi": "Kẻ phản thần cấu kết với Đế quốc, lợi dụng lúc Quốc vương Raphael vắng mặt để đảo chính chiếm quyền xứ Welt, khiến Sasha và Hoàng hậu Liza phải lưu vong. Hắn bị lật đổ khi Runan giải phóng kinh thành ở Chương 7.",
-        },
-        "storyArc": {
-            "en": "Primary Act 1 antagonist defeated in Map 7 (BM07) — Liberation of Welt.",
-            "ja": "第1部ウェルト編の宿敵。第7章（BM07）「ウェルト解放」のボス。",
-            "vi": "Phản diện chính Hồi 1, bị tiêu diệt ở Chương 7 (BM07) — Giải phóng Welt.",
-        },
-        "endingNote": None,
-    },
-    142: {
-        "origin": {"en": "Grand Duchy of Welt", "ja": "ウェルト公国", "vi": "Đại công quốc Welt"},
-        "roleSummary": {"en": "Bishop Complicit in Welt's Intrigue", "ja": "ウェルトの司祭レーニン", "vi": "Giám mục phe biến loạn ở Welt"},
-        "biography": {
-            "en": "A worldly Bishop tied to the Welt court crisis and early trial skirmishes, dispensing dark diplomacy alongside Codha's retainers.",
-            "ja": "ウェルト動乱やトライアル部隊に名を連ねる司祭。",
-            "vi": "Giám mục dính líu tới chính biến tại Welt và xuất hiện trong đội hình thử thách UDATAT10.",
-        },
-        "storyArc": {
-            "en": "Story dialogue speaker and Bishop opponent in UDATAT10.",
-            "ja": "ウェルト関連イベントおよびトライアルマップ（UDATAT10）に登場。",
-            "vi": "Nhân vật đối thoại tuyến Welt và đội hình thử thách UDATAT10.",
+            "en": "Boss of Map 27 (BM112) — The Lion of the Sea.",
+            "ja": "第27章（BM112）「海の獅子」のボス。",
+            "vi": "Boss Chương 27 (BM112) — Hải Sư."
         },
         "endingNote": None,
     },
     143: {
-        "origin": {"en": "Empire of Zemselia", "ja": "ゼムセリア帝国", "vi": "Đế quốc Zemselia"},
-        "roleSummary": {"en": "Chivalrous Gold Paladin of Zemselia, Brother-in-Arms to Garo & Holmes", "ja": "帝国聖騎士エルンスト", "vi": "Thánh Kỵ sĩ Vàng của Đế quốc Zemselia"},
+        "origin": {"en": "Kingdom of Canaan", "ja": "カナン王国", "vi": "Vương quốc Canaan"},
+        "roleSummary": {"en": "Gold Paladin Known as the 'Sword of Canaan'", "ja": "「カナンの剣」・黄金聖騎士エルンスト", "vi": "Hoàng Kim Thánh Kỵ Sĩ — 'Thanh kiếm của Canaan'"},
         "biography": {
-            "en": "A deeply honorable Gold Paladin sworn to the Zemselian throne yet disgusted by Governor Pavlov's brutality against coastal towns. Despite holding an ancient bond with his fallen comrade and honoring chivalry above all, Ernst dies dutifully defending Map 10 under the black standard of his empire.",
-            "ja": "非道な総督パブロフを軽蔑しながらも、祖国の騎士としての誇りと忠義を貫き通したゼムセリアの聖騎士。第10章「自由と正義」にて、自らの信念のままリュナン軍と全力で刃を交え散ります。",
-            "vi": "Vị Thánh Kỵ sĩ Vàng đầy nghĩa khí của Zemselia. Dù khinh ghét sự tàn bạo của Tổng trấn Pavlov, Ernst vẫn giữ trọn lời thề trung quân, ngã xuống đầy bi tráng trong trận chiến Chương 10.",
+            "en": "Chivalrous Gold Paladin known as the Sword of Canaan, deeply ashamed of Duke Pavlov's extortion at Fort Senay. Obeying Prince Barker's orders to withdraw from Map 10, Ernst later guards the gate of Castle Canaan in Map 34, dying proudly for Prince Barker, Julius, and Canaan's honor.",
+            "ja": "「カナンの剣」と称えられる高潔なゴールドナイト。第10章では総督パブロフの非道を恥じつつバルカ王子の命で撤退し、第34章「総力戦」ではカナン城門を死守して壮絶な最期を遂げます。",
+            "vi": "Hoàng Kim Thánh Kỵ Sĩ đầy khí phách mang danh hiệu 'Thanh kiếm của Canaan'. Sau khi rút quân theo lệnh Hoàng tử Barker ở Chương 10, Ernst dốc trọn tính mạng bảo vệ cổng thành Canaan tại Chương 34 cho tới hơi thở cuối cùng."
         },
         "storyArc": {
-            "en": "Noble tragic enemy boss of Map 10 (BM10) — Freedom and Justice.",
-            "ja": "第10章（BM10）「自由と正義」における誇り高き宿敵ボス。",
-            "vi": "Đối thủ bi tráng đầy nghĩa khí tại Chương 10 (BM10) — Tự do và Công lý.",
-        },
-        "endingNote": None,
-    },
-    144: {
-        "origin": {"en": "Empire of Zemselia (Senay Garrison)", "ja": "ゼムセリア帝国・セネー占領軍", "vi": "Đế quốc Zemselia (Đồn trú Senay)"},
-        "roleSummary": {"en": "Corrupt Duke Governing Senay", "ja": "セネー総督パブロフ", "vi": "Tổng trấn tham lam cai trị cảng Senay"},
-        "biography": {
-            "en": "The cowardly, cruel Zemselian governor ruling the occupied port of Senay with heavy taxes and terror. While forcing knights like Ernst to do his dirty work, Pavlov flees or falls when Runan breaks the Senay blockade in Map 10.",
-            "ja": "占領下のセネーで圧政を敷く卑劣な帝国総督。高潔なエルンストを前線へ送り出しながら自らの保身を図り、第10章で敗北します。",
-            "vi": "Tổng trấn hèn nhát và tàn bạo bóc lột dân chúng cảng Senay, đẩy những kỵ sĩ nghĩa khí như Ernst ra trận tuyến trước khi sụp đổ ở Chương 10.",
-        },
-        "storyArc": {
-            "en": "Co-antagonist of Map 10 (BM10) — Freedom and Justice.",
-            "ja": "第10章（BM10）「自由と正義」の占領軍総督。",
-            "vi": "Tổng trấn phản diện tại Chương 10 (BM10).",
-        },
-        "endingNote": None,
-    },
-    145: {
-        "origin": {"en": "Duchy of Selba / Canaan", "ja": "セルバ／カナン軍", "vi": "Selba / Quân Canaan"},
-        "roleSummary": {"en": "Duke & Selba Plains Garrison Commander", "ja": "セルバ草原の支配者カーネル", "vi": "Công tước chỉ huy chiến tuyến Thảo nguyên Selba"},
-        "biography": {
-            "en": "A tyrannical noble commander holding Selba Plains in Map 17 alongside bandits and Canaan soldiers while keeping Neyfa under heavy watch until Holmes arrives to aid Lionheart.",
-            "ja": "第17章セルバ草原でネイファの身柄を巡り戦うカナン・傭兵混成軍の指揮官。",
-            "vi": "Tướng chỉ huy đồn trú kiểm soát Thảo nguyên Selba ở Chương 17, đối đầu trực diện liên quân Holmes và Lionheart.",
-        },
-        "storyArc": {
-            "en": "Boss of Map 17 (BM11) — Warriors of the Plains / Selba Plains.",
-            "ja": "第17章（BM11）「草原の勇者／セルバ草原」のボス。",
-            "vi": "Boss Chương 17 (BM11) — Thảo nguyên Selba.",
+            "en": "Appears as northern commander in Map 10 (BM10) and dies heroically guarding Castle Canaan in Map 34 (BM17).",
+            "ja": "第10章（BM10）で撤退したのち、第34章（BM17）「総力戦」の城門を守る誇り高き敵将。",
+            "vi": "Rút lui ở Chương 10 (BM10) và làm trùm bảo vệ cổng thành Canaan đầy bi tráng tại Chương 34 (BM17)."
         },
         "endingNote": None,
     },
     147: {
         "origin": {"en": "Kingdom of Canaan", "ja": "カナン王国", "vi": "Vương quốc Canaan"},
-        "roleSummary": {"en": "Fourth Prince of Canaan & Mighty General of the Black Forest", "ja": "カナン第四王子・怪力の将バルバロッサ", "vi": "Tứ hoàng tử Canaan, Đại tướng Rừng Đen"},
+        "roleSummary": {"en": "General Known as the 'Shield of Canaan' & Stephanie's Uncle", "ja": "「カナンの盾」バルバロッサ将軍", "vi": "Đại tướng — 'Lá chắn của Canaan'"},
         "biography": {
-            "en": "Known for immense physical might and straightforward soldier's honor, Prince Barbarossa is the brother of Julius and Richard who commands the Black Forest blockade in Map 18. Trapped by Zemselian machinations, he falls defending his kingdom's border.",
-            "ja": "バハヌーク帝の息子でジュリアスやリチャードの兄弟にあたる猛将。愚直なまでに武人としての誇りを貫き、第18章「黒い森」でリュナン軍と激突して戦死します。",
-            "vi": "Tứ hoàng tử Canaan nổi danh với sức mạnh vô song và khí phách võ biền ngay thẳng. Ông chỉ huy phòng tuyến Rừng Đen ở Chương 18 và tử trận khi bảo vệ biên cương vương quốc.",
+            "en": "Towering General revered as the Shield of Canaan, uncle to Princess Stephanie and faithful comrade to Prince Barker. Defending Fort Balt in Map 18 with unwavering knightly resolve even against overwhelming odds, he refuses to yield an inch until his last breath.",
+            "ja": "「カナンの盾」と謳われた剛勇の将軍であり、エステファーネ王女の叔父、バルカ王子の忠友。第18章「黒い森」バルト要塞で退路を断ちながら最期まで砦を守り抜きました。",
+            "vi": "Đại tướng lừng danh với danh hiệu 'Lá chắn của Canaan', chú của Công chúa Stephanie và bằng hữu thân tín của Hoàng tử Barker. Ông tử thủ Pháo đài Balt ở Chương 18 tới hơi thở cuối vì danh dự quân nhân."
         },
         "storyArc": {
-            "en": "Boss of Map 18 (BM12) — The Black Forest.",
-            "ja": "第18章（BM12）「黒い森」のボス。",
-            "vi": "Boss Chương 18 (BM12) — Rừng Đen.",
+            "en": "Boss of Map 18 (BM12) — The Black Forest (Fort Balt).",
+            "ja": "第18章（BM12）「黒い森」バルト要塞のボス。",
+            "vi": "Boss Chương 18 (BM12) — Pháo đài Balt trong Rừng Đen."
         },
         "endingNote": None,
     },
     148: {
-        "origin": {"en": "Kingdom of Canaan / Frontier", "ja": "カナン王国国境軍", "vi": "Quân biên phòng Canaan"},
-        "roleSummary": {"en": "Frontier Garrison Sergeant", "ja": "国境部隊長パイク", "vi": "Đội trưởng tiền đồn biên giới"},
+        "origin": {"en": "Kingdom of Canaan", "ja": "カナン王国", "vi": "Vương quốc Canaan"},
+        "roleSummary": {"en": "Major Pike the Storm Under General Xyon", "ja": "シオン配下の部隊長パイク", "vi": "Thiếu tá Pike dưới quyền Tướng Xyon"},
         "biography": {
-            "en": "An armored border officer serving under Xyon along Canaan's frontier defenses in Map 20, holding choke points with heavy lances.",
-            "ja": "第20章「国境の攻防」でシオン隊の前衛を支えるカナン軍部隊長。",
-            "vi": "Sĩ quan giáp binh bảo vệ cửa ngõ biên giới dưới quyền Xyon trong Chương 20.",
+            "en": "Called 'Pike the Storm, Knight of Canaan', an armored officer serving under General Xyon at the western gate of Granada in Map 29, cut off from the main harbor when local citizens lock the gate.",
+            "ja": "「嵐のパイク」を名乗るカナンの将校。第29章「海獅子の旗」でシオン将軍の下でグラナダ西門を守り、ホームズ隊を迎え撃ちます。",
+            "vi": "Sĩ quan tự xưng 'Bão tố Pike, Kỵ sĩ xứ Canaan' phục vụ dưới trướng Tướng Xyon tại cổng tây cảng Granada trong trận Chương 29."
         },
         "storyArc": {
-            "en": "Sub-boss officer in Map 20 (BM25) — Frontier Battle.",
-            "ja": "第20章（BM25）「国境の攻防」の部隊長。",
-            "vi": "Phó tướng tại Chương 20 (BM25).",
-        },
-        "endingNote": None,
-    },
-    150: {
-        "origin": {"en": "Grand Duchy of Welt", "ja": "ウェルト公国", "vi": "Đại công quốc Welt"},
-        "roleSummary": {"en": "Bronze Paladin Serving the Gram Usurpation", "ja": "ウェルト辺境守備騎士エリッツ", "vi": "Kỵ sĩ Đồng phục vụ phe cướp ngôi Welt"},
-        "biography": {
-            "en": "Commanding a cavalry and bow detachment in Map 3, Eritz guards the road out of Welt's frontier while Runan recruits Julia, Enteh, and Kreiss/Arkis.",
-            "ja": "第3章「出会い」で街道を封鎖し、ウェルトを出立しようとするリュナン一行を阻む騎馬隊長。",
-            "vi": "Chỉ huy đội kỵ binh chặn đường tiến quân của Runan tại Chương 3.",
-        },
-        "storyArc": {
-            "en": "Boss of Map 3 (BM03) — The Encounter.",
-            "ja": "第3章（BM03）「出会い」のボス。",
-            "vi": "Boss Chương 3 (BM03) — Cuộc gặp gỡ.",
-        },
-        "endingNote": None,
-    },
-    151: {
-        "origin": {"en": "Gerxel Cult / Selba Plains", "ja": "ガーゼル教団", "vi": "Giáo phái Gerxel"},
-        "roleSummary": {"en": "Bishop Guarding Selba Shrine", "ja": "セルバ平原の司祭メリサール", "vi": "Giám mục trấn giữ khu vực Selba"},
-        "biography": {
-            "en": "A dark-aligned Bishop operating on the Selba Plains in Map 17 alongside Carnell and Neyfa's captors.",
-            "ja": "第17章セルバ草原に配置された教団側司祭。",
-            "vi": "Giám mục phe địch phối hợp với Carnell trong trận chiến Thảo nguyên Selba Chương 17.",
-        },
-        "storyArc": {
-            "en": "Sub-boss Bishop in Map 17 (BM11) — Selba Plains.",
-            "ja": "第17章（BM11）の敵司祭。",
-            "vi": "Phó tướng Giám mục tại Chương 17 (BM11).",
-        },
-        "endingNote": None,
-    },
-    152: {
-        "origin": {"en": "Welt Borderland", "ja": "ウェルト辺境砦", "vi": "Pháo đài biên giới Welt"},
-        "roleSummary": {"en": "Armor Knight Captain of Map 1", "ja": "第1章の重騎士ルース", "vi": "Kỵ sĩ Thiết giáp trấn giữ Chương 1"},
-        "biography": {
-            "en": "An armored garrison captain occupying the starting border fort of Welt in Map 1. Serving as Runan's very first boss battle, Russ falls when Kreiss, Arkis, and Garo breach the gate.",
-            "ja": "第1章「ウェルト到着」の砦を守るアーマーナイト。リュナンにとって初陣の相手となる指揮官です。",
-            "vi": "Đội trưởng Thiết giáp binh trấn giữ pháo đài đầu tiên tại Chương 1, đối thủ trùm mở màn hành trình của Runan.",
-        },
-        "storyArc": {
-            "en": "First boss of the campaign in Map 1 (BM01) — Arrival at Welt.",
-            "ja": "第1章（BM01）「ウェルト到着」の最初のボス。",
-            "vi": "Boss đầu tiên của chiến dịch tại Chương 1 (BM01) — Đặt chân tới Welt.",
-        },
-        "endingNote": None,
-    },
-    154: {
-        "origin": {"en": "Empire of Zemselia", "ja": "ゼムセリア帝国", "vi": "Đế quốc Zemselia"},
-        "roleSummary": {"en": "Imperial Commander Referenced in Army Rosters", "ja": "帝国将軍パイロン", "vi": "Tướng Đế quốc Pyron"},
-        "biography": {
-            "en": "Commander Pyron lends his name to the Imperial Pyron Corps active in mid-to-late continental campaigns.",
-            "ja": "帝国軍「パイロン軍団」を率いる帝国将校として設定に名を連ねます。",
-            "vi": "Vị tướng Đế quốc gắn tên với quân đoàn Pyron trong dữ liệu lực lượng Zemselia.",
-        },
-        "storyArc": {
-            "en": "Commander figure of the Pyron Imperial Corps.",
-            "ja": "パイロン軍団の指揮官枠。",
-            "vi": "Nhân vật chỉ huy danh nghĩa quân đoàn Pyron.",
+            "en": "Sub-boss officer in Map 29 (BM105) — Flag of the Sea Lion.",
+            "ja": "第29章（BM105）「海獅子の旗」の敵将。",
+            "vi": "Phó tướng tại Chương 29 (BM105)."
         },
         "endingNote": None,
     },
     155: {
-        "origin": {"en": "Empire of Zemselia", "ja": "ゼムセリア帝国", "vi": "Đế quốc Zemselia"},
-        "roleSummary": {"en": "Duke & Sea-Serpent Commander of Senay Fortress", "ja": "セネー砦の猛将アハブ公", "vi": "Công tước chỉ huy pháo đài biển Senay"},
+        "origin": {"en": "Empire of Zemselia / Occupied Salia", "ja": "ゼムセリア帝国・サリア執政", "vi": "Đế quốc Zemselia / Thống đốc Salia"},
+        "roleSummary": {"en": "Viceroy Ruling Old Castle Salia", "ja": "サリア古城の支配者アハブ", "vi": "Thống đốc Ahab chiếm giữ Thành cổ Salia"},
         "biography": {
-            "en": "A fierce Zemselian noble holding the coastal fortress of Senay in Map 13, commanding pegasus knights and pirates to contest Holmes's fleet.",
-            "ja": "第13章「セネーの海蛇」で沿岸砦を固め、ホームズ隊の前に立ちはだかる帝国公爵。",
-            "vi": "Công tước Zemselia chỉ huy pháo đài ven biển Senay ở Chương 13, đối đầu trực diện hải đội Holmes.",
+            "en": "Usurping Zemselian Viceroy ruling occupied Old Castle Salia in Map 23 (Tears of the Maiden), keeping King Dagnell and Queen Maria locked in the castle dungeons while holding Rishel hostage until Holmes breaks in.",
+            "ja": "第23章「王女の涙」でサリア古城を支配していた帝国の執政アハブ。ダグネル国王と王妃を地下牢に幽閉しリシュエルを脅迫していましたが、ホームズ隊に討たれます。",
+            "vi": "Viên thống đốc tàn bạo chiếm đóng Thành cổ Salia ở Chương 23 (Giọt lệ Công chúa), giam giữ Vua Dagnell và Vương hậu dưới ngục tối cho tới khi bị Holmes tiêu diệt."
         },
         "storyArc": {
-            "en": "Boss of Map 13 (BM106) — The Sea Serpent of Senay.",
-            "ja": "第13章（BM106）「セネーの海蛇」のボス。",
-            "vi": "Boss Chương 13 (BM106) — Hải xà thành Senay.",
+            "en": "Boss of Map 23 (BM103) — Tears of the Maiden (Old Castle Salia).",
+            "ja": "第23章（BM103）「王女の涙」サリア古城のボス。",
+            "vi": "Boss Chương 23 (BM103) — Thành cổ Salia."
         },
         "endingNote": None,
     },
     158: {
         "origin": {"en": "Kingdom of Canaan", "ja": "カナン王国", "vi": "Vương quốc Canaan"},
-        "roleSummary": {"en": "General Holding the Two Paths of Canaan", "ja": "第9章の敵将ケイモス", "vi": "Tướng trấn ải ngã rẽ Chương 9"},
+        "roleSummary": {"en": "General Holding the Two Paths After Split 1", "ja": "第9章の敵将ケイモス", "vi": "Đại tướng trấn giữ Chương 9"},
         "biography": {
-            "en": "A veteran General commanding armored Canaan knights at the mountain divide in Map 9, defending the eastern approach shortly before the first party split.",
-            "ja": "第9章「ふたつの道」の要衝を守備し、リュナン軍の進路を塞ぐ重鎮将軍。",
-            "vi": "Đại tướng dày dạn trấn giữ cửa ải phân nhánh Chương 9 trước đợt chia quân đầu tiên.",
+            "en": "Veteran General commanding Canaan knights along the frontier pass in Map 9 (Two Paths) right after the first army split. He despises Bishop Dagon's dark cult sorcery yet fights loyally for Canaan until his fall.",
+            "ja": "第1回部隊編成後の第9章「ふたつの道」を守備するカナン将軍。ダゴン司祭の暗黒魔道を嫌悪しながらもカナンへの忠義を貫いて戦います。",
+            "vi": "Đại tướng dày dạn trấn giữ Chương 9 (Hai ngả đường) ngay sau đợt chia quân đầu tiên. Dù khinh miệt tà thuật của Dagon, ông vẫn chiến đấu trung thành với Canaan."
         },
         "storyArc": {
             "en": "Boss of Map 9 (BM90) — Two Paths.",
             "ja": "第9章（BM90）「ふたつの道」のボス。",
-            "vi": "Boss Chương 9 (BM90) — Hai ngả đường.",
+            "vi": "Boss Chương 9 (BM90) — Hai ngả đường."
         },
         "endingNote": None,
     },
@@ -1903,32 +1599,32 @@ STORY_BOSS_LORE: dict[int, dict[str, Any]] = {
         "endingNote": None,
     },
     161: {
-        "origin": {"en": "Gerxel Cult / Taurus Caves", "ja": "ガーゼル教団", "vi": "Giáo phái Gerxel"},
-        "roleSummary": {"en": "Shadow Bishop of the Taurus Underground", "ja": "トーラス洞窟の暗黒司祭クヌード", "vi": "Hắc giám mục Hang động Taurus"},
+        "origin": {"en": "Gerxel Cult", "ja": "ガーゼル教団", "vi": "Giáo phái Gerxel"},
+        "roleSummary": {"en": "Shadow Bishop of Salia Border Village (Map 19)", "ja": "第19章サリアの村の暗黒司祭クヌード", "vi": "Hắc giám mục tại Làng biên giới Salia (Chương 19)"},
         "biography": {
-            "en": "A fanatical Shadow Bishop leading cult summoners inside the dark Taurus Caves in Map 11, opposing Holmes's expedition.",
-            "ja": "第11章「レダの魔導師／トーラスの洞窟」で暗黒魔法と召喚術を操る教団の司祭。",
-            "vi": "Hắc giám mục cuồng tín chỉ huy triệu hồi sư trong Hang động Taurus ở Chương 11, chặn bước đoàn quân Holmes.",
+            "en": "Shadow Bishop of the Gerxel Cult commanding dark cultists alongside Sierra's Sonnenblume squadron at Salia Border Village in Map 19 (A Chance Encounter), where he is scolded by Sierra and slain by Runan's vanguard.",
+            "ja": "第19章「思いがけぬ出会い」でシエラ率いるゾネンブルーメと連携し、サリアの村を襲撃するガーゼル教団の暗黒司祭。",
+            "vi": "Hắc giám mục của Giáo phái Gerxel chỉ huy tà tăng phối hợp cùng đội Sonnenblume của Sierra tấn công Làng biên giới Salia ở Chương 19."
         },
         "storyArc": {
-            "en": "Boss of Map 11 (BM61) — The Mage of Leda / Taurus Caves.",
-            "ja": "第11章（BM61）のボス。",
-            "vi": "Boss Chương 11 (BM61) — Hang động Taurus.",
+            "en": "Boss of Map 19 (BM92) — A Chance Encounter (Salia Border Village).",
+            "ja": "第19章（BM92）「思いがけぬ出会い」のボス。",
+            "vi": "Boss Chương 19 (BM92) — Cuộc hội ngộ tình cờ."
         },
         "endingNote": None,
     },
     162: {
-        "origin": {"en": "Gerxel Cult / Canaan", "ja": "ガーゼル教団／カナン", "vi": "Giáo phái Gerxel / Canaan"},
-        "roleSummary": {"en": "Dark Witch & Former Guardian/Captor Around Rishel and Maerchen", "ja": "暗黒の魔女カルラ", "vi": "Ma nữ Hắc ám Carla"},
+        "origin": {"en": "Gerxel Cult", "ja": "ガーゼル教団", "vi": "Giáo phái Gerxel"},
+        "roleSummary": {"en": "Dark Witch & Shigen's Biological Mother", "ja": "暗黒の魔女カルラ・シゲンの実母", "vi": "Ma nữ Hắc ám Carla & Mẹ ruột của Shigen"},
         "biography": {
-            "en": "A dangerous Dark Witch of the Gerxel Cult who wields black magic in Map 26B alongside Canaan's defenders, haunting the dark lineage secrets surrounding Rishel and the cult's bloodline experiments.",
-            "ja": "「暗黒の魔女」の異名を持つガーゼル教団の魔女。第26章B「黒の御子」にて邪悪な呪法を操り、解放軍の前に立ち塞がります。",
-            "vi": "Phù thủy hắc ám mang danh hiệu 'Ma nữ Hắc ám' của Giáo phái Gerxel, thống lĩnh ma thuật tà ác tại Chương 26B — Đứa con của Bóng tối.",
+            "en": "Dangerous Dark Witch of the Gerxel Cult, biological mother of Shigen (whom she knew as Teo before leaving him on Yr), and longtime figure in Zieg's life. Having assassinated Emperor Bahanuk and framed Prince Barker, Carla commands Gerxel's inner sanctum in Maps 38, 39, and 40.",
+            "ja": "「暗黒の魔女」と恐れられるガーゼル教団の幹部であり、かつてユールへ置いてきたシゲン（テオ）の実母にしてジークの縁者。カナン皇帝バハヌークを暗殺してバルカに罪を着せ、第38〜40章の神殿決戦で立ち塞がります。",
+            "vi": "Phù thủy hắc ám của Giáo phái Gerxel, đồng thời là mẹ ruột của Shigen (từng đặt tên anh là Teo) và người gắn bó quá khứ với Zieg. Sau khi hạ sát Hoàng đế Bahanuk và vu oan cho Barker, ả trấn giữ nội điện Gerxel suốt các Chương 38, 39 và 40."
         },
         "storyArc": {
-            "en": "Boss of Map 26B (BM19) — The Black Scion.",
-            "ja": "第26章B（BM19）「黒の御子」のボス。",
-            "vi": "Boss Chương 26B (BM19) — Hậu duệ Bóng tối.",
+            "en": "Cult Witch appearing in Maps 38 (BM32), 39 (BM31), and 40 (BM27) and confronting Shigen.",
+            "ja": "第38章（BM32）・第39章（BM31）・第40章（BM27）に登場する魔女。",
+            "vi": "Ma nữ xuất hiện tại Chương 38, 39 và 40, có đối thoại trực tiếp với Shigen."
         },
         "endingNote": None,
     },
@@ -1963,242 +1659,242 @@ STORY_BOSS_LORE: dict[int, dict[str, Any]] = {
         "endingNote": None,
     },
     167: {
-        "origin": {"en": "Gerxel Cult / Brahd", "ja": "ガーゼル教団", "vi": "Giáo phái Gerxel"},
-        "roleSummary": {"en": "Summoner Supporting Mars Harbor Defenders", "ja": "マルス港の召喚師ドルク", "vi": "Triệu hồi sư yểm trợ cảng Mars"},
+        "origin": {"en": "Gerxel Cult", "ja": "ガーゼル教団", "vi": "Giáo phái Gerxel"},
+        "roleSummary": {"en": "Summoner Leading the Port Mars Vanguard", "ja": "マルス港の召喚師ドルク", "vi": "Triệu hồi sư trấn giữ Cảng Mars"},
         "biography": {
-            "en": "A cult Summoner deployed alongside General Zepp at Mars Harbor in Map 12, reinforcing the garrison with summoned creatures.",
-            "ja": "第12章「マルスの港」でゼップ将軍に同行し、魔物を呼び出す暗黒召喚師。",
-            "vi": "Triệu hồi sư phối hợp cùng Tướng Zepp trấn giữ Cảng Mars trong Chương 12.",
+            "en": "Gerxel Cult Summoner reinforcing the occupied Port Mars garrison in Map 12, conjuring skeletons and monsters against Holmes's landing force.",
+            "ja": "第12章「ブラードの青年／マルスの港」にて、占拠されたマルスの港へ増援として現れ魔物を召喚する暗黒召喚師。",
+            "vi": "Triệu hồi sư của Giáo phái Gerxel xuất hiện chi viện tại Cảng Mars ở Chương 12, triệu hồi ma vật ngăn chặn đội Holmes."
         },
         "storyArc": {
-            "en": "Sub-boss Summoner in Map 12 (BM65) — Mars Harbor.",
-            "ja": "第12章（BM65）の敵召喚師。",
-            "vi": "Phó tướng Triệu hồi sư Chương 12 (BM65).",
+            "en": "Reinforcement Summoner boss in Map 12 (BM65) — Port Mars.",
+            "ja": "第12章（BM65）マルス港の増援ボス。",
+            "vi": "Trùm Triệu hồi sư tăng viện Chương 12 (BM65)."
         },
         "endingNote": None,
     },
     168: {
-        "origin": {"en": "Selba Plains", "ja": "セルバ草原", "vi": "Thảo nguyên Selba"},
-        "roleSummary": {"en": "Bandit Chief Raiding Selba Plains", "ja": "セルバ草原の盗賊頭ポエム", "vi": "Thủ lĩnh phỉ cướp Thảo nguyên Selba"},
+        "origin": {"en": "Selba Plains / Bandit Fleet", "ja": "セルバ草原", "vi": "Thảo nguyên Selba"},
+        "roleSummary": {"en": "Bandit Chief & Brother of Maerchen", "ja": "セルバ草原の盗賊頭・メルヘンの兄弟", "vi": "Thủ lĩnh phỉ cướp & Anh em của Maerchen"},
         "biography": {
-            "en": "A opportunistic bandit chief leading mounted raiders across Selba Plains during the Map 17 battle.",
-            "ja": "第17章セルバ草原の混乱に乗じて出現する馬賊・山賊の頭目。",
-            "vi": "Thủ lĩnh thảo khấu hoành hành trên Thảo nguyên Selba ở Chương 17.",
+            "en": "Opportunistic bandit chief and proud brother of the pirate Maerchen, leading raiders across Selba Plains during Map 17.",
+            "ja": "第17章セルバ草原に出現する盗賊団の頭目であり、大海賊メルヘンの兄弟。",
+            "vi": "Thủ lĩnh thảo khấu hoành hành trên Thảo nguyên Selba ở Chương 17 và là anh em của hải tặc Maerchen."
         },
         "storyArc": {
             "en": "Sub-boss Chief in Map 17 (BM11) — Selba Plains.",
             "ja": "第17章（BM11）の盗賊頭。",
-            "vi": "Phó tướng sơn tặc Chương 17 (BM11).",
+            "vi": "Phó tướng sơn tặc Chương 17 (BM11)."
         },
         "endingNote": None,
     },
     169: {
-        "origin": {"en": "Empire of Zemselia (Mars Harbor)", "ja": "ゼムセリア帝国", "vi": "Đế quốc Zemselia"},
-        "roleSummary": {"en": "General Occupying Mars Harbor", "ja": "マルス港の司令官ゼップ", "vi": "Tướng Đế quốc chiếm giữ Cảng Mars"},
+        "origin": {"en": "Empire of Zemselia / Fort Halfa", "ja": "ゼムセリア帝国・ハルファ砦", "vi": "Đế quốc Zemselia / Pháo đài Halfa"},
+        "roleSummary": {"en": "General Commanding Fort Halfa in the Arcana Desert", "ja": "ハルファ砦の司令官ゼップ", "vi": "Tướng Đế quốc trấn giữ Pháo đài Halfa"},
         "biography": {
-            "en": "The armored Zemselian General commanding the Mars Harbor garrison in Map 12. Defeated when Holmes and Attrom liberate the port from imperial control.",
-            "ja": "第12章「ブラードの青年／マルスの港」の守備総督。ホームズとアトロムの前に敗北します。",
-            "vi": "Tổng chỉ huy Đế quốc giữ cảng Mars ở Chương 12, bại trận trước cuộc tập kích của Holmes và Attrom.",
+            "en": "Armored Zemselian General eager for battle who commands Fort Halfa in the Arcana Desert during Map 25 (Desert Storm), leading the Condor Wyvern Squad against Runan's desert march.",
+            "ja": "第25章「砂嵐」のアルカナ砂漠・ハルファ砦を守るゼムセリア将軍。戦場への復帰に逸りながら、シモンらコンドル小隊を率いてリュナン軍を迎え撃ちます。",
+            "vi": "Tướng Zemselia trấn giữ Pháo đài Halfa giữa Sa mạc Arcana ở Chương 25 (Bão sa mạc), chỉ huy Phi đội Condor chặn bước đoàn quân Runan."
         },
         "storyArc": {
-            "en": "Boss of Map 12 (BM65) — The Youth from Brahd / Mars Harbor.",
-            "ja": "第12章（BM65）「ブラードの青年／マルスの港」のボス。",
-            "vi": "Boss Chương 12 (BM65) — Cảng Mars.",
+            "en": "Boss of Map 25 (BM28) — Desert Storm (Arcana Desert & Fort Halfa).",
+            "ja": "第25章（BM28）「砂嵐」（アルカナ砂漠・ハルファ砦）のボス。",
+            "vi": "Boss Chương 25 (BM28) — Bão sa mạc."
         },
         "endingNote": None,
     },
     170: {
-        "origin": {"en": "Zemselian / Cult Vanguard", "ja": "竜騎士小隊", "vi": "Phi đội Long Kỵ sĩ"},
-        "roleSummary": {"en": "Wyvern Knight Captain at Town of Oaks", "ja": "オークスの竜騎士シモン", "vi": "Đội trưởng Long Kỵ sĩ tại Oaks"},
+        "origin": {"en": "Sophia / Condor Squad", "ja": "ソフィア・コンドル小隊", "vi": "Sophia / Phi đội Condor"},
+        "roleSummary": {"en": "Leader of the Five-Man Condor Wyvern Squad (Map 25)", "ja": "コンドル小隊隊長・竜騎士シモン", "vi": "Đội trưởng Phi đội Long Kỵ sĩ Condor (Chương 25)"},
         "biography": {
-            "en": "Leader of the five Wyvern Knight brothers guarding Eisenbach in the Town of Oaks in Map 14, striking from the air with killer lances.",
-            "ja": "第14章オークスの街で司祭エーゼンバッハを護衛する五人竜騎士部隊の筆頭。",
-            "vi": "Thủ lĩnh năm anh em Long Kỵ sĩ hộ tống Giám mục Eisenbach trong trận chiến thị trấn Oaks Chương 14.",
+            "en": "Captain of the five-brother Condor Squad of Wyvern Knights from Sophia serving under General Zepp at Fort Halfa in Map 25 (Desert Storm).",
+            "ja": "第25章「砂嵐」でゼップ将軍の指揮下に入り、空からリュナン軍に襲いかかるソフィア出身の竜騎士部隊「コンドル小隊」隊長。",
+            "vi": "Đội trưởng Phi đội Condor gồm năm anh em Long Kỵ sĩ xứ Sophia chiến đấu dưới trướng Tướng Zepp ở Chương 25 (Bão sa mạc)."
         },
         "storyArc": {
-            "en": "Aerial captain in Map 14 (BM55) — Town of Oaks.",
-            "ja": "第14章（BM55）の竜騎士隊長。",
-            "vi": "Phó tướng Long Kỵ sĩ Chương 14 (BM55).",
+            "en": "Aerial captain in Map 25 (BM28) — Desert Storm.",
+            "ja": "第25章（BM28）「砂嵐」の竜騎士隊長。",
+            "vi": "Phó tướng Long Kỵ sĩ Chương 25 (BM28)."
         },
         "endingNote": None,
     },
     171: {
-        "origin": {"en": "Zemselian / Cult Vanguard", "ja": "竜騎士小隊", "vi": "Phi đội Long Kỵ sĩ"},
-        "roleSummary": {"en": "Wyvern Knight Guarding Town of Oaks", "ja": "オークスの竜騎士アンデレ", "vi": "Long Kỵ sĩ tại Oaks"},
+        "origin": {"en": "Sophia / Condor Squad", "ja": "ソフィア・コンドル小隊", "vi": "Sophia / Phi đội Condor"},
+        "roleSummary": {"en": "Wyvern Knight of the Condor Squad (Map 25)", "ja": "コンドル小隊の竜騎士アンデレ", "vi": "Long Kỵ sĩ Phi đội Condor (Chương 25)"},
         "biography": {
-            "en": "One of the five Wyvern Knight captains supporting Eisenbach above the roofs of Oaks in Map 14.",
-            "ja": "第14章オークスの街でシモンらと連携してホームズ隊を襲う竜騎士の一人。",
-            "vi": "Một trong năm thủ lĩnh Long Kỵ sĩ bảo vệ Eisenbach tại thị trấn Oaks Chương 14.",
+            "en": "One of the five Condor Squad Wyvern Knights serving under Captain Simon and General Zepp in the Arcana Desert in Map 25.",
+            "ja": "第25章アルカナ砂漠の決戦でシモン隊長・ゼップ将軍と共に戦うコンドル小隊の竜騎士。",
+            "vi": "Một trong năm Long Kỵ sĩ Phi đội Condor chiến đấu cùng Đội trưởng Simon giữa Sa mạc Arcana Chương 25."
         },
         "storyArc": {
-            "en": "Sub-boss Wyvern Knight in Map 14 (BM55) — Town of Oaks.",
-            "ja": "第14章（BM55）の竜騎士。",
-            "vi": "Phó tướng Long Kỵ sĩ Chương 14 (BM55).",
+            "en": "Sub-boss Wyvern Knight in Map 25 (BM28) — Desert Storm.",
+            "ja": "第25章（BM28）「砂嵐」の竜騎士。",
+            "vi": "Phó tướng Long Kỵ sĩ Chương 25 (BM28)."
         },
         "endingNote": None,
     },
     172: {
-        "origin": {"en": "Zemselian / Cult Vanguard", "ja": "竜騎士小隊", "vi": "Phi đội Long Kỵ sĩ"},
-        "roleSummary": {"en": "Wyvern Knight Guarding Town of Oaks", "ja": "オークスの竜騎士ピリポ", "vi": "Long Kỵ sĩ tại Oaks"},
+        "origin": {"en": "Sophia / Condor Squad", "ja": "ソフィア・コンドル小隊", "vi": "Sophia / Phi đội Condor"},
+        "roleSummary": {"en": "Wyvern Knight of the Condor Squad (Map 25)", "ja": "コンドル小隊の竜騎士ピリポ", "vi": "Long Kỵ sĩ Phi đội Condor (Chương 25)"},
         "biography": {
-            "en": "A Wyvern Knight captain of the Oaks aerial squadron protecting Eisenbach in Map 14.",
-            "ja": "第14章オークスの街を守備する五人竜騎士部隊の一角。",
-            "vi": "Thành viên phi đội năm Long Kỵ sĩ bảo vệ Eisenbach ở Chương 14.",
+            "en": "Wyvern Knight of Captain Simon's Condor Squad deployed over the Arcana Desert in Map 25, wryly remarking on Zepp's eagerness to fight.",
+            "ja": "第25章「砂嵐」でシモン小隊の一員として砂漠上空を飛ぶ竜騎士。",
+            "vi": "Thành viên Phi đội Condor của Simon xuất kích trên bầu trời Sa mạc Arcana ở Chương 25."
         },
         "storyArc": {
-            "en": "Sub-boss Wyvern Knight in Map 14 (BM55) — Town of Oaks.",
-            "ja": "第14章（BM55）の竜騎士。",
-            "vi": "Phó tướng Long Kỵ sĩ Chương 14 (BM55).",
+            "en": "Sub-boss Wyvern Knight in Map 25 (BM28) — Desert Storm.",
+            "ja": "第25章（BM28）「砂嵐」の竜騎士。",
+            "vi": "Phó tướng Long Kỵ sĩ Chương 25 (BM28)."
         },
         "endingNote": None,
     },
     173: {
-        "origin": {"en": "Zemselian / Cult Vanguard", "ja": "竜騎士小隊", "vi": "Phi đội Long Kỵ sĩ"},
-        "roleSummary": {"en": "Wyvern Knight Guarding Town of Oaks", "ja": "オークスの竜騎士トマス", "vi": "Long Kỵ sĩ tại Oaks"},
+        "origin": {"en": "Sophia / Condor Squad", "ja": "ソフィア・コンドル小隊", "vi": "Sophia / Phi đội Condor"},
+        "roleSummary": {"en": "Wyvern Knight of the Condor Squad (Map 25)", "ja": "コンドル小隊の竜騎士トマス", "vi": "Long Kỵ sĩ Phi đội Condor (Chương 25)"},
         "biography": {
-            "en": "One of the five aerial mercenaries hired to shield Eisenbach's slave ring at the Town of Oaks in Map 14.",
-            "ja": "第14章オークスの街に出現する竜騎士隊長の一人。",
-            "vi": "Một trong năm thủ lĩnh Long Kỵ sĩ đánh thuê canh gác thị trấn Oaks Chương 14.",
+            "en": "Homesick Wyvern Knight of Captain Simon's Condor Squad fighting in the Arcana Desert during Map 25, wishing to return home to Sophia before he falls.",
+            "ja": "第25章「砂嵐」に出撃するコンドル小隊の竜騎士。故郷ソフィアへの帰還を願いながら戦場で散ります。",
+            "vi": "Long Kỵ sĩ thuộc Phi đội Condor xuất chiến tại Sa mạc Arcana Chương 25, luôn mong ngày trở về quê hương Sophia."
         },
         "storyArc": {
-            "en": "Sub-boss Wyvern Knight in Map 14 (BM55) — Town of Oaks.",
-            "ja": "第14章（BM55）の竜騎士。",
-            "vi": "Phó tướng Long Kỵ sĩ Chương 14 (BM55).",
+            "en": "Sub-boss Wyvern Knight in Map 25 (BM28) — Desert Storm.",
+            "ja": "第25章（BM28）「砂嵐」の竜騎士。",
+            "vi": "Phó tướng Long Kỵ sĩ Chương 25 (BM28)."
         },
         "endingNote": None,
     },
     174: {
-        "origin": {"en": "Zemselian / Cult Vanguard", "ja": "竜騎士小隊", "vi": "Phi đội Long Kỵ sĩ"},
-        "roleSummary": {"en": "Wyvern Knight Guarding Town of Oaks", "ja": "オークスの竜騎士マルコ", "vi": "Long Kỵ sĩ tại Oaks"},
+        "origin": {"en": "Sophia / Condor Squad", "ja": "ソフィア・コンドル小隊", "vi": "Sophia / Phi đội Condor"},
+        "roleSummary": {"en": "Compassionate Wyvern Knight of the Condor Squad (Map 25)", "ja": "コンドル小隊の竜騎士マルコ", "vi": "Long Kỵ sĩ Phi đội Condor (Chương 25)"},
         "biography": {
-            "en": "The fifth Wyvern Knight captain flying over the Town of Oaks in Map 14 to cover Eisenbach's escape.",
-            "ja": "第14章オークスの街で他4名の竜騎士と共に空を駆ける指揮官。",
-            "vi": "Long Kỵ sĩ thứ năm trong phi đội hộ vệ Eisenbach tại trận Oaks Chương 14.",
+            "en": "Fifth Wyvern Knight of the Condor Squad in Map 25 who kindly escorts a stranded girl to safety and pays for her room and board at the village before joining battle in the Arcana Desert.",
+            "ja": "第25章「砂嵐」で出撃する前に迷子の少女を村へ送り届け、宿代まで気前よく払った心優しいコンドル小隊の竜騎士。",
+            "vi": "Long Kỵ sĩ thứ năm của Phi đội Condor ở Chương 25, người ân cần đưa một cô gái đi lạc về làng tá túc an toàn trước khi xung trận."
         },
         "storyArc": {
-            "en": "Sub-boss Wyvern Knight in Map 14 (BM55) — Town of Oaks.",
-            "ja": "第14章（BM55）の竜騎士。",
-            "vi": "Phó tướng Long Kỵ sĩ Chương 14 (BM55).",
+            "en": "Sub-boss Wyvern Knight in Map 25 (BM28) — Desert Storm.",
+            "ja": "第25章（BM28）「砂嵐」の竜騎士。",
+            "vi": "Phó tướng Long Kỵ sĩ Chương 25 (BM28)."
         },
         "endingNote": None,
     },
     175: {
-        "origin": {"en": "Empire of Zemselia", "ja": "ゼムセリア帝国", "vi": "Đế quốc Zemselia"},
-        "roleSummary": {"en": "Crown Prince of the Zemselian Empire & Commander of the Imperial Army", "ja": "ゼムセリア帝国皇太子レンツェンハイマー", "vi": "Thái tử Đế quốc Zemselia"},
+        "origin": {"en": "Occupied Razelia / House Dholm", "ja": "ラゼリア占領軍／ドルム侯爵家", "vi": "Quân chiếm đóng Razelia / Gia tộc Dholm"},
+        "roleSummary": {"en": "Son of Marquis Dholm & Occupier of Razelia", "ja": "ドルム侯爵の息子・ラゼリア占領軍将", "vi": "Con trai Hầu tước Dholm & Kẻ chiếm đóng Razelia"},
         "biography": {
-            "en": "The ruthless Crown Prince of the Zemselian Empire who spearheads the invasion of Reeve and Canaan. In Map 25 (Desert Storm), Lentzenheimer takes personal command of the imperial desert host, unleashing overwhelming cavalry and bow knights against Runan's forces.",
-            "ja": "リーベとカナンを蹂躙するゼムセリア帝国の冷酷な皇太子。第25章「砂嵐」では自ら帝国主力を率い、リュナン軍の進撃を食い止めんと激突します。",
-            "vi": "Thái tử kiêu ngạo và tàn nhẫn của Đế quốc Zemselia, kẻ trực tiếp chỉ huy đại quân xâm lược Reeve và Canaan. Ngài thân chinh đối đầu Runan giữa bão cát Chương 25.",
+            "en": "Arrogant son of Marquis Dholm who occupies Runan's ancestral homeland of Razelia in Map 26A (BM16) and Map 26B (BM19), wielding the cursed blade *Lukuud until Runan or Vega cuts him down.",
+            "ja": "第24章の将軍ドルム（父）の息子であり、リュナンの故郷ラゼリアを占領していた尊大な将校。第26章A・Bにて魔剣ルクーアドを携え、祖国奪還に迫るリュナン軍と対決します。",
+            "vi": "Đứa con ngạo mạn của Hầu tước Dholm, kẻ chiếm đóng cố hương Razelia của Runan suốt Chương 26A (BM16) và 26B (BM19) với thanh ma kiếm *Lukuud."
         },
         "storyArc": {
-            "en": "Primary Imperial Prince and boss of Map 25 (BM28) — Desert Storm.",
-            "ja": "第25章（BM28）「砂嵐」の総大将。",
-            "vi": "Tổng chỉ huy địch tại Chương 25 (BM28) — Bão sa mạc.",
+            "en": "Boss of Map 26A (BM16) Ghost Operation and Map 26B (BM19) The Black Scion.",
+            "ja": "第26章A（BM16）および第26章B（BM19）のボス。",
+            "vi": "Boss Chương 26A (BM16) và Chương 26B (BM19)."
         },
         "endingNote": None,
     },
     179: {
         "origin": {"en": "Kingdom of Canaan", "ja": "カナン王国", "vi": "Vương quốc Canaan"},
-        "roleSummary": {"en": "Emperor of Canaan, Father of Richard, Aris, Julius & Barbarossa", "ja": "カナン皇帝バハヌーク", "vi": "Hoàng đế Bahanuk xứ Canaan"},
+        "roleSummary": {"en": "Aging Emperor of Canaan, Father of Arless, Barker & Julius", "ja": "カナン皇帝バハヌーク", "vi": "Hoàng đế Bahanuk xứ Canaan"},
         "biography": {
-            "en": "The aging Emperor of Canaan whose bitter submission to Zemselia and fear of the Dark Cult cost his sons their lives. Though once a proud monarch, Bahanuk's tragic political gambit plunges his dynasty and kingdom into ruin before the final awakening of Gerxel.",
-            "ja": "カナン帝国を統べる老帝にしてリチャード・ジュリアス・バルバロッサらの父。ゼムセリアと教団の圧力の下で苦渋の決断を下し続け、一族の悲劇を見届けることになります。",
-            "vi": "Hoàng đế già nua của Canaan, phụ hoàng của Richard, Julius và Barbarossa. Vì khuất phục trước Zemselia và Giáo phái Gerxel, ông gián tiếp đẩy các hoàng tử và cả vương triều vào bi kịch diệt vong.",
+            "en": "Aging Emperor of Canaan and father of the Three Stars of Canaan (Arless, Barker, and Julius) as well as grandfather of Sennet and Stephanie. Submission to Zemselia and fear of the Gerxel Cult doom his dynasty until Carla assassinates him in court.",
+            "ja": "カナンを統べる老皇帝にしてアレス・バルカ・ジュリアスの父、セネトとエステファーネの祖父。ゼムセリアと教団の圧力に屈した結果、一族の悲劇の末にカルラの手で暗殺されます。",
+            "vi": "Hoàng đế già nua của Canaan, phụ hoàng của ba anh em Arless, Barker, Julius và ông nội của Sennet, Stephanie. Việc khuất phục trước Zemselia và Giáo phái Gerxel khiến triều đại sụp đổ trước khi ông bị Carla sát hại."
         },
         "storyArc": {
-            "en": "Emperor of Canaan in Act 3–4 court scenes and event squad UDATAE74.",
-            "ja": "第3〜4部のカナン王宮イベントに君臨する老皇帝。",
-            "vi": "Hoàng đế Canaan trong các màn đối thoại chính trị Hồi 3–4.",
+            "en": "Emperor of Canaan in Act 3–4 court scenes leading up to his assassination (MB1_MB49).",
+            "ja": "第3〜4部のカナン王宮イベントに君臨し、暗殺劇（MB1_MB49）へと至る老皇帝。",
+            "vi": "Hoàng đế Canaan trong các cảnh triều đình Hồi 3–4 và vụ ám sát ở MB1_MB49."
         },
         "endingNote": None,
     },
     238: {
-        "origin": {"en": "Gerxel Cult / Final Sanctum", "ja": "ガーゼル教団", "vi": "Giáo phái Gerxel"},
-        "roleSummary": {"en": "Shadow Bishop of Fading Life", "ja": "第38章の暗黒司祭バール", "vi": "Hắc giám mục Chương 38"},
+        "origin": {"en": "Gerxel Cult", "ja": "ガーゼル教団", "vi": "Giáo phái Gerxel"},
+        "roleSummary": {"en": "Shadow Bishop Guarding the Sword *Agneyastra (Map 33)", "ja": "第33章・聖剣サリアの暗黒司祭バール", "vi": "Hắc giám mục giữ Thánh kiếm *Agneyastra (Chương 33)"},
         "biography": {
-            "en": "A ruthless Shadow Bishop holding the approaches to the ancient ruins in Map 38 (Fading Life), sacrificing loyal cultists and monsters to buy time for Gerxel's revival.",
-            "ja": "第38章「消えゆく命」でガーゼル教団の最前線を守り、儀式の時間を稼ぐ暗黒司祭。",
-            "vi": "Hắc giám mục trấn giữ tiền đồn Chương 38 (Sinh mệnh lụi tàn), trì hoãn bước tiến của liên quân để nghi lễ hồi sinh Gerxel hoàn tất.",
+            "en": "Ruthless Shadow Bishop of the Gerxel Cult holding the inner shrine pedestal in Map 33 (Sacred Sword Salia), guarding the flame blade *Agneyastra until Holmes defeats him.",
+            "ja": "第33章「聖剣サリア」の神殿奥に陣取り、聖剣アグネアストラの台座を守備するガーゼル教団の暗黒司祭。",
+            "vi": "Hắc giám mục của Giáo phái Gerxel trấn giữ bệ thờ Thánh kiếm *Agneyastra ở Chương 33 (Thánh kiếm Salia) trước khi bị Holmes hạ gục."
         },
         "storyArc": {
-            "en": "Boss/officer in Map 38 (BM32) — Fading Life.",
-            "ja": "第38章（BM32）「消えゆく命」の敵将。",
-            "vi": "Chỉ huy địch Chương 38 (BM32) — Sinh mệnh lụi tàn.",
+            "en": "Boss of Map 33 (BM30) — Sacred Sword Salia.",
+            "ja": "第33章（BM30）「聖剣サリア」のボス。",
+            "vi": "Boss Chương 33 (BM30) — Thánh kiếm Salia."
         },
         "endingNote": None,
     },
     239: {
-        "origin": {"en": "Gerxel Cult / Barge", "ja": "ガーゼル教団／バルジ", "vi": "Giáo phái Gerxel / Barge"},
-        "roleSummary": {"en": "Sorcerer Overseeing Barge's Occult Conclave", "ja": "バルジの暗黒術師ネブカ", "vi": "Pháp sư tà thuật tại Barge"},
+        "origin": {"en": "Gerxel Cult", "ja": "ガーゼル教団", "vi": "Giáo phái Gerxel"},
+        "roleSummary": {"en": "Father Nevkha, High Cultist of Map 31 & Map 37", "ja": "ガーゼル教団幹部・ネブカ司祭", "vi": "Cha Nevkha, Giáo sĩ cấp cao Chương 31 & 37"},
         "biography": {
-            "en": "A calculating Sorcerer appearing in the tragic events of Map 36 (City of Love & Sorrow) around Barge, tied closely to Neyfa's captivity and the cult's dark sorceresses.",
-            "ja": "第36章「愛と悲しみの街」に登場し、バルジで暗黒魔道と魔女部隊を統べる術者。",
-            "vi": "Pháp sư hắc ám xuất hiện tại thành Barge Chương 36 — Thành phố của Yêu thương & Bi thương, liên quan tới nhóm phù thủy và vụ giam giữ Neyfa.",
+            "en": "High-ranking Gerxel Cult bishop ('Father Nevkha') who orders Zieg and his knights to pursue traitors at Map 31 (BM79) and personally commands the defense of the Holy Water Shrine in Map 37 (Sacred Sword Reeve).",
+            "ja": "第31章「裏切り者…」でジークに追撃を命じ、第37章「聖剣リーヴェ」で水の神殿を守護するガーゼル教団の上位司祭ネブカ。",
+            "vi": "Giáo sĩ cấp cao ('Cha Nevkha') ra lệnh cho Zieg truy đuổi ở Chương 31 (BM79) và trực tiếp trấn giữ Thần điện Nước trong trận Chương 37 — Thánh kiếm Reeve."
         },
         "storyArc": {
-            "en": "Key antagonist Sorcerer in Map 36 (BM29) — City of Love & Sorrow.",
-            "ja": "第36章（BM29）「愛と悲しみの街」の主要人物。",
-            "vi": "Nhân vật phản diện Chương 36 (BM29).",
+            "en": "Cult commander in Map 31 (BM79) and boss of Map 37 (BM21) — Sacred Sword Reeve.",
+            "ja": "第31章（BM79）および第37章（BM21）「聖剣リーヴェ」のボス。",
+            "vi": "Chỉ huy tà giáo Chương 31 (BM79) và boss Chương 37 (BM21)."
         },
         "endingNote": None,
     },
     251: {
         "origin": {"en": "Four Holy Dragons of Lieberia", "ja": "リベリア四聖竜", "vi": "Tứ Thánh Long xứ Lieberia"},
-        "roleSummary": {"en": "Wind Dragon — One of the Four Holy Dragons", "ja": "四聖竜の一柱・風竜ラキス", "vi": "Phong Long Rachis — Một trong Tứ Thánh Long"},
+        "roleSummary": {"en": "Wind / Guardian Dragon of Canaan — One of the Four Holy Dragons", "ja": "四聖竜の一柱・カナン守護竜ラキス", "vi": "Thánh Long Rachis — Hộ thần xứ Canaan"},
         "biography": {
-            "en": "One of the four ancient Holy Dragons alongside Mousa, Neuron, and Kranion who safeguarded Lieberia alongside Saint Yutona. Rachis wields tempestuous breath within the dragon mythos and appears as a mythic dragon encounter.",
-            "ja": "ユトナと共に大地を守護した四聖竜の一柱、風を司る聖竜ラキス。",
-            "vi": "Một trong Tứ Thánh Long cổ đại bên cạnh Mousa, Neuron và Kranion từng cùng Thánh nữ Yutona bảo hộ lục địa Lieberia.",
+            "en": "One of the four ancient Guardian Dragons alongside Mousa, Neuron, and Kranion, bound specifically to the Kingdom of Canaan and its shaman Neyfa. Driven into dark battle at Selba Plains (Map 17) and Map 36, she reluctantly fights until Neyfa returns the Ring of Canaan.",
+            "ja": "ミューズ・ネウロン・クラニオンと並ぶ四聖竜の一柱にして、カナン王国と巫女ネイファに連なる守護竜。第17章セルバ草原や第36章では教団に操られ悲しげに戦場に現れます。",
+            "vi": "Một trong Tứ Thánh Long cổ đại bên cạnh Mousa, Neuron và Kranion, gắn liền với Vương quốc Canaan và Thánh nữ Neyfa. Bị tà giáo khống chế xuất trận ở Chương 17 và Chương 36."
         },
         "storyArc": {
-            "en": "Mythic Wind Dragon of the Four Holy Dragons lore; arena dragon entry in UDATAA12.",
-            "ja": "四聖竜の一体であり、闘技・特殊データ（UDATAA12）に登録されています。",
-            "vi": "Thần thú thuộc Tứ Thánh Long cổ đại, góp mặt trong dữ liệu đặc biệt UDATAA12.",
+            "en": "Guardian Dragon of Canaan invoked in Maps 17 (BM11) and 36 (BM29).",
+            "ja": "第17章（BM11）および第36章（BM29）に現れるカナン守護竜。",
+            "vi": "Thánh Long hộ quốc Canaan xuất hiện ở Chương 17 (BM11) và Chương 36 (BM29)."
         },
         "endingNote": None,
     },
     252: {
         "origin": {"en": "Four Holy Dragons of Lieberia", "ja": "リベリア四聖竜", "vi": "Tứ Thánh Long xứ Lieberia"},
-        "roleSummary": {"en": "Water Dragon — One of the Four Holy Dragons", "ja": "四聖竜の一柱・水竜ミュース", "vi": "Thủy Long Mousa — Một trong Tứ Thánh Long"},
+        "roleSummary": {"en": "Guardian Dragon of Water & Reeve — One of the Four Holy Dragons", "ja": "四聖竜の一柱・リーヴェ守護竜ミュース", "vi": "Thủy Long Mousa — Hộ thần xứ Reeve"},
         "biography": {
-            "en": "The primordial Water Dragon among Lieberia's Four Holy Dragons, bound to the sacred shrine of Reeve and remembered as guardian of the sea and rain alongside Rachis, Neuron, and Kranion.",
-            "ja": "四聖竜の一柱として水と海を司る水竜ミュース。",
-            "vi": "Thủy Long nguyên thủy trong Tứ Thánh Long xứ Lieberia, biểu tượng bảo hộ nguồn nước cùng Rachis, Neuron và Kranion.",
+            "en": "Guardian Dragon of Water and protector of Reeve bound to Princess Maeve (Enteh), whose rampage during the Tragedy of Norzelia reduced Norzelia to ashes before Enteh's awakening at the Holy Water Shrine.",
+            "ja": "メーヴ王女（エンテ）とリーヴェ王国に連なる水の守護竜。かつてノルゼリアの悲劇を引き起こしたのち、第36章「愛と悲しみの街」の戦場にも現れます。",
+            "vi": "Thủy Long hộ quốc xứ Reeve gắn liền với Công chúa Maeve (Enteh), từng hủy diệt Norzelia trong thảm kịch hai năm trước và xuất hiện trở lại tại Chương 36."
         },
         "storyArc": {
-            "en": "Mythic Water Dragon of the Four Holy Dragons lore; appears in UDATAA12.",
-            "ja": "四聖竜の水竜（UDATAA12登録）。",
-            "vi": "Thần thú Thủy Long trong Tứ Thánh Long (UDATAA12).",
+            "en": "Guardian Dragon of Water & Reeve central to Enteh's past and Map 36 (BM29).",
+            "ja": "エンテの過去（ノルゼリア）および第36章（BM29）に関わる水の守護竜。",
+            "vi": "Thánh Long gắn liền với quá khứ của Enteh (Norzelia) và Chương 36 (BM29)."
         },
         "endingNote": None,
     },
     253: {
         "origin": {"en": "Four Holy Dragons of Lieberia", "ja": "リベリア四聖竜", "vi": "Tứ Thánh Long xứ Lieberia"},
-        "roleSummary": {"en": "Fire Dragon — Corrupted Holy Dragon Awakened in Map 8", "ja": "四聖竜の一柱・炎竜ネウロン", "vi": "Hỏa Long Neuron — Thánh Long bị cuồng hóa tại Chương 8"},
+        "roleSummary": {"en": "Guardian Dragon of Fire & Salia — Awakened in Map 8", "ja": "四聖竜の一柱・サリア守護竜ネウロン", "vi": "Hỏa Long Neuron — Hộ thần xứ Salia"},
         "biography": {
-            "en": "The ancient Fire Dragon of the Four Holy Dragons, twisted out of slumber by the Gerxel Cult's forbidden rituals at Map 8. Enteh and Runan must overcome or pacify Neuron's scorching wrath at the temple.",
-            "ja": "第8章「聖竜ネウロン」にて教団の術で覚醒・暴走させられた炎の聖竜。リュナン軍は神殿でその炎と対峙することになります。",
-            "vi": "Hỏa Long cổ đại trong Tứ Thánh Long bị nghi thức tà ác của Giáo phái Gerxel đánh thức trong điên loạn tại Chương 8.",
+            "en": "Ancient Fire Guardian Dragon of Salia bound to Princess Maria (Katri). Awakened in a frenzy at the Shrine of Neuron in Map 8 (BM08) when Guenchaos traps Katri inside the island altar, threatening both armies with scorching flame.",
+            "ja": "サリア王女マリア（カトリ）に連なる炎の守護竜。第8章「聖竜ネウロン」にてグエンカオスの策により暴走し、神殿を灼熱の炎で包みます。",
+            "vi": "Hỏa Long hộ quốc xứ Salia gắn liền với Công chúa Maria (Katri). Bị Guenchaos ép thức tỉnh cuồng loạn tại Đền Neuron ở Chương 8 (BM08)."
         },
         "storyArc": {
-            "en": "Boss of Map 8 (BM08) — Holy Dragon Neuron.",
-            "ja": "第8章（BM08）「聖竜ネウロン」のボス。",
-            "vi": "Boss Chương 8 (BM08) — Thánh Long Neuron.",
+            "en": "Guardian Dragon of Fire & Salia featured in Map 8 (BM08) — Holy Dragon Neuron.",
+            "ja": "第8章（BM08）「聖竜ネウロン」の守護竜。",
+            "vi": "Thánh Long xứ Salia xuất hiện tại Chương 8 (BM08) — Thánh Long Neuron."
         },
         "endingNote": None,
     },
     254: {
         "origin": {"en": "Four Holy Dragons of Lieberia", "ja": "リベリア四聖竜", "vi": "Tứ Thánh Long xứ Lieberia"},
-        "roleSummary": {"en": "Earth Dragon — Demon Dragon Kranion of Map 21", "ja": "四聖竜の一柱・地竜クラニオン", "vi": "Địa Long Kranion — Ma Long tại Chương 21"},
+        "roleSummary": {"en": "Earth Dragon — Witch Dragon Kranion of Leda", "ja": "四聖竜の一柱・地竜（魔竜）クラニオン", "vi": "Địa Long Kranion — Ma Long xứ Leda"},
         "biography": {
-            "en": "Originally the Earth Dragon of the Four Holy Dragons, Kranion degenerated into a terrifying Demon Dragon after the ancient schism. Driven into madness by the Gerxel Cult in Map 21, Kranion guards the dark altar with devastating dragon breath.",
-            "ja": "本来は四聖竜の一柱である地竜でありながら、魔竜と化して第21章で蘇る圧倒的脅威。邪竜の息吹でリュナン軍を脅かします。",
-            "vi": "Vốn là Địa Long trong Tứ Thánh Long nhưng bị sa đọa thành Ma Long kinh hoàng. Dưới sự kích động của Giáo phái Gerxel ở Chương 21, Kranion trút hơi thở hủy diệt xuống đoàn quân Runan.",
+            "en": "Originally the Earth Guardian Dragon and defender of Leda, corrupted into the Witch Dragon Kranion after King Grauss tried to summon it forty years ago—devastating Leda and Salia before resurfacing at Mt. Kranion in Map 21.",
+            "ja": "本来はレダを守護する大地の竜でありながら、40年前の戦乱でグラウス王に召喚されたのち暴走し「魔竜」と呼ばれた存在。第21章クラニオン山でホームズ隊の前に立ち塞がります。",
+            "vi": "Vốn là Thần Long Đất bảo hộ Leda nhưng bị tha hóa thành Ma Long sau cuộc chiến bốn mươi năm trước khi Vua Grauss triệu hồi bất thành, tàn phá Leda và Salia cho tới trận đụng độ ở Chương 21."
         },
         "storyArc": {
             "en": "Boss of Map 21 (BM102) — The Demon Dragon Kranion.",
             "ja": "第21章（BM102）「魔竜クラニオン」のボス。",
-            "vi": "Boss Chương 21 (BM102) — Ma Long Kranion.",
+            "vi": "Boss Chương 21 (BM102) — Ma Long Kranion."
         },
         "endingNote": None,
     },
@@ -2233,17 +1929,17 @@ STORY_BOSS_LORE: dict[int, dict[str, Any]] = {
         "endingNote": None,
     },
     261: {
-        "origin": {"en": "Kingdom of Salia / Canaan", "ja": "サリア／カナン", "vi": "Salia / Canaan"},
-        "roleSummary": {"en": "Story Shaman Linked to Holmes & Event Pool", "ja": "イベント祈祷師ミーメ", "vi": "Pháp sư sự kiện Mimae"},
+        "origin": {"en": "Tower of Morse", "ja": "モースの塔", "vi": "Tháp Morse"},
+        "roleSummary": {"en": "Apprentice of the White Sage at Tower of Morse", "ja": "白賢者モースの弟子ミーメ", "vi": "Đệ tử Hiền triết Trắng tại Tháp Morse"},
         "biography": {
-            "en": "A Shaman registered inside the Holmes Squad and Event Party Pool (`UDATAE00`), representing a story-linked shaman figure connected to late-game maiden lore.",
-            "ja": "ホームズ隊・イベント待機枠（UDATAE00）に高レベルで登録されている祈祷師。",
-            "vi": "Pháp sư được lưu trong dữ liệu sự kiện đội Holmes (`UDATAE00`) gắn với các mạch truyện hậu kỳ.",
+            "en": "Apprentice of the White Sage Morse stationed inside the Tower of Morse, welcoming Holmes's party while Morse travels across parallel worlds and performing the Crystal of Resurrection ritual to revive fallen allies.",
+            "ja": "白賢者モースの弟子としてモースの塔を守る女性。師の不在中に訪れたホームズ隊を迎え入れ、蘇生の結晶を用いた復活の儀式を執り行います。",
+            "vi": "Đệ tử của Hiền triết Trắng Morse trông coi Tháp Morse, đón tiếp đoàn quân Holmes trong lúc sư phụ vắng mặt và thực hiện nghi thức Pha lê Hồi sinh."
         },
         "storyArc": {
-            "en": "Event pool Shaman character in `UDATAE00`.",
-            "ja": "イベント枠（UDATAE00）の祈祷師。",
-            "vi": "Nhân vật sự kiện lớp Shaman trong `UDATAE00`.",
+            "en": "Keeper of the Revival Shrine inside the Tower of Morse (MB1_MB126).",
+            "ja": "モースの塔・蘇生の神殿イベント（MB1_MB126）の案内役。",
+            "vi": "Người thực hiện nghi thức hồi sinh tại Tháp Morse (MB1_MB126)."
         },
         "endingNote": None,
     },
@@ -2263,47 +1959,47 @@ STORY_BOSS_LORE: dict[int, dict[str, Any]] = {
         "endingNote": None,
     },
     263: {
-        "origin": {"en": "Town of Oaks / Free City-States", "ja": "オークス／自由都市", "vi": "Thị trấn Oaks"},
-        "roleSummary": {"en": "Saint & Ally of Katri/Holmes at Town of Oaks", "ja": "オークスの聖女シルフィーゼ", "vi": "Thánh nữ Sylphis tại Oaks"},
+        "origin": {"en": "Temple of Mars, Kingdom of Welt", "ja": "ウェルト王国・マルス神殿", "vi": "Thần điện Mars, Vương quốc Welt"},
+        "roleSummary": {"en": "Eisenbach's Daughter, Wife of Alfred & Mother of Maruj and Mel", "ja": "マルス神殿の聖女・マルジュとメルの母", "vi": "Con gái Eisenbach, Vợ Alfred & Mẹ của Maruj và Mel"},
         "biography": {
-            "en": "A compassionate Saint standing inside the Town of Oaks during Map 14, aiding Holmes and Katri against Eisenbach's human-trafficking ring.",
-            "ja": "第14章オークスの街でホームズらに協力し、孤児やカトリを助けようとする清廉な聖女。",
-            "vi": "Thánh nữ nhân hậu tại thị trấn Oaks trong Chương 14, sát cánh vạch trần tội ác buôn người của Giám mục Eisenbach.",
+            "en": "Daughter of Master Eisenbach, wife of Sage Alfred, and mother of Maruj and Mel at the Temple of Mars in Welt. After Eisenbach's death, she passes his sacred wind tome to Maruj and later rushes to Port Saura to reunite with Alfred.",
+            "ja": "マルス神殿の賢者アイゼンバッハの娘にしてアルフレッドの妻、マルジュとメルの母。父の死後は息子マルジュへ書を託し、戦後には生きていた夫アルフレッドを出迎えるためソラの港へ駆け付けます。",
+            "vi": "Con gái của Hiền triết Eisenbach, vợ của Alfred và là mẹ của Maruj và Mel tại Thần điện Mars ở Welt. Sau biến cố của cha, bà trao lại sách phép cho con trai và vội vã tới Cảng Saura đón chồng đoàn tụ vào cuối chiến tranh."
         },
         "storyArc": {
-            "en": "Allied Saint NPC in Map 14 (BM55) — Town of Oaks.",
-            "ja": "第14章（BM55）オークスの街の味方NPC。",
-            "vi": "Đồng minh NPC tại Chương 14 (BM55) — Thị trấn Oaks.",
+            "en": "Mother at the Temple of Mars appearing in MB1_MB24, MG1_GEVMSG06, and MG1_GEVMSG42.",
+            "ja": "マルス神殿の聖女（MB1_MB24・GEVMSG06・GEVMSG42）に登場。",
+            "vi": "Xuất hiện trong các cảnh tại Thần điện Mars và Cảng Saura (MB1_MB24, GEVMSG06, GEVMSG42)."
         },
         "endingNote": None,
     },
     264: {
-        "origin": {"en": "Town of Oaks", "ja": "オークス", "vi": "Thị trấn Oaks"},
-        "roleSummary": {"en": "Mayor of Ocus Appearing in Town Events", "ja": "オークス市長", "vi": "Thị trưởng thị trấn Oaks"},
+        "origin": {"en": "Town of Oaks", "ja": "オークスの街", "vi": "Thị trấn Oaks"},
+        "roleSummary": {"en": "Grateful Mayor of Ocus (Oaks)", "ja": "オークス市長", "vi": "Thị trưởng thị trấn Oaks"},
         "biography": {
-            "en": "The civic leader of Ocus (Oaks) who confronts Holmes during the town crisis in Map 14 / event scenes.",
-            "ja": "オークスの街を治める市長。街を巡る事件でホームズらと対話します。",
-            "vi": "Thị trưởng đứng đầu thị trấn Oaks (Ocus), xuất hiện trong các cảnh đối thoại giải quyết biến cố tại địa phương.",
+            "en": "The civic leader of Ocus (Oaks) who expresses heartfelt thanks to Holmes for driving out the ruffians plagueing the town and grants his army access to the renowned Ocus Treasury.",
+            "ja": "オークスの街を治める市長。街を荒らすならず者を追い払ったホームズに深く感謝し、オークスの宝物庫へと案内してくれます。",
+            "vi": "Thị trưởng thị trấn Oaks (Ocus), người hết lời cảm ơn Holmes đã quét sạch bọn du côn khỏi thị trấn và mở cửa Kho báu Oaks đón tiếp đoàn quân."
         },
         "storyArc": {
-            "en": "Town Mayor NPC in event squad UDATAE51.",
-            "ja": "イベント部隊（UDATAE51）に登場する市長NPC。",
-            "vi": "NPC Thị trưởng xuất hiện ở sự kiện UDATAE51.",
+            "en": "Mayor welcoming Holmes into Ocus Treasury in MB1_MB103 and MB1_MB136.",
+            "ja": "MB1_MB103・MB1_MB136にてホームズを宝物庫へ迎える市長。",
+            "vi": "Thị trưởng đón tiếp Holmes tại Kho báu Oaks trong MB1_MB103 và MB1_MB136."
         },
         "endingNote": None,
     },
     266: {
         "origin": {"en": "Kingdom of Salia", "ja": "サリア王国", "vi": "Vương quốc Salia"},
-        "roleSummary": {"en": "Queen of Salia, Mother of Princess Tia", "ja": "サリア王妃（ティーエの母）", "vi": "Hoàng hậu xứ Salia, mẫu thân của Tia"},
+        "roleSummary": {"en": "Captive Queen of Salia & Mother of Katri (Maria)", "ja": "サリア王妃マリア（カトリ＝マリアの母）", "vi": "Vương hậu Salia & Mẹ ruột của Katri (Maria)"},
         "biography": {
-            "en": "The tragic Queen of Salia and mother of Tia. Her heartbreak and noble sacrifice amid Salia's fall echo deeply in Tia's memory and late-game revelations.",
-            "ja": "ティーエの母にしてサリア王国の王妃。王国滅亡と娘を想う悲劇の王妃として終盤の回想・イベントに姿を見せます。",
-            "vi": "Hoàng hậu đáng kính của vương quốc Salia và là mẫu thân Công chúa Tia, xuất hiện trong các cảnh sự kiện hồi ức cảm động về vận mệnh Salia.",
+            "en": "Rightful Queen of Salia (also named Maria) and mother of Princess Maria (Katri). Held captive in the dungeons beneath Old Castle Salia alongside King Dagnell until Holmes and Katri defeat Ahab in Map 23, she immediately recognizes her long-lost daughter and is rescued alive.",
+            "ja": "サリア王ダグネルの妃にしてマリア（カトリ）の実母。サリア古城の地下牢に長年監禁されていましたが、第23章でアハブを討ったホームズとカトリによって無事救出され、生き別れた娘と劇的な再会を果たします。",
+            "vi": "Vương hậu xứ Salia và là mẹ ruột của Công chúa Maria (Katri). Bị giam cầm cùng Vua Dagnell trong ngục tối Thành cổ Salia, bà được Holmes giải cứu sống sót ở Chương 23 và lập tức nhận ra con gái thất lạc."
         },
         "storyArc": {
-            "en": "Royal mother NPC appearing in event dialogues and UDATAE98.",
-            "ja": "終盤イベント（UDATAE98）に登場する王妃。",
-            "vi": "Hoàng hậu xuất hiện trong chuỗi hội thoại và sự kiện UDATAE98.",
+            "en": "Rescued alive alongside King Dagnell beneath Old Castle Salia (Map 23, BM103; MB1_MB122).",
+            "ja": "第23章（BM103）サリア古城の地下牢から生還する王妃（MB1_MB122）。",
+            "vi": "Được giải cứu sống sót cùng Vua Dagnell tại ngục tối Thành cổ Salia Chương 23 (BM103)."
         },
         "endingNote": None,
     },
@@ -2536,21 +2232,21 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
     ],
     38: [
         _fact(
-            ("Secret Half-Sister Sierra", "異母妹・シエラとの幼少期の記憶", "Em gái cùng cha khác mẹ Sierra"),
+            ("Biological Son of Witch Carla & Lover of Sierra", "魔女カルラの実子とシエラとの絆", "Con ruột Ma nữ Carla & Mối tình với Sierra"),
             (
-                "{char:156} is actually {char:38}’s younger half-sister from their father’s side — back in Il Village she once sang lullabies to calm young {char:38} when bullies teased his Zoan heritage.",
-                "{char:156}は同じ父を持つ異母妹であり、幼い頃に村でいじめられた{char:38}へ子守唄を歌ってくれた存在です。",
-                "{char:156} thực chất là em gái cùng cha khác mẹ của {char:38} — thuở nhỏ từng hát ru an ủi anh khi bị bạn bè trêu chọc gốc gác Zoa.",
+                "Named 'Teo' at birth by his mother, Gerxel Dark Witch {char:162}, {char:38} was raised by Swordmaster {char:69} alongside {char:9} on Il Island — and shares a deep romantic bond with {char:156}, who can resurrect him via the *Dullahan event.",
+                "母である魔女{char:162}から「テオ」と名付けられた後、イル島の剣聖{char:69}に{char:9}と共に育てられました。また{char:156}とは深い恋愛関係にあり、魔剣デュラハンを巡る蘇生イベントで結ばれます。",
+                "Vốn được mẹ ruột là Ma nữ {char:162} đặt tên 'Teo', {char:38} được Kiếm thánh {char:69} nuôi lớn cùng {char:9} trên Đảo Il — và có mối tình sâu đậm với {char:156}, người có thể hồi sinh anh qua sự kiện kiếm *Dullahan.",
             ),
-            "MB1_MB147",
-            1,
+            "MB1_MB62",
+            65544,
         ),
         _fact(
-            ("Son of Swordmaster Yoda & *Dullahan Revival", "剣聖ヨーダの息子と魔剣デュラハン", "Con trai Kiếm Thánh Yoda & Kiếm *Dullahan"),
+            ("Raised by Yoda & *Dullahan Revival", "剣聖ヨーダの養子と魔剣デュラハン", "Con nuôi Kiếm thánh Yoda & Kiếm *Dullahan"),
             (
-                "Il Village’s legendary master {char:69} is {char:38}’s father; if {char:38} falls carrying *Dullahan without {char:156} in the army, she triggers a secret resurrection arc!",
-                "イルの村の達人{char:69}は{char:38}の父。もし{char:156}未加入の状態で魔剣デュラハンを持って戦死すると特別な蘇生イベントが発生します。",
-                "Kiếm Thánh {char:69} ở làng Il là cha của {char:38}; nếu {char:38} tử trận khi cầm *Dullahan mà chưa có {char:156}, sự kiện hồi sinh ẩn sẽ kích hoạt.",
+                "Il Village’s legendary master {char:69} raised {char:38} and taught him his blade; if {char:38} falls carrying *Dullahan without {char:156} in the army, she triggers a secret resurrection arc!",
+                "イルの村の達人{char:69}が{char:38}を育てて剣を授けました。もし{char:156}未加入の状態で魔剣デュラハンを持って戦死すると特別な蘇生イベントが発生します。",
+                "Kiếm Thánh {char:69} ở làng Il đã nuôi dưỡng và truyền kiếm cho {char:38}; nếu {char:38} tử trận khi cầm *Dullahan mà chưa có {char:156}, sự kiện hồi sinh ẩn sẽ kích hoạt.",
             ),
             "MB1_MB124",
             1,
@@ -2558,11 +2254,11 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
     ],
     156: [
         _fact(
-            ("Half-Sister of Shigen & Maios’s Elder Daughter", "シゲンの異母妹・マイオスの長女", "Em gái cùng cha khác mẹ của Shigen"),
+            ("Elder Daughter of High Priest Maios & Sister of Meriel", "水の神殿マイオスの長女・メリエルの姉", "Trưởng nữ Đại tư tế Maios & Chị gái Meriel"),
             (
-                "Shares a father with {char:38} and grew up alongside {char:22} as the elder daughter of High Priest Maios of the Holy Water Shrine before mastering Zoa black-magic Rewarp.",
-                "{char:38}の異母妹であり、水の神殿の大司祭マイオスの娘（{char:22}の姉または縁者）としての背景も持ちます。",
-                "Là em gái cùng cha khác mẹ của {char:38} và là trưởng nữ của Đại tư tế Maios tại Thần điện Nước trước khi học phép dịch chuyển Rewarp.",
+                "Grew up alongside younger sister {char:22} as the elder daughter of High Priest Maios of the Holy Water Shrine before being captured by {char:139}, later reuniting with her lover {char:38} in Holmes's army.",
+                "水の神殿の大司祭マイオスの長女で{char:22}の姉にあたり、かつて{char:139}に囚われた後に愛する{char:38}のもとへ合流します。",
+                "Là trưởng nữ của Đại tư tế Maios tại Thần điện Nước và là chị gái ruột của {char:22}; sau biến cố bị {char:139} bắt giữ, cô đứng về phía người yêu {char:38} trong đội Holmes.",
             ),
             "MB1_MB52",
             4,
@@ -2866,31 +2562,31 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
     ],
     63: [
         _fact(
-            ("Three Royal Princes of Canaan", "カナン三兄弟の末弟", "Em út trong Tam Hoàng tử xứ Canaan"),
+            ("One of the Three Stars of Canaan", "カナンの三ツ星の一人・ジュリアス", "Một trong Tam Tinh xứ Canaan"),
             (
-                "Youngest son of King {char:179} and brother to {char:129} and {char:147}, choosing a tragic soldier’s stand in Map 35 rather than surrendering to {char:139}’s schemes.",
-                "{char:179}王の末子にして{char:129}・{char:147}の弟。{char:139}の陰謀に抗いながら第35章リーヴェ王宮で誇りある最期を選びます。",
-                "Hoàng tử út của Vua {char:179} (em của {char:129} và {char:147}), chấp nhận tử chiến kiêu hãnh ở Màn 35 trước mưu đồ của {char:139}.",
+                "Youngest son of Emperor {char:179}, brother to {char:79} and Arless, and uncle to {char:47}, making a tragic stand at Reeve Palace in Map 35 while entrusting Canaan to {char:79} and {char:47}.",
+                "{char:179}帝の末子であり{char:79}やアレスの弟、{char:47}の叔父。第35章リーヴェ王宮で誇りある最期を選び、カナンを{char:79}と{char:47}に託します。",
+                "Hoàng tử út của Hoàng đế {char:179} (em của {char:79} và Arless, chú của {char:47}), tử chiến kiêu hãnh ở Màn 35 tại Hoàng cung Reeve và gửi gắm Canaan lại cho {char:79} cùng {char:47}.",
             ),
         ),
     ],
     147: [
         _fact(
-            ("Canaan’s Unyielding Shield Brother", "カナンの盾・バルバロッサ将軍", "Lá chắn thép của Hoàng gia Canaan"),
+            ("Canaan’s Shield & Comrade of Prince Barker", "カナンの盾・バルカ王子の忠友", "Lá chắn của Canaan & Bằng hữu của Hoàng tử Barker"),
             (
-                "Brother to {char:129} and {char:63} under King {char:179}; commands Fort Balt with his Black Knights on Map 18 out of strict duty rather than cruelty.",
-                "{char:129}や{char:63}の兄弟であり{char:179}王への忠誠を貫く武人。第18章バルト要塞で堂々たる防衛戦を展開します。",
-                "Anh em cùng dòng máu với {char:129} và {char:63} dưới trướng Vua {char:179}; trấn giữ Pháo đài Balt ở Màn 18 vì danh dự kỵ sĩ.",
+                "Uncle of {char:76} and devoted comrade of Prince {char:79} under Emperor {char:179}; defends Fort Balt in Map 18 as the Shield of Canaan out of soldierly honor.",
+                "{char:76}の叔父にあたり{char:79}王子の頼れる同志として{char:179}帝に仕えた名将。第18章バルト要塞で「カナンの盾」として堂々たる防衛戦を展開します。",
+                "Chú của {char:76} và chiến hữu thân tín của Hoàng tử {char:79} dưới trướng Hoàng đế {char:179}; trấn giữ Pháo đài Balt ở Màn 18 vì danh dự quân nhân.",
             ),
         ),
     ],
     129: [
         _fact(
-            ("Crown Prince of Canaan & Father’s War", "カナン長兄・バハヌーク王の遺志", "Thái tử Canaan bị kẹt giữa chữ Hiếu và Chiến tranh"),
+            ("Prince of Mahl & Protector of Tia", "マール王国王子とティーエの同盟", "Hoàng tử Mahl & Đồng minh của Công chúa Tia"),
             (
-                "Eldest son of {char:179} and brother of {char:147} and {char:63}, striving behind the scenes to preserve peace even as {char:139} drags Canaan to war.",
-                "{char:179}王の長男・{char:147}や{char:63}の兄として、{char:139}の暗躍による悲劇を食い止めようと奔走しました。",
-                "Trưởng tử của Vua {char:179} (anh của {char:147} và {char:63}), nỗ lực tìm đường hòa giải dù {char:139} đẩy Canaan vào vòng xoáy chiến tranh.",
+                "Liberated Mahl with {char:1008} before marching alongside Princess {char:49} and Prince {char:47} across Maps 21, 38, and Endgame against {char:139}.",
+                "{char:1008}らと共にマール王国を解放したのち、{char:49}や{char:47}と協力して第21章・第38章・最終章まで{char:139}と戦い抜きました。",
+                "Giải phóng Vương quốc Mahl cùng {char:1008} trước khi sát cánh cùng Công chúa {char:49} và Hoàng tử {char:47} suốt các Màn 21, 38 và 40 chống lại {char:139}.",
             ),
         ),
     ],
