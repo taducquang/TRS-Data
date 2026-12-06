@@ -374,6 +374,9 @@ def main() -> int:
         errors.append(f"characters.json: Carina (#1010) expected dialogueRefs={{'MB1_MB69'}}, got {sorted(carina_files)}")
     if char_by_id.get(228, {}).get("rosterGroup") != "common_enemy":
         errors.append(f"characters.json: Civilian (#228) must be removed from npc tab (expected common_enemy), got {char_by_id.get(228, {}).get('rosterGroup')!r}")
+    marlon = char_by_id.get(122, {})
+    if marlon.get("rosterGroup") != "npc" or marlon.get("role") != "npc":
+        errors.append(f"characters.json: Marlon (#122) expected rosterGroup='npc' and role='npc', got rosterGroup={marlon.get('rosterGroup')!r} role={marlon.get('role')!r}")
     for npc_chk in (c for c in chars if c.get("rosterGroup") == "npc"):
         if not npc_chk.get("dialogueRefs"):
             errors.append(f"characters.json: NPC #{npc_chk.get('id')} has no dialogueRefs")
@@ -1392,6 +1395,20 @@ def main() -> int:
                     errors.append(f"regions.json: {rid}.places.{pid} disallowed rosterGroup '{ch.get('rosterGroup')}' for charId {cid}")
     if inaccessible_count < 9:
         errors.append(f"regions.json: expected >= 9 inaccessible/unfinished-story places, got {inaccessible_count}")
+    reg_by_id = {r.get("id"): r for r in reg_list}
+    welt_places = {pl.get("id"): pl for pl in (reg_by_id.get("welt", {}).get("places") or [])}
+    il_pl = welt_places.get("welt_il_bandits") or {}
+    verje_pl = welt_places.get("welt_verje") or {}
+    if il_pl.get("mapId") != "BM02" or (il_pl.get("x"), il_pl.get("y")) != (47.2, 85.4):
+        errors.append(f"regions.json: welt.welt_il_bandits expected BM02 at (47.2, 85.4), got {il_pl}")
+    if 122 not in (verje_pl.get("characterIds") or []):
+        errors.append("regions.json: welt.welt_verje must include Marlon (#122)")
+    reeve_reg = reg_by_id.get("reeve", {})
+    if 122 in (reeve_reg.get("characterIds") or []) or any((pl.get("mapId") == "BM108") for pl in (reeve_reg.get("places") or [])):
+        errors.append("regions.json: reeve must not include Marlon (#122) or BM108")
+    salia_places = {pl.get("id"): pl for pl in (reg_by_id.get("salia", {}).get("places") or [])}
+    if 88 not in ((salia_places.get("salia_brahd") or {}).get("characterIds") or []):
+        errors.append("regions.json: salia.salia_brahd must include General Zachariah (#88)")
 
     # 11. Size budgets (<250 MB total static/, <25 MB max single file)
     total_bytes = 0

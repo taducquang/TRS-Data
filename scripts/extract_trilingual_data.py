@@ -3066,16 +3066,18 @@ def main():
                 dedup_map[dk] = ap_entry
         appearances = list(dedup_map.values())
 
+        # Accurate 6-way rosterGroup classification for Characters page tabs
+        STORY_NPC_IDS = {48, 50, 76, 78, 89, 122, 130, 131, 132, 261, 263, 264, 266}
+        NAMED_CLASS_CARD_BOSS_IDS = {105, 251, 252, 253, 254, 255}
         if wt_row is not None:
             role = "playable"
+        elif cid in STORY_NPC_IDS:
+            role = "npc"
         elif cid in wt_boss_ids or (canon_u and (canon_u.get("hasTitle") or (canon_u.get("imgId", 0) > 0 and cid < 180))):
             role = "boss"
         else:
             role = "npc"
 
-        # Accurate 6-way rosterGroup classification for Characters page tabs
-        STORY_NPC_IDS = {48, 50, 76, 78, 89, 130, 131, 132, 261, 263, 264, 266}
-        NAMED_CLASS_CARD_BOSS_IDS = {105, 251, 252, 253, 254, 255}
         is_trial_only = bool(appearances) and all(
             str(a.get("file", "")).startswith(("UDATAT", "UDATAV")) for a in appearances
         )

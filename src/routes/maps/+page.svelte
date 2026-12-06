@@ -658,6 +658,58 @@
 
 			<!-- Right Inspector Panel -->
 			<aside class="space-y-4 xl:col-span-3">
+				<!-- Interactive Spots List -->
+				<div class="trs-card p-4">
+					<h2 class="mb-2 flex items-center gap-1.5 font-display text-sm font-bold text-trs-heading">
+						<MapPin class="size-4 text-[#1d754e]" />
+						<span>Interactive Spots ({mergedMapSpots.length})</span>
+					</h2>
+					{#if mergedMapSpots.length === 0}
+						<p class="text-xs text-trs-muted">No interactive spots recorded for {activeMapId}.</p>
+					{:else}
+						<ul class="max-h-60 space-y-1.5 overflow-x-hidden overflow-y-auto overscroll-contain pr-1 text-xs">
+							{#each mergedMapSpots as sp}
+								{@const isSel = selected?.type === 'spot' && selected.data.x === sp.x && selected.data.y === sp.y}
+								{@const rewardIt = sp.itemId ? itemsById.get(sp.itemId) : undefined}
+								<li>
+									<button
+										type="button"
+										onclick={() => (selected = { type: 'spot', data: sp })}
+										class="flex w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-left transition-colors {isSel
+											? 'border-[#2c2010] bg-trs-gold-soft font-semibold'
+											: 'border-trs-border/70 bg-trs-surface-alt/60 hover:border-trs-gold'}"
+									>
+										<div class="min-w-0">
+											<div class="flex items-center gap-1.5">
+												<span class="font-semibold text-trs-heading">{sp.kind ?? 'Spot'}</span>
+												<span class="font-mono text-[10px] text-trs-muted">({sp.x}, {sp.y})</span>
+											</div>
+											{#if sp.shopId !== null && sp.shopId !== undefined}
+												<div class="mt-0.5 text-[11px] text-[#9e2a2b]">
+													{t('maps.shopInventory')} #{sp.shopId}
+												</div>
+											{:else if rewardIt}
+												<div class="mt-0.5 truncate text-[11px] text-[#1d754e]">
+													{loc(rewardIt.name)}
+												</div>
+											{:else if sp.itemName}
+												<div class="mt-0.5 truncate text-[11px] text-[#1d754e]">
+													{loc(sp.itemName)}
+												</div>
+											{:else if sp.dialogueFileId && sp.verifiedSceneId != null}
+												<div class="mt-0.5 font-mono text-[10px] text-trs-muted">
+													{sp.dialogueFileId} #{sp.verifiedSceneId}
+												</div>
+											{/if}
+										</div>
+										<ChevronRight class="size-3.5 shrink-0 text-trs-muted" />
+									</button>
+								</li>
+							{/each}
+						</ul>
+					{/if}
+				</div>
+
 				<div class="trs-scroll-frame p-4">
 					<h2 class="mb-2 flex items-center gap-1.5 font-display text-sm font-bold text-trs-heading">
 						<Shield class="size-4 text-trs-gold" />
@@ -938,58 +990,6 @@
 								<dd class="text-trs-ink">{ob.isChestOrHouseOverlay ? 'Chest / House' : 'Map Tile Object'}</dd>
 							</div>
 						</dl>
-					{/if}
-				</div>
-
-				<!-- Interactive Spots List -->
-				<div class="trs-card p-4">
-					<h2 class="mb-2 flex items-center gap-1.5 font-display text-sm font-bold text-trs-heading">
-						<MapPin class="size-4 text-[#1d754e]" />
-						<span>Interactive Spots ({mergedMapSpots.length})</span>
-					</h2>
-					{#if mergedMapSpots.length === 0}
-						<p class="text-xs text-trs-muted">No interactive spots recorded for {activeMapId}.</p>
-					{:else}
-						<ul class="max-h-60 space-y-1.5 overflow-x-hidden overflow-y-auto overscroll-contain pr-1 text-xs">
-							{#each mergedMapSpots as sp}
-								{@const isSel = selected?.type === 'spot' && selected.data.x === sp.x && selected.data.y === sp.y}
-								{@const rewardIt = sp.itemId ? itemsById.get(sp.itemId) : undefined}
-								<li>
-									<button
-										type="button"
-										onclick={() => (selected = { type: 'spot', data: sp })}
-										class="flex w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-left transition-colors {isSel
-											? 'border-[#2c2010] bg-trs-gold-soft font-semibold'
-											: 'border-trs-border/70 bg-trs-surface-alt/60 hover:border-trs-gold'}"
-									>
-										<div class="min-w-0">
-											<div class="flex items-center gap-1.5">
-												<span class="font-semibold text-trs-heading">{sp.kind ?? 'Spot'}</span>
-												<span class="font-mono text-[10px] text-trs-muted">({sp.x}, {sp.y})</span>
-											</div>
-											{#if sp.shopId !== null && sp.shopId !== undefined}
-												<div class="mt-0.5 text-[11px] text-[#9e2a2b]">
-													{t('maps.shopInventory')} #{sp.shopId}
-												</div>
-											{:else if rewardIt}
-												<div class="mt-0.5 truncate text-[11px] text-[#1d754e]">
-													{loc(rewardIt.name)}
-												</div>
-											{:else if sp.itemName}
-												<div class="mt-0.5 truncate text-[11px] text-[#1d754e]">
-													{loc(sp.itemName)}
-												</div>
-											{:else if sp.dialogueFileId && sp.verifiedSceneId != null}
-												<div class="mt-0.5 font-mono text-[10px] text-trs-muted">
-													{sp.dialogueFileId} #{sp.verifiedSceneId}
-												</div>
-											{/if}
-										</div>
-										<ChevronRight class="size-3.5 shrink-0 text-trs-muted" />
-									</button>
-								</li>
-							{/each}
-						</ul>
 					{/if}
 				</div>
 

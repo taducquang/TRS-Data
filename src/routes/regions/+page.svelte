@@ -59,22 +59,52 @@
 	let relationships = $state<RelationshipsData | null>(null);
 	let inspectedChar = $state<Character | null>(null);
 
-	function applyHashFromLocation() {
-		const raw = readHash();
-		if (!raw || !regionsData) return;
-		const normalized = raw === 'wellt' ? 'welt' : raw;
-		const match = regionsData.regions.find((r) => r.id === normalized);
-		if (match) {
-			selectedRegionId = match.id;
-			hoveredPlaceId = null;
-			pinnedPlaceId = null;
+	const LAST_REGION_KEY = 'trs_last_region';
+
+	function readSavedRegion(): string {
+		if (typeof window === 'undefined') return '';
+		try {
+			return window.localStorage.getItem(LAST_REGION_KEY) ?? '';
+		} catch {
+			return '';
 		}
+	}
+
+	function saveRegion(id: string) {
+		if (typeof window === 'undefined' || !id) return;
+		try {
+			window.localStorage.setItem(LAST_REGION_KEY, id);
+		} catch {
+			// ignore storage restrictions
+		}
+	}
+
+	function applyHashFromLocation() {
+		if (!regionsData) return;
+		const raw = readHash();
+		if (raw) {
+			const normalized = raw === 'wellt' ? 'welt' : raw;
+			const match = regionsData.regions.find((r) => r.id === normalized);
+			if (match) {
+				selectedRegionId = match.id;
+				hoveredPlaceId = null;
+				pinnedPlaceId = null;
+				saveRegion(match.id);
+			}
+			return;
+		}
+		const saved = readSavedRegion();
+		const savedMatch = saved ? regionsData.regions.find((r) => r.id === saved) : undefined;
+		selectedRegionId = savedMatch?.id ?? regionsData.regions[0]?.id ?? 'welt';
+		hoveredPlaceId = null;
+		pinnedPlaceId = null;
 	}
 
 	function selectRegion(id: string) {
 		selectedRegionId = id;
 		hoveredPlaceId = null;
 		pinnedPlaceId = null;
+		saveRegion(id);
 		pushHash(id);
 	}
 
@@ -102,10 +132,24 @@
 			itemMap = new Map(items.map((i) => [i.id, i]));
 			skillMap = new Map(skills.map((s) => [s.id, s]));
 			relationships = rels;
-			if (reg.regions.length > 0) {
-				selectedRegionId = reg.regions[0].id;
+			const hashRaw = readHash();
+			const hashNorm = hashRaw === 'wellt' ? 'welt' : hashRaw;
+			const hashMatch = hashNorm ? reg.regions.find((r) => r.id === hashNorm) : undefined;
+			if (hashMatch) {
+				selectedRegionId = hashMatch.id;
+				saveRegion(hashMatch.id);
+			} else {
+				const saved = readSavedRegion();
+				const savedMatch = saved ? reg.regions.find((r) => r.id === saved) : undefined;
+				if (savedMatch) {
+					selectedRegionId = savedMatch.id;
+					if (typeof window !== 'undefined') {
+						window.history.replaceState(null, '', `#${savedMatch.id}`);
+					}
+				} else if (reg.regions.length > 0) {
+					selectedRegionId = reg.regions[0].id;
+				}
 			}
-			applyHashFromLocation();
 		} catch (err) {
 			errorMsg = err instanceof Error ? err.message : t('app.error');
 		} finally {
@@ -602,19 +646,6 @@
 							{/if}
 						</div>
 					</div>
-
-					{#if inaccessiblePlacesCount > 0}
-						<div class="flex items-start gap-2 rounded-lg border border-dashed border-trs-crimson/40 bg-[#f3e3ca]/80 p-3 text-xs leading-relaxed text-trs-ink">
-							<Lock class="mt-0.5 size-3.5 shrink-0 text-trs-crimson" aria-hidden="true" />
-							<span>
-								{loc({
-									en: 'Places marked Inaccessible belong to cut multi-route tales (such as Theo, Cyril, and Sennet routes in MG1_GMCHAP01), pre-war ruins (such as Norzelia and Lazeria), or unreferenced ROM maps.',
-									ja: '「未開放」の場所は、開戦前に滅びた都市（ノルゼリアやラゼリア等）、開発中に削減されたルート（MG1_GMCHAP01 の未実装編）、または未使用マップです。',
-									vi: 'Các địa danh đánh dấu "Chưa thể tới" là vùng bị tàn phá trước chiến tranh (như Norzelia, Lazeria), tuyến truyện bị cắt (MG1_GMCHAP01) hoặc bản đồ ROM chưa hoàn thiện.'
-								})}
-							</span>
-						</div>
-					{/if}
 
 					<div class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
 						{#each regionPlaces as place (place.id)}
