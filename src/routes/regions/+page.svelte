@@ -31,6 +31,7 @@
 	import type {
 		Character,
 		FactionEntry,
+		RegionPlace,
 		RegionPlaceKind,
 		RegionsData,
 		RelationshipsData,
@@ -47,7 +48,6 @@
 	let showRegionOverlay = $state(true);
 	let showAllOverlays = $state(false);
 	let showPins = $state(true);
-	let showRegionFacts = $state(false);
 
 	let hoveredPlaceId = $state<string | null>(null);
 	let pinnedPlaceId = $state<string | null>(null);
@@ -58,7 +58,6 @@
 	let skillMap = $state<Map<number, TrsSkill>>(new Map());
 	let relationships = $state<RelationshipsData | null>(null);
 	let inspectedChar = $state<Character | null>(null);
-	let roleFilter = $state<'all' | 'playable' | 'boss' | 'npc'>('all');
 
 	function applyHashFromLocation() {
 		const raw = readHash();
@@ -67,7 +66,6 @@
 		const match = regionsData.regions.find((r) => r.id === normalized);
 		if (match) {
 			selectedRegionId = match.id;
-			roleFilter = 'all';
 			hoveredPlaceId = null;
 			pinnedPlaceId = null;
 		}
@@ -75,10 +73,17 @@
 
 	function selectRegion(id: string) {
 		selectedRegionId = id;
-		roleFilter = 'all';
 		hoveredPlaceId = null;
 		pinnedPlaceId = null;
 		pushHash(id);
+	}
+
+	function focusPlace(placeId: string) {
+		pinnedPlaceId = pinnedPlaceId === placeId ? null : placeId;
+		if (typeof document !== 'undefined') {
+			const el = document.getElementById(`place-${placeId}`);
+			el?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+		}
 	}
 
 	onMount(async () => {
@@ -116,31 +121,6 @@
 		regionsData?.regions.find((r) => r.id === selectedRegionId) ?? regionsData?.regions[0] ?? null
 	);
 
-	let regionCharacters = $derived.by(() => {
-		if (!selectedRegion?.characterIds) return [] as Character[];
-		const list: Character[] = [];
-		for (const cid of selectedRegion.characterIds) {
-			const ch = charMap.get(cid);
-			if (ch && (ch.rosterGroup === 'playable' || ch.rosterGroup === 'boss' || ch.rosterGroup === 'npc')) {
-				list.push(ch);
-			}
-		}
-		return list;
-	});
-
-	let roleCounts = $derived.by(() => ({
-		all: regionCharacters.length,
-		playable: regionCharacters.filter((c) => c.rosterGroup === 'playable').length,
-		boss: regionCharacters.filter((c) => c.rosterGroup === 'boss').length,
-		npc: regionCharacters.filter((c) => c.rosterGroup === 'npc').length
-	}));
-
-	let filteredRegionCharacters = $derived(
-		roleFilter === 'all'
-			? regionCharacters
-			: regionCharacters.filter((c) => c.rosterGroup === roleFilter)
-	);
-
 	let regionPlaces = $derived(selectedRegion?.places ?? []);
 	let regionViewport = $derived(selectedRegion?.viewport ?? { x: 0, y: 0, w: 100, h: 100 });
 	let mapPlaces = $derived(regionPlaces.filter((p) => p.x != null && p.y != null));
@@ -150,6 +130,17 @@
 	);
 	let accessiblePlacesCount = $derived(regionPlaces.filter((p) => p.accessible).length);
 	let inaccessiblePlacesCount = $derived(regionPlaces.filter((p) => !p.accessible).length);
+
+	function getPlaceCharacters(place: RegionPlace): Character[] {
+		const list: Character[] = [];
+		for (const cid of place.characterIds ?? []) {
+			const ch = charMap.get(cid);
+			if (ch && (ch.rosterGroup === 'playable' || ch.rosterGroup === 'boss' || ch.rosterGroup === 'npc')) {
+				list.push(ch);
+			}
+		}
+		return list;
+	}
 
 	function overlayMaskPath(overlayPath: string): string {
 		return overlayPath.replace(/\.webp$/i, 'R.webp');
@@ -186,25 +177,6 @@
 			s = s.split('・')[0].trim();
 		}
 		return s;
-	}
-
-	function charRoleBadge(ch: Character): { label: string; cls: string } {
-		if (ch.rosterGroup === 'playable') {
-			return {
-				label: loc({ en: 'Hero', ja: '仲間', vi: 'Tướng' }),
-				cls: 'border-[#2f6f44]/40 bg-[#e2f0e5] text-[#1f5130]'
-			};
-		}
-		if (ch.rosterGroup === 'boss') {
-			return {
-				label: loc({ en: 'Boss', ja: 'ボス', vi: 'Trùm' }),
-				cls: 'border-trs-crimson/40 bg-[#f6e0dc] text-trs-crimson'
-			};
-		}
-		return {
-			label: loc({ en: 'NPC', ja: 'NPC', vi: 'NPC' }),
-			cls: 'border-trs-gold/60 bg-trs-gold-soft text-trs-heading'
-		};
 	}
 </script>
 
@@ -366,9 +338,25 @@
 						{/each}
 					{/if}
 				</div>
+
+				<!-- Quick Region Switcher Bar (Always Accessible Even Without Pins) -->
+				<div class="flex flex-wrap items-center gap-1.5 border-t border-trs-border bg-trs-surface-alt px-3 py-2.5">
+					{#each regionsData.regions as reg (reg.id)}
+						<button
+							type="button"
+							onclick={() => selectRegion(reg.id)}
+							class="rounded-md border px-2.5 py-1 text-[11px] font-semibold transition {selectedRegion?.id ===
+							reg.id
+								? 'border-[#2c2010] bg-[#c89a3c] font-bold text-[#2b1e10] shadow-xs'
+								: 'border-trs-border/80 bg-trs-surface text-trs-muted hover:border-trs-gold hover:text-trs-heading'}"
+						>
+							{loc(reg.name)}
+						</button>
+					{/each}
+				</div>
 			</div>
 
-			<!-- Selected Region Detail & Quick Region List -->
+			<!-- Selected Region Detail & Always-Visible Facts -->
 			<div class="space-y-4 xl:col-span-4">
 				{#if selectedRegion}
 					{@const fac = resolveFaction(selectedRegion.factionId)}
@@ -378,22 +366,6 @@
 								<span class="rounded-full bg-trs-gold-soft px-2.5 py-0.5 font-mono text-[11px] font-bold text-trs-heading">
 									{selectedRegion.chapters}
 								</span>
-								{#if selectedRegion.facts && selectedRegion.facts.length > 0}
-									<button
-										type="button"
-										onclick={() => (showRegionFacts = !showRegionFacts)}
-										class="inline-flex items-center gap-1 rounded border border-trs-border bg-trs-surface px-2 py-0.5 text-[11px] font-semibold text-trs-ink transition hover:border-trs-gold {showRegionFacts
-											? 'border-trs-gold bg-trs-gold-soft text-trs-heading'
-											: ''}"
-									>
-										<Sparkles class="size-3 text-trs-gold-strong" aria-hidden="true" />
-										<span>
-											{showRegionFacts
-												? loc({ en: 'Hide Region Facts', ja: '地域解説を隠す', vi: 'Ẩn sự thật vùng' })
-												: loc({ en: 'Show Region Facts', ja: '地域解説を表示', vi: 'Xem sự thật vùng' })}
-										</span>
-									</button>
-								{/if}
 							</div>
 							<h2 class="mt-2 font-display text-xl font-bold text-trs-heading">
 								{loc(selectedRegion.name)}
@@ -445,7 +417,7 @@
 								</div>
 							{/if}
 
-							{#if showRegionFacts && selectedRegion.facts && selectedRegion.facts.length > 0}
+							{#if selectedRegion.facts && selectedRegion.facts.length > 0}
 								<div class="space-y-2 rounded-lg border border-[#c89a3c]/50 bg-[#fdf6e2]/90 p-3">
 									<div class="flex items-center gap-1.5 text-[11px] font-bold tracking-wide text-[#6e440c] uppercase">
 										<Sparkles class="size-3.5 text-trs-gold-strong" aria-hidden="true" />
@@ -467,28 +439,6 @@
 						</div>
 					</div>
 				{/if}
-
-				<!-- Region Selector List -->
-				<div class="trs-card p-3">
-					<h3 class="mb-2 px-1 font-display text-xs font-bold tracking-wider text-trs-muted uppercase">
-						{loc({ en: '9 Regions of Lieberia', ja: 'リーベリア9地域', vi: '9 Vùng đất Lieberia' })}
-					</h3>
-					<div class="grid grid-cols-1 gap-1.5 sm:grid-cols-2 xl:grid-cols-1">
-						{#each regionsData.regions as reg (reg.id)}
-							<button
-								type="button"
-								onclick={() => selectRegion(reg.id)}
-								class="flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left text-xs transition {selectedRegion?.id ===
-								reg.id
-									? 'border-trs-gold bg-trs-gold-soft font-bold text-trs-heading'
-									: 'border-trs-border/70 bg-trs-surface hover:border-trs-gold/60'}"
-							>
-								<span class="truncate">{loc(reg.name)}</span>
-								<span class="shrink-0 font-mono text-[10px] text-trs-muted">{reg.chapters}</span>
-							</button>
-						{/each}
-					</div>
-				</div>
 			</div>
 		</section>
 
@@ -542,8 +492,7 @@
 									onblur={() => {
 										if (hoveredPlaceId === place.id) hoveredPlaceId = null;
 									}}
-									onclick={() =>
-										(pinnedPlaceId = pinnedPlaceId === place.id ? null : place.id)}
+									onclick={() => focusPlace(place.id)}
 									style="left: {leftPct}%; top: {topPct}%;"
 									class="group absolute z-20 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center focus:outline-none"
 								>
@@ -670,7 +619,9 @@
 					<div class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
 						{#each regionPlaces as place (place.id)}
 							{@const isHighlighted = activePlaceId === place.id}
+							{@const placeChars = getPlaceCharacters(place)}
 							<div
+								id="place-{place.id}"
 								role="button"
 								onmouseenter={() => (hoveredPlaceId = place.id)}
 								onmouseleave={() => {
@@ -684,7 +635,7 @@
 									}
 								}}
 								tabindex="0"
-								class="flex cursor-pointer flex-col justify-between gap-2 rounded-lg border p-3 transition {place.accessible
+								class="flex scroll-mt-24 cursor-pointer flex-col justify-between gap-2.5 rounded-lg border p-3.5 transition {place.accessible
 									? isHighlighted
 										? 'border-trs-gold bg-trs-gold-soft/50 ring-2 ring-trs-gold/40'
 										: 'border-trs-border/80 bg-trs-surface-alt/70 hover:border-trs-gold'
@@ -692,7 +643,7 @@
 										? 'border-dashed border-trs-crimson bg-[#f6e0dc]/70 ring-2 ring-trs-crimson/30'
 										: 'border-dashed border-trs-crimson/40 bg-[#f1e1c6]/70'}"
 							>
-								<div>
+								<div class="space-y-2">
 									<div class="flex flex-wrap items-start justify-between gap-2">
 										<div class="flex flex-wrap items-center gap-1.5">
 											<span class="inline-flex items-center gap-1 rounded border border-trs-border bg-trs-surface px-1.5 py-0.5 text-[10px] font-bold uppercase text-trs-muted">
@@ -738,7 +689,48 @@
 											</span>
 										{/if}
 									</div>
-									<p class="mt-1.5 text-xs leading-relaxed text-trs-muted">{loc(place.note)}</p>
+									<p class="text-xs leading-relaxed text-trs-muted">{loc(place.note)}</p>
+
+									{#if placeChars.length > 0}
+										<div class="space-y-1 pt-0.5">
+											<div class="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-trs-muted">
+												<Users class="size-3 text-trs-gold-strong" aria-hidden="true" />
+												<span>{loc({ en: 'Characters', ja: '登場人物', vi: 'Nhân vật' })}</span>
+											</div>
+											<div class="flex flex-wrap gap-1.5">
+												{#each placeChars as ch (ch.id)}
+													{@const pPath = ch.portraitPath ?? ch.portraits?.[0]?.path ?? null}
+													<button
+														type="button"
+														onclick={(e) => {
+															e.stopPropagation();
+															inspectedChar = ch;
+														}}
+														class="inline-flex items-center gap-1 rounded-full border px-1.5 py-0.5 text-[11px] font-semibold transition hover:border-trs-gold hover:bg-trs-gold-soft/60 {ch.rosterGroup ===
+														'boss'
+															? 'border-trs-crimson/35 bg-[#fdf2f0] text-trs-crimson'
+															: ch.rosterGroup === 'playable'
+																? 'border-[#2f6f44]/35 bg-[#eef7f0] text-[#1f5130]'
+																: 'border-trs-border bg-trs-surface text-trs-heading'}"
+													>
+														<PortraitBox
+															portraitId={ch.portraitId}
+															portraitPath={pPath}
+															alt={loc(ch.name)}
+															size="xs"
+															transparentBg={Boolean((pPath ?? '').includes('portraits_bf'))}
+															tone={ch.rosterGroup === 'boss'
+																? 'boss'
+																: ch.isPlayable
+																	? 'ally'
+																	: 'gold'}
+														/>
+														<span>{loc(ch.name)}</span>
+													</button>
+												{/each}
+											</div>
+										</div>
+									{/if}
 								</div>
 
 								{#if place.fact}
@@ -751,103 +743,6 @@
 						{/each}
 					</div>
 				</div>
-			</section>
-
-			<!-- Regional Characters Showcase (Heroes, Bosses & NPCs Only) -->
-			<section class="trs-card space-y-4 p-5">
-				<div class="flex flex-wrap items-center justify-between gap-3 border-b border-trs-border pb-3">
-					<div class="flex items-center gap-2">
-						<Users class="size-5 text-trs-gold-strong" aria-hidden="true" />
-						<h2 class="font-display text-lg font-bold text-trs-heading">
-							{loc({
-								en: 'Characters of this Region',
-								ja: 'この地域の登場人物',
-								vi: 'Nhân vật thuộc vùng này'
-							})}
-						</h2>
-					</div>
-
-					<!-- Role Filter Pills (Heroes / Bosses / NPCs Only) -->
-					<div class="flex flex-wrap items-center gap-1.5">
-						{#each [
-							{ id: 'all' as const, label: loc({ en: 'All', ja: '全員', vi: 'Tất cả' }), count: roleCounts.all },
-							{ id: 'playable' as const, label: loc({ en: 'Heroes', ja: '仲間', vi: 'Tướng' }), count: roleCounts.playable },
-							{ id: 'boss' as const, label: loc({ en: 'Bosses', ja: 'ボス', vi: 'Trùm' }), count: roleCounts.boss },
-							{ id: 'npc' as const, label: loc({ en: 'NPCs', ja: 'NPC', vi: 'NPC' }), count: roleCounts.npc }
-						] as tab (tab.id)}
-							<button
-								type="button"
-								onclick={() => (roleFilter = tab.id)}
-								class="rounded-full border px-2.5 py-0.5 text-xs font-semibold transition {roleFilter === tab.id
-									? 'border-trs-gold bg-trs-gold-soft text-trs-heading'
-									: 'border-trs-border bg-trs-surface text-trs-muted hover:border-trs-gold/60'}"
-							>
-								{tab.label} ({tab.count})
-							</button>
-						{/each}
-					</div>
-				</div>
-
-				{#if filteredRegionCharacters.length === 0}
-					<div class="rounded-lg border border-trs-border/60 bg-trs-surface-alt/50 p-6 text-center text-sm text-trs-muted">
-						{loc({
-							en: 'No characters in this category for the selected region.',
-							ja: 'この地域の該当区分にキャラクターは登録されていません。',
-							vi: 'Không có nhân vật nào trong nhóm này tại vùng đất đã chọn.'
-						})}
-					</div>
-				{:else}
-					<div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-						{#each filteredRegionCharacters as ch (ch.id)}
-							{@const badge = charRoleBadge(ch)}
-							{@const pPath = ch.portraitPath ?? ch.portraits?.[0]?.path ?? null}
-							{@const subLabel = ch.titles?.[0]
-								? loc(ch.titles[0])
-								: ch.defaultClassId != null && classMap.get(ch.defaultClassId)
-									? loc(classMap.get(ch.defaultClassId)!.name)
-									: ''}
-							{@const joinText = ch.joinInfo?.text
-								? loc(ch.joinInfo.text)
-								: ch.lore?.origin
-									? loc(ch.lore.origin)
-									: ''}
-							<button
-								type="button"
-								onclick={() => (inspectedChar = ch)}
-								class="group flex items-center gap-3 rounded-lg border border-trs-border/80 bg-trs-surface-alt/70 p-2.5 text-left transition hover:border-trs-gold hover:bg-trs-gold-soft/40"
-							>
-								<PortraitBox
-									portraitId={ch.portraitId}
-									portraitPath={pPath}
-									alt={loc(ch.name)}
-									size="sm"
-									transparentBg={Boolean((pPath ?? '').includes('portraits_bf'))}
-									tone={ch.rosterGroup === 'boss' ? 'boss' : ch.isPlayable ? 'ally' : 'gold'}
-								/>
-								<div class="min-w-0 flex-1">
-									<div class="flex items-center justify-between gap-1.5">
-										<span class="truncate text-sm font-bold text-trs-heading group-hover:underline">
-											{loc(ch.name)}
-										</span>
-										<span class="shrink-0 rounded-full border px-1.5 py-0.5 text-[10px] font-bold {badge.cls}">
-											{badge.label}
-										</span>
-									</div>
-									{#if subLabel}
-										<div class="truncate text-[11px] font-medium text-trs-muted">
-											{subLabel}
-										</div>
-									{/if}
-									{#if joinText}
-										<div class="mt-0.5 truncate text-[10px] text-trs-muted">
-											{joinText}
-										</div>
-									{/if}
-								</div>
-							</button>
-						{/each}
-					</div>
-				{/if}
 			</section>
 		{/if}
 
@@ -935,17 +830,32 @@
 </div>
 
 {#if inspectedChar}
-	<CharacterStatusSheet
-		character={inspectedChar}
-		classesById={classMap}
-		itemsById={itemMap}
-		skillsById={skillMap}
-		charactersById={charMap}
-		{relationships}
-		onSelectCharacter={(cid) => {
-			const next = charMap.get(cid);
-			if (next) inspectedChar = next;
-		}}
-		onClose={() => (inspectedChar = null)}
-	/>
+	<div
+		class="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-3 backdrop-blur-xs sm:p-6"
+		role="dialog"
+		aria-modal="true"
+		aria-label={loc(inspectedChar.name)}
+	>
+		<button
+			type="button"
+			onclick={() => (inspectedChar = null)}
+			class="absolute inset-0 cursor-default"
+			aria-label={t('app.close')}
+		></button>
+		<div class="relative z-10 max-h-[92vh] w-full max-w-5xl overflow-x-hidden overflow-y-auto overscroll-contain">
+			<CharacterStatusSheet
+				character={inspectedChar}
+				classesById={classMap}
+				itemsById={itemMap}
+				skillsById={skillMap}
+				charactersById={charMap}
+				{relationships}
+				onSelectCharacter={(cid) => {
+					const next = charMap.get(cid);
+					if (next) inspectedChar = next;
+				}}
+				onClose={() => (inspectedChar = null)}
+			/>
+		</div>
+	</div>
 {/if}

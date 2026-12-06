@@ -380,6 +380,7 @@ export interface RegionPlace {
 	name: LocalizedText;
 	note: LocalizedText;
 	fact?: LocalizedText;
+	characterIds?: number[];
 }
 
 export interface RegionEntry {

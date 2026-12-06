@@ -1354,6 +1354,15 @@ def main() -> int:
             mid = p.get("mapId")
             if mid is not None and mid not in map_id_set:
                 errors.append(f"regions.json: {rid}.places.{pid} unknown mapId {mid}")
+            pcids = p.get("characterIds") or []
+            if not pcids:
+                errors.append(f"regions.json: {rid}.places.{pid} missing characterIds")
+            for cid in pcids:
+                ch = char_by_id.get(cid)
+                if not ch:
+                    errors.append(f"regions.json: {rid}.places.{pid} unknown charId {cid}")
+                elif ch.get("rosterGroup") not in ("playable", "boss", "npc"):
+                    errors.append(f"regions.json: {rid}.places.{pid} disallowed rosterGroup '{ch.get('rosterGroup')}' for charId {cid}")
     if inaccessible_count < 9:
         errors.append(f"regions.json: expected >= 9 inaccessible/unfinished-story places, got {inaccessible_count}")
 
