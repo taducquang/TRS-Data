@@ -1557,6 +1557,11 @@ def main() -> int:
     for removed_pid in ("granada_inland", "canaan_east_provinces", "reeve_north_frontier", "zoa_imperial_capital"):
         if removed_pid in all_place_ids:
             errors.append(f"regions.json: disallowed/removed placeId '{removed_pid}' still present")
+    salia_reg = reg_by_id.get("salia") or {}
+    salia_places = {pl.get("id"): pl for pl in (salia_reg.get("places") or [])}
+    salia_senay = salia_places.get("salia_senay") or {}
+    if 1010 in (salia_reg.get("characterIds") or []) or 1010 in (salia_senay.get("characterIds") or []) or "carina" in str((salia_senay.get("note") or {}).get("en") or "").lower():
+        errors.append("regions.json: Carina (#1010) must be removed from Salia / salia_senay")
     isla_places = {pl.get("id"): pl for pl in (reg_by_id.get("isla", {}).get("places") or [])}
     if "isla_taurus" in isla_places or any(pl.get("mapId") == "BM61" for pl in isla_places.values()):
         errors.append("regions.json: isla must not contain Taurus Caverns (BM61)")

@@ -19,7 +19,8 @@
 		Shield,
 		Sparkles,
 		TowerControl,
-		Users
+		Users,
+		X
 	} from 'lucide-svelte';
 	import PortraitBox from '$lib/components/PortraitBox.svelte';
 	import CharacterStatusSheet from '$lib/components/CharacterStatusSheet.svelte';
@@ -105,10 +106,20 @@
 	}
 
 	function focusPlace(placeId: string) {
-		pinnedPlaceId = pinnedPlaceId === placeId ? null : placeId;
-		if (typeof document !== 'undefined') {
+		const next = pinnedPlaceId === placeId ? null : placeId;
+		pinnedPlaceId = next;
+		if (next && typeof document !== 'undefined') {
 			const el = document.getElementById(`place-${placeId}`);
 			el?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+		}
+	}
+
+	function selectPlaceCard(place: RegionPlace) {
+		const next = pinnedPlaceId === place.id ? null : place.id;
+		pinnedPlaceId = next;
+		if (next && place.x != null && place.y != null && typeof document !== 'undefined') {
+			const mapEl = document.getElementById('region-map-panel');
+			mapEl?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 		}
 	}
 
@@ -164,7 +175,10 @@
 	let regionPlaces = $derived(selectedRegion?.places ?? []);
 	let regionViewport = $derived(selectedRegion?.viewport ?? { x: 0, y: 0, w: 100, h: 100 });
 	let mapPlaces = $derived(regionPlaces.filter((p) => p.x != null && p.y != null));
-	let activePlaceId = $derived(hoveredPlaceId ?? pinnedPlaceId);
+	let pinnedPlace = $derived(
+		pinnedPlaceId ? (regionPlaces.find((p) => p.id === pinnedPlaceId) ?? null) : null
+	);
+	let activePlaceId = $derived(pinnedPlaceId ?? hoveredPlaceId);
 	let activePlace = $derived(
 		activePlaceId ? (regionPlaces.find((p) => p.id === activePlaceId) ?? null) : null
 	);
@@ -227,8 +241,9 @@
 <svelte:window
 	onhashchange={applyHashFromLocation}
 	onkeydown={(e) => {
-		if (e.key === 'Escape' && inspectedChar) {
-			inspectedChar = null;
+		if (e.key === 'Escape') {
+			if (inspectedChar) inspectedChar = null;
+			else if (pinnedPlaceId) pinnedPlaceId = null;
 		}
 	}}
 />
@@ -444,7 +459,7 @@
 			<!-- Centered Region Map with Tight Place Icon Pins + Places List Directly Below -->
 			<section class="space-y-6">
 				<!-- Centered Zoomed Region Map -->
-				<div class="trs-scroll-frame mx-auto w-full max-w-4xl overflow-hidden">
+				<div id="region-map-panel" class="trs-scroll-frame mx-auto w-full max-w-4xl scroll-mt-20 overflow-hidden">
 					<div class="flex flex-wrap items-center justify-between gap-2 border-b border-trs-border bg-trs-surface-alt px-4 py-3">
 						<div class="flex items-center gap-2">
 							<Compass class="size-4 text-trs-gold-strong" aria-hidden="true" />
@@ -456,9 +471,23 @@
 								})}
 							</h2>
 						</div>
-						<span class="text-[11px] font-medium text-trs-muted">
-							{mapPlaces.length} {loc({ en: 'mapped landmarks', ja: '拠点ピン', vi: 'địa danh trên bản đồ' })}
-						</span>
+						<div class="flex flex-wrap items-center gap-2">
+							{#if pinnedPlace}
+								<button
+									type="button"
+									onclick={() => (pinnedPlaceId = null)}
+									class="inline-flex items-center gap-1 rounded-full border border-[#c89a3c] bg-[#f6efd9] px-2.5 py-0.5 text-[11px] font-bold text-trs-heading transition hover:bg-[#eee4c4]"
+									title={loc({ en: 'Clear selected landmark', ja: '選択を解除', vi: 'Bỏ chọn địa danh' })}
+								>
+									<MapPin class="size-3 text-[#6e440c]" aria-hidden="true" />
+									<span>{loc(pinnedPlace.name)}</span>
+									<X class="size-3 text-trs-muted" aria-hidden="true" />
+								</button>
+							{/if}
+							<span class="text-[11px] font-medium text-trs-muted">
+								{mapPlaces.length} {loc({ en: 'mapped landmarks', ja: '拠点ピン', vi: 'địa danh trên bản đồ' })}
+							</span>
+						</div>
 					</div>
 
 					<div class="bg-[#dfd3ae] p-3">
@@ -490,7 +519,10 @@
 									onblur={() => {
 										if (hoveredPlaceId === place.id) hoveredPlaceId = null;
 									}}
-									onclick={() => focusPlace(place.id)}
+									onclick={(e) => {
+										e.stopPropagation();
+										focusPlace(place.id);
+									}}
 									style="left: {leftPct}%; top: {topPct}%;"
 									class="group absolute z-20 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center focus:outline-none"
 								>
@@ -612,11 +644,11 @@
 								onmouseleave={() => {
 									if (hoveredPlaceId === place.id) hoveredPlaceId = null;
 								}}
-								onclick={() => (pinnedPlaceId = pinnedPlaceId === place.id ? null : place.id)}
+								onclick={() => selectPlaceCard(place)}
 								onkeydown={(e) => {
 									if (e.key === 'Enter' || e.key === ' ') {
 										e.preventDefault();
-										pinnedPlaceId = pinnedPlaceId === place.id ? null : place.id;
+										selectPlaceCard(place);
 									}
 								}}
 								tabindex="0"

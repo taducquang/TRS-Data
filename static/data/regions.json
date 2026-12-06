@@ -515,9 +515,9 @@
             "vi": "Thành phố Tự do & Pháo đài Senay"
           },
           "note": {
-            "en": "Southern border stronghold (Map 10 — Freedom and Justice) where Runan battles Pavlov, Ernst, and Mintz while freeing Carina from Governor Pyron.",
-            "ja": "第10章「自由と正義」の舞台。リュナン軍がパブロフ・エルンスト・ミンツと戦い、カリーナを救出する自由都市。",
-            "vi": "Thành phố tự do biên giới phía nam (Màn 10) nơi Runan đối đầu Pavlov, Ernst, Mintz và giải cứu Carina."
+            "en": "Southern border stronghold (Map 10 — Freedom and Justice) where Runan battles Pavlov, Ernst, and Mintz.",
+            "ja": "第10章「自由と正義」の舞台。リュナン軍がパブロフ・エルンスト・ミンツと戦う自由都市。",
+            "vi": "Thành phố tự do biên giới phía nam (Màn 10 — Freedom and Justice), nơi Runan đối đầu Pavlov, Ernst và Mintz."
           },
           "fact": {
             "en": "ROM node #87 on the southern bay of central Salia.",
@@ -525,8 +525,7 @@
             "vi": "Nút ROM #87 nằm ở vùng vịnh phía nam miền trung Salia."
           },
           "characterIds": [
-            144,
-            1010
+            144
           ]
         },
         {
@@ -778,7 +777,6 @@
         144,
         101,
         168,
-        1010,
         130,
         89,
         1011,
