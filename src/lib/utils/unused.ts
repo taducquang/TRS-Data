@@ -112,6 +112,34 @@ export const UNUSED_DIALOGUES: Record<string, UnusedDialogueInfo> = {
 			ja: '一部未使用ファイル：シーン#22（パイロン卿がフリッツを捕縛する場面）は本編未実装の没イベント（MB69の前編）ですが、シーン#65559（第9章前のケイモス将軍とバルカ王子）は本編で使用されます。',
 			vi: 'Tệp có 1 phần bị cắt: Cảnh #22 (Lãnh chúa Pyron bắt giam Flit vì giành Carina, phần đầu của MB69) đã bị cắt khỏi game; riêng Cảnh #65559 (Tướng Seamus & Hoàng tử Barker trước C9) vẫn được dùng bình thường.'
 		}
+	},
+	MB1_MB32: {
+		scope: 'partial',
+		unusedRecordIds: [3, 4, 5, 6, 7],
+		badge: {
+			en: 'Unlinked House (#3–7)',
+			ja: '未接続民家 (#3〜7)',
+			vi: 'Nhà chưa gắn (#3–7)'
+		},
+		reason: {
+			en: 'Entries #0–2 are the 3 visitable houses during Map 19 (BM92), whereas entries #3–7 (Luna’s 1,000G Fortune-Teller house reading support compatibility) are not linked to any house tile on Map 19 or any other map.',
+			ja: 'エントリ #0〜2 は第19章 (BM92) で訪問可能な民家3軒の会話ですが、#3〜7（1000Gで支援相手を占うルナの占い館）は第19章を含めどのマップにも接続されていない未使用データです。',
+			vi: 'Mục #0–2 là 3 căn nhà có thể ghé thăm trong Chương 19 (BM92), còn mục #3–7 (nhà xem bói 1.000G của Luna để xem duyên hỗ trợ) chưa từng được gắn vào ô nhà nào trên Chương 19 hay bản đồ nào khác.'
+		}
+	},
+	MB1_MB22: {
+		scope: 'partial',
+		unusedRecordIds: [7, 8],
+		badge: {
+			en: 'Cut Verje Candidates (#7–8)',
+			ja: '没加入候補 (#7〜8)',
+			vi: 'Ứng viên bị cắt (#7–8)'
+		},
+		reason: {
+			en: 'Entries #0–6 belong to the active post-Map 2 Verje recruitment choice (Narron, Luca, Lee, Ezekiel), while entries #7 (Boyce) and #8 (Teppster) are unselectable cut mercenary/soldier candidates.',
+			ja: 'エントリ #0〜6 は第2章クリア後のヴェルジェ仲間選択イベント（ナロン・ルカ・リー・エゼキエル）で使用されますが、#7（ボイス）と #8（テップスター）は選択できない没候補です。',
+			vi: 'Mục #0–6 thuộc sự kiện chọn quân tại Verje sau Chương 2 (Narron, Luca, Lee, Ezekiel), còn mục #7 (Boyce) và #8 (Teppster) là 2 ứng viên bị cắt không thể chọn.'
+		}
 	}
 };
 

@@ -384,6 +384,26 @@
 		dialogueRefs.length > 0 &&
 			dialogueRefs.every((d) => isUnusedDialogueScene(d.fileId, d.recordId))
 	);
+
+	function describeDialogueTrigger(fileId: string, recordId?: number | null): LocalizedText | null {
+		if (isUnusedDialogueScene(fileId, recordId)) return null;
+		if (fileId.startsWith('MG1_GEVMSG')) {
+			return { en: 'World Map Interlude', ja: '幕間イベント', vi: 'Sự kiện Bản đồ' };
+		}
+		if (fileId.startsWith('MB1_DMESPL')) {
+			return { en: 'Death Quote', ja: '死亡時台詞', vi: 'Thoại tử trận' };
+		}
+		if (
+			fileId === 'MB1_MB129' ||
+			(fileId === 'MB1_MB32' && (recordId ?? 0) <= 2) ||
+			(fileId === 'MB1_MB17' && [5, 6, 8].includes(recordId ?? -1)) ||
+			(fileId === 'MB1_MB136' && [1, 2, 3, 4].includes(recordId ?? -1)) ||
+			(fileId === 'MB1_MB15' && [7, 8].includes(recordId ?? -1))
+		) {
+			return { en: 'House Visit', ja: '民家訪問', vi: 'Thăm nhà' };
+		}
+		return null;
+	}
 	let allAppearancesUnreferenced = $derived(
 		character.appearances.length > 0 &&
 			character.appearances.every(
@@ -1734,6 +1754,7 @@
 								{#each dialogueRefs as dref, idx (dref.fileId + '-' + dref.recordId + '-' + idx)}
 									{@const previewText = loc(dref.preview)}
 									{@const isCutScene = isUnusedDialogueScene(dref.fileId, dref.recordId)}
+									{@const triggerBadge = describeDialogueTrigger(dref.fileId, dref.recordId)}
 									<button
 										type="button"
 										onclick={() =>
@@ -1753,7 +1774,11 @@
 												</span>
 												{#if isCutScene}
 													<span class="shrink-0 rounded-full border border-amber-700/40 bg-amber-100 px-1.5 py-0.5 text-[9px] font-bold text-amber-900">
-														{loc({ en: 'Unused', ja: '未使用', vi: 'Chưa dùng' })}
+														{loc({ en: 'Unused / Unlinked', ja: '未使用', vi: 'Chưa dùng' })}
+													</span>
+												{:else if triggerBadge}
+													<span class="shrink-0 rounded-full border border-[#b8a567] bg-[#eee4c4] px-1.5 py-0.5 text-[9px] font-bold text-[#6e440c]">
+														{loc(triggerBadge)}
 													</span>
 												{/if}
 											</div>

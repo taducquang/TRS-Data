@@ -2188,10 +2188,10 @@ UDATA_TO_BM_MAP: dict[str, str] = {
     "UDATA04.DAT": "BM04", "UDATA05.DAT": "BM05", "UDATA06.DAT": "BM06", "UDATA07.DAT": "BM07",
     "UDATA08.DAT": "BM08", "UDATA09.DAT": "BM90", "UDATA10.DAT": "BM10", "UDATA11.DAT": "BM11",
     "UDATA12.DAT": "BM12", "UDATA13.DAT": "BM13", "UDATA14.DAT": "BM16", "UDATA15.DAT": "BM103",
-    "UDATA16.DAT": "BM103", "UDATA17.DAT": "BM10", "UDATA19.DAT": "BM04", "UDATA20.DAT": "BM92",
-    "UDATA23.DAT": "BM61", "UDATA24.DAT": "BM65", "UDATA25.DAT": "BM106", "UDATA28.DAT": "BM08",
+    "UDATA17.DAT": "BM10", "UDATA19.DAT": "BM04", "UDATA20.DAT": "BM92",
+    "UDATA23.DAT": "BM61", "UDATA24.DAT": "BM65", "UDATA28.DAT": "BM08",
     "UDATA36.DAT": "BM69", "UDATA37.DAT": "BM28", "UDATA38.DAT": "BM28", "UDATA39.DAT": "BM55",
-    "UDATA40.DAT": "BM104", "UDATA42.DAT": "BM19", "UDATA43.DAT": "BM19", "UDATA44.DAT": "BM17",
+    "UDATA40.DAT": "BM104", "UDATA42.DAT": "BM19", "UDATA44.DAT": "BM17",
     "UDATA45.DAT": "BM18", "UDATA46.DAT": "BM29", "UDATA48.DAT": "BM21", "UDATA49.DAT": "BM31",
     "UDATA50.DAT": "BM27", "UDATA53.DAT": "BM106", "UDATA54.DAT": "BM102", "UDATA56.DAT": "BM25",
     "UDATA59.DAT": "BM108", "UDATA63.DAT": "BM107", "UDATA64.DAT": "BM112", "UDATA65.DAT": "BM76",
@@ -2200,7 +2200,7 @@ UDATA_TO_BM_MAP: dict[str, str] = {
     "UDATAE01.DAT": "BM01", "UDATAE04.DAT": "BM105", "UDATAE07.DAT": "BM07",
     "UDATAE12.DAT": "BM11", "UDATAE15.DAT": "BM13", "UDATAE27.DAT": "BM90",
     "UDATAE35.DAT": "BM04", "UDATAE37.DAT": "BM06", "UDATAE39.DAT": "BM11",
-    "UDATAE40.DAT": "BM12", "UDATAE41.DAT": "BM10", "UDATAE55.DAT": "BM18",
+    "UDATAE40.DAT": "BM12", "UDATAE55.DAT": "BM18",
     "UDATAE67.DAT": "BM18", "UDATAE68.DAT": "BM76", "UDATAE70.DAT": "BM29",
     "UDATAE72.DAT": "BM27", "UDATAE83.DAT": "BM27", "UDATAE84.DAT": "BM102",
     "UDATAE94.DAT": "BM32", "UDATAE97.DAT": "BM65",
@@ -3070,8 +3070,11 @@ def main():
         appearances = list(dedup_map.values())
 
         # Accurate 6-way rosterGroup classification for Characters page tabs
-        STORY_NPC_IDS = {48, 50, 76, 78, 89, 122, 130, 131, 132, 261, 263, 264, 266}
-        NAMED_CLASS_CARD_BOSS_IDS = {105, 251, 252, 253, 254, 255}
+        STORY_NPC_IDS = {
+            48, 50, 76, 78, 79, 80, 81, 89, 122, 127, 129,
+            130, 131, 132, 179, 252, 253, 261, 263, 264, 266,
+        }
+        NAMED_CLASS_CARD_BOSS_IDS = {105, 251, 254, 255}
         UNUSED_UNIT_IDS = {111, 112, 113, 114}
         if wt_row is not None:
             role = "playable"
@@ -4192,10 +4195,10 @@ def main():
         "BM07": ["UDATA07.DAT", "UDATAE07.DAT"],
         "BM08": ["UDATA08.DAT", "UDATA28.DAT"],
         "BM90": ["UDATA09.DAT", "UDATAE27.DAT"],
-        "BM10": ["UDATA10.DAT", "UDATA17.DAT", "UDATAE41.DAT"],
+        "BM10": ["UDATA10.DAT", "UDATA17.DAT"],
         "BM61": ["UDATA23.DAT"],
         "BM65": ["UDATA24.DAT", "UDATAE97.DAT"],
-        "BM106": ["UDATA53.DAT", "UDATA25.DAT"],
+        "BM106": ["UDATA53.DAT"],
         "BM55": ["UDATA83.DAT"],
         "BM104": ["UDATA40.DAT"],
         "BM69": ["UDATA36.DAT"],
@@ -4205,11 +4208,11 @@ def main():
         "BM25": ["UDATA56.DAT"],
         "BM102": ["UDATA54.DAT", "UDATAS04.DAT", "UDATAE84.DAT"],
         "BM108": ["UDATA59.DAT"],
-        "BM103": ["UDATA15.DAT", "UDATA16.DAT"],
+        "BM103": ["UDATA15.DAT"],
         "BM13": ["UDATA13.DAT", "UDATAE15.DAT"],
         "BM28": ["UDATA37.DAT", "UDATA38.DAT"],
         "BM16": ["UDATA14.DAT", "UDATAS08.DAT"],
-        "BM19": ["UDATA42.DAT", "UDATA43.DAT"],
+        "BM19": ["UDATA42.DAT"],
         "BM112": ["UDATA64.DAT"],
         "BM107": ["UDATA63.DAT", "UDATAS05.DAT"],
         "BM105": ["UDATA67.DAT", "UDATAE04.DAT"],
@@ -4254,13 +4257,17 @@ def main():
         bm_k = ev_p.name.split(".")[0]
         if bm_k in EXPLICIT_BM_UDATA:
             continue
-        ev_txt = ev_p.read_text("utf-8", errors="ignore")
-        for u_ref in re.findall(r"UDATA[A-Z0-9]+", ev_txt):
-            uf_e = f"{u_ref.upper()}.DAT"
-            if uf_e in ("UDATAE00.DAT", "UDATAE41.DAT", "UDATAD01.DAT", "UDATA45.DAT", "UDATA39.DAT"):
+        ev_obj = json.loads(ev_p.read_text("utf-8", errors="ignore"))
+        for sc_ev in ev_obj.get("scenes", []):
+            sc_id_ev = int(sc_ev.get("sceneId") or 0)
+            if sc_id_ev in SHARED_SCENE_OWNER and SHARED_SCENE_OWNER[sc_id_ev] != bm_k:
                 continue
-            if udata_cache.get(uf_e) and uf_e not in bm_to_udata.setdefault(bm_k, []):
-                bm_to_udata[bm_k].append(uf_e)
+            for sp_ev in sc_ev.get("spawns", []):
+                uf_e = str(sp_ev.get("udataFile") or "").upper()
+                if not uf_e or uf_e in ("UDATAE00.DAT", "UDATAE41.DAT", "UDATAD01.DAT", "UDATA45.DAT", "UDATA39.DAT", "UDATAS01.DAT"):
+                    continue
+                if udata_cache.get(uf_e) and uf_e not in bm_to_udata.setdefault(bm_k, []):
+                    bm_to_udata[bm_k].append(uf_e)
 
     shop_entries = slps_jp["shops"]["entries"]
     shop_by_idx = {s["index"]: s for s in shop_entries}
@@ -4521,12 +4528,21 @@ def main():
                 if dlg_fid:
                     break
 
+        def _rec_cid(rec_obj: dict[str, Any]) -> int:
+            return int((rec_obj.get("unit") or {}).get("nameId") or rec_obj.get("decodedCharId") or 0)
+
+        SPAWN_ONLY_UDATAS = {
+            "UDATAE00.DAT", "UDATAE39.DAT", "UDATAE55.DAT", "UDATAE70.DAT",
+            "UDATAE72.DAT", "UDATAE83.DAT", "UDATAE94.DAT", "UDATAS01.DAT", "UDATAS06.DAT",
+        }
         linked_udata: list[str] = list(bm_to_udata.get(map_id, []))
         spawns: list[dict[str, Any]] = []
         for uf in linked_udata:
+            if uf in SPAWN_ONLY_UDATAS:
+                continue
             base_faction = "player" if uf in ("UDATA00.DAT", "UDATA01.DAT") else "enemy"
             for rec in udata_cache.get(uf, []):
-                cid_r = int(rec.get("decodedCharId", 0))
+                cid_r = _rec_cid(rec)
                 if cid_r <= 0:
                     continue
                 spawns.append(
@@ -4544,6 +4560,7 @@ def main():
 
         # Merge owned BM*.events.json spawns (player / npc / enemy reinforcement coordinates & event-only units)
         seen_ev_spawns: set[tuple[str, int, str, int | None, int | None]] = set()
+        used_spawn_indices: set[tuple[str, int]] = {(r["udataFile"], int(r["index"])) for r in spawns}
         for sc in events.get("scenes", []):
             sc_id = int(sc.get("sceneId") or 0)
             if sc_id in SHARED_SCENE_OWNER and SHARED_SCENE_OWNER[sc_id] != map_id:
@@ -4558,7 +4575,7 @@ def main():
                 ev_x = ev_sp.get("x")
                 ev_y = ev_sp.get("y")
                 dedup_k = (ev_uf, ev_cid, ev_faction, ev_x, ev_y)
-                if dedup_k in seen_ev_spawns:
+                if ev_uf != "UDATAE72.DAT" and dedup_k in seen_ev_spawns:
                     continue
                 seen_ev_spawns.add(dedup_k)
 
@@ -4578,8 +4595,17 @@ def main():
                     matched_slot["spawnNote"] = f"Scene {sc_id}"
                 else:
                     pool_recs = udata_cache.get(ev_uf, [])
-                    rec_ev = next((r for r in pool_recs if int(r.get("decodedCharId", 0)) == ev_cid), None)
+                    rec_ev = next(
+                        (
+                            r for r in pool_recs
+                            if _rec_cid(r) == ev_cid and (ev_uf, int(r["index"])) not in used_spawn_indices
+                        ),
+                        None,
+                    )
+                    if rec_ev is None and ev_cid < 180:
+                        rec_ev = next((r for r in pool_recs if _rec_cid(r) == ev_cid), None)
                     if rec_ev is not None:
+                        used_spawn_indices.add((ev_uf, int(rec_ev["index"])))
                         spawns.append(
                             {
                                 "udataFile": ev_uf,
@@ -4595,6 +4621,63 @@ def main():
                                 "spawnNote": f"Scene {sc_id}",
                             }
                         )
+
+        EXPLICIT_MAP_EXTRA_SPAWNS = {
+            "BM02": [
+                (10, "UDATAE00.DAT", "player", "Map Start (pg0)"),
+                (8, "UDATAE00.DAT", "player", "Map Start (pg0)"),
+                (65, "UDATAE00.DAT", "player", "House (23,22) — Visit with Enteh"),
+            ],
+        }
+        MAP_UNIT_FACTION_OVERRIDES = {
+            ("BM05", 12): "npc",
+            ("BM07", 17): "npc",
+            ("BM104", 25): "npc",
+            ("BM104", 27): "npc",
+            ("BM104", 33): "player",
+            ("BM104", 34): "player",
+            ("BM11", 47): "npc",
+            ("BM11", 48): "npc",
+            ("BM105", 78): "npc",
+            ("BM17", 76): "npc",
+            ("BM18", 78): "npc",
+            ("BM29", 48): "npc",
+            ("BM27", 127): "npc",
+            ("BM27", 129): "npc",
+            ("BM95", 266): "npc",
+        }
+        # Deduplicate unique named characters on the same map (keep primary first entry)
+        dedup_spawns: list[dict[str, Any]] = []
+        seen_named_cids: set[int] = set()
+        for sp_row in spawns:
+            sp_cid = int(sp_row["charId"])
+            sp_rg = (char_by_id.get(sp_cid) or {}).get("rosterGroup")
+            if sp_rg in ("playable", "boss", "npc"):
+                if sp_cid in seen_named_cids:
+                    continue
+                seen_named_cids.add(sp_cid)
+            if (map_id, sp_cid) in MAP_UNIT_FACTION_OVERRIDES:
+                sp_row["faction"] = MAP_UNIT_FACTION_OVERRIDES[(map_id, sp_cid)]
+            dedup_spawns.append(sp_row)
+        for ex_cid, ex_uf, ex_fac, ex_note in EXPLICIT_MAP_EXTRA_SPAWNS.get(map_id, []):
+            if any(int(r["charId"]) == ex_cid for r in dedup_spawns):
+                continue
+            ex_rec = next((r for r in udata_cache.get(ex_uf, []) if _rec_cid(r) == ex_cid), None)
+            if ex_rec is not None:
+                dedup_spawns.append(
+                    {
+                        "udataFile": ex_uf,
+                        "index": ex_rec["index"],
+                        "charId": ex_cid,
+                        "classId": ex_rec.get("decodedClassId", 0),
+                        "level": ex_rec.get("decodedLevel", 1),
+                        "aiByte": ex_rec.get("decodedAiByte", 0),
+                        "items": ex_rec.get("decodedItems", []),
+                        "faction": ex_fac,
+                        "spawnNote": ex_note,
+                    }
+                )
+        spawns = dedup_spawns
 
         used_spot_rids: set[int] = set()
         spots_enriched = [enrich_spot(sp, map_id, dlg_fid, sc_by_id, used_spot_rids) for sp in meta.get("interactiveSpots", [])]

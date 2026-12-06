@@ -133,7 +133,7 @@
     "pixelHeight": 480,
     "spotCount": 7,
     "turnEventCount": 8,
-    "rosterCount": 52,
+    "rosterCount": 53,
     "udataFiles": [
       "UDATA08.DAT",
       "UDATA28.DAT"
@@ -165,11 +165,10 @@
     "pixelHeight": 480,
     "spotCount": 5,
     "turnEventCount": 8,
-    "rosterCount": 33,
+    "rosterCount": 31,
     "udataFiles": [
       "UDATA10.DAT",
-      "UDATA17.DAT",
-      "UDATAE41.DAT"
+      "UDATA17.DAT"
     ],
     "dialogueFileId": "MB1_MB9"
   },
@@ -213,10 +212,9 @@
     "pixelHeight": 320,
     "spotCount": 0,
     "turnEventCount": 4,
-    "rosterCount": 30,
+    "rosterCount": 16,
     "udataFiles": [
-      "UDATA53.DAT",
-      "UDATA25.DAT"
+      "UDATA53.DAT"
     ],
     "dialogueFileId": "MB1_MB106"
   },
@@ -274,7 +272,7 @@
     "pixelHeight": 480,
     "spotCount": 6,
     "turnEventCount": 6,
-    "rosterCount": 23,
+    "rosterCount": 22,
     "udataFiles": [
       "UDATA11.DAT",
       "UDATAE12.DAT",
@@ -369,10 +367,9 @@
     "pixelHeight": 400,
     "spotCount": 0,
     "turnEventCount": 3,
-    "rosterCount": 27,
+    "rosterCount": 15,
     "udataFiles": [
-      "UDATA15.DAT",
-      "UDATA16.DAT"
+      "UDATA15.DAT"
     ],
     "dialogueFileId": "MB1_MB122"
   },
@@ -433,10 +430,9 @@
     "pixelHeight": 480,
     "spotCount": 7,
     "turnEventCount": 6,
-    "rosterCount": 40,
+    "rosterCount": 20,
     "udataFiles": [
-      "UDATA42.DAT",
-      "UDATA43.DAT"
+      "UDATA42.DAT"
     ],
     "dialogueFileId": "MB1_MB42"
   },
@@ -572,7 +568,7 @@
     "pixelHeight": 480,
     "spotCount": 12,
     "turnEventCount": 8,
-    "rosterCount": 38,
+    "rosterCount": 18,
     "udataFiles": [
       "UDATA45.DAT",
       "UDATAE55.DAT",
@@ -589,7 +585,7 @@
     "pixelHeight": 420,
     "spotCount": 1,
     "turnEventCount": 5,
-    "rosterCount": 34,
+    "rosterCount": 19,
     "udataFiles": [
       "UDATA46.DAT",
       "UDATAE70.DAT",
@@ -621,7 +617,7 @@
     "pixelHeight": 480,
     "spotCount": 8,
     "turnEventCount": 3,
-    "rosterCount": 38,
+    "rosterCount": 37,
     "udataFiles": [
       "UDATA72.DAT",
       "UDATAE94.DAT"
@@ -652,7 +648,7 @@
     "pixelHeight": 480,
     "spotCount": 8,
     "turnEventCount": 12,
-    "rosterCount": 45,
+    "rosterCount": 39,
     "udataFiles": [
       "UDATA50.DAT",
       "UDATAS06.DAT",
@@ -709,10 +705,8 @@
     "pixelHeight": 380,
     "spotCount": 8,
     "turnEventCount": 2,
-    "rosterCount": 1,
-    "udataFiles": [
-      "UDATAS08.DAT"
-    ],
+    "rosterCount": 0,
+    "udataFiles": [],
     "dialogueFileId": "MB1_MB52"
   },
   {
@@ -1166,10 +1160,8 @@
     "pixelHeight": 240,
     "spotCount": 28,
     "turnEventCount": 1,
-    "rosterCount": 16,
-    "udataFiles": [
-      "UDATAS01.DAT"
-    ],
+    "rosterCount": 0,
+    "udataFiles": [],
     "dialogueFileId": "MB1_MB103"
   },
   {

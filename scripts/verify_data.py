@@ -346,8 +346,9 @@ def main() -> int:
     if len(story_npcs) != 14:
         errors.append(f"characters.json: expected 14 portrait-only Story NPCs, got {len(story_npcs)}")
     for snpc in story_npcs:
-        if snpc.get("rosterGroup") != "npc" or snpc.get("role") != "npc" or snpc.get("isPlayable"):
-            errors.append(f"characters.json: Story NPC #{snpc.get('id')} invalid rosterGroup/role/isPlayable")
+        expected_rg = "named_no_portrait" if snpc.get("id") == 1010 else "npc"
+        if snpc.get("rosterGroup") != expected_rg or snpc.get("role") != "npc" or snpc.get("isPlayable"):
+            errors.append(f"characters.json: Story NPC #{snpc.get('id')} invalid rosterGroup/role/isPlayable (got {snpc.get('rosterGroup')!r}, expected {expected_rg!r})")
         if snpc.get("titles"):
             errors.append(f"characters.json: Story NPC #{snpc.get('id')} must have empty titles list")
         pp = snpc.get("portraitPath")
@@ -356,6 +357,10 @@ def main() -> int:
             errors.append(f"characters.json: Story NPC #{snpc.get('id')} missing BF/EF portrait file ({pp!r} / {tp!r})")
         if not snpc.get("dialogueRefs"):
             errors.append(f"characters.json: Story NPC #{snpc.get('id')} has empty dialogueRefs")
+    for non_enemy_cid in (79, 80, 81, 127, 129, 179, 252, 253):
+        ne_ch = char_by_id.get(non_enemy_cid, {})
+        if ne_ch.get("rosterGroup") != "npc" or ne_ch.get("role") != "npc":
+            errors.append(f"characters.json: #{non_enemy_cid} expected rosterGroup='npc' & role='npc', got {ne_ch.get('rosterGroup')!r} / {ne_ch.get('role')!r}")
     for sn_id, exp_en, exp_bf, min_refs in (
         (1001, "Eugen", "BF132", 60),
         (1002, "Queen Liza", "BF143", 5),
@@ -378,6 +383,8 @@ def main() -> int:
     if marlon.get("rosterGroup") != "npc" or marlon.get("role") != "npc":
         errors.append(f"characters.json: Marlon (#122) expected rosterGroup='npc' and role='npc', got rosterGroup={marlon.get('rosterGroup')!r} role={marlon.get('role')!r}")
     for npc_chk in (c for c in chars if c.get("rosterGroup") == "npc"):
+        if npc_chk.get("id") in (252, 253):
+            continue
         if not npc_chk.get("dialogueRefs"):
             errors.append(f"characters.json: NPC #{npc_chk.get('id')} has no dialogueRefs")
     martha = char_by_id.get(1012, {})
@@ -1238,10 +1245,53 @@ def main() -> int:
         if sp_sh.get("shopId") != exp_sid:
             errors.append(f"maps/{mid_sh}.json: spot {xy_sh} expected shopId={exp_sid}, got {sp_sh.get('shopId')!r}")
 
+    bm73 = json.loads((data_dir / "maps/BM73.json").read_text("utf-8"))
+    if bm73.get("rosters") or "UDATAS01.DAT" in (bm73.get("udataFiles") or []):
+        errors.append(f"maps/BM73.json: expected empty rosters (no UDATAS01 dragon dump), got {len(bm73.get('rosters') or [])}")
+
+    bm27 = json.loads((data_dir / "maps/BM27.json").read_text("utf-8"))
+    bm27_rows = bm27.get("rosters") or []
+    bm27_by_cid: dict[int, list[dict[str, Any]]] = {}
+    for row27 in bm27_rows:
+        bm27_by_cid.setdefault(int(row27["charId"]), []).append(row27)
+    if 4 in bm27_by_cid:
+        errors.append(f"maps/BM27.json: bogus #4 Arkis Mother Dragon must not appear in rosters ({bm27_by_cid[4]})")
+    if len(bm27_by_cid.get(129, [])) != 1 or bm27_by_cid[129][0].get("faction") != "npc":
+        errors.append(f"maps/BM27.json: Richard (#129) expected single 'npc' entry, got {bm27_by_cid.get(129)}")
+    if len(bm27_by_cid.get(49, [])) != 1 or bm27_by_cid[49][0].get("faction") != "npc":
+        errors.append(f"maps/BM27.json: Tia (#49) expected single 'npc' entry, got {bm27_by_cid.get(49)}")
+    for bad_en27 in (10, 20, 48):
+        if bad_en27 in bm27_by_cid:
+            errors.append(f"maps/BM27.json: unspawned dummy #{bad_en27} must not appear in rosters")
+    for req_en27 in (139, 162, 255):
+        if not any(r.get("faction") == "enemy" for r in bm27_by_cid.get(req_en27, [])):
+            errors.append(f"maps/BM27.json: missing enemy boss #{req_en27}")
+    for req_pl27 in (47, 83):
+        if not any(r.get("faction") == "player" for r in bm27_by_cid.get(req_pl27, [])):
+            errors.append(f"maps/BM27.json: missing player #{req_pl27}")
+    for req_np27 in (49, 127, 129, 132):
+        if not any(r.get("faction") == "npc" for r in bm27_by_cid.get(req_np27, [])):
+            errors.append(f"maps/BM27.json: missing npc #{req_np27}")
+
+    bm18 = json.loads((data_dir / "maps/BM18.json").read_text("utf-8"))
+    if any(int(r["charId"]) == 36 for r in bm18.get("rosters") or []):
+        errors.append("maps/BM18.json: unspawned #36 Lina Lv 1 must not appear in rosters")
+    bm19 = json.loads((data_dir / "maps/BM19.json").read_text("utf-8"))
+    if any(int(r["charId"]) == 4 for r in bm19.get("rosters") or []):
+        errors.append("maps/BM19.json: bogus #4 Arkis Shadow Lancer must not appear in rosters")
+
     dlg_rec_cache: dict[str, set[int]] = {}
     no_dlg_spot_kinds = {"Chest", "Door", "WeaponShop", "ItemShop", "SecretShop", "Arena", "GuildShop", "Storage", "Armory", "Vendor"}
     for mp_file in sorted((data_dir / "maps").glob("BM*.json")):
         mp_obj = json.loads(mp_file.read_text("utf-8"))
+        mp_by_cid: dict[int, list[dict[str, Any]]] = {}
+        for r_mp in mp_obj.get("rosters") or []:
+            mp_by_cid.setdefault(int(r_mp["charId"]), []).append(r_mp)
+        for m_cid, m_rows in mp_by_cid.items():
+            m_facs = {r.get("faction") for r in m_rows}
+            m_rg = (char_by_id.get(m_cid) or {}).get("rosterGroup")
+            if len(m_facs) > 1 or (m_rg in ("playable", "boss", "npc") and len(m_rows) > 1):
+                errors.append(f"{mp_file.name}: duplicate or multi-faction char #{m_cid} ({m_rg}) -> {[(r.get('faction'), r.get('udataFile')) for r in m_rows]}")
         for sp_list_name in ("interactiveSpots", "spotEvents"):
             for sp in mp_obj.get(sp_list_name, []):
                 v_sid = sp.get("verifiedSceneId")

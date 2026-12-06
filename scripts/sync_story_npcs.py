@@ -32,10 +32,10 @@ UDATA_TO_BM_MAP: dict[str, str] = {
     "UDATA04.DAT": "BM04", "UDATA05.DAT": "BM05", "UDATA06.DAT": "BM06", "UDATA07.DAT": "BM07",
     "UDATA08.DAT": "BM08", "UDATA09.DAT": "BM90", "UDATA10.DAT": "BM10", "UDATA11.DAT": "BM11",
     "UDATA12.DAT": "BM12", "UDATA13.DAT": "BM13", "UDATA14.DAT": "BM16", "UDATA15.DAT": "BM103",
-    "UDATA16.DAT": "BM103", "UDATA17.DAT": "BM10", "UDATA19.DAT": "BM04", "UDATA20.DAT": "BM92",
-    "UDATA23.DAT": "BM61", "UDATA24.DAT": "BM65", "UDATA25.DAT": "BM106", "UDATA28.DAT": "BM08",
+    "UDATA17.DAT": "BM10", "UDATA19.DAT": "BM04", "UDATA20.DAT": "BM92",
+    "UDATA23.DAT": "BM61", "UDATA24.DAT": "BM65", "UDATA28.DAT": "BM08",
     "UDATA36.DAT": "BM69", "UDATA37.DAT": "BM28", "UDATA38.DAT": "BM28", "UDATA39.DAT": "BM55",
-    "UDATA40.DAT": "BM104", "UDATA42.DAT": "BM19", "UDATA43.DAT": "BM19", "UDATA44.DAT": "BM17",
+    "UDATA40.DAT": "BM104", "UDATA42.DAT": "BM19", "UDATA44.DAT": "BM17",
     "UDATA45.DAT": "BM18", "UDATA46.DAT": "BM29", "UDATA48.DAT": "BM21", "UDATA49.DAT": "BM31",
     "UDATA50.DAT": "BM27", "UDATA53.DAT": "BM106", "UDATA54.DAT": "BM102", "UDATA56.DAT": "BM25",
     "UDATA59.DAT": "BM108", "UDATA63.DAT": "BM107", "UDATA64.DAT": "BM112", "UDATA65.DAT": "BM76",
@@ -44,7 +44,7 @@ UDATA_TO_BM_MAP: dict[str, str] = {
     "UDATAE01.DAT": "BM01", "UDATAE04.DAT": "BM105", "UDATAE07.DAT": "BM07",
     "UDATAE12.DAT": "BM11", "UDATAE15.DAT": "BM13", "UDATAE27.DAT": "BM90",
     "UDATAE35.DAT": "BM04", "UDATAE37.DAT": "BM06", "UDATAE39.DAT": "BM11",
-    "UDATAE40.DAT": "BM12", "UDATAE41.DAT": "BM10", "UDATAE55.DAT": "BM18",
+    "UDATAE40.DAT": "BM12", "UDATAE55.DAT": "BM18",
     "UDATAE67.DAT": "BM18", "UDATAE68.DAT": "BM76", "UDATAE70.DAT": "BM29",
     "UDATAE72.DAT": "BM27", "UDATAE83.DAT": "BM27", "UDATAE84.DAT": "BM102",
     "UDATAE94.DAT": "BM32", "UDATAE97.DAT": "BM65",
@@ -77,9 +77,9 @@ STORY_NPCS: list[dict[str, Any]] = [
             "vi": "Quân sư lão luyện trung thành của gia tộc Razelia, đồng hành cùng Runan từ thuở lưu vong cho đến ngày giải phóng Lieberia, trực tiếp chỉ dẫn chiến lược và ngoại giao cho toàn quân.",
         },
         "storyArc": {
-            "en": "Appears across 70 story and campaign briefing scenes alongside Runan from Map 1 to Map 40.",
-            "ja": "第1章から最終章まで約70の物語・進軍イベントに登場し、リュナン軍の中枢を担う。",
-            "vi": "Xuất hiện xuyên suốt hơn 70 phân cảnh cốt truyện và tiền trạm bên cạnh Runan từ Chương 1 đến Chương 40.",
+            "en": "Appears in pre-battle and post-battle campaign briefings across ~70 story and interlude scenes alongside Runan from Prologue (BM00) through Map 40 (BM27).",
+            "ja": "序章 (BM00) から第40章 (BM27) まで約70の戦闘前後イベント・幕間会議に登場し、リュナン軍の中枢を担う。",
+            "vi": "Xuất hiện trong hơn 70 phân cảnh họp bàn trước/sau trận đấu và chuyển tiếp bên cạnh Runan từ Mở đầu (BM00) đến Chương 40 (BM27).",
         },
         "endingNote": {
             "en": "Remains by Runan's side as trusted senior counselor during the restoration of Razelia and Reeve.",
@@ -104,9 +104,9 @@ STORY_NPCS: list[dict[str, Any]] = [
             "vi": "Vương hậu hợp pháp của Welt và là mẹ của Công chúa Sasha. Sau cuộc phản loạn của tể tướng Codha, bà bị giam tại Hoàng cung Welt cho tới khi Sasha cùng quân Runan trở về giải cứu.",
         },
         "storyArc": {
-            "en": "Central to the Welt arc (MG1_GEVMSG02/03), her restoration in Welt Palace (MB1_MB65), and later royal counsel (MG1_GEVMSG44/53).",
-            "ja": "ウェルト解放戦（幕間02/03・MB65）および王位復権後の重要幕間に登場。",
-            "vi": "Giữ vai trò trung tâm trong tuyến giải phóng Welt (MG1_GEVMSG02/03, MB65) và các hội nghị hoàng gia về sau.",
+            "en": "Appears in World Map Interludes (MG1_GEVMSG02/03/44/53) between battles and in the post-battle liberation cutscene at Welt Palace after Map 7 (MB1_MB65).",
+            "ja": "各章合間のワールドマップ幕間（GEVMSG02/03/44/53）および第7章（BM07）クリア後のウェルト王宮解放イベント（MB65）に登場。",
+            "vi": "Xuất hiện trong các sự kiện chuyển tiếp trên Bản đồ Thế giới (GEVMSG02/03/44/53) và cắt cảnh giải phóng Hoàng cung Welt ngay sau Chương 7 (MB1_MB65).",
         },
         "endingNote": {
             "en": "Governs a restored Welt alongside her daughter Sasha and loyal royal knights.",
@@ -131,9 +131,9 @@ STORY_NPCS: list[dict[str, Any]] = [
             "vi": "Vị đô đốc cương nghị của Granada và là cha ruột của Holmes. Từng bị thương nặng khi mở đường cho con trai trốn thoát khỏi Đế quốc, ông hồi phục âm thầm và trao lại thanh kiếm cùng chiến giáp truyền thống để Holmes gánh vác Granada.",
         },
         "storyArc": {
-            "en": "Reunites memorably with Holmes and Shigen after Granada's liberation in Island & Location Event 146 (MB146).",
-            "ja": "グラナダ解放後、拠点会話146（MB146）にてシゲンに導かれたホームズと再会する。",
-            "vi": "Tái ngộ đầy cảm xúc với Holmes và Shigen sau khi giải phóng Granada trong sự kiện MB146.",
+            "en": "Appears only in the post-battle cutscene after clearing Map 29 (BM105 — Liberation of Granada) when Holmes and Shigen visit him inside Granada Castle (MB1_MB146).",
+            "ja": "第29章（BM105・グラナダ解放戦）クリア後の城内イベント（MB146）にて、シゲンに導かれたホームズと再会する。",
+            "vi": "Chỉ xuất hiện trong cắt cảnh hậu chiến sau khi vượt qua Chương 29 (BM105 — Giải phóng Granada) khi Holmes và Shigen vào thành gặp lại ông (MB1_MB146).",
         },
         "endingNote": {
             "en": "Steps back into quiet retirement while entrusting Granada's rule and sea defense to Holmes.",
@@ -158,9 +158,9 @@ STORY_NPCS: list[dict[str, Any]] = [
             "vi": "Vị tư tế nhân hậu đã cưu mang nuôi dưỡng Katri từ thuở lọt lòng, đồng thời là học giả am tường sử ký cổ đại về người Jugudi, Tứ Thánh Nữ và Thần long Kranion, thường xuyên giải đáp nghi vấn cho Holmes.",
         },
         "storyArc": {
-            "en": "Guides Katri and Holmes across Mahl, Oasis, and Salia interludes (MG1_GEVMSG25, 40, 57, 58, 61–63, 68).",
-            "ja": "マールやオアシス、サリアなどの幕間（GEVMSG25/40/57/58/61〜63/68）でアトリとホームズを導く。",
-            "vi": "Xuất hiện trong 8 phân cảnh quan trọng tại Mahl, Sa mạc và Salia (GEVMSG25/40/57/58/61–63/68).",
+            "en": "Appears during World Map Interludes between battles across Mahl, Oasis, and Salia (MG1_GEVMSG25, 40, 57–58, 61–63, 68).",
+            "ja": "各章合間のワールドマップ幕間（GEVMSG25/40/57〜58/61〜63/68）にて、マール・オアシス・サリアでアトリとホームズを導く。",
+            "vi": "Xuất hiện trong các sự kiện Bản đồ Thế giới giữa các chương tại Mahl, Sa mạc và Salia (MG1_GEVMSG25, 40, 57–58, 61–63, 68).",
         },
         "endingNote": {
             "en": "Returns to tend his parish in peace, grateful that Katri has found her place and true companions.",
@@ -185,9 +185,9 @@ STORY_NPCS: list[dict[str, Any]] = [
             "vi": "Người vợ hiền hậu của Ezekiel và là chị dâu thân thiết của Letena tại thị trấn Verje. Bà giữ vai trò cầu nối then chốt trong chuỗi sự kiện gửi thư phức tạp giúp thu phục Letena về với Kreiss.",
         },
         "storyArc": {
-            "en": "Appears at her home in Verje during Interludes 10 and 19 (MG1_GEVMSG10 & MG1_GEVMSG19) to deliver and receive Letena's letters.",
-            "ja": "幕間10（GEVMSG10）および幕間19（GEVMSG19）のヴェルジェ訪問イベントに登場し、手紙を仲介する。",
-            "vi": "Xuất hiện tại nhà ở Verje trong Sự kiện chuyển tiếp 10 và 19 (MG1_GEVMSG10 & MG1_GEVMSG19) để chuyển thư của Letena.",
+            "en": "Appears during World Map Visit Events when entering Verje between chapters (MG1_GEVMSG10 after Map 7 & MG1_GEVMSG19) to relay Letena's letters.",
+            "ja": "第7章クリア後などのワールドマップ立ち寄りイベント（ヴェルジェ訪問：GEVMSG10・GEVMSG19）にて手紙を仲介する。",
+            "vi": "Xuất hiện khi ghé thị trấn Verje trên Bản đồ Thế giới giữa các chương (GEVMSG10 sau C7 & GEVMSG19) để chuyển thư giúp Letena.",
         },
         "endingNote": {
             "en": "Welcomes Ezekiel home safely to Verje once the war ends, glad to see Kreiss and Letena together.",
@@ -212,9 +212,9 @@ STORY_NPCS: list[dict[str, Any]] = [
             "vi": "Bậc lão thần trung nghĩa của Vương quốc Reeve, người đã bảo vệ Công chúa Maeve vượt qua biến cố mất nước. Khi Runan giải phóng Rimne và kinh đô Reeve, ông thay mặt hoàng tộc nghênh đón và gửi gắm công chúa.",
         },
         "storyArc": {
-            "en": "Addresses Runan and accompanies Princess Maeve in Story Event 48 (MB48) and World Map Interlude 33 (MG1_GEVMSG33).",
-            "ja": "ストーリー会話48（MB48）および幕間33（GEVMSG33）にてメーヴ王女と共に登場。",
-            "vi": "Tháp tùng Công chúa Maeve gặp gỡ Runan trong Hội thoại 48 (MB48) và Sự kiện Bản đồ Thế giới 33 (MG1_GEVMSG33).",
+            "en": "Appears in the post-battle Reeve liberation cutscene after Map 35 (BM18, MB1_MB48) and the following World Map Interlude (MG1_GEVMSG33).",
+            "ja": "第35章（BM18・リーヴェ解放）後の会話イベント（MB48）およびワールドマップ幕間33（GEVMSG33）にてメーヴ王女と共に登場。",
+            "vi": "Xuất hiện trong cắt cảnh sau trận Chương 35 (BM18, MB1_MB48) và Sự kiện Bản đồ Thế giới tiếp theo (MG1_GEVMSG33) cùng Công chúa Maeve.",
         },
         "endingNote": {
             "en": "Helps rebuild Reeve's shattered court and restore order across the restored royal provinces.",
@@ -239,9 +239,9 @@ STORY_NPCS: list[dict[str, Any]] = [
             "vi": "Kỵ sĩ tận tụy dưới trướng Hoàng tử Richard của vương quốc Mahl. Ông sát cánh cùng Tướng Lawrence giành lại thành Mahl và làm cầu nối đón tiếp Runan vào yết kiến hoàng tử.",
         },
         "storyArc": {
-            "en": "Serves as Prince Richard's aide during Mahl's liberation in Interludes 11 and 20 (MG1_GEVMSG11 & MG1_GEVMSG20).",
-            "ja": "マール王城奪還を描く幕間11（GEVMSG11）と幕間20（GEVMSG20）に登場。",
-            "vi": "Xuất hiện trong hai sự kiện chiến dịch giải phóng thành Mahl (MG1_GEVMSG11 & MG1_GEVMSG20).",
+            "en": "Appears during World Map Interludes between chapters around the siege and liberation of Mahl Castle (MG1_GEVMSG11 & MG1_GEVMSG20).",
+            "ja": "各章合間のワールドマップ幕間（GEVMSG11・GEVMSG20）のマール王城奪還イベントにてリチャード王子の補佐として登場。",
+            "vi": "Xuất hiện trong các sự kiện Bản đồ Thế giới giữa các chương xoay quanh chiến dịch giải phóng thành Mahl (MG1_GEVMSG11 & MG1_GEVMSG20).",
         },
         "endingNote": {
             "en": "Continues serving Mahl's royal court after the downfall of the Zoa Empire.",
@@ -266,9 +266,9 @@ STORY_NPCS: list[dict[str, Any]] = [
             "vi": "Vị chỉ huy quý tộc trấn giữ thành Mahl khi Hoàng tử Richard tổng phản công. Trước sức tiến công mãnh liệt làm vỡ tuyến phòng thủ phía tây, ông đành hạ lệnh rút toàn quân để bảo toàn lực lượng.",
         },
         "storyArc": {
-            "en": "Commands the opposing garrison during the fall of Mahl in Runan Route Interlude 20 (MG1_GEVMSG20).",
-            "ja": "リュナン編幕間イベント20（GEVMSG20）のマール攻防戦に登場する。",
-            "vi": "Xuất hiện trong phân cảnh công thành Mahl ở Sự kiện Chuyển tiếp Tuyến Runan 20 (MG1_GEVMSG20).",
+            "en": "Appears once during a World Map Interlude between chapters commanding the opposing garrison at Mahl (MG1_GEVMSG20).",
+            "ja": "ワールドマップ幕間イベント20（GEVMSG20）のマール攻防戦にて帝国側指揮官として一度だけ登場する。",
+            "vi": "Xuất hiện một lần trong Sự kiện Bản đồ Thế giới 20 (MG1_GEVMSG20) khi chỉ huy quân đồn trú đối đầu Richard tại Mahl.",
         },
         "endingNote": {
             "en": "Retreats beyond Mahl as Richard reclaims the capital; his later fate goes unrecorded.",
@@ -280,6 +280,7 @@ STORY_NPCS: list[dict[str, Any]] = [
         "id": 1010,
         "portraitNum": 5,
         "isFemale": True,
+        "rosterGroup": "named_no_portrait",
         "name": {"en": "Carina", "ja": "カリーナ", "vi": "Carina"},
         "origin": {"en": "Kingdom of Mahl / Senay", "ja": "マール／セネー", "vi": "Vương quốc Mahl / Senay"},
         "roleSummary": {
@@ -293,9 +294,9 @@ STORY_NPCS: list[dict[str, Any]] = [
             "vi": "Người vợ mới cưới của thợ săn Felip (Flit) xứ Mahl, bị Tổng trấn Pyron bắt cóc ngay trong ngày cưới tại Senay. Sau khi được quân Runan giải cứu khỏi pháp trường, Carina tự hào tiễn chồng lên đường gia nhập Quân Giải phóng.",
         },
         "storyArc": {
-            "en": "Mentioned in MG1_GEVMSG05#22 and bids farewell to Felip upon his enlistment in MB1_MB69#65536.",
-            "ja": "幕間05（GEVMSG05）およびストーリー会話69（MB69）にてフリッツとの絆が描かれる。",
-            "vi": "Được nhắc tới trong GEVMSG05#22 và tiễn biệt Felip gia nhập Quân Giải phóng ở MB1_MB69#65536.",
+            "en": "Unused / Cut Story Event: Appears only in unreferenced cut-character recruitment dialogue MB1_MB69 (#65536) and cut pre-chapter scene MG1_GEVMSG05 (#22) for the cut hunter Flit; never triggers in normal gameplay.",
+            "ja": "未使用／没イベント専用：没キャラ「フリッツ」の加入会話（MB69 #65536）および没幕間シーン（GEVMSG05 #22）にのみ登場し、通常プレイでは発生しません。",
+            "vi": "Sự kiện bị cắt / chưa dùng: Chỉ xuất hiện trong thoại chiêu mộ nhân vật bị cắt Flit (MB1_MB69 #65536) và cảnh cắt MG1_GEVMSG05 (#22); không bao giờ xảy ra khi chơi bình thường.",
         },
         "endingNote": {
             "en": "Waits faithfully at home for Felip's promised return after the war.",
@@ -315,14 +316,14 @@ STORY_NPCS: list[dict[str, Any]] = [
             "vi": "Nữ chiêm tinh xem duyên hỗ trợ giá 1.000G",
         },
         "biography": {
-            "en": "Cheerful wandering astrologer who offers to divine which ally shares a 'red string of fate' (support bond) with the visiting unit for 1,000 Gold—an iconic in-game hint house revealing hidden support partners.",
-            "ja": "一回1000Gで「赤い糸で結ばれている」相手＝支援効果のある仲間を占ってくれる陽気な星占い師。ゲーム内の支援システムを知る手がかりとなる名物NPC。",
-            "vi": "Nữ thầy bói vui tính chuyên nhận xem quẻ 'sợi tơ hồng định mệnh' với giá 1.000 vàng để tiết lộ đồng đội nào có quan hệ Hỗ trợ (Support) ẩn với nhân vật ghé thăm nhà.",
+            "en": "Cheerful wandering astrologer whose dialogue appears inside Map 19's script bank (MB1_MB32), offering to divine which ally shares a 'red string of fate' (support bond) with the visiting unit for 1,000 Gold—though her house tile is never wired up on any map in the finished game.",
+            "ja": "第19章 (BM92) 用スクリプト（MB32）に収録されている陽気な星占い師。1000Gで支援相手を占う民家イベントの台詞が用意されているが、製品版のどのマップにもこの民家は接続されていない。",
+            "vi": "Nữ chiêm tinh vui tính có lời thoại nằm trong tệp hội thoại của Chương 19 (MB1_MB32), nhận xem quẻ 'sợi tơ hồng định mệnh' (quan hệ Hỗ trợ) với giá 1.000 vàng — nhưng thực tế nhà của cô không được gắn vào bất kỳ ô nhà nào trên bản đồ trong bản phát hành.",
         },
         "storyArc": {
-            "en": "Hosts the Fortune-Teller visit house event recorded in Story Event 32 (MB1_MB32).",
-            "ja": "ストーリー会話32（MB32）の星占い館イベントを担当する。",
-            "vi": "Phụ trách sự kiện nhà xem bói tình duyên / chỉ số hỗ trợ trong Hội thoại 32 (MB1_MB32).",
+            "en": "Unused / Unlinked House Event (Map 19 Script Bank — MB1_MB32 #3–7): While entries #0–2 trigger at the 3 visitable houses during Map 19 (BM92), Luna's Fortune-Teller house (#3–7) is not linked to any house tile on Map 19 or any other map in the game.",
+            "ja": "未接続／未使用の民家イベント（第19章スクリプト MB32 #3〜7）：同ファイル内の #0〜2 は第19章（BM92）の訪問可能な民家3軒で使われますが、ルナの占い館（#3〜7）は製品版マップ上のどの民家とも紐付いていません。",
+            "vi": "Sự kiện nhà dân chưa gắn / bị cắt (nằm trong MB1_MB32 của Chương 19, cảnh #3–7): Trong khi cảnh #0–2 thuộc về 3 căn nhà có thể ghé thăm trong trận Chương 19 (BM92), nhà xem bói của Luna (#3–7) không gắn với bất kỳ ô nhà nào trên Chương 19 hay bản đồ nào khác.",
         },
         "endingNote": {
             "en": "Continues reading the stars and revealing destined bonds for travelers across Lieberia.",
@@ -336,21 +337,21 @@ STORY_NPCS: list[dict[str, Any]] = [
         "dialoguePortraitOnly": True,
         "isFemale": True,
         "name": {"en": "Martha", "ja": "マルタ", "vi": "Martha"},
-        "origin": {"en": "Border Village (Map 17)", "ja": "国境の村（第17章）", "vi": "Làng biên giới (Chương 17)"},
+        "origin": {"en": "Fort Balt Village (Map 18)", "ja": "バルト砦の村（第18章）", "vi": "Làng gần Pháo đài Balt (Chương 18)"},
         "roleSummary": {
             "en": "Mintz's Fiery Old Flame & Keeper of His Gear",
             "ja": "ミンツの旧知・彼の預かり物を守っていた女性",
             "vi": "Người cũ đanh đá của Mintz giữ hộ đồ quý",
         },
         "biography": {
-            "en": "Outspoken acquaintance of the black knight Mintz who angrily chews him out for disappearing for months before begrudgingly tossing back the valuable item she kept safe for him in Map 17.",
-            "ja": "数ヶ月ぶりにひょっこり現れた黒騎士ミンツを「ろくでなし！」と一喝しつつも、預かっていた大事な品をしっかり手渡してくれる気風のいい女性。",
-            "vi": "Người quen cũ thẳng tính của hắc kỵ sĩ Mintz. Dù mắng anh té tát vì bặt vô âm tín nhiều tháng trời, bà vẫn giữ gìn cẩn thận món đồ quý anh gửi gắm và trao lại khi Mintz ghé qua ở Chương 17.",
+            "en": "Outspoken acquaintance of the black knight Mintz who angrily chews him out for disappearing for months before begrudgingly tossing back the Canto Scroll she kept safe for him in Map 18 (Fort Balt).",
+            "ja": "第18章（バルト砦）にて、数ヶ月ぶりにひょっこり現れた黒騎士ミンツを「ろくでなし！」と一喝しつつも、預かっていた再移動の書を手渡してくれる気風のいい女性。",
+            "vi": "Người quen cũ thẳng tính của hắc kỵ sĩ Mintz. Dù mắng anh té tát vì bặt vô âm tín nhiều tháng trời, bà vẫn giữ gìn cẩn thận cuốn sách Canto Scroll anh gửi gắm và trao lại khi Mintz ghé nhà ở Chương 18.",
         },
         "storyArc": {
-            "en": "Appears when Mintz visits her house during Map 17 in Story Event 17 (MB1_MB17 rec=6).",
-            "ja": "第17章（MB17）にてミンツが彼女の家を訪ねた際に発生する専用会話に登場。",
-            "vi": "Xuất hiện trong hội thoại riêng khi Mintz ghé nhà ở Chương 17 (MB1_MB17 rec=6).",
+            "en": "House Visit During Map 18 (BM12): Appears when Mintz visits House (12, 12) during Map 18 (The Black Forest / Fort Balt) in MB1_MB17 #6, granting a Canto Scroll.",
+            "ja": "第18章（BM12・黒い森）の戦闘中にミンツで民家 (12, 12) を訪問した際に発生（MB17 #6）。再移動の書を入手できます。",
+            "vi": "Thăm nhà trong trận Chương 18 (BM12 — Rừng Đen): Xuất hiện khi cho Mintz vào thăm nhà tại tọa độ (12, 12) giữa trận Chương 18 (MB1_MB17 #6), nhận được Canto Scroll.",
         },
         "endingNote": {
             "en": "Continues her quiet village life after seeing Mintz off—still grumbling about his nerve.",
@@ -375,9 +376,9 @@ STORY_NPCS: list[dict[str, Any]] = [
             "vi": "Tên bầu sô gánh hát xảo quyệt chuyên dùng lời đường mật dụ dỗ các cô gái trẻ như Plum, Lyria hay Juni nhằm ép lên sân khấu mua vui. Hắn cưỡng ép Plum luyện múa cho tới khi bị Barts và quân giải phóng chặn đứng.",
         },
         "storyArc": {
-            "en": "Drives Plum's kidnapping and rescue arc across MB9, MB10, MB12, MB18, MB136, and MG1_GEVMSG64.",
-            "ja": "MB9・MB10・MB12・MB18・MB136および幕間64（GEVMSG64）など複数の誘拐・酒場イベントに登場。",
-            "vi": "Xuất hiện xuyên suốt tuyến sự kiện bắt cóc Plum và các cô gái tại MB9, MB10, MB12, MB18, MB136 và GEVMSG64.",
+            "en": "House Visits During Maps 10–18 & Interludes: Triggers during house/town events on Map 10 (BM10), Map 14 (BM55 House (8, 8) kidnapping Plum), Map 17 (BM11), Map 18 (BM12), and World Map Interlude 64 (MG1_GEVMSG64).",
+            "ja": "戦闘中の民家訪問・拠点イベント：第10章 (BM10)、第14章 (BM55・民家(8,8)のプラム誘拐)、第17章 (BM11)、第18章 (BM12)、および幕間64 (GEVMSG64) に登場。",
+            "vi": "Thăm nhà giữa trận & Sự kiện: Xuất hiện trong các sự kiện nhà dân tại Chương 10 (BM10), Chương 14 (BM55 nhà (8,8) bắt cóc Plum), Chương 17 (BM11), Chương 18 (BM12) và Sự kiện Bản đồ 64 (GEVMSG64).",
         },
         "endingNote": {
             "en": "Thwarted from exploiting Plum and the other girls thanks to Barts and Holmes's company.",
@@ -402,9 +403,9 @@ STORY_NPCS: list[dict[str, Any]] = [
             "vi": "Kiếm sĩ đánh thuê tự do xuất hiện trước Runan trong sự kiện tại Verje. Tự hào với kiếm pháp tốc độ chớp nhoáng, anh tìm cách chào mời kỹ năng chiến đấu của mình cho quân đội đang cần nhân lực.",
         },
         "storyArc": {
-            "en": "Introduces himself directly to Runan in Story Event 22 (MB1_MB22 rec=7).",
-            "ja": "ストーリー会話22（MB22）のリュナンとの会話シーンに登場する。",
-            "vi": "Trực tiếp xuất hiện giới thiệu bản thân với Runan trong Hội thoại Cốt truyện 22 (MB1_MB22 rec=7).",
+            "en": "Unused / Cut Candidate in Post-Map 2 Event (MB1_MB22 #7): While MB1_MB22 is the Verje recruitment choice event triggered after clearing Map 2 (BM02) for Narron/Luca/Lee/Ezekiel, Boyce (#7) is an unselectable leftover candidate never offered to the player.",
+            "ja": "第2章 (BM02) クリア後のヴェルジェ仲間選択イベント（MB22）内の没候補（#7）：同イベントの本編選択肢はナロン・ルカ・リー・エゼキエルの4名で、ボイスは実際には選べない未使用候補です。",
+            "vi": "Ứng viên bị cắt trong Sự kiện sau Chương 2 (MB1_MB22 #7): Sự kiện chọn quân tại Verje sau Chương 2 (BM02) chỉ cho chọn Narron/Luca/Lee/Ezekiel; thoại của Boyce (#7) là phương án bị cắt không thể chọn.",
         },
         "endingNote": {
             "en": "Continues taking mercenary contracts across the borderlands.",
@@ -429,9 +430,9 @@ STORY_NPCS: list[dict[str, Any]] = [
             "vi": "Vị tôn sư võ học ẩn cư gìn giữ các bí kỹ chiến đấu thất truyền. Ông sẵn sàng truyền thụ những kỹ năng thượng thừa như Địa Thánh, Long Thánh, Thiên Thánh... cho những chiến binh xứng đáng ghé thăm võ đường.",
         },
         "storyArc": {
-            "en": "Conducts all secret skill mastery lessons inside Story Event 129 (MB1_MB129).",
-            "ja": "ストーリー会話129（MB129）の道場イベント全般を担当する。",
-            "vi": "Xuất hiện trong toàn bộ chuỗi truyền thụ kỹ năng bí truyền ở Hội thoại 129 (MB1_MB129).",
+            "en": "House Visits During Map 30 (BM76 — Village of Il): Appears inside each of the 9 Skill Dojo houses during Map 30 (MB1_MB129) to teach one secret skill once per house.",
+            "ja": "第30章（BM76・イルの村）の戦闘中における9軒のスキル道場訪問イベント（MB129）に登場し、各道場1回限りで奥義を伝授します。",
+            "vi": "Thăm Võ đường trong trận Chương 30 (BM76 — Làng Il): Xuất hiện bên trong cả 9 ngôi nhà Võ đường (MB1_MB129) khi cho nhân vật ghé thăm trong trận để truyền thụ bí kỹ (mỗi nhà 1 lần).",
         },
         "endingNote": {
             "en": "Preserves the ancient Saint martial arts at his dojo for future generations of knights.",
@@ -583,7 +584,7 @@ def build_npc_record(
         "id": spec["id"],
         "name": spec["name"],
         "role": "npc",
-        "rosterGroup": "npc",
+        "rosterGroup": spec.get("rosterGroup", "npc"),
         "isPlayable": False,
         "isPortraitOnlyNpc": True,
         "isFemale": spec["isFemale"],
@@ -815,9 +816,13 @@ def main() -> None:
     base_chars = [c for c in chars if int(c["id"]) < 1001]
     raw_app_total = 0
     dedup_app_total = 0
+    NON_ENEMY_NPC_IDS = {79, 80, 81, 127, 129, 179, 252, 253}
     for bc in base_chars:
         if bc["id"] == 228:
             bc["rosterGroup"] = "common_enemy"
+        elif bc["id"] in NON_ENEMY_NPC_IDS:
+            bc["role"] = "npc"
+            bc["rosterGroup"] = "npc"
         apps = bc.get("appearances") or []
         raw_app_total += len(apps)
         dedup_map: dict[tuple[str, int, int], dict[str, Any]] = {}
