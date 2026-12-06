@@ -2723,7 +2723,46 @@
 
 		{:else if activeTab === 'treasures'}
 			<div class="space-y-6">
-				<!-- 1. Ocus Mayor's Treasury (BM73) — Choose 5 of 28 Chests -->
+				<!-- 1. Map 9 (BM90) — Hidden Desert Guild Key -->
+				<section class="trs-card grid grid-cols-1 gap-5 p-5 md:grid-cols-12">
+					<div class="space-y-2.5 md:col-span-6">
+						<div class="flex items-center gap-2">
+							<KeyRound class="size-5 text-trs-gold-strong" aria-hidden="true" />
+							<h2 class="font-display text-lg font-bold text-trs-heading">
+								{loc({
+									en: 'Map 9 (BM90) — Hidden Desert *Member Key (Guild Key)',
+									ja: '第9章 (BM90) — 砂漠の隠しアイテム「☆ギルドのカギ」',
+									vi: 'Chương 9 (BM90) — Vật phẩm ẩn *Member Key (Guild Key)'
+								})}
+							</h2>
+						</div>
+						<p class="text-xs leading-relaxed text-trs-ink">
+							{loc({
+								en: 'Wait on tile (22, 13) — 2 tiles east of Narcus at (20, 13) — to unearth the *Member Key (Guild Key), unlocking Secret Shops across the campaign! You can immediately spend it at Map 9’s own NW Secret Shop house at (4, 2).',
+								ja: 'ナルサス (20, 13) の東2マスにある砂地 (22, 13) で待機すると「☆ギルドのカギ」を発見！そのまま同じマップ北西の民家 (4, 2) の秘密の店に入店できます。',
+								vi: 'Cho đơn vị đứng chờ tại ô cát (22, 13) — cách Narcus (20, 13) 2 ô về hướng đông — để nhặt *Member Key (Guild Key), mở khóa toàn bộ Cửa hàng Bí mật! Dùng được ngay tại ngôi nhà (4, 2) góc tây bắc.'
+							})}
+						</p>
+						<div class="flex flex-wrap items-center gap-2 pt-1">
+							{@render itemChip(138, '*Member Key')}
+							{@render charChip(13, 'Narcus')}
+							<a
+								href="{base}/maps/?id=BM90"
+								class="inline-flex items-center gap-1 rounded-lg border border-trs-border bg-trs-surface-alt px-2.5 py-1 text-xs font-semibold text-trs-heading hover:border-trs-gold"
+							>
+								BM90 <ExternalLink class="size-3" />
+							</a>
+						</div>
+					</div>
+					<div class="md:col-span-6">
+						{@render wholeMapWithPins('BM90', [
+							{ key: 'bm90-key', x: 22, y: 13, label: loc({ en: 'Guild Key', ja: 'ギルドのカギ', vi: 'Guild Key' }), badgeText: '★', tone: 'gold' },
+							{ key: 'bm90-shop', x: 4, y: 2, label: loc({ en: 'Secret Shop House', ja: '秘密の店', vi: 'Nhà Bí Mật' }), badgeText: '$', tone: 'crimson' }
+						])}
+					</div>
+				</section>
+
+				<!-- 2. Ocus Mayor's Treasury (BM73) — Choose 5 of 28 Chests -->
 				{#if ocusChests.length > 0}
 					{@const meta73 = mapMetaById.get('BM73')}
 					{@const t73X = meta73?.tilesX ?? 14}
@@ -2969,7 +3008,7 @@
 					</section>
 				{/if}
 
-				<!-- 2. Map 25 (BM28) — All 10 Buried Desert Treasures -->
+				<!-- 3. Map 25 (BM28) — All 10 Buried Desert Treasures -->
 				{#if desertTreasures.length > 0}
 					{@const tilesX = mapMetaById.get('BM28')?.tilesX ?? 26}
 					{@const tilesY = mapMetaById.get('BM28')?.tilesY ?? 24}
@@ -3146,45 +3185,6 @@
 						</div>
 					</section>
 				{/if}
-
-				<!-- 3. Map 9 (BM90) — Hidden Desert Guild Key -->
-				<section class="trs-card grid grid-cols-1 gap-5 p-5 md:grid-cols-12">
-					<div class="space-y-2.5 md:col-span-6">
-						<div class="flex items-center gap-2">
-							<KeyRound class="size-5 text-trs-gold-strong" aria-hidden="true" />
-							<h2 class="font-display text-lg font-bold text-trs-heading">
-								{loc({
-									en: 'Map 9 (BM90) — Hidden Desert *Member Key (Guild Key)',
-									ja: '第9章 (BM90) — 砂漠の隠しアイテム「☆ギルドのカギ」',
-									vi: 'Chương 9 (BM90) — Vật phẩm ẩn *Member Key (Guild Key)'
-								})}
-							</h2>
-						</div>
-						<p class="text-xs leading-relaxed text-trs-ink">
-							{loc({
-								en: 'Wait on tile (22, 13) — 2 tiles east of Narcus at (20, 13) — to unearth the *Member Key (Guild Key), unlocking Secret Shops across the campaign! You can immediately spend it at Map 9’s own NW Secret Shop house at (4, 2).',
-								ja: 'ナルサス (20, 13) の東2マスにある砂地 (22, 13) で待機すると「☆ギルドのカギ」を発見！そのまま同じマップ北西の民家 (4, 2) の秘密の店に入店できます。',
-								vi: 'Cho đơn vị đứng chờ tại ô cát (22, 13) — cách Narcus (20, 13) 2 ô về hướng đông — để nhặt *Member Key (Guild Key), mở khóa toàn bộ Cửa hàng Bí mật! Dùng được ngay tại ngôi nhà (4, 2) góc tây bắc.'
-							})}
-						</p>
-						<div class="flex flex-wrap items-center gap-2 pt-1">
-							{@render itemChip(138, '*Member Key')}
-							{@render charChip(13, 'Narcus')}
-							<a
-								href="{base}/maps/?id=BM90"
-								class="inline-flex items-center gap-1 rounded-lg border border-trs-border bg-trs-surface-alt px-2.5 py-1 text-xs font-semibold text-trs-heading hover:border-trs-gold"
-							>
-								BM90 <ExternalLink class="size-3" />
-							</a>
-						</div>
-					</div>
-					<div class="md:col-span-6">
-						{@render wholeMapWithPins('BM90', [
-							{ key: 'bm90-key', x: 22, y: 13, label: loc({ en: 'Guild Key', ja: 'ギルドのカギ', vi: 'Guild Key' }), badgeText: '★', tone: 'gold' },
-							{ key: 'bm90-shop', x: 4, y: 2, label: loc({ en: 'Secret Shop House', ja: '秘密の店', vi: 'Nhà Bí Mật' }), badgeText: '$', tone: 'crimson' }
-						])}
-					</div>
-				</section>
 			</div>
 
 		{:else if activeTab === 'skills'}
