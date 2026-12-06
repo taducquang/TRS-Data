@@ -495,10 +495,17 @@ def main() -> int:
     if item_by_id_chk.get(174, {}).get("exclusiveCharId") != 5 or item_by_id_chk.get(174, {}).get("relatedCharIds"):
         errors.append("items.json: item#174 (*Pegasus Flute) expected exclusiveCharId=5 and no relatedCharIds")
     assert_trilingual_field(item_by_id_chk.get(174, {}).get("usageNote"), "item#174.usageNote", errors)
-    for non_excl_id in (5, 201, 202, 204):
+    for non_excl_id in (201, 202, 204):
         ne_row = item_by_id_chk.get(non_excl_id, {})
         if ne_row.get("exclusiveCharId") or ne_row.get("relatedCharIds") or ne_row.get("usageNote"):
             errors.append(f"items.json: non-exclusive item#{non_excl_id} must not have exclusiveCharId, relatedCharIds, or usageNote")
+    rapier_row = item_by_id_chk.get(5, {})
+    if rapier_row.get("exclusiveCharId") != 1 or rapier_row.get("relatedCharIds"):
+        errors.append(f"items.json: item#5 (Rapier) expected exclusiveCharId=1 and no relatedCharIds, got {rapier_row}")
+    assert_trilingual_field(rapier_row.get("usageNote"), "item#5.usageNote", errors)
+    r_note_en = str((rapier_row.get("usageNote") or {}).get("en") or "")
+    if "Runan" not in r_note_en or "UDATAS03.DAT" not in r_note_en or "Sennet" not in r_note_en:
+        errors.append("items.json: item#5 (Rapier) usageNote must mention Runan, Sennet, and UDATAS03.DAT")
     wundergust_row = item_by_id_chk.get(92, {})
     if wundergust_row.get("exclusiveCharId") != 7 or wundergust_row.get("exclusiveCharIds") != [7, 50]:
         errors.append(f"items.json: item#92 (*Wundergust) expected exclusiveCharId=7 and exclusiveCharIds=[7, 50], got {wundergust_row}")
