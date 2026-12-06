@@ -683,9 +683,19 @@ def main() -> int:
                         errors.append(f"character#{ch_f['id']}.lore.facts[{fi}]: missing recordId {dsid} in {dfid}")
     if fact_chars_cnt < 20:
         errors.append(f"characters.json: expected >=20 characters with curated lore.facts, got {fact_chars_cnt}")
-    for req_fcid in (37, 5, 1002, 38, 156):
+    for req_fcid in (
+        37, 5, 1002, 38, 156, 20, 88, 89, 266, 1004,
+        25, 9, 162, 72, 33, 131, 48, 50, 263, 15, 34, 73, 127, 81, 79, 139,
+    ):
         if not ((char_by_id.get(req_fcid, {}).get("lore") or {}).get("facts")):
             errors.append(f"characters.json: expected curated lore.facts on character #{req_fcid}")
+    katri_facts = (char_by_id.get(20, {}).get("lore") or {}).get("facts") or []
+    katri_text_blob = " ".join(str((ft.get("text") or {}).get("en") or "") for ft in katri_facts)
+    if len(katri_facts) < 2 or not all(tag in katri_text_blob for tag in ("{char:89}", "{char:266}", "{char:1004}")):
+        errors.append(f"characters.json: Katri (#20) must have >=2 facts referencing {{char:89}}, {{char:266}}, and {{char:1004}}, got {katri_facts}")
+    law_facts = (char_by_id.get(1004, {}).get("lore") or {}).get("facts") or []
+    if len(law_facts) < 2:
+        errors.append(f"characters.json: Bishop Law (#1004) expected >=2 facts, got {len(law_facts)}")
     if len(chapters) != 46:
         errors.append(f"walkthrough.json: expected 46 chapters, got {len(chapters)}")
     if len(wt.get("roster", [])) != 62:

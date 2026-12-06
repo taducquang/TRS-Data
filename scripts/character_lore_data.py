@@ -966,9 +966,9 @@ PLAYABLE_LORE: dict[int, tuple[tuple[str, str, str], tuple[str, str, str], tuple
         ("Temple of Trente", "トレントの神殿", "Thần điện Trente"),
         ("Thunder Priestess of Trente", "トレント神殿の雷魔道士・エリシャ", "Nữ tu Lôi pháp xứ Trente"),
         (
-            "A sharp-witted Thunder Mage and priestess from the Temple of Trente, daughter of Nina and Sage Alfred, captured by bandits while traveling toward the Temple of Mars. Rescued by Samson and Holmes in Map 11, she brings thunder magic to the fleet.",
-            "トレント神殿出身の気丈な雷魔道士（ニーナと賢者アルフレッドの娘）。マルス神殿へ向かう途上で山賊に捕らわれていたところをサムソンとホームズに救出され、強力な雷魔法で仲間を支える。",
-            "Nữ tu sĩ Lôi hệ thông minh xuất thân từ Thần điện Trente, con gái của Nina và Hiền triết Alfred. Bị sơn tặc bắt khi đang trên đường tới Thần điện Mars, cô được Samson và Holmes giải cứu ở Chương 11."
+            "A sharp-witted Thunder Mage and priestess from the Temple of Trente, daughter of Nina, raised in Mahl alongside Sage Alfred, and captured by bandits while traveling toward the Temple of Mars. Rescued by Samson and Holmes in Map 11, she brings thunder magic to the fleet.",
+            "トレント神殿出身の気丈な雷魔道士（ニーナの娘で、マールで賢者アルフレッドと共に育った）。マルス神殿へ向かう途上で山賊に捕らわれていたところをサムソンとホームズに救出され、強力な雷魔法で仲間を支える。",
+            "Nữ tu sĩ Lôi hệ thông minh xuất thân từ Thần điện Trente, con gái của Nina và lớn lên tại Mahl bên Hiền triết Alfred. Bị sơn tặc bắt khi đang trên đường tới Thần điện Mars, cô được Samson và Holmes giải cứu ở Chương 11."
         ),
         (
             "Starts trapped in Map 11 Taurus Caves; rescue and keep her alive to retain her in Holmes's squad.",
@@ -983,11 +983,11 @@ PLAYABLE_LORE: dict[int, tuple[tuple[str, str, str], tuple[str, str, str], tuple
     ),
     73: (
         ("Kingdom of Leda / Pegasus Corps", "レダ・ペガサス騎士団", "Xứ Leda / Đội Kỵ sĩ Thiên mã"),
-        ("Youngest of the Three Pegasus Sisters", "ペガサス三姉妹の末妹", "Cô em út trong Tam tỷ muội Thiên mã"),
+        ("Eldest of the Three Pegasus Sisters", "ペガサス三姉妹の長姉", "Chị cả trong Tam tỷ muội Thiên mã"),
         (
-            "The determined youngest sister of Martel and Frau, separated from her family when Kranion's dark vanguard swept across the border. Reunited through her sisters' pleas, she transforms into a mighty Dragon Knight.",
-            "マーテルとフラウの末妹。戦乱の中で姉たちと離れ離れとなっていたが、魔竜クラニオン戦での再会を通じて姉妹の絆を取り戻し、解放軍へと合流する。",
-            "Em út trong ba chị em Thiên mã cùng Martel và Frau, từng bị chia cắt trong chiến loạn. Nhờ tiếng gọi của hai chị gái ở trận Kranion, cô trở lại chiến đấu như một Kỵ sĩ Rồng thiện chiến."
+            "The determined eldest sister of Martel and Frau, separated from her family when Kranion's dark vanguard swept across the border. Reunited through her sisters' pleas, she transforms into a mighty Dragon Knight.",
+            "マーテルとフラウの長姉。戦乱の中で妹たちと離れ離れとなっていたが、魔竜クラニオン戦での再会を通じて姉妹の絆を取り戻し、解放軍へと合流する。",
+            "Chị cả trong ba chị em Thiên mã cùng Martel và Frau, từng bị chia cắt trong chiến loạn. Nhờ tiếng gọi của hai cô em gái ở trận Kranion, cô trở lại chiến đấu như một Kỵ sĩ Rồng thiện chiến."
         ),
         (
             "Appears as an NPC in Map 21 and joins Runan's army in Map 34 Total War.",
@@ -2266,11 +2266,11 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
     ],
     69: [
         _fact(
-            ("Father of Shigen & Mentor of 9 Skill Dojos", "シゲンの父・9スキル道場の師", "Cha của Shigen & Võ sư của 9 Võ Đường"),
+            ("Adoptive Father of Shigen & Biological Father of Julia", "シゲンの養父・ジュリアの実父・9道場の師", "Cha nuôi Shigen, Cha ruột Julia & Võ sư 9 Võ Đường"),
             (
-                "Revealed on Map 30 in Il Village to be the quiet swordmaster father of {char:38}, passing down Astra and guarding the 9 combat-skill training halls.",
-                "第30章のイルの村で{char:38}の父親であることが明かされ、秘剣・流星の使い手にして9つの奥義道場を守護しています。",
-                "Ở Màn 30 tại làng Il, {char:69} được tiết lộ là cha ruột của {char:38}, truyền lại tuyệt kỹ Astra và canh giữ 9 võ đường.",
+                "Revealed on Map 30 in Il Village to be the quiet swordmaster who raised {char:38} as his adoptive son alongside biological daughter {char:9}, passing down Astra and guarding the 9 combat-skill training halls.",
+                "第30章のイルの村で実娘{char:9}と共に養子{char:38}を育て上げた剣豪の父であることが明かされ、秘剣・流星の使い手として9つの奥義道場を守護しています。",
+                "Ở Màn 30 tại làng Il, {char:69} được tiết lộ là cha ruột của {char:9} và là cha nuôi đã nuôi nấng {char:38}, truyền lại tuyệt kỹ Astra và canh giữ 9 võ đường.",
             ),
             "MB1_MB124",
             1,
@@ -2300,26 +2300,46 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
     ],
     7: [
         _fact(
-            ("Son of Sage Alfred & Brother of Mel", "賢者アルフレッドの息子・メルの兄", "Con trai Hiền triết Alfred & Anh của Mel"),
+            ("Son of Sage Alfred & Brother of Mel", "賢者アルフレッドの息子・メルの弟", "Con trai Hiền triết Alfred & Em trai Mel"),
             (
-                "Late-game interludes reveal Sage {char:83} is the biological father of both {char:7} and Troubadour {char:21} — grandfather Eisenbach raised them in Welt after {char:83} vanished.",
-                "終盤イベントで賢者{char:83}が{char:7}と{char:21}の実父であったことが判明し、親子・兄妹の感動的な再会が描かれました。",
-                "Ở hồi cuối, Hiền triết {char:83} được xác nhận chính là cha ruột của cả {char:7} lẫn {char:21}.",
+                "Late-game interludes reveal Sage {char:83} is the biological father of both {char:7} and older sister {char:21} — grandfather {char:50} and mother {char:263} raised them in Welt after {char:83} vanished.",
+                "終盤イベントで賢者{char:83}が{char:7}と姉{char:21}の実父であったことが判明し、ウェルトで祖父{char:50}と母{char:263}に育てられた親子の感動的な再会が描かれました。",
+                "Ở hồi cuối, Hiền triết {char:83} được xác nhận là cha ruột của cả {char:7} và chị gái {char:21}, sau khi hai chị em được ông ngoại {char:50} và mẹ {char:263} nuôi lớn tại Welt.",
             ),
             "MG1_GEVMSG37",
             372,
         ),
+        _fact(
+            ("Cousin of Prince Sennet & Princess Neyfa", "セネト王子・ネイファ王女の従兄弟", "Anh em họ của Hoàng tử Sennet & Công chúa Neyfa"),
+            (
+                "Because his mother {char:263} and the late Lady Selene were sisters from Wind Sage {char:50}'s family, {char:7} and {char:21} are first cousins to {char:47} and {char:48}.",
+                "母{char:263}と亡きセレーネ妃が風の賢者{char:50}の家系の姉妹であるため、{char:7}と{char:21}は{char:47}および{char:48}と従兄弟にあたります。",
+                "Vì mẹ {char:263} và cố Công nương Selene là chị em ruột trong gia tộc Hiền triết Gió {char:50}, nên {char:7} và {char:21} là anh em họ gần với {char:47} và {char:48}.",
+            ),
+            "MG1_GEVMSG32",
+            326,
+        ),
     ],
     21: [
         _fact(
-            ("Daughter of Alfred & Sister of Maruj", "アルフレッドの娘・マリュージュの妹", "Con gái Hiền triết Alfred & Em gái Maruj"),
+            ("Daughter of Alfred & Older Sister of Maruj", "アルフレッドの娘・マリュージュの姉", "Con gái Hiền triết Alfred & Chị gái Maruj"),
             (
-                "Discovers on the continent that legendary Sage {char:83} is her father alongside older brother {char:7}; visiting her grandfather’s Mars Temple with {char:21} also unlocks a *Magic Staff event.",
-                "実父が賢者{char:83}で{char:7}が兄であると知り、マルス神殿イベントを通じて☆魔力の杖も入手できます。",
-                "Phát hiện mình là con gái của Hiền triết {char:83} và em gái của {char:7}; đồng thời có sự kiện tại Đền Mars nhận gậy *Magic Staff.",
+                "Discovers on the continent that legendary Sage {char:83} is her father alongside younger brother {char:7}; visiting her grandfather {char:50}’s Mars Temple with {char:21} also unlocks a *Magic Staff event.",
+                "実父が賢者{char:83}で{char:7}が弟であると知り、祖父{char:50}のマルス神殿イベントを通じて☆魔力の杖も入手できます。",
+                "Phát hiện mình là con gái của Hiền triết {char:83} và chị gái của {char:7}; đồng thời có sự kiện tại Đền Mars của ông ngoại {char:50} nhận gậy *Magic Staff.",
             ),
             "MG1_GEVMSG37",
             372,
+        ),
+        _fact(
+            ("Cousin of Prince Sennet & Princess Neyfa", "セネト王子・ネイファ王女の従姉", "Chị họ của Hoàng tử Sennet & Công chúa Neyfa"),
+            (
+                "In Interlude 32, {char:47} and {char:48} address {char:21} and {char:7} as cousins because {char:48} and {char:47}’s late mother Selene was {char:263}’s sister.",
+                "幕間32では、{char:47}と{char:48}の母セレーネと{char:263}が姉妹であることから、{char:21}と{char:7}に「いとこ」として親しく語りかけます。",
+                "Trong hoạt cảnh 32, {char:47} và {char:48} gọi {char:21} và {char:7} là anh chị em họ vì cố phu nhân Selene là chị em ruột với mẹ {char:263}.",
+            ),
+            "MG1_GEVMSG32",
+            326,
         ),
     ],
     83: [
@@ -2537,6 +2557,16 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
                 "Được {char:37}, {char:29} và {char:53} chở che như người nhà, {char:20} mang ấn ký Hỏa Long thức tỉnh vào thời khắc sinh tử.",
             ),
         ),
+        _fact(
+            ("True Identity: Princess Maria of Salia", "真の正体はサリア王女マリア", "Thân thế thật: Công chúa Maria xứ Salia"),
+            (
+                "{char:20} is actually Princess Maria, daughter of King {char:89} and Queen {char:266} and niece of {char:25}. Fifteen years before the war, General {char:88} defied {char:155}’s execution order, gave her the Ring of Salia, and entrusted her to {char:1004}, who raised her as 'Katri' before {char:37} freed her parents in Map 23.",
+                "真の正体は{char:89}王と{char:266}王妃の実娘（{char:25}の姪）であるサリア王女マリア。15年前に{char:155}の暗殺命令に背いた{char:88}がサリアの指輪と共に救い出し、{char:1004}に「カトリ」として託された後、第23章で{char:37}と共に牢の両親と再会しました。",
+                "{char:20} thực chất là Công chúa Maria, con gái ruột của Vua {char:89} và Hoàng hậu {char:266}, đồng thời là cháu gái của {char:25}. Mười lăm năm trước, Tướng {char:88} trái lệnh xử tử của {char:155}, mang theo Nhẫn Salia gửi gắm cô cho {char:1004} nuôi dưỡng dưới tên 'Katri', rồi đoàn tụ cha mẹ ở Màn 23 cùng {char:37}.",
+            ),
+            "MB1_MB122",
+            3,
+        ),
     ],
     47: [
         _fact(
@@ -2549,6 +2579,16 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             "MG1_GMCHAP01",
             31,
         ),
+        _fact(
+            ("Son of Prince Arless & Raised by Katrina in Erial", "アレス皇太子の遺児・カトリーナに育てられた過去", "Con trai Thái tử Arless & Được Katrina nuôi lớn tại Erial"),
+            (
+                "Son of Canaan’s late Crown Prince Arless and Lady Selene (nephew of {char:79} and {char:63}, cousin to {char:21} and {char:7}); after {char:162} murdered Selene, he and {char:48} were spirited away to Erial and raised by {char:127} and {char:81}.",
+                "亡きカナン皇太子アレスとセレーネ妃の遺児（{char:79}・{char:63}の甥、{char:21}・{char:7}の従兄弟）。{char:162}の襲撃から乳母に託され、イリアルの{char:127}と{char:81}のもとで{char:48}と共に育てられました。",
+                "Con trai của cố Thái tử Arless và Phu nhân Selene (cháu ruột của {char:79} và {char:63}, anh em họ với {char:21} và {char:7}); sau vụ ám sát do {char:162} cầm đầu, cậu và {char:48} được đưa sang Erial nhờ {char:127} và {char:81} nuôi lớn.",
+            ),
+            "MG1_GEVMSG16",
+            65596,
+        ),
     ],
     49: [
         _fact(
@@ -2558,6 +2598,16 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
                 "大賢者{char:83}の庇護のもと{char:47}と共に成長し、最終決戦では聖剣サリアを携えて{char:255}に立ち向かいます。",
                 "Lớn lên dưới sự bảo bọc của hiền triết {char:83} cùng {char:47}, tham gia trận cuối cùng thanh Thánh kiếm *Salia.",
             ),
+        ),
+        _fact(
+            ("Ancestral Link to Guenchaos’s Beloved Tita", "グエンカオスの妹ティータとの血縁", "Mối liên hệ huyết thống với Tita của Guenchaos"),
+            (
+                "When confronting {char:139} in Map 40, {char:49} reveals that a portrait her grandmother saved during Leda Castle’s fall was the very image of {char:139}’s younger sister Tita.",
+                "最終章で{char:139}と対峙した際、幼い頃に祖母が見せた「レダ城炎上時に持ち出した絵」が{char:139}の亡き妹ティータであったと明かします。",
+                "Khi đối mặt {char:139} ở Màn 40, {char:49} kể lại bức chân dung bà ngoại cô giữ từ ngày thành Leda sụp đổ chính là em gái Tita của {char:139}.",
+            ),
+            "MB1_MB58",
+            0,
         ),
     ],
     63: [
@@ -2588,6 +2638,256 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
                 "{char:1008}らと共にマール王国を解放したのち、{char:49}や{char:47}と協力して第21章・第38章・最終章まで{char:139}と戦い抜きました。",
                 "Giải phóng Vương quốc Mahl cùng {char:1008} trước khi sát cánh cùng Công chúa {char:49} và Hoàng tử {char:47} suốt các Màn 21, 38 và 40 chống lại {char:139}.",
             ),
+        ),
+    ],
+    89: [
+        _fact(
+            ("Father of Katri (Princess Maria)", "カトリ（マリア王女）の実父・ダグネル王", "Cha ruột của Katri (Công chúa Maria)"),
+            (
+                "Rightful King of Salia and husband of Queen {char:266}; imprisoned for 15 years beneath Castle Salia after {char:155}’s coup, kept alive only by General {char:88} until {char:37} and {char:20} rescued them in Map 23.",
+                "サリア王国の正当な国王にして{char:266}王妃の夫。{char:155}の簒奪後15年間地下牢に幽閉されていましたが、{char:88}の密かな支援で生き延び、第23章で{char:37}と実娘{char:20}に救出されました。",
+                "Quốc vương hợp pháp của Salia và chồng của Hoàng hậu {char:266}; bị giam cầm suốt 15 năm dưới ngục thành Salia sau cuộc đảo chính của {char:155}, nhờ {char:88} lén tiếp tế mà sống sót tới khi được {char:37} và {char:20} giải cứu ở Màn 23.",
+            ),
+            "MB1_MB122",
+            3,
+        ),
+    ],
+    266: [
+        _fact(
+            ("Mother of Katri & Sister of Lionheart", "カトリ（マリア王女）の母・ライオンハートの姉", "Mẹ ruột của Katri & Chị gái Lionheart"),
+            (
+                "Queen Maria of Salia, wife of King {char:89} and sister of {char:25}; survived 15 years of imprisonment thanks to {char:88} and immediately recognized her daughter {char:20} upon their Map 23 reunion.",
+                "{char:89}王の妃であり{char:25}の姉妹。{char:88}に支えられて15年の幽閉を耐え抜き、第23章の地下牢で成長した愛娘{char:20}（マリア）を一目で見抜きました。",
+                "Hoàng hậu Maria xứ Salia, vợ Vua {char:89} và là chị em ruột với {char:25}; sống sót qua 15 năm lao ngục nhờ {char:88} và nhận ra ngay con gái {char:20} trong cuộc đoàn tụ ở Màn 23.",
+            ),
+            "MG1_GEVMSG59",
+            163,
+        ),
+    ],
+    88: [
+        _fact(
+            ("Savior of Infant Princess Maria (Katri)", "幼きマリア王女（カトリ）を救った忠将", "Ân nhân cứu Công chúa Maria (Katri) thuở sơ sinh"),
+            (
+                "Fifteen years before the story, {char:88} defied King’s brother {char:155}’s order to kill newborn {char:20}, stole the Ring of Salia, and entrusted her to priest {char:1004} while secretly keeping {char:89} and {char:266} alive in Castle Salia’s dungeons.",
+                "15年前、赤子の{char:20}を殺せという{char:155}の命に背いてサリアの指輪ごと彼女を逃がし、{char:1004}に託した張本人。幽閉された{char:89}夫妻の命も15年間密かに守り続けました。",
+                "Mười lăm năm trước, {char:88} cãi lệnh sát hại bé {char:20} của {char:155}, mang theo Nhẫn Salia gửi cô cho {char:1004}, đồng thời âm thầm tiếp tế giữ mạng cho vợ chồng Vua {char:89} và {char:266} suốt 15 năm.",
+            ),
+            "MB1_MB121",
+            2,
+        ),
+    ],
+    1004: [
+        _fact(
+            ("Foster Father of Katri", "カトリの育ての親・ロウ司祭", "Cha nuôi của Katri"),
+            (
+                "Received newborn Princess Maria from General {char:88} fifteen years prior, named her 'Katri', raised her at an isolated shrine, and declined {char:37}’s invitation to Salia so {char:20} could bond freely with {char:89} and {char:266}.",
+                "15年前に{char:88}から託されたマリア王女に「カトリ」の名を授けて育て上げた養父。解放後は実の両親{char:89}・{char:266}との絆を優先させるため、{char:37}からのサリア同行を辞退しました。",
+                "Người tiếp nhận Công chúa Maria sơ sinh từ tay Tướng {char:88} mười lăm năm trước, đặt tên là 'Katri' và nuôi dạy cô trong thánh đường; sau chiến thắng, ông từ chối lời mời của {char:37} để {char:20} trọn vẹn bên cha mẹ ruột {char:89} và {char:266}.",
+            ),
+            "MG1_GEVMSG58",
+            157,
+        ),
+        _fact(
+            ("Secret Ending Reveal: The Real Bishop Law Died at Sea", "終盤の衝撃：本物のロウ司祭は海で命を落としていた", "Bí mật cuối game: Giám mục Law thật đã tử nạn trên biển"),
+            (
+                "In Interlude 40, {char:37} confronts {char:1004} and exposes the truth: the real priest died at sea in an attack by {char:146}’s men, and an enigmatic unseen entity kept his body animated just to watch over {char:20}.",
+                "終盤幕間40で{char:37}が真実を看破した通り、本物のロウ司祭はかつて{char:146}一味に海で殺害されており、何者かが{char:20}を見守るために彼の肉体を動かし続けていました。",
+                "Ở hoạt cảnh 40, {char:37} vạch trần sự thật: vị giám mục thật đã bị thuộc hạ của {char:146} sát hại trên biển, còn một thực thể bí ẩn khác đang duy trì thân xác ông để âm thầm dẫn dắt và che chở {char:20}.",
+            ),
+            "MG1_GEVMSG40",
+            415,
+        ),
+    ],
+    25: [
+        _fact(
+            ("Brother of Queen Maria & Uncle of Katri", "マリア王妃の弟・カトリの伯父", "Em trai Hoàng hậu Maria & Cậu của Katri"),
+            (
+                "Brother-in-law of King {char:89} and maternal uncle of {char:20}; refuses to crown himself king over Salia and instead helps {char:37} topple {char:155} and restore his sister {char:266}’s royal house.",
+                "{char:266}王妃の実弟にして{char:89}王の義弟、{char:20}の叔父にあたります。{char:37}にサリア王位への即位を打診されても固辞し、{char:155}打倒と王家再興に尽くしました。",
+                "Em trai ruột của Hoàng hậu {char:266} và cậu ruột của {char:20}; ông từ chối lên ngôi thay thế mà dốc sức cùng {char:37} đánh đổ {char:155} để khôi phục vương triều Salia.",
+            ),
+            "MG1_GEVMSG59",
+            163,
+        ),
+    ],
+    9: [
+        _fact(
+            ("Daughter of Yoda & Childhood Sister to Shigen", "ヨーダの実娘・シゲンと兄妹同然の幼馴染", "Con gái ruột của Yoda & Em gái thuở nhỏ của Shigen"),
+            (
+                "Biological daughter of Il Village Swordmaster {char:69}, who raised orphaned {char:38} beside her; {char:38} comforted {char:9} when mainland rumors terrified her as a child, forging a lifelong protective bond.",
+                "イルの村の剣豪{char:69}の実娘であり、幼少期から共に育てられた{char:38}を兄のように慕っています。",
+                "Con gái ruột của kiếm sư {char:69} tại làng Il, lớn lên bên anh nuôi {char:38} từ thuở ấu thơ và luôn được {char:38} chở che khỏi những lời đồn đại.",
+            ),
+            "MB1_MB147",
+            1,
+        ),
+    ],
+    162: [
+        _fact(
+            ("Biological Mother of Shigen & Assassin of Lady Selene", "シゲンの実母・セレーネ妃襲撃の実行犯", "Mẹ ruột của Shigen & Kẻ sát hại Phu nhân Selene"),
+            (
+                "Consort who killed Arless’s wife Selene while trying to abduct newborn {char:48}, and abandoned her own son {char:38} (whom she called 'Teo') on Il Island after murdering her husband before {char:69} raised him.",
+                "かつて幼い{char:48}を奪おうとしてセレーネ妃を殺害し、夫を手にかけた後に我が子{char:38}（出生名テオ）をイル島に残した人物。息子は{char:69}に育てられました。",
+                "Từng sát hại Phu nhân Selene khi âm mưu bắt cóc {char:48}, và bỏ lại con trai ruột {char:38} (tên khai sinh 'Teo') trên đảo Il trước khi kiếm sư {char:69} nhận nuôi.",
+            ),
+            "MB1_MB62",
+            65544,
+        ),
+    ],
+    72: [
+        _fact(
+            ("Raised by Nina Alongside Sage Alfred", "ニーナと賢者アルフレッドに育てられた過去", "Lớn lên bên mẹ Nina và Hiền triết Alfred"),
+            (
+                "After her real father died early, {char:72} lived in Mahl with her mother Nina and Sage {char:83} from ages 4 to 17; she later explained {char:83}’s grief-stricken exile to {char:21} and inherited stewardship of the Earth Shrine.",
+                "実父を早くに亡くした後、4歳から17歳まで母ニーナと賢者{char:83}と共にマールで暮らしました。後に{char:21}とも和解し、大地の神殿を託されます。",
+                "Sau khi cha ruột qua đời sớm, {char:72} sống tại Mahl cùng mẹ Nina và Hiền triết {char:83} từ năm 4 đến năm 17 tuổi; về sau cô giảng hòa với {char:21} và tiếp quản Thần điện Đất.",
+            ),
+            "MG1_GEVMSG37",
+            65909,
+        ),
+    ],
+    50: [
+        _fact(
+            ("Grandfather of Mel & Maruj & Former Disciple of Morse", "メル・マリュージュの祖父にしてモースの門下生", "Ông ngoại của Mel & Maruj, đồng môn cũ của Guenchaos"),
+            (
+                "Wind Sage of Temple of Mars, father of {char:263} and grandfather of {char:21} and {char:7} (and maternal grandfather of {char:47} and {char:48}); he once trained alongside {char:139} as a fellow apprentice of White Sage Morse.",
+                "マルス神殿の風の賢者にして{char:263}の父、{char:21}・{char:7}（さらに{char:47}・{char:48}）の祖父。若き日は{char:139}と共に白の賢者モースに師事していました。",
+                "Hiền triết Gió tại Đền Mars, cha của {char:263} và ông ngoại của {char:21}, {char:7}, {char:47}, {char:48}; thuở trẻ từng cùng {char:139} tu học dưới trướng Bạch Hiền triết Morse.",
+            ),
+            "MG1_GEVMSG63",
+            65708,
+        ),
+    ],
+    263: [
+        _fact(
+            ("Mother of Mel & Maruj & Aunt of Sennet & Neyfa", "メル・マリュージュの母／セネト・ネイファの伯母", "Mẹ của Mel & Maruj, Dì của Sennet & Neyfa"),
+            (
+                "Daughter of Wind Sage {char:50} and estranged wife of Sage {char:83}; she kept her late sister Selene’s children {char:47} and {char:48} in her family prayers alongside her own children {char:21} and {char:7}.",
+                "風の賢者{char:50}の娘であり賢者{char:83}の妻。実子{char:21}と{char:7}を育て上げただけでなく、亡き妹セレーネの遺児{char:47}と{char:48}にとっての伯母でもあります。",
+                "Con gái Hiền triết Gió {char:50} và phu nhân của {char:83}; không chỉ nuôi dạy hai con {char:21} và {char:7}, bà còn là người dì ruột được {char:47} và {char:48} luôn mong được gặp lại.",
+            ),
+            "MG1_GEVMSG32",
+            326,
+        ),
+    ],
+    48: [
+        _fact(
+            ("Princess of Canaan & Cousin of Mel & Maruj", "カナン王女・メル＆マリュージュの従妹", "Công chúa Canaan & Em họ của Mel và Maruj"),
+            (
+                "Orphaned daughter of Crown Prince Arless and Lady Selene (sister of {char:47}, raised in Erial by {char:127} and {char:81} after {char:162}’s raid), and cousin to {char:21} and {char:7} through Aunt {char:263}.",
+                "亡きアレス皇太子とセレーネ妃の娘（{char:47}の妹）。{char:162}の襲撃後は{char:127}と{char:81}に育てられ、伯母{char:263}を通じて{char:21}・{char:7}ともいとこ関係にあります。",
+                "Con gái cố Thái tử Arless và Phu nhân Selene (em gái của {char:47}, được {char:127} và {char:81} nuôi lớn sau cuộc tập kích của {char:162}), đồng thời là em họ của {char:21} và {char:7} bên phía dì {char:263}.",
+            ),
+            "MG1_GEVMSG32",
+            326,
+        ),
+    ],
+    33: [
+        _fact(
+            ("Daughter of General Silva", "サリアの名将シルヴァの娘", "Con gái của Nữ tướng Silva"),
+            (
+                "Serves proudly in the Brahd defense alongside her strict mother, General {char:131}, striving to prove herself as a worthy Salian knight on Map 21.",
+                "第21章で再会する実母・{char:131}将軍の厳格な背中を追い、誇りある騎士としてブラード防衛戦に臨みます。",
+                "Sát cánh bảo vệ Brahd ở Màn 21 dưới sự chỉ huy nghiêm khắc của mẹ ruột mình là Nữ tướng {char:131}.",
+            ),
+            "MB1_MB140",
+            2,
+        ),
+    ],
+    131: [
+        _fact(
+            ("Mother of San & Comrade of Duke Gramud", "サンの実母・グラムド公の戦友", "Mẹ của San & Chiến hữu của Đại Công tước Gramud"),
+            (
+                "Commanding knight of Brahd and biological mother of {char:33}; respected long ago by {char:1}’s late father Duke Gramud of Razelia.",
+                "ブラードを守る誇り高き女将軍にして{char:33}の実母。{char:1}の父グラムド公からも生前深く敬愛されていた戦友です。",
+                "Nữ tướng trấn giữ Brahd và mẹ ruột của {char:33}; từng là chiến hữu lừng danh được thân phụ của {char:1} là Công tước Gramud kính trọng.",
+            ),
+            "MB1_MB140",
+            2,
+        ),
+    ],
+    73: [
+        _fact(
+            ("Eldest of the Three Pegasus Sisters", "ペガサス三姉妹の長姉・ネイファの護衛", "Chị cả trong Tam tỷ muội Thiên mã"),
+            (
+                "Entrusted by her grandfather before his death to watch over {char:48}, eldest sister {char:73} stands above {char:15} and {char:34} while struggling with guilt after {char:48}’s abduction.",
+                "祖父の遺命により{char:48}の護衛を任された三姉妹の長姉。{char:15}や{char:34}を率い、{char:48}奪還に命を懸けます。",
+                "Chị cả của {char:15} và {char:34}, được ông giao trọng trách bảo vệ {char:48} trước khi ông qua đời.",
+            ),
+            "MG1_GEVMSG17",
+            62,
+        ),
+    ],
+    15: [
+        _fact(
+            ("Middle of the Three Pegasus Sisters", "ペガサス三姉妹の次姉・エンテの護衛", "Chị hai trong Tam tỷ muội Thiên mã"),
+            (
+                "Tasked by her grandfather with guarding {char:10}, middle sister {char:15} links the Pegasus Corps between eldest sister {char:73} and youngest sister {char:34}.",
+                "祖父の遺志で{char:10}の守護を託された三姉妹の次女。長姉{char:73}と末妹{char:34}を結ぶ存在です。",
+                "Chị thứ hai giữa {char:73} và {char:34}, được giao trọng trách hộ vệ {char:10} theo di nguyện của ông.",
+            ),
+            "MG1_GEVMSG17",
+            62,
+        ),
+    ],
+    34: [
+        _fact(
+            ("Youngest of the Three Pegasus Sisters", "ペガサス三姉妹の末妹・マリア王女の護衛", "Em út trong Tam tỷ muội Thiên mã"),
+            (
+                "Too young when her sisters received their vows, {char:34} learns in Interlude 17 that her grandfather privately intended Princess Maria ({char:20}) to be placed under her protection.",
+                "幼さゆえ当初は任務を授かりませんでしたが、幕間17で祖父が「いずれマリア王女（{char:20}）の護衛を任せるつもりだった」と姉{char:73}・{char:15}から知らされます。",
+                "Ban đầu còn quá nhỏ để nhận mật lệnh như hai chị {char:73} và {char:15}, nhưng ở hoạt cảnh 17 cô biết ông vốn định giao cho mình bảo vệ Công chúa Maria ({char:20}).",
+            ),
+            "MG1_GEVMSG17",
+            62,
+        ),
+    ],
+    127: [
+        _fact(
+            ("Daughter of Lord Temujin & Foster Mother of Sennet & Neyfa", "テムジン卿の娘・セネトとネイファの育ての母", "Con gái Tướng quân Temujin & Mẹ nuôi của Sennet và Neyfa"),
+            (
+                "Returned home to Erial with {char:47} and {char:48} after saving them from {char:162}’s assassins, raising both Canaanite royal heirs alongside her father {char:81}.",
+                "{char:162}の手の者から逃れた{char:47}と{char:48}を引き取り、父{char:81}のもとで実子のように育て上げたイリアルの女剣士です。",
+                "Nữ kiếm sĩ vùng Erial, người từng nhận nuôi và che chở cho {char:47} và {char:48} khỏi sát thủ của {char:162} bên cạnh cha mình là {char:81}.",
+            ),
+            "MG1_GEVMSG16",
+            65596,
+        ),
+    ],
+    81: [
+        _fact(
+            ("Father of Katrina & Protector of Sennet & Neyfa", "カトリーナの父・セネト兄妹を育てた盟友", "Cha của Katrina & Người bảo hộ Sennet và Neyfa"),
+            (
+                "Sworn friend of {char:1}’s late father Duke Gramud and father of {char:127}; sheltered {char:47} and {char:48} in Erial without even realizing their royal blood until the war erupted.",
+                "{char:1}の父グラムド公の盟友であり{char:127}の父。娘が連れ帰った{char:47}と{char:48}の正体を知らぬまま、立派な若者へと育て上げました。",
+                "Bạn chí cốt của cố Công tước Gramud (cha {char:1}) và là cha của {char:127}; từng bảo bọc {char:47} và {char:48} ở Erial suốt nhiều năm mà không hay thân thế hoàng tộc của hai đứa trẻ.",
+            ),
+            "MG1_GEVMSG16",
+            65596,
+        ),
+    ],
+    79: [
+        _fact(
+            ("Uncle of Sennet & Neyfa & Brother of Julius", "セネトとネイファの叔父・ジュリアスの兄", "Bác ruột của Sennet và Neyfa & Anh của Julius"),
+            (
+                "Second Star of Canaan and brother of Arless and {char:63}; joins Princess Resshea and {char:63} in uncovering {char:162}’s murder of Lady Selene and the survival of {char:47} and {char:48}.",
+                "アレス皇太子や{char:63}の兄弟にしてカナンの三ツ星の一人。{char:162}によるセレーネ妃殺害と、甥{char:47}・姪{char:48}の生存を知る数少ない人物です。",
+                "Một trong Tam Tinh xứ Canaan (anh của {char:63} và em của Arless), người biết được sự thật {char:162} sát hại Phu nhân Selene và việc hai cháu {char:47}, {char:48} vẫn còn sống.",
+            ),
+            "MG1_GEVMSG16",
+            65596,
+        ),
+    ],
+    139: [
+        _fact(
+            ("Former Disciple of Sage Morse & Sole Earth-Shrine Survivor", "モースの元弟子・大地の神殿唯一の生き残り", "Cựu đệ tử của Morse & Kẻ sống sót duy nhất của Đền Đất"),
+            (
+                "Formerly trained alongside Wind Sage {char:50} under White Sage Morse before Kranion’s slaughter killed every other cleric at Leda’s Earth Shrine, including his sister Tita ({char:49}’s kin).",
+                "かつて風の賢者{char:50}と共に白の賢者モースの門下で修業していましたが、魔竜クラニオンの襲撃で妹ティータ（{char:49}の縁者）を含む一族を失い闇へ墜ちました。",
+                "Xưa từng đồng môn với Hiền triết Gió {char:50} dưới trướng Bạch Hiền triết Morse, trước khi thảm họa Kranion cướp đi toàn bộ người thân ở Đền Đất bao gồm em gái Tita (họ hàng của {char:49}).",
+            ),
+            "MG1_GEVMSG63",
+            65708,
         ),
     ],
 }
