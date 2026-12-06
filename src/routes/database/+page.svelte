@@ -1036,7 +1036,7 @@
 																	{/if}
 																</div>
 																{#if row.usageNote}
-																	<p class="mt-1 max-w-xl text-[11px] leading-snug text-trs-ink/85">
+																	<p class="mt-1 max-w-xl whitespace-pre-line text-[11px] leading-snug text-trs-ink/85">
 																		{loc(row.usageNote)}
 																	</p>
 																{/if}
@@ -1807,7 +1807,7 @@
 		<div class="mt-2.5 rounded-lg border border-trs-border/70 bg-trs-surface px-2.5 py-2 leading-relaxed text-trs-ink">
 			<p>{loc(hoveredItem.description) || '—'}</p>
 			{#if hoveredItem.usageNote}
-				<p class="mt-1.5 border-t border-trs-border/60 pt-1.5 text-[11px] leading-relaxed text-trs-heading/95">
+				<p class="mt-1.5 whitespace-pre-line border-t border-trs-border/60 pt-1.5 text-[11px] leading-relaxed text-trs-heading/95">
 					{loc(hoveredItem.usageNote)}
 				</p>
 			{/if}

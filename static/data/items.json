@@ -154,9 +154,9 @@
     "shopPrice": 2500,
     "iconIndex": 4,
     "usageNote": {
-      "en": "Exclusive to Runan. Effective against Armor & Cavalry. Trivia: Sennet also holds a Rapier in the Canaan palace cutscene after Map 37 (BM93), though he never fights there and cannot equip it.",
-      "ja": "リュナン専用。アーマー・騎兵特効。補足：第37章後のカナン王宮イベント（BM93）でもセネトが所持していますが、戦闘は発生せず装備もできません。",
-      "vi": "Độc quyền của Runan. Khắc chế Giáp & Kỵ binh. Ghi chú: Sennet cũng cầm một thanh Rapier trong cắt cảnh hoàng cung Canaan sau Màn 37 (BM93), nhưng không chiến đấu ở cảnh đó và không thể trang bị."
+      "en": "Exclusive to Runan. Effective against Armor & Cavalry.\nTrivia: Sennet also holds a Rapier in the Canaan palace cutscene after Map 37 (BM93), though he never fights there and cannot equip it.",
+      "ja": "リュナン専用。アーマー・騎兵特効。\n補足：第37章後のカナン王宮イベント（BM93）でもセネトが所持していますが、戦闘は発生せず装備もできません。",
+      "vi": "Độc quyền của Runan. Khắc chế Giáp & Kỵ binh.\nGhi chú: Sennet cũng cầm một thanh Rapier trong cắt cảnh hoàng cung Canaan sau Màn 37 (BM93), nhưng không chiến đấu ở cảnh đó và không thể trang bị."
     }
   },
   {
@@ -2895,9 +2895,9 @@
       50
     ],
     "usageNote": {
-      "en": "Initially exclusive to Wind Sage Eisenbach; after Eisenbach breaks its seal in Map 5, exclusive ownership transfers permanently to Maruj.",
-      "ja": "初期状態は風の賢者アイゼンバッハ専用。第5章でアイゼンバッハが封印を解くことで、以後はマリュージュ専用魔法へと切り替わります。",
-      "vi": "Ban đầu độc quyền của Hiền triết Gió Eisenbach; sau khi Eisenbach giải ấn ở Màn 5, quyền sử dụng độc quyền được chuyển hẳn sang cho Maruj."
+      "en": "Initially exclusive to Wind Sage Eisenbach.\nAfter Eisenbach breaks its seal in Map 5, exclusive ownership transfers permanently to Maruj.",
+      "ja": "初期状態は風の賢者アイゼンバッハ専用。\n第5章でアイゼンバッハが封印を解くことで、以後はマリュージュ専用魔法へと切り替わります。",
+      "vi": "Ban đầu độc quyền của Hiền triết Gió Eisenbach.\nSau khi Eisenbach giải ấn ở Màn 5, quyền sử dụng độc quyền được chuyển hẳn sang cho Maruj."
     }
   },
   {
@@ -4526,9 +4526,9 @@
     "shopPrice": 0,
     "iconIndex": 142,
     "usageNote": {
-      "en": "Exclusive to Neyfa; forged by Goddess Yutona to bind Wind Guardian Dragon Rachis. Note: this ring cannot be used by the player in gameplay even though it is exclusive to Neyfa (story/event item only).",
-      "ja": "ネイファ専用の指輪。ユトナ神が風竜ラキスと結びつけた腕輪ですが、ネイファ専用であってもゲーム中でプレイヤーが使用することはできません（イベント専用品）。",
-      "vi": "Độc quyền của Neyfa; do Nữ thần Yutona rèn để gắn kết với Phong Hộ Long Rachis. Lưu ý: vật phẩm này không thể sử dụng trong gameplay dù là đồ riêng của Neyfa (chỉ mang tính cốt truyện/sự kiện)."
+      "en": "Exclusive to Neyfa; forged by Goddess Yutona to bind Wind Guardian Dragon Rachis.\nNote: this ring cannot be used by the player in gameplay even though it is exclusive to Neyfa (story/event item only).",
+      "ja": "ネイファ専用の指輪。ユトナ神が風竜ラキスと結びつけた腕輪。\n注意：ネイファ専用であってもゲーム中でプレイヤーが使用することはできません（イベント専用品）。",
+      "vi": "Độc quyền của Neyfa; do Nữ thần Yutona rèn để gắn kết với Phong Hộ Long Rachis.\nLưu ý: vật phẩm này không thể sử dụng trong gameplay dù là đồ riêng của Neyfa (chỉ mang tính cốt truyện/sự kiện)."
     }
   },
   {
@@ -4562,9 +4562,9 @@
     "shopPrice": 0,
     "iconIndex": 143,
     "usageNote": {
-      "en": "Exclusive to Enteh; forged by Goddess Yutona to bind Water Guardian Dragon Mousa. Note: this ring cannot be used by the player in gameplay even though it is exclusive to Enteh (story/event item only).",
-      "ja": "エンテ専用の指輪。ユトナ神が水竜ムーサと結びつけた腕輪ですが、エンテ専用であってもゲーム中でプレイヤーが使用することはできません（イベント専用品）。",
-      "vi": "Độc quyền của Enteh; do Nữ thần Yutona rèn để gắn kết với Thủy Hộ Long Mousa. Lưu ý: vật phẩm này không thể sử dụng trong gameplay dù là đồ riêng của Enteh (chỉ mang tính cốt truyện/sự kiện)."
+      "en": "Exclusive to Enteh; forged by Goddess Yutona to bind Water Guardian Dragon Mousa.\nNote: this ring cannot be used by the player in gameplay even though it is exclusive to Enteh (story/event item only).",
+      "ja": "エンテ専用の指輪。ユトナ神が水竜ムーサと結びつけた腕輪。\n注意：エンテ専用であってもゲーム中でプレイヤーが使用することはできません（イベント専用品）。",
+      "vi": "Độc quyền của Enteh; do Nữ thần Yutona rèn để gắn kết với Thủy Hộ Long Mousa.\nLưu ý: vật phẩm này không thể sử dụng trong gameplay dù là đồ riêng của Enteh (chỉ mang tính cốt truyện/sự kiện)."
     }
   },
   {
@@ -4598,9 +4598,9 @@
     "shopPrice": 0,
     "iconIndex": 144,
     "usageNote": {
-      "en": "Exclusive to Katri; forged by Goddess Yutona to bind Fire Guardian Dragon Neuron. Unlike the other rings, Katri can use it in battle (Map 8) to transform into Fire Dragon Neuron.",
-      "ja": "カトリ専用の指輪。ユトナ神が炎竜ニューロンと結びつけた腕輪で、他の指輪と異なり第8章などの戦闘中にカトリが使用して炎竜ニューロンへ竜化できます。",
-      "vi": "Độc quyền của Katri; do Nữ thần Yutona rèn để gắn kết với Hỏa Hộ Long Neuron. Khác với ba chiếc nhẫn còn lại, Katri có thể sử dụng nhẫn trong trận đấu (Màn 8) để hóa thân thành Hỏa Long Neuron."
+      "en": "Exclusive to Katri; forged by Goddess Yutona to bind Fire Guardian Dragon Neuron.\nUnlike the other rings, Katri can use it in battle (Map 8) to transform into Fire Dragon Neuron.",
+      "ja": "カトリ専用の指輪。ユトナ神が炎竜ニューロンと結びつけた腕輪。\n他の指輪と異なり、第8章などの戦闘中にカトリが使用して炎竜ニューロンへ竜化できます。",
+      "vi": "Độc quyền của Katri; do Nữ thần Yutona rèn để gắn kết với Hỏa Hộ Long Neuron.\nKhác với ba chiếc nhẫn còn lại, Katri có thể sử dụng nhẫn trong trận đấu (Màn 8) để hóa thân thành Hỏa Long Neuron."
     }
   },
   {
@@ -4634,9 +4634,9 @@
     "shopPrice": 0,
     "iconIndex": 145,
     "usageNote": {
-      "en": "Exclusive to Tia; forged by Goddess Yutona for Leda’s Earth Maiden lineage and linked to Earth Guardian Dragon Kranion. Note: this ring cannot be used by the player in gameplay even though it is exclusive to Tia (story/event item only).",
-      "ja": "ティーエ専用の指輪。ユトナ神がレダの大地の巫女に託し地竜クラニオンと結びつけた腕輪ですが、ティーエ専用であってもゲーム中でプレイヤーが使用することはできません（イベント専用品）。",
-      "vi": "Độc quyền của Tia; do Nữ thần Yutona rèn cho dòng dõi Thánh nữ Đất xứ Leda gắn với Địa Long Kranion. Lưu ý: vật phẩm này không thể sử dụng trong gameplay dù là đồ riêng của Tia (chỉ mang tính cốt truyện/sự kiện)."
+      "en": "Exclusive to Tia; forged by Goddess Yutona for Leda’s Earth Maiden lineage and linked to Earth Guardian Dragon Kranion.\nNote: this ring cannot be used by the player in gameplay even though it is exclusive to Tia (story/event item only).",
+      "ja": "ティーエ専用の指輪。ユトナ神がレダの大地の巫女に託し地竜クラニオンと結びつけた腕輪。\n注意：ティーエ専用であってもゲーム中でプレイヤーが使用することはできません（イベント専用品）。",
+      "vi": "Độc quyền của Tia; do Nữ thần Yutona rèn cho dòng dõi Thánh nữ Đất xứ Leda gắn với Địa Long Kranion.\nLưu ý: vật phẩm này không thể sử dụng trong gameplay dù là đồ riêng của Tia (chỉ mang tính cốt truyện/sự kiện)."
     }
   },
   {
