@@ -18,7 +18,7 @@
 	import SkillBadge from '$lib/components/SkillBadge.svelte';
 	import { loc } from '$lib/stores/i18n.svelte';
 	import { assetUrl } from '$lib/utils/assets';
-	import { itemIconIndex, spriteIconStyle } from '$lib/utils/icons';
+	import { itemIconIndex, skillIconStyle, spriteIconStyle, terrainIconIndex } from '$lib/utils/icons';
 	import {
 		drawPs1BattleScript,
 		getRecoloredSpriteSource,
@@ -185,6 +185,9 @@
 	let range = $state<1 | 2>(initialPreset.range);
 	let firstAttacker = $state<DuelSide>('left');
 	let speed = $state<number>(1);
+	let targetFps = $state<60 | 30>(60);
+	let forceCrit = $state<boolean>(false);
+	let forceSkill = $state<boolean>(false);
 	let bgmTrack = $state<BattleBgmTrack>('normal');
 	let audioMuted = $state<boolean>(false);
 	const flipLeft = true;
@@ -212,6 +215,7 @@
 		winner: DuelSide | null;
 	} | null>(null);
 	let isPlaying = $state<boolean>(false);
+	let duelFinished = $state<boolean>(false);
 	const GROUND_Y = 218;
 	const FLY_IDLE_ALT = -32;
 
@@ -320,6 +324,30 @@
 		animations.battleBackgrounds.filter((bg) => !bg.includes('_layer') && !bg.startsWith('skill_'))
 	);
 
+	function getBgMeta(bgId: string): { terrainId: number; name: LocalizedText; isArena?: boolean } {
+		return (
+			animations.battleBackgroundMeta?.[bgId] ?? {
+				terrainId: 0,
+				name: { en: bgId, ja: bgId, vi: bgId }
+			}
+		);
+	}
+
+	function applyStageBg(bgId: string) {
+		selectedBg = bgId;
+		const meta = getBgMeta(bgId);
+		leftConfig = { ...leftConfig, terrainId: meta.terrainId };
+		rightConfig = { ...rightConfig, terrainId: meta.terrainId };
+	}
+
+	const stageMeta = $derived(getBgMeta(selectedBg));
+	const stageTerrain = $derived(terrainsById.get(stageMeta.terrainId) ?? terrains[0] ?? null);
+	const stageTerrainLabel = $derived(
+		stageMeta.isArena || stageMeta.terrainId === 26
+			? { en: 'Arena', ja: '闘技場', vi: 'Đấu trường' }
+			: (stageTerrain?.name ?? stageMeta.name)
+	);
+
 	const selectableCharacters = $derived.by(() => {
 		return [...characters]
 			.filter((c) => c.rosterGroup !== 'common_enemy' && (c.portraitPath || c.isPlayable || c.rosterGroup === 'boss'))
@@ -418,6 +446,8 @@
 			calcParams
 		)
 	);
+
+	const canAnyoneAttack = $derived(leftForecast.canAttack || rightForecast.canAttack);
 
 	const leftSpriteMatch = $derived(
 		resolveBattleSprite(
@@ -604,6 +634,7 @@
 
 	function stopPlaybackResetArena(clearLog = false) {
 		isPlaying = false;
+		if (clearLog) duelFinished = false;
 		audioCtrl.stopBgm();
 		arena.queue = [];
 		arena.queueIdx = 0;
@@ -648,18 +679,10 @@
 	function onChangeWeapon(side: DuelSide, wid: number) {
 		stopPlaybackResetArena(true);
 		activePresetId = 'custom';
-		const w = itemsById.get(wid) ?? null;
 		if (side === 'left') {
 			leftConfig = { ...leftConfig, weaponId: wid, spriteOverride: '' };
 		} else {
 			rightConfig = { ...rightConfig, weaponId: wid, spriteOverride: '' };
-		}
-		if (w) {
-			if (range < w.minRange && w.minRange <= 2) {
-				range = 2;
-			} else if (range > w.maxRange && w.maxRange >= 1) {
-				range = 1;
-			}
 		}
 		audioCtrl.playSfx('ui', 0.45);
 	}
@@ -667,11 +690,12 @@
 	function applyPreset(preset: DuelPreset) {
 		stopPlaybackResetArena(true);
 		activePresetId = preset.id;
-		selectedBg = preset.bg;
 		range = preset.range;
 		firstAttacker = 'left';
-		leftConfig = { ...preset.left };
-		rightConfig = { ...preset.right };
+		const meta = getBgMeta(preset.bg);
+		selectedBg = preset.bg;
+		leftConfig = { ...preset.left, terrainId: meta.terrainId };
+		rightConfig = { ...preset.right, terrainId: meta.terrainId };
 		leftCurrentHp = null;
 		rightCurrentHp = null;
 		leftDullahanUsed = false;
@@ -709,6 +733,10 @@
 		let c2 = pickOne();
 		if (c2.id === c1.id) c2 = pool[(pool.indexOf(c1) + 1) % pool.length];
 
+		const randBg =
+			cleanBgs.length > 0 ? cleanBgs[Math.floor(Math.random() * Math.min(25, cleanBgs.length))] : selectedBg;
+		const randTid = getBgMeta(randBg).terrainId;
+
 		const makeCfg = (c: Character): FighterConfig => {
 			const cls = getSideClasses(c.id)[0];
 			const clsId = cls?.id ?? c.defaultClassId ?? 67;
@@ -719,7 +747,7 @@
 				classId: clsId,
 				level: Math.max(c.baseLevel ?? 1, 14),
 				weaponId: wpnId,
-				terrainId: 0,
+				terrainId: randTid,
 				kills: 20,
 				supportBonus: 0,
 				charisma: false,
@@ -729,15 +757,13 @@
 
 		stopPlaybackResetArena(true);
 		activePresetId = 'random';
+		selectedBg = randBg;
 		leftConfig = makeCfg(c1);
 		rightConfig = makeCfg(c2);
 		leftCurrentHp = null;
 		rightCurrentHp = null;
 		leftDullahanUsed = false;
 		rightDullahanUsed = false;
-		if (cleanBgs.length > 0) {
-			selectedBg = cleanBgs[Math.floor(Math.random() * Math.min(25, cleanBgs.length))];
-		}
 	}
 
 	function onSelectCharacterForSide(side: DuelSide, nextCharId: number) {
@@ -954,6 +980,7 @@
 
 	function beginStrikeAtIndex(idx: number) {
 		if (idx >= arena.queue.length) {
+			duelFinished = true;
 			arena.phase = 'postHold';
 			arena.phaseElapsedMs = 0;
 			arena.leftScript = 'M0_0';
@@ -1036,6 +1063,14 @@
 	}
 
 	function launchDuel(mode: DuelMode) {
+		if (!canAnyoneAttack) {
+			liveMessage = {
+				en: `Neither fighter can attack at Range ${range}. Switch range or equip a compatible weapon.`,
+				ja: `射程${range}では両者とも攻撃できません。射程または武器を変更してください。`,
+				vi: `Cả hai đấu sĩ đều không thể tấn công ở tầm ${range}. Hãy đổi tầm hoặc đổi vũ khí.`
+			};
+			return;
+		}
 		if (leftStats.hp <= 0 || rightStats.hp <= 0) {
 			leftCurrentHp = null;
 			rightCurrentHp = null;
@@ -1045,6 +1080,7 @@
 
 		audioCtrl.unlock();
 		resetArenaPositions();
+		duelFinished = false;
 
 		const sim = simulateDuel(
 			{
@@ -1072,7 +1108,9 @@
 				firstAttacker,
 				range,
 				skillsById,
-				params: calcParams
+				params: calcParams,
+				forceCrit,
+				forceSkill
 			}
 		);
 
@@ -1101,6 +1139,7 @@
 		}
 		audioCtrl.unlock();
 		resetArenaPositions();
+		duelFinished = false;
 		audioCtrl.playBgm(bgmTrack);
 
 		const first = lastResult.strikes[0];
@@ -1173,24 +1212,27 @@
 			});
 		}
 
-		const label = strike.crit
-			? `CRIT -${strike.damage}!`
-			: strike.shieldProc
-				? `SHIELD -${strike.damage}`
-				: strike.schramHalved
-					? `-${strike.damage} (½)`
-					: strike.damage === 0
-						? 'NO DAMAGE'
-						: `-${strike.damage}`;
-		arena.popups.push({
-			id: nextPopupId++,
-			x,
-			y: y - 44,
-			text: label,
-			color: strike.crit ? '#fde047' : strike.shieldProc ? '#93c5fd' : strike.damage === 0 ? '#cbd5e1' : '#fca5a5',
-			age: 0,
-			maxAge: 1050
-		});
+		if (strike.damage === 0) {
+			arena.popups.push({
+				id: nextPopupId++,
+				x,
+				y: y - 44,
+				text: 'NO DAMAGE',
+				color: '#cbd5e1',
+				age: 0,
+				maxAge: 950
+			});
+		} else if (strike.shieldProc) {
+			arena.popups.push({
+				id: nextPopupId++,
+				x,
+				y: y - 44,
+				text: 'SHIELD',
+				color: '#93c5fd',
+				age: 0,
+				maxAge: 950
+			});
+		}
 
 		if (strike.dullahanRevive) {
 			audioCtrl.playSfx('skill', 0.85);
@@ -1262,10 +1304,20 @@
 		if (!ctx) return;
 
 		let lastNow = performance.now();
+		let frameAccMs = 0;
 
 		const renderFrame = (now: number) => {
-			const rawDt = Math.min(80, now - lastNow);
+			const elapsed = Math.min(80, now - lastNow);
 			lastNow = now;
+			if (targetFps === 30) {
+				frameAccMs += elapsed;
+				if (frameAccMs < 1000 / 30 - 1) {
+					rafHandle = requestAnimationFrame(renderFrame);
+					return;
+				}
+			}
+			const rawDt = targetFps === 30 ? Math.min(80, frameAccMs || elapsed) : elapsed;
+			frameAccMs = 0;
 			const dt = rawDt * speed;
 			const tickIntervalMs = 1000 / 30;
 
@@ -1906,7 +1958,7 @@
 				<button
 					type="button"
 					onclick={() => launchDuel('round')}
-					disabled={isPlaying}
+					disabled={isPlaying || !canAnyoneAttack}
 					class="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#8f661d] bg-[#c89a3c] px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#b5862c] disabled:cursor-not-allowed disabled:opacity-55"
 				>
 					<Play class="size-3.5" />
@@ -1916,32 +1968,28 @@
 				<button
 					type="button"
 					onclick={() => launchDuel('ko')}
-					disabled={isPlaying}
+					disabled={isPlaying || !canAnyoneAttack}
 					class="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-rose-800/60 bg-rose-800 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-rose-900 disabled:cursor-not-allowed disabled:opacity-55"
 				>
 					<Swords class="size-3.5" />
 					<span>{loc({ en: 'Fight to KO', ja: '決着まで戦う', vi: 'Đấu tới hạ gục' })}</span>
 				</button>
 
-				<button
-					type="button"
-					onclick={() => launchDuel('crit')}
-					disabled={isPlaying}
-					class="inline-flex cursor-pointer items-center gap-1 rounded-xl border border-[#b8a567] bg-[#f6efd9] px-2.5 py-1.5 text-xs font-semibold text-[#6e440c] hover:bg-[#e4d8b4] disabled:opacity-55"
-				>
+				<label class="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition-colors {forceCrit
+					? 'border-amber-700 bg-amber-100 text-amber-950'
+					: 'border-[#b8a567] bg-[#f6efd9] text-[#6e440c] hover:bg-[#e4d8b4]'}">
+					<input type="checkbox" bind:checked={forceCrit} disabled={isPlaying} class="accent-[#b45309]" />
 					<Flame class="size-3.5 text-amber-700" />
-					<span>{loc({ en: 'Force Crit', ja: '必殺テスト', vi: 'Thử Chí mạng' })}</span>
-				</button>
+					<span>{loc({ en: 'Force Crit', ja: '必殺強制', vi: 'Ép Chí mạng' })}</span>
+				</label>
 
-				<button
-					type="button"
-					onclick={() => launchDuel('skill')}
-					disabled={isPlaying}
-					class="inline-flex cursor-pointer items-center gap-1 rounded-xl border border-[#b8a567] bg-[#f6efd9] px-2.5 py-1.5 text-xs font-semibold text-[#6e440c] hover:bg-[#e4d8b4] disabled:opacity-55"
-				>
+				<label class="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition-colors {forceSkill
+					? 'border-sky-700 bg-sky-100 text-sky-950'
+					: 'border-[#b8a567] bg-[#f6efd9] text-[#6e440c] hover:bg-[#e4d8b4]'}">
+					<input type="checkbox" bind:checked={forceSkill} disabled={isPlaying} class="accent-[#0369a1]" />
 					<Sparkles class="size-3.5 text-sky-700" />
-					<span>{loc({ en: 'Force Skill', ja: 'スキル発動', vi: 'Thử Kỹ năng' })}</span>
-				</button>
+					<span>{loc({ en: 'Force Skill', ja: 'スキル強制', vi: 'Ép Kỹ năng' })}</span>
+				</label>
 
 				{#if isPlaying}
 					<button
@@ -2010,13 +2058,26 @@
 				</label>
 
 				<label class="inline-flex items-center gap-1.5 font-semibold text-[#523e24]">
-					<span>{loc({ en: 'BG:', ja: '背景:', vi: 'Nền:' })}</span>
+					<span>FPS:</span>
 					<select
-						bind:value={selectedBg}
-						class="min-w-[5rem] cursor-pointer rounded-lg border border-[#b8a567] bg-[#f6efd9] py-1 pr-8 pl-2.5 text-xs font-semibold text-[#2b1e10]"
+						bind:value={targetFps}
+						class="min-w-[4.75rem] cursor-pointer rounded-lg border border-[#b8a567] bg-[#f6efd9] py-1 pr-8 pl-2.5 text-xs font-semibold text-[#2b1e10]"
+					>
+						<option value={60}>60 FPS</option>
+						<option value={30}>30 FPS</option>
+					</select>
+				</label>
+
+				<label class="inline-flex items-center gap-1.5 font-semibold text-[#523e24]">
+					<span>{loc({ en: 'Stage:', ja: '舞台:', vi: 'Sân:' })}</span>
+					<select
+						value={selectedBg}
+						onchange={(e) => applyStageBg(e.currentTarget.value)}
+						class="min-w-[9.5rem] max-w-[14rem] cursor-pointer truncate rounded-lg border border-[#b8a567] bg-[#f6efd9] py-1 pr-8 pl-2.5 text-xs font-semibold text-[#2b1e10]"
 					>
 						{#each cleanBgs as bg (bg)}
-							<option value={bg}>{bg}</option>
+							{@const meta = getBgMeta(bg)}
+							<option value={bg}>{loc(meta.name)} ({bg})</option>
 						{/each}
 					</select>
 				</label>
@@ -2073,6 +2134,7 @@
 						cls: leftClass,
 						wpn: leftWeapon,
 						terrain: leftTerrain,
+						forecast: leftForecast,
 						lv: leftConfig.level,
 						sprite: leftSpriteMatch.item,
 						grad: 'from-[#162b4a] via-[#1f3b64] to-[#172c4a]',
@@ -2084,6 +2146,7 @@
 						cls: rightClass,
 						wpn: rightWeapon,
 						terrain: rightTerrain,
+						forecast: rightForecast,
 						lv: rightConfig.level,
 						sprite: rightSpriteMatch.item,
 						grad: 'from-[#4d141c] via-[#6b1d28] to-[#4a141b]',
@@ -2120,11 +2183,20 @@
 										Lv {topHud.lv}
 									</span>
 								</div>
-								<div class="truncate text-[11px] text-[#e2d4b7]">
-									{topHud.cls ? loc(topHud.cls.name) : '—'}
+								<div class="flex flex-wrap items-center gap-1.5 truncate text-[11px] text-[#e2d4b7]">
+									<span>{topHud.cls ? loc(topHud.cls.name) : '—'}</span>
 									{#if topHud.terrain}
-										<span class="ml-1.5 text-[10px] text-[#d6be86]">
-											· {loc(topHud.terrain.name)} (+{topHud.terrain.avoid}% / +{topHud.terrain.def})
+										<span class="inline-flex items-center gap-1 text-[10px] text-[#e8d299]">
+											·
+											<span
+												class="inline-block shrink-0 rounded-sm"
+												style={skillIconStyle(terrainIconIndex(topHud.terrain.id, topHud.terrain.id === 26), 0.9)}
+											></span>
+											<span>
+												{topHud.terrain.id === 26
+													? loc({ en: 'Arena', ja: '闘技場', vi: 'Đấu trường' })
+													: loc(topHud.terrain.name)} (+{topHud.terrain.avoid}% / +{topHud.terrain.def})
+											</span>
 										</span>
 									{/if}
 								</div>
@@ -2137,11 +2209,18 @@
 									<span style={spriteIconStyle(itemIconIndex(topHud.wpn), 1.15)}></span>
 									<span>{loc(topHud.wpn.name)}</span>
 								</div>
-								<div class="font-mono text-[10px] text-[#d6c294]">
-									Rng {topHud.wpn.minRange}–{topHud.wpn.maxRange}
-									{#if topHud.sprite}
-										<span> · {topHud.sprite.id}</span>
+								<div class="flex items-center justify-end gap-1.5 font-mono text-[10px] text-[#d6c294]">
+									{#if !topHud.forecast.canAttack}
+										<span class="rounded bg-rose-900/90 px-1 py-0.2 font-sans text-[9px] font-bold text-rose-200">
+											{loc({ en: 'Out of Range', ja: '射程外', vi: 'Ngoài tầm' })}
+										</span>
 									{/if}
+									<span>
+										Rng {topHud.wpn.minRange}–{topHud.wpn.maxRange}
+										{#if topHud.sprite}
+											<span> · {topHud.sprite.id}</span>
+										{/if}
+									</span>
 								</div>
 							</div>
 						{/if}
@@ -2171,7 +2250,7 @@
 				<div class="flex flex-wrap items-center justify-between gap-2">
 					<div class="flex min-w-0 items-center gap-2 font-mono text-[11px] font-bold text-[#fef3c7]">
 						<span class="rounded border border-[#c89a3c]/60 bg-[#2d1f0e] px-1.5 py-0.5 text-[10px] tracking-wider text-[#f6d365]">
-							{isPlaying ? 'LIVE' : lastResult?.winner ? 'END' : 'READY'}
+							{isPlaying && arena.phase !== 'postHold' ? 'LIVE' : duelFinished && lastResult?.winner ? 'END' : 'READY'}
 						</span>
 						<span class="truncate">
 							{liveMessage
@@ -2188,7 +2267,20 @@
 							{loc({ en: 'Range', ja: '射程', vi: 'Tầm' })} {range}
 						</span>
 						<span>·</span>
-						<span>{selectedBg}</span>
+						<span>{targetFps} FPS</span>
+						<span>·</span>
+						<span class="inline-flex items-center gap-1 rounded border border-[#c89a3c]/50 bg-[#2d1f0e]/80 px-1.5 py-0.5 text-[#fef3c7]">
+							<span
+								class="inline-block shrink-0"
+								style={skillIconStyle(terrainIconIndex(stageMeta.terrainId, Boolean(stageMeta.isArena)), 1)}
+							></span>
+							<span>{loc(stageMeta.name)}</span>
+							{#if stageTerrain}
+								<span class="text-[#d6be86]">
+									({loc(stageTerrainLabel)} +{stageTerrain.avoid}% / +{stageTerrain.def})
+								</span>
+							{/if}
+						</span>
 					</div>
 				</div>
 			</div>
@@ -2229,16 +2321,24 @@
 							<div class="rounded border border-[#c89a3c]/45 bg-[#120d07]/75 px-1 py-1">
 								<span class="block text-[9px] font-bold tracking-wider text-[#d8be82]">DMG</span>
 								<span class="font-mono text-xs font-extrabold text-white">
-									{btmHud.forecast.dmg}{btmHud.forecast.braveHits > 1 ? `×${btmHud.forecast.braveHits}` : ''}{#if btmHud.forecast.doubleAttack}<span class="text-[10px] text-amber-300">×2</span>{/if}
+									{#if !btmHud.forecast.canAttack}
+										—
+									{:else}
+										{btmHud.forecast.dmg}{btmHud.forecast.braveHits > 1 ? `×${btmHud.forecast.braveHits}` : ''}{#if btmHud.forecast.doubleAttack}<span class="text-[10px] text-amber-300">×2</span>{/if}
+									{/if}
 								</span>
 							</div>
 							<div class="rounded border border-[#c89a3c]/45 bg-[#120d07]/75 px-1 py-1">
 								<span class="block text-[9px] font-bold tracking-wider text-[#d8be82]">HIT</span>
-								<span class="font-mono text-xs font-extrabold text-white">{btmHud.forecast.hit}%</span>
+								<span class="font-mono text-xs font-extrabold text-white">
+									{btmHud.forecast.canAttack ? `${btmHud.forecast.hit}%` : '—'}
+								</span>
 							</div>
 							<div class="rounded border border-[#c89a3c]/45 bg-[#120d07]/75 px-1 py-1">
 								<span class="block text-[9px] font-bold tracking-wider text-[#d8be82]">CRT</span>
-								<span class="font-mono text-xs font-extrabold text-white">{btmHud.forecast.crit}%</span>
+								<span class="font-mono text-xs font-extrabold text-white">
+									{btmHud.forecast.canAttack ? `${btmHud.forecast.crit}%` : '—'}
+								</span>
 							</div>
 							<div class="rounded border border-[#c89a3c]/45 bg-[#120d07]/75 px-1 py-1">
 								<span class="block text-[9px] font-bold tracking-wider text-[#d8be82]">AS</span>
@@ -2369,8 +2469,12 @@
 							}}
 							class="mt-1 w-full truncate rounded-xl border border-[#b8a567] bg-[#eee4c4] py-1.5 pr-8 pl-2.5 text-xs font-semibold text-[#2b1e10]"
 						>
-							{#each terrains as ter (ter.id)}
-								<option value={ter.id}>{loc(ter.name)} (+{ter.avoid}% Avo, +{ter.def} Def)</option>
+							{#each terrains.filter((tr) => tr.id !== 25) as ter (ter.id)}
+								<option value={ter.id}>
+									{ter.id === 26
+										? loc({ en: 'Arena', ja: '闘技場', vi: 'Đấu trường' })
+										: loc(ter.name)} (+{ter.avoid}% Avo, +{ter.def} Def)
+								</option>
 							{/each}
 						</select>
 					</label>
@@ -2521,7 +2625,7 @@
 					{loc({ en: 'Combat Log', ja: '戦闘ログ', vi: 'Nhật ký Giao tranh' })}
 				</h3>
 			</div>
-			{#if lastResult?.winner}
+			{#if duelFinished && lastResult?.winner}
 				{@const winnerChar = lastResult.winner === 'left' ? leftChar : rightChar}
 				<span class="rounded-full border border-[#8f661d] bg-[#c89a3c] px-2.5 py-0.5 text-xs font-bold text-white">
 					{loc({ en: 'Winner:', ja: '勝者:', vi: 'Người thắng:' })} {winnerChar ? loc(winnerChar.name) : lastResult.winner}

@@ -67,3 +67,38 @@ export function skillIconStyle(iconIndex: number, scale = 1): string {
 	const row = Math.floor(idx / 16);
 	return `width:${tile}px;height:${tile}px;background-image:url('${assetUrl('ui/icons/skills_sheet.webp')}');background-position:-${col * tile}px -${row * tile}px;background-size:${sheet}px ${sheet}px;`;
 }
+
+/**
+ * Resolve the in-game PS1 terrain skill icon index inside `assets/ui/icons/skills_sheet.webp`.
+ */
+export function terrainIconIndex(terrainId: number, isArena = false): number {
+	if (isArena || terrainId === 26) return 25;
+	if (terrainId === 12 || terrainId === 13) return 14;
+	if (terrainId === 0 || terrainId === 2) return 15;
+	if (terrainId === 14 || terrainId === 15 || terrainId === 19) return 16;
+	if (terrainId === 18 || terrainId === 20) return 17;
+	if (terrainId === 21) return 18;
+	if (terrainId === 16 || terrainId === 17) return 19;
+	if (
+		terrainId === 3 ||
+		terrainId === 4 ||
+		terrainId === 5 ||
+		terrainId === 7 ||
+		terrainId === 8 ||
+		terrainId === 9
+	) {
+		return 21;
+	}
+	if (terrainId === 6) return 23;
+	if (
+		terrainId === 1 ||
+		terrainId === 10 ||
+		terrainId === 11 ||
+		terrainId === 22 ||
+		terrainId === 23 ||
+		terrainId === 24
+	) {
+		return 24;
+	}
+	return 15;
+}

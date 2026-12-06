@@ -12,7 +12,7 @@ import type {
 } from '$lib/types';
 
 export type DuelSide = 'left' | 'right';
-export type DuelMode = 'round' | 'ko' | 'crit' | 'skill';
+export type DuelMode = 'round' | 'ko';
 
 export interface FighterStats {
 	hp: number;
@@ -47,6 +47,7 @@ export interface CombatForecast {
 	crit: number;
 	as: number;
 	doubleAttack: boolean;
+	canAttack: boolean;
 	canCounter: boolean;
 	isMagic: boolean;
 	braveHits: number;
@@ -750,6 +751,7 @@ export function computeForecast(
 		crit,
 		as: atkAS,
 		doubleAttack,
+		canAttack: canAtkRange,
 		canCounter,
 		isMagic: magic,
 		braveHits,
@@ -780,6 +782,8 @@ export function simulateDuel(
 		range: 1 | 2;
 		skillsById: Map<number, TrsSkill>;
 		params?: MechanicsCalculatorParams;
+		forceCrit?: boolean;
+		forceSkill?: boolean;
 	}
 ): {
 	strikes: DuelStrike[];
@@ -795,9 +799,13 @@ export function simulateDuel(
 		right: { ...rightInput, curHp: rightInput.stats.hp, dullahanUsed: Boolean(rightInput.dullahanUsed) }
 	};
 
+	const canUseAtRange = (w: TrsItem | null | undefined): boolean =>
+		Boolean(w && options.range >= w.minRange && options.range <= w.maxRange);
+
 	const strikes: DuelStrike[] = [];
 	const maxRounds = options.mode === 'ko' ? 20 : 1;
-	let forcedUsed = false;
+	let forcedCritUsed = false;
+	let forcedSkillUsed = false;
 	const atkSwingCount: Record<DuelSide, number> = { left: 0, right: 0 };
 
 	const roll100 = () => Math.floor(Math.random() * 100);
@@ -806,6 +814,7 @@ export function simulateDuel(
 		const atk = state[atkSide];
 		const def = state[defSide];
 		if (atk.curHp <= 0 || def.curHp <= 0) return;
+		if (!canUseAtRange(atk.weapon)) return;
 
 		const atkLiveStats: FighterStats = { ...atk.stats, hp: atk.curHp };
 		const defLiveStats: FighterStats = { ...def.stats, hp: def.curHp };
@@ -825,22 +834,23 @@ export function simulateDuel(
 			options.range,
 			params
 		);
+		if (!forecast.canAttack) return;
 
-		const isShowcaseCrit = options.mode === 'crit' && atkSide === options.firstAttacker && !forcedUsed;
-		const isShowcaseSkill = options.mode === 'skill' && atkSide === options.firstAttacker && !forcedUsed;
+		const isForcedCrit = Boolean(options.forceCrit) && !forcedCritUsed;
+		const isForcedSkill = Boolean(options.forceSkill) && !forcedSkillUsed;
 
-		const rollHit = isShowcaseCrit || isShowcaseSkill ? 0 : roll100();
+		const rollHit = isForcedCrit || isForcedSkill ? 0 : roll100();
 		const hit = forecast.hit > 0 && rollHit < forecast.hit;
 
-		const rollCrit = isShowcaseCrit ? 0 : roll100();
-		const crit = hit && !def.skills.includes(7) && (isShowcaseCrit || rollCrit < forecast.crit);
+		const rollCrit = isForcedCrit ? 0 : roll100();
+		const crit = hit && !def.skills.includes(7) && (isForcedCrit || rollCrit < forecast.crit);
 
 		// Check offensive combat skill proc
 		let skillProcId: number | null = null;
 		let skillProcName: LocalizedText | null = null;
 		if (hit && !def.skills.includes(7)) {
 			const available = atk.skills.filter((id) => (COMBAT_PROC_SKILL_IDS as readonly number[]).includes(id));
-			if (isShowcaseSkill) {
+			if (isForcedSkill) {
 				const chosen = available[0] ?? (atk.skills.includes(9) ? 9 : 2);
 				skillProcId = chosen;
 				skillProcName = options.skillsById.get(chosen)?.name ?? {
@@ -848,7 +858,7 @@ export function simulateDuel(
 					ja: '天聖星',
 					vi: 'Thiên Thánh'
 				};
-				forcedUsed = true;
+				forcedSkillUsed = true;
 			} else if (available.length > 0) {
 				const procRate = clamp(Math.max(0, atk.stats.skl - def.stats.skl) + 3, 3, 100);
 				if (roll100() < procRate) {
@@ -857,15 +867,15 @@ export function simulateDuel(
 				}
 			}
 		}
-		if (isShowcaseCrit) forcedUsed = true;
+		if (isForcedCrit) forcedCritUsed = true;
 
 		// Big Shield (#6) check for defender (physical hits only)
 		const shieldProc =
 			hit &&
 			!forecast.isMagic &&
 			def.skills.includes(6) &&
-			!isShowcaseCrit &&
-			!isShowcaseSkill &&
+			!isForcedCrit &&
+			!isForcedSkill &&
 			roll100() < clamp(def.config.level, 0, 100);
 
 		let damage = 0;
@@ -1021,17 +1031,17 @@ export function simulateDuel(
 		const initSide: DuelSide = options.firstAttacker;
 		const respSide: DuelSide = initSide === 'left' ? 'right' : 'left';
 
+		const initCanAttack = canUseAtRange(state[initSide].weapon);
+		const respCanAttack = canUseAtRange(state[respSide].weapon);
+		if (!initCanAttack && !respCanAttack) break;
+
 		const initAS = state[initSide].stats.agi - (state[initSide].weapon?.weight ?? 0);
 		const respAS = state[respSide].stats.agi - (state[respSide].weapon?.weight ?? 0);
-		const respCanCounter = Boolean(
-			state[respSide].weapon &&
-				options.range >= state[respSide].weapon!.minRange &&
-				options.range <= state[respSide].weapon!.maxRange
-		);
 
 		// Gale (#5) vantage check if defender strikes first
 		const respGaleFirst =
-			respCanCounter &&
+			respCanAttack &&
+			initCanAttack &&
 			state[respSide].skills.includes(5) &&
 			roll100() < clamp(respAS, 0, 100);
 
@@ -1041,17 +1051,19 @@ export function simulateDuel(
 				runBraveBundle(round, initSide, respSide);
 			}
 		} else {
-			runBraveBundle(round, initSide, respSide);
-			if (respCanCounter && state[initSide].curHp > 0 && state[respSide].curHp > 0) {
+			if (initCanAttack) {
+				runBraveBundle(round, initSide, respSide);
+			}
+			if (respCanAttack && state[initSide].curHp > 0 && state[respSide].curHp > 0) {
 				runBraveBundle(round, respSide, initSide);
 			}
 		}
 
 		// Follow-up double attacks (|AS1 - AS2| >= doubleAttackDiff)
 		if (state[initSide].curHp > 0 && state[respSide].curHp > 0) {
-			if (initAS - respAS >= params.doubleAttackDiff) {
+			if (initCanAttack && initAS - respAS >= params.doubleAttackDiff) {
 				runBraveBundle(round, initSide, respSide);
-			} else if (respCanCounter && respAS - initAS >= params.doubleAttackDiff) {
+			} else if (respCanAttack && respAS - initAS >= params.doubleAttackDiff) {
 				runBraveBundle(round, respSide, initSide);
 			}
 		}

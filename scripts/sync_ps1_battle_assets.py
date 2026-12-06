@@ -392,7 +392,158 @@ def _render_unit_sheet_with_weapon_alpha(
     return Image.frombytes("RGBA", (sheet_w, sheet_h), bytes(rgba))
 
 
-def sync_all(jp_rom_path: pathlib.Path, out_data: pathlib.Path, out_assets: pathlib.Path) -> None:
+def _extract_battle_bg_metadata(
+    iso: PsxIsoReader,
+    clean_bgs: list[str],
+    terrains_path: pathlib.Path,
+) -> dict[str, dict[str, Any]]:
+    """Build ROM-verified terrainId & tri-lingual stage names for all battle BGs from /B.BIN and /BM1/*.AR."""
+    from collections import Counter, defaultdict
+
+    terrains = {t["id"]: t for t in json.loads(terrains_path.read_text(encoding="utf-8"))}
+
+    # Decode B.BIN default terrain -> BG table (27 entries x 7 bytes)
+    b_bin = iso.read_file("/B.BIN") or b""
+    default_bg_to_tid: dict[int, int] = {}
+    tbl_off = 0x7313C
+    if len(b_bin) >= tbl_off + 27 * 7 and list(b_bin[tbl_off : tbl_off + 6]) == [5, 2, 3, 53, 54, 57]:
+        for tid in range(27):
+            rec = b_bin[tbl_off + tid * 7 : tbl_off + (tid + 1) * 7]
+            cnt = min(rec[0], 6)
+            for bid in rec[1 : 1 + cnt]:
+                if bid > 0:
+                    default_bg_to_tid.setdefault(bid, tid)
+
+    # Scan every /BM1/BM*.AR MA.BD tile grid for exact map tile -> (terrainId, bgId) usage
+    bg_terrains: dict[int, Counter[int]] = defaultdict(Counter)
+    bm_entries = iso.list_dir("/BM1")
+    for fn in sorted(bm_entries.keys()):
+        if not fn.upper().startswith("BM") or not fn.upper().endswith(".AR"):
+            continue
+        raw = iso.read_file(f"/BM1/{fn}")
+        if not raw:
+            continue
+        ar = {k.upper(): v for k, v in parse_ar_archive(raw).items()}
+        ma = ar.get("MA.BD")
+        if not ma or len(ma) < 20:
+            continue
+        _, _, tx, ty = struct.unpack_from("<IIII", ma, 0)
+        ntiles = tx * ty
+        hdr = 20 if 20 + ntiles * 8 <= len(ma) else (16 if 16 + ntiles * 8 <= len(ma) else 20)
+        for i in range(ntiles):
+            off = hdr + i * 8
+            if off + 8 > len(ma):
+                break
+            w0, w1 = struct.unpack_from("<II", ma, off)
+            tid = w0 & 0x1F
+            bid = w1 & 0x7F
+            if bid > 0:
+                bg_terrains[bid][tid] += 1
+
+    stage_labels_by_tid: dict[int, dict[str, str]] = {
+        0: {"en": "Plains", "ja": "平地", "vi": "Bình nguyên"},
+        1: {"en": "Base", "ja": "拠点", "vi": "Cứ điểm"},
+        2: {"en": "Road", "ja": "街道", "vi": "Đường cái"},
+        3: {"en": "Bridge", "ja": "橋", "vi": "Cầu"},
+        4: {"en": "Drawbridge", "ja": "跳ね橋", "vi": "Cầu treo"},
+        5: {"en": "Village", "ja": "民家・街", "vi": "Làng mạc"},
+        6: {"en": "Cave", "ja": "洞窟", "vi": "Hang động"},
+        7: {"en": "Castle Floor", "ja": "城内", "vi": "Trong thành"},
+        8: {"en": "Stairs", "ja": "階段", "vi": "Cầu thang"},
+        9: {"en": "Throne", "ja": "玉座", "vi": "Ngọc tọa"},
+        10: {"en": "Tower", "ja": "塔", "vi": "Tháp"},
+        11: {"en": "Gate", "ja": "城門", "vi": "Cổng thành"},
+        12: {"en": "Woods", "ja": "森", "vi": "Rừng"},
+        13: {"en": "Dense Woods", "ja": "森林", "vi": "Rừng rậm"},
+        14: {"en": "River", "ja": "川", "vi": "Sông"},
+        15: {"en": "Shoal", "ja": "浅瀬", "vi": "Bãi cạn"},
+        16: {"en": "Mountain", "ja": "山", "vi": "Núi"},
+        17: {"en": "Cliff", "ja": "崖", "vi": "Vách đá"},
+        18: {"en": "Frontier", "ja": "荒地", "vi": "Vùng hoang"},
+        19: {"en": "Coast", "ja": "海岸・海", "vi": "Bờ biển"},
+        20: {"en": "Sand", "ja": "砂地", "vi": "Sa mạc"},
+        21: {"en": "Swamp", "ja": "沼地", "vi": "Đầm lầy"},
+        22: {"en": "Wall", "ja": "城壁", "vi": "Tường thành"},
+        23: {"en": "Wall", "ja": "壁", "vi": "Tường"},
+        24: {"en": "Fort", "ja": "砦", "vi": "Pháo đài"},
+        26: {"en": "Arena", "ja": "闘技場", "vi": "Đấu trường"},
+    }
+
+    explicit_overrides: dict[str, dict[str, Any]] = {
+        "BG07": {"terrainId": 5},
+        "BG08": {"terrainId": 5},
+        "BG17": {"terrainId": 18},
+        "BG18": {"terrainId": 18},
+        "BG19": {"terrainId": 20},
+        "BG21": {"terrainId": 0, "baseName": {"en": "Sky Plains", "ja": "上空・平地", "vi": "Bầu trời · Bình nguyên"}},
+        "BG27": {"terrainId": 13},
+        "BG35": {"terrainId": 9},
+        "BG44": {"terrainId": 26, "isArena": True, "baseName": {"en": "Arena", "ja": "闘技場", "vi": "Đấu trường"}},
+        "BG45": {"terrainId": 13},
+        "BG46": {"terrainId": 1},
+        "BG47": {"terrainId": 24},
+        "BG50": {"terrainId": 24},
+        "BG67": {"terrainId": 18},
+        "BG70": {"terrainId": 0, "baseName": {"en": "Sky Plains", "ja": "上空・平地", "vi": "Bầu trời · Bình nguyên"}},
+        "BG76": {"terrainId": 9},
+        "BG84": {"terrainId": 9},
+        "BH09": {"terrainId": 9, "baseName": {"en": "Royal Chamber", "ja": "玉座の間", "vi": "Ngọc tọa · Cung điện"}},
+        "BH10": {"terrainId": 8, "baseName": {"en": "Grand Staircase", "ja": "宮殿の大階段", "vi": "Đại giai · Cung điện"}},
+        "BH11": {"terrainId": 5, "baseName": {"en": "Night Town", "ja": "夜の街", "vi": "Phố đêm"}},
+    }
+
+    resolved: dict[str, dict[str, Any]] = {}
+    group_counts: dict[str, int] = defaultdict(int)
+    raw_items: list[tuple[str, int, bool, dict[str, str]]] = []
+
+    for bg_id in clean_bgs:
+        num = int(bg_id[2:]) if bg_id.startswith("BG") else 100 + int(bg_id[2:])
+        ov = explicit_overrides.get(bg_id)
+        if ov is not None:
+            tid = int(ov["terrainId"])
+            is_arena = bool(ov.get("isArena", False))
+        else:
+            counts = bg_terrains.get(num)
+            tid = None
+            if counts:
+                for cand_tid, _ in counts.most_common():
+                    if 0 <= cand_tid <= 24:
+                        tid = cand_tid
+                        break
+            if tid is None:
+                tid = default_bg_to_tid.get(num, 0)
+            if tid >= 25 and tid != 26:
+                tid = 0
+            is_arena = tid == 26
+        fallback_name = terrains.get(tid, {}).get("name") or {"en": bg_id, "ja": bg_id, "vi": bg_id}
+        base_name = dict(ov["baseName"]) if (ov and "baseName" in ov) else dict(stage_labels_by_tid.get(tid, fallback_name))
+        group_counts[base_name["en"]] += 1
+        raw_items.append((bg_id, tid, is_arena, base_name))
+
+    group_idx: dict[str, int] = defaultdict(int)
+    for bg_id, tid, is_arena, base_name in raw_items:
+        total_in_group = group_counts[base_name["en"]]
+        group_idx[base_name["en"]] += 1
+        seq = group_idx[base_name["en"]]
+        suffix = f" #{seq}" if total_in_group > 1 else ""
+        resolved[bg_id] = {
+            "terrainId": tid,
+            **({"isArena": True} if is_arena else {}),
+            "name": {
+                "en": f"{base_name['en']}{suffix}",
+                "ja": f"{base_name['ja']}{suffix}",
+                "vi": f"{base_name['vi']}{suffix}",
+            },
+        }
+    return resolved
+
+
+def sync_all(
+    jp_rom_path: pathlib.Path,
+    out_data: pathlib.Path,
+    out_assets: pathlib.Path,
+    meta_only: bool = False,
+) -> None:
     anims_path = out_data / "animations.json"
     anims = json.loads(anims_path.read_text(encoding="utf-8"))
     palettes_path = out_data / "battle_palettes.json"
@@ -403,6 +554,21 @@ def sync_all(jp_rom_path: pathlib.Path, out_data: pathlib.Path, out_assets: path
 
     iso = PsxIsoReader.open(jp_rom_path)
     try:
+        bg_dir = out_assets / "sprites" / "battle_bg"
+        if meta_only:
+            clean_bgs = sorted(
+                p.stem
+                for p in bg_dir.glob("*.webp")
+                if "_layer" not in p.stem and not p.stem.startswith("skill_")
+            )
+            anims["battleBackgrounds"] = clean_bgs
+            anims["skillBackgrounds"] = sorted(p.stem for p in bg_dir.glob("skill_*.webp"))
+            anims["battleBackgroundMeta"] = _extract_battle_bg_metadata(
+                iso, clean_bgs, out_data / "terrains.json"
+            )
+            anims_path.write_text(json.dumps(anims, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(f"Synced battleBackgroundMeta for {len(anims['battleBackgroundMeta'])}/{len(clean_bgs)} BGs.")
+            return
         # 1. Update all BUxxx animations.json, weapon-indexed sheet.webp, & full 256-color buCluts
         bu_dirs = {"BU2": "AR", "BU1": "ARS", "BU3": "ART", "SG": "ARI"}
         bu_cluts_256: dict[str, str] = {}
@@ -527,12 +693,15 @@ def sync_all(jp_rom_path: pathlib.Path, out_data: pathlib.Path, out_assets: path
         anims["skillBackgrounds"] = sorted(
             p.stem for p in bg_dir.glob("skill_*.webp")
         )
+        anims["battleBackgroundMeta"] = _extract_battle_bg_metadata(
+            iso, clean_bgs, out_data / "terrains.json"
+        )
         anims_path.write_text(json.dumps(anims, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
         print(
             f"Synced {updated_bu} battle units ({updated_sheets} weapon-indexed sheets), {len(bu_cluts_256)} 256-color BU CLUTs, "
             f"{len(wpnpals)} WPNPALs, fixed {fixed_bgs} corrupted terrain BGs, "
-            f"exported {len(skill_bgs)} skill BGs."
+            f"exported {len(skill_bgs)} skill BGs, mapped {len(anims['battleBackgroundMeta'])} BG terrains."
         )
     finally:
         iso.close()
@@ -543,8 +712,9 @@ def main() -> int:
     parser.add_argument("--jp-rom", required=True, type=pathlib.Path, help="Path to clean JP ROM zip/bin")
     parser.add_argument("--out-data", default=pathlib.Path("static/data"), type=pathlib.Path)
     parser.add_argument("--out-assets", default=pathlib.Path("static/assets"), type=pathlib.Path)
+    parser.add_argument("--meta-only", action="store_true", help="Only refresh battleBackgroundMeta in animations.json")
     args = parser.parse_args()
-    sync_all(args.jp_rom, args.out_data, args.out_assets)
+    sync_all(args.jp_rom, args.out_data, args.out_assets, meta_only=args.meta_only)
     return 0
 
 

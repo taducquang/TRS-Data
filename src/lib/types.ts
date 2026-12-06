@@ -629,6 +629,12 @@ export interface UnitSpriteManifestItem {
 	animations: string[];
 }
 
+export interface BattleBackgroundMeta {
+	terrainId: number;
+	name: LocalizedText;
+	isArena?: boolean;
+}
+
 export interface AnimationsManifest {
 	battle: BattleAnimationManifestItem[];
 	battleGroups?: BattleSpriteGroup[];
@@ -636,6 +642,7 @@ export interface AnimationsManifest {
 	portraits: string[];
 	portraitAnims?: PortraitAnimEntry[];
 	battleBackgrounds: string[];
+	battleBackgroundMeta?: Record<string, BattleBackgroundMeta>;
 	skillBackgrounds?: string[];
 }
 

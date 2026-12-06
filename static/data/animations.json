@@ -27973,5 +27973,896 @@
     "skill_BG23_EP1",
     "skill_BG40_EP1",
     "skill_BG41_EP1"
-  ]
+  ],
+  "battleBackgroundMeta": {
+    "BG01": {
+      "terrainId": 0,
+      "name": {
+        "en": "Plains #1",
+        "ja": "平地 #1",
+        "vi": "Bình nguyên #1"
+      }
+    },
+    "BG02": {
+      "terrainId": 0,
+      "name": {
+        "en": "Plains #2",
+        "ja": "平地 #2",
+        "vi": "Bình nguyên #2"
+      }
+    },
+    "BG03": {
+      "terrainId": 0,
+      "name": {
+        "en": "Plains #3",
+        "ja": "平地 #3",
+        "vi": "Bình nguyên #3"
+      }
+    },
+    "BG04": {
+      "terrainId": 0,
+      "name": {
+        "en": "Plains #4",
+        "ja": "平地 #4",
+        "vi": "Bình nguyên #4"
+      }
+    },
+    "BG05": {
+      "terrainId": 0,
+      "name": {
+        "en": "Plains #5",
+        "ja": "平地 #5",
+        "vi": "Bình nguyên #5"
+      }
+    },
+    "BG06": {
+      "terrainId": 0,
+      "name": {
+        "en": "Plains #6",
+        "ja": "平地 #6",
+        "vi": "Bình nguyên #6"
+      }
+    },
+    "BG07": {
+      "terrainId": 5,
+      "name": {
+        "en": "Village #1",
+        "ja": "民家・街 #1",
+        "vi": "Làng mạc #1"
+      }
+    },
+    "BG08": {
+      "terrainId": 5,
+      "name": {
+        "en": "Village #2",
+        "ja": "民家・街 #2",
+        "vi": "Làng mạc #2"
+      }
+    },
+    "BG09": {
+      "terrainId": 2,
+      "name": {
+        "en": "Road #1",
+        "ja": "街道 #1",
+        "vi": "Đường cái #1"
+      }
+    },
+    "BG10": {
+      "terrainId": 0,
+      "name": {
+        "en": "Plains #7",
+        "ja": "平地 #7",
+        "vi": "Bình nguyên #7"
+      }
+    },
+    "BG11": {
+      "terrainId": 2,
+      "name": {
+        "en": "Road #2",
+        "ja": "街道 #2",
+        "vi": "Đường cái #2"
+      }
+    },
+    "BG12": {
+      "terrainId": 2,
+      "name": {
+        "en": "Road #3",
+        "ja": "街道 #3",
+        "vi": "Đường cái #3"
+      }
+    },
+    "BG13": {
+      "terrainId": 2,
+      "name": {
+        "en": "Road #4",
+        "ja": "街道 #4",
+        "vi": "Đường cái #4"
+      }
+    },
+    "BG14": {
+      "terrainId": 3,
+      "name": {
+        "en": "Bridge #1",
+        "ja": "橋 #1",
+        "vi": "Cầu #1"
+      }
+    },
+    "BG15": {
+      "terrainId": 3,
+      "name": {
+        "en": "Bridge #2",
+        "ja": "橋 #2",
+        "vi": "Cầu #2"
+      }
+    },
+    "BG16": {
+      "terrainId": 3,
+      "name": {
+        "en": "Bridge #3",
+        "ja": "橋 #3",
+        "vi": "Cầu #3"
+      }
+    },
+    "BG17": {
+      "terrainId": 18,
+      "name": {
+        "en": "Frontier #1",
+        "ja": "荒地 #1",
+        "vi": "Vùng hoang #1"
+      }
+    },
+    "BG18": {
+      "terrainId": 18,
+      "name": {
+        "en": "Frontier #2",
+        "ja": "荒地 #2",
+        "vi": "Vùng hoang #2"
+      }
+    },
+    "BG19": {
+      "terrainId": 20,
+      "name": {
+        "en": "Sand #1",
+        "ja": "砂地 #1",
+        "vi": "Sa mạc #1"
+      }
+    },
+    "BG20": {
+      "terrainId": 19,
+      "name": {
+        "en": "Coast #1",
+        "ja": "海岸・海 #1",
+        "vi": "Bờ biển #1"
+      }
+    },
+    "BG21": {
+      "terrainId": 0,
+      "name": {
+        "en": "Sky Plains #1",
+        "ja": "上空・平地 #1",
+        "vi": "Bầu trời · Bình nguyên #1"
+      }
+    },
+    "BG22": {
+      "terrainId": 0,
+      "name": {
+        "en": "Plains #8",
+        "ja": "平地 #8",
+        "vi": "Bình nguyên #8"
+      }
+    },
+    "BG23": {
+      "terrainId": 0,
+      "name": {
+        "en": "Plains #9",
+        "ja": "平地 #9",
+        "vi": "Bình nguyên #9"
+      }
+    },
+    "BG24": {
+      "terrainId": 12,
+      "name": {
+        "en": "Woods #1",
+        "ja": "森 #1",
+        "vi": "Rừng #1"
+      }
+    },
+    "BG25": {
+      "terrainId": 12,
+      "name": {
+        "en": "Woods #2",
+        "ja": "森 #2",
+        "vi": "Rừng #2"
+      }
+    },
+    "BG26": {
+      "terrainId": 12,
+      "name": {
+        "en": "Woods #3",
+        "ja": "森 #3",
+        "vi": "Rừng #3"
+      }
+    },
+    "BG27": {
+      "terrainId": 13,
+      "name": {
+        "en": "Dense Woods #1",
+        "ja": "森林 #1",
+        "vi": "Rừng rậm #1"
+      }
+    },
+    "BG28": {
+      "terrainId": 16,
+      "name": {
+        "en": "Mountain #1",
+        "ja": "山 #1",
+        "vi": "Núi #1"
+      }
+    },
+    "BG29": {
+      "terrainId": 16,
+      "name": {
+        "en": "Mountain #2",
+        "ja": "山 #2",
+        "vi": "Núi #2"
+      }
+    },
+    "BG30": {
+      "terrainId": 16,
+      "name": {
+        "en": "Mountain #3",
+        "ja": "山 #3",
+        "vi": "Núi #3"
+      }
+    },
+    "BG31": {
+      "terrainId": 7,
+      "name": {
+        "en": "Castle Floor #1",
+        "ja": "城内 #1",
+        "vi": "Trong thành #1"
+      }
+    },
+    "BG32": {
+      "terrainId": 7,
+      "name": {
+        "en": "Castle Floor #2",
+        "ja": "城内 #2",
+        "vi": "Trong thành #2"
+      }
+    },
+    "BG33": {
+      "terrainId": 6,
+      "name": {
+        "en": "Cave #1",
+        "ja": "洞窟 #1",
+        "vi": "Hang động #1"
+      }
+    },
+    "BG34": {
+      "terrainId": 21,
+      "name": {
+        "en": "Swamp #1",
+        "ja": "沼地 #1",
+        "vi": "Đầm lầy #1"
+      }
+    },
+    "BG35": {
+      "terrainId": 9,
+      "name": {
+        "en": "Throne #1",
+        "ja": "玉座 #1",
+        "vi": "Ngọc tọa #1"
+      }
+    },
+    "BG36": {
+      "terrainId": 7,
+      "name": {
+        "en": "Castle Floor #3",
+        "ja": "城内 #3",
+        "vi": "Trong thành #3"
+      }
+    },
+    "BG37": {
+      "terrainId": 7,
+      "name": {
+        "en": "Castle Floor #4",
+        "ja": "城内 #4",
+        "vi": "Trong thành #4"
+      }
+    },
+    "BG38": {
+      "terrainId": 0,
+      "name": {
+        "en": "Plains #10",
+        "ja": "平地 #10",
+        "vi": "Bình nguyên #10"
+      }
+    },
+    "BG39": {
+      "terrainId": 0,
+      "name": {
+        "en": "Plains #11",
+        "ja": "平地 #11",
+        "vi": "Bình nguyên #11"
+      }
+    },
+    "BG40": {
+      "terrainId": 7,
+      "name": {
+        "en": "Castle Floor #5",
+        "ja": "城内 #5",
+        "vi": "Trong thành #5"
+      }
+    },
+    "BG41": {
+      "terrainId": 21,
+      "name": {
+        "en": "Swamp #2",
+        "ja": "沼地 #2",
+        "vi": "Đầm lầy #2"
+      }
+    },
+    "BG42": {
+      "terrainId": 19,
+      "name": {
+        "en": "Coast #2",
+        "ja": "海岸・海 #2",
+        "vi": "Bờ biển #2"
+      }
+    },
+    "BG43": {
+      "terrainId": 19,
+      "name": {
+        "en": "Coast #3",
+        "ja": "海岸・海 #3",
+        "vi": "Bờ biển #3"
+      }
+    },
+    "BG44": {
+      "terrainId": 26,
+      "isArena": true,
+      "name": {
+        "en": "Arena",
+        "ja": "闘技場",
+        "vi": "Đấu trường"
+      }
+    },
+    "BG45": {
+      "terrainId": 13,
+      "name": {
+        "en": "Dense Woods #2",
+        "ja": "森林 #2",
+        "vi": "Rừng rậm #2"
+      }
+    },
+    "BG46": {
+      "terrainId": 1,
+      "name": {
+        "en": "Base",
+        "ja": "拠点",
+        "vi": "Cứ điểm"
+      }
+    },
+    "BG47": {
+      "terrainId": 24,
+      "name": {
+        "en": "Fort #1",
+        "ja": "砦 #1",
+        "vi": "Pháo đài #1"
+      }
+    },
+    "BG48": {
+      "terrainId": 10,
+      "name": {
+        "en": "Tower",
+        "ja": "塔",
+        "vi": "Tháp"
+      }
+    },
+    "BG49": {
+      "terrainId": 22,
+      "name": {
+        "en": "Wall",
+        "ja": "城壁",
+        "vi": "Tường thành"
+      }
+    },
+    "BG50": {
+      "terrainId": 24,
+      "name": {
+        "en": "Fort #2",
+        "ja": "砦 #2",
+        "vi": "Pháo đài #2"
+      }
+    },
+    "BG51": {
+      "terrainId": 7,
+      "name": {
+        "en": "Castle Floor #6",
+        "ja": "城内 #6",
+        "vi": "Trong thành #6"
+      }
+    },
+    "BG52": {
+      "terrainId": 0,
+      "name": {
+        "en": "Plains #12",
+        "ja": "平地 #12",
+        "vi": "Bình nguyên #12"
+      }
+    },
+    "BG53": {
+      "terrainId": 0,
+      "name": {
+        "en": "Plains #13",
+        "ja": "平地 #13",
+        "vi": "Bình nguyên #13"
+      }
+    },
+    "BG54": {
+      "terrainId": 0,
+      "name": {
+        "en": "Plains #14",
+        "ja": "平地 #14",
+        "vi": "Bình nguyên #14"
+      }
+    },
+    "BG55": {
+      "terrainId": 0,
+      "name": {
+        "en": "Plains #15",
+        "ja": "平地 #15",
+        "vi": "Bình nguyên #15"
+      }
+    },
+    "BG56": {
+      "terrainId": 0,
+      "name": {
+        "en": "Plains #16",
+        "ja": "平地 #16",
+        "vi": "Bình nguyên #16"
+      }
+    },
+    "BG57": {
+      "terrainId": 0,
+      "name": {
+        "en": "Plains #17",
+        "ja": "平地 #17",
+        "vi": "Bình nguyên #17"
+      }
+    },
+    "BG58": {
+      "terrainId": 0,
+      "name": {
+        "en": "Plains #18",
+        "ja": "平地 #18",
+        "vi": "Bình nguyên #18"
+      }
+    },
+    "BG59": {
+      "terrainId": 0,
+      "name": {
+        "en": "Plains #19",
+        "ja": "平地 #19",
+        "vi": "Bình nguyên #19"
+      }
+    },
+    "BG60": {
+      "terrainId": 2,
+      "name": {
+        "en": "Road #5",
+        "ja": "街道 #5",
+        "vi": "Đường cái #5"
+      }
+    },
+    "BG61": {
+      "terrainId": 2,
+      "name": {
+        "en": "Road #6",
+        "ja": "街道 #6",
+        "vi": "Đường cái #6"
+      }
+    },
+    "BG62": {
+      "terrainId": 2,
+      "name": {
+        "en": "Road #7",
+        "ja": "街道 #7",
+        "vi": "Đường cái #7"
+      }
+    },
+    "BG63": {
+      "terrainId": 2,
+      "name": {
+        "en": "Road #8",
+        "ja": "街道 #8",
+        "vi": "Đường cái #8"
+      }
+    },
+    "BG64": {
+      "terrainId": 12,
+      "name": {
+        "en": "Woods #4",
+        "ja": "森 #4",
+        "vi": "Rừng #4"
+      }
+    },
+    "BG65": {
+      "terrainId": 3,
+      "name": {
+        "en": "Bridge #4",
+        "ja": "橋 #4",
+        "vi": "Cầu #4"
+      }
+    },
+    "BG66": {
+      "terrainId": 3,
+      "name": {
+        "en": "Bridge #5",
+        "ja": "橋 #5",
+        "vi": "Cầu #5"
+      }
+    },
+    "BG67": {
+      "terrainId": 18,
+      "name": {
+        "en": "Frontier #3",
+        "ja": "荒地 #3",
+        "vi": "Vùng hoang #3"
+      }
+    },
+    "BG68": {
+      "terrainId": 20,
+      "name": {
+        "en": "Sand #2",
+        "ja": "砂地 #2",
+        "vi": "Sa mạc #2"
+      }
+    },
+    "BG69": {
+      "terrainId": 20,
+      "name": {
+        "en": "Sand #3",
+        "ja": "砂地 #3",
+        "vi": "Sa mạc #3"
+      }
+    },
+    "BG70": {
+      "terrainId": 0,
+      "name": {
+        "en": "Sky Plains #2",
+        "ja": "上空・平地 #2",
+        "vi": "Bầu trời · Bình nguyên #2"
+      }
+    },
+    "BG71": {
+      "terrainId": 12,
+      "name": {
+        "en": "Woods #5",
+        "ja": "森 #5",
+        "vi": "Rừng #5"
+      }
+    },
+    "BG72": {
+      "terrainId": 16,
+      "name": {
+        "en": "Mountain #4",
+        "ja": "山 #4",
+        "vi": "Núi #4"
+      }
+    },
+    "BG73": {
+      "terrainId": 7,
+      "name": {
+        "en": "Castle Floor #7",
+        "ja": "城内 #7",
+        "vi": "Trong thành #7"
+      }
+    },
+    "BG74": {
+      "terrainId": 7,
+      "name": {
+        "en": "Castle Floor #8",
+        "ja": "城内 #8",
+        "vi": "Trong thành #8"
+      }
+    },
+    "BG75": {
+      "terrainId": 6,
+      "name": {
+        "en": "Cave #2",
+        "ja": "洞窟 #2",
+        "vi": "Hang động #2"
+      }
+    },
+    "BG76": {
+      "terrainId": 9,
+      "name": {
+        "en": "Throne #2",
+        "ja": "玉座 #2",
+        "vi": "Ngọc tọa #2"
+      }
+    },
+    "BG77": {
+      "terrainId": 7,
+      "name": {
+        "en": "Castle Floor #9",
+        "ja": "城内 #9",
+        "vi": "Trong thành #9"
+      }
+    },
+    "BG78": {
+      "terrainId": 7,
+      "name": {
+        "en": "Castle Floor #10",
+        "ja": "城内 #10",
+        "vi": "Trong thành #10"
+      }
+    },
+    "BG79": {
+      "terrainId": 0,
+      "name": {
+        "en": "Plains #20",
+        "ja": "平地 #20",
+        "vi": "Bình nguyên #20"
+      }
+    },
+    "BG80": {
+      "terrainId": 14,
+      "name": {
+        "en": "River #1",
+        "ja": "川 #1",
+        "vi": "Sông #1"
+      }
+    },
+    "BG81": {
+      "terrainId": 0,
+      "name": {
+        "en": "Plains #21",
+        "ja": "平地 #21",
+        "vi": "Bình nguyên #21"
+      }
+    },
+    "BG82": {
+      "terrainId": 0,
+      "name": {
+        "en": "Plains #22",
+        "ja": "平地 #22",
+        "vi": "Bình nguyên #22"
+      }
+    },
+    "BG83": {
+      "terrainId": 2,
+      "name": {
+        "en": "Road #9",
+        "ja": "街道 #9",
+        "vi": "Đường cái #9"
+      }
+    },
+    "BG84": {
+      "terrainId": 9,
+      "name": {
+        "en": "Throne #3",
+        "ja": "玉座 #3",
+        "vi": "Ngọc tọa #3"
+      }
+    },
+    "BG85": {
+      "terrainId": 7,
+      "name": {
+        "en": "Castle Floor #11",
+        "ja": "城内 #11",
+        "vi": "Trong thành #11"
+      }
+    },
+    "BG86": {
+      "terrainId": 0,
+      "name": {
+        "en": "Plains #23",
+        "ja": "平地 #23",
+        "vi": "Bình nguyên #23"
+      }
+    },
+    "BG87": {
+      "terrainId": 0,
+      "name": {
+        "en": "Plains #24",
+        "ja": "平地 #24",
+        "vi": "Bình nguyên #24"
+      }
+    },
+    "BG88": {
+      "terrainId": 12,
+      "name": {
+        "en": "Woods #6",
+        "ja": "森 #6",
+        "vi": "Rừng #6"
+      }
+    },
+    "BG89": {
+      "terrainId": 21,
+      "name": {
+        "en": "Swamp #3",
+        "ja": "沼地 #3",
+        "vi": "Đầm lầy #3"
+      }
+    },
+    "BG90": {
+      "terrainId": 7,
+      "name": {
+        "en": "Castle Floor #12",
+        "ja": "城内 #12",
+        "vi": "Trong thành #12"
+      }
+    },
+    "BG91": {
+      "terrainId": 3,
+      "name": {
+        "en": "Bridge #6",
+        "ja": "橋 #6",
+        "vi": "Cầu #6"
+      }
+    },
+    "BG92": {
+      "terrainId": 0,
+      "name": {
+        "en": "Plains #25",
+        "ja": "平地 #25",
+        "vi": "Bình nguyên #25"
+      }
+    },
+    "BG93": {
+      "terrainId": 0,
+      "name": {
+        "en": "Plains #26",
+        "ja": "平地 #26",
+        "vi": "Bình nguyên #26"
+      }
+    },
+    "BG94": {
+      "terrainId": 7,
+      "name": {
+        "en": "Castle Floor #13",
+        "ja": "城内 #13",
+        "vi": "Trong thành #13"
+      }
+    },
+    "BG95": {
+      "terrainId": 0,
+      "name": {
+        "en": "Plains #27",
+        "ja": "平地 #27",
+        "vi": "Bình nguyên #27"
+      }
+    },
+    "BG96": {
+      "terrainId": 19,
+      "name": {
+        "en": "Coast #4",
+        "ja": "海岸・海 #4",
+        "vi": "Bờ biển #4"
+      }
+    },
+    "BG97": {
+      "terrainId": 19,
+      "name": {
+        "en": "Coast #5",
+        "ja": "海岸・海 #5",
+        "vi": "Bờ biển #5"
+      }
+    },
+    "BG98": {
+      "terrainId": 19,
+      "name": {
+        "en": "Coast #6",
+        "ja": "海岸・海 #6",
+        "vi": "Bờ biển #6"
+      }
+    },
+    "BG99": {
+      "terrainId": 0,
+      "name": {
+        "en": "Plains #28",
+        "ja": "平地 #28",
+        "vi": "Bình nguyên #28"
+      }
+    },
+    "BH00": {
+      "terrainId": 0,
+      "name": {
+        "en": "Plains #29",
+        "ja": "平地 #29",
+        "vi": "Bình nguyên #29"
+      }
+    },
+    "BH01": {
+      "terrainId": 20,
+      "name": {
+        "en": "Sand #4",
+        "ja": "砂地 #4",
+        "vi": "Sa mạc #4"
+      }
+    },
+    "BH02": {
+      "terrainId": 19,
+      "name": {
+        "en": "Coast #7",
+        "ja": "海岸・海 #7",
+        "vi": "Bờ biển #7"
+      }
+    },
+    "BH03": {
+      "terrainId": 20,
+      "name": {
+        "en": "Sand #5",
+        "ja": "砂地 #5",
+        "vi": "Sa mạc #5"
+      }
+    },
+    "BH04": {
+      "terrainId": 2,
+      "name": {
+        "en": "Road #10",
+        "ja": "街道 #10",
+        "vi": "Đường cái #10"
+      }
+    },
+    "BH05": {
+      "terrainId": 0,
+      "name": {
+        "en": "Plains #30",
+        "ja": "平地 #30",
+        "vi": "Bình nguyên #30"
+      }
+    },
+    "BH06": {
+      "terrainId": 14,
+      "name": {
+        "en": "River #2",
+        "ja": "川 #2",
+        "vi": "Sông #2"
+      }
+    },
+    "BH07": {
+      "terrainId": 0,
+      "name": {
+        "en": "Plains #31",
+        "ja": "平地 #31",
+        "vi": "Bình nguyên #31"
+      }
+    },
+    "BH08": {
+      "terrainId": 0,
+      "name": {
+        "en": "Plains #32",
+        "ja": "平地 #32",
+        "vi": "Bình nguyên #32"
+      }
+    },
+    "BH09": {
+      "terrainId": 9,
+      "name": {
+        "en": "Royal Chamber",
+        "ja": "玉座の間",
+        "vi": "Ngọc tọa · Cung điện"
+      }
+    },
+    "BH10": {
+      "terrainId": 8,
+      "name": {
+        "en": "Grand Staircase",
+        "ja": "宮殿の大階段",
+        "vi": "Đại giai · Cung điện"
+      }
+    },
+    "BH11": {
+      "terrainId": 5,
+      "name": {
+        "en": "Night Town",
+        "ja": "夜の街",
+        "vi": "Phố đêm"
+      }
+    }
+  }
 }
