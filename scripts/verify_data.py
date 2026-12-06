@@ -1729,6 +1729,9 @@ def main() -> int:
     marl_pal = marl_places.get("marl_palace") or {}
     if marl_pal.get("accessible") is not False or (marl_pal.get("x"), marl_pal.get("y")) != (22.5, 50.0) or 129 not in (marl_pal.get("characterIds") or []):
         errors.append(f"regions.json: marl.marl_palace expected accessible=False at (22.5, 50.0) with #129, got {marl_pal}")
+    salia_arsos = salia_places.get("salia_arsos") or {}
+    if salia_arsos.get("accessible") is not False or salia_arsos.get("mapId") is not None or (salia_arsos.get("x"), salia_arsos.get("y")) != (47.5, 34.4):
+        errors.append(f"regions.json: salia.salia_arsos expected accessible=False mapId=None at (47.5, 34.4), got {salia_arsos}")
 
     # 11. Size budgets (<250 MB total static/, <25 MB max single file)
     total_bytes = 0

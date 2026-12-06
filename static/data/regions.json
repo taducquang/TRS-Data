@@ -626,7 +626,7 @@
         {
           "id": "salia_arsos",
           "kind": "town",
-          "accessible": true,
+          "accessible": false,
           "mapId": null,
           "x": 47.5,
           "y": 34.4,
@@ -636,14 +636,14 @@
             "vi": "Làng Arsos"
           },
           "note": {
-            "en": "Small highland village south of Castle Salia passed on the road linking Selba Plains, Castle Salia, and Salia Border Village.",
-            "ja": "サリア王城の南東に位置するアルソス村。セルバ平原やサリアの村を結ぶ街道沿いの集落。",
-            "vi": "Ngôi làng nhỏ Arsos nằm phía đông nam Thành Salia trên tuyến đường nối Thảo nguyên Selba và Làng biên giới Salia."
+            "en": "Inaccessible: cut/unvisited village node south of Castle Salia with no battle map, shop, dialogue, or world-map road connection.",
+            "ja": "進入不可：サリア王城の南にデータのみ存在する未使用の村ノード。戦闘マップ・店・会話イベント・ワールドマップ街道のいずれも接続されていません。",
+            "vi": "Chưa thể tới: nút làng bị cắt/không thể ghé thăm ở phía nam Thành Salia, không có bản đồ chiến đấu, cửa hàng, hội thoại hay đường nối trên bản đồ thế giới."
           },
           "fact": {
-            "en": "Named village landmark in ROM node #91.",
-            "ja": "ROMノード#91「アルソス村」としてマップ上に配置されています。",
-            "vi": "Địa danh làng xuất hiện trực tiếp trên bản đồ thế giới (nút ROM #91)."
+            "en": "ROM node #91 has 0 road edges in G.BIN (both world-map phases) and 0 event references in SLPS_031.77; its PLACE.TIM label sits beside cut landmarks Erial and Canaan.",
+            "ja": "ROMノード#91はG.BINのワールドマップ経路で接続0本、SLPS_031.77のイベント参照も0件で、PLACE.TIMでも未実装地点（エリアル・カナン等）と並んで収録されています。",
+            "vi": "Nút ROM #91 có 0 đường nối trong G.BIN (cả hai giai đoạn bản đồ) và 0 sự kiện trong SLPS_031.77; nhãn PLACE.TIM của làng nằm cùng nhóm các địa danh bị cắt như Erial và Canaan."
           },
           "characterIds": []
         },
