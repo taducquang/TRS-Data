@@ -595,7 +595,7 @@
 											<span class="font-mono text-[10px] font-bold text-[#1d754e]">
 												{activePlace.mapId}
 											</span>
-										{:else}
+										{:else if !activePlace.accessible}
 											<span class="text-[10px] font-bold text-[#9e2a2b]">
 												{loc({ en: 'Unfinished Story', ja: '未開放', vi: 'Chưa thể tới' })}
 											</span>

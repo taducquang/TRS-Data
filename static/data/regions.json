@@ -11,7 +11,7 @@
         "w": 37,
         "h": 25
       },
-      "chapters": "Maps 1–8",
+      "chapters": "Maps 1–7",
       "name": {
         "en": "Kingdom of Welt",
         "ja": "ウェルト王国",
@@ -35,9 +35,9 @@
           "vi": "Khi Vua Lofal mất tích, Tể tướng Codha lấn át triều đình, buộc Công chúa Sasha chạy sang Verje để Bá tước Marlon lập Quân Giải phóng Welt."
         },
         {
-          "en": "At the eastern volcanic peak stands the Shrine of Holy Dragon Neuron (Map 8), triggering the 1st Party Split between Runan and Holmes right after.",
-          "ja": "島東部の火山麓には第8章の舞台「聖竜ネウロンの祠」があり、クリア直後に第1回軍編成（リュナン隊とホームズ隊の分岐）が発生します。",
-          "vi": "Phía Đông đảo có Đền Thần Rồng Neuron (Màn 8), mở màn cho lần chia quân đầu tiên giữa Runan và Holmes ngay sau trận đánh."
+          "en": "Clearing Welt Palace (Map 7) opens the sea crossing north from Port Saura to Isla Island, where the Shrine of Holy Dragon Neuron (Map 8) triggers the 1st Party Split.",
+          "ja": "王都解放（第7章）のあと、ソラの港から北のイスラ島へ渡り「聖竜ネウロンの祠」（第8章）を経て第1回軍編成を迎えます。",
+          "vi": "Sau khi giải phóng Hoàng cung Welt (Màn 7), đại quân dong buồm từ Cảng Saura lên đảo Isla phía Bắc tới Đền Thần Rồng Neuron (Màn 8) trước lần chia quân 1."
         }
       ],
       "places": [
@@ -46,22 +46,22 @@
           "kind": "port",
           "accessible": true,
           "mapId": "BM01",
-          "x": 24.5,
-          "y": 75.5,
+          "x": 40.6,
+          "y": 72.1,
           "name": {
             "en": "Port Saura & Naval Academy",
             "ja": "ソラの港・海兵訓練所",
             "vi": "Cảng Saura & Học viện Thủy quân"
           },
           "note": {
-            "en": "Western harbor (Map 1) where Runan’s exiles make landfall and meet Princess Sasha.",
-            "ja": "第1章の上陸地点。海兵訓練所があり、サシャ王女と合流する港町。",
-            "vi": "Bến cảng phía Tây (Màn 1) nơi đoàn quân Runan cập bến và gặp Công chúa Sasha."
+            "en": "Northeastern harbor (Map 1 landing & Map 3 encounter, with sea route north to Isla Island and Gram Forest to the southwest).",
+            "ja": "島北東の港町（第1章の上陸地点・第3章「出会い」）。北の海路はイスラ島へ、南西の街道はグラムの森へと続きます。",
+            "vi": "Cảng biển Đông Bắc (điểm đổ bộ Màn 1 & trận Màn 3), nối đường biển lên đảo Isla phía Bắc và Rừng Gram về phía Tây Nam."
           },
           "fact": {
-            "en": "Send Runan or Sasha (not Garo!) to house (16, 7) to learn Sea Fighter (+20% Hit/Avoid on water & sand tiles).",
-            "ja": "ガロ以外で(16, 7)の訓練所を訪れると「海の戦士」を無料習得できます。",
-            "vi": "Cho Runan hoặc Sasha (trừ Garo) vào nhà (16, 7) để học miễn phí kỹ năng Sea Fighter."
+            "en": "Send Runan or Sasha (not Garo!) to house (16, 7) on Map 1 to learn Sea Fighter (+20% Hit/Avoid on water & sand tiles).",
+            "ja": "第1章(16, 7)の海兵訓練所にガロ以外で入ると「海の戦士」を無料習得できます。",
+            "vi": "Đưa Runan hoặc Sasha (trừ Garo) vào nhà (16, 7) ở Màn 1 để học miễn phí kỹ năng Sea Fighter."
           },
           "characterIds": [
             1,
@@ -70,6 +70,7 @@
             4,
             5,
             6,
+            150,
             152
           ]
         },
@@ -78,22 +79,22 @@
           "kind": "town",
           "accessible": true,
           "mapId": "BM03",
-          "x": 40.6,
-          "y": 72.1,
+          "x": 45.5,
+          "y": 80.5,
           "name": {
             "en": "County & Town of Verje",
             "ja": "ヴェルジェの領地・町",
             "vi": "Lãnh địa & Thị trấn Verje"
           },
           "note": {
-            "en": "Eastern countship ruled by loyalist Count Marlon; hosts the Welt First Pick Interlude (Narron / Lee / Ezekiel / Luca) and Map 3 frontier battle.",
-            "ja": "忠臣マーロン伯爵が治める東部の拠点。最初の志願兵選択（ナロン・リー・エゼキエル・ルカ）や第3章の防衛戦が行われる。",
-            "vi": "Lãnh địa phía Đông của trung thần Bá tước Marlon — nơi chọn tướng đầu tiên (Narron / Lee / Ezekiel / Luca) và diễn ra trận Màn 3."
+            "en": "Southeastern countship along the white road from Port Saura ruled by Count Marlon; hosts the Welt First Pick Interlude (Narron / Lee / Ezekiel / Luca).",
+            "ja": "ソラの港から南東の街道先にあるマーロン伯爵の領地。第1章直後の志願兵選択（ナロン・リー・エゼキエル・ルカ）の舞台です。",
+            "vi": "Lãnh địa phía Đông Nam nối với Cảng Saura do Bá tước Marlon cai quản — nơi chọn tướng tiếp viện đầu tiên (Narron / Lee / Ezekiel / Luca)."
           },
           "fact": {
-            "en": "Count Marlon welcomes Runan here after Map 1 and rallies Verje’s knights as the Welt Liberation Army before the march on Gram.",
-            "ja": "第1章後にマーロン伯がリュナン軍を迎え入れ、ウェルト解放軍の本拠地となります。",
-            "vi": "Bá tước Marlon đón Runan sau Màn 1 tại đây, chiêu mộ hiền tài cho Quân Giải phóng Welt."
+            "en": "Count Marlon rallies Verje’s knights here as the Welt Liberation Army, giving Runan a safe base between early chapters.",
+            "ja": "マーロン伯がウェルト解放軍を組織し、序盤の重要拠点・ショップ・イベント舞台となります。",
+            "vi": "Bá tước Marlon chiêu binh lập Quân Giải phóng Welt tại đây, tạo hậu cứ an toàn suốt chặng đầu."
           },
           "characterIds": [
             122,
@@ -103,31 +104,30 @@
             39,
             43,
             44,
-            150,
             1014
           ]
         },
         {
-          "id": "welt_il_bandits",
+          "id": "welt_bandit_valley",
           "kind": "wilds",
           "accessible": true,
           "mapId": "BM02",
           "x": 47.2,
           "y": 85.4,
           "name": {
-            "en": "Il Village & Bandit Valley",
-            "ja": "イルの村・山賊の砦",
-            "vi": "Làng Il & Thung lũng Sơn tặc"
+            "en": "Bandit Valley & Eastern Village",
+            "ja": "山賊の砦・東の山道",
+            "vi": "Thung lũng Sơn tặc & Làng Đông Nam"
           },
           "note": {
-            "en": "Southeastern mountain pass (Map 2) where Bartz, Julia, Enteh, and Plum are rescued from Yazam’s bandits.",
-            "ja": "南東の山岳にある村と砦（第2章）。バーツ、ジュリア、エンテ、プラムを山賊から救出する地。",
-            "vi": "Đèo núi phía Đông Nam (Màn 2) nơi giải cứu Enteh và Plum khỏi băng sơn tặc Yazam cùng Bartz và Julia."
+            "en": "Southeastern mountain pass beside Verje (Map 2 — Subduing the Bandits), where Bartz, Julia, Enteh, and Plum join against Yazam.",
+            "ja": "ヴェルジェ近郊の南東山岳地帯（第2章「山賊討伐」）。バーツ・ジュリア・エンテ・プラムが仲間になります。",
+            "vi": "Đèo núi Đông Nam cạnh Verje (Màn 2 — Dẹp loạn sơn tặc) nơi Bartz, Julia, Enteh và Plum gia nhập."
           },
           "fact": {
-            "en": "Saving Plum in Il Village unlocks the long secret chain leading to her Dancer class and *Defense Staff later in the campaign.",
-            "ja": "ここでプラムを救出しておくと、後の踊り子イベントや☆守護の杖イベントに繋がります。",
-            "vi": "Giải cứu Plum tại làng Il là bước đầu mở chuỗi sự kiện Vũ công và gậy *Defense Staff về sau."
+            "en": "Saving Plum from Yazam’s bandits starts the multi-chapter chain that unlocks her Dancer promotion and *Defense Staff.",
+            "ja": "ここでプラムを救出しておくと、のちに踊り子クラスチェンジや☆守護の杖イベントへ繋がります。",
+            "vi": "Cứu được Plum tại đây là bước khởi đầu cho chuỗi sự kiện thăng cấp Vũ công và gậy *Defense Staff."
           },
           "characterIds": [
             8,
@@ -150,14 +150,14 @@
             "vi": "Rừng Gram & Pháo đài Gram"
           },
           "note": {
-            "en": "Heavily wooded Codha family fief (Map 4) defended by Sir Roger and bordering Raquel’s hunting village.",
-            "ja": "コッダ領の要衝（第4章）。ロジャーが守る砦とラケルの村がある森林地帯。",
-            "vi": "Khu rừng và pháo đài của nhà Codha (Màn 4) do hiệp sĩ Roger trấn giữ, gần làng của cung thủ Raquel."
+            "en": "Heavily wooded Codha fief southwest of Port Saura (Map 4 — Tragic Soldiers) defended by Sir Roger near Raquel’s village.",
+            "ja": "ソラの港から南西の森林地帯（第4章「悲しき戦士たち」）。ロジャーが守る砦とラケルの村があります。",
+            "vi": "Khu rừng rậm phía Tây Nam Cảng Saura (Màn 4 — Những chiến binh bi kịch) do Roger trấn giữ, gần làng của Raquel."
           },
           "fact": {
             "en": "Let Luca visit the NW village (2, 2) for a Wooden Bow first, then visit with Sasha or Runan to recruit Raquel.",
-            "ja": "北西の民家(2, 2)は先にルカで訪ねて弓をもらってから、サシャ等で訪問するとラケルが仲間になります。",
-            "vi": "Cho Luca ghé nhà Tây Bắc (2, 2) trước để lấy cung, rồi dùng Sasha/Runan chiêu mộ Raquel."
+            "ja": "北西の民家(2, 2)は先にルカで訪れて木の弓を受け取ってから、サシャ等で訪問するとラケルが加入します。",
+            "vi": "Cho Luca vào nhà Tây Bắc (2, 2) lấy cung trước rồi mới dùng Sasha/Runan thu phục Raquel."
           },
           "characterIds": [
             15,
@@ -180,14 +180,14 @@
             "vi": "Thần điện Mars"
           },
           "note": {
-            "en": "Ancient sanctuary (Map 5) of Sage Eisenbach, grandfather of Maruj and Enteh’s mentor, assaulted by Dark Bishop Dagon.",
-            "ja": "第5章。エンテやマリュージュの師・大賢者アイゼンバッハの神殿。邪教徒ダゴンに襲撃される。",
-            "vi": "Thánh địa cổ (Màn 5) của Hiền triết Eisenbach, nơi Maruj và Zieg gia nhập giữa cuộc tập kích của tà giáo."
+            "en": "Ancient northern sanctuary (Map 5 — Beyond the Legend) of Sage Eisenbach, attacked by Dark Bishop Dagon.",
+            "ja": "第5章「伝説の彼方」。大賢者アイゼンバッハが守り、マリュージュとジークが加入する神殿。",
+            "vi": "Thánh địa cổ phía Bắc (Màn 5) của Hiền triết Eisenbach, nơi Maruj và Zieg gia nhập giữa cuộc tập kích của Dagon."
           },
           "fact": {
-            "en": "Enteh learns of her teacher’s sacrifice here while Maruj unlocks his signature *Sylph wind magic and Zieg rallies to Runan.",
-            "ja": "アイゼンバッハの犠牲とともに、マリュージュとジークが仲間に加わる序盤の転機となる章です。",
-            "vi": "Biến cố tại Thần điện Mars đưa pháp sư gió Maruj và kỵ sĩ Zieg gia nhập Quân Giải phóng."
+            "en": "Enteh learns of her master’s sacrifice while Maruj unlocks his signature *Sylph wind tome here.",
+            "ja": "アイゼンバッハの最期と引き換えにマリュージュと☆シルフィードの縁が結ばれます。",
+            "vi": "Biến cố tại Thần điện Mars trao cho pháp sư trẻ Maruj phép gió trứ danh *Sylph."
           },
           "characterIds": [
             7,
@@ -209,13 +209,13 @@
             "vi": "Cầu Lớn Welt"
           },
           "note": {
-            "en": "River fortification (Map 6) barring the direct road south toward Capital Welt, guarded by General Dommes.",
-            "ja": "第6章。王都へと続く大河の橋。ドメス将軍率いる防衛線。",
-            "vi": "Cầu chiến lược bắc qua sông (Màn 6) án ngữ tuyến tiến quân về Kinh đô Welt dưới sự trấn giữ của Tướng Dommes."
+            "en": "Fortified river crossing (Map 6 — Across the River) on the road south toward Castle Welt, held by General Dommes.",
+            "ja": "第6章「川の向こう」。王都へ続く大河の橋をドメス将軍が守備します。",
+            "vi": "Cây cầu bắc qua sông trên trục đường tiến về Hoàng thành Welt (Màn 6), do Tướng Dommes trấn giữ."
           },
           "fact": {
-            "en": "Mel and Norton join Runan here; recruiting Mel enables her persuasion of Roger during Map 7’s assault on Welt Palace.",
-            "ja": "メルとノートンがここで加入し、次章のロジャー説得への布石となります。",
+            "en": "Mel and Norton join Runan here; recruiting Mel enables her persuasion of Roger in Map 7.",
+            "ja": "メルが加入することで次章のロジャー説得ルートが開けます。",
             "vi": "Mel gia nhập tại đây mở đường cho việc thuyết phục Roger ở trận công thành Màn 7."
           },
           "characterIds": [
@@ -237,13 +237,13 @@
             "vi": "Kinh đô & Hoàng thành Welt"
           },
           "note": {
-            "en": "Seat of Queen Liza (Map 7). Runan liberates the capital from usurper Chancellor Codha and Captain Berom.",
-            "ja": "リーザ王妃の居城（第7章）。コッダとベロムを討ち王都を解放する決戦の地。",
-            "vi": "Hoàng cung của Vương hậu Liza (Màn 7), được giải phóng khỏi Tể tướng Codha và quân Zoa."
+            "en": "Seat of Queen Liza (Map 7 — Liberation of Welt), retaken from usurper Chancellor Codha and Captain Berom.",
+            "ja": "リーザ王妃の居城（第7章「王都解放」）。コッダとベロムを討ち王都を奪還する戦場。",
+            "vi": "Hoàng cung của Vương hậu Liza (Màn 7 — Giải phóng Welt), nơi đánh bại Tể tướng Codha."
           },
           "fact": {
-            "en": "Houses the campaign’s first Arena (13, 17), free Arena Fighter skill house (16, 19), and 10,000G Wyvern Flute peddler (17, 17).",
-            "ja": "シリーズ初の闘技場(13, 17)、「闘技の戦士」の民家(16, 19)、ワイバーンの笛(17, 17)が揃います。",
+            "en": "Hosts the campaign’s first Arena (13, 17), free Arena Fighter skill house (16, 19), and 10,000G Wyvern Flute peddler (17, 17).",
+            "ja": "闘技場(13, 17)、「闘技の戦士」の民家(16, 19)、ワイバーンの笛(17, 17)が集まる重要マップです。",
             "vi": "Nơi có Đấu trường đầu tiên (13, 17), võ đường Arena Fighter (16, 19) và người bán sáo Wyvern Flute (17, 17)."
           },
           "characterIds": [
@@ -256,34 +256,31 @@
           ]
         },
         {
-          "id": "welt_neuron",
-          "kind": "shrine",
+          "id": "welt_loto_forest",
+          "kind": "wilds",
           "accessible": true,
-          "mapId": "BM08",
-          "x": 45.5,
-          "y": 80.5,
+          "mapId": null,
+          "x": 24.5,
+          "y": 75.5,
           "name": {
-            "en": "Shrine of Holy Dragon Neuron",
-            "ja": "聖竜ネウロンの祠",
-            "vi": "Đền Thần Rồng Neuron"
+            "en": "Loto Forest (Western Skirmish Grounds)",
+            "ja": "ロトの森",
+            "vi": "Rừng Loto"
           },
           "note": {
-            "en": "Volcanic eastern sanctuary (Map 8) where Holmes’s crew rescues Katri and Runan meets Holmes.",
-            "ja": "第8章の舞台。ホームズ隊がカトリを保護し、リュナンと再会を果たす神殿。",
-            "vi": "Thánh địa núi lửa phía Đông (Màn 8) nơi đội Holmes giải cứu Katri và hội ngộ cùng Runan."
+            "en": "Northwestern forest village & skirmish stop west of the Temple of Mars, known as Tom’s home region.",
+            "ja": "マルス神殿の西に位置する森林・村（ロトの森）。トムの出身地であり遭遇戦・イベント地点でもあります。",
+            "vi": "Khu rừng và ngôi làng Tây Bắc Welt phía tây Đền Mars, quê hương của kỵ sĩ Tom và là điểm giao tranh thế giới."
           },
           "fact": {
-            "en": "Clearing Map 8 immediately triggers Party Split 1 at Port Torus, dividing heroes between Runan and Holmes.",
-            "ja": "第8章クリア直後に第1回軍編成（両軍分岐）が発生します。",
-            "vi": "Qua Màn 8 sẽ kích hoạt lần chia quân thứ nhất tại cảng Torus."
+            "en": "World-map skirmishes can trigger here once Holmes’s route opens island travel back across Welt.",
+            "ja": "ホームズ隊での再訪問時にはフリー遭遇戦が発生する西部の森です。",
+            "vi": "Đội Holmes có thể đụng độ các trận giao tranh luyện quân tại đây khi quay lại đảo Welt."
           },
           "characterIds": [
-            37,
-            38,
-            20,
-            29,
-            53,
-            253
+            17,
+            1,
+            37
           ]
         }
       ],
@@ -294,6 +291,7 @@
         4,
         5,
         6,
+        150,
         152,
         122,
         45,
@@ -302,7 +300,6 @@
         39,
         43,
         44,
-        150,
         1014,
         8,
         9,
@@ -325,12 +322,7 @@
         141,
         160,
         1005,
-        37,
-        38,
-        20,
-        29,
-        53,
-        253
+        37
       ]
     },
     {
@@ -806,7 +798,7 @@
         "w": 54,
         "h": 38
       },
-      "chapters": "Maps 11–13, 16, Morse Tower",
+      "chapters": "Maps 8, 11–13, 16, Morse Tower",
       "name": {
         "en": "Isla Sea & Morse Tower",
         "ja": "イスラ島・セネー海・モースの塔",
@@ -814,15 +806,15 @@
       },
       "factionId": "holmes",
       "summary": {
-        "en": "Pirate-contested central sea, Isla Island, Taurus & Mermel caverns, and the southeastern island holding Morse Tower (1F–6F) & the Revival Shrine navigated exclusively by Holmes’s fleet.",
-        "ja": "ホームズ隊が航行する内海、トーラス洞窟、イスラ島、メーメル洞窟、そして南東の離島にあるモースの塔（1F〜6F）・蘇生の神殿。",
-        "vi": "Vùng biển nội địa hải tặc, hang Taurus, đảo Isla, hang Mermel cùng Tháp Morse (Tầng 1–6) & Thần điện Hồi sinh trên hòn đảo Đông Nam của hải đoàn Holmes."
+        "en": "Pirate-contested central sea, Isla Island (Shrine of Holy Dragon Neuron & Isla Swamp), Taurus & Mermel caverns, and the southeastern island holding Morse Tower (1F–6F).",
+        "ja": "聖竜ネウロンの祠（第8章）やイスラ沼のあるイスラ島、トーラス・メーメル洞窟、そして南東の離島のモースの塔（1F〜6F）を擁する海域。",
+        "vi": "Đảo Isla (nơi đặt Đền Thần Rồng Neuron ở Màn 8 & Đầm lầy Isla), hang Taurus, hang Mermel cùng Tháp Morse (Tầng 1–6) trên đảo Đông Nam."
       },
       "facts": [
         {
-          "en": "Anchored by Isla Island’s Mars Harbor (Map 12) and the pirate sea lanes of Senay Sea (Map 13) where Kraken and Maerchen ambush Holmes.",
-          "ja": "イスラ島のマルスの港（第12章）とセネー海（第13章）は初期ホームズ艦隊の主戦場です。",
-          "vi": "Gồm Cảng Mars trên đảo Isla (Màn 12) và vùng biển Đông Senay (Màn 13) nơi hải quái Kraken và băng Maerchen phục kích."
+          "en": "On central Isla Island sits the Shrine of Holy Dragon Neuron (Map 8), right north of Port Saura — where Holmes rescues Katri and triggers Party Split 1.",
+          "ja": "ソラの港の北に浮かぶイスラ島に「聖竜ネウロンの祠」（第8章）があり、カトリ救出と第1回軍編成の舞台となります。",
+          "vi": "Ngay phía Bắc Cảng Saura là Đảo Isla với Đền Thần Rồng Neuron (Màn 8), nơi Holmes cứu Katri và chia quân lần 1."
         },
         {
           "en": "The 6-floor Morse Tower on the SE island houses the Revival Shrine at its summit — able to revive fallen allies using *Dakruon / *Revival.",
@@ -865,53 +857,57 @@
           ]
         },
         {
-          "id": "isla_mars_harbor",
-          "kind": "port",
+          "id": "isla_neuron",
+          "kind": "shrine",
           "accessible": true,
-          "mapId": "BM65",
+          "mapId": "BM08",
           "x": 44.2,
           "y": 64.5,
           "name": {
-            "en": "Isla Island & Mars Harbor",
-            "ja": "イスラ島・マルスの港",
-            "vi": "Đảo Isla & Cảng Mars"
+            "en": "Isla Island & Shrine of Holy Dragon Neuron",
+            "ja": "イスラ島・聖竜ネウロンの祠",
+            "vi": "Đảo Isla & Đền Thần Rồng Neuron"
           },
           "note": {
-            "en": "Central island port (Map 12) where Attrom seeks his sister Renee and fights Dark Bishop Doruk.",
-            "ja": "第12章「ブラードの青年」。アトロムが姉レネを追って戦うイスラ島の港町。",
-            "vi": "Hòn đảo trung tâm & Cảng Mars (Màn 12) nơi Attrom tìm chị gái Renee và chiến đấu cùng Holmes."
+            "en": "Island sanctuary directly north of Port Saura (Map 8 — Holy Dragon Neuron), where Holmes rescues Katri and reunites with Runan.",
+            "ja": "ソラの港の真北に浮かぶイスラ島（第8章）。カトリの封印儀式から救出したホームズとリュナンが合流する地。",
+            "vi": "Thánh địa trên Đảo Isla ngay phía Bắc Cảng Saura (Màn 8), nơi Holmes cứu Katri và hội ngộ Runan."
           },
           "fact": {
-            "en": "Attrom automatically joins on Turn 1 while clearing pirates saves the harbor townsfolk.",
-            "ja": "1ターン目からアトロムが参戦し、イスラ島の港を海賊・教団から解放します。",
-            "vi": "Attrom gia nhập ngay lượt 1, mở ra hành trình tìm chị gái xuyên suốt tuyến Holmes."
+            "en": "Clearing Map 8 triggers Party Split 1 immediately at Port Torus.",
+            "ja": "第8章クリア直後に第1回軍編成（リュナン隊とホームズ隊の分岐）が発生します。",
+            "vi": "Qua Màn 8 sẽ kích hoạt ngay lần chia quân thứ nhất tại Cảng Torus."
           },
           "characterIds": [
-            85,
-            167
+            37,
+            38,
+            20,
+            29,
+            53,
+            253
           ]
         },
         {
           "id": "isla_senay_sea",
-          "kind": "port",
+          "kind": "wilds",
           "accessible": true,
           "mapId": "BM106",
-          "x": 50.2,
+          "x": 49.5,
           "y": 62.0,
           "name": {
-            "en": "East Senay Sea & Pirate Reefs",
-            "ja": "セネー海東・セネー海峡",
-            "vi": "Biển Đông Senay & Rạn đá Hải tặc"
+            "en": "Isla Swamp & East Senay Sea",
+            "ja": "イスラの沼・セネー海",
+            "vi": "Đầm lầy Isla & Biển Đông Senay"
           },
           "note": {
-            "en": "Treacherous reefs (Map 13) where dancer Krishna escapes Maerchen’s bandits amid Kraken attacks.",
-            "ja": "第13章「セネーの海蛇」。踊り子クリシーヌと盗賊頭メルヘン、クラーケンが激突する海域。",
-            "vi": "Vùng biển hiểm trở (Màn 13) nơi vũ công Krishna trốn thoát khỏi Maerchen giữa bầy thủy quái Kraken."
+            "en": "Eastern Isla marsh & pirate waters (Map 13 — The Sea Serpent of Senay) where dancer Krishna escapes Maerchen amid Kraken attacks.",
+            "ja": "第13章「セネーの海蛇」。踊り子クリシーヌと盗賊頭メルヘン、クラーケンが激突する海域とイスラ東部の湿地。",
+            "vi": "Đầm lầy Đông Isla & vùng biển (Màn 13) nơi vũ công Krishna thoát khỏi Maerchen giữa bầy thủy quái Kraken."
           },
           "fact": {
-            "en": "Don’t forget you can spare Maerchen after recruiting Krishna or rob/defeat his bandits for early treasures.",
-            "ja": "クリシーヌ救出に加え、メルヘンの盗賊団から貴重な戦利品を狙えます。",
-            "vi": "Vừa giải cứu vũ công Krishna vừa có cơ hội thu chiến lợi phẩm từ băng hải tặc."
+            "en": "Keep Krishna alive and talk with Holmes or Shigen; you can either defeat or spare Maerchen for his theft utility later.",
+            "ja": "クリシーヌを救出し、メルヘンから戦利品や盗賊運用を狙えます。",
+            "vi": "Giải cứu vũ công Krishna và quyết định đánh bại hoặc tha cho Maerchen."
           },
           "characterIds": [
             87,
@@ -1005,13 +1001,15 @@
         72,
         84,
         137,
-        85,
-        167,
+        37,
+        38,
+        20,
+        29,
+        53,
+        253,
         87,
         146,
         105,
-        37,
-        20,
         132,
         136
       ]
@@ -1116,21 +1114,21 @@
           ]
         },
         {
-          "id": "marl_halfa",
-          "kind": "fort",
+          "id": "marl_salia_village",
+          "kind": "town",
           "accessible": true,
           "mapId": "BM92",
           "x": 47.2,
           "y": 28.4,
           "name": {
-            "en": "Fort Halfa & Border Village",
-            "ja": "ハルファ砦・辺境の村",
-            "vi": "Pháo đài Halfa & Làng Biên giới"
+            "en": "Salia Border Village",
+            "ja": "サリアの村",
+            "vi": "Làng Biên giới Salia"
           },
           "note": {
-            "en": "Northern mountain bastion (Map 19 — A Chance Encounter) where Bishop Raphael defends Claris and the village elders.",
-            "ja": "第19章「偶然の出会い」。ハルファ砦の麓でラファエルが守る国境の村。",
-            "vi": "Pháo đài vùng núi Bắc (Màn 19 — Cuộc hội ngộ tình cờ) nơi Hiệp sĩ Raphael bảo vệ Claris và dân làng."
+            "en": "Mountain border village (Map 19 — A Chance Encounter) where Knight Raphael protects Claris and the village elders.",
+            "ja": "第19章「偶然の出会い」。聖騎士ラファエルがクラリスと村人たちを守る山あいの村。",
+            "vi": "Ngôi làng vùng núi biên giới (Màn 19 — Cuộc hội ngộ tình cờ) nơi Hiệp sĩ Raphael bảo vệ Claris và dân làng."
           },
           "fact": {
             "en": "Saving the 3 northern houses rewards Bolganone, Physic, and Silver Axe before the 2nd Party Split.",
@@ -1527,9 +1525,9 @@
           "x": 62.8,
           "y": 44.5,
           "name": {
-            "en": "Arcana Desert",
-            "ja": "アルカナ砂漠",
-            "vi": "Sa mạc Arcana"
+            "en": "Arcana Desert & Fort Halfa",
+            "ja": "アルカナ砂漠・ハルファ砦",
+            "vi": "Sa mạc Arcana & Pháo đài Halfa"
           },
           "note": {
             "en": "Arid western border desert (Map 25 — Desert Storm) hiding 10 buried treasures and a desert Secret Shop.",
@@ -1619,9 +1617,9 @@
           "x": 76.8,
           "y": 46.8,
           "name": {
-            "en": "Yoda’s Village & 9 Skill Dojos",
-            "ja": "伝説の剣士の村（9スキル道場）",
-            "vi": "Làng Kiếm Thánh Yoda & 9 Võ Đường"
+            "en": "Il Village (Yoda’s 9 Dojos)",
+            "ja": "イルの村（9スキル道場）",
+            "vi": "Làng Il (9 Võ đường của Yoda)"
           },
           "note": {
             "en": "Remote eastern village (Map 30 — The Legendary Swordsman) guarded by Swordmaster Yoda and 9 martial dojos.",
@@ -1706,7 +1704,7 @@
         "w": 28,
         "h": 20
       },
-      "chapters": "Maps 20–21, Fort Ligria",
+      "chapters": "Maps 12, 20–21, Fort Ligria",
       "name": {
         "en": "Kingdom of Leda",
         "ja": "レダ王国",
@@ -1825,28 +1823,29 @@
           "id": "leda_coast",
           "kind": "port",
           "accessible": true,
-          "mapId": "BM112",
+          "mapId": "BM65",
           "x": 78.2,
           "y": 62.8,
           "name": {
-            "en": "Leda Southern Harbor",
-            "ja": "レダ南岸の港",
-            "vi": "Bến cảng Nam Leda"
+            "en": "Mars Harbor & Leda Coast",
+            "ja": "マルスの港・レダ沿岸",
+            "vi": "Cảng Mars & Bờ biển Leda"
           },
           "note": {
-            "en": "Southern Leda port connecting the continent’s eastern shores to Morse Tower and the Sea Lion’s Granada fleet.",
-            "ja": "モースの塔のある離島やグラナダ方面への航路を繋ぐレダ南岸の港湾拠点。",
-            "vi": "Bến cảng phía Nam Leda nối hải lộ ra đảo Tháp Morse và về lại vùng biển Granada."
+            "en": "Southern port (Map 12 — The Youth from Brahd) where Attrom seeks his sister Renee and fights Dark Bishop Doruk.",
+            "ja": "第12章「ブラードの青年」。アトロムが姉レネを追って海賊・ドルク司祭と戦う港町。",
+            "vi": "Thương cảng phía Nam (Màn 12 — Chàng trai xứ Brahd) nơi Attrom truy tìm chị gái Renee và chạm trán Doruk."
           },
           "fact": {
-            "en": "Acts as Holmes’s southeastern maritime bridge between Erial, Leda, and Mermel Caverns.",
-            "ja": "エリアル・レダ地方からモースの塔へ渡る海の要衝となっています。",
-            "vi": "Điểm trung chuyển hàng hải nối vùng Erial–Leda tới hang Mermel và Tháp Morse."
+            "en": "Attrom joins automatically on Turn 1; links sea travel between Isla Sea, Leda, and Mermel Caverns.",
+            "ja": "1ターン目からアトロムが仲間に加わり、イスラ海とレダ・メーメル洞窟を結ぶ南の要港です。",
+            "vi": "Attrom gia nhập ngay lượt 1; nối tuyến hải trình từ Biển Isla sang Leda và Hang Mermel."
           },
           "characterIds": [
+            85,
+            167,
             75,
-            20,
-            136
+            20
           ]
         },
         {
@@ -1886,8 +1885,9 @@
         73,
         254,
         139,
+        85,
+        167,
         75,
-        136,
         47,
         49,
         83

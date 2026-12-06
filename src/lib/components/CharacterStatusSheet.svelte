@@ -10,6 +10,7 @@
 		Quote,
 		ScrollText,
 		Shield,
+		Sparkles,
 		Swords,
 		X
 	} from 'lucide-svelte';
@@ -71,7 +72,7 @@
 	let activePortraitIdx = $state(0);
 	let selectedWeaponSlotIdx = $state(0);
 	let showAllAppearances = $state(false);
-	let activeTab = $state<'lore' | 'promotion' | 'growths' | 'supports' | 'appearances' | 'quotes' | 'dialogues'>('lore');
+	let activeTab = $state<'lore' | 'promotion' | 'growths' | 'supports' | 'appearances' | 'quotes' | 'facts' | 'dialogues'>('lore');
 	let activeDialogue = $state<{
 		fileId: string;
 		recordId?: number | null;
@@ -81,6 +82,27 @@
 
 	let isPlayableHero = $derived(character.role === 'playable' || character.isPlayable);
 	let isPortraitOnlyNpc = $derived(Boolean(character.isPortraitOnlyNpc));
+	let loreFacts = $derived(character.lore?.facts ?? []);
+
+	function parseFactSegments(
+		raw: string
+	): Array<{ kind: 'text'; value: string } | { kind: 'char'; charId: number }> {
+		const out: Array<{ kind: 'text'; value: string } | { kind: 'char'; charId: number }> = [];
+		const re = /\{char:(\d+)\}/g;
+		let lastIdx = 0;
+		let m: RegExpExecArray | null;
+		while ((m = re.exec(raw)) !== null) {
+			if (m.index > lastIdx) {
+				out.push({ kind: 'text', value: raw.slice(lastIdx, m.index) });
+			}
+			out.push({ kind: 'char', charId: Number(m[1]) });
+			lastIdx = re.lastIndex;
+		}
+		if (lastIdx < raw.length) {
+			out.push({ kind: 'text', value: raw.slice(lastIdx) });
+		}
+		return out;
+	}
 
 	$effect(() => {
 		void character.id;
@@ -96,6 +118,7 @@
 			isPortraitOnlyNpc &&
 			activeTab !== 'lore' &&
 			activeTab !== 'quotes' &&
+			activeTab !== 'facts' &&
 			activeTab !== 'dialogues'
 		) {
 			activeTab = 'lore';
@@ -908,6 +931,18 @@
 							{t('status.tab.quotes')} ({notableQuotes.length})
 						</button>
 					{/if}
+					{#if loreFacts.length > 0}
+						<button
+							type="button"
+							onclick={() => (activeTab = 'facts')}
+							class="inline-flex items-center gap-1 rounded border px-2 py-1 text-xs font-bold transition {activeTab === 'facts'
+								? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
+								: 'border-transparent text-trs-muted hover:bg-[#eee4c4] hover:text-trs-ink'}"
+						>
+							<Sparkles class="size-3" aria-hidden="true" />
+							<span>{loc({ en: 'Facts', ja: '豆知識', vi: 'Sự thật' })} ({loreFacts.length})</span>
+						</button>
+					{/if}
 					<button
 						type="button"
 						onclick={() => (activeTab = 'dialogues')}
@@ -1477,6 +1512,97 @@
 											</button>
 										</div>
 									</blockquote>
+								{/each}
+							</div>
+						{/if}
+					{:else if activeTab === 'facts'}
+						<!-- Character Secrets & Curated Facts Tab -->
+						{#if loreFacts.length > 0}
+							<div class="space-y-2.5">
+								<div class="flex items-center gap-1.5 font-display text-[11px] font-bold tracking-wide text-trs-heading uppercase">
+									<Sparkles class="size-3.5 text-[#c89a3c]" aria-hidden="true" />
+									<span>{loc({ en: 'Secrets & Curated Facts', ja: '秘話・豆知識', vi: 'Bí mật & Sự thật Nhân vật' })}</span>
+								</div>
+								{#each loreFacts as fact, fidx (fidx)}
+									<div class="space-y-2 rounded-md border border-[#b8a567] border-l-4 border-l-[#c89a3c] bg-[#faf4e2] p-2.5">
+										<div class="flex items-center gap-1.5 font-display text-xs font-bold text-[#6e440c]">
+											<Sparkles class="size-3.5 shrink-0 text-[#c89a3c]" aria-hidden="true" />
+											<span>{loc(fact.title)}</span>
+										</div>
+										<div class="text-xs leading-relaxed text-[#2b1e10]">
+											{#each parseFactSegments(loc(fact.text)) as seg, sidx (sidx)}
+												{#if seg.kind === 'text'}
+													<span>{seg.value}</span>
+												{:else}
+													{@const refChar = charMap.get(seg.charId)}
+													{#if refChar}
+														{@const refPath = refChar.portraitPath ?? refChar.portraits?.[0]?.path ?? null}
+														{#if onSelectCharacter}
+															<button
+																type="button"
+																onclick={() => onSelectCharacter?.(refChar.id)}
+																class="mx-0.5 inline-flex items-center gap-1 rounded-full border border-[#b8a567] bg-[#f6efd9] px-1.5 py-0.5 align-middle text-[11px] font-bold text-[#2b1e10] transition hover:border-[#2c2010] hover:bg-[#eee4c4]"
+															>
+																<PortraitBox
+																	portraitId={refChar.portraitId}
+																	portraitPath={refPath}
+																	alt={loc(refChar.name)}
+																	size="xs"
+																	transparentBg={Boolean((refPath ?? '').includes('portraits_bf'))}
+																	tone={refChar.rosterGroup === 'boss'
+																		? 'boss'
+																		: refChar.isPlayable
+																			? 'ally'
+																			: 'gold'}
+																/>
+																<span>{loc(refChar.name)}</span>
+															</button>
+														{:else}
+															<a
+																href="{base}/characters/?char={refChar.id}"
+																class="mx-0.5 inline-flex items-center gap-1 rounded-full border border-[#b8a567] bg-[#f6efd9] px-1.5 py-0.5 align-middle text-[11px] font-bold text-[#2b1e10] transition hover:border-[#2c2010] hover:bg-[#eee4c4]"
+															>
+																<PortraitBox
+																	portraitId={refChar.portraitId}
+																	portraitPath={refPath}
+																	alt={loc(refChar.name)}
+																	size="xs"
+																	transparentBg={Boolean((refPath ?? '').includes('portraits_bf'))}
+																	tone={refChar.rosterGroup === 'boss'
+																		? 'boss'
+																		: refChar.isPlayable
+																			? 'ally'
+																			: 'gold'}
+																/>
+																<span>{loc(refChar.name)}</span>
+															</a>
+														{/if}
+													{:else}
+														<span class="font-semibold">#{seg.charId}</span>
+													{/if}
+												{/if}
+											{/each}
+										</div>
+										{#if fact.dialogueRef}
+											{@const dref = fact.dialogueRef}
+											<div class="flex justify-end pt-0.5">
+												<button
+													type="button"
+													onclick={() =>
+														(activeDialogue = {
+															fileId: dref.fileId,
+															recordId: dref.sceneId,
+															title: fact.title,
+															singleSceneOnly: true
+														})}
+													class="inline-flex items-center gap-1 rounded border border-[#b8a567] bg-[#eee4c4] px-2 py-0.5 text-[10px] font-bold text-[#6e440c] transition hover:border-[#2c2010] hover:bg-[#c89a3c] hover:text-[#2b1e10]"
+												>
+													<MessageSquareText class="size-3" />
+													<span>{t('status.loreReadScene')}</span>
+												</button>
+											</div>
+										{/if}
+									</div>
 								{/each}
 							</div>
 						{/if}

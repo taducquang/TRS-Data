@@ -650,6 +650,42 @@ def main() -> int:
     sasha_steps = (char_by_id.get(5, {}).get("promotion") or {}).get("steps") or []
     if len(sasha_steps) != 2 or sasha_steps[0].get("itemId") != 174 or sasha_steps[1].get("itemId") != 204:
         errors.append(f"characters.json: Sasha (5) expected 2-step promotion (item 174 -> 204), got {sasha_steps}")
+
+    # Curated Character Facts validation ({char:ID} refs & dialogueRef integrity)
+    fact_chars_cnt = 0
+    fact_dlg_cache: dict[str, set[int]] = {}
+    for ch_f in chars:
+        f_list = (ch_f.get("lore") or {}).get("facts") or []
+        if not f_list:
+            continue
+        fact_chars_cnt += 1
+        for fi, ft in enumerate(f_list):
+            assert_trilingual_field(ft.get("title"), f"character#{ch_f['id']}.lore.facts[{fi}].title", errors)
+            assert_trilingual_field(ft.get("text"), f"character#{ch_f['id']}.lore.facts[{fi}].text", errors)
+            for lang_k in ("en", "ja", "vi"):
+                txt_val = str((ft.get("text") or {}).get(lang_k) or "")
+                for cm in re.finditer(r"\{char:(\d+)\}", txt_val):
+                    ref_cid = int(cm.group(1))
+                    if ref_cid not in char_by_id:
+                        errors.append(f"character#{ch_f['id']}.lore.facts[{fi}]: unknown inline char ref {ref_cid}")
+            dr = ft.get("dialogueRef")
+            if dr:
+                dfid = str(dr.get("fileId") or "")
+                dsid = dr.get("sceneId")
+                dfpath = data_dir / f"dialogues/files/{dfid}.json"
+                if not dfid or not dfpath.exists():
+                    errors.append(f"character#{ch_f['id']}.lore.facts[{fi}]: missing dialogue file {dfid!r}")
+                else:
+                    if dfid not in fact_dlg_cache:
+                        d_raw = json.loads(dfpath.read_text("utf-8"))
+                        fact_dlg_cache[dfid] = {int(e["recordId"]) for e in d_raw.get("entries", []) if not e.get("isMetadata") and e.get("recordId") is not None}
+                    if dsid not in fact_dlg_cache[dfid]:
+                        errors.append(f"character#{ch_f['id']}.lore.facts[{fi}]: missing recordId {dsid} in {dfid}")
+    if fact_chars_cnt < 20:
+        errors.append(f"characters.json: expected >=20 characters with curated lore.facts, got {fact_chars_cnt}")
+    for req_fcid in (37, 5, 1002, 38, 156):
+        if not ((char_by_id.get(req_fcid, {}).get("lore") or {}).get("facts")):
+            errors.append(f"characters.json: expected curated lore.facts on character #{req_fcid}")
     if len(chapters) != 46:
         errors.append(f"walkthrough.json: expected 46 chapters, got {len(chapters)}")
     if len(wt.get("roster", [])) != 62:
@@ -1397,12 +1433,21 @@ def main() -> int:
         errors.append(f"regions.json: expected >= 9 inaccessible/unfinished-story places, got {inaccessible_count}")
     reg_by_id = {r.get("id"): r for r in reg_list}
     welt_places = {pl.get("id"): pl for pl in (reg_by_id.get("welt", {}).get("places") or [])}
-    il_pl = welt_places.get("welt_il_bandits") or {}
+    saura_pl = welt_places.get("welt_saura") or {}
     verje_pl = welt_places.get("welt_verje") or {}
-    if il_pl.get("mapId") != "BM02" or (il_pl.get("x"), il_pl.get("y")) != (47.2, 85.4):
-        errors.append(f"regions.json: welt.welt_il_bandits expected BM02 at (47.2, 85.4), got {il_pl}")
-    if 122 not in (verje_pl.get("characterIds") or []):
-        errors.append("regions.json: welt.welt_verje must include Marlon (#122)")
+    bv_pl = welt_places.get("welt_bandit_valley") or {}
+    if saura_pl.get("mapId") != "BM01" or (saura_pl.get("x"), saura_pl.get("y")) != (40.6, 72.1):
+        errors.append(f"regions.json: welt.welt_saura expected BM01 at (40.6, 72.1), got {saura_pl}")
+    if (verje_pl.get("x"), verje_pl.get("y")) != (45.5, 80.5) or 122 not in (verje_pl.get("characterIds") or []):
+        errors.append(f"regions.json: welt.welt_verje expected (45.5, 80.5) with Marlon (#122), got {verje_pl}")
+    if bv_pl.get("mapId") != "BM02" or (bv_pl.get("x"), bv_pl.get("y")) != (47.2, 85.4):
+        errors.append(f"regions.json: welt.welt_bandit_valley expected BM02 at (47.2, 85.4), got {bv_pl}")
+    if any(pl.get("mapId") == "BM08" for pl in welt_places.values()):
+        errors.append("regions.json: welt must not contain Shrine of Neuron (BM08)")
+    isla_places = {pl.get("id"): pl for pl in (reg_by_id.get("isla", {}).get("places") or [])}
+    neuron_pl = isla_places.get("isla_neuron") or {}
+    if neuron_pl.get("mapId") != "BM08" or (neuron_pl.get("x"), neuron_pl.get("y")) != (44.2, 64.5):
+        errors.append(f"regions.json: isla.isla_neuron expected BM08 at (44.2, 64.5), got {neuron_pl}")
     reeve_reg = reg_by_id.get("reeve", {})
     if 122 in (reeve_reg.get("characterIds") or []) or any((pl.get("mapId") == "BM108") for pl in (reeve_reg.get("places") or [])):
         errors.append("regions.json: reeve must not include Marlon (#122) or BM108")

@@ -103,6 +103,12 @@ export interface CharacterLoreQuote {
 	text: LocalizedText;
 }
 
+export interface CharacterLoreFact {
+	title: LocalizedText;
+	text: LocalizedText;
+	dialogueRef?: { fileId: string; sceneId: number } | null;
+}
+
 export interface CharacterLore {
 	origin: LocalizedText;
 	roleSummary: LocalizedText;
@@ -110,6 +116,7 @@ export interface CharacterLore {
 	storyArc: LocalizedText;
 	endingNote?: LocalizedText | null;
 	notableQuotes: CharacterLoreQuote[];
+	facts?: CharacterLoreFact[];
 }
 
 export interface CharacterGrowths {

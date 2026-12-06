@@ -2444,6 +2444,459 @@ def _clean_quote_text(s: str) -> str:
     return re.sub(r"\s+", " ", (s or "").replace("\r", " ").replace("\n", " ")).strip()
 
 
+def _fact(
+    title: tuple[str, str, str],
+    text: tuple[str, str, str],
+    file_id: str | None = None,
+    scene_id: int | None = None,
+) -> dict[str, Any]:
+    out: dict[str, Any] = {
+        "title": {"en": title[0], "ja": title[1], "vi": title[2]},
+        "text": {"en": text[0], "ja": text[1], "vi": text[2]},
+    }
+    if file_id and scene_id is not None:
+        out["dialogueRef"] = {"fileId": file_id, "sceneId": scene_id}
+    return out
+
+
+CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
+    37: [
+        _fact(
+            ("Secret Maternal Half-Sister", "隠し姉妹・サーシャとの血縁", "Em gái cùng mẹ khác cha bí mật"),
+            (
+                "In the epilogue farewell, {char:5} notices {char:37} wears a pendant matching {char:1002}’s — revealing {char:37} is the son of {char:1003} and {char:1002} from years before {char:1002} married {char:68}, making {char:5} his younger half-sister.",
+                "エンディングで{char:5}が{char:37}のペンダントに気づき、{char:1003}と{char:1002}のかつての仲から生まれた異父兄妹であることが明かされます。",
+                "Ở màn kết, {char:5} nhận ra mặt dây chuyền của {char:37} giống hệt của {char:1002} — hé lộ {char:37} là con của {char:1003} và {char:1002}, tức anh trai cùng mẹ khác cha của {char:5}.",
+            ),
+            "MG1_GEVMSG44",
+            65993,
+        ),
+        _fact(
+            ("Heir of Salia & *Agneyastra", "サリア王家の血脈と聖剣アグネアストラ", "Huyết thống Salia & Thánh kiếm *Agneyastra"),
+            (
+                "On Map 33 at the Temple of Salia, {char:37} draws the Sacred Sword *Agneyastra and fights beside {char:1}, {char:47}, and {char:49} to shatter {char:255}’s barrier in Map 40.",
+                "第33章のサリア神殿で聖剣アグネアストラを引き抜き、最終決戦では{char:1}・{char:47}・{char:49}と共に{char:255}の結界を打ち破ります。",
+                "Ở Màn 33 tại Thần điện Salia, {char:37} rút thanh *Agneyastra và cùng {char:1}, {char:47}, {char:49} phá lá chắn của {char:255} ở Màn 40.",
+            ),
+        ),
+        _fact(
+            ("Exclusive World Map & Morse Tower", "フリー遭遇戦・モースの塔の専権", "Đặc quyền Tháp Morse & Giao tranh tự do"),
+            (
+                "Only {char:37}’s brigade can enter repeatable World Map monster skirmishes and the 6-floor Morse Tower (Revival Shrine), safely grinding EXP and weapon ★ stars.",
+                "ワールドマップの遭遇戦および全6層のモースの塔（蘇生の神殿）に挑戦できるのは{char:37}隊だけです。",
+                "Chỉ duy nhất đạo quân của {char:37} mới vào được Tháp Morse 6 tầng và các trận giao tranh quái vật tự do.",
+            ),
+        ),
+    ],
+    5: [
+        _fact(
+            ("Secret Older Half-Brother", "隠し兄・ホームズとの関係", "Người anh cùng mẹ khác cha bí mật"),
+            (
+                "At the end of the war, {char:5} realizes {char:37} carries the same pendant as her mother {char:1002} — making {char:37} (son of {char:1003} and {char:1002}) her older maternal half-brother.",
+                "エンディングで{char:37}のペンダントが母{char:1002}のものと同じだと見抜き、彼と異父兄妹である真実に気づきます。",
+                "Sau chiến tranh, {char:5} phát hiện chiếc dây chuyền của {char:37} y hệt của mẹ mình {char:1002} — xác nhận {char:37} là anh trai cùng mẹ khác cha.",
+            ),
+            "MG1_GEVMSG44",
+            447,
+        ),
+        _fact(
+            ("Missing Father & Key Recruitments", "行方不明の父と重要説得", "Người cha mất tích & Các màn thu phục"),
+            (
+                "Her missing father King Lofal returns alive as {char:68}, and {char:5} personally unlocks key allies including {char:74}, {char:21}’s friend {char:25}, and rescuing {char:6} on Map 38.",
+                "行方不明だった父ロファール王は{char:68}として生還。さらに{char:74}・{char:25}・{char:6}ら主要キャラの加入・救出に大きく関わります。",
+                "Vua cha Lofal thất lạc thực chất vẫn sống dưới tên {char:68}; ngoài ra {char:5} giữ vai trò then chốt khi chiêu mộ {char:74}, {char:25} và giải cứu {char:6}.",
+            ),
+            "MG1_GEVMSG44",
+            451,
+        ),
+    ],
+    1002: [
+        _fact(
+            ("Mother of Both Sasha & Holmes", "サーシャとホームズ二人の母", "Mẹ ruột của cả Sasha lẫn Holmes"),
+            (
+                "Before marrying {char:68} (King Lofal) and raising {char:5}, {char:1002} had a past romance with {char:1003} — making her the biological mother of {char:37} as well.",
+                "{char:68}（ロファール王）に嫁ぎ{char:5}を産む前、若き日の{char:1003}との間に{char:37}を授かっていたため、二人の実母にあたります。",
+                "Trước khi kết hôn cùng {char:68} và sinh ra {char:5}, {char:1002} từng có mối tình với {char:1003} — bà chính là mẹ ruột của cả {char:37}.",
+            ),
+            "MG1_GEVMSG44",
+            455,
+        ),
+    ],
+    1003: [
+        _fact(
+            ("Father of Holmes & Old Flame of Queen Liza", "ホームズの父にしてリーザ王妃の元恋人", "Cha ruột của Holmes & Mối tình xưa với Liza"),
+            (
+                "Though stern toward {char:37} in public (to the amusement of {char:38}), {char:1003} quietly treasures his son; his past bond with {char:1002} makes {char:5} {char:37}’s younger half-sister.",
+                "表向きは{char:37}に厳しい態度をとりますが誇りに思っており、かつて愛した{char:1002}との間に{char:37}をもうけています。",
+                "Ngoài mặt nghiêm khắc với {char:37} (như {char:38} hay trêu), {char:1003} rất tự hào về con trai; mối tình năm xưa với {char:1002} cũng nối huyết thống giữa {char:37} và {char:5}.",
+            ),
+            "MB1_MB147",
+            0,
+        ),
+    ],
+    38: [
+        _fact(
+            ("Secret Half-Sister Sierra", "異母妹・シエラとの幼少期の記憶", "Em gái cùng cha khác mẹ Sierra"),
+            (
+                "{char:156} is actually {char:38}’s younger half-sister from their father’s side — back in Il Village she once sang lullabies to calm young {char:38} when bullies teased his Zoan heritage.",
+                "{char:156}は同じ父を持つ異母妹であり、幼い頃に村でいじめられた{char:38}へ子守唄を歌ってくれた存在です。",
+                "{char:156} thực chất là em gái cùng cha khác mẹ của {char:38} — thuở nhỏ từng hát ru an ủi anh khi bị bạn bè trêu chọc gốc gác Zoa.",
+            ),
+            "MB1_MB147",
+            1,
+        ),
+        _fact(
+            ("Son of Swordmaster Yoda & *Dullahan Revival", "剣聖ヨーダの息子と魔剣デュラハン", "Con trai Kiếm Thánh Yoda & Kiếm *Dullahan"),
+            (
+                "Il Village’s legendary master {char:69} is {char:38}’s father; if {char:38} falls carrying *Dullahan without {char:156} in the army, she triggers a secret resurrection arc!",
+                "イルの村の達人{char:69}は{char:38}の父。もし{char:156}未加入の状態で魔剣デュラハンを持って戦死すると特別な蘇生イベントが発生します。",
+                "Kiếm Thánh {char:69} ở làng Il là cha của {char:38}; nếu {char:38} tử trận khi cầm *Dullahan mà chưa có {char:156}, sự kiện hồi sinh ẩn sẽ kích hoạt.",
+            ),
+            "MB1_MB124",
+            1,
+        ),
+    ],
+    156: [
+        _fact(
+            ("Half-Sister of Shigen & Maios’s Elder Daughter", "シゲンの異母妹・マイオスの長女", "Em gái cùng cha khác mẹ của Shigen"),
+            (
+                "Shares a father with {char:38} and grew up alongside {char:22} as the elder daughter of High Priest Maios of the Holy Water Shrine before mastering Zoa black-magic Rewarp.",
+                "{char:38}の異母妹であり、水の神殿の大司祭マイオスの娘（{char:22}の姉または縁者）としての背景も持ちます。",
+                "Là em gái cùng cha khác mẹ của {char:38} và là trưởng nữ của Đại tư tế Maios tại Thần điện Nước trước khi học phép dịch chuyển Rewarp.",
+            ),
+            "MB1_MB52",
+            4,
+        ),
+    ],
+    69: [
+        _fact(
+            ("Father of Shigen & Mentor of 9 Skill Dojos", "シゲンの父・9スキル道場の師", "Cha của Shigen & Võ sư của 9 Võ Đường"),
+            (
+                "Revealed on Map 30 in Il Village to be the quiet swordmaster father of {char:38}, passing down Astra and guarding the 9 combat-skill training halls.",
+                "第30章のイルの村で{char:38}の父親であることが明かされ、秘剣・流星の使い手にして9つの奥義道場を守護しています。",
+                "Ở Màn 30 tại làng Il, {char:69} được tiết lộ là cha ruột của {char:38}, truyền lại tuyệt kỹ Astra và canh giữ 9 võ đường.",
+            ),
+            "MB1_MB124",
+            1,
+        ),
+    ],
+    10: [
+        _fact(
+            ("True Identity: Princess Maeve", "正体はリーヴェ王女メーヴ", "Thân thế thật: Công chúa Maeve xứ Reeve"),
+            (
+                "Though disguised as a modest priestess beside {char:8} and {char:65} on Map 2, {char:10} is Princess Maeve of Reeve — one of the Four Maidens of Yutona linked to {char:1}.",
+                "第2章では{char:8}・{char:65}と暮らすシスターを装っていますが、真の正体は{char:1}と縁深いリーヴェのメーヴ王女です。",
+                "Dù ẩn thân làm nữ tu bên {char:8} và {char:65} ở Màn 2, {char:10} thực chất là Công chúa Maeve xứ Reeve và là một trong Tứ Thánh Nữ.",
+            ),
+            "MG1_GEVMSG33",
+            334,
+        ),
+    ],
+    1: [
+        _fact(
+            ("Wielder of *Varunastra & Childhood Friends", "聖剣バルナストラと幼馴染の絆", "Chủ nhân *Varunastra & Tình bạn thời thơ ấu"),
+            (
+                "Lifelong friends with {char:37} and guided by faithful retainer {char:1001}, {char:1} claims *Varunastra in Map 37 and unites with {char:37}, {char:47}, and {char:49} to vanquish {char:255}.",
+                "{char:37}とは無二の親友であり、忠臣{char:1001}に支えられながら第37章で聖剣バルナストラを覚醒させ{char:255}に挑みます。",
+                "Là bạn tri kỷ từ nhỏ của {char:37} dưới sự phò tá của {char:1001}, {char:1} rút thanh *Varunastra ở Màn 37 và cùng {char:37}, {char:47}, {char:49} hạ {char:255}.",
+            ),
+        ),
+    ],
+    7: [
+        _fact(
+            ("Son of Sage Alfred & Brother of Mel", "賢者アルフレッドの息子・メルの兄", "Con trai Hiền triết Alfred & Anh của Mel"),
+            (
+                "Late-game interludes reveal Sage {char:83} is the biological father of both {char:7} and Troubadour {char:21} — grandfather Eisenbach raised them in Welt after {char:83} vanished.",
+                "終盤イベントで賢者{char:83}が{char:7}と{char:21}の実父であったことが判明し、親子・兄妹の感動的な再会が描かれました。",
+                "Ở hồi cuối, Hiền triết {char:83} được xác nhận chính là cha ruột của cả {char:7} lẫn {char:21}.",
+            ),
+            "MG1_GEVMSG37",
+            372,
+        ),
+    ],
+    21: [
+        _fact(
+            ("Daughter of Alfred & Sister of Maruj", "アルフレッドの娘・マリュージュの妹", "Con gái Hiền triết Alfred & Em gái Maruj"),
+            (
+                "Discovers on the continent that legendary Sage {char:83} is her father alongside older brother {char:7}; visiting her grandfather’s Mars Temple with {char:21} also unlocks a *Magic Staff event.",
+                "実父が賢者{char:83}で{char:7}が兄であると知り、マルス神殿イベントを通じて☆魔力の杖も入手できます。",
+                "Phát hiện mình là con gái của Hiền triết {char:83} và em gái của {char:7}; đồng thời có sự kiện tại Đền Mars nhận gậy *Magic Staff.",
+            ),
+            "MG1_GEVMSG37",
+            372,
+        ),
+    ],
+    83: [
+        _fact(
+            ("Secret Father of Maruj & Mel", "マリュージュとメルの実父", "Cha ruột bí mật của Maruj & Mel"),
+            (
+                "Decades of guarding {char:47} and mourning old tragedies kept {char:83} apart from his children {char:7} and {char:21} until their reunion late in the war.",
+                "{char:47}を守りながら過去の過ちを背負っていたため長らく離れて暮らしていましたが、終盤で実子{char:7}と{char:21}に再会します。",
+                "Vì mải bảo hộ {char:47} và mang mặc cảm quá khứ nên {char:83} phải xa cách hai con ruột {char:7} và {char:21} tới tận cuối cuộc chiến.",
+            ),
+            "MG1_GEVMSG37",
+            372,
+        ),
+    ],
+    68: [
+        _fact(
+            ("True King Lofal of Welt", "行方不明のウェルト王ロファール", "Vua Lofal mất tích của vương quốc Welt"),
+            (
+                "Believed killed at the Battle of Balt, King Lofal survived in disguise as {char:68} — eventually reuniting with daughter {char:5} and wife {char:1002} at the war’s end.",
+                "バルト戦役で戦死したと思われていましたが{char:68}として生き延びており、終戦時に愛娘{char:5}と妃{char:1002}の元へ帰還します。",
+                "Từng bị cho là đã tử trận ở Balt, Vua Lofal vẫn sống sót dưới thân phận {char:68} và đoàn tụ cùng công chúa {char:5} và vương hậu {char:1002}.",
+            ),
+            "MG1_GEVMSG44",
+            451,
+        ),
+    ],
+    65: [
+        _fact(
+            ("Dancer Transformation & *Defense Staff Chain", "踊り子イベント・☆守護の杖", "Chuỗi sự kiện Vũ công & Gậy *Defense Staff"),
+            (
+                "Rescuing {char:65} with {char:8} on Map 2, rescuing her again in Oaks’ tavern (Map 14), and returning to Verje unlocks her unique Dancer class and the priceless *Defense Staff.",
+                "第2章での救出後、第14章オークス酒場とヴェルジェでの連続イベントを経ることで踊り子への転職と☆守護の杖を習得できます。",
+                "Cứu {char:65} cùng {char:8} ở Màn 2, giải thoát lần nữa tại Oaks (Màn 14) rồi quay lại Verje sẽ giúp cô thăng cấp Vũ công và nhận *Defense Staff.",
+            ),
+        ),
+    ],
+    8: [
+        _fact(
+            ("Sworn Protector of Plum & Julia", "プラムとジュリアの護衛役", "Người bảo hộ tận tụy của Plum & Julia"),
+            (
+                "Braves Yazam’s bandits on Map 2 to safeguard {char:65} and train {char:9}, anchoring several hidden Verje and Oaks events for {char:65}.",
+                "第2章で山賊から{char:65}や{char:9}を守り抜き、以降もヴェルジェやオークスでの{char:65}関連イベントに関わります。",
+                "Lăn xả cứu {char:65} khỏi sơn tặc ở Màn 2 bên cạnh {char:9}, đóng vai trò kích hoạt nhiều cảnh sự kiện của {char:65}.",
+            ),
+        ),
+    ],
+    12: [
+        _fact(
+            ("Scripted Betrayal & Secret Impact on Kate", "離反とケイトへの影響", "Sự kiện phản bội & Ảnh hưởng tới Kate"),
+            (
+                "Despite joining Runan on Map 5, {char:12} betrays the army before Map 31 as a boss. Crucially, if {char:6} is sent to {char:37}’s squad at Split 3, she defects with {char:12} until {char:5} rescues her on Map 38!",
+                "第31章で裏切り敵将となりますが、第3回分岐で{char:6}を{char:37}隊へ入れておくと彼女も連動離脱し、第38章で{char:5}による救出が必要になります。",
+                "Đến Màn 31, {char:12} phản bội theo tà giáo. Lưu ý cực quan trọng: nếu giao {char:6} cho đội {char:37} ở lần chia quân 3, cô sẽ bỏ đi theo {char:12} tới tận Màn 38.",
+            ),
+        ),
+    ],
+    6: [
+        _fact(
+            ("Split 3 Route Trap with Zieg", "第3回編成分岐の重要注意点", "Bẫy chia quân lần 3 liên quan tới Zieg"),
+            (
+                "Keep {char:6} in {char:1}’s army at Split 3 unless you want a challenge: if placed with {char:37}, she leaves after {char:12}’s betrayal and spawns endangered on Map 38 needing {char:5} to talk to her.",
+                "{char:12}の裏切り後に{char:37}隊へ配置していると一時離脱し、第38章で{char:5}で話しかけて救出する展開になります。",
+                "Nếu xếp {char:6} sang đội {char:37} ở lần chia quân 3, cô sẽ rời đội theo {char:12} và xuất hiện trong tình thế nguy cấp tại Màn 38 (cần {char:5} thu phục lại).",
+            ),
+        ),
+    ],
+    31: [
+        _fact(
+            ("Most Intricate Secret Chain in Lieberia", "リーベリア最難関の隠し加入イベント", "Chuỗi chiêu mộ ẩn phức tạp nhất game"),
+            (
+                "Recruiting {char:31} requires buying Verje’s *Herb / *Gold Amulet, gifting through {char:3} and {char:4}, rescuing her family’s village in Map 23, and surviving Map 25 — though {char:3} can also depart with her after Razelia!",
+                "{char:3}や{char:4}を通じてお守りイベントを進め第23章の村を救う必要があり、ラゼリア解放後に{char:3}が彼女と共に離脱する分岐も存在します。",
+                "Chiêu mộ {char:31} đòi hỏi một chuỗi dài tặng bùa qua {char:3} và {char:4}, cứu làng ở Màn 23; sau giải phóng Razelia, {char:3} có thể chọn rời quân cùng cô.",
+            ),
+            "MG1_GEVMSG66",
+            65726,
+        ),
+    ],
+    3: [
+        _fact(
+            ("Optional Razelia Departure for Letena", "レティーナのためのラゼリア離脱分岐", "Nhánh rời quân vì Letena sau Razelia"),
+            (
+                "If you complete every step of {char:31}’s secret quest, {char:3} asks to leave the Liberation Army peacefully once his homeland Razelia is freed so he can stay with {char:31}.",
+                "{char:31}加入イベントを完遂していると、故郷ラゼリア奪還後に彼女を守るため軍を離れる感動的なイベントが発生します。",
+                "Nếu hoàn tất chuỗi sự kiện của {char:31}, ngay sau khi quê nhà Razelia giải phóng, {char:3} có thể xin xuất ngũ để chăm sóc cho {char:31}.",
+            ),
+            "MG1_GEVMSG66",
+            65726,
+        ),
+    ],
+    4: [
+        _fact(
+            ("Secret Gift Helper for Kreiss & Letena", "クライスとレティーナへの橋渡し", "Cầu nối giữa Kreiss và Letena"),
+            (
+                "Helps rival friend {char:3} deliver Verje gifts in {char:31}’s recruitment chain and joins {char:3} outside Razelia to recruit {char:36} on Map 26A house (7, 6).",
+                "{char:3}をからかいながらも{char:31}イベントを支え、第26章Aでは民家(7, 6)で{char:36}を仲間にできます。",
+                "Luôn kề vai sát cánh cùng {char:3} trong chuỗi quà tặng cho {char:31} và giúp chiêu mộ {char:36} tại nhà (7, 6) Màn 26A.",
+            ),
+        ),
+    ],
+    74: [
+        _fact(
+            ("Non-Lethal Vow & Luca’s Bonus Bow", "不殺の誓いと弟ルカからのボーナス", "Lời thề bất sát & Cây cung tặng kèm của Luca"),
+            (
+                "Never finishes off human foes (Always leaves them at 1 HP!), making {char:74} safe for weakening bosses cleanly. Have her brother {char:44} visit Map 4 house (2, 2) first for a Wooden Bow before {char:5} recruits her!",
+                "人間敵にトドメを刺せない固有仕様（HP1残し）を持つため削り役に最適。第4章の民家(2, 2)は先に弟{char:44}で訪れるのが得策です。",
+                "{char:74} luôn chừa lại 1 HP cho kẻ địch là con người nên cực tốt để nhường EXP. Ở Màn 4, hãy cho em trai {char:44} ghé nhà (2, 2) trước rồi dùng {char:5} thu phục cô!",
+            ),
+        ),
+    ],
+    44: [
+        _fact(
+            ("Younger Brother of Raquel", "弓聖ラケルの弟", "Em trai của nữ cung thủ Raquel"),
+            (
+                "Sending {char:44} into house (2, 2) on Map 4 earns a free Wooden Bow from {char:74} without ending the recruitment trigger — {char:5} or {char:1} can recruit her right after.",
+                "第4章の民家(2, 2)へ姉{char:74}の勧誘前に訪問すると、追加で木の弓を受け取ることができます。",
+                "Nếu cho {char:44} ghé nhà (2, 2) ở Màn 4 trước khi {char:5} hoặc {char:1} tới, chị gái {char:74} sẽ tặng riêng một cây cung Wooden Bow.",
+            ),
+        ),
+    ],
+    13: [
+        _fact(
+            ("30,000G Tax Warning on Map 9!", "第9章での30,000G半分盗難トラップ", "Cảnh báo mất 50% ngân quỹ ở Màn 9!"),
+            (
+                "Hold less than 30,000G before finishing Map 9 if recruiting {char:13}, or he pockets half of your gold on the spot! His unique Transform command also lets him copy any ally’s sprite and class temporarily.",
+                "第9章で所持金30,000G以上のまま仲間にすると半分持っていかれる仕掛けあり。「へんしん」で一時的に仲間のクラスへ化けることも可能です。",
+                "Nhớ tiêu bớt dưới 30.000G trước khi thu phục {char:13} ở Màn 9 kẻo bị anh chàng lấy nửa số tiền! Kỹ năng Transform cho phép hóa trang thành đồng minh khác.",
+            ),
+        ),
+    ],
+    122: [
+        _fact(
+            ("Hosts the First Verje Army Pick", "第1回・ヴェルジェ志願兵選択の仲介者", "Người chủ trì màn chọn tướng Verje đầu tiên"),
+            (
+                "After welcoming {char:1} and {char:5} to Verje following Map 1, {char:122} grants you one pick from four loyal recruits: {char:16}, {char:39}, {char:43}, or {char:44}.",
+                "第1章後、{char:1}と{char:5}をヴェルジェへ迎え入れ、{char:16}・{char:39}・{char:43}・{char:44}の4人から1名を選ぶ最初の分岐を提供します。",
+                "Sau Màn 1, {char:122} đón {char:1} và {char:5} về Verje rồi mời chọn 1 trong 4 tướng tiếp viện đầu tiên: {char:16}, {char:39}, {char:43}, hoặc {char:44}.",
+            ),
+        ),
+    ],
+    28: [
+        _fact(
+            ("Fort Balt Canto Scroll & Map 34 Recruitment", "バルト再移動の書・ハガー説得", "Sách Canto Scroll & Thu phục Hagar"),
+            (
+                "Visiting {char:1012} at Map 18 house (12, 12) with {char:28} rewards a precious Canto Scroll (Re-Move), and on Map 34 {char:28} personally recruits ballistician {char:77}.",
+                "第18章(12, 12)の{char:1012}の家を{char:28}で訪ねると「再移動の書」を授かり、第34章では旧友{char:77}の説得にも不可欠です。",
+                "Đưa {char:28} ghé nhà của {char:1012} tại (12, 12) Màn 18 sẽ nhận sách Canto Scroll; tới Màn 34 {char:28} cũng là người duy nhất thu phục được {char:77}.",
+            ),
+            "MB1_MB17",
+            6,
+        ),
+    ],
+    1012: [
+        _fact(
+            ("Fort Balt’s Canto Scroll Housekeeper", "バルトの民家で再移動の書を託す女性", "Chủ nhân ngôi nhà tặng Canto Scroll ở Balt"),
+            (
+                "Gives {char:28} a piece of her mind when he turns up at her Map 18 house (12, 12), yet still hands over the prized Canto Scroll (Re-Move) for his troop.",
+                "第18章(12, 12)の民家へ{char:28}が顔を出した際、皮肉を言いつつも貴重な「再移動の書」を託してくれます。",
+                "Ghé thăm nhà {char:1012} tại (12, 12) Màn 18 bằng {char:28} sẽ được nghe màn trách móc thẳng thắn trước khi nhận sách kỹ năng Canto Scroll.",
+            ),
+            "MB1_MB17",
+            6,
+        ),
+    ],
+    22: [
+        _fact(
+            ("Older Sister of Fire Prodigy Rishel", "炎の天才魔道士リシェルの姉", "Chị gái của thiên tài Hỏa pháp sư Rishel"),
+            (
+                "Braves exile across Granada and Welt to watch over her hotheaded younger brother {char:35} and track news of their missing friend Maeve ({char:10}).",
+                "やんちゃな弟{char:35}や幼馴染メーヴ（{char:10}）を案じながら、リュナン軍の主戦魔道士として戦線を支えます。",
+                "Là người chị điềm đạm luôn dõi theo em trai nóng nảy {char:35} và cùng đi tìm tin tức công chúa Maeve ({char:10}).",
+            ),
+        ),
+    ],
+    35: [
+        _fact(
+            ("Younger Brother of Meriel & *Sunflame Owner", "メリエルの弟・専用魔法★サンフレイム", "Em trai của Meriel & Chủ nhân phép *Sunflame"),
+            (
+                "A proud Salian noble saved by {char:37} and {char:13} in Map 23; {char:35} wields the exclusive *Sunflame tome (grants massive +Def!) alongside his sister {char:22}.",
+                "第23章で{char:37}や{char:13}に救出され、姉{char:22}と合流。守備大幅上昇の専用魔法★サンフレイムを操ります。",
+                "Sau khi được {char:37} và {char:13} giải cứu ở Màn 23, {char:35} đoàn tụ với chị gái {char:22} cùng quyển phép *Sunflame tăng thủ cực mạnh.",
+            ),
+        ),
+    ],
+    85: [
+        _fact(
+            ("Devoted Brother Seeking Sister Renee", "姉レネを捜し続けるブラードの剣士", "Người em trai tìm chị Renee suốt hành trình"),
+            (
+                "Crosses seas with {char:37} solely to rescue his abducted sister {char:30} — finally reuniting after freeing Granada on Map 29.",
+                "さらわれた姉{char:30}を救い出すためだけに{char:37}の船へ乗り込み、第29章のグラナダ奪還でついに再会を果たします。",
+                "Lên tàu cùng {char:37} với tâm nguyện duy nhất là cứu chị gái {char:30}, cuối cùng đoàn tụ sau trận giải phóng Granada ở Màn 29.",
+            ),
+            "MB1_MB146",
+            3,
+        ),
+    ],
+    30: [
+        _fact(
+            ("Younger Sister Lyria & Brother Attrom", "妹リリアと弟アトロムの姉", "Chị gái của Lyria và Attrom"),
+            (
+                "Protects villagers along Leda alongside younger sister {char:75}, tearing up joyfully when reunited with brother {char:85} after Map 29.",
+                "妹{char:75}と共に人々のために祈り続け、第29章後に弟{char:85}との感動的な再会を遂げます。",
+                "Cầu nguyện và bảo vệ dân làng bên em gái {char:75}, rồi vỡ òa khi gặp lại em trai {char:85} sau Màn 29.",
+            ),
+            "MB1_MB146",
+            3,
+        ),
+    ],
+    20: [
+        _fact(
+            ("Fire Dragon Maiden Sheltered by Pirates", "炎の竜の巫女・ホームズ隊の家族", "Thánh nữ Hỏa Long của hải đoàn Holmes"),
+            (
+                "Watched over like family by {char:37}, {char:29}, and {char:53}, {char:20} holds the Fire Dragon’s seal — and if she uses her *Salia ring recklessly early on, dragons burn through enemies in Map 8!",
+                "{char:37}・{char:29}・{char:53}らに見守られて育った炎の巫女。第8章で危険を顧みずサリアの指輪に祈る象徴的な場面を持ちます。",
+                "Được {char:37}, {char:29} và {char:53} chở che như người nhà, {char:20} mang ấn ký Hỏa Long thức tỉnh vào thời khắc sinh tử.",
+            ),
+        ),
+    ],
+    47: [
+        _fact(
+            ("Cut 3rd Protagonist in MG1_GMCHAP01", "幻の第3主人公・セネト編の名残", "Nhân vật chính tuyến thứ 3 bị cắt trong ROM"),
+            (
+                "Banner strings inside MG1_GMCHAP01 reveal {char:47} and {char:49} once had a 5-chapter playable campaign of their own before arriving fully promoted with {char:83} in Map 40.",
+                "ROM内の章見出しデータ（MG1_GMCHAP01）には、最終章で{char:83}・{char:49}と共に現れる{char:47}専用の「セネト編」構想が残っています。",
+                "Dữ liệu chương còn sót trong MG1_GMCHAP01 cho thấy {char:47} và {char:49} từng có 5 chương truyện riêng trước khi nhập hội cùng {char:83} ở Màn 40.",
+            ),
+            "MG1_GMCHAP01",
+            31,
+        ),
+    ],
+    49: [
+        _fact(
+            ("Earth Maiden & Co-Star of Sennet’s Tale", "地の竜の巫女・幻のセネト編ヒロイン", "Thánh nữ Địa Long bên cạnh Sennet"),
+            (
+                "Protected since infancy by sage {char:83} alongside {char:47}, joining at the climax with her Sacred Sword *Salia to seal {char:255}.",
+                "大賢者{char:83}の庇護のもと{char:47}と共に成長し、最終決戦では聖剣サリアを携えて{char:255}に立ち向かいます。",
+                "Lớn lên dưới sự bảo bọc của hiền triết {char:83} cùng {char:47}, tham gia trận cuối cùng thanh Thánh kiếm *Salia.",
+            ),
+        ),
+    ],
+    63: [
+        _fact(
+            ("Three Royal Princes of Canaan", "カナン三兄弟の末弟", "Em út trong Tam Hoàng tử xứ Canaan"),
+            (
+                "Youngest son of King {char:179} and brother to {char:129} and {char:147}, choosing a tragic soldier’s stand in Map 35 rather than surrendering to {char:139}’s schemes.",
+                "{char:179}王の末子にして{char:129}・{char:147}の弟。{char:139}の陰謀に抗いながら第35章リーヴェ王宮で誇りある最期を選びます。",
+                "Hoàng tử út của Vua {char:179} (em của {char:129} và {char:147}), chấp nhận tử chiến kiêu hãnh ở Màn 35 trước mưu đồ của {char:139}.",
+            ),
+        ),
+    ],
+    147: [
+        _fact(
+            ("Canaan’s Unyielding Shield Brother", "カナンの盾・バルバロッサ将軍", "Lá chắn thép của Hoàng gia Canaan"),
+            (
+                "Brother to {char:129} and {char:63} under King {char:179}; commands Fort Balt with his Black Knights on Map 18 out of strict duty rather than cruelty.",
+                "{char:129}や{char:63}の兄弟であり{char:179}王への忠誠を貫く武人。第18章バルト要塞で堂々たる防衛戦を展開します。",
+                "Anh em cùng dòng máu với {char:129} và {char:63} dưới trướng Vua {char:179}; trấn giữ Pháo đài Balt ở Màn 18 vì danh dự kỵ sĩ.",
+            ),
+        ),
+    ],
+    129: [
+        _fact(
+            ("Crown Prince of Canaan & Father’s War", "カナン長兄・バハヌーク王の遺志", "Thái tử Canaan bị kẹt giữa chữ Hiếu và Chiến tranh"),
+            (
+                "Eldest son of {char:179} and brother of {char:147} and {char:63}, striving behind the scenes to preserve peace even as {char:139} drags Canaan to war.",
+                "{char:179}王の長男・{char:147}や{char:63}の兄として、{char:139}の暗躍による悲劇を食い止めようと奔走しました。",
+                "Trưởng tử của Vua {char:179} (anh của {char:147} và {char:63}), nỗ lực tìm đường hòa giải dù {char:139} đẩy Canaan vào vòng xoáy chiến tranh.",
+            ),
+        ),
+    ],
+}
+
+
 def extract_notable_quotes(
     ch: dict[str, Any],
     dlg_files_dir: Path,
@@ -2547,7 +3000,8 @@ def attach_character_lore(
             quote_chars += 1
             total_quotes += len(quotes)
 
-        ch["lore"] = {
+        facts = CHARACTER_FACTS.get(cid)
+        lore_obj: dict[str, Any] = {
             "origin": base["origin"],
             "roleSummary": base["roleSummary"],
             "biography": base["biography"],
@@ -2555,4 +3009,7 @@ def attach_character_lore(
             "endingNote": base.get("endingNote"),
             "notableQuotes": quotes,
         }
+        if facts:
+            lore_obj["facts"] = facts
+        ch["lore"] = lore_obj
     return quote_chars, total_quotes

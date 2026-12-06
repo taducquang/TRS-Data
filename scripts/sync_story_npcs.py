@@ -14,6 +14,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+from character_lore_data import CHARACTER_FACTS
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 STATIC_DIR = REPO_ROOT / "static"
 DATA_DIR = STATIC_DIR / "data"
@@ -566,6 +568,17 @@ def build_npc_record(
         ]
     )
 
+    lore_obj: dict[str, Any] = {
+        "origin": spec["origin"],
+        "roleSummary": spec["roleSummary"],
+        "biography": spec["biography"],
+        "storyArc": spec["storyArc"],
+        "endingNote": spec["endingNote"],
+        "notableQuotes": notable_quotes,
+    }
+    if CHARACTER_FACTS.get(spec["id"]):
+        lore_obj["facts"] = CHARACTER_FACTS[spec["id"]]
+
     return {
         "id": spec["id"],
         "name": spec["name"],
@@ -600,14 +613,7 @@ def build_npc_record(
         "promotion": None,
         "joinInfo": None,
         "walkthrough": None,
-        "lore": {
-            "origin": spec["origin"],
-            "roleSummary": spec["roleSummary"],
-            "biography": spec["biography"],
-            "storyArc": spec["storyArc"],
-            "endingNote": spec["endingNote"],
-            "notableQuotes": notable_quotes,
-        },
+        "lore": lore_obj,
     }
 
 
