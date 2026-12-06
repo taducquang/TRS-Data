@@ -1,7 +1,8 @@
 <script lang="ts">
+	import { tick } from 'svelte';
 	import { base } from '$app/paths';
-	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
+	import { pushHash, readHash, scrollToAnchor } from '$lib/utils/hashNav';
 	import {
 		Archive,
 		ChevronRight,
@@ -33,6 +34,8 @@
 	let characters = $state<Character[]>([]);
 	let activeFileId = $state('MB1_MB0');
 	let activeFile = $state<DialogueFile | null>(null);
+	let activeSceneNum = $state<number | null>(null);
+	let pendingScrollScene = $state<number | null>(null);
 	let inspectedChar = $state<Character | null>(null);
 
 	let fileSearch = $state('');
@@ -57,6 +60,7 @@
 				if (idx.length > 0 && !idx.some((d) => d.id === activeFileId)) {
 					activeFileId = idx[0].id;
 				}
+				applyHashFromLocation();
 			} catch (e) {
 				if (!cancelled) error = e instanceof Error ? e.message : t('app.error');
 			} finally {
@@ -88,12 +92,55 @@
 		return byStem?.id ?? null;
 	}
 
+	function applyHashFromLocation() {
+		if (dialogueIndex.length === 0) return;
+		const h = readHash();
+		if (!h) {
+			const qFile = page.url.searchParams.get('file');
+			if (qFile) {
+				const resolved = resolveFileQuery(qFile, dialogueIndex);
+				if (resolved) activeFileId = resolved;
+			}
+			activeSceneNum = null;
+			return;
+		}
+		const lower = h.toLowerCase();
+		if (lower === 'all') {
+			groupFilter = 'ALL';
+			return;
+		}
+		if (lower === 'story' || lower === 'world' || lower === 'system' || lower === 'unused') {
+			groupFilter = lower as DialogueGroup;
+			return;
+		}
+		const bareScene = /^scene-(\d+)$/i.exec(h);
+		if (bareScene) {
+			const sn = Number(bareScene[1]);
+			activeSceneNum = sn;
+			pendingScrollScene = sn;
+			return;
+		}
+		const fileScene = /^([^/]+)\/scene-(\d+)$/i.exec(h);
+		if (fileScene) {
+			const resolved = resolveFileQuery(fileScene[1], dialogueIndex);
+			const sn = Number(fileScene[2]);
+			if (resolved) activeFileId = resolved;
+			activeSceneNum = sn;
+			pendingScrollScene = sn;
+			return;
+		}
+		const resolvedFile = resolveFileQuery(h, dialogueIndex);
+		if (resolvedFile) {
+			activeFileId = resolvedFile;
+			activeSceneNum = null;
+		}
+	}
+
 	$effect(() => {
-		const qFile = page.url.searchParams.get('file');
-		if (!qFile || dialogueIndex.length === 0) return;
-		const resolved = resolveFileQuery(qFile, dialogueIndex);
-		if (resolved && resolved !== activeFileId) {
-			activeFileId = resolved;
+		if (!fileLoading && activeFile && pendingScrollScene != null) {
+			const targetId = `scene-${pendingScrollScene}`;
+			pendingScrollScene = null;
+			void tick().then(() => scrollToAnchor(targetId));
 		}
 	});
 
@@ -118,13 +165,21 @@
 		};
 	});
 
+	function selectGroup(grp: DialogueGroup) {
+		groupFilter = grp;
+		pushHash(grp === 'ALL' ? 'all' : grp);
+	}
+
 	function selectFile(id: string) {
 		activeFileId = id;
-		goto(`${base}/dialogues/?file=${encodeURIComponent(id)}`, {
-			replaceState: true,
-			noScroll: true,
-			keepFocus: true
-		});
+		activeSceneNum = null;
+		pushHash(id);
+	}
+
+	function selectScene(sceneNum: number) {
+		activeSceneNum = sceneNum;
+		pushHash(`${activeFileId}/scene-${sceneNum}`);
+		scrollToAnchor(`scene-${sceneNum}`);
 	}
 
 	function classifyFile(d: DialogueIndexEntry): Exclude<DialogueGroup, 'ALL'> {
@@ -376,7 +431,7 @@
 							] as grp}
 								<button
 									type="button"
-									onclick={() => (groupFilter = grp.id as DialogueGroup)}
+									onclick={() => selectGroup(grp.id as DialogueGroup)}
 									class="rounded-md border px-2 py-1 transition-colors {groupFilter === grp.id
 										? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
 										: 'border-trs-border bg-trs-surface-alt text-trs-muted hover:text-trs-ink'}"
@@ -500,20 +555,55 @@
 						{t('app.noResults')}
 					</div>
 				{:else}
+					{#if visibleEntries.length > 1}
+						<div class="trs-card flex flex-wrap items-center gap-1.5 px-3 py-2 text-xs">
+							<span class="mr-1 font-bold tracking-wide text-trs-muted uppercase">
+								{loc({ en: 'Scenes:', ja: 'シーン:', vi: 'Cảnh:' })}
+							</span>
+							{#each visibleEntries as entry}
+								{@const sNum = entry.index + 1}
+								<a
+									href="#{activeFileId}/scene-{sNum}"
+									onclick={(e) => {
+										e.preventDefault();
+										selectScene(sNum);
+									}}
+									class="rounded border px-2 py-0.5 font-mono text-[11px] font-bold transition {activeSceneNum === sNum
+										? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
+										: 'border-trs-border bg-trs-surface text-trs-heading hover:border-trs-gold hover:bg-trs-gold-soft/60'}"
+								>
+									#{sNum}
+								</a>
+							{/each}
+						</div>
+					{/if}
 					<div class="space-y-4">
 						{#each visibleEntries as entry}
 							{@const alignedTurns = getAlignedTurns(entry, entrySearch.trim().toLowerCase())}
 							{#if alignedTurns.length > 0}
+								{@const sNum = entry.index + 1}
 								<article
-									class="trs-scroll-frame overflow-hidden p-4 {entry.isMetadata
+									id="scene-{sNum}"
+									class="trs-scroll-frame scroll-mt-24 overflow-hidden p-4 {activeSceneNum === sNum
+										? 'ring-2 ring-trs-gold'
+										: ''} {entry.isMetadata
 										? 'opacity-75'
 										: ''}"
 								>
 									<div class="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-trs-border pb-2">
 										<div class="flex flex-wrap items-center gap-2">
-											<span class="font-display text-xs font-bold tracking-wide text-trs-heading uppercase">
-												Scene #{entry.index + 1}
-											</span>
+											<a
+												href="#{activeFileId}/scene-{sNum}"
+												onclick={(e) => {
+													e.preventDefault();
+													selectScene(sNum);
+												}}
+												class="inline-flex items-center gap-1 font-display text-xs font-bold tracking-wide text-trs-heading uppercase hover:underline"
+												title="Jump / copy #{activeFileId}/scene-{sNum}"
+											>
+												<span>Scene #{sNum}</span>
+												<span class="font-mono text-[11px] text-trs-muted">#</span>
+											</a>
 											{#if isUnusedDialogueScene(activeFileId, entry.recordId)}
 												<span class="rounded-full border border-amber-700/45 bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">
 													{loc({ en: 'Unused / Cut Scene', ja: '未使用・没シーン', vi: 'Cảnh bị cắt / Chưa dùng' })}
@@ -647,6 +737,7 @@
 
 <!-- Character Status Sheet Modal (single Close button rendered by CharacterStatusSheet) -->
 <svelte:window
+	onhashchange={applyHashFromLocation}
 	onkeydown={(e) => {
 		if (e.key === 'Escape' && inspectedChar) inspectedChar = null;
 	}}

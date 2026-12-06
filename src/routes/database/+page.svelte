@@ -1,7 +1,8 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { base } from '$app/paths';
-	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
+	import { pushHash, readHash } from '$lib/utils/hashNav';
 	import {
 		ArrowDown,
 		ArrowUp,
@@ -154,18 +155,26 @@
 		};
 	});
 
-	$effect(() => {
+	const VALID_TABS: readonly TabId[] = [
+		'weapons',
+		'items',
+		'classes',
+		'skills',
+		'terrains',
+		'shops'
+	];
+
+	function applyHashFromLocation() {
+		const h = readHash();
+		if (h && (VALID_TABS as readonly string[]).includes(h)) {
+			activeTab = h as TabId;
+			hoveredItem = null;
+			return;
+		}
 		const qTab = page.url.searchParams.get('tab');
 		const qQuery = page.url.searchParams.get('q') ?? '';
-		if (
-			qTab === 'weapons' ||
-			qTab === 'items' ||
-			qTab === 'classes' ||
-			qTab === 'skills' ||
-			qTab === 'terrains' ||
-			qTab === 'shops'
-		) {
-			activeTab = qTab;
+		if (qTab && (VALID_TABS as readonly string[]).includes(qTab)) {
+			activeTab = qTab as TabId;
 			if (qQuery) {
 				if (qTab === 'weapons') weaponSearch = qQuery;
 				if (qTab === 'items') itemSearch = qQuery;
@@ -175,16 +184,16 @@
 				if (qTab === 'shops') shopSearch = qQuery;
 			}
 		}
+	}
+
+	onMount(() => {
+		applyHashFromLocation();
 	});
 
 	function switchTab(tab: TabId) {
 		activeTab = tab;
 		hoveredItem = null;
-		goto(`${base}/database/?tab=${tab}`, {
-			replaceState: true,
-			noScroll: true,
-			keepFocus: true
-		});
+		pushHash(tab);
 	}
 
 	function isWeaponItem(it: TrsItem): boolean {
@@ -1741,6 +1750,7 @@
 
 <!-- Character Status Sheet Modal (single Close button rendered by CharacterStatusSheet) -->
 <svelte:window
+	onhashchange={applyHashFromLocation}
 	onkeydown={(e) => {
 		if (e.key === 'Escape' && inspectedChar) inspectedChar = null;
 	}}

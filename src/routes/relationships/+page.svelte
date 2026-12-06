@@ -1,7 +1,9 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { base } from '$app/paths';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
+	import { pushHash, readHash } from '$lib/utils/hashNav';
 	import {
 		ArrowRight,
 		ChevronRight,
@@ -103,6 +105,22 @@
 				activeGroup = 'ego';
 			}
 		}
+	});
+
+	function applyHashFromLocation() {
+		const h = readHash();
+		if (h && GROUP_TABS.some((g) => g.id === h)) {
+			activeGroup = h as GroupTab;
+		}
+	}
+
+	function selectGroup(group: GroupTab) {
+		activeGroup = group;
+		pushHash(group);
+	}
+
+	onMount(() => {
+		applyHashFromLocation();
 	});
 
 	function selectChar(charId: number | null) {
@@ -391,7 +409,7 @@
 				{#each GROUP_TABS as tab}
 					<button
 						type="button"
-						onclick={() => (activeGroup = tab.id)}
+						onclick={() => selectGroup(tab.id)}
 						class="rounded-lg border px-2.5 py-1.5 font-bold transition-colors {activeGroup === tab.id
 							? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
 							: 'border-trs-border bg-trs-surface-alt text-trs-muted hover:text-trs-ink'}"
@@ -682,6 +700,7 @@
 
 <!-- Character Status Sheet Modal (single Close button rendered by CharacterStatusSheet) -->
 <svelte:window
+	onhashchange={applyHashFromLocation}
 	onkeydown={(e) => {
 		if (e.key === 'Escape' && inspectedChar) inspectedChar = null;
 	}}

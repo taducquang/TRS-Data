@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { base } from '$app/paths';
+	import { pushHash, readHash } from '$lib/utils/hashNav';
 	import {
 		BookOpen,
 		Calculator,
@@ -128,26 +129,29 @@
 		defAwareness = false;
 	}
 
+	const VALID_MECH_TABS: readonly MechTab[] = ['stats', 'calculator', 'skills', 'special'];
+
 	function setTab(next: MechTab) {
 		activeTab = next;
+		pushHash(next);
+	}
+
+	function applyHashFromLocation() {
+		const h = readHash();
+		if (h && (VALID_MECH_TABS as readonly string[]).includes(h)) {
+			activeTab = h as MechTab;
+			return;
+		}
 		if (typeof window !== 'undefined') {
-			const url = new URL(window.location.href);
-			url.searchParams.set('tab', next);
-			window.history.replaceState({}, '', url.toString());
+			const tabParam = new URLSearchParams(window.location.search).get('tab');
+			if (tabParam && (VALID_MECH_TABS as readonly string[]).includes(tabParam)) {
+				activeTab = tabParam as MechTab;
+			}
 		}
 	}
 
 	onMount(async () => {
-		const params = new URLSearchParams(window.location.search);
-		const tabParam = params.get('tab');
-		if (
-			tabParam === 'stats' ||
-			tabParam === 'calculator' ||
-			tabParam === 'skills' ||
-			tabParam === 'special'
-		) {
-			activeTab = tabParam;
-		}
+		applyHashFromLocation();
 
 		try {
 			const [mechData, skillsData, charsData, itemsData, classesData, relsData] =
@@ -267,6 +271,7 @@
 </script>
 
 <svelte:window
+	onhashchange={applyHashFromLocation}
 	onkeydown={(e) => {
 		if (e.key === 'Escape' && selectedCharacter) {
 			selectedCharacter = null;

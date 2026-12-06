@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { base } from '$app/paths';
+	import { pushHash, readHash } from '$lib/utils/hashNav';
 	import {
 		ChevronLeft,
 		ChevronRight,
@@ -51,13 +52,34 @@
 	let inspectedItem = $state<UnusedItem | null>(null);
 	let showIdGaps = $state(false);
 
+	function applyHashFromLocation() {
+		const h = readHash();
+		if (!h) return;
+		if (h.toLowerCase() === 'all') {
+			selectedCategory = 'All';
+			currentPage = 1;
+			return;
+		}
+		if (report) {
+			const match = categories.find(([cat]) => cat.toLowerCase() === h.toLowerCase());
+			if (match) {
+				selectedCategory = match[0];
+				currentPage = 1;
+			}
+		} else {
+			selectedCategory = h;
+		}
+	}
+
 	onMount(async () => {
+		applyHashFromLocation();
 		try {
 			report = await fetchData<UnusedReportData>('unused.json');
 		} catch (err) {
 			errorMsg = err instanceof Error ? err.message : t('app.error');
 		} finally {
 			loading = false;
+			applyHashFromLocation();
 		}
 	});
 
@@ -158,9 +180,10 @@
 	});
 
 	$effect(() => {
+		if (!report) return;
 		if (
 			selectedCategory !== 'All' &&
-			!categories.some(([cat]) => cat === selectedCategory)
+			!categories.some(([cat]) => cat.toLowerCase() === selectedCategory.toLowerCase())
 		) {
 			selectedCategory = 'All';
 		}
@@ -194,6 +217,7 @@
 	function setCategory(cat: string) {
 		selectedCategory = cat;
 		currentPage = 1;
+		pushHash(cat.toLowerCase());
 	}
 
 	function setStatus(st: string) {
@@ -208,6 +232,7 @@
 </svelte:head>
 
 <svelte:window
+	onhashchange={applyHashFromLocation}
 	onkeydown={(e) => {
 		if (e.key === 'Escape' && inspectedItem) {
 			inspectedItem = null;

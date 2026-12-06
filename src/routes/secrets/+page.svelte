@@ -1,7 +1,8 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import { base } from '$app/paths';
 	import { page } from '$app/state';
+	import { pushHash, readHash, scrollToAnchor } from '$lib/utils/hashNav';
 	import {
 		AlertTriangle,
 		Award,
@@ -1430,11 +1431,71 @@
 	let activeOcusIdx = $derived(hoveredOcusIdx ?? pinnedOcusIdx);
 	let activeDojoIdx = $derived(hoveredDojoIdx ?? pinnedDojoIdx);
 
-	onMount(async () => {
-		const qTab = page.url.searchParams.get('tab');
-		if (qTab && ['secrets', 'treasures', 'skills', 'shops', 'arenas', 'morse', 'others'].includes(qTab)) {
-			activeTab = qTab as SecretTab;
+	const VALID_TABS: readonly SecretTab[] = [
+		'secrets',
+		'treasures',
+		'skills',
+		'shops',
+		'arenas',
+		'morse',
+		'others'
+	];
+
+	const SECTION_TO_TAB: Record<string, SecretTab> = {
+		'secret-a': 'secrets',
+		'secret-b': 'secrets',
+		'secret-c': 'secrets',
+		'secret-d': 'secrets',
+		'secret-e': 'secrets',
+		'secret-f': 'secrets',
+		'secret-g': 'secrets',
+		'sec-dialogue-choices': 'secrets',
+		'treasures-map9': 'treasures',
+		'treasures-bm73': 'treasures',
+		'treasures-map25': 'treasures',
+		'skills-map30': 'skills',
+		'skills-story': 'skills',
+		'skills-guilds': 'skills',
+		'secret-shops': 'shops',
+		'arena-locations': 'arenas',
+		'morse-overview': 'morse',
+		'morse-floors': 'morse',
+		'morse-skirmishes': 'morse',
+		'morse-mechanics': 'morse',
+		'others-tricks': 'others',
+		'others-credits': 'others'
+	};
+
+	function selectTab(tab: SecretTab) {
+		activeTab = tab;
+		pushHash(tab);
+	}
+
+	async function applyHashFromLocation(scroll = true) {
+		const h = readHash();
+		if (!h) {
+			const qTab = page.url.searchParams.get('tab');
+			if (qTab && (VALID_TABS as readonly string[]).includes(qTab)) {
+				activeTab = qTab as SecretTab;
+			}
+			return;
 		}
+		if ((VALID_TABS as readonly string[]).includes(h)) {
+			activeTab = h as SecretTab;
+			return;
+		}
+		const mappedTab = SECTION_TO_TAB[h];
+		if (mappedTab) {
+			activeTab = mappedTab;
+			if (scroll) {
+				await tick();
+				scrollToAnchor(h === 'sec-dialogue-choices' ? 'secret-g' : h);
+			}
+		}
+	}
+
+	onMount(async () => {
+		void applyHashFromLocation(false);
 		try {
 			const [wt, it, sh, ch, cl, sk, rel, mps, b73] = await Promise.all([
 				fetchData<WalkthroughData>('walkthrough.json'),
@@ -1460,6 +1521,7 @@
 			errorMsg = err instanceof Error ? err.message : t('app.error');
 		} finally {
 			loading = false;
+			await applyHashFromLocation(true);
 		}
 	});
 
@@ -1532,6 +1594,7 @@
 </svelte:head>
 
 <svelte:window
+	onhashchange={() => void applyHashFromLocation(true)}
 	onkeydown={(e) => {
 		if (e.key === 'Escape') {
 			if (dialogueModalState) dialogueModalState = null;
@@ -1684,7 +1747,7 @@
 	<div class="flex flex-wrap items-center border-b border-trs-border text-sm">
 		<button
 			type="button"
-			onclick={() => (activeTab = 'secrets')}
+			onclick={() => selectTab('secrets')}
 			class="-mb-px flex items-center gap-2 border-b-2 px-4 py-3 font-semibold transition {activeTab ===
 			'secrets'
 				? 'border-trs-gold text-trs-heading'
@@ -1695,7 +1758,7 @@
 		</button>
 		<button
 			type="button"
-			onclick={() => (activeTab = 'treasures')}
+			onclick={() => selectTab('treasures')}
 			class="-mb-px flex items-center gap-2 border-b-2 px-4 py-3 font-semibold transition {activeTab ===
 			'treasures'
 				? 'border-trs-gold text-trs-heading'
@@ -1706,7 +1769,7 @@
 		</button>
 		<button
 			type="button"
-			onclick={() => (activeTab = 'skills')}
+			onclick={() => selectTab('skills')}
 			class="-mb-px flex items-center gap-2 border-b-2 px-4 py-3 font-semibold transition {activeTab ===
 			'skills'
 				? 'border-trs-gold text-trs-heading'
@@ -1717,7 +1780,7 @@
 		</button>
 		<button
 			type="button"
-			onclick={() => (activeTab = 'shops')}
+			onclick={() => selectTab('shops')}
 			class="-mb-px flex items-center gap-2 border-b-2 px-4 py-3 font-semibold transition {activeTab ===
 			'shops'
 				? 'border-trs-gold text-trs-heading'
@@ -1728,7 +1791,7 @@
 		</button>
 		<button
 			type="button"
-			onclick={() => (activeTab = 'arenas')}
+			onclick={() => selectTab('arenas')}
 			class="-mb-px flex items-center gap-2 border-b-2 px-4 py-3 font-semibold transition {activeTab ===
 			'arenas'
 				? 'border-trs-gold text-trs-heading'
@@ -1739,7 +1802,7 @@
 		</button>
 		<button
 			type="button"
-			onclick={() => (activeTab = 'morse')}
+			onclick={() => selectTab('morse')}
 			class="-mb-px flex items-center gap-2 border-b-2 px-4 py-3 font-semibold transition {activeTab ===
 			'morse'
 				? 'border-trs-gold text-trs-heading'
@@ -1750,7 +1813,7 @@
 		</button>
 		<button
 			type="button"
-			onclick={() => (activeTab = 'others')}
+			onclick={() => selectTab('others')}
 			class="-mb-px flex items-center gap-2 border-b-2 px-4 py-3 font-semibold transition {activeTab ===
 			'others'
 				? 'border-trs-gold text-trs-heading'
@@ -1781,15 +1844,37 @@
 							})}
 						</span>
 					</span>
+					<nav class="flex flex-wrap items-center gap-1" aria-label="Secrets sections">
+						{#each [
+							{ id: 'secret-a', label: 'A' },
+							{ id: 'secret-b', label: 'B' },
+							{ id: 'secret-c', label: 'C' },
+							{ id: 'secret-d', label: 'D' },
+							{ id: 'secret-e', label: 'E' },
+							{ id: 'secret-f', label: 'F' },
+							{ id: 'secret-g', label: 'G' }
+						] as secNav}
+							<a
+								href="#{secNav.id}"
+								class="inline-flex items-center rounded border border-trs-border bg-trs-surface px-2 py-0.5 font-mono text-[11px] font-bold text-trs-heading transition hover:border-trs-gold hover:bg-trs-gold-soft/60"
+							>
+								#{secNav.label}
+							</a>
+						{/each}
+					</nav>
 				</div>
 
 				<!-- A. Welt Palace Choices -->
-				<section class="trs-scroll-frame space-y-4 p-5 sm:p-6">
+				<section id="secret-a" class="trs-scroll-frame scroll-mt-24 space-y-4 p-5 sm:p-6">
 					<div class="flex flex-wrap items-center justify-between gap-2 border-b border-trs-border pb-3">
 						<div>
-							<span class="rounded-full border border-[#8f7a3e] bg-[#c89a3c]/20 px-2.5 py-0.5 text-[11px] font-bold text-trs-heading">
-								{loc({ en: 'Section A', ja: 'A. 選択加入', vi: 'Mục A' })}
-							</span>
+							<a
+								href="#secret-a"
+								class="inline-flex items-center gap-1 rounded-full border border-[#8f7a3e] bg-[#c89a3c]/20 px-2.5 py-0.5 text-[11px] font-bold text-trs-heading hover:border-trs-gold"
+							>
+								<span>{loc({ en: 'Section A', ja: 'A. 選択加入', vi: 'Mục A' })}</span>
+								<span class="font-mono text-[10px] text-trs-muted">#</span>
+							</a>
 							<h2 class="mt-1 font-display text-lg font-bold text-trs-heading sm:text-xl">
 								{loc({
 									en: 'Welt Palace Choices — Pick 1 (After Map 1) & Pick 2 (Before Split 1)',
@@ -1903,11 +1988,15 @@
 				</section>
 
 				<!-- B. Letena vs Rebecca Recruitment Chain -->
-				<section class="trs-scroll-frame space-y-4 p-5 sm:p-6">
+				<section id="secret-b" class="trs-scroll-frame scroll-mt-24 space-y-4 p-5 sm:p-6">
 					<div class="border-b border-trs-border pb-3">
-						<span class="rounded-full border border-[#8f7a3e] bg-[#c89a3c]/20 px-2.5 py-0.5 text-[11px] font-bold text-trs-heading">
-							{loc({ en: 'Section B', ja: 'B. レティーナ vs リベカ', vi: 'Mục B' })}
-						</span>
+						<a
+							href="#secret-b"
+							class="inline-flex items-center gap-1 rounded-full border border-[#8f7a3e] bg-[#c89a3c]/20 px-2.5 py-0.5 text-[11px] font-bold text-trs-heading hover:border-trs-gold"
+						>
+							<span>{loc({ en: 'Section B', ja: 'B. レティーナ vs リベカ', vi: 'Mục B' })}</span>
+							<span class="font-mono text-[10px] text-trs-muted">#</span>
+						</a>
 						<h2 class="mt-1 font-display text-lg font-bold text-trs-heading sm:text-xl">
 							{loc({
 								en: 'Letena vs. Rebecca Recruitment Chain (Map 25)',
@@ -2165,11 +2254,15 @@
 				</section>
 
 				<!-- C. Plum Secret Events -->
-				<section class="trs-scroll-frame space-y-4 p-5 sm:p-6">
+				<section id="secret-c" class="trs-scroll-frame scroll-mt-24 space-y-4 p-5 sm:p-6">
 					<div class="border-b border-trs-border pb-3">
-						<span class="rounded-full border border-[#8f7a3e] bg-[#c89a3c]/20 px-2.5 py-0.5 text-[11px] font-bold text-trs-heading">
-							{loc({ en: 'Section C', ja: 'C. プラム秘密イベント', vi: 'Mục C' })}
-						</span>
+						<a
+							href="#secret-c"
+							class="inline-flex items-center gap-1 rounded-full border border-[#8f7a3e] bg-[#c89a3c]/20 px-2.5 py-0.5 text-[11px] font-bold text-trs-heading hover:border-trs-gold"
+						>
+							<span>{loc({ en: 'Section C', ja: 'C. プラム秘密イベント', vi: 'Mục C' })}</span>
+							<span class="font-mono text-[10px] text-trs-muted">#</span>
+						</a>
 						<h2 class="mt-1 font-display text-lg font-bold text-trs-heading sm:text-xl">
 							{loc({
 								en: 'Plum’s Secret Events — Lan’s Mirror, Defense Staff & Dancer Class',
@@ -2244,12 +2337,16 @@
 				</section>
 
 				<!-- D. Party Splits 1, 2, 3 -->
-				<section class="trs-scroll-frame space-y-4 p-5 sm:p-6">
+				<section id="secret-d" class="trs-scroll-frame scroll-mt-24 space-y-4 p-5 sm:p-6">
 					<div class="flex flex-wrap items-center justify-between gap-2 border-b border-trs-border pb-3">
 						<div>
-							<span class="rounded-full border border-[#8f7a3e] bg-[#c89a3c]/20 px-2.5 py-0.5 text-[11px] font-bold text-trs-heading">
-								{loc({ en: 'Section D', ja: 'D. 部隊編成', vi: 'Mục D' })}
-							</span>
+							<a
+								href="#secret-d"
+								class="inline-flex items-center gap-1 rounded-full border border-[#8f7a3e] bg-[#c89a3c]/20 px-2.5 py-0.5 text-[11px] font-bold text-trs-heading hover:border-trs-gold"
+							>
+								<span>{loc({ en: 'Section D', ja: 'D. 部隊編成', vi: 'Mục D' })}</span>
+								<span class="font-mono text-[10px] text-trs-muted">#</span>
+							</a>
 							<h2 class="mt-1 font-display text-lg font-bold text-trs-heading sm:text-xl">
 								{loc({
 									en: 'Party Splits 1, 2 & 3 — Locked Units, Forced Pairs & Critical Assignments',
@@ -2396,11 +2493,15 @@
 				</section>
 
 				<!-- E. Special Promotions & Four Maidens -->
-				<section class="trs-scroll-frame space-y-4 p-5 sm:p-6">
+				<section id="secret-e" class="trs-scroll-frame scroll-mt-24 space-y-4 p-5 sm:p-6">
 					<div class="border-b border-trs-border pb-3">
-						<span class="rounded-full border border-[#8f7a3e] bg-[#c89a3c]/20 px-2.5 py-0.5 text-[11px] font-bold text-trs-heading">
-							{loc({ en: 'Section E', ja: 'E. 特殊昇格・四聖剣', vi: 'Mục E' })}
-						</span>
+						<a
+							href="#secret-e"
+							class="inline-flex items-center gap-1 rounded-full border border-[#8f7a3e] bg-[#c89a3c]/20 px-2.5 py-0.5 text-[11px] font-bold text-trs-heading hover:border-trs-gold"
+						>
+							<span>{loc({ en: 'Section E', ja: 'E. 特殊昇格・四聖剣', vi: 'Mục E' })}</span>
+							<span class="font-mono text-[10px] text-trs-muted">#</span>
+						</a>
 						<h2 class="mt-1 font-display text-lg font-bold text-trs-heading sm:text-xl">
 							{loc({
 								en: 'Special Promotions & The Four Maidens / Holy Swords',
@@ -2489,11 +2590,15 @@
 				</section>
 
 				<!-- F. Early Sierra (Shigen) & Sequential Crafting Houses -->
-				<section class="trs-scroll-frame space-y-4 p-5 sm:p-6">
+				<section id="secret-f" class="trs-scroll-frame scroll-mt-24 space-y-4 p-5 sm:p-6">
 					<div class="border-b border-trs-border pb-3">
-						<span class="rounded-full border border-[#8f7a3e] bg-[#c89a3c]/20 px-2.5 py-0.5 text-[11px] font-bold text-trs-heading">
-							{loc({ en: 'Section F', ja: 'F. シエラ早期加入・合成屋', vi: 'Mục F' })}
-						</span>
+						<a
+							href="#secret-f"
+							class="inline-flex items-center gap-1 rounded-full border border-[#8f7a3e] bg-[#c89a3c]/20 px-2.5 py-0.5 text-[11px] font-bold text-trs-heading hover:border-trs-gold"
+						>
+							<span>{loc({ en: 'Section F', ja: 'F. シエラ早期加入・合成屋', vi: 'Mục F' })}</span>
+							<span class="font-mono text-[10px] text-trs-muted">#</span>
+						</a>
 						<h2 class="mt-1 font-display text-lg font-bold text-trs-heading sm:text-xl">
 							{loc({
 								en: 'Early Sierra via Shigen & Sequential Crafting Houses',
@@ -2620,12 +2725,17 @@
 				</section>
 
 				<!-- G. Character-Affecting Dialogue Choices -->
-				<section id="sec-dialogue-choices" class="trs-scroll-frame space-y-4 p-5 sm:p-6">
+				<section id="secret-g" class="trs-scroll-frame scroll-mt-24 space-y-4 p-5 sm:p-6">
+					<span id="sec-dialogue-choices" class="sr-only"></span>
 					<div class="flex flex-wrap items-center justify-between gap-3 border-b border-trs-border pb-3">
 						<div>
-							<span class="rounded-full border border-[#8f7a3e] bg-[#c89a3c]/20 px-2.5 py-0.5 text-[11px] font-bold text-trs-heading">
-								{loc({ en: 'Section G', ja: 'G. キャラクター影響選択肢', vi: 'Mục G' })}
-							</span>
+							<a
+								href="#secret-g"
+								class="inline-flex items-center gap-1 rounded-full border border-[#8f7a3e] bg-[#c89a3c]/20 px-2.5 py-0.5 text-[11px] font-bold text-trs-heading hover:border-trs-gold"
+							>
+								<span>{loc({ en: 'Section G', ja: 'G. キャラクター影響選択肢', vi: 'Mục G' })}</span>
+								<span class="font-mono text-[10px] text-trs-muted">#</span>
+							</a>
 							<h2 class="mt-1 font-display text-lg font-bold text-trs-heading sm:text-xl">
 								{loc({
 									en: 'Dialogue Choices Affecting Characters & Recruitments',
@@ -2724,7 +2834,7 @@
 		{:else if activeTab === 'treasures'}
 			<div class="space-y-6">
 				<!-- 1. Map 9 (BM90) — Hidden Desert Guild Key -->
-				<section class="trs-card grid grid-cols-1 gap-5 p-5 md:grid-cols-12">
+				<section id="treasures-map9" class="trs-card scroll-mt-24 grid grid-cols-1 gap-5 p-5 md:grid-cols-12">
 					<div class="space-y-2.5 md:col-span-6">
 						<div class="flex items-center gap-2">
 							<KeyRound class="size-5 text-trs-gold-strong" aria-hidden="true" />
@@ -2769,7 +2879,7 @@
 					{@const t73Y = meta73?.tilesY ?? 12}
 					{@const p73W = meta73?.pixelWidth ?? 336}
 					{@const p73H = meta73?.pixelHeight ?? 240}
-					<section class="trs-scroll-frame space-y-4 p-5 sm:p-6">
+					<section id="treasures-bm73" class="trs-scroll-frame scroll-mt-24 space-y-4 p-5 sm:p-6">
 						<div class="flex flex-wrap items-start justify-between gap-3 border-b border-trs-border pb-3">
 							<div class="space-y-1">
 								<div class="flex flex-wrap items-center gap-2">
@@ -3014,7 +3124,7 @@
 					{@const tilesY = mapMetaById.get('BM28')?.tilesY ?? 24}
 					{@const pixW = mapMetaById.get('BM28')?.pixelWidth ?? 624}
 					{@const pixH = mapMetaById.get('BM28')?.pixelHeight ?? 480}
-					<section class="trs-scroll-frame space-y-4 p-5 sm:p-6">
+					<section id="treasures-map25" class="trs-scroll-frame scroll-mt-24 space-y-4 p-5 sm:p-6">
 						<div class="flex flex-wrap items-start justify-between gap-3 border-b border-trs-border pb-3">
 							<div class="space-y-1">
 								<div class="flex items-center gap-2">
@@ -3207,7 +3317,7 @@
 				</div>
 
 				<!-- 1. Map 30 (BM76) — 9 Free Master Skill Dojos -->
-				<section class="trs-scroll-frame space-y-4 p-5 sm:p-6">
+				<section id="skills-map30" class="trs-scroll-frame scroll-mt-24 space-y-4 p-5 sm:p-6">
 					<div class="flex flex-wrap items-start justify-between gap-3 border-b border-trs-border pb-3">
 						<div class="space-y-1">
 							<div class="flex items-center gap-2">
@@ -3366,7 +3476,7 @@
 				</section>
 
 				<!-- 2. Free Story-Map Skill Houses (6 Maps with Whole Maps + Pins) -->
-				<section class="space-y-3">
+				<section id="skills-story" class="scroll-mt-24 space-y-3">
 					<h2 class="font-display text-xl font-bold text-trs-heading">
 						{loc({
 							en: 'Free Story-Map Skill Houses (Terrain & Arena)',
@@ -3431,7 +3541,7 @@
 				</section>
 
 				<!-- 3. Paid 7,000G Skill Guilds in Brahd Oasis (BM104 / BM108) -->
-				<section class="trs-card space-y-4 p-5">
+				<section id="skills-guilds" class="trs-card scroll-mt-24 space-y-4 p-5">
 					<div class="flex flex-wrap items-center justify-between gap-2 border-b border-trs-border pb-3">
 						<div>
 							<h2 class="font-display text-lg font-bold text-trs-heading">
@@ -3487,7 +3597,7 @@
 		{:else if activeTab === 'shops'}
 			<div class="space-y-6">
 				<!-- Secret Shops & Rare Shops (with Whole Map + House Notice) -->
-				<section class="space-y-4">
+				<section id="secret-shops" class="scroll-mt-24 space-y-4">
 					<div>
 						<h2 class="font-display text-xl font-bold text-trs-heading">
 							{loc({
@@ -3604,7 +3714,7 @@
 		{:else if activeTab === 'arenas'}
 			<div class="space-y-6">
 				<!-- Verified Arenas (with Whole Map + Arena Pin) -->
-				<section class="trs-card space-y-4 p-5">
+				<section id="arena-locations" class="trs-card scroll-mt-24 space-y-4 p-5">
 					<div>
 						<h2 class="font-display text-lg font-bold text-trs-heading">
 							{loc({
@@ -3663,7 +3773,7 @@
 		{:else if activeTab === 'morse'}
 			<div class="space-y-6">
 				<!-- Plain-Language Overview Cards -->
-				<section class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+				<section id="morse-overview" class="scroll-mt-24 grid grid-cols-1 gap-4 lg:grid-cols-2">
 					<div class="trs-card space-y-2 p-5">
 						<div class="flex items-center gap-2">
 							<TowerControl class="size-5 text-trs-gold-strong" aria-hidden="true" />
@@ -3692,7 +3802,7 @@
 				</section>
 
 				<!-- Morse Tower 1F-6F Floor Cards -->
-				<section class="trs-scroll-frame p-5">
+				<section id="morse-floors" class="trs-scroll-frame scroll-mt-24 p-5">
 					<div class="mb-4 flex items-center justify-between border-b border-trs-border pb-3">
 						<div class="flex items-center gap-2">
 							<Compass class="size-5 text-trs-gold-strong" aria-hidden="true" />
@@ -3740,9 +3850,9 @@
 				</section>
 
 				<!-- Localized World Map / Skirmishes / Morse Notes -->
-				<div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
+				<div id="others-tricks" class="scroll-mt-24 grid grid-cols-1 gap-5 lg:grid-cols-2">
 					<!-- World Map Travel & Skirmishes -->
-					<section class="trs-card space-y-3 p-5">
+					<section id="morse-skirmishes" class="trs-card scroll-mt-24 space-y-3 p-5">
 						<h3 class="border-b border-trs-border pb-2 font-display text-base font-bold text-trs-heading">
 							{loc({
 								en: 'World Map Travel & Skirmishes (Chapters 1–10 vs. 11+)',
@@ -3827,7 +3937,7 @@
 					</section>
 
 					<!-- Morse Tower 1F-6F Mechanics -->
-					<section class="trs-scroll-frame space-y-3 p-5 lg:col-span-2">
+					<section id="morse-mechanics" class="trs-scroll-frame scroll-mt-24 space-y-3 p-5 lg:col-span-2">
 						<h3 class="border-b border-trs-border pb-2 font-display text-base font-bold text-trs-heading">
 							{loc({
 								en: 'Morse Tower 1F–5F Chest Rules & 6F Revival Shrine',
@@ -3910,7 +4020,7 @@
 					</span>
 				</div>
 
-				<div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
+				<div id="others-tricks" class="scroll-mt-24 grid grid-cols-1 gap-5 lg:grid-cols-2">
 					{#each otherSecrets as sec (sec.id)}
 						<article class="trs-scroll-frame flex flex-col justify-between space-y-3 p-5">
 							<div class="space-y-3">
@@ -3980,7 +4090,7 @@
 				</div>
 
 				<!-- Community Sources & Credits Footer Card -->
-				<section class="trs-card space-y-3 p-5">
+				<section id="others-credits" class="trs-card scroll-mt-24 space-y-3 p-5">
 					<div class="flex items-center gap-2 border-b border-trs-border pb-2.5">
 						<BookOpen class="size-4 text-trs-gold-strong" aria-hidden="true" />
 						<h2 class="font-display text-base font-bold text-trs-heading">

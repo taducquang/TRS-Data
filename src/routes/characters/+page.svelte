@@ -4,6 +4,7 @@
 	import { goto } from '$app/navigation';
 	import { base } from '$app/paths';
 	import { page } from '$app/state';
+	import { pushHash, readHash } from '$lib/utils/hashNav';
 	import {
 		Award,
 		ChevronRight,
@@ -95,30 +96,26 @@
 		'all'
 	];
 
-	$effect(() => {
+	function applyHashFromLocation() {
 		if (!browser) return;
+		const h = readHash();
+		if (h && (VALID_ROLE_TABS as readonly string[]).includes(h)) {
+			roleTab = h as RoleTab;
+			return;
+		}
 		const rawTab = page.url.searchParams.get('tab') ?? page.url.searchParams.get('role');
 		if (rawTab && (VALID_ROLE_TABS as readonly string[]).includes(rawTab)) {
 			roleTab = rawTab as RoleTab;
 		}
+	}
+
+	onMount(() => {
+		applyHashFromLocation();
 	});
 
 	function selectRoleTab(tab: RoleTab) {
 		roleTab = tab;
-		if (!browser) return;
-		const params = new URLSearchParams(page.url.searchParams);
-		params.delete('role');
-		if (tab === 'playable') {
-			params.delete('tab');
-		} else {
-			params.set('tab', tab);
-		}
-		const qs = params.toString();
-		void goto(qs ? `${base}/characters/?${qs}` : `${base}/characters/`, {
-			replaceState: true,
-			noScroll: true,
-			keepFocus: true
-		});
+		pushHash(tab);
 	}
 
 	function getRosterGroup(ch: Character): CharacterRosterGroup {
@@ -269,6 +266,7 @@
 </svelte:head>
 
 <svelte:window
+	onhashchange={applyHashFromLocation}
 	onkeydown={(e) => {
 		if (e.key === 'Escape' && selectedChar) {
 			closeCharacter();

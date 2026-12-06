@@ -1,5 +1,7 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { base } from '$app/paths';
+	import { pushHash, readHash } from '$lib/utils/hashNav';
 	import { ChevronRight, Film, Image as ImageIcon, Smile, Swords, Users } from 'lucide-svelte';
 	import BattleAnimPlayer from '$lib/components/BattleAnimPlayer.svelte';
 	import MapSpritePlayer from '$lib/components/MapSpritePlayer.svelte';
@@ -53,6 +55,23 @@
 	let characters = $state<Character[]>([]);
 
 	let activeTab = $state<'battle' | 'units' | 'portraits'>('battle');
+	const VALID_TABS = new Set(['battle', 'units', 'portraits']);
+
+	function applyHashFromLocation() {
+		const h = readHash();
+		if (VALID_TABS.has(h)) {
+			activeTab = h as 'battle' | 'units' | 'portraits';
+		}
+	}
+
+	function selectTab(tab: 'battle' | 'units' | 'portraits') {
+		activeTab = tab;
+		pushHash(tab);
+	}
+
+	onMount(() => {
+		applyHashFromLocation();
+	});
 
 	// Battle state
 	let battleSearch = $state('');
@@ -339,6 +358,7 @@
 	<title>{t('nav.animations')} | {t('app.title')}</title>
 </svelte:head>
 
+<svelte:window onhashchange={applyHashFromLocation} />
 <div class="space-y-6" data-lang={i18n.lang}>
 	<!-- Page Heading -->
 	<div
@@ -376,7 +396,7 @@
 				type="button"
 				role="tab"
 				aria-selected={activeTab === 'battle'}
-				onclick={() => (activeTab = 'battle')}
+				onclick={() => selectTab('battle')}
 				class="inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 font-bold transition-colors {activeTab === 'battle'
 					? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
 					: 'border-trs-border bg-trs-surface text-trs-muted hover:text-trs-ink'}"
@@ -388,7 +408,7 @@
 				type="button"
 				role="tab"
 				aria-selected={activeTab === 'units'}
-				onclick={() => (activeTab = 'units')}
+				onclick={() => selectTab('units')}
 				class="inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 font-bold transition-colors {activeTab === 'units'
 					? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
 					: 'border-trs-border bg-trs-surface text-trs-muted hover:text-trs-ink'}"
@@ -400,7 +420,7 @@
 				type="button"
 				role="tab"
 				aria-selected={activeTab === 'portraits'}
-				onclick={() => (activeTab = 'portraits')}
+				onclick={() => selectTab('portraits')}
 				class="inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 font-bold transition-colors {activeTab === 'portraits'
 					? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
 					: 'border-trs-border bg-trs-surface text-trs-muted hover:text-trs-ink'}"
