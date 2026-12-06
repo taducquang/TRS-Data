@@ -1,0 +1,946 @@
+import type {
+	AnimationsManifest,
+	BattleAnimationManifestItem,
+	BattleSpriteMapData,
+	Character,
+	LocalizedText,
+	MechanicsCalculatorParams,
+	TrsClass,
+	TrsItem,
+	TrsSkill,
+	TrsTerrain
+} from '$lib/types';
+
+export type DuelSide = 'left' | 'right';
+export type DuelMode = 'round' | 'ko' | 'crit' | 'skill';
+
+export interface FighterStats {
+	hp: number;
+	maxHp: number;
+	str: number;
+	mag: number;
+	skl: number;
+	agi: number;
+	luk: number;
+	def: number;
+}
+
+export interface FighterConfig {
+	charId: number;
+	classId: number;
+	level: number;
+	weaponId: number;
+	terrainId: number;
+	kills: number;
+	supportBonus: number;
+	charisma: boolean;
+	spriteOverride: string;
+	customStats?: Partial<FighterStats>;
+}
+
+export interface CombatForecast {
+	atk: number;
+	def: number;
+	dmg: number;
+	critDmg: number;
+	hit: number;
+	crit: number;
+	as: number;
+	doubleAttack: boolean;
+	canCounter: boolean;
+	isMagic: boolean;
+	braveHits: number;
+	skillProcs: Array<{ skillId: number; name: LocalizedText; rate: number }>;
+}
+
+export interface DuelStrike {
+	index: number;
+	round: number;
+	attacker: DuelSide;
+	defender: DuelSide;
+	scriptName: 'M1_0' | 'M1_1' | 'M1_8';
+	hit: boolean;
+	crit: boolean;
+	miss: boolean;
+	shieldProc: boolean;
+	schramHalved: boolean;
+	dullahanRevive: boolean;
+	skillProcId: number | null;
+	skillProcName: LocalizedText | null;
+	damage: number;
+	rollHit: number;
+	rollCrit: number;
+	atkHpBefore: number;
+	atkHpAfter: number;
+	defHpBefore: number;
+	defHpAfter: number;
+	log: LocalizedText;
+}
+
+export interface DuelPreset {
+	id: string;
+	label: LocalizedText;
+	subtitle: LocalizedText;
+	bg: string;
+	range: 1 | 2;
+	left: FighterConfig;
+	right: FighterConfig;
+}
+
+export const DEFAULT_DUEL_PARAMS: MechanicsCalculatorParams = {
+	sklHitMult: 3,
+	asAvoidMult: 2,
+	lukAvoidMult: 1,
+	sklCritDiv: 1,
+	lukCritEvaMult: 1,
+	doubleAttackDiff: 5,
+	critDamageMode: '2x_attack',
+	charismaBonus: 5,
+	starKillThreshold: 50,
+	starCritPerKill: 1,
+	starCritMax: 50
+};
+
+export const DUEL_PRESETS: DuelPreset[] = [
+	{
+		id: 'shigen_vs_vega',
+		label: {
+			en: 'Shigen vs Vega',
+			ja: 'シゲン vs ヴェガ',
+			vi: 'Shigen vs Vega'
+		},
+		subtitle: {
+			en: '*Dullahan vs *Schram · Rivalry of Swordmasters',
+			ja: '☆デュラハン vs ☆シュラム・剣士対決',
+			vi: '*Dullahan vs *Schram · Cuộc đối đầu Kiếm sĩ'
+		},
+		bg: 'BG01',
+		range: 1,
+		left: {
+			charId: 38,
+			classId: 92,
+			level: 16,
+			weaponId: 23, // *Dullahan
+			terrainId: 0,
+			kills: 35,
+			supportBonus: 10,
+			charisma: true,
+			spriteOverride: ''
+		},
+		right: {
+			charId: 14,
+			classId: 92,
+			level: 16,
+			weaponId: 20, // *Schram
+			terrainId: 0,
+			kills: 35,
+			supportBonus: 5,
+			charisma: false,
+			spriteOverride: ''
+		}
+	},
+	{
+		id: 'runan_vs_holmes',
+		label: {
+			en: 'Runan vs Holmes',
+			ja: 'リュナン vs ホームズ',
+			vi: 'Runan vs Holmes'
+		},
+		subtitle: {
+			en: '*Varunastra vs *Agneyastra · Twin Heroes',
+			ja: '☆聖剣リーヴェ vs ☆聖剣サリア',
+			vi: '*Varunastra vs *Agneyastra · Hai Anh hùng'
+		},
+		bg: 'BG06',
+		range: 1,
+		left: {
+			charId: 1,
+			classId: 67,
+			level: 20,
+			weaponId: 27, // *Varunastra
+			terrainId: 0,
+			kills: 55,
+			supportBonus: 15,
+			charisma: true,
+			spriteOverride: ''
+		},
+		right: {
+			charId: 37,
+			classId: 69,
+			level: 20,
+			weaponId: 29, // *Agneyastra
+			terrainId: 0,
+			kills: 55,
+			supportBonus: 10,
+			charisma: true,
+			spriteOverride: ''
+		}
+	},
+	{
+		id: 'sennet_vs_tia',
+		label: {
+			en: 'Sennet vs Tia',
+			ja: 'セネト vs ティーエ',
+			vi: 'Sennet vs Tia'
+		},
+		subtitle: {
+			en: '*Vayavyastra vs *Bhaumastra · Sacred Blades',
+			ja: '☆聖剣カナン vs ☆聖剣レダ',
+			vi: '*Vayavyastra vs *Bhaumastra · Song Thánh kiếm'
+		},
+		bg: 'BG12',
+		range: 1,
+		left: {
+			charId: 47,
+			classId: 70,
+			level: 22,
+			weaponId: 28, // *Vayavyastra
+			terrainId: 0,
+			kills: 50,
+			supportBonus: 10,
+			charisma: true,
+			spriteOverride: ''
+		},
+		right: {
+			charId: 49,
+			classId: 81,
+			level: 22,
+			weaponId: 30, // *Bhaumastra
+			terrainId: 0,
+			kills: 50,
+			supportBonus: 10,
+			charisma: false,
+			spriteOverride: ''
+		}
+	},
+	{
+		id: 'zieg_vs_runan',
+		label: {
+			en: 'Zieg vs Runan',
+			ja: 'ジーク vs リュナン',
+			vi: 'Zieg vs Runan'
+		},
+		subtitle: {
+			en: 'Silver Lance vs Rapier · Dark Knight Showdown',
+			ja: 'ぎんのやり vs レイピア・宿命の対決',
+			vi: 'Thương Bạc vs Rapier · Đối đầu Kỵ sĩ Bóng tối'
+		},
+		bg: 'BG08',
+		range: 1,
+		left: {
+			charId: 12,
+			classId: 31,
+			level: 20,
+			weaponId: 35, // Silver Lance
+			terrainId: 0,
+			kills: 40,
+			supportBonus: 0,
+			charisma: false,
+			spriteOverride: ''
+		},
+		right: {
+			charId: 1,
+			classId: 68,
+			level: 20,
+			weaponId: 5, // Rapier (effective vs cavalry!)
+			terrainId: 0,
+			kills: 60,
+			supportBonus: 15,
+			charisma: true,
+			spriteOverride: ''
+		}
+	},
+	{
+		id: 'maruj_vs_rishel',
+		label: {
+			en: 'Maruj vs Rishel',
+			ja: 'マリュージュ vs リシェル',
+			vi: 'Maruj vs Rishel'
+		},
+		subtitle: {
+			en: '*Wundergust vs *Sunflame · Wind & Fire Sages',
+			ja: '☆ヴンダーガスト vs ☆サンフレイム・賢者戦',
+			vi: '*Wundergust vs *Sunflame · Hiền triết Gió & Lửa'
+		},
+		bg: 'BG15',
+		range: 2,
+		left: {
+			charId: 7,
+			classId: 107,
+			level: 18,
+			weaponId: 92, // *Wundergust
+			terrainId: 0,
+			kills: 58,
+			supportBonus: 10,
+			charisma: false,
+			spriteOverride: ''
+		},
+		right: {
+			charId: 35,
+			classId: 107,
+			level: 18,
+			weaponId: 95, // *Sunflame
+			terrainId: 0,
+			kills: 50,
+			supportBonus: 10,
+			charisma: false,
+			spriteOverride: ''
+		}
+	}
+];
+
+const COMBAT_PROC_SKILL_IDS = [0, 1, 2, 4, 10] as const; // Earth, Dragon, Heaven, Blazing Wind, Rising Dragon
+const BRAVE_WEAPON_IDS = new Set([12, 38, 53, 68, 87]); // Master Sword/Spear/Axe/Bow + *Dire Thunder
+const HEAVY_SWORD_IDS = new Set([7, 8, 13, 14, 16, 17, 18, 22, 23, 27, 28, 29, 30]);
+
+function clamp(v: number, lo: number, hi: number): number {
+	return Math.max(lo, Math.min(hi, v));
+}
+
+export function isWeaponUsable(it: TrsItem): boolean {
+	return !it.isStub && it.itemGroup === 'weapon' && it.type >= 0 && it.type <= 7 && it.maxRange > 0;
+}
+
+export function isMagicWeapon(it: TrsItem | null | undefined): boolean {
+	return Boolean(it && it.type >= 4 && it.type <= 7);
+}
+
+/**
+ * Project a unit's battle stats from baseStats + ROM growth rates at `targetLevel`,
+ * clamped to the selected class caps (and applying optional user overrides).
+ */
+export function projectFighterStats(
+	ch: Character | null | undefined,
+	cls: TrsClass | null | undefined,
+	targetLevel: number,
+	custom?: Partial<FighterStats>
+): FighterStats {
+	const base = ch?.baseStats;
+	const baseLv = Math.max(1, ch?.baseLevel ?? 1);
+	const lvDiff = Math.max(0, targetLevel - baseLv);
+	const g = ch?.growths;
+
+	const hpCap = ch?.maxHpCap ?? cls?.maxHpCap ?? 60;
+	const lukCap = ch?.luckCap ?? cls?.luckCap ?? 30;
+	const caps = cls?.caps;
+
+	const baseHp = base?.hp ?? cls?.classBaseHp ?? 24;
+	const rawHp = baseHp + Math.round((lvDiff * (g?.hp ?? 45)) / 100);
+	const rawStr = (base?.str ?? 8) + Math.round((lvDiff * (g?.str ?? 30)) / 100);
+	const rawMag = (base?.mag ?? 3) + Math.round((lvDiff * (g?.mag ?? 15)) / 100);
+	const rawSkl = (base?.skl ?? 9) + Math.round((lvDiff * (g?.skl ?? 35)) / 100);
+	const rawAgi = (base?.agi ?? 10) + Math.round((lvDiff * (g?.agi ?? 35)) / 100);
+	const rawLuk = (base?.luk ?? 5) + Math.round((lvDiff * (g?.luk ?? 25)) / 100);
+	const rawDef = (base?.def ?? 6) + Math.round((lvDiff * (g?.def ?? 25)) / 100);
+
+	const maxHp = clamp(custom?.maxHp ?? rawHp, 1, hpCap);
+	const hp = clamp(custom?.hp ?? maxHp, 0, maxHp);
+
+	return {
+		hp,
+		maxHp,
+		str: clamp(custom?.str ?? rawStr, 0, caps?.str ?? 25),
+		mag: clamp(custom?.mag ?? rawMag, 0, caps?.mag ?? 25),
+		skl: clamp(custom?.skl ?? rawSkl, 0, caps?.skl ?? 25),
+		agi: clamp(custom?.agi ?? rawAgi, 0, caps?.agi ?? 25),
+		luk: clamp(custom?.luk ?? rawLuk, 0, lukCap),
+		def: clamp(custom?.def ?? rawDef, 0, caps?.def ?? 25)
+	};
+}
+
+/**
+ * Resolve all active skills for a unit at the given class and level.
+ */
+export function getFighterSkillIds(
+	ch: Character | null | undefined,
+	cls: TrsClass | null | undefined,
+	level: number
+): number[] {
+	const set = new Set<number>();
+	for (const id of ch?.innateSkillIds ?? []) set.add(id);
+	for (const cs of ch?.conditionalSkills ?? []) {
+		if (cs.level <= level && (cs.requiredClassId === 0 || !cls || cs.requiredClassId === cls.id)) {
+			set.add(cs.skillId);
+		}
+	}
+	for (const ps of ch?.promotionSkills ?? []) {
+		if (!cls || ps.classId === cls.id) {
+			set.add(ps.skillId);
+		}
+	}
+	for (const id of cls?.skillIds ?? []) set.add(id);
+	return [...set];
+}
+
+/**
+ * Determine if an attack deals 3x effective weapon might against a target class.
+ * Based on ROM weapon effectId / unitTypeFlags heuristics:
+ *  - effectId 3 (Rapier): effective vs Cavalry [1]/[2] & Armor [0]
+ *  - effectId 19 (Sacred Dragon-slayers *Varunastra/*Vayavyastra/*Agneyastra/*Bhaumastra) or Wyrmslayer: vs Dragons [7]/[9]
+ *  - Monster-effective tomes (*Schram, *Sunflame, *Starlight, Light): vs Monsters [9]/[10]
+ */
+function computeEffectiveMultiplier(
+	weapon: TrsItem | null | undefined,
+	defClass: TrsClass | null | undefined
+): number {
+	if (!weapon || !defClass) return 1;
+	const flags = defClass.unitTypeFlags ?? [];
+	const descEn = (weapon.description?.en ?? '').toLowerCase();
+	const isArmor = Boolean(flags[0]);
+	const isCavalry = Boolean(flags[1] || flags[2] || flags[5]);
+	const isFlying = Boolean(flags[3] || flags[4]);
+	const isMonster = Boolean(flags[9] || flags[10]);
+
+	if (weapon.effectId === 3 || descEn.includes('armor')) {
+		if (isArmor || isCavalry) return 3;
+	}
+	if (descEn.includes('flying') || descEn.includes('wing')) {
+		if (isFlying) return 3;
+	}
+	if (descEn.includes('monster') && isMonster) {
+		return 3;
+	}
+	if (weapon.type === 3 && isFlying) {
+		// Bows deal 3x effective damage to fliers in TRS
+		return 3;
+	}
+	return 1;
+}
+
+/**
+ * Resolve B.BIN weapon key used inside battle_sprites_map.json.
+ */
+function inferWeaponSpriteKey(weapon: TrsItem | null | undefined): number {
+	if (!weapon) return 0;
+	if (weapon.type === 0) {
+		return weapon.weight >= 8 || HEAVY_SWORD_IDS.has(weapon.id) ? 13 : 233;
+	}
+	if (weapon.type === 1) {
+		return weapon.maxRange >= 2 ? 37 : 234;
+	}
+	if (weapon.type === 2) {
+		return 235;
+	}
+	if (weapon.type === 3) {
+		return weapon.name.en.toLowerCase().includes('crossbow') || weapon.name.en.toLowerCase().includes('arbalest')
+			? 72
+			: 236;
+	}
+	if (weapon.type >= 4) {
+		return weapon.id;
+	}
+	return 0;
+}
+
+/**
+ * Find the best matching >=90-frame BUxxx battle sprite for a fighter + class + weapon.
+ */
+export function resolveBattleSprite(
+	charId: number,
+	classId: number,
+	weapon: TrsItem | null | undefined,
+	anims: AnimationsManifest | null,
+	spriteMap: BattleSpriteMapData | null,
+	overrideBuId?: string
+): { item: BattleAnimationManifestItem | null; candidates: BattleAnimationManifestItem[] } {
+	if (!anims?.battle?.length) {
+		return { item: null, candidates: [] };
+	}
+	const byId = new Map(anims.battle.map((b) => [b.id, b]));
+	const candidates: BattleAnimationManifestItem[] = [];
+	const seenIds = new Set<string>();
+	const pushId = (id: string | undefined) => {
+		if (!id || seenIds.has(id)) return;
+		const item = byId.get(id);
+		if (item) {
+			seenIds.add(id);
+			candidates.push(item);
+		}
+	};
+
+	const entries = spriteMap?.classes?.[String(classId)] ?? [];
+	const wKey = inferWeaponSpriteKey(weapon);
+
+	// Order candidates: exact char+weapon -> generic+weapon -> exact char -> generic -> class group
+	for (const e of entries) if (e.charId === charId && e.weaponKey === wKey) pushId(e.buId);
+	for (const e of entries) if (e.charId === 0 && e.weaponKey === wKey) pushId(e.buId);
+	for (const e of entries) if (e.charId === charId) pushId(e.buId);
+	for (const e of entries) if (e.charId === 0) pushId(e.buId);
+	for (const e of entries) pushId(e.buId);
+
+	// Also look up character-specific overrides across related classes (e.g. Shigen/Vega promoted Swordmaster)
+	if (charId > 0 && spriteMap?.classes) {
+		for (const list of Object.values(spriteMap.classes)) {
+			for (const e of list) {
+				if (e.charId === charId && e.weaponKey === wKey) pushId(e.buId);
+			}
+		}
+		for (const list of Object.values(spriteMap.classes)) {
+			for (const e of list) {
+				if (e.charId === charId) pushId(e.buId);
+			}
+		}
+	}
+
+	const group = anims.battleGroups?.find((g) => g.classId === classId);
+	for (const v of group?.variants ?? []) pushId(v);
+
+	if (overrideBuId && byId.has(overrideBuId)) {
+		pushId(overrideBuId);
+		return { item: byId.get(overrideBuId) ?? null, candidates };
+	}
+
+	if (candidates.length > 0) {
+		return { item: candidates[0], candidates };
+	}
+
+	// Sensible fallback sprite by weapon category if a special class lacks battle sheets (e.g. Demon Dragon)
+	const fallbackId =
+		weapon?.type === 3
+			? 'BU264'
+			: weapon && weapon.type >= 4
+				? 'BU338'
+				: 'BU224';
+	pushId(fallbackId);
+	return { item: candidates[0] ?? anims.battle[0] ?? null, candidates };
+}
+
+/**
+ * Compute authentic TearRing Saga combat forecast for Attacker -> Defender.
+ */
+export function computeForecast(
+	atkStats: FighterStats,
+	defStats: FighterStats,
+	atkWeapon: TrsItem | null | undefined,
+	defWeapon: TrsItem | null | undefined,
+	atkConfig: FighterConfig,
+	defConfig: FighterConfig,
+	atkSkills: number[],
+	defSkills: number[],
+	atkClass: TrsClass | null | undefined,
+	defClass: TrsClass | null | undefined,
+	defTerrain: TrsTerrain | null | undefined,
+	skillsById: Map<number, TrsSkill>,
+	range: 1 | 2,
+	params: MechanicsCalculatorParams = DEFAULT_DUEL_PARAMS
+): CombatForecast {
+	const magic = isMagicWeapon(atkWeapon);
+	const canAtkRange = Boolean(atkWeapon && range >= atkWeapon.minRange && range <= atkWeapon.maxRange);
+	const canCounter = Boolean(defWeapon && range >= defWeapon.minRange && range <= defWeapon.maxRange);
+
+	const offenseStat = magic ? atkStats.mag : atkStats.str;
+	const effMult = computeEffectiveMultiplier(atkWeapon, defClass);
+	const wMt = (atkWeapon?.atk ?? 0) * effMult;
+	const atkPower = offenseStat + wMt;
+
+	const defBase = magic ? defStats.mag : defStats.def;
+	const terrDef = defTerrain?.def ?? 0;
+	const defTotal = defBase + terrDef;
+
+	const schramFactor = defWeapon?.id === 20 ? 0.5 : 1; // *Schram halves incoming damage
+	const rawDmg = Math.max(0, atkPower - defTotal);
+	const rawCritDmg =
+		params.critDamageMode === '2x_attack'
+			? Math.max(0, atkPower * 2 - defTotal)
+			: Math.max(0, rawDmg * 2);
+
+	const dmg = Math.floor(rawDmg * schramFactor);
+	const critDmg = Math.floor(rawCritDmg * schramFactor);
+
+	const atkAS = atkStats.agi - (atkWeapon?.weight ?? 0);
+	const defAS = defStats.agi - (defWeapon?.weight ?? 0);
+	const doubleAttack = canAtkRange && atkAS - defAS >= params.doubleAttackDiff;
+
+	const atkCharismaBonus = atkConfig.charisma ? params.charismaBonus : 0;
+	const defCharismaBonus = defConfig.charisma ? params.charismaBonus : 0;
+
+	const rawHit =
+		(atkWeapon?.hit ?? 0) +
+		atkStats.skl * params.sklHitMult +
+		atkConfig.supportBonus +
+		atkCharismaBonus;
+	const rawAvoid =
+		defStats.agi * params.asAvoidMult +
+		defStats.luk * params.lukAvoidMult +
+		(defTerrain?.avoid ?? 0) +
+		defConfig.supportBonus +
+		defCharismaBonus;
+	const hit = canAtkRange ? clamp(clamp(rawHit, 0, 200) - clamp(rawAvoid, 0, 200), 0, 100) : 0;
+
+	const defAwareness = defSkills.includes(7);
+	const kills = clamp(atkConfig.kills, 0, 100);
+	const starBonus =
+		kills > params.starKillThreshold
+			? Math.min(params.starCritMax, (kills - params.starKillThreshold) * params.starCritPerKill)
+			: 0;
+	const lifeOrDeath =
+		atkSkills.includes(8) && atkStats.maxHp > 0
+			? Math.floor((100 * (atkStats.maxHp - atkStats.hp)) / atkStats.maxHp)
+			: 0;
+	const rawCrit =
+		Math.floor(atkStats.skl / Math.max(1, params.sklCritDiv)) +
+		(atkWeapon?.crit ?? 0) +
+		starBonus +
+		atkConfig.supportBonus +
+		atkCharismaBonus +
+		lifeOrDeath;
+	const critEva =
+		defStats.luk * params.lukCritEvaMult + defConfig.supportBonus + defCharismaBonus;
+	const crit = !canAtkRange || defAwareness ? 0 : clamp(rawCrit - critEva, 0, 100);
+
+	const braveHits = atkWeapon && BRAVE_WEAPON_IDS.has(atkWeapon.id) ? 2 : 1;
+
+	const skillProcs: CombatForecast['skillProcs'] = [];
+	if (!defAwareness) {
+		for (const sid of COMBAT_PROC_SKILL_IDS) {
+			if (atkSkills.includes(sid)) {
+				const sk = skillsById.get(sid);
+				if (sk) {
+					skillProcs.push({
+						skillId: sid,
+						name: sk.name,
+						rate: clamp(Math.max(0, atkStats.skl - defStats.skl) + 3, 3, 100)
+					});
+				}
+			}
+		}
+		if (atkSkills.includes(9)) {
+			const sk = skillsById.get(9);
+			if (sk) {
+				skillProcs.push({ skillId: 9, name: sk.name, rate: clamp(atkAS, 0, 100) });
+			}
+		}
+	}
+	if (defSkills.includes(6)) {
+		const sk = skillsById.get(6);
+		if (sk) {
+			skillProcs.push({ skillId: 6, name: sk.name, rate: clamp(defConfig.level, 0, 100) });
+		}
+	}
+
+	return {
+		atk: atkPower,
+		def: defTotal,
+		dmg,
+		critDmg,
+		hit,
+		crit,
+		as: atkAS,
+		doubleAttack,
+		canCounter,
+		isMagic: magic,
+		braveHits,
+		skillProcs
+	};
+}
+
+export interface SimulateSideInput {
+	name: LocalizedText;
+	config: FighterConfig;
+	stats: FighterStats;
+	weapon: TrsItem | null;
+	cls: TrsClass | null;
+	terrain: TrsTerrain | null;
+	skills: number[];
+	dullahanUsed?: boolean;
+}
+
+/**
+ * Simulate one round or a full fight to KO, generating per-strike animation commands & logs.
+ */
+export function simulateDuel(
+	leftInput: SimulateSideInput,
+	rightInput: SimulateSideInput,
+	options: {
+		mode: DuelMode;
+		firstAttacker: DuelSide;
+		range: 1 | 2;
+		skillsById: Map<number, TrsSkill>;
+		params?: MechanicsCalculatorParams;
+	}
+): {
+	strikes: DuelStrike[];
+	finalLeftHp: number;
+	finalRightHp: number;
+	leftDullahanUsed: boolean;
+	rightDullahanUsed: boolean;
+	winner: DuelSide | null;
+} {
+	const params = options.params ?? DEFAULT_DUEL_PARAMS;
+	const state: Record<DuelSide, SimulateSideInput & { curHp: number; dullahanUsed: boolean }> = {
+		left: { ...leftInput, curHp: leftInput.stats.hp, dullahanUsed: Boolean(leftInput.dullahanUsed) },
+		right: { ...rightInput, curHp: rightInput.stats.hp, dullahanUsed: Boolean(rightInput.dullahanUsed) }
+	};
+
+	const strikes: DuelStrike[] = [];
+	const maxRounds = options.mode === 'ko' ? 20 : 1;
+	let forcedUsed = false;
+
+	const roll100 = () => Math.floor(Math.random() * 100);
+
+	const runSingleAttack = (round: number, atkSide: DuelSide, defSide: DuelSide) => {
+		const atk = state[atkSide];
+		const def = state[defSide];
+		if (atk.curHp <= 0 || def.curHp <= 0) return;
+
+		const atkLiveStats: FighterStats = { ...atk.stats, hp: atk.curHp };
+		const defLiveStats: FighterStats = { ...def.stats, hp: def.curHp };
+		const forecast = computeForecast(
+			atkLiveStats,
+			defLiveStats,
+			atk.weapon,
+			def.weapon,
+			atk.config,
+			def.config,
+			atk.skills,
+			def.skills,
+			atk.cls,
+			def.cls,
+			def.terrain,
+			options.skillsById,
+			options.range,
+			params
+		);
+
+		const isShowcaseCrit = options.mode === 'crit' && atkSide === options.firstAttacker && !forcedUsed;
+		const isShowcaseSkill = options.mode === 'skill' && atkSide === options.firstAttacker && !forcedUsed;
+
+		const rollHit = isShowcaseCrit || isShowcaseSkill ? 0 : roll100();
+		const hit = forecast.hit > 0 && rollHit < forecast.hit;
+
+		const rollCrit = isShowcaseCrit ? 0 : roll100();
+		const crit = hit && !def.skills.includes(7) && (isShowcaseCrit || rollCrit < forecast.crit);
+
+		// Check offensive combat skill proc
+		let skillProcId: number | null = null;
+		let skillProcName: LocalizedText | null = null;
+		if (hit && !def.skills.includes(7)) {
+			const available = atk.skills.filter((id) => (COMBAT_PROC_SKILL_IDS as readonly number[]).includes(id));
+			if (isShowcaseSkill) {
+				const chosen = available[0] ?? (atk.skills.includes(9) ? 9 : 2);
+				skillProcId = chosen;
+				skillProcName = options.skillsById.get(chosen)?.name ?? {
+					en: 'Heaven Saint',
+					ja: '天聖星',
+					vi: 'Thiên Thánh'
+				};
+				forcedUsed = true;
+			} else if (available.length > 0) {
+				const procRate = clamp(Math.max(0, atk.stats.skl - def.stats.skl) + 3, 3, 100);
+				if (roll100() < procRate) {
+					skillProcId = available[0];
+					skillProcName = options.skillsById.get(skillProcId)?.name ?? null;
+				}
+			}
+		}
+		if (isShowcaseCrit) forcedUsed = true;
+
+		// Big Shield (#6) check for defender (physical hits only)
+		const shieldProc =
+			hit &&
+			!forecast.isMagic &&
+			def.skills.includes(6) &&
+			!isShowcaseCrit &&
+			!isShowcaseSkill &&
+			roll100() < clamp(def.config.level, 0, 100);
+
+		let damage = 0;
+		const atkHpBefore = atk.curHp;
+		const defHpBefore = def.curHp;
+		let atkHpAfter = atkHpBefore;
+		let defHpAfter = defHpBefore;
+		let schramHalved = false;
+		let dullahanRevive = false;
+
+		if (hit) {
+			const schram = def.weapon?.id === 20;
+			let baseRaw = forecast.atk;
+			const effDef = forecast.def;
+			if (skillProcId === 2 || skillProcId === 10) {
+				baseRaw *= 2;
+			} else if (skillProcId === 4) {
+				baseRaw += atk.stats.agi;
+			}
+			const appliedDef = skillProcId === 1 || skillProcId === 10 ? 0 : effDef;
+			let dmgVal = crit ? forecast.critDmg : Math.max(0, baseRaw - appliedDef);
+			if (skillProcId !== null && crit) {
+				dmgVal = Math.max(0, baseRaw * 2 - appliedDef);
+			}
+			if (shieldProc) {
+				dmgVal = Math.max(0, dmgVal - 20);
+			}
+			if (schram) {
+				// computeForecast already halved non-proc damage; re-apply consistently if skill boosted
+				if (skillProcId !== null || shieldProc) {
+					dmgVal = Math.floor(dmgVal / 2);
+				}
+				schramHalved = true;
+			}
+			damage = Math.max(0, dmgVal);
+			defHpAfter = Math.max(0, defHpBefore - damage);
+
+			// Earth Saint (#0) lifesteal
+			if (skillProcId === 0 && damage > 0) {
+				const healed = Math.min(damage, defHpBefore);
+				atkHpAfter = Math.min(atk.stats.maxHp, atkHpBefore + healed);
+			}
+
+			// *Dullahan (#23) auto-revive once on lethal blow
+			if (defHpAfter === 0 && def.weapon?.id === 23 && !def.dullahanUsed) {
+				def.dullahanUsed = true;
+				dullahanRevive = true;
+				defHpAfter = def.stats.maxHp;
+			}
+
+			atk.curHp = atkHpAfter;
+			def.curHp = defHpAfter;
+		}
+
+		const scriptName: DuelStrike['scriptName'] =
+			skillProcId !== null ? 'M1_8' : crit ? 'M1_1' : 'M1_0';
+
+		// Build localized summary log
+		const tagPartsEn: string[] = [];
+		const tagPartsJa: string[] = [];
+		const tagPartsVi: string[] = [];
+		if (skillProcName) {
+			tagPartsEn.push(skillProcName.en);
+			tagPartsJa.push(skillProcName.ja);
+			tagPartsVi.push(skillProcName.vi);
+		}
+		if (crit) {
+			tagPartsEn.push('CRITICAL');
+			tagPartsJa.push('必殺');
+			tagPartsVi.push('CHÍ MẠNG');
+		}
+		if (shieldProc) {
+			tagPartsEn.push('Big Shield −20');
+			tagPartsJa.push('大盾 −20');
+			tagPartsVi.push('Đại Thuẫn −20');
+		}
+		if (schramHalved && hit) {
+			tagPartsEn.push('*Schram ½');
+			tagPartsJa.push('☆シュラム半減');
+			tagPartsVi.push('*Schram ½');
+		}
+		if (dullahanRevive) {
+			tagPartsEn.push('*Dullahan Revive!');
+			tagPartsJa.push('☆デュラハン復活！');
+			tagPartsVi.push('*Dullahan hồi sinh!');
+		}
+
+		const suffixEn = tagPartsEn.length ? ` (${tagPartsEn.join(', ')})` : '';
+		const suffixJa = tagPartsJa.length ? `（${tagPartsJa.join('・')}）` : '';
+		const suffixVi = tagPartsVi.length ? ` (${tagPartsVi.join(', ')})` : '';
+
+		const log: LocalizedText = !hit
+			? {
+					en: `${atk.name.en} attacks — ${def.name.en} dodges! (Roll ${rollHit} ≥ ${forecast.hit}%)`,
+					ja: `${atk.name.ja}の攻撃 — ${def.name.ja}が回避！（乱数 ${rollHit} ≧ ${forecast.hit}%）`,
+					vi: `${atk.name.vi} tấn công — ${def.name.vi} né được! (Roll ${rollHit} ≥ ${forecast.hit}%)`
+				}
+			: {
+					en: `${atk.name.en} strikes ${def.name.en} for ${damage} dmg${suffixEn}.`,
+					ja: `${atk.name.ja}が${def.name.ja}に${damage}ダメージ${suffixJa}。`,
+					vi: `${atk.name.vi} gây ${damage} sát thương lên ${def.name.vi}${suffixVi}.`
+				};
+
+		strikes.push({
+			index: strikes.length,
+			round,
+			attacker: atkSide,
+			defender: defSide,
+			scriptName,
+			hit,
+			crit,
+			miss: !hit,
+			shieldProc,
+			schramHalved,
+			dullahanRevive,
+			skillProcId,
+			skillProcName,
+			damage,
+			rollHit,
+			rollCrit,
+			atkHpBefore,
+			atkHpAfter,
+			defHpBefore,
+			defHpAfter,
+			log
+		});
+	};
+
+	const runBraveBundle = (round: number, atkSide: DuelSide, defSide: DuelSide) => {
+		const w = state[atkSide].weapon;
+		const count = w && BRAVE_WEAPON_IDS.has(w.id) ? 2 : 1;
+		for (let i = 0; i < count; i++) {
+			runSingleAttack(round, atkSide, defSide);
+			// Continue (#9) bonus strike check
+			if (
+				state[atkSide].curHp > 0 &&
+				state[defSide].curHp > 0 &&
+				state[atkSide].skills.includes(9) &&
+				!state[defSide].skills.includes(7)
+			) {
+				const atkAS = state[atkSide].stats.agi - (w?.weight ?? 0);
+				if (roll100() < clamp(atkAS, 0, 100)) {
+					runSingleAttack(round, atkSide, defSide);
+				}
+			}
+		}
+	};
+
+	for (let round = 1; round <= maxRounds; round++) {
+		if (state.left.curHp <= 0 || state.right.curHp <= 0) break;
+
+		const initSide: DuelSide = options.firstAttacker;
+		const respSide: DuelSide = initSide === 'left' ? 'right' : 'left';
+
+		const initAS = state[initSide].stats.agi - (state[initSide].weapon?.weight ?? 0);
+		const respAS = state[respSide].stats.agi - (state[respSide].weapon?.weight ?? 0);
+		const respCanCounter = Boolean(
+			state[respSide].weapon &&
+				options.range >= state[respSide].weapon!.minRange &&
+				options.range <= state[respSide].weapon!.maxRange
+		);
+
+		// Gale (#5) vantage check if defender strikes first
+		const respGaleFirst =
+			respCanCounter &&
+			state[respSide].skills.includes(5) &&
+			roll100() < clamp(respAS, 0, 100);
+
+		if (respGaleFirst) {
+			runBraveBundle(round, respSide, initSide);
+			if (state[initSide].curHp > 0 && state[respSide].curHp > 0) {
+				runBraveBundle(round, initSide, respSide);
+			}
+		} else {
+			runBraveBundle(round, initSide, respSide);
+			if (respCanCounter && state[initSide].curHp > 0 && state[respSide].curHp > 0) {
+				runBraveBundle(round, respSide, initSide);
+			}
+		}
+
+		// Follow-up double attacks (|AS1 - AS2| >= doubleAttackDiff)
+		if (state[initSide].curHp > 0 && state[respSide].curHp > 0) {
+			if (initAS - respAS >= params.doubleAttackDiff) {
+				runBraveBundle(round, initSide, respSide);
+			} else if (respCanCounter && respAS - initAS >= params.doubleAttackDiff) {
+				runBraveBundle(round, respSide, initSide);
+			}
+		}
+	}
+
+	const winner: DuelSide | null =
+		state.left.curHp <= 0 ? 'right' : state.right.curHp <= 0 ? 'left' : null;
+
+	return {
+		strikes,
+		finalLeftHp: state.left.curHp,
+		finalRightHp: state.right.curHp,
+		leftDullahanUsed: state.left.dullahanUsed,
+		rightDullahanUsed: state.right.dullahanUsed,
+		winner
+	};
+}

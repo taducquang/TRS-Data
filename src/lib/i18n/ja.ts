@@ -177,6 +177,7 @@ const ja: Record<string, string> = {
 	'mech.tab.calculator': '戦闘シミュレータ',
 	'mech.tab.skills': 'スキル・補正',
 	'mech.tab.special': '特殊仕様・補足',
+	'mech.tab.duel': '決闘シミュレーター',
 	'mech.unitStats': 'ユニット能力値',
 	'mech.combatFormulas': '戦闘・必殺計算式',
 	'mech.featuredChars': '関連キャラクター',

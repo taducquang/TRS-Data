@@ -12,6 +12,7 @@
 		Zap
 	} from 'lucide-svelte';
 	import CharacterStatusSheet from '$lib/components/CharacterStatusSheet.svelte';
+	import DuelSimulator from '$lib/components/DuelSimulator.svelte';
 	import ItemHoverCard, { computeItemHoverPos } from '$lib/components/ItemHoverCard.svelte';
 	import PortraitBox from '$lib/components/PortraitBox.svelte';
 	import SkillBadge from '$lib/components/SkillBadge.svelte';
@@ -19,6 +20,8 @@
 	import { assetUrl, fetchData } from '$lib/utils/assets';
 	import { itemIconIndex, spriteIconStyle } from '$lib/utils/icons';
 	import type {
+		AnimationsManifest,
+		BattleSpriteMapData,
 		Character,
 		LocalizedText,
 		MechanicsCalculatorParams,
@@ -27,10 +30,11 @@
 		RelationshipsData,
 		TrsClass,
 		TrsItem,
-		TrsSkill
+		TrsSkill,
+		TrsTerrain
 	} from '$lib/types';
 
-	type MechTab = 'stats' | 'calculator' | 'skills' | 'special';
+	type MechTab = 'stats' | 'calculator' | 'skills' | 'special' | 'duel';
 	type FormulaCategory = 'all' | MechanicsFormula['category'];
 
 	const DEFAULT_CALC_PARAMS: MechanicsCalculatorParams = {
@@ -77,6 +81,12 @@
 	let items = $state<TrsItem[]>([]);
 	let classes = $state<TrsClass[]>([]);
 	let relationships = $state<RelationshipsData | null>(null);
+
+	let duelLoading = $state(false);
+	let duelError = $state<string | null>(null);
+	let duelTerrains = $state<TrsTerrain[] | null>(null);
+	let duelAnimations = $state<AnimationsManifest | null>(null);
+	let duelSpriteMap = $state<BattleSpriteMapData | null>(null);
 
 	let activeTab = $state<MechTab>('stats');
 	let formulaFilter = $state<FormulaCategory>('all');
@@ -150,12 +160,35 @@
 		defAwareness = false;
 	}
 
-	const VALID_MECH_TABS: readonly MechTab[] = ['stats', 'calculator', 'skills', 'special'];
+	const VALID_MECH_TABS: readonly MechTab[] = ['stats', 'calculator', 'skills', 'special', 'duel'];
+
+	async function ensureDuelDataLoaded() {
+		if ((duelTerrains && duelAnimations && duelSpriteMap) || duelLoading) return;
+		duelLoading = true;
+		duelError = null;
+		try {
+			const [terrData, animData, spriteMapData] = await Promise.all([
+				fetchData<TrsTerrain[]>('terrains.json'),
+				fetchData<AnimationsManifest>('animations.json'),
+				fetchData<BattleSpriteMapData>('battle_sprites_map.json')
+			]);
+			duelTerrains = terrData;
+			duelAnimations = animData;
+			duelSpriteMap = spriteMapData;
+		} catch (e) {
+			duelError = e instanceof Error ? e.message : t('app.error');
+		} finally {
+			duelLoading = false;
+		}
+	}
 
 	function setTab(next: MechTab) {
 		activeTab = next;
 		hoveredItem = null;
 		pushHash(next);
+		if (next === 'duel') {
+			void ensureDuelDataLoaded();
+		}
 	}
 
 	function applyHashFromLocation() {
@@ -163,6 +196,7 @@
 		if (h && (VALID_MECH_TABS as readonly string[]).includes(h)) {
 			activeTab = h as MechTab;
 			hoveredItem = null;
+			if (activeTab === 'duel') void ensureDuelDataLoaded();
 			return;
 		}
 		if (typeof window !== 'undefined') {
@@ -170,6 +204,7 @@
 			if (tabParam && (VALID_MECH_TABS as readonly string[]).includes(tabParam)) {
 				activeTab = tabParam as MechTab;
 				hoveredItem = null;
+				if (activeTab === 'duel') void ensureDuelDataLoaded();
 			}
 		}
 	}
@@ -402,6 +437,20 @@
 			>
 				<Sparkles class="size-4" />
 				<span>{t('mech.tab.special')}</span>
+			</button>
+
+			<button
+				type="button"
+				role="tab"
+				aria-selected={activeTab === 'duel'}
+				onclick={() => setTab('duel')}
+				class="inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3.5 py-2 text-sm font-semibold transition-colors {activeTab ===
+				'duel'
+					? 'border-[#8f661d] bg-[#c89a3c] text-white shadow-sm'
+					: 'border-[#b8a567] bg-[#eee4c4] text-[#4a3418] hover:bg-[#e4d8b4]'}"
+			>
+				<Swords class="size-4" />
+				<span>{t('mech.tab.duel')}</span>
 			</button>
 		</div>
 	</section>
@@ -1065,6 +1114,28 @@
 					</article>
 				{/each}
 			</section>
+		{:else if activeTab === 'duel'}
+			{#if duelLoading}
+				<div class="rounded-2xl border border-[#b8a567] bg-[#f6efd9] p-10 text-center text-sm font-medium text-[#523e24]">
+					{t('app.loading')}
+				</div>
+			{:else if duelError}
+				<div class="rounded-2xl border border-rose-700/40 bg-rose-100/70 p-6 text-sm font-medium text-rose-900">
+					{duelError}
+				</div>
+			{:else if duelTerrains && duelAnimations && duelSpriteMap}
+				<DuelSimulator
+					{characters}
+					{classes}
+					{items}
+					{skills}
+					terrains={duelTerrains}
+					animations={duelAnimations}
+					spriteMap={duelSpriteMap}
+					{calcParams}
+					onSelectCharacter={(ch) => (selectedCharacter = ch)}
+				/>
+			{/if}
 		{/if}
 	{/if}
 </div>

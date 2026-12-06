@@ -1,0 +1,3328 @@
+{
+  "classes": {
+    "1": [
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU219"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU220"
+      }
+    ],
+    "2": [
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU048"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU049"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU002"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU003"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 80,
+        "buId": "BU004"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 81,
+        "buId": "BU005"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 82,
+        "buId": "BU006"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 83,
+        "buId": "BU007"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 85,
+        "buId": "BU008"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 86,
+        "buId": "BU009"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 87,
+        "buId": "BU010"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 88,
+        "buId": "BU011"
+      }
+    ],
+    "3": [
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU002"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU003"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 80,
+        "buId": "BU004"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 81,
+        "buId": "BU005"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 82,
+        "buId": "BU006"
+      }
+    ],
+    "4": [
+      {
+        "charId": 0,
+        "weaponKey": 80,
+        "buId": "BU305"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 81,
+        "buId": "BU306"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 82,
+        "buId": "BU307"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 83,
+        "buId": "BU308"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 95,
+        "buId": "BU291"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU016"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU017"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 113,
+        "buId": "BU018"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 114,
+        "buId": "BU019"
+      }
+    ],
+    "5": [
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU016"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU017"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 113,
+        "buId": "BU018"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 114,
+        "buId": "BU019"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 116,
+        "buId": "BU020"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 117,
+        "buId": "BU021"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 119,
+        "buId": "BU022"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 120,
+        "buId": "BU023"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 121,
+        "buId": "BU024"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 128,
+        "buId": "BU025"
+      }
+    ],
+    "6": [
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU027"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU028"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 113,
+        "buId": "BU029"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 114,
+        "buId": "BU030"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 116,
+        "buId": "BU031"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 117,
+        "buId": "BU032"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 119,
+        "buId": "BU033"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 120,
+        "buId": "BU034"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 121,
+        "buId": "BU035"
+      }
+    ],
+    "7": [
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU038"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU039"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 37,
+        "buId": "BU040"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 234,
+        "buId": "BU041"
+      }
+    ],
+    "8": [
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU048"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU049"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU188"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU189"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU051"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU052"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 37,
+        "buId": "BU053"
+      }
+    ],
+    "9": [
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU051"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU052"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 37,
+        "buId": "BU053"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 234,
+        "buId": "BU054"
+      }
+    ],
+    "10": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU057"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU058"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU059"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU027"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU028"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU061"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU062"
+      }
+    ],
+    "11": [
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU061"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU062"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 37,
+        "buId": "BU063"
+      }
+    ],
+    "12": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU151"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU152"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU153"
+      },
+      {
+        "charId": 129,
+        "weaponKey": 233,
+        "buId": "BU617"
+      }
+    ],
+    "13": [
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU071"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU072"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 37,
+        "buId": "BU073"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 234,
+        "buId": "BU074"
+      }
+    ],
+    "14": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU075"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU076"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU077"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 37,
+        "buId": "BU572"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 234,
+        "buId": "BU573"
+      },
+      {
+        "charId": 143,
+        "weaponKey": 233,
+        "buId": "BU090"
+      },
+      {
+        "charId": 143,
+        "weaponKey": 13,
+        "buId": "BU091"
+      },
+      {
+        "charId": 143,
+        "weaponKey": 37,
+        "buId": "BU092"
+      },
+      {
+        "charId": 143,
+        "weaponKey": 234,
+        "buId": "BU093"
+      }
+    ],
+    "15": [
+      {
+        "charId": 143,
+        "weaponKey": 233,
+        "buId": "BU090"
+      },
+      {
+        "charId": 143,
+        "weaponKey": 13,
+        "buId": "BU091"
+      }
+    ],
+    "16": [
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU048"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU049"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU105"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU106"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 37,
+        "buId": "BU107"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 234,
+        "buId": "BU108"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU613"
+      }
+    ],
+    "17": [
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU105"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU106"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 37,
+        "buId": "BU107"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 234,
+        "buId": "BU108"
+      }
+    ],
+    "18": [
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU048"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU049"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU194"
+      }
+    ],
+    "19": [
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU606"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU607"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 236,
+        "buId": "BU114"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 72,
+        "buId": "BU115"
+      }
+    ],
+    "20": [
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU194"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU195"
+      }
+    ],
+    "21": [
+      {
+        "charId": 0,
+        "weaponKey": 236,
+        "buId": "BU117"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 72,
+        "buId": "BU118"
+      }
+    ],
+    "22": [
+      {
+        "charId": 0,
+        "weaponKey": 236,
+        "buId": "BU120"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 72,
+        "buId": "BU121"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU123"
+      }
+    ],
+    "23": [
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU123"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU124"
+      }
+    ],
+    "24": [
+      {
+        "charId": 0,
+        "weaponKey": 236,
+        "buId": "BU128"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 72,
+        "buId": "BU129"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU110"
+      }
+    ],
+    "25": [
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU110"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU111"
+      }
+    ],
+    "26": [
+      {
+        "charId": 0,
+        "weaponKey": 236,
+        "buId": "BU185"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 72,
+        "buId": "BU186"
+      }
+    ],
+    "27": [
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU538"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU539"
+      }
+    ],
+    "28": [
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU302"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU303"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU564"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU565"
+      }
+    ],
+    "29": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU564"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU565"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU566"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 37,
+        "buId": "BU567"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 234,
+        "buId": "BU568"
+      }
+    ],
+    "30": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU569"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU570"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU571"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 37,
+        "buId": "BU572"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 234,
+        "buId": "BU573"
+      }
+    ],
+    "31": [
+      {
+        "charId": 0,
+        "weaponKey": 37,
+        "buId": "BU171"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 234,
+        "buId": "BU172"
+      }
+    ],
+    "32": [
+      {
+        "charId": 0,
+        "weaponKey": 37,
+        "buId": "BU217"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 234,
+        "buId": "BU218"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU130"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU131"
+      }
+    ],
+    "33": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU130"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU131"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU132"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 37,
+        "buId": "BU133"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 234,
+        "buId": "BU134"
+      },
+      {
+        "charId": 5,
+        "weaponKey": 0,
+        "buId": "BU197"
+      }
+    ],
+    "34": [
+      {
+        "charId": 5,
+        "weaponKey": 0,
+        "buId": "BU197"
+      },
+      {
+        "charId": 5,
+        "weaponKey": 233,
+        "buId": "BU198"
+      },
+      {
+        "charId": 5,
+        "weaponKey": 13,
+        "buId": "BU199"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU135"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU136"
+      }
+    ],
+    "35": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU138"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU139"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU140"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 37,
+        "buId": "BU141"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 234,
+        "buId": "BU142"
+      },
+      {
+        "charId": 5,
+        "weaponKey": 0,
+        "buId": "BU197"
+      }
+    ],
+    "36": [
+      {
+        "charId": 5,
+        "weaponKey": 0,
+        "buId": "BU197"
+      },
+      {
+        "charId": 5,
+        "weaponKey": 233,
+        "buId": "BU198"
+      },
+      {
+        "charId": 5,
+        "weaponKey": 13,
+        "buId": "BU199"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU144"
+      }
+    ],
+    "37": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU146"
+      }
+    ],
+    "38": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU151"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU154"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 37,
+        "buId": "BU155"
+      }
+    ],
+    "39": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU154"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 37,
+        "buId": "BU155"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 234,
+        "buId": "BU156"
+      }
+    ],
+    "40": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU157"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 37,
+        "buId": "BU158"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 234,
+        "buId": "BU159"
+      }
+    ],
+    "41": [
+      {
+        "charId": 0,
+        "weaponKey": 37,
+        "buId": "BU161"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 234,
+        "buId": "BU162"
+      }
+    ],
+    "42": [
+      {
+        "charId": 0,
+        "weaponKey": 236,
+        "buId": "BU164"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 72,
+        "buId": "BU165"
+      }
+    ],
+    "43": [
+      {
+        "charId": 0,
+        "weaponKey": 48,
+        "buId": "BU168"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 235,
+        "buId": "BU169"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 37,
+        "buId": "BU171"
+      }
+    ],
+    "44": [
+      {
+        "charId": 0,
+        "weaponKey": 37,
+        "buId": "BU171"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 234,
+        "buId": "BU172"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 48,
+        "buId": "BU173"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 235,
+        "buId": "BU174"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 113,
+        "buId": "BU176"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 114,
+        "buId": "BU177"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 116,
+        "buId": "BU178"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 117,
+        "buId": "BU179"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 119,
+        "buId": "BU180"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 120,
+        "buId": "BU181"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 121,
+        "buId": "BU182"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 128,
+        "buId": "BU183"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 80,
+        "buId": "BU552"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 81,
+        "buId": "BU553"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 82,
+        "buId": "BU554"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 83,
+        "buId": "BU555"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 85,
+        "buId": "BU556"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 86,
+        "buId": "BU557"
+      }
+    ],
+    "45": [
+      {
+        "charId": 0,
+        "weaponKey": 113,
+        "buId": "BU176"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 114,
+        "buId": "BU177"
+      }
+    ],
+    "46": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU569"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU570"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU571"
+      }
+    ],
+    "47": [
+      {
+        "charId": 0,
+        "weaponKey": 236,
+        "buId": "BU185"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 72,
+        "buId": "BU186"
+      }
+    ],
+    "48": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU569"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 37,
+        "buId": "BU572"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 234,
+        "buId": "BU573"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU188"
+      }
+    ],
+    "49": [
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU188"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU189"
+      }
+    ],
+    "50": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU569"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 48,
+        "buId": "BU574"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 235,
+        "buId": "BU575"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU570"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU571"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 37,
+        "buId": "BU572"
+      }
+    ],
+    "51": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU569"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU570"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU571"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 37,
+        "buId": "BU572"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 234,
+        "buId": "BU573"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 48,
+        "buId": "BU574"
+      }
+    ],
+    "52": [
+      {
+        "charId": 0,
+        "weaponKey": 236,
+        "buId": "BU267"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 72,
+        "buId": "BU268"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 236,
+        "buId": "BU270"
+      }
+    ],
+    "53": [
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU099"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU225"
+      },
+      {
+        "charId": 107,
+        "weaponKey": 0,
+        "buId": "BU223"
+      },
+      {
+        "charId": 107,
+        "weaponKey": 233,
+        "buId": "BU224"
+      },
+      {
+        "charId": 76,
+        "weaponKey": 0,
+        "buId": "BU621"
+      }
+    ],
+    "54": [
+      {
+        "charId": 76,
+        "weaponKey": 0,
+        "buId": "BU621"
+      },
+      {
+        "charId": 76,
+        "weaponKey": 233,
+        "buId": "BU622"
+      },
+      {
+        "charId": 76,
+        "weaponKey": 13,
+        "buId": "BU199"
+      }
+    ],
+    "55": [
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU201"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU202"
+      }
+    ],
+    "57": [
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU207"
+      }
+    ],
+    "59": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU209"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 236,
+        "buId": "BU209"
+      }
+    ],
+    "60": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU209"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 236,
+        "buId": "BU209"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 72,
+        "buId": "BU209"
+      }
+    ],
+    "61": [
+      {
+        "charId": 0,
+        "weaponKey": 37,
+        "buId": "BU211"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 234,
+        "buId": "BU212"
+      }
+    ],
+    "62": [
+      {
+        "charId": 0,
+        "weaponKey": 236,
+        "buId": "BU214"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 72,
+        "buId": "BU215"
+      }
+    ],
+    "63": [
+      {
+        "charId": 0,
+        "weaponKey": 236,
+        "buId": "BU528"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 72,
+        "buId": "BU529"
+      }
+    ],
+    "64": [
+      {
+        "charId": 0,
+        "weaponKey": 37,
+        "buId": "BU217"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 234,
+        "buId": "BU218"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU221"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 236,
+        "buId": "BU221"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 72,
+        "buId": "BU221"
+      },
+      {
+        "charId": 17,
+        "weaponKey": 0,
+        "buId": "BU618"
+      },
+      {
+        "charId": 17,
+        "weaponKey": 236,
+        "buId": "BU618"
+      },
+      {
+        "charId": 17,
+        "weaponKey": 72,
+        "buId": "BU618"
+      }
+    ],
+    "65": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU221"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 236,
+        "buId": "BU221"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 72,
+        "buId": "BU221"
+      },
+      {
+        "charId": 17,
+        "weaponKey": 0,
+        "buId": "BU618"
+      },
+      {
+        "charId": 17,
+        "weaponKey": 236,
+        "buId": "BU618"
+      },
+      {
+        "charId": 17,
+        "weaponKey": 72,
+        "buId": "BU618"
+      },
+      {
+        "charId": 77,
+        "weaponKey": 0,
+        "buId": "BU618"
+      },
+      {
+        "charId": 77,
+        "weaponKey": 236,
+        "buId": "BU618"
+      },
+      {
+        "charId": 77,
+        "weaponKey": 72,
+        "buId": "BU618"
+      }
+    ],
+    "66": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU222"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 236,
+        "buId": "BU222"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 72,
+        "buId": "BU222"
+      }
+    ],
+    "67": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU223"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU224"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU225"
+      }
+    ],
+    "68": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU223"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU224"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU225"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU261"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU262"
+      }
+    ],
+    "69": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU261"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU262"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU263"
+      }
+    ],
+    "70": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU223"
+      }
+    ],
+    "80": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU232"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU233"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU234"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 80,
+        "buId": "BU235"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 81,
+        "buId": "BU236"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 82,
+        "buId": "BU237"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 83,
+        "buId": "BU238"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 85,
+        "buId": "BU239"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 86,
+        "buId": "BU240"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 87,
+        "buId": "BU241"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 88,
+        "buId": "BU242"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 90,
+        "buId": "BU243"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 91,
+        "buId": "BU244"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 94,
+        "buId": "BU245"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 95,
+        "buId": "BU246"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 96,
+        "buId": "BU247"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 97,
+        "buId": "BU100"
+      }
+    ],
+    "81": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU232"
+      }
+    ],
+    "83": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU249"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU250"
+      }
+    ],
+    "84": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU249"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU250"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU251"
+      },
+      {
+        "charId": 69,
+        "weaponKey": 0,
+        "buId": "BU252"
+      },
+      {
+        "charId": 69,
+        "weaponKey": 233,
+        "buId": "BU253"
+      },
+      {
+        "charId": 69,
+        "weaponKey": 13,
+        "buId": "BU254"
+      },
+      {
+        "charId": 116,
+        "weaponKey": 0,
+        "buId": "BU252"
+      },
+      {
+        "charId": 116,
+        "weaponKey": 233,
+        "buId": "BU253"
+      },
+      {
+        "charId": 116,
+        "weaponKey": 13,
+        "buId": "BU254"
+      },
+      {
+        "charId": 81,
+        "weaponKey": 0,
+        "buId": "BU252"
+      },
+      {
+        "charId": 81,
+        "weaponKey": 233,
+        "buId": "BU253"
+      },
+      {
+        "charId": 81,
+        "weaponKey": 13,
+        "buId": "BU254"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU601"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU623"
+      }
+    ],
+    "85": [
+      {
+        "charId": 69,
+        "weaponKey": 0,
+        "buId": "BU252"
+      }
+    ],
+    "86": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU261"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 48,
+        "buId": "BU547"
+      }
+    ],
+    "87": [
+      {
+        "charId": 0,
+        "weaponKey": 48,
+        "buId": "BU547"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 235,
+        "buId": "BU548"
+      }
+    ],
+    "88": [
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU541"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU542"
+      }
+    ],
+    "89": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU261"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 236,
+        "buId": "BU264"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 72,
+        "buId": "BU265"
+      }
+    ],
+    "90": [
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU273"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU274"
+      }
+    ],
+    "91": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU255"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU256"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU257"
+      },
+      {
+        "charId": 14,
+        "weaponKey": 0,
+        "buId": "BU226"
+      },
+      {
+        "charId": 14,
+        "weaponKey": 233,
+        "buId": "BU227"
+      },
+      {
+        "charId": 14,
+        "weaponKey": 13,
+        "buId": "BU228"
+      },
+      {
+        "charId": 38,
+        "weaponKey": 0,
+        "buId": "BU226"
+      },
+      {
+        "charId": 38,
+        "weaponKey": 233,
+        "buId": "BU227"
+      },
+      {
+        "charId": 38,
+        "weaponKey": 13,
+        "buId": "BU228"
+      },
+      {
+        "charId": 13,
+        "weaponKey": 0,
+        "buId": "BU226"
+      },
+      {
+        "charId": 13,
+        "weaponKey": 233,
+        "buId": "BU227"
+      },
+      {
+        "charId": 13,
+        "weaponKey": 13,
+        "buId": "BU228"
+      },
+      {
+        "charId": 92,
+        "weaponKey": 0,
+        "buId": "BU226"
+      },
+      {
+        "charId": 92,
+        "weaponKey": 233,
+        "buId": "BU227"
+      },
+      {
+        "charId": 92,
+        "weaponKey": 13,
+        "buId": "BU228"
+      },
+      {
+        "charId": 82,
+        "weaponKey": 0,
+        "buId": "BU255"
+      },
+      {
+        "charId": 82,
+        "weaponKey": 233,
+        "buId": "BU256"
+      },
+      {
+        "charId": 82,
+        "weaponKey": 13,
+        "buId": "BU257"
+      },
+      {
+        "charId": 87,
+        "weaponKey": 0,
+        "buId": "BU579"
+      },
+      {
+        "charId": 87,
+        "weaponKey": 233,
+        "buId": "BU580"
+      },
+      {
+        "charId": 87,
+        "weaponKey": 13,
+        "buId": "BU581"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU601"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU623"
+      }
+    ],
+    "92": [
+      {
+        "charId": 14,
+        "weaponKey": 0,
+        "buId": "BU226"
+      },
+      {
+        "charId": 14,
+        "weaponKey": 233,
+        "buId": "BU227"
+      },
+      {
+        "charId": 14,
+        "weaponKey": 13,
+        "buId": "BU228"
+      },
+      {
+        "charId": 38,
+        "weaponKey": 0,
+        "buId": "BU226"
+      },
+      {
+        "charId": 38,
+        "weaponKey": 233,
+        "buId": "BU227"
+      },
+      {
+        "charId": 38,
+        "weaponKey": 13,
+        "buId": "BU228"
+      },
+      {
+        "charId": 13,
+        "weaponKey": 0,
+        "buId": "BU226"
+      },
+      {
+        "charId": 13,
+        "weaponKey": 233,
+        "buId": "BU227"
+      },
+      {
+        "charId": 13,
+        "weaponKey": 13,
+        "buId": "BU228"
+      },
+      {
+        "charId": 92,
+        "weaponKey": 0,
+        "buId": "BU226"
+      },
+      {
+        "charId": 92,
+        "weaponKey": 233,
+        "buId": "BU227"
+      },
+      {
+        "charId": 92,
+        "weaponKey": 13,
+        "buId": "BU228"
+      }
+    ],
+    "93": [
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU103"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU277"
+      }
+    ],
+    "94": [
+      {
+        "charId": 0,
+        "weaponKey": 48,
+        "buId": "BU544"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 235,
+        "buId": "BU545"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 236,
+        "buId": "BU279"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 72,
+        "buId": "BU280"
+      }
+    ],
+    "95": [
+      {
+        "charId": 0,
+        "weaponKey": 236,
+        "buId": "BU279"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 72,
+        "buId": "BU280"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 236,
+        "buId": "BU282"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 72,
+        "buId": "BU283"
+      }
+    ],
+    "96": [
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU285"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU286"
+      }
+    ],
+    "97": [
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU601"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU623"
+      }
+    ],
+    "98": [
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU291"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU292"
+      }
+    ],
+    "99": [
+      {
+        "charId": 0,
+        "weaponKey": 236,
+        "buId": "BU309"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 72,
+        "buId": "BU309"
+      }
+    ],
+    "100": [
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU294"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU295"
+      }
+    ],
+    "101": [
+      {
+        "charId": 0,
+        "weaponKey": 48,
+        "buId": "BU297"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 235,
+        "buId": "BU298"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 48,
+        "buId": "BU300"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 235,
+        "buId": "BU310"
+      }
+    ],
+    "102": [
+      {
+        "charId": 0,
+        "weaponKey": 48,
+        "buId": "BU300"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 235,
+        "buId": "BU310"
+      }
+    ],
+    "103": [
+      {
+        "charId": 0,
+        "weaponKey": 48,
+        "buId": "BU550"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 235,
+        "buId": "BU551"
+      }
+    ],
+    "104": [
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU312"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU313"
+      }
+    ],
+    "105": [
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU315"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 13,
+        "buId": "BU316"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 113,
+        "buId": "BU318"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 114,
+        "buId": "BU319"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 116,
+        "buId": "BU320"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 117,
+        "buId": "BU321"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 119,
+        "buId": "BU322"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 120,
+        "buId": "BU323"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 121,
+        "buId": "BU324"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 128,
+        "buId": "BU325"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 80,
+        "buId": "BU326"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 81,
+        "buId": "BU327"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 82,
+        "buId": "BU328"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 83,
+        "buId": "BU329"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 85,
+        "buId": "BU330"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 86,
+        "buId": "BU331"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 87,
+        "buId": "BU332"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 88,
+        "buId": "BU333"
+      }
+    ],
+    "106": [
+      {
+        "charId": 0,
+        "weaponKey": 113,
+        "buId": "BU318"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 114,
+        "buId": "BU319"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 116,
+        "buId": "BU320"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 117,
+        "buId": "BU321"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 119,
+        "buId": "BU322"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 120,
+        "buId": "BU323"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 121,
+        "buId": "BU324"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 128,
+        "buId": "BU325"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 80,
+        "buId": "BU326"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 81,
+        "buId": "BU327"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 82,
+        "buId": "BU328"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 83,
+        "buId": "BU329"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 85,
+        "buId": "BU330"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 86,
+        "buId": "BU331"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 87,
+        "buId": "BU332"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 88,
+        "buId": "BU333"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 90,
+        "buId": "BU334"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 91,
+        "buId": "BU335"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 94,
+        "buId": "BU336"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 80,
+        "buId": "BU338"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 81,
+        "buId": "BU339"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 82,
+        "buId": "BU340"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 83,
+        "buId": "BU341"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 85,
+        "buId": "BU342"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 86,
+        "buId": "BU343"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 87,
+        "buId": "BU344"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 88,
+        "buId": "BU345"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 90,
+        "buId": "BU346"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 91,
+        "buId": "BU347"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 92,
+        "buId": "BU348"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 94,
+        "buId": "BU349"
+      }
+    ],
+    "107": [
+      {
+        "charId": 0,
+        "weaponKey": 80,
+        "buId": "BU338"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 81,
+        "buId": "BU339"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 82,
+        "buId": "BU340"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 83,
+        "buId": "BU341"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 85,
+        "buId": "BU342"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 86,
+        "buId": "BU343"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 87,
+        "buId": "BU344"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 88,
+        "buId": "BU345"
+      }
+    ],
+    "108": [
+      {
+        "charId": 0,
+        "weaponKey": 113,
+        "buId": "BU359"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 114,
+        "buId": "BU360"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 116,
+        "buId": "BU361"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 117,
+        "buId": "BU362"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 119,
+        "buId": "BU363"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 120,
+        "buId": "BU364"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 121,
+        "buId": "BU365"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 128,
+        "buId": "BU366"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 85,
+        "buId": "BU368"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 86,
+        "buId": "BU369"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 87,
+        "buId": "BU370"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 88,
+        "buId": "BU371"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 90,
+        "buId": "BU372"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 91,
+        "buId": "BU373"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 92,
+        "buId": "BU374"
+      }
+    ],
+    "109": [
+      {
+        "charId": 0,
+        "weaponKey": 85,
+        "buId": "BU368"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 86,
+        "buId": "BU369"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 87,
+        "buId": "BU370"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 88,
+        "buId": "BU371"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 90,
+        "buId": "BU372"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 91,
+        "buId": "BU373"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 92,
+        "buId": "BU374"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 94,
+        "buId": "BU375"
+      }
+    ],
+    "110": [
+      {
+        "charId": 0,
+        "weaponKey": 113,
+        "buId": "BU377"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 114,
+        "buId": "BU378"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 116,
+        "buId": "BU379"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 117,
+        "buId": "BU380"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 119,
+        "buId": "BU381"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 120,
+        "buId": "BU382"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 121,
+        "buId": "BU383"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 128,
+        "buId": "BU384"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU620"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 80,
+        "buId": "BU590"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 81,
+        "buId": "BU591"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 82,
+        "buId": "BU592"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 83,
+        "buId": "BU593"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 95,
+        "buId": "BU594"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 96,
+        "buId": "BU595"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 97,
+        "buId": "BU596"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 98,
+        "buId": "BU597"
+      }
+    ],
+    "111": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU620"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 80,
+        "buId": "BU590"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 81,
+        "buId": "BU591"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 82,
+        "buId": "BU592"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 83,
+        "buId": "BU593"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 95,
+        "buId": "BU594"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 96,
+        "buId": "BU595"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 97,
+        "buId": "BU596"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 98,
+        "buId": "BU597"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 80,
+        "buId": "BU386"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 81,
+        "buId": "BU387"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 82,
+        "buId": "BU388"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 83,
+        "buId": "BU389"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 95,
+        "buId": "BU390"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 96,
+        "buId": "BU391"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 97,
+        "buId": "BU392"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 98,
+        "buId": "BU393"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 113,
+        "buId": "BU395"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 114,
+        "buId": "BU396"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 116,
+        "buId": "BU397"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 117,
+        "buId": "BU398"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 119,
+        "buId": "BU399"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 120,
+        "buId": "BU400"
+      }
+    ],
+    "112": [
+      {
+        "charId": 0,
+        "weaponKey": 113,
+        "buId": "BU395"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 114,
+        "buId": "BU396"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 116,
+        "buId": "BU397"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 117,
+        "buId": "BU398"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 119,
+        "buId": "BU399"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 120,
+        "buId": "BU400"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 121,
+        "buId": "BU401"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 128,
+        "buId": "BU402"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 80,
+        "buId": "BU403"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 81,
+        "buId": "BU404"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 82,
+        "buId": "BU405"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 83,
+        "buId": "BU406"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 85,
+        "buId": "BU407"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 86,
+        "buId": "BU408"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 87,
+        "buId": "BU409"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 88,
+        "buId": "BU410"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 90,
+        "buId": "BU411"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 91,
+        "buId": "BU412"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 94,
+        "buId": "BU413"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 100,
+        "buId": "BU414"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 101,
+        "buId": "BU415"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 102,
+        "buId": "BU416"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 103,
+        "buId": "BU417"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 104,
+        "buId": "BU418"
+      }
+    ],
+    "113": [
+      {
+        "charId": 0,
+        "weaponKey": 113,
+        "buId": "BU420"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 114,
+        "buId": "BU421"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 116,
+        "buId": "BU422"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 117,
+        "buId": "BU423"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 119,
+        "buId": "BU424"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 120,
+        "buId": "BU425"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 121,
+        "buId": "BU426"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 128,
+        "buId": "BU427"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 80,
+        "buId": "BU428"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 81,
+        "buId": "BU429"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 82,
+        "buId": "BU430"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 83,
+        "buId": "BU431"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 85,
+        "buId": "BU432"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 86,
+        "buId": "BU433"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 87,
+        "buId": "BU434"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 88,
+        "buId": "BU435"
+      }
+    ],
+    "114": [
+      {
+        "charId": 0,
+        "weaponKey": 80,
+        "buId": "BU445"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 81,
+        "buId": "BU446"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 82,
+        "buId": "BU447"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 83,
+        "buId": "BU448"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 85,
+        "buId": "BU449"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 86,
+        "buId": "BU450"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 87,
+        "buId": "BU451"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 88,
+        "buId": "BU452"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 90,
+        "buId": "BU453"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 91,
+        "buId": "BU454"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 94,
+        "buId": "BU455"
+      }
+    ],
+    "115": [
+      {
+        "charId": 0,
+        "weaponKey": 80,
+        "buId": "BU462"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 81,
+        "buId": "BU463"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 82,
+        "buId": "BU464"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 83,
+        "buId": "BU465"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 85,
+        "buId": "BU466"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 86,
+        "buId": "BU467"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 87,
+        "buId": "BU468"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 88,
+        "buId": "BU469"
+      }
+    ],
+    "116": [
+      {
+        "charId": 0,
+        "weaponKey": 113,
+        "buId": "BU475"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 114,
+        "buId": "BU476"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 116,
+        "buId": "BU477"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 117,
+        "buId": "BU478"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 119,
+        "buId": "BU479"
+      }
+    ],
+    "117": [
+      {
+        "charId": 0,
+        "weaponKey": 100,
+        "buId": "BU489"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 101,
+        "buId": "BU490"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 102,
+        "buId": "BU491"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 103,
+        "buId": "BU492"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 104,
+        "buId": "BU493"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 80,
+        "buId": "BU495"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 81,
+        "buId": "BU496"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 82,
+        "buId": "BU497"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 83,
+        "buId": "BU498"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 85,
+        "buId": "BU499"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 86,
+        "buId": "BU500"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 87,
+        "buId": "BU501"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 88,
+        "buId": "BU502"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 90,
+        "buId": "BU503"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 91,
+        "buId": "BU504"
+      }
+    ],
+    "118": [
+      {
+        "charId": 0,
+        "weaponKey": 80,
+        "buId": "BU495"
+      }
+    ],
+    "119": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU512"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 235,
+        "buId": "BU512"
+      }
+    ],
+    "120": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU513"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 235,
+        "buId": "BU513"
+      }
+    ],
+    "121": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU514"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 235,
+        "buId": "BU514"
+      }
+    ],
+    "122": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU515"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 235,
+        "buId": "BU515"
+      }
+    ],
+    "123": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU516"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 233,
+        "buId": "BU516"
+      }
+    ],
+    "124": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU517"
+      }
+    ],
+    "125": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU521"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 85,
+        "buId": "BU518"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 86,
+        "buId": "BU519"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 87,
+        "buId": "BU520"
+      }
+    ],
+    "126": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU521"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 85,
+        "buId": "BU518"
+      }
+    ],
+    "127": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU522"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 236,
+        "buId": "BU522"
+      }
+    ],
+    "132": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU532"
+      }
+    ],
+    "133": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "buId": "BU532"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 112,
+        "buId": "BU532"
+      }
+    ]
+  }
+}

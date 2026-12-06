@@ -177,6 +177,7 @@ const en: Record<string, string> = {
 	'mech.tab.calculator': 'Combat Calculator',
 	'mech.tab.skills': 'Skills & Modifiers',
 	'mech.tab.special': 'Special Notes',
+	'mech.tab.duel': 'Dual Simulator',
 	'mech.unitStats': 'Unit Stats',
 	'mech.combatFormulas': 'Combat & Crit Formulas',
 	'mech.featuredChars': 'Featured Characters',

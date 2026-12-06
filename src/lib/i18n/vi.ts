@@ -177,6 +177,7 @@ const vi: Record<string, string> = {
 	'mech.tab.calculator': 'Máy tính Chiến đấu',
 	'mech.tab.skills': 'Kỹ năng & Tác động',
 	'mech.tab.special': 'Lưu ý Đặc biệt',
+	'mech.tab.duel': 'Mô phỏng Đấu tay đôi',
 	'mech.unitStats': 'Chỉ số Đơn vị',
 	'mech.combatFormulas': 'Công thức Chiến đấu & Chí mạng',
 	'mech.featuredChars': 'Nhân vật Tiêu biểu',

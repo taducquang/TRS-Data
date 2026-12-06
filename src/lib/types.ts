@@ -773,3 +773,13 @@ export interface MechanicsData {
 	skillGroups: MechanicsSkillGroup[];
 	specialNotes: MechanicsSpecialNote[];
 }
+
+export interface BattleSpriteMapEntry {
+	charId: number;
+	weaponKey: number;
+	buId: string;
+}
+
+export interface BattleSpriteMapData {
+	classes: Record<string, BattleSpriteMapEntry[]>;
+}
