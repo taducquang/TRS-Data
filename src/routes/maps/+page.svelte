@@ -21,6 +21,7 @@
 	import CharacterHoverCard from '$lib/components/CharacterHoverCard.svelte';
 	import CharacterStatusSheet from '$lib/components/CharacterStatusSheet.svelte';
 	import DialogueModal from '$lib/components/DialogueModal.svelte';
+	import ItemHoverCard, { computeItemHoverPos } from '$lib/components/ItemHoverCard.svelte';
 	import MapViewerCanvas, {
 		type MapDataPayload,
 		type MapSpotMarker,
@@ -93,6 +94,8 @@
 	let activeMap = $state<FullMapDetail | null>(null);
 	let selected = $state<SelectedSelection>(null);
 	let inspectedChar = $state<Character | null>(null);
+	let hoveredItem = $state<TrsItem | null>(null);
+	let itemHoverPos = $state({ left: 16, top: 16 });
 	let dialogueModalState = $state<{
 		fileId: string;
 		highlightRecordId?: number | null;
@@ -100,6 +103,25 @@
 		singleSceneOnly?: boolean;
 		title?: string;
 	} | null>(null);
+
+	function showItemHover(item: TrsItem, e: MouseEvent | FocusEvent) {
+		hoveredItem = item;
+		const target = e.currentTarget as HTMLElement | null;
+		if ('clientX' in e && typeof e.clientX === 'number' && (e.clientX !== 0 || e.clientY !== 0)) {
+			itemHoverPos = computeItemHoverPos(target, e.clientX, e.clientY);
+		} else {
+			itemHoverPos = computeItemHoverPos(target);
+		}
+	}
+
+	function moveItemHover(e: MouseEvent) {
+		if (!hoveredItem) return;
+		itemHoverPos = computeItemHoverPos(e.currentTarget as HTMLElement | null, e.clientX, e.clientY);
+	}
+
+	function hideItemHover() {
+		hoveredItem = null;
+	}
 
 	let mapSearch = $state('');
 	let mapCategory = $state<'all' | 'story' | 'other'>('all');
@@ -710,18 +732,28 @@
 									<ul class="space-y-1.5">
 										{#each shopEntry.items as itemId}
 											{@const shopIt = itemsById.get(itemId)}
-											<li class="flex items-center justify-between gap-2 rounded-md border border-trs-border/60 bg-trs-surface px-2 py-1.5">
-												<div class="flex min-w-0 items-center gap-2">
+											<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+											<li
+												tabindex="0"
+												onmouseenter={(e) => shopIt && showItemHover(shopIt, e)}
+												onmousemove={moveItemHover}
+												onmouseleave={hideItemHover}
+												onfocus={(e) => shopIt && showItemHover(shopIt, e)}
+												onblur={hideItemHover}
+												class="flex cursor-help items-center justify-between gap-2 rounded-md border border-trs-border/60 bg-trs-surface px-2 py-1.5 transition-colors hover:border-trs-gold hover:bg-trs-gold-soft/50 focus:border-trs-gold focus:bg-trs-gold-soft/50 focus:outline-none"
+											>
+												<div class="flex min-w-0 items-center gap-1.5">
 													{#if shopIt?.artworkPath}
 														<img
 															src={assetUrl(shopIt.artworkPath)}
 															alt={loc(shopIt.name)}
 															class="pixelated size-7 shrink-0 rounded border border-trs-border/60 bg-[#efe4c2]/80 object-contain p-0.5"
 														/>
-													{:else if shopIt}
+													{/if}
+													{#if shopIt}
 														<span
-															class="pixelated inline-block shrink-0 rounded-xs border border-trs-border/60 bg-[#efe4c2]/80"
-															style={spriteIconStyle(itemIconIndex(shopIt), 1)}
+															class="pixelated inline-block shrink-0 rounded border border-trs-border/60 bg-[#efe4c2]/80"
+															style={spriteIconStyle(itemIconIndex(shopIt), 1.5)}
 															aria-hidden="true"
 														></span>
 													{/if}
@@ -765,14 +797,25 @@
 									</div>
 
 									{#if sp.itemId && (item || sp.itemName)}
-										<div class="flex items-center gap-2 rounded-md border border-[#1d754e]/35 bg-[#eff8f3]/70 p-2">
+										<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+										<div
+											role="group"
+											tabindex="0"
+											onmouseenter={(e) => item && showItemHover(item, e)}
+											onmousemove={moveItemHover}
+											onmouseleave={hideItemHover}
+											onfocus={(e) => item && showItemHover(item, e)}
+											onblur={hideItemHover}
+											class="flex cursor-help items-center gap-2 rounded-md border border-[#1d754e]/35 bg-[#eff8f3]/70 p-2 transition-colors hover:border-trs-gold focus:border-trs-gold focus:outline-none"
+										>
 											{#if item?.artworkPath}
 												<img
 													src={assetUrl(item.artworkPath)}
 													alt={loc(item.name)}
 													class="pixelated size-9 shrink-0 rounded border border-trs-border bg-[#efe4c2]/80 object-contain p-0.5"
 												/>
-											{:else if item}
+											{/if}
+											{#if item}
 												<span
 													class="pixelated inline-block shrink-0 rounded border border-trs-border bg-[#efe4c2]/80"
 													style={spriteIconStyle(itemIconIndex(item), 1.5)}
@@ -802,6 +845,14 @@
 											<MessageSquareText class="size-3.5" />
 											<span>{t('maps.openDialogue')} ({sp.dialogueFileId})</span>
 										</button>
+									{:else if !isChest && !sp.itemId && sp.spotCode === 518}
+										<p class="rounded-md border border-trs-border/60 bg-trs-surface/70 px-2.5 py-1.5 text-[11px] text-trs-muted">
+											{loc({
+												en: 'Empty house — no event or dialogue in ROM.',
+												ja: '空き家 — ROM内にイベント・会話なし。',
+												vi: 'Nhà trống — không có sự kiện hay hội thoại trong ROM.'
+											})}
+										</p>
 									{/if}
 								</div>
 							{/if}
@@ -1179,3 +1230,11 @@
 		onClose={() => (dialogueModalState = null)}
 	/>
 {/if}
+
+<ItemHoverCard
+	item={hoveredItem}
+	left={itemHoverPos.left}
+	top={itemHoverPos.top}
+	charactersById={charsById}
+	{skillsById}
+/>

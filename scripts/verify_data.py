@@ -1108,6 +1108,33 @@ def main() -> int:
     if len(bm76_dojos) != 9:
         errors.append(f"maps/BM76.json: expected 9 Skill Dojo houses mapped to MB1_MB129, got {len(bm76_dojos)}")
 
+    bm07 = json.loads((data_dir / "maps/BM07.json").read_text("utf-8"))
+    bm07_houses = {(sp.get("x"), sp.get("y")): sp for sp in bm07.get("interactiveSpots", []) if sp.get("kind") == "House"}
+    for xy, exp_fid in (((10, 4), "MB1_MB13"), ((16, 17), "MB1_MB13"), ((17, 17), "MB1_MB13"), ((16, 19), "MB1_MB46")):
+        sp_chk = bm07_houses.get(xy) or {}
+        if sp_chk.get("dialogueFileId") != exp_fid or sp_chk.get("verifiedSceneId") is None:
+            errors.append(f"maps/BM07.json: house {xy} expected dialogueFileId={exp_fid!r} with verifiedSceneId, got {sp_chk}")
+
+    bm13 = json.loads((data_dir / "maps/BM13.json").read_text("utf-8"))
+    bm13_houses = {(sp.get("x"), sp.get("y")): sp for sp in bm13.get("interactiveSpots", []) if sp.get("kind") == "House"}
+    for xy in ((23, 4), (24, 4), (24, 1)):
+        sp_chk = bm13_houses.get(xy) or {}
+        if sp_chk.get("dialogueFileId") != "MB1_MB35" or sp_chk.get("verifiedSceneId") is None:
+            errors.append(f"maps/BM13.json: house {xy} expected MB1_MB35, got {sp_chk}")
+
+    bm92 = json.loads((data_dir / "maps/BM92.json").read_text("utf-8"))
+    bm92_houses = {(sp.get("x"), sp.get("y")): sp for sp in bm92.get("interactiveSpots", []) if sp.get("kind") == "House"}
+    for xy in ((11, 3), (13, 10), (10, 3)):
+        sp_chk = bm92_houses.get(xy) or {}
+        if sp_chk.get("dialogueFileId") != "MB1_MB32" or sp_chk.get("verifiedSceneId") is None:
+            errors.append(f"maps/BM92.json: house {xy} expected MB1_MB32, got {sp_chk}")
+
+    for mid_sh, xy_sh, exp_sid in (("BM79", (6, 8), 84), ("BM104", (12, 19), 55), ("BM108", (12, 19), 57)):
+        mp_sh = json.loads((data_dir / "maps" / f"{mid_sh}.json").read_text("utf-8"))
+        sp_sh = next((s for s in mp_sh.get("interactiveSpots", []) if (s.get("x"), s.get("y")) == xy_sh), {})
+        if sp_sh.get("shopId") != exp_sid:
+            errors.append(f"maps/{mid_sh}.json: spot {xy_sh} expected shopId={exp_sid}, got {sp_sh.get('shopId')!r}")
+
     dlg_rec_cache: dict[str, set[int]] = {}
     no_dlg_spot_kinds = {"Chest", "Door", "WeaponShop", "ItemShop", "SecretShop", "Arena", "GuildShop", "Storage", "Armory", "Vendor"}
     for mp_file in sorted((data_dir / "maps").glob("BM*.json")):
