@@ -49,14 +49,14 @@
           "x": 40.6,
           "y": 72.1,
           "name": {
-            "en": "Port Saura & Naval Academy",
-            "ja": "ソラの港・海兵訓練所",
-            "vi": "Cảng Saura & Học viện Thủy quân"
+            "en": "Port Saura",
+            "ja": "ソラの港",
+            "vi": "Cảng Saura"
           },
           "note": {
-            "en": "Northeastern harbor (Map 1 landing & Map 3 encounter, with sea route north to Isla Island and Gram Forest to the southwest).",
-            "ja": "島北東の港町（第1章の上陸地点・第3章「出会い」）。北の海路はイスラ島へ、南西の街道はグラムの森へと続きます。",
-            "vi": "Cảng biển Đông Bắc (điểm đổ bộ Màn 1 & trận Màn 3), nối đường biển lên đảo Isla phía Bắc và Rừng Gram về phía Tây Nam."
+            "en": "Landing port of Welt where Runan disembarks (Map 1, BM01) and later returns for Map 3 (BM03), which reuses this exact harbor map. A visitable Sea Fighter Naval Academy house stands on the harbor island during Map 1.",
+            "ja": "リュナン軍がウエルトへ上陸する港（MAP1・BM01）。MAP3（BM03）も同じ港マップを使用し、MAP1では港の島に海軍兵学校（シーファイター）の訪問民家がある。",
+            "vi": "Cảng đổ bộ vào Welt nơi Runan đặt chân lên bờ (Chương 1, BM01) và sau đó quay lại ở Chương 3 (BM03) dùng lại đúng bản đồ bến cảng này. Trên đảo cảng ở Chương 1 có ngôi nhà Học viện Hải quân (Hải chiến)."
           },
           "fact": {
             "en": "Send Runan or Sasha (not Garo!) to house (16, 7) on Map 1 to learn Sea Fighter (+20% Hit/Avoid on water & sand tiles).",
@@ -72,18 +72,18 @@
           "id": "welt_verje",
           "kind": "town",
           "accessible": true,
-          "mapId": "BM03",
-          "x": 45.5,
-          "y": 80.5,
+          "mapId": null,
+          "x": 43.2,
+          "y": 76.2,
           "name": {
             "en": "County & Town of Verje",
             "ja": "ヴェルジェの領地・町",
             "vi": "Lãnh địa & Thị trấn Verje"
           },
           "note": {
-            "en": "Southeastern countship along the white road from Port Saura ruled by Count Marlon; hosts the Welt First Pick Interlude (Narron / Lee / Ezekiel / Luca).",
-            "ja": "ソラの港から南東の街道先にあるマーロン伯爵の領地。第1章直後の志願兵選択（ナロン・リー・エゼキエル・ルカ）の舞台です。",
-            "vi": "Lãnh địa phía Đông Nam nối với Cảng Saura do Bá tước Marlon cai quản — nơi chọn tướng tiếp viện đầu tiên (Narron / Lee / Ezekiel / Luca)."
+            "en": "Count Marlon's eastern countship and world-map town (First Pick recruitment interlude, shops, and Letena/Ellet events). Has no dedicated battle map; BM03 is Port Saura.",
+            "ja": "マーロン伯爵が治める東の伯爵領およびワールドマップ拠点（第1回仲間選択イベント・ショップ・レティーナ／エレット関連イベント）。専用の戦闘マップはなく、BM03はソラの港のマップ。",
+            "vi": "Lãnh địa bá tước phía đông của Bá tước Marlon trên bản đồ thế giới (sự kiện chọn đồng đội lần đầu, cửa hàng, chuỗi Letena/Ellet). Không có bản đồ chiến đấu riêng; BM03 là bản đồ Cảng Saura."
           },
           "fact": {
             "en": "Count Marlon rallies Verje’s knights here as the Welt Liberation Army, giving Runan a safe base between early chapters.",
@@ -105,20 +105,20 @@
         },
         {
           "id": "welt_bandit_valley",
-          "kind": "wilds",
+          "kind": "town",
           "accessible": true,
           "mapId": "BM02",
-          "x": 47.2,
-          "y": 85.4,
+          "x": 45.5,
+          "y": 80.5,
           "name": {
-            "en": "Bandit Valley & Eastern Village",
-            "ja": "山賊の砦・東の山道",
-            "vi": "Thung lũng Sơn tặc & Làng Đông Nam"
+            "en": "Torus Village (Eastern Village & Bandit Valley)",
+            "ja": "トーラス村（東の村・山賊の谷）",
+            "vi": "Làng Torus (Làng phía Đông & Thung lũng Sơn tặc)"
           },
           "note": {
-            "en": "Southeastern mountain pass beside Verje (Map 2 — Subduing the Bandits), where Bartz, Julia, Enteh, and Plum join against Yazam.",
-            "ja": "ヴェルジェ近郊の南東山岳地帯（第2章「山賊討伐」）。バーツ・ジュリア・エンテ・プラムが仲間になります。",
-            "vi": "Đèo núi Đông Nam cạnh Verje (Màn 2 — Dẹp loạn sơn tặc) nơi Bartz, Julia, Enteh và Plum gia nhập."
+            "en": "Map 2 (BM02) — Eastern Welt frontier village plagued by Yazam's bandits; Runan saves Enteh and Julia here, and the road leads directly south to Taurus Caverns (BM61).",
+            "ja": "MAP2（BM02）— ヤザム山賊団に脅かされるウエルト東部の村。リュナンがエンテとジュリアを救出し、道はすぐ南のトーラス洞窟（BM61）へと続いている。",
+            "vi": "Chương 2 (BM02) — Ngôi làng biên giới phía đông Welt bị băng cướp Yazam quấy nhiễu; Runan cứu Enteh và Julia tại đây, và con đường dẫn thẳng về phía nam tới Hang động Taurus (BM61)."
           },
           "fact": {
             "en": "Saving Plum from Yazam’s bandits starts the multi-chapter chain that unlocks her Dancer promotion and *Defense Staff.",
@@ -130,6 +130,56 @@
             65,
             137
           ]
+        },
+        {
+          "id": "welt_taurus_caves",
+          "name": {
+            "en": "Taurus Caverns",
+            "ja": "トーラス洞窟",
+            "vi": "Hang động Taurus"
+          },
+          "kind": "ruin",
+          "x": 46.8,
+          "y": 84.8,
+          "accessible": true,
+          "mapId": "BM61",
+          "note": {
+            "en": "Map 11 (BM61) — Mountain cavern directly south of Torus Village where Holmes rescues Alicia and Samson from Yazam's bandits; clearing it stops Taurus bandit skirmishes on Welt.",
+            "ja": "MAP11（BM61）— トーラス村のすぐ南に位置する山岳洞窟。ホームズ軍がヤザム山賊団からエリシャとサムソンを救出し、クリア後はウエルト周辺の山賊遭遇戦が止む。",
+            "vi": "Chương 11 (BM61) — Hang núi nằm ngay phía nam Làng Torus, nơi Holmes giải cứu Alicia và Samson khỏi băng cướp Yazam; hoàn thành màn này sẽ chấm dứt các trận đụng độ sơn tặc Taurus quanh Welt."
+          },
+          "characterIds": [
+            161
+          ],
+          "fact": {
+            "en": "Holmes’s first land battle after leaving Port Torus, opening sea travel south to Isla Island.",
+            "ja": "トーラス分岐後最初のホームズ隊戦場で、イスラ島への航路を開きます。",
+            "vi": "Trận mở màn trên bộ của đội Holmes sau lần chia quân 1, mở đường biển tới đảo Isla."
+          }
+        },
+        {
+          "id": "welt_mars_harbor",
+          "name": {
+            "en": "Port Mars (Mars Harbor)",
+            "ja": "マルスの港",
+            "vi": "Cảng Mars"
+          },
+          "kind": "port",
+          "x": 24.8,
+          "y": 75.3,
+          "accessible": true,
+          "mapId": "BM65",
+          "note": {
+            "en": "Map 12 (BM65) — Northwestern port of Welt occupied by Maerchen's pirates and the Gerxel cultist Doruk, where Holmes rescues Attrom and secures passage into the Senay Sea (Map 13).",
+            "ja": "MAP12（BM65）— メルヘン海賊団とガーゼル教徒ドルクに占拠されたウエルト北西の港。ホームズがアトロムを救出し、セネー海（MAP13）への船路を切り開く。",
+            "vi": "Chương 12 (BM65) — Hải cảng tây bắc của Welt bị hải tặc Maerchen và giáo đồ Gerxel Doruk chiếm đóng, nơi Holmes giải cứu Attrom và mở đường biển ra Biển Senay (Chương 13)."
+          },
+          "characterIds": [],
+          "fact": {
+            "en": "Attrom joins automatically on Turn 1; links sea travel between Isla Sea, Leda, and Mermel Caverns.",
+            "ja": "1ターン目からアトロムが仲間に加わり、イスラ海とレダ・メーメル洞窟を結ぶ南の要港です。",
+            "vi": "Attrom gia nhập ngay lượt 1; nối tuyến hải trình từ Biển Isla sang Leda và Hang Mermel."
+          }
         },
         {
           "id": "welt_gram",
@@ -250,8 +300,8 @@
           "kind": "wilds",
           "accessible": true,
           "mapId": null,
-          "x": 24.5,
-          "y": 75.5,
+          "x": 34.5,
+          "y": 82.8,
           "name": {
             "en": "Loto Forest (Western Skirmish Grounds)",
             "ja": "ロトの森",
@@ -288,6 +338,7 @@
         8,
         65,
         137,
+        161,
         74,
         44,
         18,
@@ -750,32 +801,6 @@
       ],
       "places": [
         {
-          "id": "isla_taurus",
-          "kind": "wilds",
-          "accessible": true,
-          "mapId": "BM61",
-          "x": 41.0,
-          "y": 58.0,
-          "name": {
-            "en": "Taurus Caverns",
-            "ja": "トーラス洞窟",
-            "vi": "Hang động Taurus"
-          },
-          "note": {
-            "en": "Coastal cavern network (Map 11) where Samson and mage Alicia join Holmes.",
-            "ja": "第11章。サムソンと魔道士アリシアが合流するトーラスの洞窟。",
-            "vi": "Hệ thống hang động ven biển (Màn 11) nơi Samson và pháp sư Alicia gia nhập Holmes."
-          },
-          "fact": {
-            "en": "Holmes’s first land battle after leaving Port Torus, opening sea travel south to Isla Island.",
-            "ja": "トーラス分岐後最初のホームズ隊戦場で、イスラ島への航路を開きます。",
-            "vi": "Trận mở màn trên bộ của đội Holmes sau lần chia quân 1, mở đường biển tới đảo Isla."
-          },
-          "characterIds": [
-            161
-          ]
-        },
-        {
           "id": "isla_neuron",
           "kind": "shrine",
           "accessible": true,
@@ -906,7 +931,6 @@
         }
       ],
       "characterIds": [
-        161,
         253,
         87,
         146,
@@ -1685,40 +1709,16 @@
           ]
         },
         {
-          "id": "leda_coast",
-          "kind": "port",
-          "accessible": true,
-          "mapId": "BM65",
-          "x": 78.2,
-          "y": 62.8,
-          "name": {
-            "en": "Mars Harbor & Leda Coast",
-            "ja": "マルスの港・レダ沿岸",
-            "vi": "Cảng Mars & Bờ biển Leda"
-          },
-          "note": {
-            "en": "Southern port (Map 12 — The Youth from Brahd) where Attrom seeks his sister Renee and fights Dark Bishop Doruk.",
-            "ja": "第12章「ブラードの青年」。アトロムが姉レネを追って海賊・ドルク司祭と戦う港町。",
-            "vi": "Thương cảng phía Nam (Màn 12 — Chàng trai xứ Brahd) nơi Attrom truy tìm chị gái Renee và chạm trán Doruk."
-          },
-          "fact": {
-            "en": "Attrom joins automatically on Turn 1; links sea travel between Isla Sea, Leda, and Mermel Caverns.",
-            "ja": "1ターン目からアトロムが仲間に加わり、イスラ海とレダ・メーメル洞窟を結ぶ南の要港です。",
-            "vi": "Attrom gia nhập ngay lượt 1; nối tuyến hải trình từ Biển Isla sang Leda và Hang Mermel."
-          },
-          "characterIds": []
-        },
-        {
           "id": "leda_palace",
           "kind": "capital",
           "accessible": false,
           "mapId": null,
-          "x": 71.5,
-          "y": 59.5,
+          "x": 78.2,
+          "y": 62.8,
           "name": {
-            "en": "Royal Palace of Leda & Sennet’s Tale",
-            "ja": "レダ王宮・セネト編",
-            "vi": "Hoàng cung Leda & Tuyến Sennet"
+            "en": "Royal Palace & Harbor of Leda",
+            "ja": "レダ王宮",
+            "vi": "Hoàng cung & Cảng Leda"
           },
           "note": {
             "en": "Inaccessible: Prince Sennet’s planned route (recorded in MG1_GMCHAP01) and Leda’s inner capital courts remain unplayable.",

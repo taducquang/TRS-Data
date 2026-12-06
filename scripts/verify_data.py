@@ -1458,16 +1458,22 @@ def main() -> int:
     saura_pl = welt_places.get("welt_saura") or {}
     verje_pl = welt_places.get("welt_verje") or {}
     bv_pl = welt_places.get("welt_bandit_valley") or {}
+    taurus_pl = welt_places.get("welt_taurus_caves") or {}
+    mars_harbor_pl = welt_places.get("welt_mars_harbor") or {}
     welt_castle_pl = welt_places.get("welt_castle") or {}
     loto_pl = welt_places.get("welt_loto_forest") or {}
-    if saura_pl.get("mapId") != "BM01" or (saura_pl.get("x"), saura_pl.get("y")) != (40.6, 72.1):
-        errors.append(f"regions.json: welt.welt_saura expected BM01 at (40.6, 72.1), got {saura_pl}")
+    if saura_pl.get("mapId") != "BM01" or (saura_pl.get("x"), saura_pl.get("y")) != (40.6, 72.1) or (saura_pl.get("name") or {}).get("en") != "Port Saura":
+        errors.append(f"regions.json: welt.welt_saura expected 'Port Saura' BM01 at (40.6, 72.1), got {saura_pl}")
     if any(cid in (saura_pl.get("characterIds") or []) for cid in (1, 3, 4, 1001)):
         errors.append(f"regions.json: welt.welt_saura must not include visiting Razelians (1, 3, 4, 1001), got {saura_pl.get('characterIds')}")
-    if (verje_pl.get("x"), verje_pl.get("y")) != (45.5, 80.5) or 122 not in (verje_pl.get("characterIds") or []):
-        errors.append(f"regions.json: welt.welt_verje expected (45.5, 80.5) with Marlon (#122), got {verje_pl}")
-    if bv_pl.get("mapId") != "BM02" or (bv_pl.get("x"), bv_pl.get("y")) != (47.2, 85.4):
-        errors.append(f"regions.json: welt.welt_bandit_valley expected BM02 at (47.2, 85.4), got {bv_pl}")
+    if (verje_pl.get("x"), verje_pl.get("y")) != (43.2, 76.2) or verje_pl.get("mapId") is not None or 122 not in (verje_pl.get("characterIds") or []):
+        errors.append(f"regions.json: welt.welt_verje expected (43.2, 76.2) with mapId=None and Marlon (#122), got {verje_pl}")
+    if bv_pl.get("mapId") != "BM02" or (bv_pl.get("x"), bv_pl.get("y")) != (45.5, 80.5):
+        errors.append(f"regions.json: welt.welt_bandit_valley expected BM02 at (45.5, 80.5), got {bv_pl}")
+    if taurus_pl.get("mapId") != "BM61" or (taurus_pl.get("x"), taurus_pl.get("y")) != (46.8, 84.8):
+        errors.append(f"regions.json: welt.welt_taurus_caves expected BM61 at (46.8, 84.8), got {taurus_pl}")
+    if mars_harbor_pl.get("mapId") != "BM65" or (mars_harbor_pl.get("x"), mars_harbor_pl.get("y")) != (24.8, 75.3):
+        errors.append(f"regions.json: welt.welt_mars_harbor expected BM65 at (24.8, 75.3), got {mars_harbor_pl}")
     for cid in (5, 68, 1002):
         if cid not in (welt_castle_pl.get("characterIds") or []):
             errors.append(f"regions.json: welt.welt_castle missing native charId {cid}")
@@ -1481,6 +1487,8 @@ def main() -> int:
         if cid not in (granada_citadel.get("characterIds") or []):
             errors.append(f"regions.json: granada.granada_citadel missing native charId {cid}")
     isla_places = {pl.get("id"): pl for pl in (reg_by_id.get("isla", {}).get("places") or [])}
+    if "isla_taurus" in isla_places or any(pl.get("mapId") == "BM61" for pl in isla_places.values()):
+        errors.append("regions.json: isla must not contain Taurus Caverns (BM61)")
     neuron_pl = isla_places.get("isla_neuron") or {}
     if neuron_pl.get("mapId") != "BM08" or (neuron_pl.get("x"), neuron_pl.get("y")) != (44.2, 64.5):
         errors.append(f"regions.json: isla.isla_neuron expected BM08 at (44.2, 64.5), got {neuron_pl}")
@@ -1501,6 +1509,8 @@ def main() -> int:
         if cid not in (yoda_pl.get("characterIds") or []):
             errors.append(f"regions.json: canaan.canaan_yoda_village missing native charId {cid}")
     leda_places = {pl.get("id"): pl for pl in (reg_by_id.get("leda", {}).get("places") or [])}
+    if any(pl.get("mapId") == "BM65" for pl in leda_places.values()):
+        errors.append("regions.json: leda must not contain Port Mars (BM65)")
     if 37 in ((leda_places.get("leda_ligria") or {}).get("characterIds") or []):
         errors.append("regions.json: leda.leda_ligria must not include visiting Holmes (#37)")
 
