@@ -510,30 +510,6 @@
           "characterIds": [
             136
           ]
-        },
-        {
-          "id": "granada_inland",
-          "kind": "town",
-          "accessible": false,
-          "mapId": null,
-          "x": 16.5,
-          "y": 44.5,
-          "name": {
-            "en": "Inland Granada Settlements",
-            "ja": "グラナダ内陸領",
-            "vi": "Vùng nội địa Granada"
-          },
-          "note": {
-            "en": "Inaccessible: inland Granadan villages glimpsed on the continent map without playable stops.",
-            "ja": "進入不可：マップ上のグラナダ北部に街道が描かれるものの本編では海路中心のため訪問できません。",
-            "vi": "Chưa thể tới: các làng nội địa hiện trên bản đồ nhưng chiến dịch thực tế tiến công bằng đường biển."
-          },
-          "fact": {
-            "en": "Roads north of Granada Citadel illustrate the rural hinterland bypassed by Holmes’s fleet.",
-            "ja": "内陸への街道だけが世界図に描かれたまま残っています。",
-            "vi": "Tuyến đường bộ phía bắc thành Granada chỉ đóng vai trò nền cảnh."
-          },
-          "characterIds": []
         }
       ],
       "characterIds": [
@@ -884,30 +860,33 @@
           ]
         },
         {
-          "id": "isla_mermel",
-          "kind": "wilds",
+          "id": "isla_il_village",
+          "kind": "town",
           "accessible": true,
-          "mapId": "BM69",
+          "mapId": "BM76",
           "x": 77.1,
           "y": 84.3,
           "name": {
-            "en": "Mermel Caverns",
-            "ja": "メーメル洞窟",
-            "vi": "Hang động Mermel"
+            "en": "Il Village (Yoda’s 9 Dojos)",
+            "ja": "イルの村（ヨーダの道場）",
+            "vi": "Làng Il (9 Võ đường Yoda)"
           },
           "note": {
-            "en": "Volcanic island grotto (Map 16) teeming with Mogalls barring the path to Morse Tower.",
-            "ja": "第16章「闇からの魔物」。モースの塔へ続く島で巨大な目玉魔物モーガル群を討つ洞窟。",
-            "vi": "Hang động đầy quái vật Mogall (Màn 16) án ngữ con đường tiến vào Tháp Morse."
-          },
-          "fact": {
-            "en": "Defeating the Arch Mogall (*God Hand drop) permanently opens Morse Tower on the World Map.",
-            "ja": "ボスのアークモーガルを倒すと★神の拳をドロップし、モースの塔が解放されます。",
-            "vi": "Hạ trùm Arch Mogall để nhận phép *God Hand và mở khóa hoàn toàn Tháp Morse."
+            "en": "Island village beside Morse Tower where Swordmaster Yoda teaches Holmes's army across 9 dojos (Map 30, BM76).",
+            "ja": "モースの塔の隣に位置するイル島の村。剣豪ヨーダが9つの道場でホームズ隊を鍛える（MAP30・BM76）。",
+            "vi": "Ngôi làng trên đảo cạnh Tháp Morse, nơi Kiếm thánh Yoda huấn luyện đội quân Holmes qua 9 võ đường (Chương 30, BM76)."
           },
           "characterIds": [
-            105
-          ]
+            9,
+            38,
+            69,
+            1015
+          ],
+          "fact": {
+            "en": "Protect every dojo from rampaging Ogres; you can revisit Map 30 later to train up to 9 different units.",
+            "ja": "オーガによる道場破壊を防げば、合計9つの強力な奥義スキルを味方に習得させられます。",
+            "vi": "Bảo vệ 9 võ đường khỏi bầy Ogre phá nhà và tận dụng tối đa mọi kỹ năng quý giá."
+          }
         },
         {
           "id": "isla_morse",
@@ -961,10 +940,13 @@
         }
       ],
       "characterIds": [
+        9,
         87,
         146,
-        105,
+        38,
+        69,
         253,
+        1015,
         132
       ]
     },
@@ -1274,8 +1256,8 @@
           "kind": "town",
           "accessible": true,
           "mapId": "BM20",
-          "x": 51.5,
-          "y": 21.0,
+          "x": 53.5,
+          "y": 26.2,
           "name": {
             "en": "Town of Rimne",
             "ja": "リムネーの町",
@@ -1298,8 +1280,8 @@
           "kind": "capital",
           "accessible": true,
           "mapId": "BM18",
-          "x": 56.5,
-          "y": 14.3,
+          "x": 51.2,
+          "y": 21.2,
           "name": {
             "en": "Royal Capital & Palace of Reeve",
             "ja": "リーヴェ王宮・王都",
@@ -1373,28 +1355,30 @@
           ]
         },
         {
-          "id": "reeve_north_frontier",
-          "kind": "fort",
-          "accessible": false,
-          "mapId": null,
-          "x": 41.5,
-          "y": 15.5,
+          "id": "reeve_mermel",
+          "kind": "ruin",
+          "accessible": true,
+          "mapId": "BM69",
+          "x": 40.9,
+          "y": 20.4,
           "name": {
-            "en": "Northern Reeve Frontier",
-            "ja": "リーヴェ北部国境",
-            "vi": "Biên giới phía Bắc Reeve"
+            "en": "Mermel Caverns",
+            "ja": "メーメル洞窟",
+            "vi": "Hang động Mermel"
           },
           "note": {
-            "en": "Inaccessible: rugged northern border fortresses and mountain passes separating Reeve from the Zoa Empire.",
-            "ja": "進入不可：リーヴェとゾーア帝国の境を隔てる北部国境の要塞群と険しい山道。",
-            "vi": "Chưa thể tới: các đồn ải và đèo núi hiểm trở dọc biên giới phía bắc ngăn cách Reeve với Đế quốc Zoa."
+            "en": "Map 16 (BM69) — Monster-infested mountain cavern in northern Reeve haunted by the Lord of Mermel; repeatable skirmish dungeon famous for rare random chests.",
+            "ja": "MAP16（BM69）— リーヴェ北部山岳にある魔物の巣窟メーメル洞窟。メーメルロードが潜み、レアアイテム入りのランダム宝箱で知られる遭遇戦ダンジョン。",
+            "vi": "Chương 16 (BM69) — Hang núi đầy quái vật ở bắc Reeve do Chúa tể Mermel trấn giữ; hầm ngục đụng độ nổi tiếng với các rương báu ngẫu nhiên hiếm."
           },
+          "characterIds": [
+            105
+          ],
           "fact": {
-            "en": "The northern keep icon stands guard along the mountain pass between Norzelia and Reeve Palace.",
-            "ja": "ノルゼリアとリーヴェ王宮を結ぶ北方山道の要塞アイコンとして描かれています。",
-            "vi": "Tháp canh biên giới nằm dọc đường núi nối Norzelia với Kinh đô Reeve."
-          },
-          "characterIds": []
+            "en": "Defeating the Arch Mogall (*God Hand drop) permanently opens Morse Tower on the World Map.",
+            "ja": "ボスのアークモーガルを倒すと★神の拳をドロップし、モースの塔が解放されます。",
+            "vi": "Hạ trùm Arch Mogall để nhận phép *God Hand và mở khóa hoàn toàn Tháp Morse."
+          }
         }
       ],
       "characterIds": [
@@ -1406,6 +1390,7 @@
         13,
         1,
         164,
+        105,
         252,
         239,
         1006,
@@ -1549,69 +1534,13 @@
           "characterIds": [
             116
           ]
-        },
-        {
-          "id": "canaan_yoda_village",
-          "kind": "town",
-          "accessible": true,
-          "mapId": "BM76",
-          "x": 76.8,
-          "y": 46.8,
-          "name": {
-            "en": "Il Village (Yoda’s 9 Dojos)",
-            "ja": "イルの村（9スキル道場）",
-            "vi": "Làng Il (9 Võ đường của Yoda)"
-          },
-          "note": {
-            "en": "Remote eastern village (Map 30 — The Legendary Swordsman) guarded by Swordmaster Yoda and 9 martial dojos.",
-            "ja": "第30章「伝説の剣士」。剣聖ヨーダが合流し、9軒の奥義道場が建ち並ぶ東方の村。",
-            "vi": "Ngôi làng miền Đông (Màn 30) nơi Kiếm Thánh Yoda thử tài Holmes và quy tụ 9 võ đường kỹ năng."
-          },
-          "fact": {
-            "en": "Protect every dojo from rampaging Ogres; you can revisit Map 30 later to train up to 9 different units.",
-            "ja": "オーガによる道場破壊を防げば、合計9つの強力な奥義スキルを味方に習得させられます。",
-            "vi": "Bảo vệ 9 võ đường khỏi bầy Ogre phá nhà và tận dụng tối đa mọi kỹ năng quý giá."
-          },
-          "characterIds": [
-            9,
-            38,
-            69,
-            1015
-          ]
-        },
-        {
-          "id": "canaan_east_provinces",
-          "kind": "city",
-          "accessible": false,
-          "mapId": null,
-          "x": 83.5,
-          "y": 46.0,
-          "name": {
-            "en": "Eastern Canaan Provinces",
-            "ja": "カナン東部諸州",
-            "vi": "Các tỉnh phía Đông Canaan"
-          },
-          "note": {
-            "en": "Inaccessible: eastern provinces and borderlands of Canaan stretching toward the Zemselian frontier beyond the campaign's playable nodes.",
-            "ja": "進入不可：カナンの東部からゼムセリア国境方面へと広がる未開放の領土。",
-            "vi": "Chưa thể tới: các tỉnh miền đông Canaan trải dài về phía biên giới Zemselia ngoài phạm vi hành quân chính."
-          },
-          "fact": {
-            "en": "Canaan's eastern territories supply frontier garrisons and heavy cavalry regiments to the Empire's borders.",
-            "ja": "カナン東部の諸州は帝国との国境防衛や重騎兵団の兵站を支える地域として知られています。",
-            "vi": "Miền đông Canaan là hậu phương cung cấp quân đồn trú biên ải và các binh đoàn kỵ binh nặng."
-          },
-          "characterIds": []
         }
       ],
       "characterIds": [
         77,
-        9,
         28,
         70,
         47,
-        38,
-        69,
         171,
         179,
         147,
@@ -1627,7 +1556,6 @@
         173,
         133,
         169,
-        1015,
         1009,
         76,
         78
@@ -1946,30 +1874,6 @@
             139,
             251
           ]
-        },
-        {
-          "id": "zoa_imperial_capital",
-          "kind": "capital",
-          "accessible": false,
-          "mapId": null,
-          "x": 77.5,
-          "y": 25.0,
-          "name": {
-            "en": "Zoa Imperial Capital",
-            "ja": "ゾーア帝都",
-            "vi": "Đế đô Zoa"
-          },
-          "note": {
-            "en": "Inaccessible: the secular imperial heartland of Zoa across northeastern Lieberia, beyond the campaign's path into the Temple of Gerxel.",
-            "ja": "進入不可：リーベリア北東部に広がるゾーア帝国の首都圏。本編ではガーゼル神殿方面へ進むため踏み入ることはありません。",
-            "vi": "Chưa thể tới: trung tâm hành chính rộng lớn của Đế quốc Zoa ở đông bắc Lieberia, nằm ngoài tuyến hành quân tiến vào Đền Gerxel."
-          },
-          "fact": {
-            "en": "Nearly the entire northeastern quarter of Lieberia belongs to Zoa's imperial provinces, though the Liberation Army marches only through the Dark Cult temples.",
-            "ja": "大陸北東の広大な領域がゾーア本国として描かれていますが、解放軍が攻略するのは暗黒神殿の周辺に限られます。",
-            "vi": "Gần trọn góc đông bắc Lieberia thuộc lãnh thổ đế quốc Zoa dù quân Giải phóng chỉ tiến đánh cụm đền thờ Gerxel."
-          },
-          "characterIds": []
         }
       ],
       "characterIds": [

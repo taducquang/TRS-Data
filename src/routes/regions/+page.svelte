@@ -11,10 +11,8 @@
 		Eye,
 		EyeOff,
 		Flag,
-		Globe,
 		Home,
 		Landmark,
-		Layers,
 		Lock,
 		MapPin,
 		Mountain,
@@ -45,8 +43,6 @@
 	let errorMsg = $state('');
 
 	let selectedRegionId = $state('welt');
-	let showRegionOverlay = $state(true);
-	let showAllOverlays = $state(false);
 	let showPins = $state(true);
 
 	let hoveredPlaceId = $state<string | null>(null);
@@ -194,10 +190,6 @@
 		return list;
 	}
 
-	function overlayMaskPath(overlayPath: string): string {
-		return overlayPath.replace(/\.webp$/i, 'R.webp');
-	}
-
 	function resolveFaction(factionId: string): FactionEntry | null {
 		return factionMap.get(factionId) ?? null;
 	}
@@ -265,43 +257,15 @@
 			</h1>
 			<p class="max-w-3xl text-sm text-trs-muted">
 				{loc({
-					en: 'Interactive continent map with toggleable region highlights, clickable realm pins, and kingdoms & factions lore.',
-					ja: 'リーベリア大陸全図に各地域のハイライト表示、クリック可能な領地ピン、王国・勢力解説を収録。',
-					vi: 'Bản đồ lục địa Lieberia với lớp phủ vùng bật/tắt được, điểm mốc các vương quốc và thông tin phe phái.'
+					en: 'Interactive continent map with clickable realm pins, regional landmarks, and kingdoms & factions lore.',
+					ja: 'リーベリア大陸全図にクリック可能な領地ピン、各地の名所、王国・勢力解説を収録。',
+					vi: 'Bản đồ lục địa Lieberia với điểm mốc các vương quốc, địa danh từng vùng và thông tin phe phái.'
 				})}
 			</p>
 		</div>
 
 		<!-- Map Layer Controls -->
 		<div class="flex flex-wrap items-center gap-2">
-			<button
-				type="button"
-				onclick={() => (showRegionOverlay = !showRegionOverlay)}
-				class="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition {showRegionOverlay
-					? 'border-trs-gold bg-trs-gold-soft text-trs-heading'
-					: 'border-trs-border bg-trs-surface text-trs-muted'}"
-			>
-				<Layers class="size-3.5" aria-hidden="true" />
-				<span>
-					{loc({
-						en: 'Active Region Overlay',
-						ja: '選択地域ハイライト',
-						vi: 'Lớp phủ vùng đang chọn'
-					})}
-				</span>
-			</button>
-			<button
-				type="button"
-				onclick={() => (showAllOverlays = !showAllOverlays)}
-				class="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition {showAllOverlays
-					? 'border-trs-gold bg-trs-gold-soft text-trs-heading'
-					: 'border-trs-border bg-trs-surface text-trs-muted'}"
-			>
-				<Globe class="size-3.5" aria-hidden="true" />
-				<span>
-					{loc({ en: 'All Region Overlays', ja: '全地域ハイライト', vi: 'Tất cả lớp phủ vùng' })}
-				</span>
-			</button>
 			<button
 				type="button"
 				onclick={() => (showPins = !showPins)}
@@ -349,24 +313,6 @@
 						alt="Continent of Lieberia"
 						class="pixelated h-full w-full object-contain"
 					/>
-
-					{#if showAllOverlays}
-						{#each regionsData.regions as reg (reg.id)}
-							<img
-								src={assetUrl(overlayMaskPath(reg.overlay))}
-								alt=""
-								aria-hidden="true"
-								class="pixelated pointer-events-none absolute inset-0 h-full w-full object-contain opacity-65"
-							/>
-						{/each}
-					{:else if showRegionOverlay && selectedRegion}
-						<img
-							src={assetUrl(overlayMaskPath(selectedRegion.overlay))}
-							alt=""
-							aria-hidden="true"
-							class="pixelated pointer-events-none absolute inset-0 h-full w-full object-contain opacity-85 transition-opacity"
-						/>
-					{/if}
 
 					{#if showPins}
 						{#each regionsData.regions as reg (reg.id)}
