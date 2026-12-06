@@ -1483,12 +1483,12 @@ def main() -> int:
         errors.append(f"regions.json: welt.welt_saura expected 'Port Saura' BM01 at (40.6, 72.1), got {saura_pl}")
     if any(cid in (saura_pl.get("characterIds") or []) for cid in (1, 3, 4, 1001)):
         errors.append(f"regions.json: welt.welt_saura must not include visiting Razelians (1, 3, 4, 1001), got {saura_pl.get('characterIds')}")
-    if (verje_pl.get("x"), verje_pl.get("y")) != (43.2, 76.2) or verje_pl.get("mapId") is not None or 122 not in (verje_pl.get("characterIds") or []):
-        errors.append(f"regions.json: welt.welt_verje expected (43.2, 76.2) with mapId=None and Marlon (#122), got {verje_pl}")
-    if bv_pl.get("mapId") != "BM02" or (bv_pl.get("x"), bv_pl.get("y")) != (45.5, 80.5):
-        errors.append(f"regions.json: welt.welt_bandit_valley expected BM02 at (45.5, 80.5), got {bv_pl}")
-    if taurus_pl.get("mapId") != "BM61" or (taurus_pl.get("x"), taurus_pl.get("y")) != (46.8, 84.8):
-        errors.append(f"regions.json: welt.welt_taurus_caves expected BM61 at (46.8, 84.8), got {taurus_pl}")
+    if (verje_pl.get("x"), verje_pl.get("y")) != (45.0, 82.0) or verje_pl.get("mapId") is not None or 122 not in (verje_pl.get("characterIds") or []):
+        errors.append(f"regions.json: welt.welt_verje expected (45.0, 82.0) with mapId=None and Marlon (#122), got {verje_pl}")
+    if bv_pl.get("mapId") != "BM02" or (bv_pl.get("x"), bv_pl.get("y")) != (46.8, 86.0):
+        errors.append(f"regions.json: welt.welt_bandit_valley expected BM02 at (46.8, 86.0), got {bv_pl}")
+    if taurus_pl.get("mapId") != "BM61" or (taurus_pl.get("x"), taurus_pl.get("y")) != (43.3, 87.5):
+        errors.append(f"regions.json: welt.welt_taurus_caves expected BM61 at (43.3, 87.5), got {taurus_pl}")
     if mars_harbor_pl.get("mapId") != "BM65" or (mars_harbor_pl.get("x"), mars_harbor_pl.get("y")) != (24.8, 75.3):
         errors.append(f"regions.json: welt.welt_mars_harbor expected BM65 at (24.8, 75.3), got {mars_harbor_pl}")
     for cid in (5, 68, 1002):

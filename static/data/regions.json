@@ -73,8 +73,8 @@
           "kind": "town",
           "accessible": true,
           "mapId": null,
-          "x": 43.2,
-          "y": 76.2,
+          "x": 45.0,
+          "y": 82.0,
           "name": {
             "en": "County & Town of Verje",
             "ja": "ヴェルジェの領地・町",
@@ -108,17 +108,17 @@
           "kind": "town",
           "accessible": true,
           "mapId": "BM02",
-          "x": 45.5,
-          "y": 80.5,
+          "x": 46.8,
+          "y": 86.0,
           "name": {
             "en": "Torus Village (Eastern Village & Bandit Valley)",
             "ja": "トーラス村（東の村・山賊の谷）",
             "vi": "Làng Torus (Làng phía Đông & Thung lũng Sơn tặc)"
           },
           "note": {
-            "en": "Map 2 (BM02) — Eastern Welt frontier village plagued by Yazam's bandits; Runan saves Enteh and Julia here, and the road leads directly south to Taurus Caverns (BM61).",
-            "ja": "MAP2（BM02）— ヤザム山賊団に脅かされるウエルト東部の村。リュナンがエンテとジュリアを救出し、道はすぐ南のトーラス洞窟（BM61）へと続いている。",
-            "vi": "Chương 2 (BM02) — Ngôi làng biên giới phía đông Welt bị băng cướp Yazam quấy nhiễu; Runan cứu Enteh và Julia tại đây, và con đường dẫn thẳng về phía nam tới Hang động Taurus (BM61)."
+            "en": "Map 2 (BM02) — Eastern Welt frontier village plagued by Yazam's bandits; Runan saves Enteh and Julia here, and the road leads directly west to Taurus Caverns (BM61).",
+            "ja": "MAP2（BM02）— ヤザム山賊団に脅かされるウエルト東部の村。リュナンがエンテとジュリアを救出し、道はすぐ西のトーラス洞窟（BM61）へと続いている。",
+            "vi": "Chương 2 (BM02) — Ngôi làng biên giới phía đông Welt bị băng cướp Yazam quấy nhiễu; Runan cứu Enteh và Julia tại đây, và con đường dẫn thẳng về phía tây tới Hang động Taurus (BM61)."
           },
           "fact": {
             "en": "Saving Plum from Yazam’s bandits starts the multi-chapter chain that unlocks her Dancer promotion and *Defense Staff.",
@@ -139,14 +139,14 @@
             "vi": "Hang động Taurus"
           },
           "kind": "ruin",
-          "x": 46.8,
-          "y": 84.8,
+          "x": 43.3,
+          "y": 87.5,
           "accessible": true,
           "mapId": "BM61",
           "note": {
-            "en": "Map 11 (BM61) — Mountain cavern directly south of Torus Village where Holmes rescues Alicia and Samson from Yazam's bandits; clearing it stops Taurus bandit skirmishes on Welt.",
-            "ja": "MAP11（BM61）— トーラス村のすぐ南に位置する山岳洞窟。ホームズ軍がヤザム山賊団からエリシャとサムソンを救出し、クリア後はウエルト周辺の山賊遭遇戦が止む。",
-            "vi": "Chương 11 (BM61) — Hang núi nằm ngay phía nam Làng Torus, nơi Holmes giải cứu Alicia và Samson khỏi băng cướp Yazam; hoàn thành màn này sẽ chấm dứt các trận đụng độ sơn tặc Taurus quanh Welt."
+            "en": "Map 11 (BM61) — Mountain cavern directly west of Torus Village where Holmes rescues Alicia and Samson from Yazam's bandits; clearing it stops Taurus bandit skirmishes on Welt.",
+            "ja": "MAP11（BM61）— トーラス村のすぐ西に位置する山岳洞窟。ホームズ軍がヤザム山賊団からエリシャとサムソンを救出し、クリア後はウエルト周辺の山賊遭遇戦が止む。",
+            "vi": "Chương 11 (BM61) — Hang núi nằm ngay phía tây Làng Torus, nơi Holmes giải cứu Alicia và Samson khỏi băng cướp Yazam; hoàn thành màn này sẽ chấm dứt các trận đụng độ sơn tặc Taurus quanh Welt."
           },
           "characterIds": [
             161
