@@ -1790,12 +1790,12 @@ PLAYABLE_JOIN_META: dict[int, tuple[str | None, str, str, str, str]] = {
 # ---------------------------------------------------------------------------
 REGIONS_DATA = [
     {
-        "id": "wellt",
-        "overlay": "world/regions/GM00.webp",
-        "x": 22, "y": 58,
+        "id": "welt",
+        "overlay": "world/regions/GM30.webp",
+        "x": 34, "y": 80,
         "chapters": "Maps 1–8",
         "name": {"en": "Kingdom of Welt", "ja": "ウェルト王国", "vi": "Vương quốc Welt"},
-        "factionId": "wellt",
+        "factionId": "welt",
         "summary": {
             "en": "Southwestern island kingdom where Runan and his Razelian exiles seek refuge after the fall of Granada. Ruled by Queen Liza while King Lofal went missing in the Balt campaign.",
             "ja": "グラナダ陥落後、リュナン一行が逃れた南西の島国。ロファール王はバルト戦役で行方不明となり、リーザ王妃が治める。",
@@ -1804,8 +1804,8 @@ REGIONS_DATA = [
     },
     {
         "id": "granada",
-        "overlay": "world/regions/GM01.webp",
-        "x": 14, "y": 76,
+        "overlay": "world/regions/GM20.webp",
+        "x": 22, "y": 49,
         "chapters": "Prologue, Map 8–9",
         "name": {"en": "Port Granada & Torus", "ja": "港町グラナダ・トーラス", "vi": "Cảng Granada & Torus"},
         "factionId": "runan",
@@ -1817,8 +1817,8 @@ REGIONS_DATA = [
     },
     {
         "id": "salia",
-        "overlay": "world/regions/GM10.webp",
-        "x": 45, "y": 62,
+        "overlay": "world/regions/GM11.webp",
+        "x": 43, "y": 46,
         "chapters": "Maps 10–14, 24–25",
         "name": {"en": "Principality of Salia", "ja": "サリア公国", "vi": "Công quốc Salia"},
         "factionId": "salia",
@@ -1830,10 +1830,10 @@ REGIONS_DATA = [
     },
     {
         "id": "isla",
-        "overlay": "world/regions/GM11.webp",
-        "x": 36, "y": 78,
+        "overlay": "world/regions/GM32.webp",
+        "x": 46, "y": 62,
         "chapters": "Maps 11–16, Morse Tower",
-        "name": {"en": "Isla & Brahd Frontier", "ja": "イスラ島・ブラード", "vi": "Đảo Isla & Vùng Brahd"},
+        "name": {"en": "Isla, Senay & Morse Tower", "ja": "イスラ島・セネー・モースの塔", "vi": "Đảo Isla, Senay & Tháp Morse"},
         "factionId": "holmes",
         "summary": {
             "en": "Pirate-contested archipelago, desert oasis of Brahd, and site of the ancient Morse Tower & Revival Shrine navigated by Holmes's fleet.",
@@ -1843,8 +1843,8 @@ REGIONS_DATA = [
     },
     {
         "id": "marl",
-        "overlay": "world/regions/GM12.webp",
-        "x": 52, "y": 46,
+        "overlay": "world/regions/GM10.webp",
+        "x": 41, "y": 35,
         "chapters": "Maps 17–23",
         "name": {"en": "Marl & Selba Plains", "ja": "マール・セルバ平原", "vi": "Vùng Marl & Thảo nguyên Selba"},
         "factionId": "marl",
@@ -1856,8 +1856,8 @@ REGIONS_DATA = [
     },
     {
         "id": "reeve",
-        "overlay": "world/regions/GM20.webp",
-        "x": 62, "y": 32,
+        "overlay": "world/regions/GM01.webp",
+        "x": 44, "y": 21,
         "chapters": "Maps 20–26",
         "name": {"en": "Kingdom of Reeve", "ja": "リーヴェ王国", "vi": "Vương quốc Reeve"},
         "factionId": "reeve",
@@ -1869,8 +1869,8 @@ REGIONS_DATA = [
     },
     {
         "id": "canaan",
-        "overlay": "world/regions/GM21.webp",
-        "x": 76, "y": 42,
+        "overlay": "world/regions/GM12.webp",
+        "x": 70, "y": 44,
         "chapters": "Maps 26–33",
         "name": {"en": "Kingdom of Canaan", "ja": "カナン王国", "vi": "Vương quốc Canaan"},
         "factionId": "canaan",
@@ -1883,7 +1883,7 @@ REGIONS_DATA = [
     {
         "id": "leda",
         "overlay": "world/regions/GM22.webp",
-        "x": 58, "y": 68,
+        "x": 67, "y": 57,
         "chapters": "Maps 27–34",
         "name": {"en": "Kingdom of Leda", "ja": "レダ王国", "vi": "Vương quốc Leda"},
         "factionId": "leda",
@@ -1895,8 +1895,8 @@ REGIONS_DATA = [
     },
     {
         "id": "zoa",
-        "overlay": "world/regions/GM30.webp",
-        "x": 85, "y": 24,
+        "overlay": "world/regions/GM02.webp",
+        "x": 68, "y": 22,
         "chapters": "Maps 34–40",
         "name": {"en": "Zoa Empire & Temple of Gerxel", "ja": "ゾーア帝国・ガーゼル神殿", "vi": "Đế quốc Zoa & Thần điện Gerxel"},
         "factionId": "zoa",
@@ -1932,7 +1932,7 @@ FACTIONS_DATA = [
         }
     },
     {
-        "id": "wellt",
+        "id": "welt",
         "color": "#2f855a",
         "leader": "Sasha / Liza",
         "name": {"en": "Royal House of Welt", "ja": "ウェルト王家", "vi": "Hoàng gia Welt"},
@@ -3761,10 +3761,9 @@ def main():
             prev_by_id = {r["id"]: r for r in prev.get("regions", []) if isinstance(r, dict) and "id" in r}
             for r in regions_out:
                 p = prev_by_id.get(r["id"], {})
-                if "characterIds" in p and "characterIds" not in r:
-                    r["characterIds"] = p["characterIds"]
-                if "places" in p and "places" not in r:
-                    r["places"] = p["places"]
+                for fld in ("viewport", "facts", "places", "characterIds"):
+                    if fld in p and fld not in r:
+                        r[fld] = p[fld]
         except Exception:
             pass
     (out_data / "regions.json").write_text(

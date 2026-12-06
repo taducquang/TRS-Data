@@ -363,13 +363,23 @@ export type RegionPlaceKind =
 	| 'shrine'
 	| 'wilds';
 
+export interface RegionViewport {
+	x: number;
+	y: number;
+	w: number;
+	h: number;
+}
+
 export interface RegionPlace {
 	id: string;
 	kind: RegionPlaceKind;
 	accessible: boolean;
 	mapId?: string | null;
+	x?: number;
+	y?: number;
 	name: LocalizedText;
 	note: LocalizedText;
+	fact?: LocalizedText;
 }
 
 export interface RegionEntry {
@@ -377,10 +387,12 @@ export interface RegionEntry {
 	overlay: string;
 	x: number;
 	y: number;
+	viewport?: RegionViewport;
 	chapters: string;
 	name: LocalizedText;
 	factionId: string;
 	summary: LocalizedText;
+	facts?: LocalizedText[];
 	places?: RegionPlace[];
 	characterIds?: number[];
 }

@@ -1287,18 +1287,38 @@ def main() -> int:
         if re.search(r"SLPS_031\.77|0x[0-9A-Fa-f]{4,}|TRS-Remake|MasterCatalog\.cs|CombatResolver\.cs", mech_raw):
             errors.append("mechanics.json: contains developer/ROM jargon")
 
-    # 10b. Regions enrichment (places + playable/boss/npc characters + inaccessible story notices)
+    # 10b. Regions enrichment (welt ID, viewports, facts, places w/ map coords + playable/boss/npc characters)
     reg_path = data_dir / "regions.json"
     reg_data = json.loads(reg_path.read_text("utf-8")) if reg_path.exists() else {}
     reg_list = reg_data.get("regions") or []
+    fac_list = reg_data.get("factions") or []
     map_id_set = {m.get("mapId") for m in maps_idx if m.get("mapId")}
     inaccessible_count = 0
     if len(reg_list) != 9:
         errors.append(f"regions.json: expected 9 regions, got {len(reg_list)}")
+    reg_ids = {r.get("id") for r in reg_list}
+    if "welt" not in reg_ids or "wellt" in reg_ids:
+        errors.append(f"regions.json: expected 'welt' region id and zero 'wellt' typos (got {sorted(reg_ids)})")
+    for f in fac_list:
+        if f.get("id") == "wellt":
+            errors.append("regions.json: faction has disallowed 'wellt' typo")
     for r in reg_list:
         rid = r.get("id", "?")
+        if r.get("factionId") == "wellt":
+            errors.append(f"regions.json: {rid} has disallowed 'wellt' factionId")
         assert_trilingual_field(r.get("name"), f"regions.{rid}.name", errors)
         assert_trilingual_field(r.get("summary"), f"regions.{rid}.summary", errors)
+        vp = r.get("viewport") or {}
+        if not all(isinstance(vp.get(k), (int, float)) for k in ("x", "y", "w", "h")):
+            errors.append(f"regions.json: {rid} missing valid viewport")
+        else:
+            if not (0 <= vp["x"] < 100 and 0 <= vp["y"] < 100 and 1 <= vp["w"] <= 100 and 1 <= vp["h"] <= 100):
+                errors.append(f"regions.json: {rid} out-of-range viewport {vp}")
+        facts = r.get("facts") or []
+        if len(facts) < 2:
+            errors.append(f"regions.json: {rid} expected >= 2 region facts, got {len(facts)}")
+        for fi, ft in enumerate(facts):
+            assert_trilingual_field(ft, f"regions.{rid}.facts[{fi}]", errors)
         cids = r.get("characterIds") or []
         places = r.get("places") or []
         if not cids:
@@ -1315,6 +1335,14 @@ def main() -> int:
             pid = p.get("id", "?")
             assert_trilingual_field(p.get("name"), f"regions.{rid}.places.{pid}.name", errors)
             assert_trilingual_field(p.get("note"), f"regions.{rid}.places.{pid}.note", errors)
+            if p.get("fact") is not None:
+                assert_trilingual_field(p.get("fact"), f"regions.{rid}.places.{pid}.fact", errors)
+            px, py = p.get("x"), p.get("y")
+            if not isinstance(px, (int, float)) or not isinstance(py, (int, float)):
+                errors.append(f"regions.json: {rid}.places.{pid} missing numeric x/y coords")
+            elif isinstance(vp.get("x"), (int, float)) and isinstance(vp.get("w"), (int, float)):
+                if not (vp["x"] <= px <= vp["x"] + vp["w"] and vp["y"] <= py <= vp["y"] + vp["h"]):
+                    errors.append(f"regions.json: {rid}.places.{pid} coords ({px},{py}) outside viewport {vp}")
             if p.get("accessible") is False:
                 inaccessible_count += 1
             mid = p.get("mapId")
