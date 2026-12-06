@@ -303,6 +303,95 @@ def _render_bg_from_archives(archives: list[dict[str, bytes]]) -> Image.Image | 
     return Image.frombytes("RGBA", (out_w, out_h), bytes(rgba)).convert("RGB")
 
 
+def _parse_pos_frames(data: bytes) -> list[list[tuple[int, int, int]]]:
+    """Decode POS.BAS / POS.EXT tile-grid placements matching BattleAnimExtractor.ParsePosFile."""
+    frames: list[list[tuple[int, int, int]]] = []
+    pos = 0
+    n = len(data)
+    while pos + 2 <= n:
+        tile_count = struct.unpack_from("<H", data, pos)[0]
+        pos += 2
+        if pos + tile_count * 4 > n:
+            break
+        tiles: list[tuple[int, int, int]] = []
+        for i in range(tile_count):
+            tile_id, gx, gy = struct.unpack_from("<HBB", data, pos + i * 4)
+            tiles.append((tile_id, gx, gy))
+        pos += tile_count * 4
+        frames.append(tiles)
+    return frames
+
+
+def _render_unit_sheet_with_weapon_alpha(
+    merged_ar: dict[str, bytes],
+    clut: list[int],
+    expected_frames: int,
+    expected_cols: int,
+) -> Image.Image | None:
+    """Re-render BUxxx sheet.webp encoding exact weapon CLUT indices 208..223 in alpha 239..254."""
+    if not clut:
+        return None
+    all_frames: list[list[tuple[int, int, int]]] = []
+    if "POS.BAS" in merged_ar:
+        all_frames.extend(_parse_pos_frames(merged_ar["POS.BAS"]))
+    if "POS.EXT" in merged_ar:
+        all_frames.extend(_parse_pos_frames(merged_ar["POS.EXT"]))
+    if not all_frames or (expected_frames > 0 and len(all_frames) != expected_frames):
+        return None
+
+    banks = [merged_ar.get(f"B{b}.DDD", b"") for b in range(1, 7)]
+    frame_sz = 128
+    cols = max(1, expected_cols)
+    rows = (len(all_frames) + cols - 1) // cols
+    sheet_w = cols * frame_sz
+    sheet_h = rows * frame_sz
+    rgba = bytearray(sheet_w * sheet_h * 4)
+    opaque_pixels = 0
+
+    clut_rgba: list[tuple[int, int, int, int]] = []
+    for idx in range(256):
+        c15 = clut[idx] if idx < len(clut) else 0
+        r, g, b, a = _abgr1555_to_rgba(c15, transparent_zero=True)
+        if a > 0 and 208 <= idx <= 223:
+            a = 239 + (idx - 208)
+        clut_rgba.append((r, g, b, a))
+
+    for f_idx, tiles in enumerate(all_frames):
+        dst_fx = (f_idx % cols) * frame_sz
+        dst_fy = (f_idx // cols) * frame_sz
+        for tile_id, gx, gy in tiles:
+            if gx >= 16 or gy >= 16:
+                continue
+            bank_idx = tile_id // 512
+            if bank_idx >= 6:
+                continue
+            bank = banks[bank_idx]
+            if len(bank) < 256 * 128:
+                continue
+            local_tile = tile_id % 512
+            src_bx = (local_tile % 32) * 8
+            src_by = (local_tile // 32) * 8
+            dst_bx = dst_fx + gx * 8
+            dst_by = dst_fy + gy * 8
+            for py in range(8):
+                s_row = (src_by + py) * 256 + src_bx
+                d_row = ((dst_by + py) * sheet_w + dst_bx) * 4
+                for px in range(8):
+                    c_rgba = clut_rgba[bank[s_row + px]]
+                    if c_rgba[3] == 0:
+                        continue
+                    dst = d_row + px * 4
+                    rgba[dst] = c_rgba[0]
+                    rgba[dst + 1] = c_rgba[1]
+                    rgba[dst + 2] = c_rgba[2]
+                    rgba[dst + 3] = c_rgba[3]
+                    opaque_pixels += 1
+
+    if opaque_pixels == 0:
+        return None
+    return Image.frombytes("RGBA", (sheet_w, sheet_h), bytes(rgba))
+
+
 def sync_all(jp_rom_path: pathlib.Path, out_data: pathlib.Path, out_assets: pathlib.Path) -> None:
     anims_path = out_data / "animations.json"
     anims = json.loads(anims_path.read_text(encoding="utf-8"))
@@ -314,10 +403,11 @@ def sync_all(jp_rom_path: pathlib.Path, out_data: pathlib.Path, out_assets: path
 
     iso = PsxIsoReader.open(jp_rom_path)
     try:
-        # 1. Update all BUxxx animations.json & full 256-color buCluts
-        bu_dirs = {"BU2": "AR", "BU1": "ARS", "BU3": "ART"}
+        # 1. Update all BUxxx animations.json, weapon-indexed sheet.webp, & full 256-color buCluts
+        bu_dirs = {"BU2": "AR", "BU1": "ARS", "BU3": "ART", "SG": "ARI"}
         bu_cluts_256: dict[str, str] = {}
         updated_bu = 0
+        updated_sheets = 0
 
         for bu_id in valid_bus:
             merged_ar: dict[str, bytes] = {}
@@ -336,12 +426,15 @@ def sync_all(jp_rom_path: pathlib.Path, out_data: pathlib.Path, out_assets: path
                 if k in merged_ar:
                     ptim = _parse_tim(merged_ar[k])
                     if ptim and len(ptim["clut"]) >= 16:
-                        clut = ptim["clut"]
-                        break
+                        if not clut or len(ptim["clut"]) >= 256:
+                            clut = ptim["clut"]
+                        if len(clut) >= 256:
+                            break
             if clut:
                 bu_cluts_256[bu_id] = _encode_u16_b64(clut, 256)
 
-            bu_json_path = out_assets / "sprites" / "battle" / bu_id / "animations.json"
+            bu_dir = out_assets / "sprites" / "battle" / bu_id
+            bu_json_path = bu_dir / "animations.json"
             if bu_json_path.exists():
                 anim_doc = json.loads(bu_json_path.read_text(encoding="utf-8"))
                 if "BSET.DDD" in merged_ar:
@@ -361,6 +454,15 @@ def sync_all(jp_rom_path: pathlib.Path, out_data: pathlib.Path, out_assets: path
                     json.dumps(anim_doc, ensure_ascii=False, separators=(",", ":")) + "\n",
                     encoding="utf-8",
                 )
+                sheet_img = _render_unit_sheet_with_weapon_alpha(
+                    merged_ar,
+                    clut,
+                    int(anim_doc.get("frameCount") or 0),
+                    int(anim_doc.get("cols") or 8),
+                )
+                if sheet_img is not None:
+                    sheet_img.save(bu_dir / "sheet.webp", format="WEBP", lossless=True, quality=70, method=2)
+                    updated_sheets += 1
                 updated_bu += 1
 
         # 2. Extract WPNPAL.AR (all 78 exact weapon palettes for indices 208..223)
@@ -428,7 +530,7 @@ def sync_all(jp_rom_path: pathlib.Path, out_data: pathlib.Path, out_assets: path
         anims_path.write_text(json.dumps(anims, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
         print(
-            f"Synced {updated_bu} battle units, {len(bu_cluts_256)} 256-color BU CLUTs, "
+            f"Synced {updated_bu} battle units ({updated_sheets} weapon-indexed sheets), {len(bu_cluts_256)} 256-color BU CLUTs, "
             f"{len(wpnpals)} WPNPALs, fixed {fixed_bgs} corrupted terrain BGs, "
             f"exported {len(skill_bgs)} skill BGs."
         )

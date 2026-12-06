@@ -158,7 +158,7 @@ function cacheRecoloredCanvas(key: string, canvas: HTMLCanvasElement) {
 
 /**
  * Recolor a battle sprite sheet with a character's PS1 UPAL palette (indices 0..207)
- * AND PS1 WPNPAL.AR weapon palette (indices 208..223) + glowing weapon blade shimmer.
+ * AND index-exact PS1 WPNPAL.AR weapon palette (indices 208..223 encoded in alpha 239..254).
  */
 export function getRecoloredSpriteSource(
 	img: HTMLImageElement,
@@ -177,10 +177,6 @@ export function getRecoloredSpriteSource(
 	const isGlowWeapon = Boolean(weaponId > 0 && palettes.glowWeaponIds?.includes(weaponId));
 	const phase = isGlowWeapon ? ((glowPhase % 4) + 4) % 4 : 0;
 
-	if (!upalB64 && !wpnpal && phase === 0) {
-		return img;
-	}
-
 	const cacheKey = `${buId}:${upalB64 ? upalId : 0}:${wpnpal ? weaponId : 0}:g${phase}`;
 	const cached = recoloredSheetCache.get(cacheKey);
 	if (cached) return cached;
@@ -189,7 +185,7 @@ export function getRecoloredSpriteSource(
 	const upal = upalB64 ? decodeBase64U16(upalB64) : null;
 	const map = new Map<number, [number, number, number]>();
 
-	// 1) UPAL body/hair/armor recoloring (indices 1..207)
+	// 1) UPAL body/hair/armor recoloring ONLY (indices 1..207)
 	if (upal) {
 		const limit = Math.min(208, base.length, upal.length);
 		for (let i = 1; i < limit; i++) {
@@ -206,28 +202,32 @@ export function getRecoloredSpriteSource(
 		}
 	}
 
-	// 2) WPNPAL.AR blade/weapon recoloring (CLUT indices 208..223) + PS1 sacred shimmer
-	if ((wpnpal || phase > 0) && base.length >= 224) {
-		const boost = phase === 1 ? 26 : phase === 2 ? 48 : phase === 3 ? 22 : 0;
-		for (let j = 0; j < 16; j++) {
-			const b15 = base[208 + j];
-			if (b15 === 0) continue;
-			const [sr, sg, sb] = abgr1555ToRgbFloor(b15);
-			let [dr, dg, db] = wpnpal && wpnpal[j] ? hexToRgbTuple(wpnpal[j]) : [sr, sg, sb];
-			if (boost > 0 && j >= 2) {
-				dr = Math.min(255, dr + boost);
-				dg = Math.min(255, dg + boost);
-				db = Math.min(255, db + boost);
-			}
-			map.set(rgbKey(sr, sg, sb), [dr, dg, db]);
+	// 2) Index-exact 16-color WPNPAL lookup (CLUT indices 208..223) + PS1 sacred shimmer
+	const weaponLut: Array<[number, number, number]> = [];
+	const boost = phase === 1 ? 26 : phase === 2 ? 48 : phase === 3 ? 22 : 0;
+	for (let j = 0; j < 16; j++) {
+		const b15 = 208 + j < base.length ? base[208 + j] : 0;
+		let [dr, dg, db] =
+			wpnpal && wpnpal[j]
+				? hexToRgbTuple(wpnpal[j])
+				: b15 !== 0
+					? abgr1555ToRgbFloor(b15)
+					: [0, 0, 0];
+		if (boost > 0 && j >= 2) {
+			dr = Math.min(255, dr + boost);
+			dg = Math.min(255, dg + boost);
+			db = Math.min(255, db + boost);
 		}
+		weaponLut.push([dr, dg, db]);
 	}
 
-	if (map.size === 0) return img;
+	const w = img.naturalWidth || img.width;
+	const h = img.naturalHeight || img.height;
+	if (!w || !h) return img;
 
 	const canvas = document.createElement('canvas');
-	canvas.width = img.naturalWidth || img.width;
-	canvas.height = img.naturalHeight || img.height;
+	canvas.width = w;
+	canvas.height = h;
 	const ctx = canvas.getContext('2d');
 	if (!ctx) return img;
 
@@ -235,12 +235,21 @@ export function getRecoloredSpriteSource(
 	const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
 	const data = imageData.data;
 	for (let p = 0; p < data.length; p += 4) {
-		if (data[p + 3] === 0) continue;
-		const dst = map.get(rgbKey(data[p], data[p + 1], data[p + 2]));
-		if (dst) {
-			data[p] = dst[0];
-			data[p + 1] = dst[1];
-			data[p + 2] = dst[2];
+		const a = data[p + 3];
+		if (a === 0) continue;
+		if (a >= 239 && a <= 254) {
+			const wRgb = weaponLut[a - 239];
+			data[p] = wRgb[0];
+			data[p + 1] = wRgb[1];
+			data[p + 2] = wRgb[2];
+			data[p + 3] = 255;
+		} else if (map.size > 0) {
+			const dst = map.get(rgbKey(data[p], data[p + 1], data[p + 2]));
+			if (dst) {
+				data[p] = dst[0];
+				data[p + 1] = dst[1];
+				data[p + 2] = dst[2];
+			}
 		}
 	}
 	ctx.putImageData(imageData, 0, 0);
@@ -650,7 +659,7 @@ export function measureSpriteFootprint(
 	const sMinX = maxXLow >= minXLow ? minXLow : minXAll;
 	const sMaxX = maxXLow >= minXLow ? maxXLow : maxXAll;
 	const spriteHeight = Math.max(24, maxY - minY + 1);
-	const isFloating = moveType === 3 || moveType === 8 || pivY >= 120 || spriteHeight >= 112;
+	const isFloating = moveType === 3 || moveType === 8;
 
 	const result: SpriteFootprint = {
 		footOffsetY: maxY - origin,
@@ -822,6 +831,7 @@ export function drawPs1BattleScript(
 		const trackTick =
 			opts.loop && !trackHasExplicitLoop(tr) ? rawTick % Math.max(1, totalDur) : rawTick;
 		const evalRes = evaluateTrackAtTick(tr, trackTick);
+		if (evalRes.finished) continue;
 		let st = evalRes.step;
 		if (st && (st.flags & 0x01) !== 0 && st.frameIndex >= 0 && st.frameIndex < frameCount) {
 			if (nonEmpty && !nonEmpty.has(st.frameIndex)) {
@@ -845,6 +855,7 @@ export function drawPs1BattleScript(
 		for (const tr of animJson.scripts['M0_0'].tracks ?? []) {
 			if (!tr.active || !tr.steps?.length) continue;
 			const evalRes = evaluateTrackAtTick(tr, 0);
+			if (evalRes.finished) continue;
 			let st = evalRes.step;
 			if (st && (st.flags & 0x01) !== 0 && st.frameIndex >= 0 && st.frameIndex < frameCount) {
 				if (nonEmpty && !nonEmpty.has(st.frameIndex)) {
@@ -871,6 +882,7 @@ export function drawPs1BattleScript(
 			for (const tr of cScript.tracks ?? []) {
 				if (!tr.active || !tr.steps?.length) continue;
 				const evalRes = evaluateTrackAtTick(tr, rawTick);
+				if (evalRes.finished) continue;
 				const st = evalRes.step;
 				if (st && (st.flags & 0x01) !== 0 && st.frameIndex >= 0 && st.frameIndex < frameCount) {
 					resolved.push({

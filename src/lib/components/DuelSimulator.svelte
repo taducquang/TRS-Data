@@ -107,7 +107,7 @@
 		maxAge: number;
 	}
 
-	type ArenaPhase = 'idle' | 'skillCutin' | 'approach' | 'strike' | 'hpDrain' | 'koFade' | 'retreat';
+	type ArenaPhase = 'idle' | 'skillCutin' | 'approach' | 'strike' | 'hpDrain' | 'koFade' | 'between' | 'postHold';
 
 	interface ArenaAnimState {
 		queue: DuelStrike[];
@@ -118,6 +118,11 @@
 		attackSfxFired: boolean;
 		stepSfxAccMs: number;
 		swoopSfxFired: boolean;
+		approachNeedsMove: boolean;
+		approachStartX: number;
+		approachTargetX: number;
+		approachStartDy: number;
+		approachTargetDy: number;
 		lastSignalTickL: number;
 		lastSignalTickR: number;
 		leftScript: string;
@@ -180,11 +185,10 @@
 	let range = $state<1 | 2>(initialPreset.range);
 	let firstAttacker = $state<DuelSide>('left');
 	let speed = $state<number>(1);
-	let distinctTint = $state<boolean>(true);
 	let bgmTrack = $state<BattleBgmTrack>('normal');
 	let audioMuted = $state<boolean>(false);
-	let flipLeft = $state<boolean>(true);
-	let flipRight = $state<boolean>(false);
+	const flipLeft = true;
+	const flipRight = false;
 
 	const audioCtrl = createBattleAudioController();
 
@@ -208,10 +212,13 @@
 		winner: DuelSide | null;
 	} | null>(null);
 	let isPlaying = $state<boolean>(false);
-	const BASE_LEFT_X = 250;
-	const BASE_RIGHT_X = 390;
-	const GROUND_Y = 192;
-	const MELEE_REACH = 92;
+	const GROUND_Y = 218;
+	const FLY_IDLE_ALT = -32;
+
+	function getStartPositions(r: 1 | 2): { leftX: number; rightX: number } {
+		return r === 2 ? { leftX: 160, rightX: 480 } : { leftX: 248, rightX: 392 };
+	}
+
 	const PS1_SHAKE_TABLE: readonly [number, number][] = [
 		[5, 5],
 		[-4, -4],
@@ -256,6 +263,11 @@
 		attackSfxFired: false,
 		stepSfxAccMs: 0,
 		swoopSfxFired: false,
+		approachNeedsMove: true,
+		approachStartX: 248,
+		approachTargetX: 248,
+		approachStartDy: 0,
+		approachTargetDy: 0,
 		lastSignalTickL: -1,
 		lastSignalTickR: -1,
 		leftScript: 'M0_0',
@@ -279,8 +291,8 @@
 		drainTargetSide: 'right',
 		drainAccMs: 0,
 		skillCutinBgId: null,
-		leftWorldX: BASE_LEFT_X,
-		rightWorldX: BASE_RIGHT_X,
+		leftWorldX: 248,
+		rightWorldX: 392,
 		camX: 128,
 		bgDimAlpha: 0,
 		skillAuraMs: 0,
@@ -449,14 +461,28 @@
 		}
 	});
 
-	// Sync displayed HP bars when idle & stats change
+	// Sync displayed HP bars & idle starting positions when range or fighters change while idle
 	$effect(() => {
+		const _r = range;
+		const _lCh = leftConfig.charId;
+		const _lCl = leftConfig.classId;
+		const _rCh = rightConfig.charId;
+		const _rCl = rightConfig.classId;
+		const _lAs = leftSpriteAssets;
+		const _rAs = rightSpriteAssets;
 		if (!isPlaying && arena.phase === 'idle') {
 			displayLeftHp = leftStats.hp;
 			displayRightHp = rightStats.hp;
 			arena.leftAlphaFade = leftStats.hp <= 0 ? 0 : 1;
 			arena.rightAlphaFade = rightStats.hp <= 0 ? 0 : 1;
 			arena.koSide = leftStats.hp <= 0 ? 'left' : rightStats.hp <= 0 ? 'right' : null;
+			const pos = getStartPositions(_r);
+			arena.leftWorldX = pos.leftX;
+			arena.rightWorldX = pos.rightX;
+			const lFly = (_lAs?.json?.bset?.moveType === 3 || _lAs?.json?.bset?.moveType === 8 || leftClass?.classType === 2) && _lCh > 0;
+			const rFly = (_rAs?.json?.bset?.moveType === 3 || _rAs?.json?.bset?.moveType === 8 || rightClass?.classType === 2) && _rCh > 0;
+			arena.leftHoverDy = lFly && _lCl > 0 ? FLY_IDLE_ALT : 0;
+			arena.rightHoverDy = rFly && _rCl > 0 ? FLY_IDLE_ALT : 0;
 		}
 	});
 
@@ -557,6 +583,25 @@
 		};
 	});
 
+	function isSideFlying(cls: TrsClass | null, assets: LoadedSpriteAssets | null): boolean {
+		const mt = assets?.json?.bset?.moveType ?? 0;
+		return cls?.classType === 2 || mt === 3 || mt === 8;
+	}
+
+	function getClashDistance(): number {
+		const wL = leftSpriteAssets?.json?.bset?.width || 64;
+		const wR = rightSpriteAssets?.json?.bset?.width || 64;
+		return Math.max(58, Math.round((wL + wR) / 2));
+	}
+
+	function resetArenaPositions() {
+		const pos = getStartPositions(range);
+		arena.leftWorldX = pos.leftX;
+		arena.rightWorldX = pos.rightX;
+		arena.leftHoverDy = isSideFlying(leftClass, leftSpriteAssets) ? FLY_IDLE_ALT : 0;
+		arena.rightHoverDy = isSideFlying(rightClass, rightSpriteAssets) ? FLY_IDLE_ALT : 0;
+	}
+
 	function stopPlaybackResetArena(clearLog = false) {
 		isPlaying = false;
 		audioCtrl.stopBgm();
@@ -568,6 +613,7 @@
 		arena.attackSfxFired = false;
 		arena.stepSfxAccMs = 0;
 		arena.swoopSfxFired = false;
+		arena.approachNeedsMove = true;
 		arena.lastSignalTickL = -1;
 		arena.lastSignalTickR = -1;
 		arena.leftScript = 'M0_0';
@@ -578,12 +624,9 @@
 		arena.rightRecoilMs = 0;
 		arena.leftWhiteFlashMs = 0;
 		arena.rightWhiteFlashMs = 0;
-		arena.leftHoverDy = 0;
-		arena.rightHoverDy = 0;
 		arena.leftAlphaFade = leftStats.hp <= 0 ? 0 : 1;
 		arena.rightAlphaFade = rightStats.hp <= 0 ? 0 : 1;
-		arena.leftWorldX = BASE_LEFT_X;
-		arena.rightWorldX = BASE_RIGHT_X;
+		resetArenaPositions();
 		arena.skillCutinBgId = null;
 		arena.skillAuraMs = 0;
 		arena.bgDimAlpha = 0;
@@ -627,8 +670,6 @@
 		selectedBg = preset.bg;
 		range = preset.range;
 		firstAttacker = 'left';
-		flipLeft = true;
-		flipRight = false;
 		leftConfig = { ...preset.left };
 		rightConfig = { ...preset.right };
 		leftCurrentHp = null;
@@ -813,14 +854,23 @@
 		assets: LoadedSpriteAssets | null
 	): 'foot' | 'armor' | 'horse' | 'wing' | 'dragon' {
 		const flags = cls?.unitTypeFlags ?? [];
+		const cType = cls?.classType ?? 0;
 		const moveType = assets?.json?.bset?.moveType ?? 0;
 		const enName = (cls?.name?.en ?? '').toLowerCase();
-		if (moveType === 3 || moveType === 8 || flags[3] || flags[4]) {
+		if (cType === 2 || moveType === 3 || moveType === 8 || flags[3] || flags[4]) {
 			return flags[7] || /dragon|wyvern|draco|mamon/.test(enName) ? 'dragon' : 'wing';
 		}
-		if (flags[0]) return 'armor';
-		if (flags[1] || flags[2] || flags[5]) return 'horse';
+		if (cType === 1 || flags[0]) return 'horse';
+		if (flags[2] || /armor|general|iron knight|baron|gold knight/.test(enName)) return 'armor';
 		return 'foot';
+	}
+
+	function playMovementAudioForSide(cls: TrsClass | null, assets: LoadedSpriteAssets | null) {
+		const cat = getMoveCategory(cls, assets);
+		audioCtrl.playStepSfx(cat);
+		if (cat === 'horse' && cls?.unitTypeFlags?.[2]) {
+			audioCtrl.playSfx('stepArmor', 0.45);
+		}
 	}
 
 	function getScriptImpactTick(animJson: BattleAnimJson | null | undefined, scriptName: string): number {
@@ -858,7 +908,28 @@
 		const atkClass = strike.attacker === 'left' ? leftClass : rightClass;
 		const atkWpn = strike.attacker === 'left' ? leftWeapon : rightWeapon;
 		const isRangedOrMagic = range === 2 || isMagicWeapon(atkWpn) || atkWpn?.type === 3;
-		const approachScript = isRangedOrMagic ? 'M0_0' : pickScriptName(atkAssets, ['M0_1', 'M0_0']);
+		const dir = strike.attacker === 'left' ? 1 : -1;
+		const clashDist = getClashDistance();
+		const defX = strike.defender === 'left' ? arena.leftWorldX : arena.rightWorldX;
+		const curAtkX = strike.attacker === 'left' ? arena.leftWorldX : arena.rightWorldX;
+		const curAtkDy = strike.attacker === 'left' ? arena.leftHoverDy : arena.rightHoverDy;
+		const isFlyingAtk = isSideFlying(atkClass, atkAssets);
+		const targetAtkX = isRangedOrMagic ? curAtkX : defX - dir * clashDist;
+		const travelDist = Math.abs(targetAtkX - curAtkX);
+		const needsFlyDescend = isFlyingAtk && curAtkDy < -2;
+
+		arena.approachNeedsMove = !isRangedOrMagic && (travelDist > 4 || needsFlyDescend);
+		arena.approachStartX = curAtkX;
+		arena.approachTargetX = targetAtkX;
+		arena.approachStartDy = isFlyingAtk ? curAtkDy : 0;
+		arena.approachTargetDy = 0;
+
+		const approachScript = isRangedOrMagic || !arena.approachNeedsMove
+			? 'M0_0'
+			: isFlyingAtk
+				? pickScriptName(atkAssets, ['M0_10', 'M0_1', 'M0_0'])
+				: pickScriptName(atkAssets, ['M0_1', 'M0_0']);
+
 		if (strike.attacker === 'left') {
 			arena.leftScript = approachScript;
 			arena.leftTick = 0;
@@ -868,13 +939,13 @@
 			arena.rightTick = 0;
 			arena.leftScript = 'M0_0';
 		}
-		if (!isRangedOrMagic) {
-			const fp = getFootprintForAssets(atkAssets, atkWpn?.id ?? 0);
-			if (fp.isFloating) {
+
+		if (arena.approachNeedsMove) {
+			if (isFlyingAtk) {
 				audioCtrl.playSfx('swoop', 0.68);
 				arena.swoopSfxFired = true;
 			} else {
-				audioCtrl.playStepSfx(getMoveCategory(atkClass, atkAssets));
+				playMovementAudioForSide(atkClass, atkAssets);
 			}
 		} else if (atkWpn?.type === 3) {
 			audioCtrl.playSfx('bowDraw', 0.55);
@@ -883,19 +954,14 @@
 
 	function beginStrikeAtIndex(idx: number) {
 		if (idx >= arena.queue.length) {
-			arena.phase = 'idle';
+			arena.phase = 'postHold';
 			arena.phaseElapsedMs = 0;
 			arena.leftScript = 'M0_0';
 			arena.rightScript = 'M0_0';
-			arena.leftWorldX = BASE_LEFT_X;
-			arena.rightWorldX = BASE_RIGHT_X;
-			arena.leftHoverDy = 0;
-			arena.rightHoverDy = 0;
 			arena.leftRecoilMs = 0;
 			arena.rightRecoilMs = 0;
 			arena.skillCutinBgId = null;
 			arena.bgDimAlpha = 0;
-			isPlaying = false;
 			if (lastResult?.winner) {
 				arena.koSide = lastResult.winner === 'left' ? 'right' : 'left';
 				const wName =
@@ -904,7 +970,7 @@
 						: (rightChar?.name ?? { en: 'Right', ja: '右', vi: 'Phải' });
 				arena.bannerText = `${loc(wName).toUpperCase()} WINS!`;
 				arena.bannerColor = '#ffd166';
-				arena.bannerAgeMs = 1800;
+				arena.bannerAgeMs = 2000;
 				activeBanner = { text: arena.bannerText, color: arena.bannerColor };
 				liveMessage = {
 					en: `${wName.en} wins the duel!`,
@@ -912,7 +978,6 @@
 					vi: `${wName.vi} giành chiến thắng!`
 				};
 			}
-			audioCtrl.stopBgm();
 			return;
 		}
 
@@ -922,10 +987,6 @@
 		arena.attackSfxFired = false;
 		arena.lastSignalTickL = -1;
 		arena.lastSignalTickR = -1;
-		arena.leftWorldX = BASE_LEFT_X;
-		arena.rightWorldX = BASE_RIGHT_X;
-		arena.leftHoverDy = 0;
-		arena.rightHoverDy = 0;
 
 		const atkWpn = strike.attacker === 'left' ? leftWeapon : rightWeapon;
 		const atkName =
@@ -939,20 +1000,16 @@
 			vi: `${atkName.vi} tấn công bằng ${wpnName.vi}!`
 		};
 
-		const wId = atkWpn?.id ?? 0;
-		const sacredVfx = SACRED_WEAPON_VFX[wId];
-		const isSacred = Boolean(sacredVfx);
-
-		if (strike.skillProcId !== null || strike.crit || isSacred) {
-			const cutinBg = resolveSkillCutinBg(strike.skillProcId, wId);
-			preloadSkillBg(cutinBg);
-			arena.skillCutinBgId = cutinBg;
+		if (strike.skillProcId !== null || strike.crit) {
+			arena.skillCutinBgId =
+				strike.skillProcId !== null ? resolveSkillCutinBg(strike.skillProcId, atkWpn?.id ?? 0) : null;
+			if (arena.skillCutinBgId) preloadSkillBg(arena.skillCutinBgId);
 			arena.phase = 'skillCutin';
 			arena.phaseElapsedMs = 0;
 			arena.skillAuraSide = strike.attacker;
-			arena.skillAuraColor = sacredVfx?.primary ?? (strike.crit ? '#facc15' : '#38bdf8');
+			arena.skillAuraColor = strike.crit ? '#facc15' : '#38bdf8';
 			arena.skillAuraMs = 950;
-			arena.bgDimAlpha = 0.62;
+			arena.bgDimAlpha = strike.skillProcId !== null ? 0.58 : 0.42;
 			arena.leftScript = 'M0_0';
 			arena.rightScript = 'M0_0';
 
@@ -962,18 +1019,12 @@
 				arena.bannerAgeMs = 1300;
 				activeBanner = { text: arena.bannerText, color: arena.bannerColor };
 				audioCtrl.playSfx('skill', 0.84);
-			} else if (strike.crit) {
+			} else {
 				arena.bannerText = '★ CRITICAL! ★';
 				arena.bannerColor = '#fbbf24';
 				arena.bannerAgeMs = 1100;
 				activeBanner = { text: arena.bannerText, color: arena.bannerColor };
 				audioCtrl.playSfx('critFlash', 0.85);
-			} else {
-				arena.bannerText = `★ ${loc(wpnName).toUpperCase()} ★`;
-				arena.bannerColor = sacredVfx.secondary;
-				arena.bannerAgeMs = 1000;
-				activeBanner = { text: arena.bannerText, color: arena.bannerColor };
-				audioCtrl.playSfx('skill', 0.72);
 			}
 		} else {
 			arena.skillCutinBgId = null;
@@ -993,6 +1044,7 @@
 		}
 
 		audioCtrl.unlock();
+		resetArenaPositions();
 
 		const sim = simulateDuel(
 			{
@@ -1037,12 +1089,7 @@
 		battleLog = [];
 		isPlaying = sim.strikes.length > 0;
 		if (sim.strikes.length > 0) {
-			const autoTrack =
-				bgmTrack === 'normal' &&
-				(leftChar?.rosterGroup === 'boss' || rightChar?.rosterGroup === 'boss')
-					? 'boss'
-					: bgmTrack;
-			audioCtrl.playBgm(autoTrack);
+			audioCtrl.playBgm(bgmTrack);
 			beginStrikeAtIndex(0);
 		}
 	}
@@ -1053,12 +1100,8 @@
 			return;
 		}
 		audioCtrl.unlock();
-		const autoTrack =
-			bgmTrack === 'normal' &&
-			(leftChar?.rosterGroup === 'boss' || rightChar?.rosterGroup === 'boss')
-				? 'boss'
-				: bgmTrack;
-		audioCtrl.playBgm(autoTrack);
+		resetArenaPositions();
+		audioCtrl.playBgm(bgmTrack);
 
 		const first = lastResult.strikes[0];
 		displayLeftHp = first.attacker === 'left' ? first.atkHpBefore : first.defHpBefore;
@@ -1254,7 +1297,11 @@
 				}
 			}
 
-			let targetCamX = 128;
+			const midCamX = Math.max(
+				0,
+				Math.min(256, Math.round((arena.leftWorldX + arena.rightWorldX) * 0.5 - 192))
+			);
+			let targetCamX = midCamX;
 			let targetDimAlpha = 0;
 			let arrowProgress: number | null = null;
 			let arrowFrom: DuelSide = 'left';
@@ -1262,7 +1309,17 @@
 
 			const curStrike = arena.queue[arena.queueIdx] ?? null;
 
-			if (isPlaying && curStrike) {
+			if (isPlaying && arena.phase === 'postHold') {
+				arena.phaseElapsedMs += rawDt;
+				targetCamX = midCamX;
+				targetDimAlpha = 0;
+				if (arena.phaseElapsedMs >= 2000) {
+					arena.phase = 'idle';
+					arena.phaseElapsedMs = 0;
+					isPlaying = false;
+					audioCtrl.stopBgm();
+				}
+			} else if (isPlaying && curStrike) {
 				arena.phaseElapsedMs += dt;
 				const atkWpn = curStrike.attacker === 'left' ? leftWeapon : rightWeapon;
 				const atkClass = curStrike.attacker === 'left' ? leftClass : rightClass;
@@ -1272,65 +1329,95 @@
 				const atkAssets = curStrike.attacker === 'left' ? leftSpriteAssets : rightSpriteAssets;
 				const defAssets = curStrike.defender === 'left' ? leftSpriteAssets : rightSpriteAssets;
 				const dir = curStrike.attacker === 'left' ? 1 : -1;
-				const isSacred = Boolean(atkWpn && SACRED_WEAPON_VFX[atkWpn.id]);
 
-				const beginRetreatPhase = () => {
-					arena.phase = 'retreat';
-					arena.phaseElapsedMs = 0;
-					arena.stepSfxAccMs = 0;
-					arena.swoopSfxFired = false;
-					if (curStrike.defender === 'left' && arena.leftScript !== 'M0_4') arena.leftScript = 'M0_0';
-					if (curStrike.defender === 'right' && arena.rightScript !== 'M0_4') arena.rightScript = 'M0_0';
-					const retScript = isRangedOrMagic
-						? 'M0_0'
-						: pickScriptName(atkAssets, ['M0_7', 'M0_1', 'M0_0']);
-					if (curStrike.attacker === 'left') {
-						arena.leftScript = retScript;
+				const beginBetweenOrNext = () => {
+					if (curStrike.defender === 'left' && arena.leftScript !== 'M0_4') {
+						arena.leftScript = 'M0_0';
 						arena.leftTick = 0;
-					} else {
-						arena.rightScript = retScript;
+					}
+					if (curStrike.defender === 'right' && arena.rightScript !== 'M0_4') {
+						arena.rightScript = 'M0_0';
 						arena.rightTick = 0;
 					}
+					if (curStrike.attacker === 'left') {
+						arena.leftScript = 'M0_0';
+						arena.leftTick = 0;
+					} else {
+						arena.rightScript = 'M0_0';
+						arena.rightTick = 0;
+					}
+					arena.skillCutinBgId = null;
+					arena.phase = 'between';
+					arena.phaseElapsedMs = 0;
 				};
 
 				if (arena.phase === 'skillCutin') {
-					targetCamX = 128 - dir * 18;
-					targetDimAlpha = 0.62;
+					targetCamX = range === 2 ? (curStrike.attacker === 'left' ? 48 : 208) : midCamX - dir * 18;
+					targetDimAlpha = curStrike.skillProcId !== null ? 0.58 : 0.42;
 					if (arena.phaseElapsedMs >= 420) {
 						enterApproachPhase(curStrike);
 					}
 				} else if (arena.phase === 'approach') {
-					const approachDur = isRangedOrMagic ? 110 : 320;
+					const approachDur = isRangedOrMagic ? 110 : arena.approachNeedsMove ? 340 : 110;
 					const p = Math.min(1, arena.phaseElapsedMs / approachDur);
-					const dash = isRangedOrMagic ? 0 : p * MELEE_REACH;
-					if (curStrike.attacker === 'left') {
-						arena.leftWorldX = BASE_LEFT_X + dash;
-						arena.rightWorldX = BASE_RIGHT_X;
-					} else {
-						arena.rightWorldX = BASE_RIGHT_X - dash;
-						arena.leftWorldX = BASE_LEFT_X;
-					}
+					const isFlyingAtk = isSideFlying(atkClass, atkAssets);
 
-					const fpAtk = getFootprintForAssets(atkAssets, atkWpn?.id ?? 0);
-					if (!isRangedOrMagic) {
-						if (fpAtk.isFloating) {
-							const swoopDy = Math.sin(p * Math.PI * 0.5) * 8;
-							if (curStrike.attacker === 'left') arena.leftHoverDy = swoopDy;
-							else arena.rightHoverDy = swoopDy;
+					if (!isRangedOrMagic && arena.approachNeedsMove) {
+						const easeP = 1 - Math.pow(1 - p, 2);
+						const nextX = arena.approachStartX + (arena.approachTargetX - arena.approachStartX) * easeP;
+						const swoopEase = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+						const nextDy = isFlyingAtk
+							? arena.approachStartDy + (arena.approachTargetDy - arena.approachStartDy) * swoopEase
+							: 0;
+						if (curStrike.attacker === 'left') {
+							arena.leftWorldX = nextX;
+							arena.leftHoverDy = nextDy;
+						} else {
+							arena.rightWorldX = nextX;
+							arena.rightHoverDy = nextDy;
+						}
+
+						if (isFlyingAtk) {
+							const curSc = curStrike.attacker === 'left' ? arena.leftScript : arena.rightScript;
+							if (p >= 0.5 && curSc !== 'M0_2' && hasActiveTracks(atkAssets, 'M0_2')) {
+								if (curStrike.attacker === 'left') {
+									arena.leftScript = 'M0_2';
+									arena.leftTick = 0;
+								} else {
+									arena.rightScript = 'M0_2';
+									arena.rightTick = 0;
+								}
+							}
 						} else {
 							arena.stepSfxAccMs += dt;
 							if (arena.stepSfxAccMs >= 160 && p < 0.85) {
 								arena.stepSfxAccMs -= 160;
-								audioCtrl.playStepSfx(getMoveCategory(atkClass, atkAssets));
+								playMovementAudioForSide(atkClass, atkAssets);
 							}
 						}
 					}
 
-					targetCamX = isRangedOrMagic ? 128 - dir * 20 : 128 + dir * 32 * p;
-					if (curStrike.skillProcId !== null || isSacred) targetDimAlpha = 0.52;
-					else if (curStrike.crit) targetDimAlpha = 0.35;
+					targetCamX =
+						range === 2
+							? curStrike.attacker === 'left'
+								? 48
+								: 208
+							: isRangedOrMagic
+								? midCamX - dir * 18
+								: midCamX + dir * 24 * p;
+					if (curStrike.skillProcId !== null) targetDimAlpha = 0.52;
+					else if (curStrike.crit) targetDimAlpha = 0.36;
 
 					if (p >= 1) {
+						if (!isRangedOrMagic && arena.approachNeedsMove) {
+							if (curStrike.attacker === 'left') {
+								arena.leftWorldX = arena.approachTargetX;
+								arena.leftHoverDy = arena.approachTargetDy;
+							} else {
+								arena.rightWorldX = arena.approachTargetX;
+								arena.rightHoverDy = arena.approachTargetDy;
+							}
+						}
 						arena.phase = 'strike';
 						arena.phaseElapsedMs = 0;
 						const sc = pickScriptName(atkAssets, [curStrike.scriptName, 'M1_0', 'M0_0']);
@@ -1362,17 +1449,22 @@
 					const strikeTicks = scriptDurationTicks(atkAssets, activeAtkScript);
 					const strikeDur = Math.max(380, strikeTicks * tickIntervalMs);
 					const p = Math.min(1, arena.phaseElapsedMs / strikeDur);
-					const holdOffset = isRangedOrMagic ? 0 : MELEE_REACH;
-					if (curStrike.attacker === 'left') arena.leftWorldX = BASE_LEFT_X + holdOffset;
-					else arena.rightWorldX = BASE_RIGHT_X - holdOffset;
 
 					const dodgePan = curStrike.miss && arena.impactFired ? dir * 14 : 0;
-					targetCamX = isRangedOrMagic
-						? 128 + (p < 0.35 ? -dir * 20 : dir * 34) + dodgePan
-						: 128 + dir * 36 + dodgePan;
+					targetCamX =
+						range === 2
+							? (p < 0.35
+									? curStrike.attacker === 'left'
+										? 48
+										: 208
+									: curStrike.attacker === 'left'
+										? 208
+										: 48) + dodgePan
+							: midCamX + dir * 28 + dodgePan;
 
-					if (curStrike.skillProcId !== null || isSacred) targetDimAlpha = 0.56;
-					else if (curStrike.crit || isMagic) targetDimAlpha = 0.38;
+					if (curStrike.skillProcId !== null) targetDimAlpha = 0.56;
+					else if (curStrike.crit) targetDimAlpha = 0.4;
+					else if (isMagic) targetDimAlpha = 0.26;
 
 					const atkTick = curStrike.attacker === 'left' ? arena.leftTick : arena.rightTick;
 					const lastSig = curStrike.attacker === 'left' ? arena.lastSignalTickL : arena.lastSignalTickR;
@@ -1380,7 +1472,9 @@
 						if (curStrike.attacker === 'left') arena.lastSignalTickL = atkTick;
 						else arena.lastSignalTickR = atkTick;
 						const sig = getScriptSignalAtTick(atkAssets?.json, activeAtkScript, atkTick);
-						if (sig.dim) targetDimAlpha = Math.max(targetDimAlpha, 0.48);
+						if (sig.dim && (curStrike.skillProcId !== null || curStrike.crit || isMagic)) {
+							targetDimAlpha = Math.max(targetDimAlpha, 0.44);
+						}
 						if (sig.flash) {
 							arena.flashAlpha = Math.max(arena.flashAlpha, 0.24);
 							arena.flashColor = '#ffffff';
@@ -1403,7 +1497,7 @@
 					if (!arena.impactFired && (atkTick >= impactTick || p >= 0.72)) {
 						arena.impactFired = true;
 						const defWorldX = curStrike.defender === 'left' ? arena.leftWorldX : arena.rightWorldX;
-						spawnImpactEffects(curStrike, defWorldX - arena.camX, GROUND_Y - 40, atkWpn);
+						spawnImpactEffects(curStrike, defWorldX - arena.camX, GROUND_Y - 42, atkWpn);
 
 						leftCurrentHp =
 							curStrike.attacker === 'left' ? curStrike.atkHpAfter : curStrike.defHpAfter;
@@ -1444,14 +1538,12 @@
 							arena.phaseElapsedMs = 0;
 							audioCtrl.playSfx('ko', 0.85);
 						} else {
-							beginRetreatPhase();
+							beginBetweenOrNext();
 						}
 					}
 				} else if (arena.phase === 'hpDrain') {
-					const holdOffset = isRangedOrMagic ? 0 : MELEE_REACH;
-					if (curStrike.attacker === 'left') arena.leftWorldX = BASE_LEFT_X + holdOffset;
-					else arena.rightWorldX = BASE_RIGHT_X - holdOffset;
-					targetCamX = 128 + dir * 28;
+					targetCamX =
+						range === 2 ? (curStrike.attacker === 'left' ? 208 : 48) : midCamX + dir * 24;
 					const drainedDone =
 						Math.round(displayLeftHp) === leftStats.hp &&
 						Math.round(displayRightHp) === rightStats.hp;
@@ -1461,72 +1553,25 @@
 							arena.phaseElapsedMs = 0;
 							audioCtrl.playSfx('ko', 0.85);
 						} else {
-							beginRetreatPhase();
+							beginBetweenOrNext();
 						}
 					}
 				} else if (arena.phase === 'koFade') {
-					const holdOffset = isRangedOrMagic ? 0 : MELEE_REACH;
-					if (curStrike.attacker === 'left') arena.leftWorldX = BASE_LEFT_X + holdOffset;
-					else arena.rightWorldX = BASE_RIGHT_X - holdOffset;
 					const kp = Math.min(1, arena.phaseElapsedMs / 520);
 					if (leftStats.hp <= 0) arena.leftAlphaFade = 1 - kp;
 					if (rightStats.hp <= 0) arena.rightAlphaFade = 1 - kp;
-					targetCamX = 128 + dir * 20 * (1 - kp);
+					targetCamX = midCamX + dir * 16 * (1 - kp);
 					targetDimAlpha = 0;
 					if (kp >= 1) {
-						const atkKo = curStrike.attacker === 'left' ? leftStats.hp <= 0 : rightStats.hp <= 0;
-						if (!atkKo && !isRangedOrMagic) {
-							beginRetreatPhase();
-						} else {
-							arena.leftWorldX = BASE_LEFT_X;
-							arena.rightWorldX = BASE_RIGHT_X;
-							arena.leftScript = 'M0_0';
-							arena.rightScript = 'M0_0';
-							beginStrikeAtIndex(arena.queueIdx + 1);
-						}
+						beginBetweenOrNext();
 					}
-				} else if (arena.phase === 'retreat') {
-					const returnDur = isRangedOrMagic ? 120 : 280;
-					const p = Math.min(1, arena.phaseElapsedMs / returnDur);
-					const dash = isRangedOrMagic ? 0 : MELEE_REACH * (1 - p);
-					if (curStrike.attacker === 'left') {
-						arena.leftWorldX = BASE_LEFT_X + dash;
-						arena.leftHoverDy = Math.max(0, arena.leftHoverDy * (1 - p));
-					} else {
-						arena.rightWorldX = BASE_RIGHT_X - dash;
-						arena.rightHoverDy = Math.max(0, arena.rightHoverDy * (1 - p));
-					}
-
-					if (!isRangedOrMagic && !arena.swoopSfxFired && p >= 0.35) {
-						arena.swoopSfxFired = true;
-						const fpAtk = getFootprintForAssets(atkAssets, atkWpn?.id ?? 0);
-						if (fpAtk.isFloating) audioCtrl.playSfx('swoop', 0.55);
-						else audioCtrl.playStepSfx(getMoveCategory(atkClass, atkAssets));
-					}
-
-					targetCamX = 128;
+				} else if (arena.phase === 'between') {
+					targetCamX = midCamX;
 					targetDimAlpha = 0;
-					if (p >= 1) {
-						arena.leftWorldX = BASE_LEFT_X;
-						arena.rightWorldX = BASE_RIGHT_X;
-						arena.leftHoverDy = 0;
-						arena.rightHoverDy = 0;
-						arena.skillCutinBgId = null;
-						if (curStrike.attacker === 'left') {
-							arena.leftScript = 'M0_0';
-							arena.leftTick = 0;
-						} else {
-							arena.rightScript = 'M0_0';
-							arena.rightTick = 0;
-						}
+					if (arena.phaseElapsedMs >= 160) {
 						beginStrikeAtIndex(arena.queueIdx + 1);
 					}
 				}
-			} else {
-				arena.leftWorldX = BASE_LEFT_X;
-				arena.rightWorldX = BASE_RIGHT_X;
-				arena.leftHoverDy = 0;
-				arena.rightHoverDy = 0;
 			}
 
 			// Smooth camera & background dimming transitions
@@ -1729,9 +1774,9 @@
 
 			const leftAlpha = arena.phase === 'koFade' ? arena.leftAlphaFade : arena.koSide === 'left' || (!isPlaying && leftStats.hp <= 0) ? 0 : 1;
 			const rightAlpha = arena.phase === 'koFade' ? arena.rightAlphaFade : arena.koSide === 'right' || (!isPlaying && rightStats.hp <= 0) ? 0 : 1;
-			const leftOriginY = GROUND_Y - fpL.footOffsetY - (fpL.isFloating ? 12 : 0) + arena.leftHoverDy;
-			const rightOriginY = GROUND_Y - fpR.footOffsetY - (fpR.isFloating ? 12 : 0) + arena.rightHoverDy;
-			const p2BaseFilter = distinctTint && sameSpriteAndPalette ? 'hue-rotate(155deg) saturate(1.15)' : '';
+			const leftOriginY = GROUND_Y - fpL.footOffsetY + arena.leftHoverDy;
+			const rightOriginY = GROUND_Y - fpR.footOffsetY + arena.rightHoverDy;
+			const p2BaseFilter = sameSpriteAndPalette ? 'hue-rotate(155deg) saturate(1.15)' : '';
 
 			const attackerIsRight = curStrike?.attacker === 'right';
 			if (attackerIsRight) {
@@ -2014,11 +2059,6 @@
 						<span>{loc({ en: 'SFX', ja: '効果音', vi: 'Âm thanh' })}</span>
 					{/if}
 				</button>
-
-				<label class="inline-flex cursor-pointer items-center gap-1.5 font-semibold text-[#523e24]">
-					<input type="checkbox" bind:checked={distinctTint} class="accent-[#8f661d]" />
-					<span>{loc({ en: 'Distinct P2 Tint', ja: '2P色分け', vi: 'Đổi màu P2' })}</span>
-				</label>
 			</div>
 		</div>
 
@@ -2179,8 +2219,6 @@
 					{@const maxPips = Math.max(1, btmHud.stats.maxHp)}
 					{@const curPips = Math.max(0, Math.min(maxPips, Math.round(btmHud.dispHp)))}
 					{@const isTurnActive = isPlaying && arena.queue[arena.queueIdx]?.attacker === btmHud.side}
-					{@const rowTopCount = Math.min(30, maxPips)}
-					{@const rowBotCount = Math.max(0, maxPips - 30)}
 					<div class="bg-gradient-to-b {btmHud.panelBg} px-3.5 py-2.5 text-[#f7eed5] {isTurnActive ? btmHud.activeRing : ''}">
 						<!-- HIT / ATK / DMG / CRT / AS Strip -->
 						<div class="grid grid-cols-5 gap-1 text-center">
@@ -2208,32 +2246,19 @@
 							</div>
 						</div>
 
-						<!-- PS1 TearRing Saga Dual-Row 30-Pip Emerald HP Gauge -->
+						<!-- PS1 TearRing Saga Single-Row Emerald HP Gauge -->
 						<div class="mt-2 flex items-center gap-2.5 rounded border border-[#c89a3c]/50 bg-[#120d07]/80 px-2.5 py-1.5">
 							<div class="w-20 shrink-0 font-mono text-xs font-extrabold {btmHud.labelColor}">
 								HP <span class="text-sm text-white">{curPips}</span><span class="text-[#c7b384]">/{maxPips}</span>
 							</div>
-							<div class="min-w-0 flex-1 space-y-[2px]" aria-label="HP Gauge">
-								<div class="flex gap-[2px]">
-									{#each Array.from({ length: rowTopCount }, (_, pipIdx) => pipIdx) as pipIdx (pipIdx)}
-										<span
-											class="h-2.5 flex-1 max-w-[6px] rounded-[1px] {pipIdx < curPips
-												? 'bg-[#4ade80] shadow-[0_0_2px_rgba(74,222,128,0.6)]'
-												: 'bg-[#5c161b]'}"
-										></span>
-									{/each}
-								</div>
-								{#if rowBotCount > 0}
-									<div class="flex gap-[2px]">
-										{#each Array.from({ length: rowBotCount }, (_, bi) => bi + 30) as pipIdx (pipIdx)}
-											<span
-												class="h-2.5 w-[5px] rounded-[1px] {pipIdx < curPips
-													? 'bg-[#4ade80] shadow-[0_0_2px_rgba(74,222,128,0.6)]'
-													: 'bg-[#5c161b]'}"
-											></span>
-										{/each}
-									</div>
-								{/if}
+							<div class="flex min-w-0 flex-1 items-center gap-[1px]" aria-label="HP Gauge">
+								{#each Array.from({ length: maxPips }, (_, pipIdx) => pipIdx) as pipIdx (pipIdx)}
+									<span
+										class="h-2.5 flex-1 max-w-[6px] rounded-[1px] {pipIdx < curPips
+											? 'bg-[#4ade80] shadow-[0_0_2px_rgba(74,222,128,0.6)]'
+											: 'bg-[#5c161b]'}"
+									></span>
+								{/each}
 							</div>
 						</div>
 					</div>
@@ -2439,19 +2464,6 @@
 								class="accent-[#8f661d]"
 							/>
 							<span>Charisma (+5%)</span>
-						</label>
-
-						<label class="inline-flex cursor-pointer items-center gap-1.5 font-semibold text-[#523e24]">
-							<input
-								type="checkbox"
-								checked={isLeft ? flipLeft : flipRight}
-								onchange={(e) => {
-									if (isLeft) flipLeft = e.currentTarget.checked;
-									else flipRight = e.currentTarget.checked;
-								}}
-								class="accent-[#8f661d]"
-							/>
-							<span>{loc({ en: 'Flip Sprite', ja: '左右反転', vi: 'Lật Sprite' })}</span>
 						</label>
 					</div>
 

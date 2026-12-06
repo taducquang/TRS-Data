@@ -10,7 +10,7 @@ from pathlib import Path
 
 BGM_MAP = {
     "normal": ("bgm_rendered/BGM54_2.ogg", "bgm/battle_normal.ogg"),
-    "boss": ("bgm_rendered/BGM54_3.ogg", "bgm/battle_boss.ogg"),
+    "boss": ("bgm_rendered/BGM40_1.ogg", "bgm/battle_boss.ogg"),
     "arena": ("bgm_rendered/BGM99_1.ogg", "bgm/battle_arena.ogg"),
 }
 
