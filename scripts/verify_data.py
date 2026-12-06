@@ -504,8 +504,8 @@ def main() -> int:
         errors.append(f"items.json: item#5 (Rapier) expected exclusiveCharId=1 and no relatedCharIds, got {rapier_row}")
     assert_trilingual_field(rapier_row.get("usageNote"), "item#5.usageNote", errors)
     r_note_en = str((rapier_row.get("usageNote") or {}).get("en") or "")
-    if "Runan" not in r_note_en or "UDATAS03.DAT" not in r_note_en or "Sennet" not in r_note_en:
-        errors.append("items.json: item#5 (Rapier) usageNote must mention Runan, Sennet, and UDATAS03.DAT")
+    if "Runan" not in r_note_en or "Sennet" not in r_note_en or "BM93" not in r_note_en:
+        errors.append("items.json: item#5 (Rapier) usageNote must mention Runan, Sennet, and BM93")
     wundergust_row = item_by_id_chk.get(92, {})
     if wundergust_row.get("exclusiveCharId") != 7 or wundergust_row.get("exclusiveCharIds") != [7, 50]:
         errors.append(f"items.json: item#92 (*Wundergust) expected exclusiveCharId=7 and exclusiveCharIds=[7, 50], got {wundergust_row}")

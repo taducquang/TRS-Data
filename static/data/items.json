@@ -154,9 +154,9 @@
     "shopPrice": 2500,
     "iconIndex": 4,
     "usageNote": {
-      "en": "Exclusive to Runan (SLPS_031.77 exclusiveCharId = 1; no other hero can equip it). Effective against Armor & Cavalry, and referenced by Runan en route to Welt (MG1_GEVMSG08 Scene 2). Trivia: Sennet (#47) also holds a placeholder Rapier in the Canaan throne-room cutscene roster UDATAS03.DAT (BM93 / MB1_MB49), though he never fights there and cannot equip it.",
-      "ja": "リュナン専用（SLPS_031.77のexclusiveCharId=1により他キャラは装備不可）。アーマー・騎兵特効で、ウエルトへ向かう船上会話（MG1_GEVMSG08 シーン2）でもリュナンが言及します。補足：カナン王宮のイベント用編成UDATAS03.DAT（BM93／MB1_MB49）ではNPCセネト（#47）がダミー所持していますが、戦闘は発生せず装備もできません。",
-      "vi": "Độc quyền của Runan (SLPS_031.77 khóa exclusiveCharId = 1; không nhân vật nào khác trang bị được). Khắc chế Giáp & Kỵ binh, và được Runan nhắc tới trên tàu đến Welt (MG1_GEVMSG08 Cảnh 2). Ghi chú: trong đội hình cắt cảnh hoàng cung Canaan UDATAS03.DAT (BM93 / MB1_MB49), Sennet (#47) cũng mang một thanh Rapier giữ chỗ nhưng không chiến đấu ở cảnh đó và không thể trang bị."
+      "en": "Exclusive to Runan. Effective against Armor & Cavalry. Trivia: Sennet also holds a Rapier in the Canaan palace cutscene after Map 37 (BM93), though he never fights there and cannot equip it.",
+      "ja": "リュナン専用。アーマー・騎兵特効。補足：第37章後のカナン王宮イベント（BM93）でもセネトが所持していますが、戦闘は発生せず装備もできません。",
+      "vi": "Độc quyền của Runan. Khắc chế Giáp & Kỵ binh. Ghi chú: Sennet cũng cầm một thanh Rapier trong cắt cảnh hoàng cung Canaan sau Màn 37 (BM93), nhưng không chiến đấu ở cảnh đó và không thể trang bị."
     }
   },
   {
