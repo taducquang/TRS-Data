@@ -88,6 +88,7 @@
 	let activeTab = $state<TabId>('weapons');
 	let weaponSearch = $state('');
 	let weaponTypeFilter = $state<number | 'all'>('all');
+	let weaponExclusiveOnly = $state(false);
 	let includeWeaponStubs = $state(false);
 	let weaponSortKey = $state<string>('id');
 	let weaponSortDir = $state<'asc' | 'desc'>('asc');
@@ -95,6 +96,7 @@
 	let weaponPage = $state(1);
 
 	let itemSearch = $state('');
+	let itemExclusiveOnly = $state(false);
 	let includeItemStubs = $state(false);
 	let itemSortKey = $state<string>('id');
 	let itemSortDir = $state<'asc' | 'desc'>('asc');
@@ -314,6 +316,8 @@
 	let itemsActiveCount = $derived(items.filter((i) => !i.isStub && !isWeaponItem(i)).length);
 	let weaponStubCount = $derived(items.filter((i) => i.isStub && isWeaponItem(i)).length);
 	let itemStubCount = $derived(items.filter((i) => i.isStub && !isWeaponItem(i)).length);
+	let weaponExclusiveCount = $derived(items.filter((i) => !i.isStub && isWeaponItem(i) && i.exclusiveCharId > 0).length);
+	let itemExclusiveCount = $derived(items.filter((i) => !i.isStub && !isWeaponItem(i) && i.exclusiveCharId > 0).length);
 
 	let weaponColumns = $derived<DataTableColumn<TrsItem>[]>([
 		{ key: 'id', label: 'ID', align: 'center', sortable: true },
@@ -342,6 +346,7 @@
 		const matching = items.filter((it) => {
 			if (!isWeaponItem(it)) return false;
 			if (!includeWeaponStubs && it.isStub) return false;
+			if (weaponExclusiveOnly && !it.exclusiveCharId) return false;
 			if (weaponTypeFilter !== 'all' && it.type !== weaponTypeFilter) return false;
 			return itemSearchMatch(it, q);
 		});
@@ -358,6 +363,7 @@
 		const matching = items.filter((it) => {
 			if (isWeaponItem(it)) return false;
 			if (!includeItemStubs && it.isStub) return false;
+			if (itemExclusiveOnly && !it.exclusiveCharId) return false;
 			return itemSearchMatch(it, q);
 		});
 		return sortItemRows(matching, consumableColumns, itemSortKey, itemSortDir);
@@ -371,6 +377,7 @@
 	$effect(() => {
 		void weaponSearch;
 		void weaponTypeFilter;
+		void weaponExclusiveOnly;
 		void includeWeaponStubs;
 		void weaponPageSize;
 		weaponPage = 1;
@@ -378,6 +385,7 @@
 
 	$effect(() => {
 		void itemSearch;
+		void itemExclusiveOnly;
 		void includeItemStubs;
 		void itemPageSize;
 		itemPage = 1;
@@ -863,17 +871,35 @@
 										<option value={tid}>{loc(lbl)}</option>
 									{/each}
 								</select>
+								<label
+									class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors {weaponExclusiveOnly
+										? 'border-[#1d754e]/60 bg-[#eff8f3] text-[#1d754e]'
+										: 'border-trs-border bg-trs-bg/60 text-trs-ink hover:border-trs-gold'}"
+								>
+									<input type="checkbox" bind:checked={weaponExclusiveOnly} class="rounded text-[#1d754e]" />
+									<span>{loc({ en: 'Exclusive only', ja: '専用のみ', vi: 'Chỉ đồ độc quyền' })} ({weaponExclusiveCount})</span>
+								</label>
 								{#if weaponStubCount > 0}
 									<label class="inline-flex items-center gap-1.5 rounded-lg border border-trs-border bg-trs-bg/60 px-2.5 py-1.5 text-xs font-semibold text-trs-ink">
 										<input type="checkbox" bind:checked={includeWeaponStubs} class="rounded text-[#a47418]" />
 										<span>Include stubs ({weaponStubCount})</span>
 									</label>
 								{/if}
-							{:else if itemStubCount > 0}
-								<label class="inline-flex items-center gap-1.5 rounded-lg border border-trs-border bg-trs-bg/60 px-2.5 py-1.5 text-xs font-semibold text-trs-ink">
-									<input type="checkbox" bind:checked={includeItemStubs} class="rounded text-[#a47418]" />
-									<span>Include stubs ({itemStubCount})</span>
+							{:else}
+								<label
+									class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors {itemExclusiveOnly
+										? 'border-[#1d754e]/60 bg-[#eff8f3] text-[#1d754e]'
+										: 'border-trs-border bg-trs-bg/60 text-trs-ink hover:border-trs-gold'}"
+								>
+									<input type="checkbox" bind:checked={itemExclusiveOnly} class="rounded text-[#1d754e]" />
+									<span>{loc({ en: 'Exclusive only', ja: '専用のみ', vi: 'Chỉ đồ độc quyền' })} ({itemExclusiveCount})</span>
 								</label>
+								{#if itemStubCount > 0}
+									<label class="inline-flex items-center gap-1.5 rounded-lg border border-trs-border bg-trs-bg/60 px-2.5 py-1.5 text-xs font-semibold text-trs-ink">
+										<input type="checkbox" bind:checked={includeItemStubs} class="rounded text-[#a47418]" />
+										<span>Include stubs ({itemStubCount})</span>
+									</label>
+								{/if}
 							{/if}
 						</div>
 
