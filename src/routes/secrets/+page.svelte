@@ -1746,7 +1746,7 @@
 				: 'border-transparent text-trs-muted hover:border-trs-border-strong hover:text-trs-ink'}"
 		>
 			<TowerControl class="size-4" aria-hidden="true" />
-			<span>{loc({ en: 'Morse Tower 1F–6F & Skirmishes', ja: 'モースの塔・遭遇戦', vi: 'Tháp Morse 1F–6F & Tái chiến' })}</span>
+			<span>{loc({ en: 'Morse Tower', ja: 'モースの塔', vi: 'Tháp Morse' })}</span>
 		</button>
 		<button
 			type="button"
@@ -3672,6 +3672,13 @@
 							</h2>
 						</div>
 						<p class="text-sm leading-relaxed text-trs-ink">{t('secrets.morseGuideBody')}</p>
+						<p class="text-sm leading-relaxed font-bold text-trs-heading">
+							{loc({
+								en: 'Note: Only Holmes’s army can enter Morse Tower (Runan’s army cannot access Morse Tower or free World Map skirmishes).',
+								ja: '注意：モースの塔に入れるのはホームズ隊のみです（リュナン隊はモースの塔やワールドマップ遭遇戦には進入できません）。',
+								vi: 'Lưu ý: Chỉ duy nhất đội quân của Holmes mới có thể tiến vào Tháp Morse (đội Runan không thể vào Tháp Morse hay các trận giao tranh tự do trên bản đồ thế giới).'
+							})}
+						</p>
 					</div>
 					<div class="trs-card space-y-2 p-5">
 						<div class="flex items-center gap-2">
