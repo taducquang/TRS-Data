@@ -13,8 +13,12 @@ from __future__ import annotations
 import html
 import json
 import re
+import sys
 from pathlib import Path
 from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from walkthrough_i18n_data import WALKTHROUGH_I18N
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = REPO_ROOT / "static" / "data"
@@ -615,8 +619,25 @@ def enrich_ja_vi_chapter(
                     loot_h = "宝箱・民家・ショップ" if lang == "ja" else "Rương báu, Nhà dân &amp; Cửa hàng"
                     txt += f'<div class="sblk blk-loot"><h4>{loot_h}</h4><ul>{"".join(missing_lis)}</ul></div>'
 
-        # 3. Add localized blk-turns if missing & map has turnEvents
-        if map_data and "blk-turns" not in txt:
+        # 3. Replace / insert full localized blk-turns & blk-strat from WALKTHROUGH_I18N
+        wt_i18n = (WALKTHROUGH_I18N.get(ch.get("id") or "") or {}).get(lang)
+        if wt_i18n:
+            # Separate concise Objective/Summary card cleanly from tactical steps
+            txt = re.sub(
+                r'<div class="sblk (?:blk-strat|blk-rom)">(<h4>(?:勝利・敗北条件|Điều kiện Thắng))',
+                r'<div class="sblk">\1',
+                txt,
+            )
+            txt = re.sub(r'<div class="sblk blk-turns">.*?</div>', "", txt, flags=re.S)
+            txt = re.sub(
+                r'<div class="sblk blk-strat"><h4>(?:攻略手順|Hướng dẫn Chiến thuật).*?</div>',
+                "",
+                txt,
+                flags=re.S,
+            )
+            txt += f'<div class="sblk blk-turns">{wt_i18n["turns"]}</div>'
+            txt += f'<div class="sblk blk-strat">{wt_i18n["strat"]}</div>'
+        elif map_data and "blk-turns" not in txt:
             turns_blk = build_localized_turns_block(map_data, chars_by_id, lang)
             if turns_blk:
                 txt += turns_blk

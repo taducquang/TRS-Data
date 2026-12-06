@@ -73,7 +73,7 @@
 	let activePortraitIdx = $state(0);
 	let selectedWeaponSlotIdx = $state(0);
 	let showAllAppearances = $state(false);
-	let activeTab = $state<'lore' | 'promotion' | 'growths' | 'supports' | 'appearances' | 'quotes' | 'facts' | 'dialogues'>('lore');
+	let activeTab = $state<'lore' | 'promotion' | 'growths' | 'supports' | 'appearances' | 'quotes' | 'interactions' | 'facts' | 'dialogues'>('lore');
 	let activeDialogue = $state<{
 		fileId: string;
 		recordId?: number | null;
@@ -84,6 +84,8 @@
 	let isPlayableHero = $derived(character.role === 'playable' || character.isPlayable);
 	let isPortraitOnlyNpc = $derived(Boolean(character.isPortraitOnlyNpc));
 	let loreFacts = $derived(character.lore?.facts ?? []);
+	let interactionFacts = $derived(loreFacts.filter((f) => f.category === 'interaction'));
+	let curatedFacts = $derived(loreFacts.filter((f) => f.category !== 'interaction'));
 
 	function parseFactSegments(
 		raw: string
@@ -960,7 +962,19 @@
 							{t('status.tab.quotes')} ({notableQuotes.length})
 						</button>
 					{/if}
-					{#if loreFacts.length > 0}
+					{#if interactionFacts.length > 0}
+						<button
+							type="button"
+							onclick={() => (activeTab = 'interactions')}
+							class="inline-flex items-center gap-1 rounded border px-2 py-1 text-xs font-bold transition {activeTab === 'interactions'
+								? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
+								: 'border-transparent text-trs-muted hover:bg-[#eee4c4] hover:text-trs-ink'}"
+						>
+							<Swords class="size-3" aria-hidden="true" />
+							<span>{loc({ en: 'Interactions', ja: '特殊イベント', vi: 'Tương tác' })} ({interactionFacts.length})</span>
+						</button>
+					{/if}
+					{#if curatedFacts.length > 0}
 						<button
 							type="button"
 							onclick={() => (activeTab = 'facts')}
@@ -969,7 +983,7 @@
 								: 'border-transparent text-trs-muted hover:bg-[#eee4c4] hover:text-trs-ink'}"
 						>
 							<Sparkles class="size-3" aria-hidden="true" />
-							<span>{loc({ en: 'Facts', ja: '豆知識', vi: 'Sự thật' })} ({loreFacts.length})</span>
+							<span>{loc({ en: 'Facts', ja: '豆知識', vi: 'Sự thật' })} ({curatedFacts.length})</span>
 						</button>
 					{/if}
 					<button
@@ -1544,18 +1558,28 @@
 								{/each}
 							</div>
 						{/if}
-					{:else if activeTab === 'facts'}
-						<!-- Character Secrets & Curated Facts Tab -->
-						{#if loreFacts.length > 0}
+					{:else if activeTab === 'interactions' || activeTab === 'facts'}
+						{@const isInterTab = activeTab === 'interactions'}
+						{@const activeItems = isInterTab ? interactionFacts : curatedFacts}
+						{#if activeItems.length > 0}
 							<div class="space-y-2.5">
 								<div class="flex items-center gap-1.5 font-display text-[11px] font-bold tracking-wide text-trs-heading uppercase">
-									<Sparkles class="size-3.5 text-[#c89a3c]" aria-hidden="true" />
-									<span>{loc({ en: 'Secrets & Curated Facts', ja: '秘話・豆知識', vi: 'Bí mật & Sự thật Nhân vật' })}</span>
+									{#if isInterTab}
+										<Swords class="size-3.5 text-[#9e2a2b]" aria-hidden="true" />
+										<span>{loc({ en: 'Special Battles & Character Interactions', ja: '特殊会話・固有イベント', vi: 'Sự kiện & Tương tác Đặc biệt' })}</span>
+									{:else}
+										<Sparkles class="size-3.5 text-[#c89a3c]" aria-hidden="true" />
+										<span>{loc({ en: 'Secrets & Curated Facts', ja: '秘話・豆知識', vi: 'Bí mật & Sự thật Nhân vật' })}</span>
+									{/if}
 								</div>
-								{#each loreFacts as fact, fidx (fidx)}
-									<div class="space-y-2 rounded-md border border-[#b8a567] border-l-4 border-l-[#c89a3c] bg-[#faf4e2] p-2.5">
+								{#each activeItems as fact, fidx (fidx)}
+									<div class="space-y-2 rounded-md border border-[#b8a567] border-l-4 {isInterTab ? 'border-l-[#9e2a2b]' : 'border-l-[#c89a3c]'} bg-[#faf4e2] p-2.5">
 										<div class="flex items-start gap-1.5 font-display text-xs font-bold text-[#6e440c]">
-											<Sparkles class="mt-0.5 size-3.5 shrink-0 text-[#c89a3c]" aria-hidden="true" />
+											{#if isInterTab}
+												<Swords class="mt-0.5 size-3.5 shrink-0 text-[#9e2a2b]" aria-hidden="true" />
+											{:else}
+												<Sparkles class="mt-0.5 size-3.5 shrink-0 text-[#c89a3c]" aria-hidden="true" />
+											{/if}
 											<span class="leading-snug">
 												{#each parseFactSegments(loc(fact.title)) as tseg, tsidx (tsidx)}
 													{#if tseg.kind === 'text'}

@@ -56,6 +56,23 @@ export interface BattleAnimJson {
 
 const u16ArrayCache = new Map<string, Uint16Array>();
 const recoloredSheetCache = new Map<string, HTMLCanvasElement>();
+const footprintCache = new Map<string, SpriteFootprint>();
+
+export interface SpriteFootprint {
+	footOffsetY: number;
+	shadowOffsetX: number;
+	shadowRadiusX: number;
+	spriteHeight: number;
+	isFloating: boolean;
+}
+
+export interface ScriptSignal {
+	impact: boolean;
+	flash: boolean;
+	dim: boolean;
+	sfx: boolean;
+	shake: boolean;
+}
 
 /**
  * Decode a base64 string of little-endian uint16 PS1 ABGR1555 palette colors.
@@ -272,7 +289,7 @@ export function resolvePs1StepAtTick(
 	while (safety++ < 512) {
 		const st = tr.steps[stepIdx];
 		if (!st) return null;
-		const dur = Math.max(1, st.durationTicks || 1);
+		const dur = st.durationTicks > 0 ? st.durationTicks : st.seqIndex === 0 ? 1 : 0;
 		if (st.seqIndex === 0) {
 			return st;
 		}
@@ -290,6 +307,161 @@ export function resolvePs1StepAtTick(
 		stepIdx = nextIdx;
 	}
 	return tr.steps[stepIdx] ?? tr.steps[0] ?? null;
+}
+
+/**
+ * Inspect PS1 b_func_8014EBFC step frameFlags at the given tick for battle VFX/SFX triggers.
+ */
+export function getScriptSignalAtTick(
+	animJson: BattleAnimJson | null | undefined,
+	scriptName: string,
+	tick: number
+): ScriptSignal {
+	const out: ScriptSignal = { impact: false, flash: false, dim: false, sfx: false, shake: false };
+	const sc = animJson?.scripts?.[scriptName];
+	if (!sc) return out;
+	const evalTick = Math.max(0, Math.floor(tick));
+	for (const tr of sc.tracks ?? []) {
+		if (!tr.active || !tr.steps?.length) continue;
+		const st = resolvePs1StepAtTick(tr, evalTick);
+		if (!st) continue;
+		const ff = st.frameFlags || 0;
+		if (ff & 0x01) out.impact = true;
+		if (ff & 0x02) out.flash = true;
+		if (ff & 0x10) out.dim = true;
+		if (ff & 0x20) out.sfx = true;
+		if (ff & 0x40) out.shake = true;
+	}
+	return out;
+}
+
+/**
+ * Return horizontal PS1 Track 0 spline motion offset at tick (for shadow tracking).
+ */
+export function getScriptActiveMotionDx(
+	animJson: BattleAnimJson | null | undefined,
+	scriptName: string,
+	tick: number,
+	loop = false
+): number {
+	const sc = animJson?.scripts?.[scriptName] ?? animJson?.scripts?.['M0_0'];
+	if (!sc) return 0;
+	const totalDur = getScriptDurationTicks(animJson, sc.name || scriptName);
+	const evalTick = loop ? ((Math.floor(tick) % totalDur) + totalDur) % totalDur : Math.max(0, Math.floor(tick));
+	const primary = (sc.tracks ?? []).find((t) => t.active && t.steps?.length);
+	if (!primary?.motions?.length) return 0;
+	return evaluateMotionAtTick(primary.motions, evalTick).dx;
+}
+
+/**
+ * Measure exact rendered pixel footprint of M0_0 frame 0 so units stand on the true ground plane
+ * and cast accurately centered shadows matching their stance width.
+ */
+export function measureSpriteFootprint(
+	sheetSource: HTMLImageElement | HTMLCanvasElement,
+	animJson: BattleAnimJson | null | undefined,
+	buId: string
+): SpriteFootprint {
+	const cached = footprintCache.get(buId);
+	if (cached) return cached;
+
+	const fw = animJson?.frameWidth ?? 128;
+	const fh = animJson?.frameHeight ?? 128;
+	const cols = animJson?.cols ?? 8;
+	const pivY = animJson?.bset?.pivotY ?? 64;
+	const fallback: SpriteFootprint = {
+		footOffsetY: pivY >= 86 ? 46 : 34,
+		shadowOffsetX: 0,
+		shadowRadiusX: pivY >= 86 ? 30 : 18,
+		spriteHeight: 72,
+		isFloating: pivY >= 120
+	};
+
+	if (typeof document === 'undefined' || !animJson?.scripts?.['M0_0']) {
+		return fallback;
+	}
+
+	const size = 192;
+	const origin = size / 2;
+	const c = document.createElement('canvas');
+	c.width = size;
+	c.height = size;
+	const cctx = c.getContext('2d');
+	if (!cctx) return fallback;
+
+	const sc = animJson.scripts['M0_0'];
+	const active = [...(sc.tracks ?? [])].filter((t) => t.active && t.steps?.length);
+	active.sort((a, b) => {
+		const za = a.stepCount ?? 0;
+		const zb = b.stepCount ?? 0;
+		if (zb !== za) return zb - za;
+		return b.trackIndex - a.trackIndex;
+	});
+
+	let drewAny = false;
+	for (const tr of active) {
+		const st = resolvePs1StepAtTick(tr, 0) ?? tr.steps.find((s) => (s.flags & 0x01) !== 0);
+		if (!st || (st.flags & 0x01) === 0) continue;
+		const fi = st.frameIndex;
+		if (fi < 0 || fi >= (animJson.frameCount ?? 98)) continue;
+		const sx = (fi % cols) * fw;
+		const sy = Math.floor(fi / cols) * fh;
+		const ax = toSigned8(tr.anchorX);
+		const ay = toSigned8(tr.anchorY);
+		cctx.drawImage(sheetSource, sx, sy, fw, fh, origin - ax, origin - ay, fw, fh);
+		drewAny = true;
+	}
+	if (!drewAny) {
+		footprintCache.set(buId, fallback);
+		return fallback;
+	}
+
+	const imgData = cctx.getImageData(0, 0, size, size).data;
+	let minY = size;
+	let maxY = -1;
+	let minXAll = size;
+	let maxXAll = -1;
+	for (let y = 0; y < size; y++) {
+		for (let x = 0; x < size; x++) {
+			if (imgData[(y * size + x) * 4 + 3] > 24) {
+				if (y < minY) minY = y;
+				if (y > maxY) maxY = y;
+				if (x < minXAll) minXAll = x;
+				if (x > maxXAll) maxXAll = x;
+			}
+		}
+	}
+	if (maxY < 0) {
+		footprintCache.set(buId, fallback);
+		return fallback;
+	}
+
+	// Scan the lower body/boots region to avoid wide spears/capes skewing the ground shadow center
+	const lowerThresholdY = maxY - Math.max(10, Math.round((maxY - minY) * 0.35));
+	let minXLow = size;
+	let maxXLow = -1;
+	for (let y = lowerThresholdY; y <= maxY; y++) {
+		for (let x = 0; x < size; x++) {
+			if (imgData[(y * size + x) * 4 + 3] > 24) {
+				if (x < minXLow) minXLow = x;
+				if (x > maxXLow) maxXLow = x;
+			}
+		}
+	}
+	const sMinX = maxXLow >= minXLow ? minXLow : minXAll;
+	const sMaxX = maxXLow >= minXLow ? maxXLow : maxXAll;
+	const spriteHeight = Math.max(24, maxY - minY + 1);
+	const isFloating = pivY >= 120 || spriteHeight >= 112;
+
+	const result: SpriteFootprint = {
+		footOffsetY: maxY - origin,
+		shadowOffsetX: Math.round((sMinX + sMaxX) / 2 - origin),
+		shadowRadiusX: Math.max(13, Math.min(36, Math.round(((sMaxX - sMinX + 1) * 0.44)))),
+		spriteHeight,
+		isFloating
+	};
+	footprintCache.set(buId, result);
+	return result;
 }
 
 /**
@@ -319,10 +491,24 @@ export interface DrawBattleScriptOptions {
 	overrideOriginYOffset?: number;
 }
 
-interface RenderableTrackItem {
+interface ResolvedRenderStep {
 	track: AnimTrack;
+	step: TrackStep;
 	zOrder: number;
 	chainOrder: number;
+	motTick: number;
+}
+
+/**
+ * Find a guaranteed visible step for a base body track when an animation step hides or ends,
+ * preventing single-frame fighter disappearance.
+ */
+function findFallbackVisibleStep(tr: AnimTrack, tick: number): TrackStep | null {
+	if (!tr.steps?.length) return null;
+	// First walk back from steps around tick, preferring the most recent visible frame
+	const vis = tr.steps.filter((s) => (s.flags & 0x01) !== 0 && s.frameIndex >= 0);
+	if (vis.length === 0) return null;
+	return vis[Math.min(vis.length - 1, Math.max(0, Math.floor(tick / 4)))] ?? vis[vis.length - 1];
 }
 
 /**
@@ -361,12 +547,63 @@ export function drawPs1BattleScript(
 	}
 
 	const totalDur = getScriptDurationTicks(animJson, script.name || scriptName);
-	const evalTick = opts.loop ? ((Math.floor(tick) % totalDur) + totalDur) % totalDur : Math.max(0, Math.floor(tick));
+	const evalTick = opts.loop
+		? ((Math.floor(tick) % totalDur) + totalDur) % totalDur
+		: Math.max(0, Math.floor(tick));
 
-	const items: RenderableTrackItem[] = [];
+	const resolved: ResolvedRenderStep[] = [];
+	let baseVisibleCount = 0;
+
 	for (const tr of script.tracks ?? []) {
 		if (!tr.active || !tr.steps?.length) continue;
-		items.push({ track: tr, zOrder: tr.stepCount ?? 0, chainOrder: 0 });
+		const st = resolvePs1StepAtTick(tr, evalTick);
+		if (st && (st.flags & 0x01) !== 0 && st.frameIndex >= 0 && st.frameIndex < frameCount) {
+			resolved.push({
+				track: tr,
+				step: st,
+				zOrder: tr.stepCount ?? 0,
+				chainOrder: 0,
+				motTick: evalTick
+			});
+			baseVisibleCount += 1;
+		}
+	}
+
+	// Never let a unit disappear for a frame due to end-of-script or blank track transitions
+	if (baseVisibleCount === 0) {
+		const idleScript = animJson?.scripts?.['M0_0'];
+		let restored = false;
+		if (idleScript) {
+			for (const tr of idleScript.tracks ?? []) {
+				if (!tr.active || !tr.steps?.length) continue;
+				const st = resolvePs1StepAtTick(tr, 0) ?? findFallbackVisibleStep(tr, 0);
+				if (st && st.frameIndex >= 0 && st.frameIndex < frameCount) {
+					resolved.push({
+						track: tr,
+						step: st,
+						zOrder: tr.stepCount ?? 0,
+						chainOrder: 0,
+						motTick: 0
+					});
+					restored = true;
+				}
+			}
+		}
+		if (!restored) {
+			for (const tr of script.tracks ?? []) {
+				if (!tr.active || !tr.steps?.length) continue;
+				const st = findFallbackVisibleStep(tr, evalTick);
+				if (st && st.frameIndex < frameCount) {
+					resolved.push({
+						track: tr,
+						step: st,
+						zOrder: tr.stepCount ?? 0,
+						chainOrder: 0,
+						motTick: evalTick
+					});
+				}
+			}
+		}
 	}
 
 	if (includeChained && animJson?.scripts) {
@@ -376,31 +613,36 @@ export function drawPs1BattleScript(
 			if (!cScript) return;
 			for (const tr of cScript.tracks ?? []) {
 				if (!tr.active || !tr.steps?.length) continue;
-				items.push({ track: tr, zOrder: tr.stepCount ?? 0, chainOrder: cIdx + 1 });
+				const st = resolvePs1StepAtTick(tr, evalTick);
+				if (st && (st.flags & 0x01) !== 0 && st.frameIndex >= 0 && st.frameIndex < frameCount) {
+					resolved.push({
+						track: tr,
+						step: st,
+						zOrder: tr.stepCount ?? 0,
+						chainOrder: cIdx + 1,
+						motTick: evalTick
+					});
+				}
 			}
 		});
 	}
 
 	// PS1 ClearOTagR + LIFO AddPrim draw order: higher zOrder renders behind lower zOrder;
 	// at equal zOrder, higher chainOrder / higher trackIndex renders first (behind Track 0).
-	items.sort((a, b) => {
+	resolved.sort((a, b) => {
 		if (b.zOrder !== a.zOrder) return b.zOrder - a.zOrder;
 		if (b.chainOrder !== a.chainOrder) return b.chainOrder - a.chainOrder;
 		return b.track.trackIndex - a.track.trackIndex;
 	});
 
-	for (const { track } of items) {
-		const st = resolvePs1StepAtTick(track, evalTick);
-		if (!st || (st.flags & 0x01) === 0) continue;
+	for (const { track, step: st, motTick } of resolved) {
 		const frameIdx = st.frameIndex;
-		if (frameIdx < 0 || frameIdx >= frameCount) continue;
-
 		const col = frameIdx % cols;
 		const row = Math.floor(frameIdx / cols);
 		const sx = col * fw;
 		const sy = row * fh;
 
-		const mot = evaluateMotionAtTick(track.motions, evalTick);
+		const mot = evaluateMotionAtTick(track.motions, motTick);
 		const ax = toSigned8(track.anchorX);
 		const ay = toSigned8(track.anchorY);
 		const scale = st.flags & 0x08 && st.param ? Math.max(0.15, st.param / 4096) : 1;

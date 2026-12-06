@@ -106,6 +106,7 @@ export interface CharacterLoreQuote {
 export interface CharacterLoreFact {
 	title: LocalizedText;
 	text: LocalizedText;
+	category?: 'fact' | 'interaction';
 	dialogueRef?: { fileId: string; sceneId: number } | null;
 }
 

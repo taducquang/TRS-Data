@@ -491,6 +491,24 @@ export function resolveBattleSprite(
 	// 6) generic (charId=0) + unisex (gender=2) or any + weapon category key
 	for (const e of entries) if (e.charId === 0 && (e.gender ?? 2) === 2 && e.weaponKey === catKey) pushId(e.buId);
 	for (const e of entries) if (e.charId === 0 && e.weaponKey === catKey) pushId(e.buId);
+
+	// Cross-class fallback if user equipped an off-class weapon via "Show all weapons"
+	const hasWeaponInClass = Boolean(
+		weapon && entries.some((e) => e.weaponKey === wId || e.weaponKey === catKey)
+	);
+	if (!hasWeaponInClass && weapon && spriteMap?.classes) {
+		const allLists = Object.values(spriteMap.classes);
+		for (const list of allLists) {
+			for (const e of list) if ((e.gender ?? 2) === fem && e.weaponKey === wId) pushId(e.buId);
+		}
+		for (const list of allLists) {
+			for (const e of list) if ((e.gender ?? 2) === fem && e.weaponKey === catKey) pushId(e.buId);
+		}
+		for (const list of allLists) {
+			for (const e of list) if (e.weaponKey === wId || e.weaponKey === catKey) pushId(e.buId);
+		}
+	}
+
 	// 7) remaining entries in class preferring matching/unisex gender
 	for (const e of entries) if ((e.gender ?? 2) === fem || (e.gender ?? 2) === 2) pushId(e.buId);
 	for (const e of entries) pushId(e.buId);

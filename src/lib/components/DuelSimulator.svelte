@@ -10,6 +10,8 @@
 		SlidersHorizontal,
 		Sparkles,
 		Swords,
+		Volume2,
+		VolumeX,
 		Zap
 	} from 'lucide-svelte';
 	import PortraitBox from '$lib/components/PortraitBox.svelte';
@@ -20,9 +22,17 @@
 	import {
 		drawPs1BattleScript,
 		getRecoloredSpriteSource,
+		getScriptActiveMotionDx,
 		getScriptDurationTicks,
-		type BattleAnimJson
+		getScriptSignalAtTick,
+		measureSpriteFootprint,
+		type BattleAnimJson,
+		type SpriteFootprint
 	} from '$lib/utils/ps1BattleAnim';
+	import {
+		createBattleAudioController,
+		type BattleBgmTrack
+	} from '$lib/utils/ps1BattleAudio';
 	import {
 		DUEL_PRESETS,
 		computeForecast,
@@ -103,12 +113,21 @@
 		phase: ArenaPhase;
 		phaseElapsedMs: number;
 		impactFired: boolean;
+		attackSfxFired: boolean;
+		lastSignalTickL: number;
+		lastSignalTickR: number;
 		leftScript: string;
 		rightScript: string;
 		leftTick: number;
 		rightTick: number;
 		leftAccMs: number;
 		rightAccMs: number;
+		leftRecoilMs: number;
+		rightRecoilMs: number;
+		camX: number;
+		bgDimAlpha: number;
+		skillAuraMs: number;
+		skillAuraSide: DuelSide;
 		bannerText: string;
 		bannerColor: string;
 		bannerAgeMs: number;
@@ -141,8 +160,12 @@
 	let firstAttacker = $state<DuelSide>('left');
 	let speed = $state<number>(1);
 	let distinctTint = $state<boolean>(true);
+	let bgmTrack = $state<BattleBgmTrack>('normal');
+	let audioMuted = $state<boolean>(false);
 	let flipLeft = $state<boolean>(true);
 	let flipRight = $state<boolean>(false);
+
+	const audioCtrl = createBattleAudioController();
 
 	let leftConfig = $state<FighterConfig>({ ...initialPreset.left });
 	let rightConfig = $state<FighterConfig>({ ...initialPreset.right });
@@ -164,6 +187,7 @@
 		winner: DuelSide | null;
 	} | null>(null);
 	let isPlaying = $state<boolean>(false);
+	let activeBanner = $state<{ text: string; color: string } | null>(null);
 
 	let canvasEl = $state<HTMLCanvasElement | null>(null);
 	let bgImg = $state<HTMLImageElement | null>(null);
@@ -180,12 +204,21 @@
 		phase: 'idle',
 		phaseElapsedMs: 0,
 		impactFired: false,
+		attackSfxFired: false,
+		lastSignalTickL: -1,
+		lastSignalTickR: -1,
 		leftScript: 'M0_0',
 		rightScript: 'M0_0',
 		leftTick: 0,
 		rightTick: 0,
 		leftAccMs: 0,
 		rightAccMs: 0,
+		leftRecoilMs: 0,
+		rightRecoilMs: 0,
+		camX: 128,
+		bgDimAlpha: 0,
+		skillAuraMs: 0,
+		skillAuraSide: 'left',
 		bannerText: '',
 		bannerColor: '#f6d365',
 		bannerAgeMs: 0,
@@ -447,17 +480,26 @@
 
 	function stopPlaybackResetArena(clearLog = false) {
 		isPlaying = false;
+		audioCtrl.stopBgm();
 		arena.queue = [];
 		arena.queueIdx = 0;
 		arena.phase = 'idle';
 		arena.phaseElapsedMs = 0;
 		arena.impactFired = false;
+		arena.attackSfxFired = false;
+		arena.lastSignalTickL = -1;
+		arena.lastSignalTickR = -1;
 		arena.leftScript = 'M0_0';
 		arena.rightScript = 'M0_0';
 		arena.leftTick = 0;
 		arena.rightTick = 0;
+		arena.leftRecoilMs = 0;
+		arena.rightRecoilMs = 0;
+		arena.skillAuraMs = 0;
+		arena.bgDimAlpha = 0;
 		arena.bannerText = '';
 		arena.bannerAgeMs = 0;
+		activeBanner = null;
 		arena.shakeMs = 0;
 		arena.flashAlpha = 0;
 		arena.popups = [];
@@ -466,6 +508,25 @@
 			battleLog = [];
 			lastResult = null;
 		}
+	}
+
+	function onChangeWeapon(side: DuelSide, wid: number) {
+		stopPlaybackResetArena(true);
+		activePresetId = 'custom';
+		const w = itemsById.get(wid) ?? null;
+		if (side === 'left') {
+			leftConfig = { ...leftConfig, weaponId: wid, spriteOverride: '' };
+		} else {
+			rightConfig = { ...rightConfig, weaponId: wid, spriteOverride: '' };
+		}
+		if (w) {
+			if (range < w.minRange && w.minRange <= 2) {
+				range = 2;
+			} else if (range > w.maxRange && w.maxRange >= 1) {
+				range = 1;
+			}
+		}
+		audioCtrl.playSfx('ui', 0.45);
 	}
 
 	function applyPreset(preset: DuelPreset) {
@@ -622,14 +683,33 @@
 		}
 	}
 
+	function hasActiveTracks(assets: LoadedSpriteAssets | null, scriptName: string): boolean {
+		const sc = assets?.json?.scripts?.[scriptName];
+		return Boolean(sc?.tracks?.some((t) => t.active && t.steps.length > 0));
+	}
+
 	function pickScriptName(assets: LoadedSpriteAssets | null, preferred: string[]): string {
-		const scripts = assets?.json?.scripts ?? {};
 		for (const k of preferred) {
-			if (scripts[k]?.tracks?.some((t) => t.active && t.steps.length > 0)) {
+			if (hasActiveTracks(assets, k)) {
 				return k;
 			}
 		}
 		return 'M0_0';
+	}
+
+	function scriptHasChainedOverlay(assets: LoadedSpriteAssets | null, scriptName: string): boolean {
+		const chained = assets?.json?.scripts?.[scriptName]?.chainedScripts;
+		if (!chained) return false;
+		if (Array.isArray(chained)) return chained.some((b) => Number(b) > 0);
+		if (typeof chained === 'string') {
+			try {
+				const bin = atob(chained);
+				for (let i = 0; i < bin.length; i++) if (bin.charCodeAt(i) > 0) return true;
+			} catch {
+				return false;
+			}
+		}
+		return false;
 	}
 
 	function scriptDurationTicks(assets: LoadedSpriteAssets | null, scriptName: string): number {
@@ -642,6 +722,8 @@
 			arena.phaseElapsedMs = 0;
 			arena.leftScript = 'M0_0';
 			arena.rightScript = 'M0_0';
+			arena.leftRecoilMs = 0;
+			arena.rightRecoilMs = 0;
 			isPlaying = false;
 			if (lastResult?.winner) {
 				arena.koSide = lastResult.winner === 'left' ? 'right' : 'left';
@@ -652,7 +734,10 @@
 				arena.bannerText = `${wName.toUpperCase()} WINS!`;
 				arena.bannerColor = '#ffd166';
 				arena.bannerAgeMs = 1800;
+				activeBanner = { text: arena.bannerText, color: arena.bannerColor };
+				audioCtrl.playSfx('ko', 0.8);
 			}
+			audioCtrl.stopBgm();
 			return;
 		}
 
@@ -661,9 +746,16 @@
 		arena.phase = 'approach';
 		arena.phaseElapsedMs = 0;
 		arena.impactFired = false;
+		arena.attackSfxFired = false;
+		arena.lastSignalTickL = -1;
+		arena.lastSignalTickR = -1;
 
 		const atkAssets = strike.attacker === 'left' ? leftSpriteAssets : rightSpriteAssets;
-		const approachScript = pickScriptName(atkAssets, ['M0_1', 'M0_0']);
+		const atkWpn = strike.attacker === 'left' ? leftWeapon : rightWeapon;
+		const isRangedOrMagic = range === 2 || isMagicWeapon(atkWpn) || atkWpn?.type === 3;
+		const approachScript = isRangedOrMagic
+			? 'M0_0'
+			: pickScriptName(atkAssets, ['M0_1', 'M0_0']);
 		if (strike.attacker === 'left') {
 			arena.leftScript = approachScript;
 			arena.leftTick = 0;
@@ -673,15 +765,23 @@
 			arena.rightTick = 0;
 			arena.leftScript = 'M0_0';
 		}
+		if (!isRangedOrMagic) {
+			audioCtrl.playSfx('step', 0.45);
+		}
 
 		if (strike.skillProcName) {
 			arena.bannerText = `★ ${loc(strike.skillProcName).toUpperCase()} ★`;
 			arena.bannerColor = '#7dd3fc';
-			arena.bannerAgeMs = 1200;
+			arena.bannerAgeMs = 1300;
+			activeBanner = { text: arena.bannerText, color: arena.bannerColor };
+			arena.skillAuraMs = 950;
+			arena.skillAuraSide = strike.attacker;
+			audioCtrl.playSfx('skill', 0.8);
 		} else if (strike.crit) {
 			arena.bannerText = '★ CRITICAL! ★';
 			arena.bannerColor = '#fbbf24';
 			arena.bannerAgeMs = 1000;
+			activeBanner = { text: arena.bannerText, color: arena.bannerColor };
 		}
 
 		battleLog = [...battleLog, strike];
@@ -694,6 +794,8 @@
 			leftDullahanUsed = false;
 			rightDullahanUsed = false;
 		}
+
+		audioCtrl.unlock();
 
 		const sim = simulateDuel(
 			{
@@ -736,6 +838,12 @@
 		battleLog = [];
 		isPlaying = sim.strikes.length > 0;
 		if (sim.strikes.length > 0) {
+			const autoTrack =
+				bgmTrack === 'normal' &&
+				(leftChar?.rosterGroup === 'boss' || rightChar?.rosterGroup === 'boss')
+					? 'boss'
+					: bgmTrack;
+			audioCtrl.playBgm(autoTrack);
 			beginStrikeAtIndex(0);
 		}
 	}
@@ -745,6 +853,14 @@
 			launchDuel('round');
 			return;
 		}
+		audioCtrl.unlock();
+		const autoTrack =
+			bgmTrack === 'normal' &&
+			(leftChar?.rosterGroup === 'boss' || rightChar?.rosterGroup === 'boss')
+				? 'boss'
+				: bgmTrack;
+		audioCtrl.playBgm(autoTrack);
+
 		const first = lastResult.strikes[0];
 		displayLeftHp = first.attacker === 'left' ? first.atkHpBefore : first.defHpBefore;
 		displayRightHp = first.attacker === 'right' ? first.atkHpBefore : first.defHpBefore;
@@ -759,6 +875,7 @@
 
 	function spawnImpactEffects(strike: DuelStrike, x: number, y: number) {
 		if (strike.miss) {
+			audioCtrl.playSfx('dodge', 0.65);
 			arena.popups.push({
 				id: nextPopupId++,
 				x,
@@ -771,8 +888,19 @@
 			return;
 		}
 
-		arena.shakeMs = strike.crit || strike.skillProcId !== null ? 280 : 150;
-		arena.flashAlpha = strike.crit ? 0.52 : strike.skillProcId !== null ? 0.42 : 0.25;
+		if (strike.crit) {
+			audioCtrl.playSfx('crit', 0.85);
+			audioCtrl.playSfx('critBoom', 0.65);
+		} else if (strike.shieldProc) {
+			audioCtrl.playSfx('shield', 0.8);
+		} else if (strike.damage >= 16 || strike.skillProcId !== null) {
+			audioCtrl.playSfx('heavyHit', 0.78);
+		} else {
+			audioCtrl.playSfx('hit', 0.75);
+		}
+
+		arena.shakeMs = strike.crit || strike.skillProcId !== null ? 300 : 160;
+		arena.flashAlpha = strike.crit ? 0.56 : strike.skillProcId !== null ? 0.44 : 0.24;
 		arena.flashColor = strike.skillProcId !== null ? '#bae6fd' : strike.crit ? '#fef08a' : '#ffffff';
 
 		const count = strike.crit || strike.skillProcId !== null ? 18 : 10;
@@ -814,9 +942,11 @@
 		});
 
 		if (strike.dullahanRevive) {
+			audioCtrl.playSfx('skill', 0.85);
 			arena.bannerText = '*DULLAHAN REVIVE!';
 			arena.bannerColor = '#facc15';
 			arena.bannerAgeMs = 1350;
+			activeBanner = { text: arena.bannerText, color: arena.bannerColor };
 			arena.popups.push({
 				id: nextPopupId++,
 				x,
@@ -829,11 +959,20 @@
 		}
 	}
 
-	const LOOPING_SCRIPTS = new Set(['M0_0', 'M0_1', 'M0_7']);
+	const LOOPING_SCRIPTS = new Set(['M0_0', 'M0_1']);
 
-	function getOriginOffsetY(assets: LoadedSpriteAssets | null): number {
-		const pivY = assets?.json?.bset?.pivotY ?? 64;
-		return pivY >= 86 ? -46 : -34;
+	function getFootprintForAssets(assets: LoadedSpriteAssets | null): SpriteFootprint {
+		if (!assets?.img) {
+			return {
+				footOffsetY: 34,
+				shadowOffsetX: 0,
+				shadowRadiusX: 18,
+				spriteHeight: 72,
+				isFloating: false
+			};
+		}
+		const source = getRecoloredSpriteSource(assets.img, assets.meta.id, assets.upalId, palettes);
+		return measureSpriteFootprint(source, assets.json, assets.meta.id);
 	}
 
 	function drawFighterSprite(
@@ -842,14 +981,13 @@
 		scriptName: string,
 		tVal: number,
 		centerX: number,
-		groundY: number,
+		originY: number,
 		flip: boolean,
 		tintFilter: string,
 		alpha: number
 	) {
 		if (!assets?.img || alpha <= 0.01) return;
 		const source = getRecoloredSpriteSource(assets.img, assets.meta.id, assets.upalId, palettes);
-		const originY = groundY + getOriginOffsetY(assets);
 		drawPs1BattleScript(ctx, source, assets.json, scriptName, tVal, centerX, originY, {
 			flipX: flip,
 			filter: tintFilter,
@@ -888,36 +1026,61 @@
 				arena.rightTick += 1;
 			}
 
-			// Compute fighter screen coordinates (480x240 logical arena)
-			const baseLeftX = 148;
-			const baseRightX = 332;
-			const groundY = 176;
-			let leftX = baseLeftX;
-			let rightX = baseRightX;
-			let projectileProgress: number | null = null;
-			let projectileFrom: DuelSide = 'left';
-			let projectileMagic = false;
+			// Revert defender dodge animation cleanly back to idle M0_0 once finished
+			if (arena.leftScript === 'M0_4' && leftSpriteAssets) {
+				const dDur = scriptDurationTicks(leftSpriteAssets, 'M0_4');
+				if (arena.leftTick >= dDur) {
+					arena.leftScript = 'M0_0';
+					arena.leftTick = 0;
+				}
+			}
+			if (arena.rightScript === 'M0_4' && rightSpriteAssets) {
+				const dDur = scriptDurationTicks(rightSpriteAssets, 'M0_4');
+				if (arena.rightTick >= dDur) {
+					arena.rightScript = 'M0_0';
+					arena.rightTick = 0;
+				}
+			}
+
+			// World coordinates on 640x240 PS1 battle BG stage (visible camera viewport 384x240, idle camX=128)
+			const baseLeftWorldX = 250;
+			const baseRightWorldX = 390;
+			const groundY = 192;
+			let leftWorldX = baseLeftWorldX;
+			let rightWorldX = baseRightWorldX;
+			let targetCamX = 128;
+			let targetDimAlpha = 0;
+			let arrowProgress: number | null = null;
+			let arrowFrom: DuelSide = 'left';
+			let arrowKind: 'bow' | 'thrown' = 'bow';
 
 			const curStrike = arena.queue[arena.queueIdx] ?? null;
 
 			if (isPlaying && curStrike) {
 				arena.phaseElapsedMs += dt;
 				const atkWpn = curStrike.attacker === 'left' ? leftWeapon : rightWeapon;
-				const isRangedStrike = range === 2 || isMagicWeapon(atkWpn) || atkWpn?.type === 3;
+				const isMagic = isMagicWeapon(atkWpn);
+				const isBow = atkWpn?.type === 3;
+				const isRangedOrMagic = range === 2 || isMagic || isBow;
 				const atkAssets = curStrike.attacker === 'left' ? leftSpriteAssets : rightSpriteAssets;
 				const defAssets = curStrike.defender === 'left' ? leftSpriteAssets : rightSpriteAssets;
+				const dir = curStrike.attacker === 'left' ? 1 : -1;
 
-				const approachDur = isRangedStrike ? 220 : 340;
+				const approachDur = isRangedOrMagic ? 150 : 320;
 				const strikeTicks = scriptDurationTicks(atkAssets, curStrike.scriptName);
-				const strikeDur = Math.max(580, strikeTicks * tickIntervalMs);
-				const returnDur = isRangedStrike ? 180 : 300;
-				const meleeReach = 114; // Brings fighters into proper weapon striking distance
+				const strikeDur = Math.max(380, strikeTicks * tickIntervalMs);
+				const returnDur = isRangedOrMagic ? 150 : 280;
+				const meleeReach = 92; // Leaves authentic PS1 weapon clash separation without overlapping torsos
 
 				if (arena.phase === 'approach') {
 					const p = Math.min(1, arena.phaseElapsedMs / approachDur);
-					const dash = isRangedStrike ? p * 14 : p * meleeReach;
-					if (curStrike.attacker === 'left') leftX = baseLeftX + dash;
-					else rightX = baseRightX - dash;
+					const dash = isRangedOrMagic ? 0 : p * meleeReach;
+					if (curStrike.attacker === 'left') leftWorldX = baseLeftWorldX + dash;
+					else rightWorldX = baseRightWorldX - dash;
+
+					targetCamX = isRangedOrMagic ? 128 - dir * 24 : 128 + dir * 32 * p;
+					if (curStrike.skillProcId !== null) targetDimAlpha = 0.42;
+					else if (curStrike.crit) targetDimAlpha = 0.25;
 
 					if (p >= 1) {
 						arena.phase = 'strike';
@@ -930,47 +1093,94 @@
 							arena.rightScript = sc;
 							arena.rightTick = 0;
 						}
+						if (!arena.attackSfxFired) {
+							arena.attackSfxFired = true;
+							if (isMagic) audioCtrl.playSfx('magic', 0.72);
+							else if (isBow) audioCtrl.playSfx('bow', 0.72);
+							else if (curStrike.crit) audioCtrl.playSfx('critSwing', 0.72);
+							else audioCtrl.playSfx('swing', 0.65);
+						}
 					}
 				} else if (arena.phase === 'strike') {
 					const p = Math.min(1, arena.phaseElapsedMs / strikeDur);
-					const holdOffset = isRangedStrike ? 14 : meleeReach;
-					if (curStrike.attacker === 'left') leftX = baseLeftX + holdOffset;
-					else rightX = baseRightX - holdOffset;
+					const holdOffset = isRangedOrMagic ? 0 : meleeReach;
+					if (curStrike.attacker === 'left') leftWorldX = baseLeftWorldX + holdOffset;
+					else rightWorldX = baseRightWorldX - holdOffset;
 
-					if (isRangedStrike && p >= 0.28 && p <= 0.72) {
-						projectileProgress = (p - 0.28) / 0.44;
-						projectileFrom = curStrike.attacker;
-						projectileMagic = isMagicWeapon(atkWpn);
+					// Smooth camera pan: focus target on ranged/magic or follow melee engagement + dodge
+					const dodgePan = curStrike.miss && p >= 0.45 ? dir * 14 : 0;
+					targetCamX = isRangedOrMagic
+						? 128 + (p < 0.35 ? -dir * 22 : dir * 34) + dodgePan
+						: 128 + dir * 36 + dodgePan;
+
+					if (curStrike.skillProcId !== null) targetDimAlpha = 0.52;
+					else if (curStrike.crit || isMagic) targetDimAlpha = 0.36;
+
+					// PS1 B.BIN frameFlags signal processing for flashes/dimming/shake
+					const atkTick = curStrike.attacker === 'left' ? arena.leftTick : arena.rightTick;
+					const lastSig = curStrike.attacker === 'left' ? arena.lastSignalTickL : arena.lastSignalTickR;
+					if (atkTick !== lastSig) {
+						if (curStrike.attacker === 'left') arena.lastSignalTickL = atkTick;
+						else arena.lastSignalTickR = atkTick;
+						const sig = getScriptSignalAtTick(atkAssets?.json, curStrike.scriptName, atkTick);
+						if (sig.dim) targetDimAlpha = Math.max(targetDimAlpha, 0.45);
+						if (sig.flash) {
+							arena.flashAlpha = Math.max(arena.flashAlpha, 0.25);
+							arena.flashColor = '#ffffff';
+						}
+						if (sig.shake) arena.shakeMs = Math.max(arena.shakeMs, 110);
+					}
+
+					// Only draw physical arrow/javelin projectile when the script has no M2_* spell/overlay
+					const hasM2Overlay = scriptHasChainedOverlay(atkAssets, curStrike.scriptName);
+					if (
+						isRangedOrMagic &&
+						!isMagic &&
+						!hasM2Overlay &&
+						p >= 0.28 &&
+						p <= 0.68
+					) {
+						arrowProgress = (p - 0.28) / 0.4;
+						arrowFrom = curStrike.attacker;
+						arrowKind = isBow ? 'bow' : 'thrown';
 					}
 
 					// Trigger impact once at ~52% of attack animation
 					if (!arena.impactFired && p >= 0.52) {
 						arena.impactFired = true;
-						const defX = curStrike.defender === 'left' ? leftX : rightX;
-						spawnImpactEffects(curStrike, defX, groundY - 40);
+						const defWorldX = curStrike.defender === 'left' ? leftWorldX : rightWorldX;
+						spawnImpactEffects(curStrike, defWorldX - arena.camX, groundY - 40);
 
-						// Apply HP change to actual fighter state and defender reaction script
+						// Apply HP change to actual fighter state
 						leftCurrentHp =
 							curStrike.attacker === 'left' ? curStrike.atkHpAfter : curStrike.defHpAfter;
 						rightCurrentHp =
 							curStrike.attacker === 'right' ? curStrike.atkHpAfter : curStrike.defHpAfter;
 
-						const reactScript = curStrike.miss
-							? pickScriptName(defAssets, ['M0_4', 'M0_1', 'M0_0'])
-							: pickScriptName(defAssets, ['M0_1', 'M0_0']);
-						if (curStrike.defender === 'left') {
-							arena.leftScript = reactScript;
-							arena.leftTick = 0;
+						if (curStrike.miss) {
+							const dodgeScript = pickScriptName(defAssets, ['M0_4', 'M0_0']);
+							if (curStrike.defender === 'left') {
+								arena.leftScript = dodgeScript;
+								arena.leftTick = 0;
+							} else {
+								arena.rightScript = dodgeScript;
+								arena.rightTick = 0;
+							}
 						} else {
-							arena.rightScript = reactScript;
-							arena.rightTick = 0;
+							// Crisp PS1 hit-recoil without swapping to run animation
+							if (curStrike.defender === 'left') arena.leftRecoilMs = 200;
+							else arena.rightRecoilMs = 200;
 						}
 					}
 
 					if (p >= 1) {
 						arena.phase = 'return';
 						arena.phaseElapsedMs = 0;
-						const retScript = pickScriptName(atkAssets, ['M0_7', 'M0_1', 'M0_0']);
+						if (curStrike.defender === 'left' && arena.leftScript !== 'M0_4') arena.leftScript = 'M0_0';
+						if (curStrike.defender === 'right' && arena.rightScript !== 'M0_4') arena.rightScript = 'M0_0';
+						const retScript = isRangedOrMagic
+							? 'M0_0'
+							: pickScriptName(atkAssets, ['M0_7', 'M0_1', 'M0_0']);
 						if (curStrike.attacker === 'left') {
 							arena.leftScript = retScript;
 							arena.leftTick = 0;
@@ -981,9 +1191,12 @@
 					}
 				} else if (arena.phase === 'return') {
 					const p = Math.min(1, arena.phaseElapsedMs / returnDur);
-					const dash = (isRangedStrike ? 14 : meleeReach) * (1 - p);
-					if (curStrike.attacker === 'left') leftX = baseLeftX + dash;
-					else rightX = baseRightX - dash;
+					const dash = isRangedOrMagic ? 0 : meleeReach * (1 - p);
+					if (curStrike.attacker === 'left') leftWorldX = baseLeftWorldX + dash;
+					else rightWorldX = baseRightWorldX - dash;
+
+					targetCamX = 128 + (arena.camX - 128) * (1 - p);
+					targetDimAlpha = 0;
 
 					if (p >= 1) {
 						beginStrikeAtIndex(arena.queueIdx + 1);
@@ -991,20 +1204,35 @@
 				}
 			}
 
-			// Smooth HP drain toward actual current HP
+			// Smooth camera & background dimming transitions
+			arena.camX += (targetCamX - arena.camX) * Math.min(1, rawDt * 0.012);
+			arena.bgDimAlpha += (targetDimAlpha - arena.bgDimAlpha) * Math.min(1, rawDt * 0.014);
+			if (arena.leftRecoilMs > 0) arena.leftRecoilMs = Math.max(0, arena.leftRecoilMs - rawDt);
+			if (arena.rightRecoilMs > 0) arena.rightRecoilMs = Math.max(0, arena.rightRecoilMs - rawDt);
+			if (arena.skillAuraMs > 0) arena.skillAuraMs = Math.max(0, arena.skillAuraMs - rawDt);
+
+			// Smooth PS1 segmented HP drain + subtle tick audio
+			const prevDispL = Math.round(displayLeftHp);
+			const prevDispR = Math.round(displayRightHp);
 			const targetL = leftStats.hp;
 			const targetR = rightStats.hp;
-			displayLeftHp += (targetL - displayLeftHp) * Math.min(1, rawDt * 0.015);
-			displayRightHp += (targetR - displayRightHp) * Math.min(1, rawDt * 0.015);
+			displayLeftHp += (targetL - displayLeftHp) * Math.min(1, rawDt * 0.018);
+			displayRightHp += (targetR - displayRightHp) * Math.min(1, rawDt * 0.018);
 			if (Math.abs(targetL - displayLeftHp) < 0.08) displayLeftHp = targetL;
 			if (Math.abs(targetR - displayRightHp) < 0.08) displayRightHp = targetR;
+			if (Math.round(displayLeftHp) < prevDispL || Math.round(displayRightHp) < prevDispR) {
+				audioCtrl.playSfx('hpTick', 0.28);
+			}
 
 			// Decay VFX timers
 			if (arena.shakeMs > 0) arena.shakeMs = Math.max(0, arena.shakeMs - rawDt);
 			if (arena.flashAlpha > 0) arena.flashAlpha = Math.max(0, arena.flashAlpha - rawDt * 0.0022);
 			if (arena.bannerAgeMs > 0) {
 				arena.bannerAgeMs = Math.max(0, arena.bannerAgeMs - rawDt);
-				if (arena.bannerAgeMs === 0) arena.bannerText = '';
+				if (arena.bannerAgeMs === 0) {
+					arena.bannerText = '';
+					activeBanner = null;
+				}
 			}
 			arena.popups = arena.popups
 				.map((pp) => ({ ...pp, age: pp.age + rawDt, y: pp.y - rawDt * 0.025 }))
@@ -1019,27 +1247,24 @@
 				}))
 				.filter((sp) => sp.age < sp.maxAge);
 
-			// --- Draw Arena Canvas ---
+			// --- Draw Arena Canvas (384x240 logical viewport panning 640x240 PS1 battle BG) ---
 			const cw = canvas.width;
 			const ch = canvas.height;
 			ctx.imageSmoothingEnabled = false;
 			ctx.clearRect(0, 0, cw, ch);
 
-			const shakeX = arena.shakeMs > 0 ? Math.round((Math.random() - 0.5) * 8) : 0;
-			const shakeY = arena.shakeMs > 0 ? Math.round((Math.random() - 0.5) * 6) : 0;
+			const shakeX = arena.shakeMs > 0 ? Math.round((Math.random() - 0.5) * 6) : 0;
+			const shakeY = arena.shakeMs > 0 ? Math.round((Math.random() - 0.5) * 4) : 0;
 			ctx.save();
 			ctx.translate(shakeX, shakeY);
 
-			// Background (PS1 battle BGs are 640x240 panoramic; crop center 480x240 for true 1:1 aspect ratio)
+			const camCropX = Math.max(0, Math.min(640 - cw, Math.round(arena.camX)));
 			if (bgImg) {
-				if (bgImg.width >= 600 && bgImg.height >= 240) {
-					const cropX = Math.round((bgImg.width - cw) / 2);
-					ctx.drawImage(bgImg, cropX, 0, cw, ch, 0, 0, cw, ch);
+				if (bgImg.width >= cw && bgImg.height >= ch) {
+					ctx.drawImage(bgImg, camCropX, 0, cw, ch, 0, 0, cw, ch);
 				} else {
 					ctx.drawImage(bgImg, 0, 0, cw, ch);
 				}
-				ctx.fillStyle = 'rgba(20, 14, 8, 0.14)';
-				ctx.fillRect(0, 0, cw, ch);
 			} else {
 				const grad = ctx.createLinearGradient(0, 0, 0, ch);
 				grad.addColorStop(0, '#1e293b');
@@ -1049,45 +1274,123 @@
 				ctx.fillRect(0, 0, cw, ch);
 			}
 
-			// Grounded unit pedestal shadows
-			const drawShadow = (sx: number, color: string) => {
+			// PS1 Skill / Magic / Critical background darkening layer (below fighters & spell VFX)
+			if (arena.bgDimAlpha > 0.01) {
+				ctx.fillStyle = `rgba(6, 8, 18, ${arena.bgDimAlpha.toFixed(3)})`;
+				ctx.fillRect(0, 0, cw, ch);
+			}
+
+			const recoilShiftL = arena.leftRecoilMs > 0 ? -Math.sin((arena.leftRecoilMs / 200) * Math.PI) * 7 : 0;
+			const recoilShiftR = arena.rightRecoilMs > 0 ? Math.sin((arena.rightRecoilMs / 200) * Math.PI) * 7 : 0;
+			const leftScreenX = Math.round(leftWorldX - camCropX + recoilShiftL);
+			const rightScreenX = Math.round(rightWorldX - camCropX + recoilShiftR);
+
+			const fpL = getFootprintForAssets(leftSpriteAssets);
+			const fpR = getFootprintForAssets(rightSpriteAssets);
+			const motDxL =
+				getScriptActiveMotionDx(
+					leftSpriteAssets?.json,
+					arena.leftScript,
+					arena.leftTick,
+					LOOPING_SCRIPTS.has(arena.leftScript)
+				) * (flipLeft ? -1 : 1);
+			const motDxR =
+				getScriptActiveMotionDx(
+					rightSpriteAssets?.json,
+					arena.rightScript,
+					arena.rightTick,
+					LOOPING_SCRIPTS.has(arena.rightScript)
+				) * (flipRight ? -1 : 1);
+
+			// Realistic PS1 dark ground shadows scaled to each sprite's stance footprint
+			const drawGroundShadow = (
+				sx: number,
+				shadowOffsetX: number,
+				radiusX: number,
+				flip: boolean,
+				isFloating: boolean
+			) => {
+				const cx = sx + (flip ? -shadowOffsetX : shadowOffsetX);
+				const rx = isFloating ? Math.max(12, Math.round(radiusX * 0.78)) : radiusX;
+				const ry = isFloating ? 4 : Math.max(4, Math.min(7, Math.round(rx * 0.24)));
 				ctx.save();
-				ctx.fillStyle = color;
+				ctx.fillStyle = 'rgba(10, 8, 6, 0.22)';
 				ctx.beginPath();
-				ctx.ellipse(sx, groundY + 4, 28, 7, 0, 0, Math.PI * 2);
+				ctx.ellipse(cx, groundY + 1, rx + 2, ry + 1, 0, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.fillStyle = 'rgba(10, 8, 6, 0.46)';
+				ctx.beginPath();
+				ctx.ellipse(cx, groundY + 1, rx, ry, 0, 0, Math.PI * 2);
 				ctx.fill();
 				ctx.restore();
 			};
-			drawShadow(leftX, 'rgba(37, 99, 235, 0.35)');
-			drawShadow(rightX, 'rgba(220, 38, 38, 0.35)');
+			drawGroundShadow(leftScreenX + motDxL, fpL.shadowOffsetX, fpL.shadowRadiusX, flipLeft, fpL.isFloating);
+			drawGroundShadow(rightScreenX + motDxR, fpR.shadowOffsetX, fpR.shadowRadiusX, flipRight, fpR.isFloating);
+
+			// Skill activation speed-line aura behind triggering unit
+			if (arena.skillAuraMs > 0) {
+				const ax = arena.skillAuraSide === 'left' ? leftScreenX : rightScreenX;
+				const ay = groundY - 36;
+				const p = arena.skillAuraMs / 950;
+				ctx.save();
+				ctx.globalCompositeOperation = 'lighter';
+				ctx.globalAlpha = Math.min(0.85, p * 1.1);
+				const grad = ctx.createRadialGradient(ax, ay, 4, ax, ay, 66);
+				grad.addColorStop(0, 'rgba(186, 230, 253, 0.85)');
+				grad.addColorStop(0.5, 'rgba(56, 189, 248, 0.35)');
+				grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+				ctx.fillStyle = grad;
+				ctx.beginPath();
+				ctx.arc(ax, ay, 66, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.strokeStyle = 'rgba(224, 242, 254, 0.85)';
+				ctx.lineWidth = 1.5;
+				for (let i = 0; i < 8; i++) {
+					const a = (Math.PI * 2 * i) / 8 + (1 - p) * 2.2;
+					ctx.beginPath();
+					ctx.moveTo(ax + Math.cos(a) * 18, ay + Math.sin(a) * 18);
+					ctx.lineTo(ax + Math.cos(a) * 58, ay + Math.sin(a) * 58);
+					ctx.stroke();
+				}
+				ctx.restore();
+			}
 
 			const leftAlpha = arena.koSide === 'left' || (!isPlaying && leftStats.hp <= 0) ? 0.25 : 1;
 			const rightAlpha = arena.koSide === 'right' || (!isPlaying && rightStats.hp <= 0) ? 0.25 : 1;
-			const p2Filter = distinctTint && sameSpriteAndPalette ? 'hue-rotate(155deg) saturate(1.15)' : '';
+			const leftOriginY = groundY - fpL.footOffsetY - (fpL.isFloating ? 12 : 0);
+			const rightOriginY = groundY - fpR.footOffsetY - (fpR.isFloating ? 12 : 0);
+			const leftHitFilter = arena.leftRecoilMs > 110 ? 'brightness(2.2) contrast(1.15)' : '';
+			const p2BaseFilter = distinctTint && sameSpriteAndPalette ? 'hue-rotate(155deg) saturate(1.15)' : '';
+			const rightHitFilter =
+				arena.rightRecoilMs > 110
+					? `${p2BaseFilter} brightness(2.2) contrast(1.15)`.trim()
+					: p2BaseFilter;
 
 			const attackerIsRight = curStrike?.attacker === 'right';
 			if (attackerIsRight) {
-				drawFighterSprite(ctx, leftSpriteAssets, arena.leftScript, arena.leftTick, leftX, groundY, flipLeft, '', leftAlpha);
-				drawFighterSprite(ctx, rightSpriteAssets, arena.rightScript, arena.rightTick, rightX, groundY, flipRight, p2Filter, rightAlpha);
+				drawFighterSprite(ctx, leftSpriteAssets, arena.leftScript, arena.leftTick, leftScreenX, leftOriginY, flipLeft, leftHitFilter, leftAlpha);
+				drawFighterSprite(ctx, rightSpriteAssets, arena.rightScript, arena.rightTick, rightScreenX, rightOriginY, flipRight, rightHitFilter, rightAlpha);
 			} else {
-				drawFighterSprite(ctx, rightSpriteAssets, arena.rightScript, arena.rightTick, rightX, groundY, flipRight, p2Filter, rightAlpha);
-				drawFighterSprite(ctx, leftSpriteAssets, arena.leftScript, arena.leftTick, leftX, groundY, flipLeft, '', leftAlpha);
+				drawFighterSprite(ctx, rightSpriteAssets, arena.rightScript, arena.rightTick, rightScreenX, rightOriginY, flipRight, rightHitFilter, rightAlpha);
+				drawFighterSprite(ctx, leftSpriteAssets, arena.leftScript, arena.leftTick, leftScreenX, leftOriginY, flipLeft, leftHitFilter, leftAlpha);
 			}
 
-			// Ranged projectile / spell orb
-			if (projectileProgress !== null) {
-				const sx = projectileFrom === 'left' ? leftX + 20 : rightX - 20;
-				const ex = projectileFrom === 'left' ? rightX - 10 : leftX + 10;
-				const px = sx + (ex - sx) * projectileProgress;
-				const py = groundY - 46 - Math.sin(projectileProgress * Math.PI) * (projectileMagic ? 12 : 24);
+			// Crisp physical arrow/thrown spear streak ONLY when an animation lacks its own M2_* projectile
+			if (arrowProgress !== null) {
+				const sx = arrowFrom === 'left' ? leftScreenX + 18 : rightScreenX - 18;
+				const ex = arrowFrom === 'left' ? rightScreenX - 8 : leftScreenX + 8;
+				const px = sx + (ex - sx) * arrowProgress;
+				const py = groundY - 40 - Math.sin(arrowProgress * Math.PI) * 14;
+				const dirArrow = arrowFrom === 'left' ? 1 : -1;
 				ctx.save();
-				ctx.fillStyle = projectileMagic ? '#38bdf8' : '#fef08a';
-				ctx.beginPath();
-				ctx.arc(px, py, projectileMagic ? 8 : 4, 0, Math.PI * 2);
-				ctx.fill();
-				ctx.strokeStyle = '#ffffff';
+				ctx.strokeStyle = arrowKind === 'bow' ? '#f5f5f4' : '#d6d3d1';
 				ctx.lineWidth = 2;
+				ctx.beginPath();
+				ctx.moveTo(px - dirArrow * 8, py);
+				ctx.lineTo(px + dirArrow * 6, py);
 				ctx.stroke();
+				ctx.fillStyle = '#fde68a';
+				ctx.fillRect(Math.round(px + dirArrow * 5), Math.round(py - 1), 3, 3);
 				ctx.restore();
 			}
 
@@ -1109,30 +1412,14 @@
 				ctx.restore();
 			}
 
-			// Cut-in / Victory banner
-			if (arena.bannerText) {
-				ctx.save();
-				ctx.fillStyle = 'rgba(20, 14, 6, 0.78)';
-				ctx.fillRect(cw * 0.18, 16, cw * 0.64, 24);
-				ctx.strokeStyle = arena.bannerColor;
-				ctx.lineWidth = 1.5;
-				ctx.strokeRect(cw * 0.18, 16, cw * 0.64, 24);
-				ctx.fillStyle = arena.bannerColor;
-				ctx.font = 'bold 12px sans-serif';
-				ctx.textAlign = 'center';
-				ctx.textBaseline = 'middle';
-				ctx.fillText(arena.bannerText, cw / 2, 28);
-				ctx.restore();
-			}
-
 			// Floating damage / miss popups
 			for (const pp of arena.popups) {
 				ctx.save();
 				ctx.globalAlpha = Math.max(0, 1 - Math.pow(pp.age / pp.maxAge, 1.8));
-				ctx.font = 'bold 16px sans-serif';
+				ctx.font = 'bold 15px monospace';
 				ctx.textAlign = 'center';
 				ctx.lineWidth = 3.5;
-				ctx.strokeStyle = '#1a1106';
+				ctx.strokeStyle = '#120b04';
 				ctx.strokeText(pp.text, Math.round(pp.x), Math.round(pp.y));
 				ctx.fillStyle = pp.color;
 				ctx.fillText(pp.text, Math.round(pp.x), Math.round(pp.y));
@@ -1149,6 +1436,7 @@
 
 	onDestroy(() => {
 		if (rafHandle) cancelAnimationFrame(rafHandle);
+		audioCtrl.destroy();
 	});
 </script>
 
@@ -1321,6 +1609,45 @@
 					</select>
 				</label>
 
+				<label class="inline-flex items-center gap-1.5 font-semibold text-[#523e24]">
+					<span>BGM:</span>
+					<select
+						value={bgmTrack}
+						onchange={(e) => {
+							const tr = e.currentTarget.value as BattleBgmTrack;
+							bgmTrack = tr;
+							audioCtrl.unlock();
+							audioCtrl.setBgmTrack(tr);
+						}}
+						class="rounded-lg border border-[#b8a567] bg-[#f6efd9] py-1 pr-8 pl-2.5 text-xs font-semibold text-[#2b1e10]"
+					>
+						<option value="normal">{loc({ en: 'Battle', ja: '通常戦', vi: 'Trận thường' })}</option>
+						<option value="boss">{loc({ en: 'Boss', ja: 'ボス戦', vi: 'Đấu Boss' })}</option>
+						<option value="arena">{loc({ en: 'Arena', ja: '闘技場', vi: 'Đấu trường' })}</option>
+						<option value="off">{loc({ en: 'Off', ja: 'なし', vi: 'Tắt nhạc' })}</option>
+					</select>
+				</label>
+
+				<button
+					type="button"
+					onclick={() => {
+						audioMuted = !audioMuted;
+						audioCtrl.setMuted(audioMuted);
+					}}
+					class="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#b8a567] bg-[#f6efd9] px-2 py-1 text-xs font-semibold text-[#4a3418] hover:bg-[#e4d8b4]"
+					title={audioMuted
+						? loc({ en: 'Unmute Audio', ja: '音声オン', vi: 'Bật âm thanh' })
+						: loc({ en: 'Mute Audio', ja: '音声オフ', vi: 'Tắt âm thanh' })}
+				>
+					{#if audioMuted}
+						<VolumeX class="size-3.5 text-rose-700" />
+						<span>{loc({ en: 'Muted', ja: '消音', vi: 'Tắt âm' })}</span>
+					{:else}
+						<Volume2 class="size-3.5 text-[#8f661d]" />
+						<span>{loc({ en: 'SFX', ja: '効果音', vi: 'Âm thanh' })}</span>
+					{/if}
+				</button>
+
 				<label class="inline-flex cursor-pointer items-center gap-1.5 font-semibold text-[#523e24]">
 					<input type="checkbox" bind:checked={distinctTint} class="accent-[#8f661d]" />
 					<span>{loc({ en: 'Distinct P2 Tint', ja: '2P色分け', vi: 'Đổi màu P2' })}</span>
@@ -1328,134 +1655,176 @@
 			</div>
 		</div>
 
-		<!-- HTML5 2D Battle Canvas -->
-		<div class="relative bg-[#1b150e]">
-			<canvas
-				bind:this={canvasEl}
-				width={480}
-				height={240}
-				class="block aspect-[2/1] w-full"
-				style="image-rendering: pixelated;"
-			></canvas>
-		</div>
-
-		<!-- Dual PS1-Style Live HUD Cards (HP + Combat Forecast) -->
-		<div class="grid gap-3 border-t border-[#b8a567]/80 bg-[#eee4c4] p-3.5 md:grid-cols-2">
-			{#each [
-				{
-					side: 'left' as DuelSide,
-					ch: leftChar,
-					cls: leftClass,
-					wpn: leftWeapon,
-					stats: leftStats,
-					dispHp: displayLeftHp,
-					forecast: leftForecast,
-					sprite: leftSpriteMatch.item,
-					accent: 'border-sky-800/40 bg-[#f6efd9]',
-					bar: 'bg-sky-700',
-					badge: 'bg-sky-900 text-sky-50'
-				},
-				{
-					side: 'right' as DuelSide,
-					ch: rightChar,
-					cls: rightClass,
-					wpn: rightWeapon,
-					stats: rightStats,
-					dispHp: displayRightHp,
-					forecast: rightForecast,
-					sprite: rightSpriteMatch.item,
-					accent: 'border-rose-800/40 bg-[#f6efd9]',
-					bar: 'bg-rose-700',
-					badge: 'bg-rose-900 text-rose-50'
-				}
-			] as hud (hud.side)}
-				{@const hpPct = hud.stats.maxHp > 0 ? Math.max(0, Math.min(100, (hud.dispHp / hud.stats.maxHp) * 100)) : 0}
-				<div class="rounded-xl border p-3 {hud.accent}">
-					<div class="flex items-start justify-between gap-3">
+		<!-- Authentic PS1 TearRing Saga Battle Frame: Top Nameplates + 384x240 Panoramic Canvas + Bottom HP/Stat Gauge -->
+		<div class="border-y-2 border-[#2c2010] bg-[#161009]">
+			<!-- Top PS1 Name / Class / Weapon Plates -->
+			<div class="grid grid-cols-1 gap-px border-b-2 border-[#c89a3c]/80 bg-[#c89a3c]/50 sm:grid-cols-2">
+				{#each [
+					{
+						side: 'left' as DuelSide,
+						ch: leftChar,
+						cls: leftClass,
+						wpn: leftWeapon,
+						terrain: leftTerrain,
+						lv: leftConfig.level,
+						sprite: leftSpriteMatch.item,
+						grad: 'from-[#162b4a] via-[#1f3b64] to-[#172c4a]',
+						tagBg: 'bg-sky-400/20 text-sky-200 border-sky-300/40'
+					},
+					{
+						side: 'right' as DuelSide,
+						ch: rightChar,
+						cls: rightClass,
+						wpn: rightWeapon,
+						terrain: rightTerrain,
+						lv: rightConfig.level,
+						sprite: rightSpriteMatch.item,
+						grad: 'from-[#4d141c] via-[#6b1d28] to-[#4a141b]',
+						tagBg: 'bg-rose-400/20 text-rose-200 border-rose-300/40'
+					}
+				] as topHud (topHud.side)}
+					<div class="flex items-center justify-between gap-2.5 bg-gradient-to-b {topHud.grad} px-3.5 py-2 text-[#f9f1dc]">
 						<div class="flex min-w-0 items-center gap-2.5">
-							{#if hud.ch}
+							{#if topHud.ch}
 								<button
 									type="button"
-									onclick={() => hud.ch && onSelectCharacter?.(hud.ch)}
-									class="shrink-0 cursor-pointer transition-transform hover:scale-105"
-									title={loc(hud.ch.name)}
+									onclick={() => topHud.ch && onSelectCharacter?.(topHud.ch)}
+									class="shrink-0 cursor-pointer rounded border border-[#c89a3c]/70 bg-[#23190c]/60 p-0.5 transition-transform hover:scale-105"
+									title={loc(topHud.ch.name)}
 								>
 									<PortraitBox
-										portraitPath={hud.ch.portraitPath ?? hud.ch.talkPortraitPath ?? null}
-										portraitId={hud.ch.portraitId}
-										alt={loc(hud.ch.name)}
-										size="sm"
-										transparentBg={Boolean(hud.ch.portraitPath)}
+										portraitPath={topHud.ch.portraitPath ?? topHud.ch.talkPortraitPath ?? null}
+										portraitId={topHud.ch.portraitId}
+										alt={loc(topHud.ch.name)}
+										size="xs"
+										transparentBg={Boolean(topHud.ch.portraitPath)}
 									/>
 								</button>
 							{/if}
 							<div class="min-w-0">
 								<div class="flex flex-wrap items-center gap-1.5">
-									<span class="rounded px-1.5 py-0.5 text-[10px] font-bold {hud.badge}">
-										{hud.side === 'left' ? 'P1' : 'P2'}
+									<span class="rounded border px-1 py-0.5 font-mono text-[9px] font-bold {topHud.tagBg}">
+										{topHud.side === 'left' ? 'P1' : 'P2'}
 									</span>
-									<span class="truncate text-sm font-bold text-[#6e440c]">
-										{hud.ch ? loc(hud.ch.name) : '—'}
+									<span class="truncate text-sm font-bold tracking-wide text-[#fef6dc]">
+										{topHud.ch ? loc(topHud.ch.name) : '—'}
 									</span>
-									<span class="text-xs font-semibold text-[#523e24]">
-										Lv {hud.side === 'left' ? leftConfig.level : rightConfig.level}
+									<span class="font-mono text-[11px] font-semibold text-[#e5cfa0]">
+										Lv {topHud.lv}
 									</span>
 								</div>
-								<div class="text-xs text-[#523e24]">
-									{hud.cls ? loc(hud.cls.name) : '—'}
-									{#if hud.sprite}
-										<span class="ml-1 font-mono text-[10px] text-[#7a5d32]">({hud.sprite.id})</span>
+								<div class="truncate text-[11px] text-[#e2d4b7]">
+									{topHud.cls ? loc(topHud.cls.name) : '—'}
+									{#if topHud.terrain}
+										<span class="ml-1.5 text-[10px] text-[#d6be86]">
+											· {loc(topHud.terrain.name)} (+{topHud.terrain.avoid}% / +{topHud.terrain.def})
+										</span>
 									{/if}
 								</div>
-								{#if hud.wpn}
-									<div class="mt-0.5 inline-flex items-center gap-1 text-xs font-semibold text-[#2b1e10]">
-										<span style={spriteIconStyle(itemIconIndex(hud.wpn), 1.2)}></span>
-										<span>{loc(hud.wpn.name)}</span>
-									</div>
-								{/if}
 							</div>
 						</div>
 
-						<!-- HP Readout -->
-						<div class="w-28 shrink-0 text-right">
-							<div class="font-mono text-sm font-extrabold text-[#2b1e10]">
-								HP {Math.round(hud.dispHp)}/{hud.stats.maxHp}
+						{#if topHud.wpn}
+							<div class="shrink-0 rounded-md border border-[#c89a3c]/60 bg-[#1a130b]/65 px-2 py-1 text-right">
+								<div class="flex items-center justify-end gap-1.5 text-xs font-bold text-[#fef3c7]">
+									<span style={spriteIconStyle(itemIconIndex(topHud.wpn), 1.15)}></span>
+									<span>{loc(topHud.wpn.name)}</span>
+								</div>
+								<div class="font-mono text-[10px] text-[#d6c294]">
+									Rng {topHud.wpn.minRange}–{topHud.wpn.maxRange}
+									{#if topHud.sprite}
+										<span> · {topHud.sprite.id}</span>
+									{/if}
+								</div>
 							</div>
-							<div class="mt-1 h-2.5 w-full overflow-hidden rounded-full border border-[#b8a567] bg-[#dfd3ac]">
-								<div
-									class="h-full transition-all duration-75 {hud.bar}"
-									style="width: {hpPct}%"
-								></div>
-							</div>
-						</div>
+						{/if}
 					</div>
+				{/each}
+			</div>
 
-					<!-- Combat Forecast Strip -->
-					<div class="mt-2.5 grid grid-cols-4 gap-1.5 border-t border-[#c89a3c]/40 pt-2 text-center text-xs">
-						<div class="rounded-lg border border-[#b8a567]/60 bg-[#eee4c4] py-1">
-							<div class="text-[10px] font-semibold text-[#6e440c]">DMG</div>
-							<div class="font-mono font-bold text-[#2b1e10]">
-								{hud.forecast.dmg}{hud.forecast.braveHits > 1 ? `×${hud.forecast.braveHits}` : ''}
-								{#if hud.forecast.doubleAttack}
-									<span class="text-[10px] text-amber-800">×2</span>
-								{/if}
+			<!-- 384x240 PS1 Panoramic Viewport -->
+			<div class="relative bg-[#161009]">
+				<canvas
+					bind:this={canvasEl}
+					width={384}
+					height={240}
+					class="block aspect-[16/10] w-full"
+					style="image-rendering: pixelated;"
+				></canvas>
+
+				{#if activeBanner}
+					<div class="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 rounded-md border-2 border-[#c89a3c] bg-[#1a1207]/90 px-4 py-1 text-xs font-extrabold tracking-widest shadow-lg" style="color: {activeBanner.color};">
+						{activeBanner.text}
+					</div>
+				{/if}
+			</div>
+
+			<!-- Bottom PS1 Segmented HP Tick Gauge & Combat Readout Bar -->
+			<div class="grid grid-cols-1 gap-px border-t-2 border-[#c89a3c]/80 bg-[#c89a3c]/50 md:grid-cols-2">
+				{#each [
+					{
+						side: 'left' as DuelSide,
+						stats: leftStats,
+						dispHp: displayLeftHp,
+						forecast: leftForecast,
+						panelBg: 'from-[#172538] to-[#121c2b]',
+						labelColor: 'text-sky-200'
+					},
+					{
+						side: 'right' as DuelSide,
+						stats: rightStats,
+						dispHp: displayRightHp,
+						forecast: rightForecast,
+						panelBg: 'from-[#38161d] to-[#261015]',
+						labelColor: 'text-rose-200'
+					}
+				] as btmHud (btmHud.side)}
+					{@const maxPips = Math.max(1, btmHud.stats.maxHp)}
+					{@const curPips = Math.max(0, Math.min(maxPips, Math.round(btmHud.dispHp)))}
+					<div class="bg-gradient-to-b {btmHud.panelBg} px-3.5 py-2.5 text-[#f7eed5]">
+						<!-- HIT / DMG / CRT / AS Strip -->
+						<div class="grid grid-cols-4 gap-1.5 text-center">
+							<div class="rounded border border-[#c89a3c]/50 bg-[#120d07]/70 px-1.5 py-1">
+								<span class="block text-[9px] font-bold tracking-wider text-[#d8be82]">HIT</span>
+								<span class="font-mono text-xs font-extrabold text-white">{btmHud.forecast.hit}%</span>
+							</div>
+							<div class="rounded border border-[#c89a3c]/50 bg-[#120d07]/70 px-1.5 py-1">
+								<span class="block text-[9px] font-bold tracking-wider text-[#d8be82]">DMG</span>
+								<span class="font-mono text-xs font-extrabold text-white">
+									{btmHud.forecast.dmg}{btmHud.forecast.braveHits > 1 ? `×${btmHud.forecast.braveHits}` : ''}
+									{#if btmHud.forecast.doubleAttack}
+										<span class="text-[10px] text-amber-300">×2</span>
+									{/if}
+								</span>
+							</div>
+							<div class="rounded border border-[#c89a3c]/50 bg-[#120d07]/70 px-1.5 py-1">
+								<span class="block text-[9px] font-bold tracking-wider text-[#d8be82]">CRT</span>
+								<span class="font-mono text-xs font-extrabold text-white">{btmHud.forecast.crit}%</span>
+							</div>
+							<div class="rounded border border-[#c89a3c]/50 bg-[#120d07]/70 px-1.5 py-1">
+								<span class="block text-[9px] font-bold tracking-wider text-[#d8be82]">AS</span>
+								<span class="font-mono text-xs font-extrabold text-white">{btmHud.forecast.as}</span>
 							</div>
 						</div>
-						<div class="rounded-lg border border-[#b8a567]/60 bg-[#eee4c4] py-1">
-							<div class="text-[10px] font-semibold text-[#6e440c]">HIT</div>
-							<div class="font-mono font-bold text-[#2b1e10]">{hud.forecast.hit}%</div>
-						</div>
-						<div class="rounded-lg border border-[#b8a567]/60 bg-[#eee4c4] py-1">
-							<div class="text-[10px] font-semibold text-[#6e440c]">CRT</div>
-							<div class="font-mono font-bold text-[#2b1e10]">{hud.forecast.crit}%</div>
-						</div>
-						<div class="rounded-lg border border-[#b8a567]/60 bg-[#eee4c4] py-1">
-							<div class="text-[10px] font-semibold text-[#6e440c]">AS</div>
-							<div class="font-mono font-bold text-[#2b1e10]">{hud.forecast.as}</div>
+
+						<!-- PS1 Segmented HP Ticks + Numeric Counter -->
+						<div class="mt-2 flex items-center gap-2.5 rounded border border-[#c89a3c]/45 bg-[#120d07]/75 px-2.5 py-1.5">
+							<div class="shrink-0 font-mono text-xs font-extrabold {btmHud.labelColor}">
+								HP <span class="text-sm text-white">{curPips}</span><span class="text-[#c7b384]">/{maxPips}</span>
+							</div>
+							<div class="flex min-w-0 flex-1 flex-wrap gap-[2px]" aria-label="HP Gauge">
+								{#each Array.from({ length: maxPips }, (_, pipIdx) => pipIdx) as pipIdx (pipIdx)}
+									<span
+										class="h-3 w-[4px] rounded-[1px] {pipIdx < curPips
+											? 'bg-[#4ade80] shadow-[0_0_2px_rgba(74,222,128,0.65)]'
+											: 'bg-[#5c161b]'}"
+									></span>
+								{/each}
+							</div>
 						</div>
 					</div>
-				</div>
-			{/each}
+				{/each}
+			</div>
 		</div>
 	</section>
 
@@ -1539,12 +1908,7 @@
 						</div>
 						<select
 							value={cfg.weaponId}
-							onchange={(e) => {
-								stopPlaybackResetArena(true);
-								const wid = Number(e.currentTarget.value);
-								if (isLeft) leftConfig = { ...leftConfig, weaponId: wid };
-								else rightConfig = { ...rightConfig, weaponId: wid };
-							}}
+							onchange={(e) => onChangeWeapon(side, Number(e.currentTarget.value))}
 							class="mt-1 w-full truncate rounded-xl border border-[#b8a567] bg-[#eee4c4] py-1.5 pr-8 pl-2.5 text-xs font-semibold text-[#2b1e10]"
 						>
 							{#each sideWeapons as wpn (wpn.id)}

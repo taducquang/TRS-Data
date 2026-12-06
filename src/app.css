@@ -292,7 +292,15 @@ html[lang="vi"] {
 .prose-trs .sblk ul,
 .prose-trs .sblk ol {
 	margin: 0.25rem 0;
-	padding-left: 1.25rem;
+	padding-left: 1.35rem;
+}
+
+.prose-trs .sblk ul {
+	list-style-type: disc;
+}
+
+.prose-trs .sblk ol {
+	list-style-type: decimal;
 }
 
 .prose-trs .sblk li {

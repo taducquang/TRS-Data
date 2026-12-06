@@ -1807,6 +1807,47 @@ def main() -> int:
     if len(bpal.get("upals") or {}) < 180 or len(bpal.get("buCluts") or {}) < 300:
         errors.append(f"battle_palettes.json: expected >=180 upals and >=300 buCluts, got {len(bpal.get('upals') or {})}/{len(bpal.get('buCluts') or {})}")
 
+    # Battle audio BGM & SFX assets check
+    audio_dir = static_dir / "assets" / "audio"
+    for bgm_name in ("battle_normal.ogg", "battle_boss.ogg", "battle_arena.ogg"):
+        if not (audio_dir / "bgm" / bgm_name).exists():
+            errors.append(f"Missing exported battle BGM asset: static/assets/audio/bgm/{bgm_name}")
+    sfx_manifest_path = audio_dir / "sfx" / "manifest.json"
+    if not sfx_manifest_path.exists():
+        errors.append("Missing battle SFX manifest: static/assets/audio/sfx/manifest.json")
+    else:
+        sfx_man = json.loads(sfx_manifest_path.read_text("utf-8"))
+        for cue, sfx_rel in (sfx_man.get("sfx") or {}).items():
+            if not (static_dir / sfx_rel).exists():
+                errors.append(f"Missing battle SFX file for {cue}: static/{sfx_rel}")
+
+    # Character Interactions checks (#14 Vega, #38 Shigen, #175 Lentzenheimer)
+    for icid in (14, 38, 175):
+        cfacts = ((char_by_id.get(icid) or {}).get("lore") or {}).get("facts") or []
+        inters = [f for f in cfacts if f.get("category") == "interaction"]
+        if not inters:
+            errors.append(f"characters.json: #{icid} missing category=='interaction' events")
+        for inf in inters:
+            dref = inf.get("dialogueRef") or {}
+            if not dref.get("fileId") or dref.get("sceneId") is None:
+                errors.append(f"characters.json: #{icid} interaction missing dialogueRef: {inf.get('title')}")
+            for lang in ("en", "ja", "vi"):
+                if not ((inf.get("title") or {}).get(lang) or "").strip() or not ((inf.get("text") or {}).get(lang) or "").strip():
+                    errors.append(f"characters.json: #{icid} interaction missing {lang} localization")
+
+    # Walkthrough Turn Events & Step-by-Step Tactical Walkthrough coverage across EN / JA / VI
+    for ch in chapters:
+        prose = ch.get("prose") or {}
+        en_html = prose.get("en") or ""
+        has_turns_en = "blk-turns" in en_html
+        has_ol_en = bool(re.search(r'<div class="sblk blk-strat"><h4>[^<]+</h4><ol>', en_html))
+        for lang in ("ja", "vi"):
+            lhtml = prose.get(lang) or ""
+            if has_turns_en and "blk-turns" not in lhtml:
+                errors.append(f"walkthrough.json: {ch.get('id')} missing blk-turns in {lang}")
+            if has_ol_en and not re.search(r'<div class="sblk blk-strat"><h4>[^<]+</h4><ol>', lhtml):
+                errors.append(f"walkthrough.json: {ch.get('id')} missing <ol> blk-strat tactical walkthrough in {lang}")
+
     # 11. Size budgets (<250 MB total static/, <25 MB max single file)
     total_bytes = 0
     max_file = ("", 0)

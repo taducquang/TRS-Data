@@ -2149,10 +2149,12 @@ def _fact(
     text: tuple[str, str, str],
     file_id: str | None = None,
     scene_id: int | None = None,
+    category: str = "fact",
 ) -> dict[str, Any]:
     out: dict[str, Any] = {
         "title": {"en": title[0], "ja": title[1], "vi": title[2]},
         "text": {"en": text[0], "ja": text[1], "vi": text[2]},
+        "category": category,
     }
     if file_id and scene_id is not None:
         out["dialogueRef"] = {"fileId": file_id, "sceneId": scene_id}
@@ -2255,6 +2257,17 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             "MB1_MB124",
             1,
         ),
+        _fact(
+            ("Equal-Footing Scimitar Duel vs Vega", "ヴェガとのシミター対決イベント", "Trận đấu kiếm Scimitar tay đôi cùng Vega"),
+            (
+                "During an interlude confrontation witnessed by {char:87}, {char:38} asks rival {char:14} to set aside their prf blades {item:23} and {item:20} so they can duel purely on skill with matching Scimitars—ending with mutual respect before {char:87} breaks it up.",
+                "{char:87}を証人に立て、互いに愛剣{item:23}と{item:20}を封印して市販のシミターのみで立ち会う名勝負シーン。技を交わした末に互いの正体（「ゾーアの魔剣士」「シュラムの死神」）を認め合います。",
+                "Trước sự chứng kiến của {char:87}, {char:38} đề nghị kỳ phùng địch thủ {char:14} cất hai thanh kiếm trấn phái {item:23} và {item:20} để phân tài cao thấp công bằng bằng kiếm Scimitar — khép lại bằng sự nể trọng trước khi {char:87} can ngăn.",
+            ),
+            "MB1_MB136",
+            5,
+            category="interaction",
+        ),
     ],
     156: [
         _fact(
@@ -2278,6 +2291,17 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             ),
             "MB1_MB124",
             1,
+        ),
+        _fact(
+            ("Equal-Footing Scimitar Duel vs Vega", "ヴェガとのシミター対決イベント", "Trận đấu kiếm Scimitar tay đôi cùng Vega"),
+            (
+                "During an interlude confrontation witnessed by {char:87}, {char:38} asks rival {char:14} to set aside their prf blades {item:23} and {item:20} so they can duel purely on skill with matching Scimitars—ending with mutual respect before {char:87} breaks it up.",
+                "{char:87}を証人に立て、互いに愛剣{item:23}と{item:20}を封印して市販のシミターのみで立ち会う名勝負シーン。技を交わした末に互いの正体（「ゾーアの魔剣士」「シュラムの死神」）を認め合います。",
+                "Trước sự chứng kiến của {char:87}, {char:38} đề nghị kỳ phùng địch thủ {char:14} cất hai thanh kiếm trấn phái {item:23} và {item:20} để phân tài cao thấp công bằng bằng kiếm Scimitar — khép lại bằng sự nể trọng trước khi {char:87} can ngăn.",
+            ),
+            "MB1_MB136",
+            5,
+            category="interaction",
         ),
     ],
     10: [
@@ -2388,6 +2412,7 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
                 "第2章での救出後、第14章オークス酒場とヴェルジェでの連続イベントを経ることで踊り子への転職と{item:117}を習得できます。",
                 "Cứu {char:65} cùng {char:8} ở Màn 2, giải thoát lần nữa tại Oaks (Màn 14) rồi quay lại Verje sẽ giúp cô thăng cấp Vũ công và nhận {item:117}.",
             ),
+            category="interaction",
         ),
     ],
     8: [
@@ -2408,6 +2433,7 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
                 "第31章で裏切り敵将となりますが、第3回分岐で{char:6}を{char:37}隊へ入れておくと彼女も連動離脱し、第38章で{char:5}による救出が必要になります。",
                 "Đến Màn 31, {char:12} phản bội theo tà giáo. Lưu ý cực quan trọng: nếu giao {char:6} cho đội {char:37} ở lần chia quân 3, cô sẽ bỏ đi theo {char:12} tới tận Màn 38.",
             ),
+            category="interaction",
         ),
     ],
     6: [
@@ -2418,6 +2444,7 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
                 "{char:12}の裏切り後に{char:37}隊へ配置していると一時離脱し、第38章で{char:5}で話しかけて救出する展開になります。",
                 "Nếu xếp {char:6} sang đội {char:37} ở lần chia quân 3, cô sẽ rời đội theo {char:12} và xuất hiện trong tình thế nguy cấp tại Màn 38 (cần {char:5} thu phục lại).",
             ),
+            category="interaction",
         ),
     ],
     31: [
@@ -2430,6 +2457,7 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             ),
             "MG1_GEVMSG66",
             65726,
+            category="interaction",
         ),
     ],
     3: [
@@ -2442,6 +2470,7 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             ),
             "MG1_GEVMSG66",
             65726,
+            category="interaction",
         ),
     ],
     4: [
@@ -2452,6 +2481,7 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
                 "{char:3}をからかいながらも{char:31}イベントを支え、第26章Aでは民家(7, 6)で{char:36}を仲間にできます。",
                 "Luôn kề vai sát cánh cùng {char:3} trong chuỗi quà tặng cho {char:31} và giúp chiêu mộ {char:36} tại nhà (7, 6) Màn 26A.",
             ),
+            category="interaction",
         ),
     ],
     74: [
@@ -2462,6 +2492,7 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
                 "人間敵にトドメを刺せない固有仕様（HP1残し）を持つため削り役に最適。第4章の民家(2, 2)は先に弟{char:44}で訪れると{item:64}がもらえて得策です。",
                 "{char:74} luôn chừa lại 1 HP cho kẻ địch là con người nên cực tốt để nhường EXP. Ở Màn 4, hãy cho em trai {char:44} ghé nhà (2, 2) nhận {item:64} trước rồi dùng {char:5} thu phục cô!",
             ),
+            category="interaction",
         ),
     ],
     44: [
@@ -2472,6 +2503,7 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
                 "第4章の民家(2, 2)へ姉{char:74}の勧誘前に訪問すると、追加で{item:64}を受け取ることができます。",
                 "Nếu cho {char:44} ghé nhà (2, 2) ở Màn 4 trước khi {char:5} hoặc {char:1} tới, chị gái {char:74} sẽ tặng riêng một cây {item:64}.",
             ),
+            category="interaction",
         ),
     ],
     13: [
@@ -2504,6 +2536,7 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             ),
             "MB1_MB17",
             6,
+            category="interaction",
         ),
     ],
     1012: [
@@ -2516,6 +2549,7 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             ),
             "MB1_MB17",
             6,
+            category="interaction",
         ),
     ],
     22: [
@@ -2764,6 +2798,78 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             ),
             "MB1_MB147",
             1,
+        ),
+        _fact(
+            ("Recruiting Vega (Map 4) & Confronting Lentzenheimer (Map 26B)", "第4章でのヴェガ説得＆第26章Bレンツェンハイマー戦", "Thu phục Vega (Màn 4) & Đấu Lentzenheimer (Màn 26B)"),
+            (
+                "Wait on Map 4 for {char:14} to spawn on Turn 2, then have {char:9} cross blades or speak with him to break his assassination contract with {char:175}—and later bring {char:9} to Castle Razelia on Map 26B for her score-settling duel against {char:175}.",
+                "第4章で2ターン目に出現する刺客{char:14}と{char:9}が刃を交える（または会話する）ことで和解し自軍に加わります。第26章Bでも黒幕{char:175}との専用戦闘会話が発生します。",
+                "Ở Màn 4 khi {char:14} xuất hiện ở Lượt 2, hãy cho {char:9} đối thoại hoặc giao chiến để hóa giải hợp đồng ám sát của {char:175}; sau đó tại Màn 26B, {char:9} cũng có thoại đụng độ riêng với {char:175}.",
+            ),
+            "MB1_MB25",
+            0,
+            category="interaction",
+        ),
+    ],
+    14: [
+        _fact(
+            ("Kill Lentzenheimer for the Cursed Blade {item:22}", "レンツェンハイマー撃破で魔剣{item:22}入手", "Hạ Lentzenheimer nhận ma kiếm {item:22}"),
+            (
+                "If {char:14} confronts and defeats his treacherous former employer {char:175} in Map 26A/26B after learning {char:175} deceived him into hunting an innocent girl ({char:9}), {char:14} triggers a special pre-battle exchange and claims the Res-boosting cursed sword {item:22}.",
+                "第26章A/Bラゼリア戦にて、かつて自分を欺いて無垢な{char:9}を狙わせた元雇い主{char:175}へ{char:14}で止めを刺すと、因縁の戦闘会話とともに専用級の魔剣{item:22}を入手できます。",
+                "Ở Màn 26A/26B tại thành Razelia, nếu dùng {char:14} trực tiếp đối mặt và hạ gục chủ cũ gian xảo {char:175} (kẻ từng lừa anh đi ám sát {char:9}), hai bên sẽ nổ ra thoại riêng và {char:14} đoạt được ma kiếm {item:22}.",
+            ),
+            "MB1_MB70",
+            6,
+            category="interaction",
+        ),
+        _fact(
+            ("Equal-Footing Scimitar Duel vs Shigen", "シゲンとのシミター対決イベント", "Trận đấu kiếm Scimitar tay đôi với Shigen"),
+            (
+                "In a special interlude duel witnessed by {char:87}, {char:14} and {char:38} both temporarily sheath {item:20} and {item:23} to clash purely on technique using identical Scimitars—revealing each other as the Reaper of Schram and the Runeblade of Zoa.",
+                "{char:87}を証人として{char:38}と立ち会う決闘イベント。愛剣{item:20}と{item:23}を預け、同じシミターで純粋な剣技を競い合い、互いの素性と実力を認め合います。",
+                "Trong màn so tài đặc biệt có {char:87} làm chứng, cả {char:14} lẫn {char:38} cùng cất thanh {item:20} và {item:23} để đọ kiếm công bằng bằng Scimitar — nhận ra thân phận Tử thần Schram và Ma kiếm sĩ Zoa của nhau.",
+            ),
+            "MB1_MB136",
+            5,
+            category="interaction",
+        ),
+        _fact(
+            ("The Reaper of Schram & Map 4 Contract with Julia", "シュラムの死神と第4章ジュリアとの契約破棄", "Tử thần Schram & Giao kèo Màn 4 với Julia"),
+            (
+                "Spawned on Turn 2 of Map 4 under {char:175}’s orders to assassinate {char:9}; instead of fighting blindly, letting {char:9} face or speak with him turns the feared Reaper of Schram into one of Runan’s strongest Swordmasters.",
+                "第4章2ターン目に{char:9}暗殺の命を受けて登場しますが、{char:9}が対峙・会話することで潔く契約を破棄し、リュナン軍屈指の剣士として加勢します。",
+                "Xuất hiện ở Lượt 2 Màn 4 theo lệnh {char:175} ám sát {char:9}; khi chạm trán {char:9}, sát thủ mang danh Tử thần Schram lập tức hủy bỏ khế ước và gia nhập quân Runan.",
+            ),
+            "MB1_MB25",
+            0,
+            category="interaction",
+        ),
+    ],
+    175: [
+        _fact(
+            ("Deceiving Vega & Dropping {item:22} in Map 26A/26B", "ヴェガへの背信と魔剣{item:22}ドロップイベント", "Âm mưu lừa Vega & Rơi ma kiếm {item:22} ở Màn 26"),
+            (
+                "Having tricked {char:14} into hunting {char:9} back on Map 4, {char:175} panics when {char:14} (or {char:9}) corners him in Castle Razelia. Defeating {char:175} with {char:14} grants {item:22} outright in Map 26A/26B.",
+                "第4章で{char:14}を騙して{char:9}を狙わせた張本人。第26章ラゼリア戦で{char:14}や{char:9}をぶつけると専用イベントが発生し、{char:14}で撃破することで魔剣{item:22}を入手できます。",
+                "Từng lừa {char:14} đi ám sát {char:9} ở Màn 4, {char:175} hoảng loạn khi giáp mặt {char:14} (hoặc {char:9}) tại thành Razelia Màn 26A/26B. Dùng {char:14} tiêu diệt {char:175} sẽ đoạt được ma kiếm {item:22}.",
+            ),
+            "MB1_MB70",
+            6,
+            category="interaction",
+        ),
+    ],
+    87: [
+        _fact(
+            ("Witness to Shigen vs Vega’s Scimitar Duel", "シゲン対ヴェガの決闘の立会人", "Nhân chứng trận đấu Scimitar giữa Shigen và Vega"),
+            (
+                "Chosen by {char:38} as witness to ensure nobody interferes during his equal-weapon Scimitar duel with {char:14}; she intervenes right as the fierce exchange threatens to become fatal.",
+                "{char:38}から「男同士の戦いの証人」を任され、愛剣を封じてシミターで激突する{char:38}と{char:14}の真剣勝負を間近で見届け、相討ち寸前で二人を止めに入ります。",
+                "Được {char:38} tin cậy chọn làm chứng nhân cho cuộc so tài kiếm Scimitar tay đôi với {char:14}; chính cô ra mặt ngăn cả hai trước khi trận đấu hóa sinh tử.",
+            ),
+            "MB1_MB136",
+            6,
+            category="interaction",
         ),
     ],
     162: [

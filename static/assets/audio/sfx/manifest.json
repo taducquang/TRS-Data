@@ -1,0 +1,25 @@
+{
+  "bgm": {
+    "normal": "assets/audio/bgm/battle_normal.ogg",
+    "boss": "assets/audio/bgm/battle_boss.ogg",
+    "arena": "assets/audio/bgm/battle_arena.ogg"
+  },
+  "sfx": {
+    "ui": "assets/audio/sfx/ui.ogg",
+    "step": "assets/audio/sfx/step.ogg",
+    "swing": "assets/audio/sfx/swing.ogg",
+    "critSwing": "assets/audio/sfx/critSwing.ogg",
+    "hit": "assets/audio/sfx/hit.ogg",
+    "heavyHit": "assets/audio/sfx/heavyHit.ogg",
+    "quickHit": "assets/audio/sfx/quickHit.ogg",
+    "crit": "assets/audio/sfx/crit.ogg",
+    "bow": "assets/audio/sfx/bow.ogg",
+    "critBoom": "assets/audio/sfx/critBoom.ogg",
+    "magic": "assets/audio/sfx/magic.ogg",
+    "dodge": "assets/audio/sfx/dodge.ogg",
+    "shield": "assets/audio/sfx/shield.ogg",
+    "skill": "assets/audio/sfx/skill.ogg",
+    "ko": "assets/audio/sfx/ko.ogg",
+    "hpTick": "assets/audio/sfx/hpTick.ogg"
+  }
+}
