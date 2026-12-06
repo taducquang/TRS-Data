@@ -2189,6 +2189,26 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
                 "Chỉ duy nhất đạo quân của {char:37} mới vào được Tháp Morse 6 tầng và các trận giao tranh quái vật tự do.",
             ),
         ),
+        _fact(
+            ("Map 29 Rival Duel: Holmes vs Xyon", "第29章 グラナダの対決：ホームズ対シオン", "Đấu tay đôi Màn 29: Holmes vs Xyon"),
+            (
+                "Crossing blades with Imperial General {char:133} during the liberation of Granada in Map 29 triggers unique battle and defeat exchanges between two proud commanders.",
+                "第29章グラナダ解放戦で帝国将軍{char:133}と刃を交えると、互いを認め合う専用の戦闘・撃破会話が発生します。",
+                "Khi giao chiến với Tướng Đế quốc {char:133} tại Granada ở Màn 29, cả hai sẽ nổ ra hội thoại đối đầu và bại trận đặc biệt.",
+            ),
+            "MB1_MB145",
+            8,
+            category="interaction",
+        ),
+        _fact(
+            ("Shattering Gerxel’s Barrier (4 Sacred Swords)", "4聖剣によるガーゼルの結界破壊", "Phá kết giới Gerxel bằng 4 Thánh kiếm"),
+            (
+                "In Map 40, positioning {char:1} ({item:27}), {char:37} ({item:29}), {char:47} ({item:28}), and {char:49} ({item:30}) on the four cardinal tiles directly surrounding {char:255} shatters his invincible barrier.",
+                "第40章では{char:1}（{item:27}）・{char:37}（{item:29}）・{char:47}（{item:28}）・{char:49}（{item:30}）の4人で{char:255}の上下左右を包囲することで無敵の結界を破れます。",
+                "Ở Màn 40, xếp {char:1} ({item:27}), {char:37} ({item:29}), {char:47} ({item:28}) và {char:49} ({item:30}) đứng vào 4 ô kề xung quanh {char:255} sẽ phá tan kết giới bất tử của hắn.",
+            ),
+            category="interaction",
+        ),
     ],
     5: [
         _fact(
@@ -2210,6 +2230,17 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             ),
             "MG1_GEVMSG44",
             451,
+        ),
+        _fact(
+            ("Protected on Map 6 & by Roger’s Chivalry", "第6章ノートンの攻撃回避＆ロジャーの騎士道", "Được Norton kiêng dè ở Màn 6 & Luật hiệp sĩ của Roger"),
+            (
+                "Enemy commander {char:19} refuses to attack young Princess {char:5} on Map 6 so she can approach and recruit him mid-battle; likewise, {char:18} refuses to strike and always misses her on Maps 4 and 7.",
+                "第6章の{char:19}は幼い{char:5}へ決して攻撃を仕掛けないため安全に説得でき、第4・7章の{char:18}も騎士道から攻撃せず命中率0%になります。",
+                "Ở Màn 6, tướng địch {char:19} từ chối tấn công Công chúa {char:5} giúp cô an toàn tiếp cận thu phục; tương tự ở Màn 4 & 7, {char:18} cũng không ra đòn và luôn đánh hụt cô.",
+            ),
+            "MB1_MB6",
+            1,
+            category="interaction",
         ),
     ],
     1002: [
@@ -2260,12 +2291,23 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
         _fact(
             ("Equal-Footing Scimitar Duel vs Vega", "ヴェガとのシミター対決イベント", "Trận đấu kiếm Scimitar tay đôi cùng Vega"),
             (
-                "During an interlude confrontation witnessed by {char:87}, {char:38} asks rival {char:14} to set aside their prf blades {item:23} and {item:20} so they can duel purely on skill with matching Scimitars—ending with mutual respect before {char:87} breaks it up.",
-                "{char:87}を証人に立て、互いに愛剣{item:23}と{item:20}を封印して市販のシミターのみで立ち会う名勝負シーン。技を交わした末に互いの正体（「ゾーアの魔剣士」「シュラムの死神」）を認め合います。",
-                "Trước sự chứng kiến của {char:87}, {char:38} đề nghị kỳ phùng địch thủ {char:14} cất hai thanh kiếm trấn phái {item:23} và {item:20} để phân tài cao thấp công bằng bằng kiếm Scimitar — khép lại bằng sự nể trọng trước khi {char:87} can ngăn.",
+                "During an interlude confrontation witnessed by {char:87}, {char:38} asks rival {char:14} to set aside their prf blades {item:23} and {item:20} so they can duel purely on skill with matching Scimitars—neither fighter can be killed during this scripted duel before {char:87} breaks it up.",
+                "{char:87}を証人に立て、互いに愛剣{item:23}と{item:20}を封印して市販のシミターのみで立ち会う名勝負シーン。脚本上の決闘のため相討ちにはならず、互いの実力を認め合ったところで{char:87}が止めに入ります。",
+                "Trước sự chứng kiến của {char:87}, {char:38} đề nghị kỳ phùng địch thủ {char:14} cất hai thanh kiếm trấn phái {item:23} và {item:20} để phân tài cao thấp công bằng bằng Scimitar — cả hai đều không thể bị hạ sát trong trận đấu kịch bản này trước khi {char:87} can ngăn.",
             ),
             "MB1_MB136",
             5,
+            category="interaction",
+        ),
+        _fact(
+            ("Cannot Be Killed by Mother Carla & {item:23} Revival", "実母カルラからの不殺判定＆{item:23}による蘇生", "Mẹ ruột Carla không thể giết & Hồi sinh nhờ {item:23}"),
+            (
+                "In combat, {char:162} can never kill {char:38} (her biological son)—any lethal hit she lands is prevented, accompanied by emotional battle and defeat dialogues. Additionally, falling while carrying {item:23} prevents permanent death and triggers {char:156}’s early revival event if she has not joined yet.",
+                "実戦において実母{char:162}は息子{char:38}に対して絶対にトドメを刺すことができず、専用の戦闘・撃破会話が発生します。また{item:23}を所持して倒れた場合は戦死リストに入らず、未加入なら{char:156}による蘇生イベントへ繋がります。",
+                "Trong giao chiến, {char:162} tuyệt đối không thể hạ sát {char:38} (con ruột của bà) — mọi đòn chí tử đều bị chặn lại kèm lời thoại đầy bi kịch. Ngoài ra, nếu ngã xuống khi đang giữ {item:23}, {char:38} miễn nhiễm tử trận vĩnh viễn và kích hoạt cảnh hồi sinh cùng {char:156}.",
+            ),
+            "MB1_MB62",
+            7,
             category="interaction",
         ),
     ],
@@ -2293,14 +2335,25 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             1,
         ),
         _fact(
-            ("Equal-Footing Scimitar Duel vs Vega", "ヴェガとのシミター対決イベント", "Trận đấu kiếm Scimitar tay đôi cùng Vega"),
+            ("Map 30 Astra Training Duel vs Julia", "第30章 ジュリアとの流星修得イベント戦", "Trận đấu truyền thụ Astra cùng Julia ở Màn 30"),
             (
-                "During an interlude confrontation witnessed by {char:87}, {char:38} asks rival {char:14} to set aside their prf blades {item:23} and {item:20} so they can duel purely on skill with matching Scimitars—ending with mutual respect before {char:87} breaks it up.",
-                "{char:87}を証人に立て、互いに愛剣{item:23}と{item:20}を封印して市販のシミターのみで立ち会う名勝負シーン。技を交わした末に互いの正体（「ゾーアの魔剣士」「シュラムの死神」）を認め合います。",
-                "Trước sự chứng kiến của {char:87}, {char:38} đề nghị kỳ phùng địch thủ {char:14} cất hai thanh kiếm trấn phái {item:23} và {item:20} để phân tài cao thấp công bằng bằng kiếm Scimitar — khép lại bằng sự nể trọng trước khi {char:87} can ngăn.",
+                "During Map 30 at Il Village, {char:69} tests his daughter {char:9} in a scripted sword duel to help her awaken Astra; neither combatant can be killed during this duel.",
+                "第30章イルの村で実娘{char:9}の腕を試すために行う秘剣・流星修得のイベント戦。この脚本対決中は双方が致命傷を受けないよう保護されています。",
+                "Tại làng Il ở Màn 30, {char:69} trực tiếp thử kiếm cùng con gái {char:9} để giúp cô thức tỉnh tuyệt kỹ Astra; cả hai đều được bảo vệ bất tử trong trận tỷ thí kịch bản này.",
             ),
-            "MB1_MB136",
+            "MB1_MB124",
             5,
+            category="interaction",
+        ),
+        _fact(
+            ("Old-Acquaintance Confrontation vs Vega", "ヴェガとの因縁の戦闘会話", "Cuộc chạm trán trên chiến trường với Vega"),
+            (
+                "If {char:14} faces {char:69} in combat, the two master swordsmen recognize each other from the past and exchange a unique pre-battle dialogue.",
+                "{char:14}と{char:69}が戦場で剣を交えると、かつての因縁を知る者同士として専用の戦闘会話が発生します。",
+                "Nếu {char:14} giao chiến với {char:69} trên chiến trường, hai bậc thầy kiếm thuật nhận ra nhau từ quá khứ và kích hoạt hội thoại riêng.",
+            ),
+            "MB1_MB31",
+            65545,
             category="interaction",
         ),
     ],
@@ -2334,6 +2387,26 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
                 "{char:37}とは無二の親友であり、忠臣{char:1001}に支えられながら第37章で{item:27}を覚醒させ{char:255}に挑みます。",
                 "Là bạn tri kỷ từ nhỏ của {char:37} dưới sự phò tá của {char:1001}, {char:1} rút thanh {item:27} ở Màn 37 và cùng {char:37}, {char:47}, {char:49} hạ {char:255}.",
             ),
+        ),
+        _fact(
+            ("Shattering Gerxel’s Barrier (4 Sacred Swords)", "4聖剣によるガーゼルの結界破壊", "Phá kết giới Gerxel bằng 4 Thánh kiếm"),
+            (
+                "In Map 40, positioning {char:1} ({item:27}), {char:37} ({item:29}), {char:47} ({item:28}), and {char:49} ({item:30}) on the four cardinal tiles adjacent to {char:255} shatters {char:255}’s invincible barrier.",
+                "第40章で{char:1}（{item:27}）・{char:37}（{item:29}）・{char:47}（{item:28}）・{char:49}（{item:30}）が{char:255}の上下左右を囲むと無敵の結界が砕け散ります。",
+                "Ở Màn 40, đặt {char:1} ({item:27}), {char:37} ({item:29}), {char:47} ({item:28}) và {char:49} ({item:30}) ở bốn ô kề xung quanh {char:255} để phá tan lớp kết giới bất khả xâm phạm.",
+            ),
+            category="interaction",
+        ),
+        _fact(
+            ("Map 35 Duel vs Julius & Confrontations with Stephanie / Zepp", "第35章ジュリアス決闘＆エステファーネ・ゼップ戦", "Đấu tay đôi Julius Màn 35 & Chạm trán Stephanie / Zepp"),
+            (
+                "Facing Prince {char:63} at Reeve Royal Palace in Map 35 triggers a pivotal duel, alongside special combat/encounter exchanges against Princess {char:76} (Map 34) and former vassal {char:169} (Map 26).",
+                "第35章リーヴェ王宮での{char:63}との直接対決をはじめ、第34章の{char:76}や第26章の元家臣{char:169}との専用会話が用意されています。",
+                "Đối đầu Hoàng tử {char:63} tại Hoàng cung Reeve ở Màn 35 sẽ kích hoạt màn thoại kịch tính, bên cạnh các cuộc chạm trán riêng với {char:76} (Màn 34) và kẻ phản bội {char:169} (Màn 26).",
+            ),
+            "MB1_MB47",
+            65545,
+            category="interaction",
         ),
     ],
     7: [
@@ -2379,6 +2452,17 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             "MG1_GEVMSG32",
             326,
         ),
+        _fact(
+            ("Protected by Roger’s Chivalry on Maps 4 & 7", "第4・7章 ロジャーの騎士道による攻撃無効化", "Được che chở bởi Luật Hiệp sĩ của Roger ở Màn 4 & 7"),
+            (
+                "Enemy Paladin {char:18} refuses to initiate attacks AND automatically misses (0% hit) against {char:21} (as well as 8 other early heroines), letting {char:21} safely approach and recruit him on Map 7.",
+                "敵対時の{char:18}は{char:21}（および女性陣8名）に対して攻撃を仕掛けず、反撃時でも必ず命中0%で外れるため、第7章で安全に近づいて説得できます。",
+                "Khi còn ở phe địch tại Màn 4 và 7, {char:18} từ chối chủ động tấn công và luôn đánh trượt (0% chính xác) trước {char:21} cùng 8 nữ anh hùng khác, giúp cô dễ dàng áp sát thu phục anh ở Màn 7.",
+            ),
+            "MB1_MB7",
+            65543,
+            category="interaction",
+        ),
     ],
     83: [
         _fact(
@@ -2412,7 +2496,6 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
                 "第2章での救出後、第14章オークス酒場とヴェルジェでの連続イベントを経ることで踊り子への転職と{item:117}を習得できます。",
                 "Cứu {char:65} cùng {char:8} ở Màn 2, giải thoát lần nữa tại Oaks (Màn 14) rồi quay lại Verje sẽ giúp cô thăng cấp Vũ công và nhận {item:117}.",
             ),
-            category="interaction",
         ),
     ],
     8: [
@@ -2433,6 +2516,16 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
                 "第31章で裏切り敵将となりますが、第3回分岐で{char:6}を{char:37}隊へ入れておくと彼女も連動離脱し、第38章で{char:5}による救出が必要になります。",
                 "Đến Màn 31, {char:12} phản bội theo tà giáo. Lưu ý cực quan trọng: nếu giao {char:6} cho đội {char:37} ở lần chia quân 3, cô sẽ bỏ đi theo {char:12} tới tận Màn 38.",
             ),
+        ),
+        _fact(
+            ("Cannot Kill Kate in Map 39 & Early Retreat Protection", "第39章ケイトへの不殺判定＆裏切り前の撤退保護", "Không thể giết Kate ở Màn 39 & Bảo vệ rút lui đầu game"),
+            (
+                "In Map 39, Dark Knight {char:12} refuses to initiate attacks against {char:6} — and even if {char:6} attacks him first, {char:12} cannot kill her on counterattack (any lethal blow is prevented), triggering heartbreaking battle and defeat lines. Before Map 31, {char:12} also retreats instead of dying permanently if defeated.",
+                "第39章の暗黒騎士{char:12}は{char:6}へ攻撃を仕掛けず、{char:6}から挑んだ場合でも反撃で絶対に彼女を殺せない仕様となっています（専用の戦闘・撃破会話あり）。また第31章離反前は倒されても戦死せず撤退します。",
+                "Ở Màn 39, {char:12} không chủ động tấn công {char:6} — và ngay cả khi {char:6} chủ động đánh trước, đòn phản công của {char:12} tuyệt đối không thể hạ sát cô, đi kèm hội thoại đầy xót xa. Trước Màn 31, {char:12} cũng chỉ rút lui chứ không chết vĩnh viễn.",
+            ),
+            "MB1_MB55",
+            7,
             category="interaction",
         ),
     ],
@@ -2444,6 +2537,16 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
                 "{char:12}の裏切り後に{char:37}隊へ配置していると一時離脱し、第38章で{char:5}で話しかけて救出する展開になります。",
                 "Nếu xếp {char:6} sang đội {char:37} ở lần chia quân 3, cô sẽ rời đội theo {char:12} và xuất hiện trong tình thế nguy cấp tại Màn 38 (cần {char:5} thu phục lại).",
             ),
+        ),
+        _fact(
+            ("Map 39 Confrontation vs Zieg (Zieg Cannot Kill Kate)", "第39章ジークとの対決（ジークから不殺）", "Đối đầu Zieg ở Màn 39 (Zieg không thể hạ sát Kate)"),
+            (
+                "If {char:6} battles betrayed {char:12} in Map 39, {char:12} refuses to initiate attacks and cannot kill her on counterattack (lethal blows are stopped), unlocking emotional duel dialogues.",
+                "第39章で裏切った{char:12}と{char:6}を戦わせると、{char:12}は彼女へトドメを刺すことができず、愛憎が交錯する専用会話が発生します。",
+                "Khi cho {char:6} giao chiến với {char:12} ở Màn 39, {char:12} từ chối ra đòn trước và không thể giết chết cô kể cả khi phản công, mở ra chuỗi thoại bi kịch.",
+            ),
+            "MB1_MB55",
+            65544,
             category="interaction",
         ),
     ],
@@ -2457,7 +2560,6 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             ),
             "MG1_GEVMSG66",
             65726,
-            category="interaction",
         ),
     ],
     3: [
@@ -2470,6 +2572,16 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             ),
             "MG1_GEVMSG66",
             65726,
+        ),
+        _fact(
+            ("Map 25 Clash vs Mark (Mark Cannot Kill Kreiss)", "第25章マークとの一騎打ち（マークから不殺）", "Đụng độ Mark ở Màn 25 (Mark không thể giết Kreiss)"),
+            (
+                "When clashing with Sophian Condor Squad knight {char:174} during Map 25, {char:174} cannot land a lethal blow against {char:3} in their initial duel, triggering respectful battle and defeat exchanges.",
+                "第25章でソフィアコンドル隊の{char:174}と戦うと、騎士としての敬意から{char:174}は{char:3}にトドメを刺せず専用の戦闘・敗北会話が発生します。",
+                "Khi giao chiến với hiệp sĩ {char:174} của Đội Condor Sophia ở Màn 25, {char:174} giữ tay không hạ sát {char:3}, kích hoạt hội thoại đầy trân trọng.",
+            ),
+            "MB1_MB37",
+            6,
             category="interaction",
         ),
     ],
@@ -2481,17 +2593,35 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
                 "{char:3}をからかいながらも{char:31}イベントを支え、第26章Aでは民家(7, 6)で{char:36}を仲間にできます。",
                 "Luôn kề vai sát cánh cùng {char:3} trong chuỗi quà tặng cho {char:31} và giúp chiêu mộ {char:36} tại nhà (7, 6) Màn 26A.",
             ),
+        ),
+        _fact(
+            ("Holds Back & Always Misses Lina", "リーナに対して攻撃せず必ず外れる", "Từ chối tấn công & luôn đánh hụt Lina"),
+            (
+                "In combat against {char:36}, {char:4} refuses to initiate attacks and his strikes automatically miss (0% hit).",
+                "戦闘において{char:4}は{char:36}へ攻撃を仕掛けず、対峙しても命中率0%で絶対に攻撃が当たりません。",
+                "Nếu đối đầu {char:36} trên chiến trường, {char:4} từ chối chủ động tấn công và mọi đòn đánh đều trượt (0% chính xác).",
+            ),
             category="interaction",
         ),
     ],
     74: [
         _fact(
-            ("Non-Lethal Vow & Luca’s Bonus {item:64}", "不殺の誓いと弟ルカからのボーナス", "Lời thề bất sát & Cây cung tặng kèm của Luca"),
+            ("Luca’s Bonus {item:64} on Map 4", "第4章 弟ルカへの{item:64}贈り物", "Cây {item:64} tặng thêm qua em trai Luca ở Màn 4"),
             (
-                "Never finishes off human foes (Always leaves them at 1 HP!), making {char:74} safe for weakening bosses cleanly. Have her brother {char:44} visit Map 4 house (2, 2) first for a {item:64} before {char:5} recruits her!",
-                "人間敵にトドメを刺せない固有仕様（HP1残し）を持つため削り役に最適。第4章の民家(2, 2)は先に弟{char:44}で訪れると{item:64}がもらえて得策です。",
-                "{char:74} luôn chừa lại 1 HP cho kẻ địch là con người nên cực tốt để nhường EXP. Ở Màn 4, hãy cho em trai {char:44} ghé nhà (2, 2) nhận {item:64} trước rồi dùng {char:5} thu phục cô!",
+                "Have her younger brother {char:44} visit Map 4 house (2, 2) first for a free {item:64} before {char:5} or {char:1} recruits {char:74}.",
+                "第4章の民家(2, 2)へ{char:5}たちより先に弟{char:44}で訪れると、追加の{item:64}を受け取ることができます。",
+                "Ở Màn 4, hãy cho em trai {char:44} ghé nhà (2, 2) nhận miễn phí một cây {item:64} trước rồi mới dùng {char:5} hoặc {char:1} thu phục cô.",
             ),
+        ),
+        _fact(
+            ("Non-Lethal Combat Vow (Leaves Human Foes at 1 HP)", "不殺の誓い（人間敵は必ずHP1残し）", "Lời thề bất sát (Luôn chừa kẻ địch người ở 1 HP)"),
+            (
+                "In combat, {char:74} refuses to take human lives: any lethal hit against a non-monster enemy is clamped to leave them at 1 HP (making her ideal for feeding EXP), while monsters are slain normally. Only {char:44}’s Map 26A tragedy can lift this vow.",
+                "戦闘時、魔物以外の人間敵に対してトドメを刺せず必ずHP1で止める固有仕様を持ちます（育成の削り役に最適）。第26章Aの{char:44}の悲劇を経た場合のみ誓いが解かれます。",
+                "Trong chiến đấu, {char:74} thề không giết người: mọi đòn chí tử lên kẻ địch không phải quái vật đều dừng lại ở 1 HP (cực hữu ích để nhường EXP), còn ma thú vẫn bị tiêu diệt bình thường. Lời thề chỉ gỡ bỏ nếu xảy ra bi kịch với {char:44} ở Màn 26A.",
+            ),
+            "MB1_MB70",
+            0,
             category="interaction",
         ),
     ],
@@ -2503,7 +2633,6 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
                 "第4章の民家(2, 2)へ姉{char:74}の勧誘前に訪問すると、追加で{item:64}を受け取ることができます。",
                 "Nếu cho {char:44} ghé nhà (2, 2) ở Màn 4 trước khi {char:5} hoặc {char:1} tới, chị gái {char:74} sẽ tặng riêng một cây {item:64}.",
             ),
-            category="interaction",
         ),
     ],
     13: [
@@ -2514,6 +2643,15 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
                 "第9章で所持金30,000G以上のまま仲間にすると半分持っていかれる仕掛けあり。「へんしん」で一時的に仲間のクラスへ化けることも可能です。",
                 "Nhớ tiêu bớt dưới 30.000G trước khi thu phục {char:13} ở Màn 9 kẻo bị anh chàng lấy nửa số tiền! Kỹ năng Transform cho phép hóa trang thành đồng minh khác.",
             ),
+        ),
+        _fact(
+            ("Sophian Condor Squad Holds Fire on Map 25", "第25章 ソフィアコンドル隊がナーカスを攻撃しない", "Đội Kỵ sĩ Rồng Sophia không tấn công Narcus ở Màn 25"),
+            (
+                "On Map 25, all five Wyvern Knights of the Sophian Condor Squad — {char:170}, {char:171}, {char:172}, {char:173}, and {char:174} — refuse to initiate attacks against {char:13}.",
+                "第25章に登場するソフィアコンドル隊の竜騎士5名（{char:170}・{char:171}・{char:172}・{char:173}・{char:174}）は全員{char:13}に対して攻撃を仕掛けてきません。",
+                "Ở Màn 25, cả năm Kỵ sĩ Rồng thuộc Đội Condor Sophia ({char:170}, {char:171}, {char:172}, {char:173} và {char:174}) đều từ chối chủ động tấn công {char:13}.",
+            ),
+            category="interaction",
         ),
     ],
     122: [
@@ -2528,14 +2666,24 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
     ],
     28: [
         _fact(
-            ("Fort Balt {item:191} & Map 34 Recruitment", "バルト{item:191}・ハガー説得", "Sách {item:191} & Thu phục Hagar"),
+            ("Fort Balt’s {item:191} House with Martha", "第18章バルト要塞・マーサの民家で{item:191}", "Nhà của Martha tặng {item:191} ở Pháo đài Balt"),
             (
-                "Visiting {char:1012} at Map 18 house (12, 12) with {char:28} rewards a precious {item:191} (Re-Move), and on Map 34 {char:28} personally recruits ballistician {char:77}.",
-                "第18章(12, 12)の{char:1012}の家を{char:28}で訪ねると{item:191}を授かり、第34章では旧友{char:77}の説得にも不可欠です。",
-                "Đưa {char:28} ghé nhà của {char:1012} tại (12, 12) Màn 18 sẽ nhận sách {item:191}; tới Màn 34 {char:28} cũng là người duy nhất thu phục được {char:77}.",
+                "Visiting {char:1012} at Map 18 house (12, 12) with {char:28} rewards a precious {item:191} (Re-Move) after a candid scolding.",
+                "第18章の民家(12, 12)を{char:28}で訪ねると、{char:1012}からの小言のあとに貴重な{item:191}を授かります。",
+                "Đưa {char:28} ghé nhà {char:1012} tại (12, 12) Màn 18 sẽ nhận sách kỹ năng quý {item:191}.",
             ),
             "MB1_MB17",
             6,
+        ),
+        _fact(
+            ("Map 10 Clash vs Ernst & Pavlov / Map 34 Recruiting Hagar", "第10章エルンスト・パブロフ戦＆第34章ハガー説得", "Đấu Ernst & Pavlov Màn 10 / Thu phục Hagar Màn 34"),
+            (
+                "On Map 10, {char:28} has special battle exchanges with old comrade {char:143} and vile {char:144} (after sneaking off to free {char:23}). On Map 34, talking mid-battle with {char:77} persuades his veteran friend to defect.",
+                "第10章では旧友{char:143}や{char:144}との専用戦闘会話があり、第34章の総力戦では戦場にいる{char:77}へ直接話しかけて仲間に引き込めます。",
+                "Ở Màn 10, {char:28} có thoại đụng độ riêng với chiến hữu cũ {char:143} và tên {char:144}; sang Màn 34, việc nói chuyện giữa trận với {char:77} sẽ thuyết phục bạn cũ đổi phe.",
+            ),
+            "MB1_MB9",
+            3,
             category="interaction",
         ),
     ],
@@ -2549,7 +2697,6 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             ),
             "MB1_MB17",
             6,
-            category="interaction",
         ),
     ],
     22: [
@@ -2571,6 +2718,17 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
                 "Sau khi được {char:37} và {char:13} giải cứu ở Màn 23, {char:35} đoàn tụ với chị gái {char:22} cùng quyển phép {item:95} tăng thủ cực mạnh.",
             ),
         ),
+        _fact(
+            ("Refuses to Attack & Always Misses Bud on Map 23", "第23章 バドに対して攻撃せず必ず外れる", "Không tấn công & luôn đánh hụt Bud ở Màn 23"),
+            (
+                "When temporarily on opposite sides during Map 23, {char:35} refuses to initiate attacks AND automatically misses (0% hit) against {char:32}, letting {char:32} approach and recruit him cleanly.",
+                "第23章で未加入の{char:35}は{char:32}に対して攻撃を仕掛けず、戦闘になっても必ず命中0%で外れるため安全に話しかけて加入させられます。",
+                "Khi còn chưa gia nhập ở Màn 23, {char:35} từ chối chủ động tấn công và luôn đánh trượt (0% chính xác) trước {char:32}, giúp cô an toàn tiếp cận chiêu mộ anh.",
+            ),
+            "MB1_MB122",
+            7,
+            category="interaction",
+        ),
     ],
     85: [
         _fact(
@@ -2583,6 +2741,17 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             "MB1_MB146",
             3,
         ),
+        _fact(
+            ("Map 29 Battlefield Reunion & Recruiting Renee", "第29章 戦場でのレネとの再会・説得", "Hội ngộ & Chiêu mộ chị gái Renee giữa trận Màn 29"),
+            (
+                "Speaking with {char:30} mid-battle in Granada (Map 29) brings her immediately back to the Liberation Army — while Imperial guards hold fire against her.",
+                "第29章の戦場で姉{char:30}に話しかけることで、感動的な再会とともにそのまま彼女を自軍へ迎え入れられます。",
+                "Nói chuyện với {char:30} ngay trên chiến trường Granada (Màn 29) sẽ lập tức đưa cô gia nhập đội hình khi lính Đế quốc đều kiêng dè không dám đánh cô.",
+            ),
+            "MB1_MB145",
+            3,
+            category="interaction",
+        ),
     ],
     30: [
         _fact(
@@ -2594,6 +2763,17 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             ),
             "MB1_MB146",
             3,
+        ),
+        _fact(
+            ("Map 29 Imperial Ceasefire (Xyon & Pike Hold Fire)", "第29章 帝国軍がレネを攻撃しない特別仕様", "Lệnh kiêng dè của Đế quốc ở Màn 29 (Xyon & Pike không tấn công)"),
+            (
+                "On Map 29 in Granada, Imperial commanders {char:133}, {char:148}, and their soldiers refuse to attack {char:30}, letting {char:85} reunite with her safely before recruiting her.",
+                "第29章グラナダでは{char:133}や{char:148}をはじめ帝国兵が{char:30}を一切攻撃しないため、{char:85}で安全に合流・説得できます。",
+                "Tại Granada Màn 29, các tướng Đế quốc gồm {char:133}, {char:148} và quân lính đều từ chối tấn công {char:30}, tạo điều kiện để {char:85} an toàn tiếp cận chiêu mộ chị gái.",
+            ),
+            "MB1_MB145",
+            5,
+            category="interaction",
         ),
     ],
     20: [
@@ -2625,6 +2805,17 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             "MB1_MB132",
             2,
         ),
+        _fact(
+            ("Map 22 Battlefield Reunion & Recruiting Zachariah", "第22章 ザカリアとの再会・説得イベント", "Hội ngộ & Thu phục Tướng quân Zachariah ở Màn 22"),
+            (
+                "Do not defeat General {char:88} on Map 22 — move {char:20} into range to speak with her childhood protector mid-battle, triggering his defection to Holmes’s army.",
+                "第22章の敵将{char:88}は倒さずに{char:20}で話しかけることで、15年前の真実が語られ味方へ寝返ります。",
+                "Đừng hạ gục Tướng {char:88} ở Màn 22 — hãy đưa {char:20} tới bắt chuyện giữa trận để hé lộ bí mật 15 năm trước và chiêu mộ ông.",
+            ),
+            "MB1_MB141",
+            2,
+            category="interaction",
+        ),
     ],
     47: [
         _fact(
@@ -2646,6 +2837,15 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             ),
             "MG1_GEVMSG16",
             65596,
+        ),
+        _fact(
+            ("Shattering Gerxel’s Barrier (4 Sacred Swords)", "4聖剣によるガーゼルの結界破壊", "Phá kết giới Gerxel bằng 4 Thánh kiếm"),
+            (
+                "In Map 40, positioning {char:1} ({item:27}), {char:37} ({item:29}), {char:47} ({item:28}), and {char:49} ({item:30}) on the four cardinal tiles adjacent to {char:255} shatters {char:255}’s invincible dark barrier.",
+                "第40章では{char:1}（{item:27}）・{char:37}（{item:29}）・{char:47}（{item:28}）・{char:49}（{item:30}）で{char:255}の四方を囲むことで無敵の結界を解除できます。",
+                "Ở Màn 40, xếp {char:1} ({item:27}), {char:37} ({item:29}), {char:47} ({item:28}) và {char:49} ({item:30}) đứng vào 4 ô kề quanh {char:255} để phá tan kết giới bất tử.",
+            ),
+            category="interaction",
         ),
     ],
     49: [
@@ -2677,6 +2877,17 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             "MG1_GEVMSG63",
             65708,
         ),
+        _fact(
+            ("Shattering Gerxel’s Barrier & Showdown vs Guenchaos", "ガーゼルの結界破壊＆グエンカオスとの決戦会話", "Phá kết giới Gerxel & Đối đầu Guenchaos ở Màn 40"),
+            (
+                "On Map 40, positioning {char:1} ({item:27}), {char:37} ({item:29}), {char:47} ({item:28}), and {char:49} ({item:30}) on the 4 tiles surrounding {char:255} breaks his barrier; {char:49} also shares a dramatic combat showdown with {char:139} alongside {char:129}.",
+                "第40章では{char:1}・{char:37}・{char:47}と共に4聖剣で{char:255}を囲み結界を破る要となり、さらに{char:129}から{item:30}を託されて{char:139}との専用戦闘会話が発生します。",
+                "Ở Màn 40, cùng {char:1}, {char:37} và {char:47} bao vây 4 phía {char:255} để phá kết giới; ngoài ra {char:49} còn nhận {item:30} từ {char:129} và kích hoạt đối thoại quyết chiến với {char:139}.",
+            ),
+            "MB1_MB58",
+            3,
+            category="interaction",
+        ),
     ],
     63: [
         _fact(
@@ -2686,6 +2897,17 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
                 "{char:179}帝の末子であり{char:79}やアレスの弟、{char:47}の叔父。第35章リーヴェ王宮で誇りある最期を選び、カナンを{char:79}と{char:47}に託します。",
                 "Hoàng tử út của Hoàng đế {char:179} (em của {char:79} và Arless, chú của {char:47}), tử chiến kiêu hãnh ở Màn 35 tại Hoàng cung Reeve và gửi gắm Canaan lại cho {char:79} cùng {char:47}.",
             ),
+        ),
+        _fact(
+            ("Map 35 Duel vs Runan at Reeve Royal Palace", "第35章 リーヴェ王宮でのリュナンとの決闘", "Trận đấu tay đôi với Runan tại Hoàng cung Reeve Màn 35"),
+            (
+                "When {char:1} engages Prince {char:63} at Reeve Royal Palace in Map 35, the two commanders exchange solemn battle quotes before {char:63} makes his final stand.",
+                "第35章リーヴェ王宮で{char:1}と対峙すると、互いに国の命運を背負った将として専用の戦闘会話が発生します。",
+                "Khi {char:1} giao chiến với Hoàng tử {char:63} ở Hoàng cung Reeve (Màn 35), hai vị tướng nổ ra màn đối thoại trang nghiêm trước giờ tử chiến.",
+            ),
+            "MB1_MB47",
+            65545,
+            category="interaction",
         ),
     ],
     147: [
@@ -2706,6 +2928,17 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
                 "{char:1008}らと共にマール王国を解放したのち、{char:49}や{char:47}と協力して第21章・第38章・最終章まで{char:139}と戦い抜きました。",
                 "Giải phóng Vương quốc Mahl cùng {char:1008} trước khi sát cánh cùng Công chúa {char:49} và Hoàng tử {char:47} suốt các Màn 21, 38 và 40 chống lại {char:139}.",
             ),
+        ),
+        _fact(
+            ("Map 40 Defending Tia Against Guenchaos", "第40章 ティーエを庇いグエンカオスへ挑む決戦", "Xông pha bảo vệ Tia trước Guenchaos ở Màn 40"),
+            (
+                "In Map 40, {char:129} rushes forward to shield {char:49} from {char:139}’s wrath, passing {item:30} back to her in an intense scripted battle exchange.",
+                "第40章で{char:49}を守るため単身{char:139}へ挑みかかり、{item:30}を彼女へ託す専用の戦闘シーンが発生します。",
+                "Ở Màn 40, {char:129} lao lên che chắn cho {char:49} trước {char:139} và trao lại thanh {item:30} cho cô trong cảnh giao chiến kịch tính.",
+            ),
+            "MB1_MB58",
+            1,
+            category="interaction",
         ),
     ],
     89: [
@@ -2742,6 +2975,17 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             ),
             "MB1_MB121",
             2,
+        ),
+        _fact(
+            ("Map 22 Mercy & Reunion with Katri", "第22章 カトリとの再会・投降イベント", "Hội ngộ & Chiêu mộ cùng Katri ở Màn 22"),
+            (
+                "Appears as the boss defending Salia in Map 22, but holds back if confronted by {char:20} — talking to him mid-battle reveals he saved her as an infant and turns him to Holmes’s side.",
+                "第22章の敵将として登場しますが倒さずに{char:20}で近づいて会話すると、15年前に彼女を救った過去が明かされ自軍に加入します。",
+                "Là tướng trấn thủ Màn 22 nhưng tuyệt đối không nên hạ gục: cho {char:20} tiến lại bắt chuyện sẽ hé lộ việc ông cứu cô năm xưa và đưa ông về phe Holmes.",
+            ),
+            "MB1_MB141",
+            2,
+            category="interaction",
         ),
     ],
     1004: [
@@ -2787,6 +3031,17 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             "MG1_GEVMSG59",
             163,
         ),
+        _fact(
+            ("Map 23 Vengeance Clash vs Ahab", "第23章 宿敵アハブへの15年越しの復讐戦", "Quyết đấu báo thù Ahab sau 15 năm ở Màn 23"),
+            (
+                "Deploying {char:25} to face usurper Viceroy {char:155} at Old Castle Salia in Map 23 triggers a fiery vengeance battle dialogue for 15 years of tyranny.",
+                "第23章サリア古城で簒奪者{char:155}と{char:25}を交戦させると、15年越しの怒りが爆発する専用の戦闘会話が発生します。",
+                "Ở Màn 23 tại Thành cổ Salia, cho {char:25} trực tiếp đối đầu tên phản thần {char:155} sẽ kích hoạt hội thoại đòi lại công lý suốt 15 năm.",
+            ),
+            "MB1_MB122",
+            8,
+            category="interaction",
+        ),
     ],
     9: [
         _fact(
@@ -2810,6 +3065,17 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             0,
             category="interaction",
         ),
+        _fact(
+            ("Map 30 Astra Training Duel vs Father Yoda", "第30章 父ヨーダとの秘剣・流星修得決闘", "Tỷ thí cùng cha Yoda nhận tuyệt kỹ Astra ở Màn 30"),
+            (
+                "In Map 30 at Il Village, {char:9} crosses swords with her father {char:69} in a protected scripted duel until landing a hit to master Astra.",
+                "第30章イルの村で父{char:69}と手合わせを行い、一撃を当てることで秘剣・流星を会得します（このイベント戦中は双方とも倒れません）。",
+                "Tại làng Il Màn 30, {char:9} tỷ thí cùng cha {char:69} trong trận đấu được bảo vệ bất tử cho tới khi đánh trúng một đòn để lĩnh ngộ tuyệt kỹ Astra.",
+            ),
+            "MB1_MB124",
+            3,
+            category="interaction",
+        ),
     ],
     14: [
         _fact(
@@ -2826,9 +3092,9 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
         _fact(
             ("Equal-Footing Scimitar Duel vs Shigen", "シゲンとのシミター対決イベント", "Trận đấu kiếm Scimitar tay đôi với Shigen"),
             (
-                "In a special interlude duel witnessed by {char:87}, {char:14} and {char:38} both temporarily sheath {item:20} and {item:23} to clash purely on technique using identical Scimitars—revealing each other as the Reaper of Schram and the Runeblade of Zoa.",
-                "{char:87}を証人として{char:38}と立ち会う決闘イベント。愛剣{item:20}と{item:23}を預け、同じシミターで純粋な剣技を競い合い、互いの素性と実力を認め合います。",
-                "Trong màn so tài đặc biệt có {char:87} làm chứng, cả {char:14} lẫn {char:38} cùng cất thanh {item:20} và {item:23} để đọ kiếm công bằng bằng Scimitar — nhận ra thân phận Tử thần Schram và Ma kiếm sĩ Zoa của nhau.",
+                "In a special interlude duel witnessed by {char:87}, {char:14} and {char:38} both temporarily sheath {item:20} and {item:23} to clash purely on technique using identical Scimitars—neither can be killed during this scripted duel, revealing each other as the Reaper of Schram and the Runeblade of Zoa.",
+                "{char:87}を証人として{char:38}と立ち会う決闘イベント。愛剣{item:20}と{item:23}を預け、同じシミターで純粋な剣技を競い合い、脚本上の決闘として決着前にお互いの素性を認め合います。",
+                "Trong màn so tài đặc biệt có {char:87} làm chứng, cả {char:14} lẫn {char:38} cùng cất thanh {item:20} và {item:23} để đọ kiếm công bằng bằng Scimitar — cả hai đều bất tử trong trận đấu kịch bản này và nhận ra thân phận Tử thần Schram cùng Ma kiếm sĩ Zoa của nhau.",
             ),
             "MB1_MB136",
             5,
@@ -2845,14 +3111,25 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             0,
             category="interaction",
         ),
+        _fact(
+            ("Old-Acquaintance Clash vs Yoda", "剣聖ヨーダとの因縁の戦闘会話", "Chạm trán cố nhân cùng Kiếm thánh Yoda"),
+            (
+                "Engaging master swordsman {char:69} in combat triggers a knowing pre-battle dialogue between the Reaper of Schram and the Runeblade.",
+                "大剣豪{char:69}と戦場で対峙すると、かつての顔見知り同士による緊張感ある戦闘会話が発生します。",
+                "Khi đụng độ Kiếm thánh {char:69} trên chiến trường, cả hai kích hoạt màn thoại đối đầu đầy duyên nợ giữa Tử thần Schram và bậc thầy kiếm thuật.",
+            ),
+            "MB1_MB31",
+            65545,
+            category="interaction",
+        ),
     ],
     175: [
         _fact(
             ("Deceiving Vega & Dropping {item:22} in Map 26A/26B", "ヴェガへの背信と魔剣{item:22}ドロップイベント", "Âm mưu lừa Vega & Rơi ma kiếm {item:22} ở Màn 26"),
             (
-                "Having tricked {char:14} into hunting {char:9} back on Map 4, {char:175} panics when {char:14} (or {char:9}) corners him in Castle Razelia. Defeating {char:175} with {char:14} grants {item:22} outright in Map 26A/26B.",
+                "Having tricked {char:14} into hunting {char:9} back on Map 4, {char:175} panics when {char:14} or {char:9} corners him in Castle Razelia. Both trigger special combat lines, and defeating {char:175} with {char:14} grants {item:22} outright in Map 26A/26B.",
                 "第4章で{char:14}を騙して{char:9}を狙わせた張本人。第26章ラゼリア戦で{char:14}や{char:9}をぶつけると専用イベントが発生し、{char:14}で撃破することで魔剣{item:22}を入手できます。",
-                "Từng lừa {char:14} đi ám sát {char:9} ở Màn 4, {char:175} hoảng loạn khi giáp mặt {char:14} (hoặc {char:9}) tại thành Razelia Màn 26A/26B. Dùng {char:14} tiêu diệt {char:175} sẽ đoạt được ma kiếm {item:22}.",
+                "Từng lừa {char:14} đi ám sát {char:9} ở Màn 4, {char:175} hoảng loạn khi giáp mặt {char:14} hoặc {char:9} tại thành Razelia Màn 26A/26B. Dùng {char:14} tiêu diệt {char:175} sẽ đoạt được ma kiếm {item:22}.",
             ),
             "MB1_MB70",
             6,
@@ -2869,7 +3146,6 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             ),
             "MB1_MB136",
             6,
-            category="interaction",
         ),
     ],
     162: [
@@ -2882,6 +3158,17 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             ),
             "MB1_MB62",
             65544,
+        ),
+        _fact(
+            ("Unconditionally Cannot Kill Her Son Shigen in Combat", "戦闘中、実子シゲンに絶対にトドメを刺せない", "Không bao giờ có thể hạ sát con ruột Shigen khi giao chiến"),
+            (
+                "In combat against {char:38}, Dark Witch {char:162} can never land a fatal blow on her son — any lethal damage is unconditionally prevented, triggering emotional battle and defeat dialogues revealing their blood tie.",
+                "どれほど追い詰めても、{char:162}の攻撃で実子{char:38}のHPを0にすることは絶対にできず（不殺判定）、戦闘・撃破時に母子の真実を語る専用会話が流れます。",
+                "Dù ra đòn mạnh đến đâu, {char:162} tuyệt đối không bao giờ có thể giết chết con ruột {char:38} trong giao tranh — mọi đòn kết liễu đều bị chặn lại kèm thoại hé lộ huyết thống mẹ con.",
+            ),
+            "MB1_MB62",
+            65544,
+            category="interaction",
         ),
     ],
     72: [
@@ -2953,6 +3240,15 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             "MB1_MB140",
             2,
         ),
+        _fact(
+            ("Map 15 Arrival Evasion Protection", "第15章 登場直後の攻撃回避補正", "Miễn nhiễm đòn đánh khi mới xuất trận Màn 15"),
+            (
+                "During her Turn 1 arrival alongside {char:34} at Brahd Oasis in Map 15, enemies automatically miss {char:33} until the opening ambush phase resolves.",
+                "第15章オアシスの街ブラードの登場直後、{char:34}と共に序盤の敵攻撃をすべて回避する特殊保護がかかっています。",
+                "Trong lượt đầu tiên xuất hiện tại Ốc đảo Brahd ở Màn 15 cùng {char:34}, kẻ địch luôn đánh trượt {char:33} để đảm bảo an toàn khi mở màn.",
+            ),
+            category="interaction",
+        ),
     ],
     131: [
         _fact(
@@ -2977,6 +3273,15 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             "MG1_GEVMSG17",
             62,
         ),
+        _fact(
+            ("Pegasus Sisters Triangle Attack", "天馬三姉妹のトライアングルアタック", "Đòn hợp kích Tam Giác của Tam tỷ muội Thiên mã"),
+            (
+                "Surrounding an enemy with all three Pegasus sisters — {char:73}, {char:15}, and {char:34} — unlocks a guaranteed critical Triangle Attack!",
+                "{char:73}・{char:15}・{char:34}の三姉妹で敵を囲んで攻撃すると、必殺確定の連携奥義「トライアングルアタック」が発動します。",
+                "Khi cả ba chị em {char:73}, {char:15} và {char:34} bao vây cùng một kẻ địch, đòn đánh sẽ kích hoạt Tuyệt kỹ Tam Giác chắc chắn chí mạng!",
+            ),
+            category="interaction",
+        ),
     ],
     15: [
         _fact(
@@ -2989,6 +3294,15 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             "MG1_GEVMSG17",
             62,
         ),
+        _fact(
+            ("Pegasus Sisters Triangle Attack", "天馬三姉妹のトライアングルアタック", "Đòn hợp kích Tam Giác của Tam tỷ muội Thiên mã"),
+            (
+                "Surrounding an enemy alongside {char:73} and {char:34} triggers a guaranteed critical Triangle Attack!",
+                "{char:73}・{char:15}・{char:34}の三姉妹で敵を囲んで攻撃すると、必殺確定の「トライアングルアタック」が発動します。",
+                "Cùng {char:73} và {char:34} bao vây một kẻ địch sẽ kích hoạt đòn hợp kích Tam Giác chắc chắn chí mạng!",
+            ),
+            category="interaction",
+        ),
     ],
     34: [
         _fact(
@@ -3000,6 +3314,15 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             ),
             "MG1_GEVMSG17",
             62,
+        ),
+        _fact(
+            ("Pegasus Sisters Triangle Attack & Map 15 Evasion", "トライアングルアタック＆第15章回避保護", "Hợp kích Tam Giác & Né đòn đầu Màn 15"),
+            (
+                "Surrounding a foe with {char:73} and {char:15} unleashes a guaranteed critical Triangle Attack; additionally, enemies automatically miss {char:34} (and {char:33}) right when they arrive at Brahd Oasis on Map 15.",
+                "{char:73}・{char:15}と共に敵を囲むと必殺確定のトライアングルアタックが発動。また第15章登場直後は{char:33}と共に敵の攻撃を必ず回避します。",
+                "Cùng {char:73} và {char:15} bao vây địch để tung Tuyệt kỹ Tam Giác chắc chắn chí mạng; ngoài ra ở lượt mở màn Chương 15, kẻ địch luôn đánh hụt {char:34} và {char:33}.",
+            ),
+            category="interaction",
         ),
     ],
     127: [
@@ -3048,6 +3371,17 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             ),
             "MB1_MB56",
             2,
+        ),
+        _fact(
+            ("Map 40 Clash vs Richard & Tia", "第40章 リチャード＆ティーエとの決戦会話", "Đối đầu Richard & Tia ở Màn 40"),
+            (
+                "Confronting {char:129} and {char:49} during Map 40 triggers intense battle scenes as {char:129} protects {char:49} and passes her {item:30} to fight back.",
+                "第40章では{char:49}を庇う{char:129}との激突や、{item:30}を手にした{char:49}との因縁深い戦闘会話が発生します。",
+                "Trong Màn 40, khi giao chiến với {char:129} và {char:49}, {char:129} lao ra bảo vệ {char:49} rồi trao lại thanh {item:30} để cô nghênh chiến.",
+            ),
+            "MB1_MB58",
+            3,
+            category="interaction",
         ),
     ],
     251: [
@@ -3106,6 +3440,287 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             ),
             "MB1_MB74",
             65536,
+        ),
+    ],
+    18: [
+        _fact(
+            ("Chivalry Vow: Refuses to Attack & Always Misses 9 Heroines", "騎士道の誓い：女性キャラ9名へ攻撃せず命中0%", "Lời thề hiệp sĩ: Từ chối đánh & luôn trượt trước 9 nữ anh hùng"),
+            (
+                "As an enemy on Maps 4 and 7, {char:18} refuses to initiate attacks AND automatically misses (0% hit) even on counterattacks against 9 early female heroes: {char:21}, {char:5}, {char:6}, {char:40}, {char:9}, {char:10}, {char:65}, {char:15}, and {char:74}!",
+                "第4・7章で敵対している間、{char:18}は{char:21}・{char:5}・{char:6}・{char:40}・{char:9}・{char:10}・{char:65}・{char:15}・{char:74}の女性9名に対して一切攻撃を仕掛けず、反撃時も必ず命中0%で外れます。",
+                "Khi còn ở phe địch tại Màn 4 và 7, {char:18} từ chối chủ động tấn công VÀ luôn đánh trượt (0% chính xác) cả khi phản công trước 9 nữ nhân vật đầu game: {char:21}, {char:5}, {char:6}, {char:40}, {char:9}, {char:10}, {char:65}, {char:15} và {char:74}!",
+            ),
+            "MB1_MB7",
+            65543,
+            category="interaction",
+        ),
+        _fact(
+            ("Map 10 Clash with Old Rival Raffin", "第10章 宿敵ラフィンとの再戦会話", "Đụng độ đối thủ cũ Raffin ở Màn 10"),
+            (
+                "Confronting {char:45} in Map 10 triggers a special battle dialogue recalling their fierce capital tournament duel.",
+                "第10章で{char:45}と剣を交えると、かつて王都の武闘大会で競い合った因縁を語る専用の戦闘会話が発生します。",
+                "Nếu chạm trán {char:45} ở Màn 10, cả hai sẽ kích hoạt hội thoại nhắc lại trận đấu kinh điển ở đại hội võ thuật kinh đô năm xưa.",
+            ),
+            "MB1_MB9",
+            4,
+            category="interaction",
+        ),
+    ],
+    45: [
+        _fact(
+            ("Capital Tournament Rivalry vs Roger", "王都武闘大会でのロジャーとの因縁対決", "Duyên nợ đại hội võ thuật với Roger"),
+            (
+                "Crossing blades with {char:18} in Map 10 unlocks a special pre-battle exchange revisiting their capital tournament rivalry.",
+                "第10章で敵対する{char:18}と交戦すると、かつて王都の武闘大会で戦った二人の専用会話が発生します。",
+                "Khi giao chiến với {char:18} ở Màn 10, hai hiệp sĩ kích hoạt đoạn thoại riêng nhắc lại màn tỷ thí ở đại hội võ thuật kinh đô.",
+            ),
+            "MB1_MB9",
+            4,
+            category="interaction",
+        ),
+    ],
+    174: [
+        _fact(
+            ("Map 25 Clash vs Kreiss (Mark Cannot Kill Kreiss)", "第25章 クライスへの不殺判定（マークは殺せない）", "Đấu tay đôi với Kreiss ở Màn 25 (Không thể giết Kreiss)"),
+            (
+                "During their opening clash in Map 25, {char:174} cannot deal a lethal blow to {char:3} out of knightly respect — lethal hits are stopped and followed by honorable battle and defeat lines. Also refuses to attack {char:13}.",
+                "第25章の初戦において、{char:174}は騎士への敬意から{char:3}に対してトドメを刺すことができず、専用の戦闘・敗北会話が発生します。また{char:13}にも攻撃を仕掛けません。",
+                "Trong màn chạm trán ở Màn 25, {char:174} giữ trọn tinh thần hiệp sĩ nên tuyệt đối không thể tung đòn kết liễu {char:3} (kèm lời thoại trân trọng). Anh cũng không tấn công {char:13}.",
+            ),
+            "MB1_MB37",
+            7,
+            category="interaction",
+        ),
+    ],
+    170: [
+        _fact(
+            ("Sophian Condor Squad Holds Fire vs Narcus", "第25章 ナーカスに対して攻撃しない", "Không tấn công Narcus ở Màn 25"),
+            (
+                "Alongside fellow Condor Squad knights {char:171}, {char:172}, {char:173}, and {char:174} on Map 25, {char:170} refuses to initiate attacks against {char:13}.",
+                "第25章にてソフィアコンドル隊の仲間（{char:171}・{char:172}・{char:173}・{char:174}）と共に、{char:13}に対しては攻撃を仕掛けてきません。",
+                "Cùng các đồng đội Đội Condor Sophia ({char:171}, {char:172}, {char:173} và {char:174}) tại Màn 25, {char:170} từ chối chủ động tấn công {char:13}.",
+            ),
+            category="interaction",
+        ),
+    ],
+    171: [
+        _fact(
+            ("Sophian Condor Squad Holds Fire vs Narcus", "第25章 ナーカスに対して攻撃しない", "Không tấn công Narcus ở Màn 25"),
+            (
+                "Alongside fellow Condor Squad knights {char:170}, {char:172}, {char:173}, and {char:174} on Map 25, {char:171} refuses to initiate attacks against {char:13}.",
+                "第25章にてソフィアコンドル隊の仲間（{char:170}・{char:172}・{char:173}・{char:174}）と共に、{char:13}に対しては攻撃を仕掛けてきません。",
+                "Cùng các đồng đội Đội Condor Sophia ({char:170}, {char:172}, {char:173} và {char:174}) tại Màn 25, {char:171} từ chối chủ động tấn công {char:13}.",
+            ),
+            category="interaction",
+        ),
+    ],
+    172: [
+        _fact(
+            ("Sophian Condor Squad Holds Fire vs Narcus", "第25章 ナーカスに対して攻撃しない", "Không tấn công Narcus ở Màn 25"),
+            (
+                "Alongside fellow Condor Squad knights {char:170}, {char:171}, {char:173}, and {char:174} on Map 25, {char:172} refuses to initiate attacks against {char:13}.",
+                "第25章にてソフィアコンドル隊の仲間（{char:170}・{char:171}・{char:173}・{char:174}）と共に、{char:13}に対しては攻撃を仕掛けてきません。",
+                "Cùng các đồng đội Đội Condor Sophia ({char:170}, {char:171}, {char:173} và {char:174}) tại Màn 25, {char:172} từ chối chủ động tấn công {char:13}.",
+            ),
+            category="interaction",
+        ),
+    ],
+    173: [
+        _fact(
+            ("Sophian Condor Squad Holds Fire vs Narcus", "第25章 ナーカスに対して攻撃しない", "Không tấn công Narcus ở Màn 25"),
+            (
+                "Alongside fellow Condor Squad knights {char:170}, {char:171}, {char:172}, and {char:174} on Map 25, {char:173} refuses to initiate attacks against {char:13}.",
+                "第25章にてソフィアコンドル隊の仲間（{char:170}・{char:171}・{char:172}・{char:174}）と共に、{char:13}に対しては攻撃を仕掛けてきません。",
+                "Cùng các đồng đội Đội Condor Sophia ({char:170}, {char:171}, {char:172} và {char:174}) tại Màn 25, {char:173} từ chối chủ động tấn công {char:13}.",
+            ),
+            category="interaction",
+        ),
+    ],
+    19: [
+        _fact(
+            ("Refuses to Attack Princess Sasha on Map 6", "第6章 サーシャ王女を攻撃しない", "Từ chối tấn công Công chúa Sasha ở Màn 6"),
+            (
+                "As a boss on Map 6, {char:19} refuses to initiate attacks against young Princess {char:5}, letting her safely walk up and recruit him mid-battle.",
+                "第6章のボスとして登場しますが幼い{char:5}王女へは決して攻撃を仕掛けないため、安全に近づいて話しかけることで仲間にできます。",
+                "Là tướng địch ở Màn 6 nhưng {char:19} kiên quyết không tấn công Công chúa nhỏ {char:5}, giúp cô an toàn tiến lại thuyết phục anh đầu quân.",
+            ),
+            "MB1_MB6",
+            1,
+            category="interaction",
+        ),
+    ],
+    24: [
+        _fact(
+            ("Refuses to Attack & Always Misses Sharon (Plus Narron Quirk)", "シャロンへ攻撃せず命中0%（＆ナロンへの例外保護）", "Không tấn công & luôn trượt Sharon (Kèm luật ẩn với Narron)"),
+            (
+                "During Map 10, {char:24} refuses to initiate attacks AND automatically misses (0% hit) against Lady {char:41}. Due to a hidden AI rule, neither {char:24} nor {char:41} will initiate attacks against {char:16} either.",
+                "第10章で敵軍にいる際、{char:24}は主君である{char:41}へ攻撃を仕掛けず必ず命中0%になります。さらに特殊な設定により{char:24}と{char:41}は{char:16}にも攻撃を仕掛けません。",
+                "Tại Màn 10, {char:24} từ chối chủ động tấn công và luôn đánh trượt (0% chính xác) khi gặp tiểu thư {char:41}. Ngoài ra, cả {char:24} lẫn {char:41} đều có quy tắc ẩn không tấn công {char:16}.",
+            ),
+            "MB1_MB9",
+            2,
+            category="interaction",
+        ),
+    ],
+    41: [
+        _fact(
+            ("Protected by Billford & Holds Fire vs Narron on Map 10", "第10章 ビルフォードの庇護＆ナロンへ攻撃しない", "Được Billford kiêng dè & Không tấn công Narron ở Màn 10"),
+            (
+                "On Map 10, {char:24} refuses to attack and always misses {char:41} (0% hit). Both {char:41} and {char:24} also share a hidden rule preventing them from attacking {char:16}.",
+                "第10章において{char:24}は{char:41}を攻撃せず必ず命中0%で外れます。また{char:41}と{char:24}の双方が{char:16}へ攻撃を仕掛けない隠し仕様を持ちます。",
+                "Ở Màn 10, {char:24} từ chối đánh và luôn đánh trượt {char:41} (0% chính xác). Bên cạnh đó, cả {char:41} và {char:24} đều không chủ động tấn công {char:16}.",
+            ),
+            "MB1_MB9",
+            2,
+            category="interaction",
+        ),
+    ],
+    16: [
+        _fact(
+            ("Spared by Billford & Sharon in Battle", "ビルフォードとシャロンから攻撃されない", "Được Billford và Sharon kiêng dè trên chiến trường"),
+            (
+                "Due to a hidden targeting rule in the game, neither {char:24} nor {char:41} will initiate attacks against {char:16} when facing him in battle.",
+                "ゲーム内部の特殊なターゲット設定により、敵対時の{char:24}と{char:41}は{char:16}に対して攻撃を仕掛けてきません。",
+                "Nhờ một quy tắc nhắm mục tiêu ẩn trong game, cả {char:24} lẫn {char:41} đều không chủ động tấn công {char:16} trên chiến trường.",
+            ),
+            category="interaction",
+        ),
+    ],
+    32: [
+        _fact(
+            ("Safe from Rishel’s Fire Magic on Map 23", "第23章 リシェルの攻撃無効化（命中0%）", "Được Rishel né đòn & miễn nhiễm ở Màn 23"),
+            (
+                "During Map 23, {char:35} refuses to initiate attacks AND automatically misses (0% hit) against {char:32}, allowing her to walk straight up and recruit him safely.",
+                "第23章で{char:35}は{char:32}へ攻撃を仕掛けず、対峙しても必ず命中0%で外れるため、安全に接近して仲間にできます。",
+                "Tại Màn 23, {char:35} từ chối chủ động tấn công và luôn đánh trượt (0% chính xác) trước {char:32}, giúp cô an toàn tiến lại thu phục anh.",
+            ),
+            "MB1_MB122",
+            7,
+            category="interaction",
+        ),
+    ],
+    36: [
+        _fact(
+            ("Spared by Arkis (0% Hit) in Combat", "アーキスがリーナを攻撃せず必ず外れる", "Arkis không tấn công & luôn đánh trượt Lina"),
+            (
+                "If confronted on opposite sides, {char:4} refuses to initiate attacks against {char:36} and automatically misses (0% hit).",
+                "対峙した際、{char:4}は{char:36}へ攻撃を仕掛けず命中率も0%になる保護仕様を持ちます。",
+                "Khi đối đầu trên chiến trường, {char:4} từ chối ra đòn trước và luôn đánh trượt (0% chính xác) với {char:36}.",
+            ),
+            category="interaction",
+        ),
+    ],
+    133: [
+        _fact(
+            ("Map 29 Ceasefire vs Renee & Rival Duel vs Holmes", "第29章 レネへの攻撃回避＆ホームズとの決闘会話", "Kiêng dè Renee & Đấu tay đôi với Holmes ở Màn 29"),
+            (
+                "In Map 29 at Granada, {char:133} refuses to attack Lady {char:30} despite battlefield orders — while crossing swords with {char:37} unlocks memorable battle and defeat dialogues.",
+                "第29章グラナダでは任務に反して{char:30}へ一切攻撃を仕掛けない一方、敵将{char:37}との交戦時には誇り高き専用の戦闘・敗北会話が展開します。",
+                "Ở Màn 29 tại Granada, {char:133} từ chối tấn công tiểu thư {char:30}; đồng thời khi chạm trán {char:37}, hai vị tướng nổ ra màn đối đáp xuất sắc lúc giao chiến và bại trận.",
+            ),
+            "MB1_MB145",
+            65545,
+            category="interaction",
+        ),
+    ],
+    148: [
+        _fact(
+            ("Map 29 Imperial Ceasefire vs Renee", "第29章 グラナダでレネを攻撃しない", "Từ chối tấn công Renee ở Màn 29"),
+            (
+                "On Map 29, Imperial commander {char:148} and his forces refuse to attack {char:30}, urging her to flee the battlefield safely with {char:85}.",
+                "第29章グラナダ戦では、帝国指揮官{char:148}をはじめ帝国軍が{char:30}へ攻撃を仕掛けず、{char:85}と共に戦場を離れるよう促します。",
+                "Tại trận Granada Màn 29, chỉ huy {char:148} và quân Đế quốc không tấn công {char:30} mà khuyên cô mau rút lui an toàn cùng {char:85}.",
+            ),
+            "MB1_MB145",
+            4,
+            category="interaction",
+        ),
+    ],
+    143: [
+        _fact(
+            ("Survives Map 10 Defeat & Duels Old Friend Mintz", "第10章不死保護＆旧友ミンツとの戦闘会話", "Bất tử ở Màn 10 & Đấu thoại với bạn cũ Mintz"),
+            (
+                "During Map 10, {char:143} cannot be killed — any lethal blow forces a tactical retreat so he returns to command the Total War in Map 34. Fighting him with old comrade {char:28} also triggers a unique dialogue.",
+                "第10章の{char:143}は絶対に戦死しない保護が設定されており、撃破されても第34章へ向け撤退します。また旧友{char:28}で交戦すると専用の戦闘会話が発生します。",
+                "Ở Màn 10, {char:143} được bảo vệ không thể bị hạ sát hẳn — khi thua trận ông sẽ rút lui để tái xuất chỉ huy ở Màn 34. Giao chiến bằng bạn cũ {char:28} cũng mở ra thoại riêng.",
+            ),
+            "MB1_MB9",
+            1,
+            category="interaction",
+        ),
+    ],
+    239: [
+        _fact(
+            ("Cannot Be Killed During Map 31 Encounter", "第31章の初戦では撃破不可（生存保護）", "Không thể bị hạ gục hẳn trong lần gặp ở Màn 31"),
+            (
+                "During his early appearance in Map 31, dark bishop {char:239} cannot be slain in combat — lethal hits are prevented so he survives for his decisive stand in Map 37.",
+                "第31章に先行登場した際の{char:239}は戦闘で致命傷を受けない保護がかかっており、第37章の本決戦に向けて必ず生き延びます。",
+                "Trong lần chạm trán sớm ở Màn 31, {char:239} được bảo vệ bất tử trước các đòn kết liễu để sống sót tới trận quyết chiến tại Màn 37.",
+            ),
+            category="interaction",
+        ),
+    ],
+    77: [
+        _fact(
+            ("Map 34 Mid-Battle Recruitment by Mintz", "第34章 ミンツの説得による戦場寝返り", "Đổi phe giữa trận Màn 34 nhờ Mintz thuyết phục"),
+            (
+                "Arrives as enemy reinforcements in Map 34, but speaking with his old comrade {char:28} mid-battle convinces this veteran ballistician to defect immediately.",
+                "第34章で敵増援として出現しますが、旧友{char:28}で話しかけることで戦場の最中に味方へ寝返ります。",
+                "Xuất hiện làm quân tiếp viện địch ở Màn 34, nhưng khi bạn cũ {char:28} tới nói chuyện giữa trận, ông lập tức đổi phe gia nhập.",
+            ),
+            "MB1_MB44",
+            4,
+            category="interaction",
+        ),
+    ],
+    255: [
+        _fact(
+            ("Barrier Broken Only by the 4 Sacred Sword Bearers", "4聖剣の担い手による包囲でのみ結界が解除される", "Chỉ 4 chủ nhân Thánh kiếm vây quanh mới phá được kết giới"),
+            (
+                "In Map 40, {char:255}’s impenetrable barrier only shatters once {char:1} ({item:27}), {char:37} ({item:29}), {char:47} ({item:28}), and {char:49} ({item:30}) stand simultaneously on his four adjacent cardinal tiles.",
+                "第40章における{char:255}の絶対結界は、{char:1}（{item:27}）・{char:37}（{item:29}）・{char:47}（{item:28}）・{char:49}（{item:30}）の4名が上下左右の隣接マスへ同時に並ぶことで初めて解除されます。",
+                "Ở Màn 40, lớp kết giới bất khả xâm phạm của {char:255} chỉ vỡ tan khi {char:1} ({item:27}), {char:37} ({item:29}), {char:47} ({item:28}) và {char:49} ({item:30}) đồng thời đứng tại 4 ô kề xung quanh hắn.",
+            ),
+            category="interaction",
+        ),
+    ],
+    76: [
+        _fact(
+            ("Map 34 Vengeance Clash vs Runan", "第34章 リュナンに対する復讐の戦闘会話", "Đối đầu đòi trả thù Runan ở Màn 34"),
+            (
+                "Seeking vengeance for her uncle {char:147}, Princess {char:76} triggers a tense battlefield confrontation if she engages {char:1} in Map 34.",
+                "叔父{char:147}の仇を討つため第34章に出陣した{char:76}が{char:1}と対峙すると、痛切な専用会話が発生します。",
+                "Mang nỗi hận mất chú {char:147}, Công chúa {char:76} sẽ kích hoạt hội thoại đầy day dứt nếu giáp mặt {char:1} trên chiến trường Màn 34.",
+            ),
+            "MB1_MB44",
+            3,
+            category="interaction",
+        ),
+    ],
+    169: [
+        _fact(
+            ("Map 26A/B Confrontation vs Former Liege Runan", "第26章 主君リュナンとの対峙会話", "Đối mặt chủ cũ Runan ở Màn 26"),
+            (
+                "Facing his betrayed lord {char:1} in Castle Razelia triggers a sharp rebuke as {char:1} disowns him outright.",
+                "第26章ラゼリア戦でかつて仕えた{char:1}と対峙すると、裏切りを断罪する専用の戦闘会話が発生します。",
+                "Khi đối mặt chủ cũ {char:1} tại thành Razelia ở Màn 26, kẻ phản bội {char:169} bị {char:1} thẳng thừng cự tuyệt trong màn thoại riêng.",
+            ),
+            "MB1_MB18",
+            8,
+            category="interaction",
+        ),
+    ],
+    155: [
+        _fact(
+            ("Map 23 Salia Liberation Vengeance Clash vs Lionheart", "第23章 ライオンハートとの因縁の対決会話", "Quyết đấu định mệnh với Lionheart ở Màn 23"),
+            (
+                "Facing {char:25} at Old Castle Salia in Map 23 triggers a bitter confrontation settling 15 years of Salian betrayal.",
+                "第23章サリア古城で{char:25}と交戦すると、15年間に及ぶ簒奪の罪を問う専用の戦闘会話が発生します。",
+                "Khi giao chiến với {char:25} ở Thành cổ Salia Màn 23, cả hai kích hoạt đoạn đối thoại quyết liệt khép lại 15 năm phản quốc.",
+            ),
+            "MB1_MB122",
+            8,
+            category="interaction",
         ),
     ],
 }
@@ -3227,3 +3842,36 @@ def attach_character_lore(
             lore_obj["facts"] = facts
         ch["lore"] = lore_obj
     return quote_chars, total_quotes
+
+
+def sync_character_facts(chars_path: Path) -> tuple[int, int, int]:
+    """Sync CHARACTER_FACTS directly into static/data/characters.json without altering other fields."""
+    chars = json.loads(chars_path.read_text("utf-8"))
+    chars_with_facts = 0
+    total_facts = 0
+    total_interactions = 0
+    for ch in chars:
+        cid = int(ch["id"])
+        lore_obj = ch.setdefault("lore", {})
+        facts = CHARACTER_FACTS.get(cid)
+        if facts:
+            lore_obj["facts"] = facts
+            chars_with_facts += 1
+            total_facts += sum(1 for f in facts if f.get("category") != "interaction")
+            total_interactions += sum(1 for f in facts if f.get("category") == "interaction")
+        else:
+            lore_obj.pop("facts", None)
+    chars_path.write_text(json.dumps(chars, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return chars_with_facts, total_facts, total_interactions
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description="TRS character lore utilities")
+    parser.add_argument("--sync-facts", type=Path, help="Sync CHARACTER_FACTS into characters.json")
+    args = parser.parse_args()
+    if args.sync_facts:
+        c_cnt, f_cnt, i_cnt = sync_character_facts(args.sync_facts)
+        print(f"Synced facts into {args.sync_facts}: {c_cnt} characters ({f_cnt} facts, {i_cnt} interactions)")
+

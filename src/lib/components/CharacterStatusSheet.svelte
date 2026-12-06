@@ -991,7 +991,7 @@
 								: 'border-transparent text-trs-muted hover:bg-[#eee4c4] hover:text-trs-ink'}"
 						>
 							<Swords class="size-3" aria-hidden="true" />
-							<span>{loc({ en: 'Interactions', ja: '特殊イベント', vi: 'Tương tác' })} ({interactionFacts.length})</span>
+							<span>{loc({ en: 'Interactions', ja: '戦闘イベント', vi: 'Tương tác' })} ({interactionFacts.length})</span>
 						</button>
 					{/if}
 					{#if curatedFacts.length > 0}
@@ -1586,10 +1586,10 @@
 								<div class="flex items-center gap-1.5 font-display text-[11px] font-bold tracking-wide text-trs-heading uppercase">
 									{#if isInterTab}
 										<Swords class="size-3.5 text-[#9e2a2b]" aria-hidden="true" />
-										<span>{loc({ en: 'Special Battles & Character Interactions', ja: '特殊会話・固有イベント', vi: 'Sự kiện & Tương tác Đặc biệt' })}</span>
+										<span>{loc({ en: 'In-Battle Interactions & Special Duels', ja: '戦闘中の特殊イベント・会話', vi: 'Tương tác Chiến đấu & Đấu tay đôi' })}</span>
 									{:else}
 										<Sparkles class="size-3.5 text-[#c89a3c]" aria-hidden="true" />
-										<span>{loc({ en: 'Secrets & Curated Facts', ja: '秘話・豆知識', vi: 'Bí mật & Sự thật Nhân vật' })}</span>
+										<span>{loc({ en: 'Secrets, Event Chains & Facts', ja: '秘話・隠しイベント・豆知識', vi: 'Bí mật, Chuỗi sự kiện & Sự thật' })}</span>
 									{/if}
 								</div>
 								{#each activeItems as fact, fidx (fidx)}

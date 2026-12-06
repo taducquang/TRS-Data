@@ -698,20 +698,26 @@ def main() -> int:
     if len(sasha_steps) != 2 or sasha_steps[0].get("itemId") != 174 or sasha_steps[1].get("itemId") != 204:
         errors.append(f"characters.json: Sasha (5) expected 2-step promotion (item 174 -> 204), got {sasha_steps}")
 
-    # Curated Character Facts validation ({char:ID} refs & dialogueRef integrity)
+    # Curated Character Facts & Interactions validation ({char:ID} refs & dialogueRef integrity)
     fact_chars_cnt = 0
     fact_dlg_cache: dict[str, set[int]] = {}
+    fact_jargon_pat = re.compile(r"0x[0-9A-Fa-f]+|b_func_|D_800|SLPS_|TRS-Remake|\bflag\s+", re.IGNORECASE)
     for ch_f in chars:
         f_list = (ch_f.get("lore") or {}).get("facts") or []
         if not f_list:
             continue
         fact_chars_cnt += 1
         for fi, ft in enumerate(f_list):
+            f_cat = ft.get("category")
+            if f_cat not in (None, "fact", "interaction"):
+                errors.append(f"character#{ch_f['id']}.lore.facts[{fi}]: unexpected category {f_cat!r}")
             assert_trilingual_field(ft.get("title"), f"character#{ch_f['id']}.lore.facts[{fi}].title", errors)
             assert_trilingual_field(ft.get("text"), f"character#{ch_f['id']}.lore.facts[{fi}].text", errors)
             for lang_k in ("en", "ja", "vi"):
                 for fld in ("title", "text"):
                     txt_val = str((ft.get(fld) or {}).get(lang_k) or "")
+                    if fact_jargon_pat.search(txt_val):
+                        errors.append(f"character#{ch_f['id']}.lore.facts[{fi}].{fld}.{lang_k}: leaked ROM/decomp jargon in {txt_val!r}")
                     for cm in re.finditer(r"\{char:(\d+)\}", txt_val):
                         ref_cid = int(cm.group(1))
                         if ref_cid not in char_by_id:
@@ -733,6 +739,31 @@ def main() -> int:
                         fact_dlg_cache[dfid] = {int(e["recordId"]) for e in d_raw.get("entries", []) if not e.get("isMetadata") and e.get("recordId") is not None}
                     if dsid not in fact_dlg_cache[dfid]:
                         errors.append(f"character#{ch_f['id']}.lore.facts[{fi}]: missing recordId {dsid} in {dfid}")
+    # Facts vs Interactions categorization regression checks
+    for fonly_cid in (31, 65, 44, 1012):
+        flist = (char_by_id.get(fonly_cid, {}).get("lore") or {}).get("facts") or []
+        f_cnt = sum(1 for f in flist if f.get("category") != "interaction")
+        i_cnt = sum(1 for f in flist if f.get("category") == "interaction")
+        if f_cnt < 1 or i_cnt != 0:
+            errors.append(f"characters.json: #{fonly_cid} must have >=1 fact and 0 interactions, got facts={f_cnt}, interactions={i_cnt}")
+    for both_cid in (6, 12, 3, 4, 28, 74):
+        flist = (char_by_id.get(both_cid, {}).get("lore") or {}).get("facts") or []
+        f_cnt = sum(1 for f in flist if f.get("category") != "interaction")
+        i_cnt = sum(1 for f in flist if f.get("category") == "interaction")
+        if f_cnt < 1 or i_cnt < 1:
+            errors.append(f"characters.json: #{both_cid} must have >=1 fact AND >=1 interaction, got facts={f_cnt}, interactions={i_cnt}")
+    for inter_cid in (
+        12, 6, 162, 38, 14, 175, 9, 69, 18, 21, 74, 174, 3, 13, 19, 5,
+        24, 41, 35, 32, 30, 15, 34, 73, 143, 239, 1, 37, 47, 49, 255,
+    ):
+        flist = (char_by_id.get(inter_cid, {}).get("lore") or {}).get("facts") or []
+        i_cnt = sum(1 for f in flist if f.get("category") == "interaction")
+        if i_cnt < 1:
+            errors.append(f"characters.json: #{inter_cid} expected >=1 battle interaction, got {i_cnt}")
+    yoda_facts = (char_by_id.get(69, {}).get("lore") or {}).get("facts") or []
+    for y_idx, yf in enumerate(yoda_facts):
+        if (yf.get("dialogueRef") or {}).get("fileId") == "MB1_MB136":
+            errors.append(f"characters.json: #69 Yoda lore.facts[{y_idx}] still has copy-pasted MB1_MB136 Shigen/Vega duel ref")
     if fact_chars_cnt < 20:
         errors.append(f"characters.json: expected >=20 characters with curated lore.facts, got {fact_chars_cnt}")
     for req_fcid in (
