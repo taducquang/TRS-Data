@@ -84,6 +84,7 @@ const footprintCache = new Map<string, SpriteFootprint>();
 
 export interface SpriteFootprint {
 	footOffsetY: number;
+	attackFootOffsetY: number;
 	shadowOffsetX: number;
 	shadowRadiusX: number;
 	spriteHeight: number;
@@ -421,7 +422,11 @@ export function evaluateMotionAtTick(
  *  - Supports explicit step-index jumps (`nextStep - 1`), including skipping blank slots (Andrew BU565!).
  *  - `nextStep === 0` holds the current step (never disappearing on transition).
  */
-export function evaluateTrackAtTick(tr: AnimTrack, targetTick: number): TrackEvalState {
+export function evaluateTrackAtTick(
+	tr: AnimTrack,
+	targetTick: number,
+	mode: 'normal' | 'breathe' | 'ready' = 'normal'
+): TrackEvalState {
 	const empty: TrackEvalState = {
 		step: null,
 		stepIndex: 0,
@@ -437,16 +442,17 @@ export function evaluateTrackAtTick(tr: AnimTrack, targetTick: number): TrackEva
 
 	const steps = tr.steps;
 	const evalTick = Math.max(0, Math.floor(targetTick));
-	let stepIdx = 0;
-	let countdown = steps[0].durationTicks || 0;
+	const subLoopIdx = steps.findIndex((s) => Boolean((s.frameFlags || 0) & 0x04));
+	let stepIdx = mode === 'ready' && subLoopIdx >= 0 && subLoopIdx + 1 < steps.length ? subLoopIdx + 1 : 0;
+	let countdown = steps[stepIdx].durationTicks || 0;
 	const loopCounters = new Int32Array(steps.length);
 
-	let impact = Boolean((steps[0].frameFlags || 0) & 0x01);
-	let flash = Boolean((steps[0].frameFlags || 0) & 0x02);
-	let sfx = Boolean((steps[0].frameFlags || 0) & 0x08);
-	let pause = Boolean((steps[0].frameFlags || 0) & 0x10);
-	let clearTint = Boolean((steps[0].frameFlags || 0) & 0x20);
-	let dim = Boolean((steps[0].frameFlags || 0) & 0x40);
+	let impact = Boolean((steps[stepIdx].frameFlags || 0) & 0x01);
+	let flash = Boolean((steps[stepIdx].frameFlags || 0) & 0x02);
+	let sfx = Boolean((steps[stepIdx].frameFlags || 0) & 0x08);
+	let pause = Boolean((steps[stepIdx].frameFlags || 0) & 0x10);
+	let clearTint = Boolean((steps[stepIdx].frameFlags || 0) & 0x20);
+	let dim = Boolean((steps[stepIdx].frameFlags || 0) & 0x40);
 	let finished = false;
 
 	for (let t = 0; t < evalTick; t++) {
@@ -473,7 +479,9 @@ export function evaluateTrackAtTick(tr: AnimTrack, targetTick: number): TrackEva
 
 		// Sub-loop opcode (b_func_8014EBFC lines 28-39)
 		if (ff & 0x04) {
-			if (loopCounters[stepIdx] === 0) {
+			if (mode === 'breathe') {
+				nextIdx = Math.max(0, stepIdx - (cur.u4 ?? 0));
+			} else if (loopCounters[stepIdx] === 0) {
 				loopCounters[stepIdx] = cur.u3 ?? 0;
 				nextIdx = stepIdx - (cur.u4 ?? 0);
 			} else {
@@ -495,6 +503,9 @@ export function evaluateTrackAtTick(tr: AnimTrack, targetTick: number): TrackEva
 			if (nff & 0x10) pause = true;
 			if (nff & 0x20) clearTint = true;
 			if (nff & 0x40) dim = true;
+		} else if (mode === 'ready') {
+			// Hold final combat-ready unsheathe pose cleanly until approach begins
+			break;
 		} else {
 			finished = true;
 			break;
@@ -554,10 +565,14 @@ export function getScriptActiveMotionDx(
 ): number {
 	const sc = animJson?.scripts?.[scriptName] ?? animJson?.scripts?.['M0_0'];
 	if (!sc) return 0;
-	const totalDur = getScriptDurationTicks(animJson, sc.name || scriptName);
-	const evalTick = loop ? ((Math.floor(tick) % totalDur) + totalDur) % totalDur : Math.max(0, Math.floor(tick));
+	const resolvedName = sc.name || scriptName;
 	const primary = (sc.tracks ?? []).find((t) => t.active && t.steps?.length);
 	if (!primary?.motions?.length) return 0;
+	if (resolvedName === 'M0_0' && (primary.loopMotion ?? 0) === 0 && primary.motions.length >= 2) {
+		return evaluateMotionAtTick(primary.motions, 0, primary.splineMode ?? 0, 0).dx;
+	}
+	const totalDur = getScriptDurationTicks(animJson, resolvedName);
+	const evalTick = loop ? ((Math.floor(tick) % totalDur) + totalDur) % totalDur : Math.max(0, Math.floor(tick));
 	return evaluateMotionAtTick(primary.motions, evalTick, primary.splineMode ?? 0, primary.loopMotion ?? 0).dx;
 }
 
@@ -578,8 +593,10 @@ export function measureSpriteFootprint(
 	const cols = animJson?.cols ?? 8;
 	const pivY = animJson?.bset?.pivotY ?? 64;
 	const moveType = animJson?.bset?.moveType ?? 0;
+	const fallbackFootY = pivY >= 86 ? 46 : 34;
 	const fallback: SpriteFootprint = {
-		footOffsetY: pivY >= 86 ? 46 : 34,
+		footOffsetY: fallbackFootY,
+		attackFootOffsetY: fallbackFootY,
 		shadowOffsetX: 0,
 		shadowRadiusX: pivY >= 86 ? 30 : 18,
 		spriteHeight: 72,
@@ -660,9 +677,53 @@ export function measureSpriteFootprint(
 	const sMaxX = maxXLow >= minXLow ? maxXLow : maxXAll;
 	const spriteHeight = Math.max(24, maxY - minY + 1);
 	const isFloating = moveType === 3 || moveType === 8;
+	const footOffsetY = maxY - origin;
+
+	// Measure planted M1_0 attack claws/feet Y (crucial for flying dragons like BU565 whose tail hangs lower in M0_0 idle)
+	let attackFootOffsetY = footOffsetY;
+	const atkSc = animJson.scripts['M1_0'];
+	if (atkSc?.tracks?.length) {
+		cctx.clearRect(0, 0, size, size);
+		const atkActive = [...atkSc.tracks].filter((t) => t.active && t.steps?.length);
+		atkActive.sort((a, b) => ((b.stepCount ?? 0) - (a.stepCount ?? 0)) || (b.trackIndex - a.trackIndex));
+		let drewAtk = false;
+		for (const tr of atkActive) {
+			const st = evaluateTrackAtTick(tr, 0).step ?? tr.steps.find((s) => (s.flags & 0x01) !== 0);
+			if (!st || (st.flags & 0x01) === 0) continue;
+			const fi = st.frameIndex;
+			if (fi < 0 || fi >= (animJson.frameCount ?? 98)) continue;
+			cctx.drawImage(
+				sheetSource,
+				(fi % cols) * fw,
+				Math.floor(fi / cols) * fh,
+				fw,
+				fh,
+				origin - toSigned8(tr.anchorX),
+				origin - toSigned8(tr.anchorY),
+				fw,
+				fh
+			);
+			drewAtk = true;
+		}
+		if (drewAtk) {
+			const atkData = cctx.getImageData(0, 0, size, size).data;
+			let atkMaxY = -1;
+			for (let y = 0; y < size; y++) {
+				for (let x = 0; x < size; x++) {
+					if (atkData[(y * size + x) * 4 + 3] > 24) {
+						if (y > atkMaxY) atkMaxY = y;
+					}
+				}
+			}
+			if (atkMaxY >= 0) {
+				attackFootOffsetY = atkMaxY - origin;
+			}
+		}
+	}
 
 	const result: SpriteFootprint = {
-		footOffsetY: maxY - origin,
+		footOffsetY,
+		attackFootOffsetY,
 		shadowOffsetX: Math.round((sMinX + sMaxX) / 2 - origin),
 		shadowRadiusX: Math.max(13, Math.min(38, Math.round((sMaxX - sMinX + 1) * 0.44))),
 		spriteHeight,
@@ -695,6 +756,11 @@ export interface DrawBattleScriptOptions {
 	includeChained?: boolean;
 	loop?: boolean;
 	overrideOriginYOffset?: number;
+	idleMode?: 'breathe' | 'ready';
+	glowColor?: string | null;
+	glowIntensity?: number;
+	defenderOrigin?: { x: number; y: number } | null;
+	projectileScaleX?: number;
 }
 
 interface ResolvedRenderStep {
@@ -819,6 +885,9 @@ export function drawPs1BattleScript(
 	}
 
 	const totalDur = getScriptDurationTicks(animJson, script.name || scriptName);
+	const resolvedName = script.name || scriptName;
+	const evalMode: 'normal' | 'breathe' | 'ready' =
+		resolvedName === 'M0_0' ? (opts.idleMode ?? 'normal') : 'normal';
 	const rawTick = Math.max(0, Math.floor(tick));
 	const nonEmpty = animJson ? getNonEmptyFrames(sheetSource, animJson, fw, fh, cols, frameCount) : null;
 
@@ -828,9 +897,12 @@ export function drawPs1BattleScript(
 		if (!tr.active || !tr.steps?.length) continue;
 		// Tracks with explicit loops (like M0_0 idle) loop seamlessly over rawTick without modulo seams;
 		// non-looping idle/move tracks wrap cleanly when `opts.loop` is set.
+		const hasSubLoop = tr.steps.some((s) => Boolean((s.frameFlags || 0) & 0x04));
 		const trackTick =
-			opts.loop && !trackHasExplicitLoop(tr) ? rawTick % Math.max(1, totalDur) : rawTick;
-		const evalRes = evaluateTrackAtTick(tr, trackTick);
+			opts.loop && !trackHasExplicitLoop(tr) && !(evalMode !== 'normal' && hasSubLoop)
+				? rawTick % Math.max(1, totalDur)
+				: rawTick;
+		const evalRes = evaluateTrackAtTick(tr, trackTick, evalMode);
 		if (evalRes.finished) continue;
 		let st = evalRes.step;
 		if (st && (st.flags & 0x01) !== 0 && st.frameIndex >= 0 && st.frameIndex < frameCount) {
@@ -839,12 +911,16 @@ export function drawPs1BattleScript(
 				st = tr.trackIndex === 0 ? findNearestVisibleStep(tr, evalRes.stepIndex, frameCount, nonEmpty) : null;
 			}
 			if (st) {
+				// BU565 & all 18 Dragon Knights have unsynced non-looping wing splines in M0_0 (tr0 swings out 13px from tr1/2/3).
+				// Freeze M0_0 track motion at tick 0 when loopMotion===0 && >=2 points so dragon wings stay firmly attached.
+				const freezeIdleMotion =
+					resolvedName === 'M0_0' && (tr.loopMotion ?? 0) === 0 && (tr.motions?.length ?? 0) >= 2;
 				resolved.push({
 					track: tr,
 					step: st,
 					zOrder: tr.stepCount ?? 0,
 					chainOrder: 0,
-					motTick: trackTick
+					motTick: freezeIdleMotion ? 0 : trackTick
 				});
 			}
 		}
@@ -904,7 +980,7 @@ export function drawPs1BattleScript(
 		return b.track.trackIndex - a.track.trackIndex;
 	});
 
-	for (const { track, step: st, motTick } of resolved) {
+	for (const { track, step: st, chainOrder, motTick } of resolved) {
 		const frameIdx = st.frameIndex;
 		const col = frameIdx % cols;
 		const row = Math.floor(frameIdx / cols);
@@ -923,41 +999,92 @@ export function drawPs1BattleScript(
 		const hFlipStep = Boolean(st.flags & 0x40);
 		const vFlipStep = Boolean(st.flags & 0x80);
 		const isSemi = Boolean(st.flags & 0x04);
-		const isAdditive = Boolean(st.flags & 0x10);
+		const abr = (st.flags >> 4) & 0x03; // PS1 GPU ABR: 0=50/50, 1=add100%, 2=sub, 3=add25%
 		const multiCount = st.flags & 0x02 ? Math.max(1, st.u3 ?? 1) : 1;
 		const copyDx = st.flags & 0x02 ? toSigned8(st.u4 ?? 0) : 0;
 		const copyDy = st.flags & 0x02 ? toSigned8(st.u5 ?? 0) : 0;
 
+		const maxAbsDx =
+			chainOrder > 0 && track.motions?.length
+				? Math.max(0, ...track.motions.map((m) => Math.abs(m.dx || 0)))
+				: 0;
+		const isTargetImpact =
+			chainOrder > 0 &&
+			Boolean(opts.defenderOrigin) &&
+			(track.stepCount ?? 0) === 12 &&
+			maxAbsDx < 80 &&
+			(track.steps[0]?.durationTicks ?? 0) >= 40;
+		const baseOriginX = isTargetImpact && opts.defenderOrigin ? opts.defenderOrigin.x : originX;
+		const baseOriginY =
+			isTargetImpact && opts.defenderOrigin
+				? opts.defenderOrigin.y
+				: originY + (opts.overrideOriginYOffset ?? 0);
+		const projScaleX =
+			chainOrder > 0 && maxAbsDx >= 120 && opts.projectileScaleX && opts.projectileScaleX !== 1
+				? opts.projectileScaleX
+				: 1;
+		const effDx = mot.dx * projScaleX;
+
 		for (let copy = multiCount - 1; copy >= 0; copy--) {
-			const copyAlpha = copy === 0 ? 1 : Math.max(0.2, 1 - copy * 0.25);
-			ctx.save();
-			ctx.globalAlpha = (isSemi ? baseAlpha * 0.68 : baseAlpha) * copyAlpha;
-			if (isSemi && isAdditive) {
-				ctx.globalCompositeOperation = 'lighter';
-			}
-			if (opts.whiteFlash) {
-				ctx.filter = 'brightness(3.2) contrast(1.4)';
-			} else if (opts.filter) {
-				ctx.filter = opts.filter;
-			}
-
-			ctx.translate(Math.round(originX), Math.round(originY + (opts.overrideOriginYOffset ?? 0)));
-			if (flipX) ctx.scale(-1, 1);
-			if (mot.dx !== 0 || mot.dy !== 0 || copy > 0) {
-				ctx.translate(mot.dx + copy * copyDx, -mot.dy - copy * copyDy);
-			}
-			if (mot.rotRad !== 0) {
-				ctx.rotate(mot.rotRad);
-			}
-			if (scale !== 1) {
-				ctx.scale(scale, scale);
-			}
-			if (hFlipStep || vFlipStep) {
-				ctx.scale(hFlipStep ? -1 : 1, vFlipStep ? -1 : 1);
+			const copyAlpha = copy === 0 ? 1 : Math.max(0.18, 1 - copy * 0.28);
+			let blendComp: GlobalCompositeOperation = 'source-over';
+			let semiAlphaMult = 1;
+			if (isSemi) {
+				if (abr === 1) {
+					blendComp = 'lighter';
+					semiAlphaMult = 0.78;
+				} else if (abr === 2) {
+					blendComp = 'multiply';
+					semiAlphaMult = 0.42;
+				} else if (abr === 3) {
+					blendComp = 'lighter';
+					semiAlphaMult = 0.24;
+				} else {
+					semiAlphaMult = 0.52;
+				}
 			}
 
-			ctx.drawImage(sheetSource, sx, sy, fw, fh, -ax, -ay, fw, fh);
-			ctx.restore();
+			const drawPass = (isGlowPass: boolean) => {
+				ctx.save();
+				ctx.globalCompositeOperation = isGlowPass ? 'lighter' : blendComp;
+				ctx.globalAlpha = isGlowPass
+					? baseAlpha * copyAlpha * Math.min(0.65, (opts.glowIntensity ?? 0) * 0.45)
+					: baseAlpha * semiAlphaMult * copyAlpha;
+
+				if (opts.whiteFlash) {
+					ctx.filter = 'brightness(3.2) contrast(1.4)';
+				} else if (chainOrder === 0 && opts.glowColor && (opts.glowIntensity ?? 0) > 0.02) {
+					const gBlur = Math.max(2, Math.round(7 * (opts.glowIntensity ?? 1)));
+					const baseF = opts.filter ? `${opts.filter} ` : '';
+					ctx.filter = `${baseF}drop-shadow(0 0 ${gBlur}px ${opts.glowColor}) brightness(${(1 + 0.32 * (opts.glowIntensity ?? 1)).toFixed(2)})`;
+				} else if (opts.filter) {
+					ctx.filter = opts.filter;
+				}
+
+				ctx.translate(Math.round(baseOriginX), Math.round(baseOriginY));
+				if (flipX && !isTargetImpact) ctx.scale(-1, 1);
+				if (effDx !== 0 || mot.dy !== 0 || copy > 0) {
+					const dxSign = flipX && isTargetImpact ? -1 : 1;
+					ctx.translate((effDx + copy * copyDx) * dxSign, -mot.dy - copy * copyDy);
+				}
+				if (mot.rotRad !== 0) {
+					ctx.rotate(mot.rotRad);
+				}
+				if (scale !== 1) {
+					ctx.scale(scale, scale);
+				}
+				if (hFlipStep || vFlipStep) {
+					ctx.scale(hFlipStep ? -1 : 1, vFlipStep ? -1 : 1);
+				}
+
+				ctx.drawImage(sheetSource, sx, sy, fw, fh, -ax, -ay, fw, fh);
+				ctx.restore();
+			};
+
+			drawPass(false);
+			if (chainOrder === 0 && copy === 0 && !opts.whiteFlash && opts.glowColor && (opts.glowIntensity ?? 0) > 0.08) {
+				drawPass(true);
+			}
 		}
 	}
 }

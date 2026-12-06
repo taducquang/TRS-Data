@@ -347,23 +347,244 @@ export const SACRED_WEAPON_VFX: Record<number, SacredVfxProfile> = {
 	46: { primary: '#ffd659', secondary: '#fff5c4', skillBg: 'skill_BG16_EP1' }  // *Leda Spear
 };
 
-export function resolveSkillCutinBg(skillProcId: number | null, weaponId: number): string {
-	if (weaponId && SACRED_WEAPON_VFX[weaponId]) {
-		return SACRED_WEAPON_VFX[weaponId].skillBg;
+export function resolveSkillCutinBg(_skillProcId: number | null, _weaponId: number): string | null {
+	// Keep the actual battle stage background intact (never overwrite physical skills with dark-magic star BGs)
+	return null;
+}
+
+export interface SkillVisualProfile {
+	glowColor: string;
+	bannerColor: string;
+	bgDimAlpha: number;
+	cutinMs: number;
+}
+
+export const SKILL_VISUAL_PROFILES: Record<number, SkillVisualProfile> = {
+	0: { glowColor: '#4ade80', bannerColor: '#86efac', bgDimAlpha: 0.28, cutinMs: 380 }, // Earth Saint
+	1: { glowColor: '#f87171', bannerColor: '#fca5a5', bgDimAlpha: 0.34, cutinMs: 400 }, // Dragon Saint
+	2: { glowColor: '#fef08a', bannerColor: '#fde047', bgDimAlpha: 0.34, cutinMs: 400 }, // Heaven Saint
+	4: { glowColor: '#fb923c', bannerColor: '#fdba74', bgDimAlpha: 0.30, cutinMs: 380 }, // Blazing Wind
+	5: { glowColor: '#7dd3fc', bannerColor: '#7dd3fc', bgDimAlpha: 0, cutinMs: 280 }, // Gale
+	6: { glowColor: '#93c5fd', bannerColor: '#93c5fd', bgDimAlpha: 0, cutinMs: 0 }, // Big Shield
+	9: { glowColor: '#fde047', bannerColor: '#fde047', bgDimAlpha: 0, cutinMs: 300 }, // Continue (yellow glow, no dark BG)
+	10: { glowColor: '#c084fc', bannerColor: '#d8b4fe', bgDimAlpha: 0.36, cutinMs: 400 } // Rising Dragon
+};
+
+export function getSkillVisualProfile(skillProcId: number | null, isCrit: boolean): SkillVisualProfile {
+	if (skillProcId !== null && SKILL_VISUAL_PROFILES[skillProcId]) {
+		return SKILL_VISUAL_PROFILES[skillProcId];
 	}
-	switch (skillProcId) {
-		case 0:
-			return 'skill_BG16_EP1'; // Earth Saint (Sanctuary)
-		case 1:
-		case 10:
-			return 'skill_BG22_EP1'; // Dragon Saint / Rising Dragon
-		case 2:
-			return 'skill_BG14_EP1'; // Heaven Saint (Starlight)
-		case 4:
-			return 'skill_BG12_EP1'; // Blazing Wind (Sylph)
-		default:
-			return 'skill_BG40_EP1'; // Speedlines crit/skill
+	if (isCrit) {
+		return { glowColor: '#fef08a', bannerColor: '#fbbf24', bgDimAlpha: 0.26, cutinMs: 320 };
 	}
+	return { glowColor: '#fde047', bannerColor: '#7dd3fc', bgDimAlpha: 0, cutinMs: 280 };
+}
+
+/**
+ * Deterministic 32-bit PRNG (Mulberry32) so every duel can be exported & replayed bit-for-bit.
+ */
+export function createSeededRng(seed: number): () => number {
+	let state = seed >>> 0 || 1;
+	return () => {
+		state = (state + 0x6d2b79f5) >>> 0;
+		let t = state;
+		t = Math.imul(t ^ (t >>> 15), t | 1);
+		t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+		return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+	};
+}
+
+export interface DuelReplayPayload {
+	seed: number;
+	mode: DuelMode;
+	bg: string;
+	range: 1 | 2;
+	first: DuelSide;
+	forceCrit: boolean;
+	forceSkill: boolean;
+	left: FighterConfig;
+	right: FighterConfig;
+}
+
+export interface SavedDuelHistoryEntry {
+	id: string;
+	label: string;
+	code: string;
+	mode: DuelMode;
+	winner: DuelSide | null;
+	savedAt: number;
+}
+
+const DUEL_HISTORY_KEY = 'trs_duel_history';
+
+function packFighterCompact(f: FighterConfig): unknown[] {
+	const arr: unknown[] = [
+		f.charId,
+		f.classId,
+		f.level,
+		f.weaponId,
+		f.terrainId,
+		f.kills,
+		f.supportBonus,
+		f.charisma ? 1 : 0
+	];
+	if (f.customStats && Object.keys(f.customStats).length > 0) {
+		arr.push(f.spriteOverride || '', f.customStats);
+	} else if (f.spriteOverride) {
+		arr.push(f.spriteOverride);
+	}
+	return arr;
+}
+
+function unpackFighterCompact(raw: unknown): FighterConfig | null {
+	if (!Array.isArray(raw) || raw.length < 8) return null;
+	const charId = Number(raw[0]);
+	const classId = Number(raw[1]);
+	const level = clamp(Number(raw[2]) || 1, 1, 40);
+	const weaponId = Number(raw[3]);
+	const terrainId = clamp(Number(raw[4]) || 0, 0, 30);
+	const kills = clamp(Number(raw[5]) || 0, 0, 255);
+	const supportBonus = clamp(Number(raw[6]) || 0, 0, 50);
+	const charisma = Boolean(raw[7]);
+	if (!Number.isFinite(charId) || !Number.isFinite(classId) || !Number.isFinite(weaponId)) return null;
+	const spriteOverride = typeof raw[8] === 'string' ? raw[8] : '';
+	const customStats =
+		raw[9] && typeof raw[9] === 'object' && !Array.isArray(raw[9])
+			? (raw[9] as Partial<FighterStats>)
+			: undefined;
+	return {
+		charId,
+		classId,
+		level,
+		weaponId,
+		terrainId,
+		kills,
+		supportBonus,
+		charisma,
+		spriteOverride,
+		...(customStats ? { customStats } : {})
+	};
+}
+
+function bytesToBase64Url(bytes: Uint8Array): string {
+	let bin = '';
+	for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+	return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function base64UrlToBytes(b64u: string): Uint8Array | null {
+	try {
+		let b64 = b64u.replace(/-/g, '+').replace(/_/g, '/');
+		while (b64.length % 4) b64 += '=';
+		const bin = atob(b64);
+		const out = new Uint8Array(bin.length);
+		for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+		return out;
+	} catch {
+		return null;
+	}
+}
+
+export function encodeDuelReplay(payload: DuelReplayPayload): string {
+	const compact = [
+		1,
+		payload.seed >>> 0,
+		payload.mode === 'ko' ? 1 : 0,
+		payload.bg || 'BG01',
+		payload.range === 2 ? 2 : 1,
+		payload.first === 'right' ? 1 : 0,
+		(payload.forceCrit ? 1 : 0) | (payload.forceSkill ? 2 : 0),
+		packFighterCompact(payload.left),
+		packFighterCompact(payload.right)
+	];
+	const jsonStr = JSON.stringify(compact);
+	const bytes = new TextEncoder().encode(jsonStr);
+	return `TRS1-${bytesToBase64Url(bytes)}`;
+}
+
+export function decodeDuelReplay(raw: string): DuelReplayPayload | null {
+	const cleaned = raw.trim();
+	if (!cleaned.startsWith('TRS1-')) return null;
+	const bytes = base64UrlToBytes(cleaned.slice(5));
+	if (!bytes) return null;
+	try {
+		const parsed = JSON.parse(new TextDecoder().decode(bytes));
+		if (!Array.isArray(parsed) || parsed.length < 9 || parsed[0] !== 1) return null;
+		const seed = Number(parsed[1]) >>> 0;
+		const mode: DuelMode = parsed[2] === 1 ? 'ko' : 'round';
+		const bg = typeof parsed[3] === 'string' && /^BG[0-9A-Za-z_]+$/.test(parsed[3]) ? parsed[3] : 'BG01';
+		const range: 1 | 2 = parsed[4] === 2 ? 2 : 1;
+		const first: DuelSide = parsed[5] === 1 ? 'right' : 'left';
+		const flags = Number(parsed[6]) || 0;
+		const left = unpackFighterCompact(parsed[7]);
+		const right = unpackFighterCompact(parsed[8]);
+		if (!left || !right) return null;
+		return {
+			seed: seed || 1,
+			mode,
+			bg,
+			range,
+			first,
+			forceCrit: Boolean(flags & 1),
+			forceSkill: Boolean(flags & 2),
+			left,
+			right
+		};
+	} catch {
+		return null;
+	}
+}
+
+export function loadDuelHistory(): SavedDuelHistoryEntry[] {
+	if (typeof document === 'undefined') return [];
+	const parseList = (raw: string | null): SavedDuelHistoryEntry[] | null => {
+		if (!raw) return null;
+		try {
+			const parsed = JSON.parse(raw);
+			if (!Array.isArray(parsed)) return null;
+			return parsed.filter(
+				(e): e is SavedDuelHistoryEntry =>
+					Boolean(e && typeof e.id === 'string' && typeof e.code === 'string' && decodeDuelReplay(e.code))
+			);
+		} catch {
+			return null;
+		}
+	};
+
+	const prefix = `${DUEL_HISTORY_KEY}=`;
+	for (const part of document.cookie.split(';')) {
+		const trimmed = part.trim();
+		if (trimmed.startsWith(prefix)) {
+			try {
+				const fromCookie = parseList(decodeURIComponent(trimmed.slice(prefix.length)));
+				if (fromCookie && fromCookie.length > 0) return fromCookie;
+			} catch {
+				// fallback to localStorage below
+			}
+		}
+	}
+
+	try {
+		return parseList(localStorage.getItem(DUEL_HISTORY_KEY)) ?? [];
+	} catch {
+		return [];
+	}
+}
+
+export function saveDuelHistory(entries: SavedDuelHistoryEntry[]): void {
+	if (typeof document === 'undefined') return;
+	const capped = entries.slice(0, 10);
+	try {
+		localStorage.setItem(DUEL_HISTORY_KEY, JSON.stringify(capped));
+	} catch {
+		// ignore quota errors
+	}
+	const forCookie = [...capped];
+	while (forCookie.length > 0 && encodeURIComponent(JSON.stringify(forCookie)).length > 3200) {
+		forCookie.pop();
+	}
+	const encoded = encodeURIComponent(JSON.stringify(forCookie));
+	document.cookie = `${DUEL_HISTORY_KEY}=${encoded}; SameSite=Lax; path=/; max-age=31536000`;
 }
 
 const COMBAT_PROC_SKILL_IDS = [0, 1, 2, 4, 10] as const; // Earth, Dragon, Heaven, Blazing Wind, Rising Dragon
@@ -784,8 +1005,10 @@ export function simulateDuel(
 		params?: MechanicsCalculatorParams;
 		forceCrit?: boolean;
 		forceSkill?: boolean;
+		seed?: number;
 	}
 ): {
+	seed: number;
 	strikes: DuelStrike[];
 	finalLeftHp: number;
 	finalRightHp: number;
@@ -793,6 +1016,11 @@ export function simulateDuel(
 	rightDullahanUsed: boolean;
 	winner: DuelSide | null;
 } {
+	const seed =
+		options.seed !== undefined
+			? options.seed >>> 0 || 1
+			: ((Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0) || 1;
+	const rng = createSeededRng(seed);
 	const params = options.params ?? DEFAULT_DUEL_PARAMS;
 	const state: Record<DuelSide, SimulateSideInput & { curHp: number; dullahanUsed: boolean }> = {
 		left: { ...leftInput, curHp: leftInput.stats.hp, dullahanUsed: Boolean(leftInput.dullahanUsed) },
@@ -808,9 +1036,14 @@ export function simulateDuel(
 	let forcedSkillUsed = false;
 	const atkSwingCount: Record<DuelSide, number> = { left: 0, right: 0 };
 
-	const roll100 = () => Math.floor(Math.random() * 100);
+	const roll100 = () => Math.floor(rng() * 100);
 
-	const runSingleAttack = (round: number, atkSide: DuelSide, defSide: DuelSide) => {
+	const runSingleAttack = (
+		round: number,
+		atkSide: DuelSide,
+		defSide: DuelSide,
+		overrideTriggerSkillId: number | null = null
+	) => {
 		const atk = state[atkSide];
 		const def = state[defSide];
 		if (atk.curHp <= 0 || def.curHp <= 0) return;
@@ -848,24 +1081,36 @@ export function simulateDuel(
 		// Check offensive combat skill proc
 		let skillProcId: number | null = null;
 		let skillProcName: LocalizedText | null = null;
-		if (hit && !def.skills.includes(7)) {
+		let triggerForcedContinue = false;
+		if (!def.skills.includes(7)) {
 			const available = atk.skills.filter((id) => (COMBAT_PROC_SKILL_IDS as readonly number[]).includes(id));
 			if (isForcedSkill) {
-				const chosen = available[0] ?? (atk.skills.includes(9) ? 9 : 2);
+				const chosen = available[0] ?? (atk.skills.includes(9) ? 9 : atk.skills.includes(5) ? 5 : 2);
 				skillProcId = chosen;
-				skillProcName = options.skillsById.get(chosen)?.name ?? {
-					en: 'Heaven Saint',
-					ja: '天聖星',
-					vi: 'Thiên Thánh'
-				};
+				skillProcName =
+					options.skillsById.get(chosen)?.name ??
+					(chosen === 9
+						? { en: 'Continue', ja: '連続', vi: 'Liên kích' }
+						: { en: 'Heaven Saint', ja: '天聖星', vi: 'Thiên Thánh' });
+				if (chosen === 9) triggerForcedContinue = true;
 				forcedSkillUsed = true;
-			} else if (available.length > 0) {
+			} else if (hit && available.length > 0) {
 				const procRate = clamp(Math.max(0, atk.stats.skl - def.stats.skl) + 3, 3, 100);
 				if (roll100() < procRate) {
 					skillProcId = available[0];
 					skillProcName = options.skillsById.get(skillProcId)?.name ?? null;
 				}
 			}
+		}
+		if (skillProcId === null && overrideTriggerSkillId !== null) {
+			skillProcId = overrideTriggerSkillId;
+			skillProcName =
+				options.skillsById.get(overrideTriggerSkillId)?.name ??
+				(overrideTriggerSkillId === 9
+					? { en: 'Continue', ja: '連続', vi: 'Liên kích' }
+					: overrideTriggerSkillId === 5
+						? { en: 'Gale', ja: '疾風', vi: 'Tật Phong' }
+						: null);
 		}
 		if (isForcedCrit) forcedCritUsed = true;
 
@@ -897,7 +1142,7 @@ export function simulateDuel(
 			}
 			const appliedDef = skillProcId === 1 || skillProcId === 10 ? 0 : effDef;
 			let dmgVal = crit ? forecast.critDmg : Math.max(0, baseRaw - appliedDef);
-			if (skillProcId !== null && crit) {
+			if (skillProcId !== null && (COMBAT_PROC_SKILL_IDS as readonly number[]).includes(skillProcId) && crit) {
 				dmgVal = Math.max(0, baseRaw * 2 - appliedDef);
 			}
 			if (shieldProc) {
@@ -931,8 +1176,10 @@ export function simulateDuel(
 		}
 
 		const swingIdx = atkSwingCount[atkSide]++;
+		const isMajorProc =
+			skillProcId !== null && (COMBAT_PROC_SKILL_IDS as readonly number[]).includes(skillProcId);
 		const scriptName: DuelStrike['scriptName'] =
-			skillProcId !== null || crit ? 'M1_8' : swingIdx % 2 === 1 ? 'M1_1' : 'M1_0';
+			isMajorProc || crit ? 'M1_8' : swingIdx % 2 === 1 ? 'M1_1' : 'M1_0';
 
 		// Build localized summary log
 		const tagPartsEn: string[] = [];
@@ -970,9 +1217,9 @@ export function simulateDuel(
 
 		const log: LocalizedText = !hit
 			? {
-					en: `${atk.name.en} attacks — ${def.name.en} dodges! (Roll ${rollHit} ≥ ${forecast.hit}%)`,
-					ja: `${atk.name.ja}の攻撃 — ${def.name.ja}が回避！（乱数 ${rollHit} ≧ ${forecast.hit}%）`,
-					vi: `${atk.name.vi} tấn công — ${def.name.vi} né được! (Roll ${rollHit} ≥ ${forecast.hit}%)`
+					en: `${atk.name.en} attacks — ${def.name.en} dodges! (Roll ${rollHit} ≥ ${forecast.hit}%)${suffixEn}`,
+					ja: `${atk.name.ja}の攻撃 — ${def.name.ja}が回避！（乱数 ${rollHit} ≧ ${forecast.hit}%）${suffixJa}`,
+					vi: `${atk.name.vi} tấn công — ${def.name.vi} né được! (Roll ${rollHit} ≥ ${forecast.hit}%)${suffixVi}`
 				}
 			: {
 					en: `${atk.name.en} strikes ${def.name.en} for ${damage} dmg${suffixEn}.`,
@@ -1003,13 +1250,20 @@ export function simulateDuel(
 			defHpAfter,
 			log
 		});
+
+		return triggerForcedContinue;
 	};
 
-	const runBraveBundle = (round: number, atkSide: DuelSide, defSide: DuelSide) => {
+	const runBraveBundle = (
+		round: number,
+		atkSide: DuelSide,
+		defSide: DuelSide,
+		vantageSkillId: number | null = null
+	) => {
 		const w = state[atkSide].weapon;
 		const count = w && BRAVE_WEAPON_IDS.has(w.id) ? 2 : 1;
 		for (let i = 0; i < count; i++) {
-			runSingleAttack(round, atkSide, defSide);
+			const forcedCont = runSingleAttack(round, atkSide, defSide, i === 0 ? vantageSkillId : null);
 			// Continue (#9) bonus strike check
 			if (
 				state[atkSide].curHp > 0 &&
@@ -1018,8 +1272,8 @@ export function simulateDuel(
 				!state[defSide].skills.includes(7)
 			) {
 				const atkAS = state[atkSide].stats.agi - (w?.weight ?? 0);
-				if (roll100() < clamp(atkAS, 0, 100)) {
-					runSingleAttack(round, atkSide, defSide);
+				if (forcedCont || roll100() < clamp(atkAS, 0, 100)) {
+					runSingleAttack(round, atkSide, defSide, 9);
 				}
 			}
 		}
@@ -1046,7 +1300,7 @@ export function simulateDuel(
 			roll100() < clamp(respAS, 0, 100);
 
 		if (respGaleFirst) {
-			runBraveBundle(round, respSide, initSide);
+			runBraveBundle(round, respSide, initSide, 5);
 			if (state[initSide].curHp > 0 && state[respSide].curHp > 0) {
 				runBraveBundle(round, initSide, respSide);
 			}
@@ -1073,6 +1327,7 @@ export function simulateDuel(
 		state.left.curHp <= 0 ? 'right' : state.right.curHp <= 0 ? 'left' : null;
 
 	return {
+		seed,
 		strikes,
 		finalLeftHp: state.left.curHp,
 		finalRightHp: state.right.curHp,
