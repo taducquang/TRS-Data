@@ -1739,6 +1739,9 @@ def main() -> int:
     salia_arsos = salia_places.get("salia_arsos") or {}
     if salia_arsos.get("accessible") is not False or salia_arsos.get("mapId") is not None or (salia_arsos.get("x"), salia_arsos.get("y")) != (47.5, 34.4):
         errors.append(f"regions.json: salia.salia_arsos expected accessible=False mapId=None at (47.5, 34.4), got {salia_arsos}")
+    salia_ruin = salia_places.get("salia_unnamed_ruin") or {}
+    if salia_ruin.get("accessible") is not False or salia_ruin.get("mapId") is not None or (salia_ruin.get("x"), salia_ruin.get("y")) != (51.0, 20.9):
+        errors.append(f"regions.json: salia.salia_unnamed_ruin expected accessible=False mapId=None at (51.0, 20.9), got {salia_ruin}")
 
     # 11. Size budgets (<250 MB total static/, <25 MB max single file)
     total_bytes = 0

@@ -727,6 +727,30 @@
           "characterIds": []
         },
         {
+          "id": "salia_unnamed_ruin",
+          "kind": "shrine",
+          "accessible": false,
+          "mapId": null,
+          "x": 51.0,
+          "y": 20.9,
+          "name": {
+            "en": "Unnamed Northern Ruin",
+            "ja": "名称不明の山岳遺跡",
+            "vi": "Di tích núi phía Bắc (Chưa rõ tên)"
+          },
+          "note": {
+            "en": "Inaccessible: painted mountain ruin/gate between the Bridge of Seals and the Temple of Salia with no in-game name, ROM node, dialogue, or lore information.",
+            "ja": "進入不可：封印の橋と炎の神殿のあいだの街道上に描かれた山岳遺跡。ゲーム内名称・ROMノード・会話・設定資料のいずれも存在せず詳細不明です。",
+            "vi": "Chưa thể tới: di tích/cổng núi được vẽ trên con đường giữa Cầu Phong Ấn và Thần điện Lửa; không có tên trong game, nút ROM, hội thoại hay thông tin cốt truyện nào."
+          },
+          "fact": {
+            "en": "No ROM node exists here in SLPS_031.77 (D_800B3B08) or G.BIN; distinct from cut Arsos Village (#91) in the southern forest.",
+            "ja": "SLPS_031.77（D_800B3B08）およびG.BINにノード定義なし。南部の森にある未使用ノード「アルソス村」（#91）とは別の無名背景イラストです。",
+            "vi": "Không có nút ROM nào tại vị trí này trong SLPS_031.77 (D_800B3B08) hay G.BIN; tách biệt với nút bị cắt Làng Arsos (#91) ở khu rừng phía nam."
+          },
+          "characterIds": []
+        },
+        {
           "id": "salia_temple",
           "kind": "shrine",
           "accessible": true,
