@@ -1480,6 +1480,9 @@
 		'skills-guilds': 'skills',
 		'secret-shops': 'shops',
 		'arena-locations': 'arenas',
+		'arena-rules': 'arenas',
+		'arena-enemies': 'arenas',
+		'arena-tips': 'arenas',
 		'morse-overview': 'morse',
 		'morse-floors': 'morse',
 		'morse-skirmishes': 'morse',
@@ -1680,6 +1683,30 @@
 		{/if}
 		<span>{it ? loc(it.name) : fallback}</span>
 	</a>
+{/snippet}
+
+{#snippet hoverItemChip(iid: number, fallback: string)}
+	{@const it = itemMap.get(iid)}
+	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+	<span
+		role="group"
+		tabindex="0"
+		onmouseenter={(e) => it && showItemHover(it, e)}
+		onmousemove={moveItemHover}
+		onmouseleave={hideItemHover}
+		onfocus={(e) => it && showItemHover(it, e)}
+		onblur={hideItemHover}
+		class="inline-flex cursor-help items-center gap-1.5 rounded-md border border-trs-border bg-trs-surface px-2 py-0.5 align-middle text-xs font-semibold text-trs-heading transition hover:border-trs-gold focus:ring-2 focus:ring-trs-gold/50 focus:outline-none"
+	>
+		{#if it}
+			<span
+				class="pixelated inline-block shrink-0 rounded bg-[#efe4c2]"
+				style={spriteIconStyle(itemIconIndex(it), 1)}
+				aria-hidden="true"
+			></span>
+		{/if}
+		<span>{it ? loc(it.name) : fallback}</span>
+	</span>
 {/snippet}
 
 {#snippet wholeMapWithPins(mapId: string, pins: MapPinSpec[])}
@@ -3797,6 +3824,373 @@
 								<p class="text-xs leading-snug text-trs-muted">{loc(ar.note)}</p>
 							</div>
 						{/each}
+					</div>
+				</section>
+
+				<!-- 2. Arena Rules, Wagers, Turn Order & Entry Restrictions -->
+				<section id="arena-rules" class="trs-card scroll-mt-24 space-y-4 p-5">
+					<div class="flex items-center gap-2 border-b border-trs-border pb-3">
+						<Swords class="size-5 text-trs-gold-strong" aria-hidden="true" />
+						<div>
+							<h2 class="font-display text-lg font-bold text-trs-heading">
+								{loc({
+									en: 'How the Arena Works & Entry Preparation',
+									ja: '闘技場の仕組みと挑戦前の準備',
+									vi: 'Cơ chế Đấu trường & Chuẩn bị Trước khi Vào'
+								})}
+							</h2>
+							<p class="text-xs text-trs-muted">
+								{loc({
+									en: 'Understand wagers, turn priority, lifelines, and why a unit may be refused entry.',
+									ja: '参加費・先制判定・命綱アイテム・入場制限を事前に確認しておきましょう。',
+									vi: 'Nắm rõ tiền cược, thứ tự đánh trước, vật phẩm cứu mạng và các điều kiện bị từ chối vào đấu trường.'
+								})}
+							</p>
+						</div>
+					</div>
+
+					<div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+						<!-- Core Rules & Combat Order -->
+						<div class="space-y-3 rounded-xl border border-trs-border bg-trs-surface p-4 text-xs leading-relaxed text-trs-ink">
+							<h3 class="font-display text-sm font-bold text-trs-heading">
+								{loc({
+									en: 'Combat Flow, Wagers & Permadeath Lifelines',
+									ja: '基本ルール・賭け金・死亡対策',
+									vi: 'Luật Đấu, Tiền Cược & Vật Phẩm Bảo Hiểm'
+								})}
+							</h3>
+							<ul class="list-disc space-y-2 pl-4">
+								<li>
+									<strong>{loc({ en: 'Wager & Payout:', ja: '参加費と賞金:', vi: 'Tiền cược & Thưởng:' })}</strong>
+									{loc({
+										en: ' Entry fee equals your unit’s Combat Rating (W.P.) × 5. Winning refunds your wager plus Enemy W.P. × 5.',
+										ja: ' 参加費は自軍ユニットの戦闘力 (W.P.) × 5。勝利すると「参加費 + 敵のW.P. × 5」を獲得できます。',
+										vi: ' Tiền vào cửa bằng Chỉ số chiến đấu (W.P.) của bạn × 5. Thắng nhận lại tiền cược cộng thêm W.P. địch × 5.'
+									})}
+								</li>
+								<li>
+									<strong>{loc({ en: 'First Strike Priority:', ja: '先手判定:', vi: 'Quyền Đánh Trước:' })}</strong>
+									{loc({
+										en: ' Higher MOV attacks first → ties break by higher Attack Speed → ties go to the Player.',
+										ja: ' 移動力 (Mv) が高い方が先制 → 同値なら攻速が高い方 → それも同じならプレイヤーが先手です。',
+										vi: ' Bên có MOV cao hơn đánh trước → bằng MOV thì xét Tốc độ đánh (AS) → vẫn bằng thì người chơi đánh trước.'
+									})}
+								</li>
+								<li>
+									<strong>{loc({ en: 'Equipment & Rerolls:', ja: '装備消耗とやり直し:', vi: 'Hao mòn Vũ khí & Đổi đối thủ:' })}</strong>
+									{loc({
+										en: ' Fights consume your own equipped weapon & shield durability. Press Cancel on the wager preview to reroll bad matchups, quit between matches, or reach 10 turns for an automatic draw (wager refunded).',
+										ja: ' 自前の武器・盾を使い、通常戦闘と同じく耐久が減ります。対戦前の金額画面でキャンセルを押せば敵の再抽選や棄権ができ、10ターン経過で強制引き分け（参加費返還）になります。',
+										vi: ' Dùng chính vũ khí và khiên đang mang (giảm độ bền như bình thường). Nhấn Hủy ở màn hình cược để đổi đối thủ khác, rút lui giữa các trận, hoặc qua 10 lượt sẽ tự động hòa và hoàn tiền.'
+									})}
+								</li>
+								<li>
+									<strong>{loc({ en: 'Permadeath & Lifelines:', ja: 'ロスト対策:', vi: 'Chết vĩnh viễn & Cứu nguy:' })}</strong>
+									{loc({
+										en: ' Falling inside the Arena permanently kills the unit unless carrying ',
+										ja: ' 敗北すると通常通りロストします。ただし ',
+										vi: ' Thua trận sẽ chết vĩnh viễn trừ khi mang theo '
+									})}
+									{@render hoverItemChip(132, 'Miracle Charm')}
+									{loc({
+										en: ' (survives 1 fatal blow) or ',
+										ja: ' （致死ダメージを1度耐える）か ',
+										vi: ' (chặn tử vong 1 lần) hoặc '
+									})}
+									{@render hoverItemChip(131, 'Elixir')}
+									{loc({
+										en: ' (auto-activates to force a draw & refund your bet).',
+										ja: ' （発動すると強制引き分け＋参加費返還）で保険をかけられます。',
+										vi: ' (tự kích hoạt để xử hòa và hoàn lại tiền cược).'
+									})}
+								</li>
+							</ul>
+						</div>
+
+						<!-- Entry Restrictions -->
+						<div class="space-y-3 rounded-xl border border-trs-crimson/35 bg-[#f6e8e4]/70 p-4 text-xs leading-relaxed text-trs-ink">
+							<div class="flex items-center gap-2">
+								<AlertTriangle class="size-4 shrink-0 text-trs-crimson" aria-hidden="true" />
+								<h3 class="font-display text-sm font-bold text-trs-crimson">
+									{loc({
+										en: 'Why the Arena Refuses Certain Units',
+										ja: '闘技場に入場できない（断られる）条件',
+										vi: 'Các Trường Hợp Bị Từ Chối Vào Đấu Trường'
+									})}
+								</h3>
+							</div>
+							<ul class="list-disc space-y-2 pl-4">
+								<li>
+									<strong>{loc({ en: 'Holding *Dullahan:', ja: '☆デュラハン所持:', vi: 'Đang giữ *Dullahan:' })}</strong>
+									{loc({ en: ' Carrying ', ja: ' ', vi: ' Mang theo ' })}
+									{@render hoverItemChip(23, '*Dullahan')}
+									{loc({
+										en: ' (e.g., Shigen) blocks Arena entry completely to prevent infinite auto-revives.',
+										ja: ' を所持していると自動蘇生防止のため入場を拒否されます。',
+										vi: ' (như Shigen) sẽ bị cấm vào đấu trường để tránh hồi sinh vô hạn.'
+									})}
+								</li>
+								<li>
+									<strong>{loc({ en: 'Knowing the Mug Skill:', ja: 'スキル「すりとる」習得者:', vi: 'Có kỹ năng Mug:' })}</strong>
+									{loc({ en: ' Any unit with ', ja: ' ', vi: ' Nhân vật sở hữu ' })}
+									<SkillBadge skillId={18} skill={skillMap.get(18) ?? null} compact={true} />
+									{loc({
+										en: ' (or Bandit-flag thieves such as Maerchen / Bud) cannot enter the Arena.',
+										ja: ' を持つユニットは闘技場を利用できません。',
+										vi: ' không được phép tham gia thi đấu.'
+									})}
+								</li>
+								<li>
+									<strong>{loc({ en: 'Unusable or Non-Counter Weapons:', ja: '反撃不可の武器:', vi: 'Vũ khí không thể phản đòn:' })}</strong>
+									{loc({
+										en: ' Entering unarmed, equipping only a staff, or equipping a weapon that cannot fight back at Arena range disqualifies the unit.',
+										ja: ' 武器未装備・杖のみ・反撃できない武器を装備していると参加できません。',
+										vi: ' Không có vũ khí, chỉ cầm gậy phép, hoặc cầm vũ khí không thể đánh trả sẽ bị từ chối.'
+									})}
+								</li>
+								<li>
+									<strong>{loc({ en: 'Combat Rating (W.P.) Ceiling / Floor:', ja: '戦闘力 (W.P.) の上限・下限:', vi: 'Giới hạn W.P. quá cao hoặc quá thấp:' })}</strong>
+									{loc({
+										en: ' Units whose stats + weapon push W.P. too high (~600+ W.P.) or too low cannot be matched — equip a lighter Iron/Slim weapon to lower W.P. if turned away.',
+										ja: ' 強すぎても弱すぎても対戦相手が見つからず断られます（目安 W.P. 600前後が上限）。軽い鉄武器に持ち替えると入れる場合があります。',
+										vi: ' Chỉ số + vũ khí đẩy W.P. vượt ngưỡng (~600+ W.P.) hoặc quá yếu sẽ không tìm được đối thủ — hãy đổi sang vũ khí nhẹ hơn để hạ W.P.'
+									})}
+								</li>
+							</ul>
+						</div>
+					</div>
+				</section>
+
+				<!-- 3. Arena Enemy Classes, Danger Matchups & Random Enemy Skills -->
+				<section id="arena-enemies" class="trs-card scroll-mt-24 space-y-4 p-5">
+					<div class="flex items-center gap-2 border-b border-trs-border pb-3">
+						<Award class="size-5 text-trs-gold-strong" aria-hidden="true" />
+						<div>
+							<h2 class="font-display text-lg font-bold text-trs-heading">
+								{loc({
+									en: 'Arena Enemy Types, Dangerous Matchups & Random Skills',
+									ja: '出現する敵クラス・危険な相手・ランダムスキル',
+									vi: 'Các Loại Địch, Kèo Nguy Hiểm & Kỹ Năng Địch Trong Đấu Trường'
+								})}
+							</h2>
+							<p class="text-xs text-trs-muted">
+								{loc({
+									en: 'Opponents scale to your unit’s Combat Rating and can roll dangerous extra skills and defensive shields.',
+									ja: '対戦相手は味方のW.P.に比例して変化し、兵種スキルに加えて確率で追加スキルや盾を装備します。',
+									vi: 'Đối thủ thay đổi theo W.P. của bạn và có thể ngẫu nhiên mang thêm kỹ năng phụ lẫn khiên phòng thủ.'
+								})}
+							</p>
+						</div>
+					</div>
+
+					<div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+						<!-- Enemy Classes & Matchups -->
+						<div class="space-y-3 rounded-xl border border-trs-border bg-trs-surface p-4 text-xs leading-relaxed text-trs-ink">
+							<h3 class="font-display text-sm font-bold text-trs-heading">
+								{loc({
+									en: 'Enemy Scaling, Best Targets & Classes to Cancel',
+									ja: '敵の強さ・狙い目クラス・避けるべき相手',
+									vi: 'Quy Luật Địch, Mục Tiêu Ngon Ăn & Kèo Cần Bỏ Qua'
+								})}
+							</h3>
+							<ul class="list-disc space-y-2 pl-4">
+								<li>
+									<strong>{loc({ en: 'Matchmaking Scaling:', ja: '敵の強さの決定方法:', vi: 'Cách chọn sức mạnh địch:' })}</strong>
+									{loc({
+										en: ' Opponents are generated around 100–200 W.P. below your unit’s current W.P. Low-W.P. units fight unpromoted classes (Fighters, Soldiers, Mercenaries, Archers, Cavaliers, Armor Knights, Mages); high-W.P. units face promoted classes (Heroes, Swordmasters, Paladins, Gold Knights, Generals, Dragon Knights, Sages).',
+										ja: ' 概ね自軍より W.P. が 100〜200 低い相手が選出されます。序盤は下級職中心、W.P. が上がるとソードマスター・ドラゴンナイト・ジェネラル・賢者などの上級職が登場します。',
+										vi: ' Địch thường có W.P. thấp hơn bạn khoảng 100–200 điểm. W.P. thấp gặp lớp sơ cấp (Fighter, Mercenary, Armor Knight, Mage...); W.P. cao sẽ gặp lớp thăng chức (Swordmaster, Gold Knight, General, Dragon Knight, Sage...).'
+									})}
+								</li>
+								<li>
+									<strong>{loc({ en: 'Cancel & Reroll These Matchups:', ja: 'キャンセル推奨の危険な相手:', vi: 'Kèo Nguy Hiểm Nên Bấm Hủy Đổi Trận:' })}</strong>
+									{loc({
+										en: ' Skip Mages & Sages if your unit has low MAG (tomes pierce DEF), Swordmasters (high Avoid + lethal Crit bonuses), and high-MOV Gold Knights / Paladins (hit first + burst damage).',
+										ja: ' 魔防の低いユニットにとっての魔道士・賢者、高回避・高必殺のソードマスター、先制・高火力のゴールドナイトは事故率が高いためキャンセルして再抽選しましょう。',
+										vi: ' Tránh Pháp sư / Hiền giả (đánh xuyên Giáp), Swordmaster (Né & Chí mạng rất cao), và Gold Knight / Paladin (MOV cao đánh trước, sát thương mạnh).'
+									})}
+								</li>
+								<li>
+									<strong>{loc({ en: 'Best Safe Matchups:', ja: '安全な狙い目:', vi: 'Mục Tiêu An Toàn Nhất:' })}</strong>
+									{loc({
+										en: ' Target slow Armor Knights, Soldiers, or Fighters that you double easily with accurate or armor-effective weapons.',
+										ja: ' 鈍足で追撃しやすいアーマーナイトや斧戦士などは命中も安定し、安全に撃破数を稼げます。',
+										vi: ' Ưu tiên Armor Knight, Soldier hoặc Fighter chậm chạp để dễ dàng đánh đôi và hạ gục nhanh.'
+									})}
+								</li>
+							</ul>
+						</div>
+
+						<!-- Enemy Skills & Shields -->
+						<div class="space-y-3 rounded-xl border border-trs-border bg-trs-surface p-4 text-xs leading-relaxed text-trs-ink">
+							<h3 class="font-display text-sm font-bold text-trs-heading">
+								{loc({
+									en: 'Random Enemy Arena Skills & Bonus Shields',
+									ja: '敵が所持する追加スキル・装備盾の確率',
+									vi: 'Tỷ Lệ Kỹ Năng Ngẫu Nhiên & Khiên Của Địch'
+								})}
+							</h3>
+							<p class="text-trs-muted">
+								{loc({
+									en: 'Besides innate class skills (e.g., Generals with Big Shield), Arena opponents independently roll the following combat skills and shields:',
+									ja: '各兵種固有スキル（例：ジェネラルの「大盾」）に加え、闘技場の敵は以下のスキルや盾を確率で所持します：',
+									vi: 'Ngoài kỹ năng mặc định của lớp nhân vật (như Big Shield ở General), địch đấu trường còn có xác suất mang thêm:'
+								})}
+							</p>
+							<div class="space-y-2">
+								<div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-trs-border/80 bg-trs-surface-alt px-3 py-2">
+									<div class="flex items-center gap-2">
+										<SkillBadge skillId={42} skill={skillMap.get(42) ?? null} compact={true} />
+										<span class="text-trs-muted">
+											{loc({ en: '+20% Hit & Avoid in Arena', ja: '闘技場内で命中・回避+20%', vi: '+20% Chính xác & Né tránh' })}
+										</span>
+									</div>
+									<span class="font-mono font-bold text-[#9e2a2b]">10%</span>
+								</div>
+								<div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-trs-border/80 bg-trs-surface-alt px-3 py-2">
+									<div class="flex items-center gap-2">
+										<SkillBadge skillId={9} skill={skillMap.get(9) ?? null} compact={true} />
+										<span class="text-trs-muted">
+											{loc({ en: 'Surprise consecutive hit', ja: '確率で2回連続攻撃', vi: 'Đánh bồi thêm đòn bất ngờ' })}
+										</span>
+									</div>
+									<span class="font-mono font-bold text-[#9e2a2b]">5%</span>
+								</div>
+								<div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-trs-border/80 bg-trs-surface-alt px-3 py-2">
+									<div class="flex items-center gap-2">
+										<SkillBadge skillId={7} skill={skillMap.get(7) ?? null} compact={true} />
+										<span class="text-trs-muted">
+											{loc({ en: 'Cancels your crits & combat skills', ja: '味方の必殺・発動スキル無効化', vi: 'Kháng chí mạng & khóa kỹ năng' })}
+										</span>
+									</div>
+									<span class="font-mono font-bold text-[#9e2a2b]">3%</span>
+								</div>
+								<div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-trs-border/80 bg-trs-surface-alt px-3 py-2">
+									<div class="flex items-center gap-2">
+										<SkillBadge skillId={6} skill={skillMap.get(6) ?? null} compact={true} />
+										<span class="text-trs-muted">
+											{loc({ en: 'Class-innate on Generals (negates damage)', ja: 'ジェネラル等の兵種スキル（攻撃無効）', vi: 'Mặc định trên General (chặn sát thương)' })}
+										</span>
+									</div>
+									<span class="font-mono font-bold text-trs-heading">
+										{loc({ en: 'Class Skill', ja: '兵種固有', vi: 'Theo lớp' })}
+									</span>
+								</div>
+							</div>
+							<div class="flex flex-wrap items-center gap-2 pt-1">
+								<span class="font-semibold text-trs-heading">
+									{loc({ en: 'Random Shields:', ja: '所持盾:', vi: 'Khiên ngẫu nhiên:' })}
+								</span>
+								{@render hoverItemChip(167, 'Leather Shield')}
+								<span class="font-mono font-semibold text-trs-muted">(7.5%)</span>
+								{@render hoverItemChip(166, 'Iron Shield')}
+								<span class="font-mono font-semibold text-trs-muted">(2.5%)</span>
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<!-- 4. Arena Tips & Weapon Star (50-100 Kills) Training Verdict -->
+				<section id="arena-tips" class="trs-scroll-frame scroll-mt-24 space-y-4 p-5">
+					<div class="flex items-center gap-2 border-b border-trs-border pb-3">
+						<Sparkles class="size-5 text-trs-gold-strong" aria-hidden="true" />
+						<div>
+							<h2 class="font-display text-lg font-bold text-trs-heading">
+								{loc({
+									en: 'Arena Tips & Training ★ Star Weapons (50–100 Kills)',
+									ja: '闘技場攻略のコツ ＆ 武器の★（撃破数50〜100）育成評価',
+									vi: 'Mẹo Đấu Trường & Giải Đáp Về Cày Vũ Khí ★ Sao (50–100 Mạng)'
+								})}
+							</h2>
+						</div>
+					</div>
+
+					<!-- Direct Verdict Box on Weapon Star Training -->
+					<div class="space-y-2.5 rounded-xl border border-[#c89a3c] bg-[#fdf6e2] p-4 text-xs leading-relaxed text-trs-ink">
+						<div class="font-display text-sm font-bold text-[#6e440c]">
+							{loc({
+								en: 'Is the Arena the best place to train ★ Star Weapons?',
+								ja: '闘技場は武器の「★（50〜100体撃破）」育成に最適？',
+								vi: 'Đấu trường có phải nơi tốt nhất để cày Vũ khí ★ Sao (50–100 mạng) không?'
+							})}
+						</div>
+						<p>
+							{loc({
+								en: 'Yes, Arena kills DO count toward your weapon’s kill counter (reaching 51+ kills adds +1% Crit per kill up to +50% at 100 kills), as well as weapon, class, and terrain mastery — but whether it is the “best” place depends on which army you are playing:',
+								ja: '闘技場での勝利も通常戦と同様に武器の撃破数・武器熟練度・兵種／地形撃破数に加算されます（51体目から必殺+1%、100体で最大+50%）。ただし「最適かどうか」は部隊によって異なります：',
+								vi: 'Có — số mạng hạ gục trong Đấu trường ĐƯỢC cộng vào bộ đếm của vũ khí (từ mạng thứ 51 trở đi tăng +1% Chí mạng mỗi mạng, tối đa +50% ở mốc 100 mạng) cũng như độ thông thạo địa hình/vũ khí. Tuy nhiên có “tốt nhất” hay không còn tùy theo đội quân:'
+							})}
+						</p>
+						<ul class="list-disc space-y-1.5 pl-4">
+							<li>
+								<strong>{loc({ en: 'Runan’s Route (Best Option for Star + Gold Grinding):', ja: 'リュナン隊（★育成・金策・Lv上げの最有力）:', vi: 'Đội Runan (Lựa chọn tốt nhất):' })}</strong>
+								{loc({
+									en: ' Because Runan cannot enter Morse Tower or free World Map skirmishes, repeatable Arenas — especially Map 7 (with the Arena Fighter house nearby) and Map 14 — are your best infinite source of weapon kills, Gold, and EXP.',
+									ja: ' リュナン隊はモースの塔やワールドマップ遭遇戦に入れないため、第7章（近くに「闘技の戦士」の民家あり）や第14章の闘技場が、武器の撃破数稼ぎ・金策・レベル上げを同時にこなせる最良の場になります。',
+									vi: ' Vì đội Runan không thể vào Tháp Morse hay các trận giao tranh tự do, Đấu trường ở Chương 7 (cạnh nhà học Arena Fighter) và Chương 14 là nguồn farm mạng vũ khí, vàng và kinh nghiệm tốt nhất.'
+								})}
+							</li>
+							<li>
+								<strong>{loc({ en: 'Holmes’s Route (Morse Tower / Skirmishes Are Safer):', ja: 'ホームズ隊（モースの塔・遭遇戦の方が安全＆高効率）:', vi: 'Đội Holmes (Tháp Morse & Giao tranh an toàn hơn):' })}</strong>
+								{loc({
+									en: ' For grinding 50→100 kills purely on a weapon, Holmes’s army is safer inside Morse Tower or World Map skirmishes (Zombies / Skeletons / Ogres), where weak undead let you farm kills effortlessly without permadeath RNG or enemy Continue/Awareness procs.',
+									ja: ' 武器の撃破数を安全に稼ぐだけなら、ホームズ隊はモースの塔や遭遇戦のモンスター／ゾンビ狩りの方がロストの危険や敵「連続」による事故がなく安定して速いです。',
+									vi: ' Nếu chỉ muốn cày nhanh từ 50 → 100 mạng cho vũ khí, đội Holmes vào Tháp Morse hoặc đánh quái ngoài bản đồ sẽ an toàn và nhanh hơn hẳn vì không lo chết vĩnh viễn hay địch bất ngờ ra đòn Continue.'
+								})}
+							</li>
+							<li>
+								<strong>{loc({ en: 'Critical 100-Kill Warning — Blue ★ vs. Cursed Red ★:', ja: '【重要】100体目の青★／赤★（呪い）判定と修理:', vi: '【Cảnh báo mốc 100 mạng】Sao Xanh ★ và Sao Đỏ ★ Bị Nguyền:' })}</strong>
+								{loc({
+									en: ' When a weapon reaches its 100th kill, the game rolls whether it turns into a safe Light Blue ★ (+50% Crit) or a Cursed Red ★ (Devil backfire, ~ (50 − Luck)% chance to curse and ~ (31 − Luck)% self-damage rate on non-Dark users). Always save before the 100th kill and finish it with a high-Luck unit, and repair valued ★ weapons early using ',
+									ja: ' 100体撃破の瞬間に安全な「青★」か自傷呪い付きの「赤★」かが判定されます（運が低いほど呪われやすい：(50−LUK)%）。必ず99体目でセーブし高LUKキャラで達成させ、耐久0で消滅する前に ',
+									vi: ' Ở mạng thứ 100, game sẽ quay tỷ lệ biến vũ khí thành Sao Xanh an toàn hoặc Sao Đỏ bị nguyền tự sát thương (~ (50 − Luck)% tỷ lệ dính nguyền, ~ (31 − Luck)% tự phản đòn). Hãy luôn lưu game ở mạng 99 rồi để nhân vật Luck cao kết liễu, và sửa độ bền trước khi về 0 bằng '
+								})}
+								{@render hoverItemChip(170, "Smith's Hammer")}
+								{loc({ en: ' or ', ja: ' や ', vi: ' hoặc ' })}
+								{@render hoverItemChip(116, '*Hammerne')}
+								{loc({ en: '.', ja: ' で修理してください。', vi: '.' })}
+							</li>
+						</ul>
+					</div>
+
+					<!-- Practical Prep Tips Grid -->
+					<div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+						<div class="rounded-xl border border-trs-border bg-trs-surface p-3.5 text-xs leading-relaxed text-trs-ink">
+							<div class="mb-1 flex items-center gap-1.5 font-bold text-trs-heading">
+								<Hammer class="size-3.5 text-trs-gold-strong" aria-hidden="true" />
+								{loc({ en: 'Equip Light, Accurate Weapons', ja: '軽くて命中の高い武器でW.P.を抑える', vi: 'Dùng Vũ Khí Nhẹ & Chính Xác Cao' })}
+							</div>
+							{loc({
+								en: 'Heavy high-Mt weapons raise your W.P. (spawning stronger enemies) while lowering Attack Speed. Starred Iron Swords/Lances or accurate weapons win faster and suffer fewer enemy double-attacks.',
+								ja: '重く高威力の武器は自軍W.P.を上げて強敵を呼び込むうえ攻速も下がります。鉄系武器や軽量武器なら安全な相手を引きやすく、追撃も取りやすくなります。',
+								vi: 'Vũ khí nặng sát thương lớn làm tăng W.P. (gọi địch mạnh hơn) và giảm Tốc độ đánh. Kiếm/Thương Sắt đã lên ★ hoặc vũ khí nhẹ giúp gặp kèo dễ và dễ đánh đôi.'
+							})}
+						</div>
+						<div class="rounded-xl border border-trs-border bg-trs-surface p-3.5 text-xs leading-relaxed text-trs-ink">
+							<div class="mb-1 flex items-center gap-1.5 font-bold text-trs-heading">
+								<Award class="size-3.5 text-trs-gold-strong" aria-hidden="true" />
+								{loc({ en: 'Stack Arena Fighter, Elite & Steal', ja: '「闘技の戦士」「エリート」「盗む」の活用', vi: 'Kết Hợp Kỹ Năng Đấu Sĩ, Tinh Anh & Ăn Trộm' })}
+							</div>
+							<span>
+								{loc({ en: 'Learn ', ja: '', vi: 'Học ' })}
+								<SkillBadge skillId={42} skill={skillMap.get(42) ?? null} compact={true} />
+								{loc({
+									en: ' (+20% Hit/Avoid; free on Maps 7 & 34, or 7,000G at Brahd) and pair with ',
+									ja: '（第7・34章で無料、またはブラード7,000G）で命中・回避を底上げし、',
+									vi: ' (miễn phí ở Màn 7 & 34, hoặc 7.000G tại Brahd), kẹp thêm '
+								})}
+								<SkillBadge skillId={22} skill={skillMap.get(22) ?? null} compact={true} />
+								{loc({ en: ' for double EXP, or bring ', ja: ' で経験値2倍。', vi: ' để nhân đôi EXP, hoặc dùng ' })}
+								<SkillBadge skillId={11} skill={skillMap.get(11) ?? null} compact={true} />
+								{loc({ en: ' + ', ja: ' ＋ ', vi: ' + ' })}
+								{@render hoverItemChip(17, "Thief's Dagger")}
+								{loc({
+									en: ' to steal rare weapons from Arena foes.',
+									ja: ' で敵のレア武器を盗むことも可能です。',
+									vi: ' để cướp vũ khí hiếm ngay trong đấu trường.'
+								})}
+							</span>
+						</div>
 					</div>
 				</section>
 			</div>
