@@ -2242,6 +2242,16 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             1,
             category="interaction",
         ),
+        _fact(
+            ("Map 6 Flight Promotion: {item:174}", "第6章 ペガサス昇格イベント：{item:174}", "Thăng chức Phi mã ở Màn 6: {item:174}"),
+            (
+                "Talk to {char:21} on Map 6 to receive Queen {char:1002}’s {item:174} (delivered by {char:13}), allowing {char:5} to promote into a Pegasus Knight. Wait until Lv 10 to learn Gale & Elite first before transforming.",
+                "第6章で{char:21}に話しかけると{char:13}経由で母{char:1002}の{item:174}を受け取りペガサスナイトへ昇格可能。疾風とエリートの習得を待ってLv10以降に使うのが定石です。",
+                "Nói chuyện với {char:21} ở Màn 6 để nhận {item:174} của Hoàng hậu {char:1002} (qua tay {char:13}), giúp {char:5} chuyển nghề thành Kỵ sĩ Phi mã. Nên đợi đạt Lv 10 học xong Gale & Elite rồi mới dùng.",
+            ),
+            "MB1_MB6",
+            0,
+        ),
     ],
     1002: [
         _fact(
@@ -2322,6 +2332,14 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             "MB1_MB52",
             4,
         ),
+        _fact(
+            ("Secret Split 2 Early Recruitment", "第2回編成時の早期加入裏技", "Mẹo chiêu mộ sớm ở Đợt chia quân 2"),
+            (
+                "Although {char:156} normally joins much later, letting {char:38} fall in battle before Split 2 (with {item:23} unequipped so it cannot auto-revive him) triggers {char:156} to join {char:37}’s army early; {char:38} can later be revived at Morse Tower 6F with {item:171}.",
+                "本来は終盤加入の{char:156}ですが、第2回部隊編成前に{char:38}から{item:23}を外した状態で撃破させておくと{char:37}軍へ早期加入します（{char:38}は後にモースの塔6Fの{item:171}で蘇生可能）。",
+                "Thông thường {char:156} gia nhập rất muộn, nhưng nếu để {char:38} tử trận trước Đợt chia quân 2 (nhớ tháo {item:23} để kiếm không tự hồi sinh), {char:156} sẽ gia nhập sớm phe {char:37}; sau này vẫn hồi sinh được {char:38} tại Tầng 6 Tháp Morse bằng {item:171}.",
+            ),
+        ),
     ],
     69: [
         _fact(
@@ -2387,6 +2405,16 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
                 "{char:37}とは無二の親友であり、忠臣{char:1001}に支えられながら第37章で{item:27}を覚醒させ{char:255}に挑みます。",
                 "Là bạn tri kỷ từ nhỏ của {char:37} dưới sự phò tá của {char:1001}, {char:1} rút thanh {item:27} ở Màn 37 và cùng {char:37}, {char:47}, {char:49} hạ {char:255}.",
             ),
+        ),
+        _fact(
+            ("Saving Stephanie on Map 34 → {item:19}", "第34章の説得とバルカの遺品{item:19}", "Cứu Stephanie ở Màn 34 → {item:19}"),
+            (
+                "On Map 34 (BM17), have {char:1} talk to Princess {char:76} instead of defeating her so she is taken safely into custody and escorted by {char:73} to {char:47}. After Map 36, {char:76} reconciles with {char:1} and gifts him her late father {char:79}’s {item:19} (+7 MAG/MDEF while equipped).",
+                "第34章で敵として現れる{char:76}を倒さずに{char:1}で説得して保護すると、{char:73}の護衛で{char:47}のもとへ送られます。第36章クリア後、和解した{char:76}から亡父{char:79}の形見である{item:19}（装備中MDEF+7）を譲り受けます。",
+                "Ở Màn 34 (BM17), cho {char:1} nói chuyện thu phục/bảo hộ Công chúa {char:76} thay vì hạ gục cô để {char:73} đưa cô về với {char:47}. Sau Màn 36, {char:76} làm hòa và trao tặng {char:1} thanh {item:19} (+7 MAG/Kháng phép khi cầm) — di vật của cha cô {char:79}.",
+            ),
+            "MG1_GEVMSG17",
+            64,
         ),
         _fact(
             ("Shattering Gerxel’s Barrier (4 Sacred Swords)", "4聖剣によるガーゼルの結界破壊", "Phá kết giới Gerxel bằng 4 Thánh kiếm"),
@@ -2463,6 +2491,24 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             65543,
             category="interaction",
         ),
+        _fact(
+            ("Delivers {item:174} for {char:5} (Map 6)", "第6章 {char:5}への{item:174}届け役", "Người trao {item:174} cho {char:5} ở Màn 6"),
+            (
+                "On Map 6, {char:21} delivers Queen {char:1002}’s {item:174} (entrusted by {char:13}) when {char:5} speaks to her, enabling {char:5}’s Pegasus Knight promotion.",
+                "第6章で{char:13}から預かった{char:1002}の{item:174}を所持して登場し、{char:5}に話しかけられることでそれを手渡します。",
+                "Xuất hiện ở Màn 6 cùng cây {item:174} do {char:13} chuyển giao từ Hoàng hậu {char:1002}, trao lại cho {char:5} khi cô đến nói chuyện.",
+            ),
+            "MB1_MB6",
+            0,
+        ),
+        _fact(
+            ("Double {item:121} Trick at Mars Temple", "マルス神殿での{item:121}二重入手技", "Mẹo nhận hai gậy {item:121} tại Đền Mars"),
+            (
+                "Before triggering grandfather {char:50}’s Mars Temple event with {char:21}, filling all 8 inventory slots on {char:21} overflows the reward cleanly to grant a second copy of the rare {item:121} staff.",
+                "祖父{char:50}のマルス神殿イベントを起こす前に{char:21}の持ち物8枠をすべて埋めておくと、アイテム溢れ処理により希少な{item:121}をもう1本余分に入手できます。",
+                "Trước khi kích hoạt sự kiện Đền Mars của ông ngoại {char:50}, hãy lấp đầy cả 8 ô túi đồ của {char:21} để kích hoạt tràn kho nhận thêm một cây gậy {item:121} thứ hai.",
+            ),
+        ),
     ],
     83: [
         _fact(
@@ -2506,6 +2552,16 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
                 "第2章で山賊から{char:65}や{char:9}を守り抜き、以降もヴェルジェやオークスでの{char:65}関連イベントに関わります。",
                 "Lăn xả cứu {char:65} khỏi sơn tặc ở Màn 2 bên cạnh {char:9}, đóng vai trò kích hoạt nhiều cảnh sự kiện của {char:65}.",
             ),
+        ),
+        _fact(
+            ("Map 7 Recruiter of {char:17} & Map 18 {item:54} Bonus", "第7章の{char:17}説得役＆第18章{item:54}入手", "Thu phục {char:17} Màn 7 & Nhận {item:54} Màn 18"),
+            (
+                "Deploying {char:8} on Map 7 lets him talk {char:17} out of his southeast ballista post to join the army; later in Map 18, having {char:8} visit house (15, 13) yields a bonus {item:54}.",
+                "第7章で{char:8}を出撃させて南東のシューター{char:17}に話しかけると仲間にでき、第18章の民家(15, 13)を{char:8}で訪れると{item:54}を獲得できます。",
+                "Ra quân {char:8} ở Màn 7 giúp anh trò chuyện thu phục pháo thủ {char:17} ở góc đông nam; ngoài ra ghé nhà (15, 13) ở Màn 18 bằng {char:8} còn nhận thêm rìu {item:54}.",
+            ),
+            "MB1_MB6",
+            3,
         ),
     ],
     12: [
@@ -2624,15 +2680,35 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             0,
             category="interaction",
         ),
+        _fact(
+            ("Map 26A Tragedy That Breaks Her Vow", "第26章A ルカ犠牲と不殺の誓い解除", "Bi kịch Màn 26A gỡ bỏ lời thề bất sát"),
+            (
+                "Deploying both {char:74} and {char:44} on {char:1}’s route in Map 26A and choosing “Don’t leave” leads the spared soldier to ambush and permanently kill {char:44} — shattering {char:74}’s vow so she can kill humans thereafter.",
+                "第26章Aに{char:74}と弟{char:44}を出撃させてクリア後の選択で「たちさらない」を選ぶと、見逃した敵の逆襲で{char:44}が命を落とし、{char:74}の人間敵への不殺の誓いが解かれます。",
+                "Đưa cả {char:74} lẫn {char:44} theo quân {char:1} ở Màn 26A rồi chọn “Không rời đi” khiến tên lính được tha quay lại sát hại vĩnh viễn {char:44}, phá bỏ lời thề bất sát để {char:74} có thể hạ sát con người.",
+            ),
+            "MB1_MB70",
+            0,
+        ),
     ],
     44: [
         _fact(
             ("Younger Brother of Raquel", "弓聖ラケルの弟", "Em trai của nữ cung thủ Raquel"),
             (
-                "Sending {char:44} into house (2, 2) on Map 4 earns a free {item:64} from {char:74} without ending the recruitment trigger — {char:5} or {char:1} can recruit her right after.",
-                "第4章の民家(2, 2)へ姉{char:74}の勧誘前に訪問すると、追加で{item:64}を受け取ることができます。",
-                "Nếu cho {char:44} ghé nhà (2, 2) ở Màn 4 trước khi {char:5} hoặc {char:1} tới, chị gái {char:74} sẽ tặng riêng một cây {item:64}.",
+                "Sending {char:44} into house (2, 2) on Map 4 earns a free {item:64} (+30 Crit) from {char:74} without ending the recruitment trigger — {char:5} or {char:1} can recruit her right after.",
+                "第4章の民家(2, 2)へ姉{char:74}の勧誘前に訪問すると、追加で{item:64}（必殺+30）を受け取ることができます。",
+                "Nếu cho {char:44} ghé nhà (2, 2) ở Màn 4 trước khi {char:5} hoặc {char:1} tới, chị gái {char:74} sẽ tặng riêng một cây {item:64} (+30 Chí mạng).",
             ),
+        ),
+        _fact(
+            ("Map 26A Sacrifice for {char:74}’s Vow", "第26章Aにおける姉{char:74}との別れ", "Sự hy sinh ở Màn 26A liên quan tới {char:74}"),
+            (
+                "If both {char:44} and {char:74} deploy in Map 26A and you pick “Don’t leave” during the post-battle scene, a spared soldier strikes back and permanently kills {char:44}, lifting {char:74}’s 1 HP non-lethal restriction.",
+                "第26章Aで{char:74}と共に出撃し戦闘後に「たちさらない」を選ぶと、{char:44}が戦死する代わりに{char:74}が人間敵にトドメを刺せるようになります。",
+                "Nếu cùng {char:74} xuất kích Màn 26A và chọn ở lại sau trận đấu, {char:44} sẽ trúng đòn phục kích tử trận vĩnh viễn, giải phóng lời thề không giết người của {char:74}.",
+            ),
+            "MB1_MB70",
+            0,
         ),
     ],
     13: [
@@ -2642,6 +2718,14 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
                 "Hold less than 30,000G before finishing Map 9 if recruiting {char:13}, or he pockets half of your gold on the spot! His unique Transform command also lets him copy any ally’s sprite and class temporarily.",
                 "第9章で所持金30,000G以上のまま仲間にすると半分持っていかれる仕掛けあり。「へんしん」で一時的に仲間のクラスへ化けることも可能です。",
                 "Nhớ tiêu bớt dưới 30.000G trước khi thu phục {char:13} ở Màn 9 kẻo bị anh chàng lấy nửa số tiền! Kỹ năng Transform cho phép hóa trang thành đồng minh khác.",
+            ),
+        ),
+        _fact(
+            ("Hidden Map 9 {item:138} Pickup (22, 13)", "第9章 隠された{item:138}の拾得イベント", "Nhặt {item:138} ẩn tại ô (22, 13) Màn 9"),
+            (
+                "Moving {char:13} two tiles east of his Map 9 starting tile to (22, 13) uncovers a hidden {item:138}, letting you enter the northwest (4, 2) Secret Shop.",
+                "第9章開始位置から2マス東の座標(22, 13)へ移動させると隠しアイテムの{item:138}を拾うことができ、北西(4, 2)の秘密の店に入店可能になります。",
+                "Di chuyển {char:13} sang phải 2 ô tới tọa độ (22, 13) ở Màn 9 sẽ nhặt được {item:138} ẩn để mở khóa Cửa hàng Bí mật tại (4, 2).",
             ),
         ),
         _fact(
@@ -2708,6 +2792,16 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
                 "Là người chị điềm đạm luôn dõi theo em trai nóng nảy {char:35} và cùng đi tìm tin tức công chúa Maeve ({char:10}).",
             ),
         ),
+        _fact(
+            ("Receives Exclusive {item:99} from {char:35}", "弟{char:35}から専用光魔法{item:99}を継承", "Nhận phép ánh sáng độc quyền {item:99} từ {char:35}"),
+            (
+                "Keeping both {char:22} and {char:35} in {char:1}’s party before reaching Rimne (after Split 3) triggers an interlude scene where {char:35} gifts {char:22} her exclusive map-wide {item:99} tome.",
+                "第3回編成以降、リムネー到着前に{char:1}軍へ{char:22}と{char:35}を一緒に編入しておくと、イベントで専用全体攻撃光魔法{item:99}を贈られます。",
+                "Đưa cả {char:22} lẫn {char:35} theo đạo quân {char:1} trước khi tới Rimne sau Đợt chia quân 3 sẽ mở cảnh {char:35} tặng chị mình quyển phép {item:99} đánh toàn bản đồ.",
+            ),
+            "MG1_GEVMSG24",
+            207,
+        ),
     ],
     35: [
         _fact(
@@ -2717,6 +2811,16 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
                 "第23章で{char:37}や{char:13}に救出され、姉{char:22}と合流。守備大幅上昇の専用魔法{item:95}を操ります。",
                 "Sau khi được {char:37} và {char:13} giải cứu ở Màn 23, {char:35} đoàn tụ với chị gái {char:22} cùng quyển phép {item:95} tăng thủ cực mạnh.",
             ),
+        ),
+        _fact(
+            ("Gifts {item:99} to Sister {char:22}", "姉{char:22}へ光魔法{item:99}を手渡すイベント", "Tặng phép ánh sáng {item:99} cho chị {char:22}"),
+            (
+                "When placed in {char:1}’s brigade alongside {char:22} before the Rimne Water Shrine approach, {char:35} hands over the unique light tome {item:99} exclusively for {char:22}.",
+                "リムネーの水の神殿に向かう途中で{char:22}と同じ{char:1}隊にいると、{char:35}から姉への贈り物として固有魔法{item:99}を渡す会話が発生します。",
+                "Khi đi chung đội {char:1} với {char:22} trước lúc tiến vào Thần điện Nước Rimne, {char:35} sẽ trao tặng chị gái quyển phép độc quyền {item:99}.",
+            ),
+            "MG1_GEVMSG24",
+            207,
         ),
         _fact(
             ("Refuses to Attack & Always Misses Bud on Map 23", "第23章 バドに対して攻撃せず必ず外れる", "Không tấn công & luôn đánh hụt Bud ở Màn 23"),
@@ -3147,6 +3251,14 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             "MB1_MB136",
             6,
         ),
+        _fact(
+            ("Morse Tower 6F {item:171} Cloning Quirk", "モースの塔6Fの{item:171}蘇生コピー現象", "Mẹo nhân bản đồ tại Tầng 6 Tháp Morse với {item:171}"),
+            (
+                "Placing {char:87}, {char:38}, and {char:14} in {char:37}’s brigade at Split 1 and letting {char:87} fall in battle after their Granada sword duel lets Morse Tower 6F’s {item:171} revive her while retaining a copy of her equipped inventory.",
+                "第1回編成で{char:87}・{char:38}・{char:14}を{char:37}軍に入れ、グラナダの決闘イベント後に戦死させた{char:87}をモースの塔6Fの{item:171}で蘇生すると所持品複製バグが発生する裏技で知られます。",
+                "Xếp {char:87}, {char:38} và {char:14} vào quân {char:37} ở Đợt chia quân 1 và để {char:87} tử trận sau sự kiện đấu kiếm, sau đó hồi sinh bằng {item:171} ở Tầng 6 Tháp Morse sẽ nhân bản nguyên vẹn hành trang của cô.",
+            ),
+        ),
     ],
     162: [
         _fact(
@@ -3465,6 +3577,16 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             4,
             category="interaction",
         ),
+        _fact(
+            ("Map 10 {item:204} Wyvern Knight Promotion", "第10章 {item:204}によるドラゴンナイト昇格", "Thăng chức Long Kỵ bằng {item:204} ở Màn 10"),
+            (
+                "Recruiting {char:41} on Map 10 while {char:45} is in {char:1}’s army unlocks a courtyard scene where {char:41} returns Garuda’s {item:204}. Accepting promotes {char:45} to Wyvern Knight (+10 Level Cap) and unlocks their shared epilogue; refusing permanently forfeits his flight promotion.",
+                "第10章で{char:41}を仲間にした状態でマップ後イベントを迎えるとガルーダの{item:204}を差し出されます。「よし、ふえをもらおう」を選ぶと即ドラゴンナイトへ昇格（上限+10）し共通エンディングへ進みます。",
+                "Thu phục {char:41} ở Màn 10 khi {char:45} ở đội {char:1} sẽ mở cảnh sân thành cô trả lại {item:204}. Đồng ý nhận sáo sẽ thăng chức ngay cho {char:45} thành Long Kỵ (+10 giới hạn cấp) và mở kết thúc chung; từ chối sẽ mất vĩnh viễn nghề bay.",
+            ),
+            "MB1_MB77",
+            3,
+        ),
     ],
     45: [
         _fact(
@@ -3477,6 +3599,16 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             "MB1_MB9",
             4,
             category="interaction",
+        ),
+        _fact(
+            ("Map 10 {item:204} Wyvern Knight Promotion", "第10章 {item:204}によるドラゴンナイト昇格", "Thăng chức Long Kỵ bằng {item:204} ở Màn 10"),
+            (
+                "Recruiting {char:41} on Map 10 while {char:45} is in {char:1}’s army unlocks a courtyard scene where {char:41} returns Garuda’s {item:204}. Accepting promotes {char:45} to Wyvern Knight (+10 Level Cap) and unlocks their shared epilogue; refusing permanently forfeits his flight promotion.",
+                "第10章で{char:41}を仲間にした状態でマップ後イベントを迎えるとガルーダの{item:204}を差し出されます。「よし、ふえをもらおう」を選ぶと即ドラゴンナイトへ昇格（上限+10）し共通エンディングへ進みます。",
+                "Thu phục {char:41} ở Màn 10 khi {char:45} ở đội {char:1} sẽ mở cảnh sân thành cô trả lại {item:204}. Đồng ý nhận sáo sẽ thăng chức ngay cho {char:45} thành Long Kỵ (+10 giới hạn cấp) và mở kết thúc chung; từ chối sẽ mất vĩnh viễn nghề bay.",
+            ),
+            "MB1_MB77",
+            3,
         ),
     ],
     174: [
@@ -3548,6 +3680,16 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             1,
             category="interaction",
         ),
+        _fact(
+            ("Map 6 Flight Promotion: {item:174}", "第6章 ペガサス昇格イベント：{item:174}", "Thăng chức Phi mã ở Màn 6: {item:174}"),
+            (
+                "Talk to {char:21} on Map 6 to receive Queen {char:1002}’s {item:174} (delivered by {char:13}), allowing {char:5} to promote into a Pegasus Knight. Wait until Lv 10 to learn Gale & Elite first before transforming.",
+                "第6章で{char:21}に話しかけると{char:13}経由で母{char:1002}の{item:174}を受け取りペガサスナイトへ昇格可能。疾風とエリートの習得を待ってLv10以降に使うのが定石です。",
+                "Nói chuyện với {char:21} ở Màn 6 để nhận {item:174} của Hoàng hậu {char:1002} (qua tay {char:13}), giúp {char:5} chuyển nghề thành Kỵ sĩ Phi mã. Nên đợi đạt Lv 10 học xong Gale & Elite rồi mới dùng.",
+            ),
+            "MB1_MB6",
+            0,
+        ),
     ],
     24: [
         _fact(
@@ -3574,8 +3716,26 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             2,
             category="interaction",
         ),
+        _fact(
+            ("Offers Garuda’s {item:204} to {char:45}", "第10章後 {char:45}に{item:204}を贈る", "Trao sáo {item:204} cho {char:45} sau Màn 10"),
+            (
+                "Joining alongside {char:24} on Map 10 while {char:45} serves in {char:1}’s party triggers the Senay courtyard event where {char:41} hands over {item:204}, granting his Wyvern Knight promotion and ending bond.",
+                "第10章で{char:24}と共に仲間になり、{char:1}隊の{char:45}にガルーダの{item:204}を返還するイベントを発生させ、彼の竜騎士昇格とペアエンドの鍵を握ります。",
+                "Gia nhập cùng {char:24} ở Màn 10 khi {char:45} ở phe {char:1} giúp kích hoạt cảnh {char:41} trả lại {item:204} cho Garuda, mở khóa nghề Long Kỵ và đoạn kết đôi.",
+            ),
+            "MB1_MB77",
+            3,
+        ),
     ],
     16: [
+        _fact(
+            ("Verje Volunteer Standout (Elite & Gold Knight Path)", "ヴェルジェの志願兵エース（エリート＆ゴールドナイト）", "Ứng viên Verje nổi bật (Elite & Gold Knight)"),
+            (
+                "One of four recruits offered at Marlon’s Verje pick after Map 2, {char:16} joins at Lv 1 with Elite (2× EXP) and promotes via Knight Proof into a powerhouse Gold Knight boasting Blazing Wind, Big Shield, and Continue.",
+                "第2章後のヴェルジェ第1・第2志願兵の筆頭候補。Lv1からエリート持ちで育ちやすく、ナイトの証で迅速・大盾・連続を備えた最強クラスのゴールドナイトへ昇格します。",
+                "Là ứng viên sáng giá nhất trong Đợt tuyển quân Verje sau Màn 2: {char:16} mang sẵn kỹ năng Elite (x2 EXP) từ Lv 1 và thăng chức thành Gold Knight cực mạnh với Blazing Wind, Big Shield và Continue.",
+            ),
+        ),
         _fact(
             ("Spared by Billford & Sharon in Battle", "ビルフォードとシャロンから攻撃されない", "Được Billford và Sharon kiêng dè trên chiến trường"),
             (
@@ -3696,6 +3856,16 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             3,
             category="interaction",
         ),
+        _fact(
+            ("Saving Stephanie on Map 34 → {item:19}", "第34章の救出・保護と{item:19}の贈り物", "Cứu Stephanie ở Màn 34 → Tặng {item:19} cho Runan"),
+            (
+                "On Map 34 (BM17), have {char:1} speak to {char:76} instead of defeating her in battle so {char:73} can escort her safely to {char:47}. After Map 36, {char:76} apologizes to {char:1} and presents him with her father {char:79}’s sword {item:19} (+7 MAG/MDEF while equipped).",
+                "第34章に出撃する{char:76}を撃破せず{char:1}で話しかけて保護すると{char:73}の案内で{char:47}のもとへ合流します。第36章クリア後、{char:1}と和解した彼女から亡父{char:79}の剣{item:19}（装備中MDEF+7）が贈られます。",
+                "Ở Màn 34 (BM17), cho {char:1} nói chuyện cứu {char:76} thay vì đánh bại cô để {char:73} hộ tống cô về gặp {char:47}. Sau Màn 36, {char:76} xin lỗi {char:1} và trao lại thanh {item:19} (+7 MAG/Kháng phép) từng thuộc về cha cô {char:79}.",
+            ),
+            "MG1_GEVMSG17",
+            64,
+        ),
     ],
     169: [
         _fact(
@@ -3721,6 +3891,110 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             "MB1_MB122",
             8,
             category="interaction",
+        ),
+    ],
+    39: [
+        _fact(
+            ("Exclusive Verje Pick 1 Gift: {item:117}", "ヴェルジェ第1選択限定：{item:117}", "Quà độc quyền Chọn 1 tại Verje: {item:117}"),
+            (
+                "Choosing {char:39} in Marlon’s First Verje Army Pick is the only way {char:65} obtains the unique Defense Staff {item:117} (halves incoming damage) at the end of Map 2 once {char:8} and {char:65} complete the village elder visits.",
+                "第2章後のヴェルジェ第1選択で{char:39}を仲間にした時のみ、第2章の村長・民家訪問条件と合わせて{char:65}が被ダメージ半減の専用杖{item:117}を入手できます。",
+                "Chỉ khi chọn {char:39} làm đồng đội đầu tiên ở Verje (kết hợp cho {char:8} và {char:65} thăm nhà trưởng làng ở Màn 2), {char:65} mới nhận được cây gậy phòng ngự độc nhất {item:117} giảm một nửa sát thương.",
+            ),
+            "MG1_GEVMSG10",
+            65616,
+        ),
+    ],
+    43: [
+        _fact(
+            ("Essential Key to Keep {char:3} & {char:31}", "{char:3}＆{char:31}の離脱を防ぐ必須キーマン", "Chìa khóa giữ lại cả {char:3} & {char:31}"),
+            (
+                "Recruiting {char:43} during either Verje pick is mandatory for the true {char:31} ending: when {char:31} asks {char:3} to leave the army in Split 3, {char:43} steps in as her elder brother and convinces both {char:31} and {char:3} to stay permanently.",
+                "第1・第2選択で{char:43}を仲間にしていると、第3回編成で妹{char:31}が{char:3}に軍を去るよう求めた際に仲裁役として登場し、二人とも正式に自軍へ残すことができます。",
+                "Tuyển {char:43} ở Đợt chọn 1 hoặc 2 tại Verje là điều kiện bắt buộc để giữ cặp đôi {char:31} – {char:3}: ở Đợt chia quân 3, anh trai {char:43} sẽ ra mặt khuyên giải giúp cả hai ở lại vĩnh viễn.",
+            ),
+            "MG1_GEVMSG66",
+            189,
+        ),
+    ],
+    70: [
+        _fact(
+            ("Mutually Exclusive vs {char:31} (Map 25 House 7, 22)", "第25章民家(7, 22) {char:31}との二者択一", "Tuyển chọn Màn 25: Đối lập với {char:31}"),
+            (
+                "If you did NOT complete {char:31}’s multi-map Verje secret chain, visiting Map 25 house (7, 22) with {char:3} recruits young archer {char:70} instead — it is impossible to recruit both {char:70} and {char:31} in a single run.",
+                "{char:31}の隠し加入イベントを満たしていない場合、第25章の民家(7, 22)を{char:3}で訪れると代わりに{char:70}が加入します（同一プレイでの両立は不可）。",
+                "Nếu không làm chuỗi sự kiện {char:31}, cho {char:3} ghé nhà (7, 22) ở Màn 25 sẽ thu phục nữ cung thủ {char:70} thay thế — không thể có cả {char:70} và {char:31} trong cùng một lượt chơi.",
+            ),
+            "MB1_MB37",
+            5,
+        ),
+    ],
+    53: [
+        _fact(
+            ("Blaad Theater Event & Thief Trio", "ブラード劇場イベント＆盗賊団トリオ", "Sự kiện Nhà hát Blaad & Bộ ba Đạo tặc"),
+            (
+                "Recruiting {char:53}, {char:29}, {char:85}, and {char:75} before liberating Blaad and Split 2 unlocks the comedic Blaad Theater kidnapping escape scene in the capital.",
+                "ブラード解放・第2回編成前に{char:53}・{char:29}・{char:85}・{char:75}を揃えておくと、劇場の怪しい男をめぐるブラード劇場イベントを見ることができます。",
+                "Thu phục đủ {char:53}, {char:29}, {char:85} và {char:75} trước khi giải phóng Blaad và Đợt chia quân 2 sẽ mở khóa hoạt cảnh hài tại Nhà hát Blaad.",
+            ),
+            "MG1_GEVMSG64",
+            174,
+        ),
+    ],
+    29: [
+        _fact(
+            ("Blaad Theater Event Co-Star", "ブラード劇場イベント＆ユニとの絆", "Đồng hành Sự kiện Nhà hát Blaad"),
+            (
+                "Appears alongside {char:53} and {char:37} in the secret Blaad Theater event when {char:53}, {char:29}, {char:85}, and {char:75} are recruited before Split 2.",
+                "第2回編成前に{char:53}・{char:29}・{char:85}・{char:75}が加入していると発生するブラード劇場イベントで{char:53}を案じて駆けつけます。",
+                "Cùng {char:53} và {char:37} góp mặt trong sự kiện ẩn Nhà hát Blaad nếu chiêu mộ đủ {char:53}, {char:29}, {char:85} và {char:75} trước Đợt chia quân 2.",
+            ),
+            "MG1_GEVMSG64",
+            174,
+        ),
+    ],
+    75: [
+        _fact(
+            ("Blaad Theater Singer & {item:120} Carrier", "ブラード劇場イベント＆{item:120}の使い手", "Ca sĩ Nhà hát Blaad & Chủ nhân {item:120}"),
+            (
+                "Recruiting {char:75} on Map 20 alongside {char:53}, {char:29}, and {char:85} triggers the Blaad Theater side event before Split 2; she also provides valuable {item:120} (+5 ATK) and Singing buffs.",
+                "第2回編成前に{char:53}・{char:29}・{char:85}らと共に在籍しているとブラード劇場イベントが発生。固有の「うた」や{item:120}による味方強化で活躍します。",
+                "Chiêu mộ {char:75} ở Màn 20 cùng {char:53}, {char:29}, {char:85} trước Đợt chia quân 2 sẽ kích hoạt sự kiện Nhà hát Blaad; cô còn sở hữu gậy {item:120} (+5 ATK) rất hữu dụng.",
+            ),
+            "MG1_GEVMSG64",
+            177,
+        ),
+    ],
+    17: [
+        _fact(
+            ("First Woodshooter Recruited by {char:8} on Map 7", "第7章 {char:8}で説得できる最初のシューター", "Pháo thủ đầu tiên được {char:8} thu phục ở Màn 7"),
+            (
+                "Stationed in the southeast corner of Map 7 (BM07); deploy his old pal {char:8} and have him walk over to recruit {char:17} cleanly — otherwise you risk losing him to counterattacks.",
+                "第7章の南東に配置されており、旧友{char:8}を出撃させて話しかけることで自軍初のシューターとして安全に仲間に加えられます。",
+                "Đóng quân ở góc đông nam Màn 7 (BM07); hãy ra quân người bạn cũ {char:8} đến bắt chuyện để thu phục pháo thủ Woodshooter đầu tiên của quân đội.",
+            ),
+            "MB1_MB6",
+            3,
+        ),
+    ],
+    146: [
+        _fact(
+            ("Innate Mug Skill & Arena Restriction", "固有スキル「強盗」と闘技場出禁ルール", "Kỹ năng Cướp đồ (Mug) & Lệnh cấm Đấu trường"),
+            (
+                "Thanks to his innate Mug skill, {char:146} automatically strips unused items from foes he defeats — though any thief/bandit unit with Mug ({char:146} and {char:32}) is barred from entering Arenas.",
+                "「強盗」スキルにより撃破した敵の所持品を丸ごと奪える反面、ゲーム仕様により{char:146}や{char:32}は各地の闘技場へ出場できません。",
+                "Nhờ kỹ năng Mug bẩm sinh, {char:146} tự động cướp trang bị của kẻ địch bị anh hạ gục — bù lại các đơn vị có Mug ({char:146} và {char:32}) bị cấm tham gia Đấu trường.",
+            ),
+        ),
+    ],
+    11: [
+        _fact(
+            ("Second Verje Pick Spear Knight Option", "ヴェルジェ第2選択での槍騎兵候補", "Lựa chọn Thương Kỵ ở Đợt tuyển Verje 2"),
+            (
+                "Added alongside {char:16}, {char:39}, and {char:43} at Marlon’s Second Verje Army Pick as a balanced spearman alternative if you already skipped {char:43}’s {char:31} chain.",
+                "ヴェルジェ第2選択から候補に加わるランスナイト。{char:43}を経由する{char:31}ルートを取らない編成での堅実な前衛候補となります。",
+                "Xuất hiện thêm trong Đợt tuyển quân Verje 2 bên cạnh {char:16}, {char:39} và {char:43} — phương án Thương Kỵ cân bằng nếu bạn không theo chuỗi thu phục {char:31}.",
+            ),
         ),
     ],
 }

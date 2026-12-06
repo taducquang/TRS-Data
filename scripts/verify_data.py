@@ -1950,6 +1950,39 @@ def main() -> int:
                 if not ((inf.get("title") or {}).get(lang) or "").strip() or not ((inf.get("text") or {}).get(lang) or "").strip():
                     errors.append(f"characters.json: #{icid} interaction missing {lang} localization")
 
+    # Stephanie (#76) -> Runan (#1) Wardblade ({item:19}) fact & dialogueRef integrity across all characters
+    for wcid in (76, 1):
+        cfacts = ((char_by_id.get(wcid) or {}).get("lore") or {}).get("facts") or []
+        has_wardblade = any(
+            f.get("category") == "fact"
+            and "{item:19}" in ((f.get("title") or {}).get("en") or "")
+            and f.get("dialogueRef") == {"fileId": "MG1_GEVMSG17", "sceneId": 64}
+            for f in cfacts
+        )
+        if not has_wardblade:
+            errors.append(f"characters.json: #{wcid} missing Stephanie -> Runan {{item:19}} fact with MG1_GEVMSG17#64")
+
+    dlg_record_cache: dict[str, set[int]] = {}
+    for ch in chars:
+        for cf in ((ch.get("lore") or {}).get("facts") or []):
+            dref = cf.get("dialogueRef")
+            if dref:
+                fid = dref.get("fileId")
+                sid = dref.get("sceneId")
+                if fid not in dlg_record_cache:
+                    df = data_dir / "dialogues" / "files" / f"{fid}.json"
+                    if not df.exists():
+                        dlg_record_cache[fid] = set()
+                    else:
+                        ddata = json.loads(df.read_text("utf-8"))
+                        dlg_record_cache[fid] = {
+                            e.get("recordId") for e in ddata.get("entries", []) if e.get("recordId") is not None
+                        }
+                if not dlg_record_cache[fid]:
+                    errors.append(f"characters.json: #{ch.get('id')} fact references missing dialogue file {fid}")
+                elif sid not in dlg_record_cache[fid]:
+                    errors.append(f"characters.json: #{ch.get('id')} fact references missing sceneId {sid} in {fid}")
+
     # Walkthrough Turn Events & Step-by-Step Tactical Walkthrough coverage across EN / JA / VI
     for ch in chapters:
         prose = ch.get("prose") or {}
