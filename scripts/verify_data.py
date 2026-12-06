@@ -485,6 +485,9 @@ def main() -> int:
         assert_trilingual_field(r_row.get("usageNote"), f"item#{ring_id}.usageNote", errors)
         if ring_id in (143, 144, 146) and "cannot be used" not in str((r_row.get("usageNote") or {}).get("en") or "").lower():
             errors.append(f"items.json: non-usable ring#{ring_id} usageNote must state it cannot be used")
+    leda_ring_en = str(((item_by_id_chk.get(146) or {}).get("usageNote") or {}).get("en") or "")
+    if "Princess Tita" not in leda_ring_en or "never uses" not in leda_ring_en.lower():
+        errors.append("items.json: ring#146 (Ring of Leda) usageNote must state Tia never uses it and note Princess Tita")
     for sw_id, sw_owner in ((27, 1), (28, 47), (29, 37), (30, 49)):
         s_row = item_by_id_chk.get(sw_id, {})
         if s_row.get("exclusiveCharId") != sw_owner:
