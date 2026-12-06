@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { base } from '$app/paths';
 	import { pushHash, readHash } from '$lib/utils/hashNav';
 	import {
 		BookOpen,
@@ -13,6 +12,7 @@
 		Zap
 	} from 'lucide-svelte';
 	import CharacterStatusSheet from '$lib/components/CharacterStatusSheet.svelte';
+	import ItemHoverCard, { computeItemHoverPos } from '$lib/components/ItemHoverCard.svelte';
 	import PortraitBox from '$lib/components/PortraitBox.svelte';
 	import SkillBadge from '$lib/components/SkillBadge.svelte';
 	import { loc, t } from '$lib/stores/i18n.svelte';
@@ -81,6 +81,27 @@
 	let activeTab = $state<MechTab>('stats');
 	let formulaFilter = $state<FormulaCategory>('all');
 	let selectedCharacter = $state<Character | null>(null);
+	let hoveredItem = $state<TrsItem | null>(null);
+	let hoverPos = $state({ left: 16, top: 16 });
+
+	function showItemHover(item: TrsItem, e: MouseEvent | FocusEvent) {
+		hoveredItem = item;
+		const target = e.currentTarget as HTMLElement | null;
+		if ('clientX' in e && typeof e.clientX === 'number' && (e.clientX !== 0 || e.clientY !== 0)) {
+			hoverPos = computeItemHoverPos(target, e.clientX, e.clientY);
+		} else {
+			hoverPos = computeItemHoverPos(target);
+		}
+	}
+
+	function moveItemHover(e: MouseEvent) {
+		if (!hoveredItem) return;
+		hoverPos = computeItemHoverPos(e.currentTarget as HTMLElement | null, e.clientX, e.clientY);
+	}
+
+	function hideItemHover() {
+		hoveredItem = null;
+	}
 
 	// Combat Calculator reactive state
 	let atkOffenseStat = $state(14);
@@ -133,6 +154,7 @@
 
 	function setTab(next: MechTab) {
 		activeTab = next;
+		hoveredItem = null;
 		pushHash(next);
 	}
 
@@ -140,12 +162,14 @@
 		const h = readHash();
 		if (h && (VALID_MECH_TABS as readonly string[]).includes(h)) {
 			activeTab = h as MechTab;
+			hoveredItem = null;
 			return;
 		}
 		if (typeof window !== 'undefined') {
 			const tabParam = new URLSearchParams(window.location.search).get('tab');
 			if (tabParam && (VALID_MECH_TABS as readonly string[]).includes(tabParam)) {
 				activeTab = tabParam as MechTab;
+				hoveredItem = null;
 			}
 		}
 	}
@@ -976,11 +1000,16 @@
 										{#each note.itemIds as itemId (itemId)}
 											{@const item = itemsById.get(itemId)}
 											{#if item}
-												<a
-													href="{base}/database/?tab={item.itemGroup === 'item'
-														? 'items'
-														: 'weapons'}"
-													class="inline-flex items-center gap-2 rounded-xl border border-[#b8a567] bg-[#eee4c4] px-2.5 py-1.5 text-xs font-semibold text-[#2b1e10] transition-colors hover:border-[#8f661d] hover:bg-[#e4d8b4]"
+												<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+												<span
+													role="group"
+													tabindex="0"
+													onmouseenter={(e) => showItemHover(item, e)}
+													onmousemove={moveItemHover}
+													onmouseleave={hideItemHover}
+													onfocus={(e) => showItemHover(item, e)}
+													onblur={hideItemHover}
+													class="inline-flex cursor-help items-center gap-2 rounded-xl border border-[#b8a567] bg-[#eee4c4] px-2.5 py-1.5 text-xs font-semibold text-[#2b1e10] transition-colors hover:border-[#8f661d] hover:bg-[#e4d8b4] focus:ring-2 focus:ring-trs-gold/50 focus:outline-none"
 												>
 													{#if item.artworkPath}
 														<span class="flex size-8 shrink-0 items-center justify-center rounded-md border border-[#b8a567]/70 bg-[#efe4c2]">
@@ -997,7 +1026,7 @@
 														</span>
 													{/if}
 													<span>{loc(item.name)}</span>
-												</a>
+												</span>
 											{/if}
 										{/each}
 									</div>
@@ -1071,3 +1100,5 @@
 		</div>
 	</div>
 {/if}
+
+<ItemHoverCard item={hoveredItem} left={hoverPos.left} top={hoverPos.top} {charactersById} {skillsById} />

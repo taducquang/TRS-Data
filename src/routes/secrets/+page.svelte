@@ -23,6 +23,7 @@
 	} from 'lucide-svelte';
 	import CharacterStatusSheet from '$lib/components/CharacterStatusSheet.svelte';
 	import DialogueModal from '$lib/components/DialogueModal.svelte';
+	import ItemHoverCard, { computeItemHoverPos } from '$lib/components/ItemHoverCard.svelte';
 	import PortraitBox from '$lib/components/PortraitBox.svelte';
 	import SkillBadge from '$lib/components/SkillBadge.svelte';
 	import { loc, t } from '$lib/stores/i18n.svelte';
@@ -1420,12 +1421,33 @@
 	let pinnedDojoIdx = $state<number | null>(null);
 
 	let inspectedChar = $state<Character | null>(null);
+	let hoveredItem = $state<TrsItem | null>(null);
+	let hoverPos = $state({ left: 16, top: 16 });
 	let dialogueModalState = $state<{
 		fileId: string;
 		highlightRecordId?: number | null;
 		highlightRecordIds?: number[] | null;
 		title?: string;
 	} | null>(null);
+
+	function showItemHover(item: TrsItem, e: MouseEvent | FocusEvent) {
+		hoveredItem = item;
+		const target = e.currentTarget as HTMLElement | null;
+		if ('clientX' in e && typeof e.clientX === 'number' && (e.clientX !== 0 || e.clientY !== 0)) {
+			hoverPos = computeItemHoverPos(target, e.clientX, e.clientY);
+		} else {
+			hoverPos = computeItemHoverPos(target);
+		}
+	}
+
+	function moveItemHover(e: MouseEvent) {
+		if (!hoveredItem) return;
+		hoverPos = computeItemHoverPos(e.currentTarget as HTMLElement | null, e.clientX, e.clientY);
+	}
+
+	function hideItemHover() {
+		hoveredItem = null;
+	}
 
 	let activeTreasureIdx = $derived(hoveredTreasureIdx ?? pinnedTreasureIdx);
 	let activeOcusIdx = $derived(hoveredOcusIdx ?? pinnedOcusIdx);
@@ -1468,10 +1490,12 @@
 
 	function selectTab(tab: SecretTab) {
 		activeTab = tab;
+		hoveredItem = null;
 		pushHash(tab);
 	}
 
 	async function applyHashFromLocation(scroll = true) {
+		hoveredItem = null;
 		const h = readHash();
 		if (!h) {
 			const qTab = page.url.searchParams.get('tab');
@@ -3575,18 +3599,18 @@
 						</div>
 					</div>
 
-					<div class="grid grid-cols-1 gap-4 md:grid-cols-12">
+					<div class="grid grid-cols-1 items-start gap-4 md:grid-cols-12">
 						<div class="md:col-span-5">
 							{@render wholeMapWithPins('BM104', [
 								{ key: 'b-guilds', x: 14, y: 15, label: loc({ en: 'Brahd Town Guilds', ja: '訓練所街区', vi: 'Khu Võ Đường' }), badgeText: 'G', tone: 'gold' }
 							])}
 						</div>
-						<div class="grid grid-cols-1 gap-2 sm:grid-cols-2 md:col-span-7">
+						<div class="grid grid-cols-1 content-start gap-2 sm:grid-cols-2 md:col-span-7">
 							{#each brahdPaidGuildSkillIds as sid (sid)}
 								{@const sk = skillMap.get(sid)}
-								<div class="flex items-center justify-between gap-2 rounded-xl border border-trs-border bg-trs-surface p-3">
-									<SkillBadge skillId={sid} skill={sk} />
-									<span class="font-mono text-xs font-bold text-[#8a5710]">7,000 G</span>
+								<div class="flex items-center justify-between gap-2 rounded-lg border border-trs-border bg-trs-surface px-2.5 py-1.5">
+									<SkillBadge skillId={sid} skill={sk} compact={true} />
+									<span class="shrink-0 whitespace-nowrap font-mono text-[11px] font-bold text-[#8a5710]">7,000 G</span>
 								</div>
 							{/each}
 						</div>
@@ -3674,11 +3698,18 @@
 								<div class="divide-y divide-trs-border rounded-lg border border-trs-border bg-trs-surface">
 									{#each sh.items as itemId}
 										{@const it = itemMap.get(itemId)}
-										<div class="flex items-center justify-between gap-2 px-3 py-2 text-xs">
-											<a
-												href="{base}/database/?tab={it?.itemGroup === 'weapon' ? 'weapons' : 'items'}&q={encodeURIComponent(it ? loc(it.name) : '')}"
-												class="flex min-w-0 items-center gap-2 font-semibold text-trs-heading hover:underline"
-											>
+										<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+										<div
+											role="group"
+											tabindex="0"
+											onmouseenter={(e) => it && showItemHover(it, e)}
+											onmousemove={moveItemHover}
+											onmouseleave={hideItemHover}
+											onfocus={(e) => it && showItemHover(it, e)}
+											onblur={hideItemHover}
+											class="flex cursor-help items-center justify-between gap-2 px-3 py-2 text-xs transition-colors hover:bg-trs-gold-soft/60 focus:bg-trs-gold-soft/60 focus:outline-none"
+										>
+											<div class="flex min-w-0 items-center gap-2 font-semibold text-trs-heading">
 												{#if it}
 													{#if it.artworkPath}
 														<img
@@ -3695,7 +3726,7 @@
 													></span>
 												{/if}
 												<span class="truncate">{it ? loc(it.name) : '—'}</span>
-											</a>
+											</div>
 											<div class="flex shrink-0 items-center gap-3 font-mono text-trs-muted">
 												{#if it}
 													<span>{it.uses} {t('stats.uses')}</span>
@@ -4169,3 +4200,5 @@
 		onClose={() => (dialogueModalState = null)}
 	/>
 {/if}
+
+<ItemHoverCard item={hoveredItem} left={hoverPos.left} top={hoverPos.top} charactersById={charMap} skillsById={skillMap} />
