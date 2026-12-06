@@ -4,17 +4,32 @@
 	import {
 		ChevronRight,
 		Compass,
+		ExternalLink,
 		Eye,
 		EyeOff,
 		Flag,
 		Globe,
 		Layers,
+		Lock,
 		MapPin,
-		Shield
+		Shield,
+		Users
 	} from 'lucide-svelte';
+	import PortraitBox from '$lib/components/PortraitBox.svelte';
+	import CharacterStatusSheet from '$lib/components/CharacterStatusSheet.svelte';
 	import { loc, t } from '$lib/stores/i18n.svelte';
 	import { assetUrl, fetchData } from '$lib/utils/assets';
-	import type { FactionEntry, RegionsData } from '$lib/types';
+	import { pushHash, readHash } from '$lib/utils/hashNav';
+	import type {
+		Character,
+		FactionEntry,
+		RegionPlaceKind,
+		RegionsData,
+		RelationshipsData,
+		TrsClass,
+		TrsItem,
+		TrsSkill
+	} from '$lib/types';
 
 	let regionsData = $state<RegionsData | null>(null);
 	let loading = $state(true);
@@ -26,13 +41,50 @@
 	let showPins = $state(true);
 	let showCloseupInInspector = $state(false);
 
+	let charMap = $state<Map<number, Character>>(new Map());
+	let classMap = $state<Map<number, TrsClass>>(new Map());
+	let itemMap = $state<Map<number, TrsItem>>(new Map());
+	let skillMap = $state<Map<number, TrsSkill>>(new Map());
+	let relationships = $state<RelationshipsData | null>(null);
+	let inspectedChar = $state<Character | null>(null);
+	let roleFilter = $state<'all' | 'playable' | 'boss' | 'npc'>('all');
+
+	function applyHashFromLocation() {
+		const h = readHash();
+		if (!h || !regionsData) return;
+		const match = regionsData.regions.find((r) => r.id === h);
+		if (match) {
+			selectedRegionId = match.id;
+			roleFilter = 'all';
+		}
+	}
+
+	function selectRegion(id: string) {
+		selectedRegionId = id;
+		roleFilter = 'all';
+		pushHash(id);
+	}
+
 	onMount(async () => {
 		try {
-			const reg = await fetchData<RegionsData>('regions.json');
+			const [reg, chars, classes, items, skills, rels] = await Promise.all([
+				fetchData<RegionsData>('regions.json'),
+				fetchData<Character[]>('characters.json'),
+				fetchData<TrsClass[]>('classes.json'),
+				fetchData<TrsItem[]>('items.json'),
+				fetchData<TrsSkill[]>('skills.json'),
+				fetchData<RelationshipsData>('relationships.json')
+			]);
 			regionsData = reg;
+			charMap = new Map(chars.map((c) => [c.id, c]));
+			classMap = new Map(classes.map((c) => [c.id, c]));
+			itemMap = new Map(items.map((i) => [i.id, i]));
+			skillMap = new Map(skills.map((s) => [s.id, s]));
+			relationships = rels;
 			if (reg.regions.length > 0) {
 				selectedRegionId = reg.regions[0].id;
 			}
+			applyHashFromLocation();
 		} catch (err) {
 			errorMsg = err instanceof Error ? err.message : t('app.error');
 		} finally {
@@ -48,6 +100,35 @@
 		regionsData?.regions.find((r) => r.id === selectedRegionId) ?? regionsData?.regions[0] ?? null
 	);
 
+	let regionCharacters = $derived.by(() => {
+		if (!selectedRegion?.characterIds) return [] as Character[];
+		const list: Character[] = [];
+		for (const cid of selectedRegion.characterIds) {
+			const ch = charMap.get(cid);
+			if (ch && (ch.rosterGroup === 'playable' || ch.rosterGroup === 'boss' || ch.rosterGroup === 'npc')) {
+				list.push(ch);
+			}
+		}
+		return list;
+	});
+
+	let roleCounts = $derived.by(() => ({
+		all: regionCharacters.length,
+		playable: regionCharacters.filter((c) => c.rosterGroup === 'playable').length,
+		boss: regionCharacters.filter((c) => c.rosterGroup === 'boss').length,
+		npc: regionCharacters.filter((c) => c.rosterGroup === 'npc').length
+	}));
+
+	let filteredRegionCharacters = $derived(
+		roleFilter === 'all'
+			? regionCharacters
+			: regionCharacters.filter((c) => c.rosterGroup === roleFilter)
+	);
+
+	let regionPlaces = $derived(selectedRegion?.places ?? []);
+	let accessiblePlacesCount = $derived(regionPlaces.filter((p) => p.accessible).length);
+	let inaccessiblePlacesCount = $derived(regionPlaces.filter((p) => !p.accessible).length);
+
 	function overlayMaskPath(overlayPath: string): string {
 		return overlayPath.replace(/\.webp$/i, 'R.webp');
 	}
@@ -55,7 +136,54 @@
 	function resolveFaction(factionId: string): FactionEntry | null {
 		return factionMap.get(factionId) ?? null;
 	}
+
+	function placeKindLabel(kind: RegionPlaceKind): string {
+		switch (kind) {
+			case 'capital':
+				return loc({ en: 'Capital', ja: '王都・要塞', vi: 'Kinh đô' });
+			case 'city':
+				return loc({ en: 'City', ja: '都市', vi: 'Thành thị' });
+			case 'town':
+				return loc({ en: 'Town', ja: '町・村', vi: 'Thị trấn' });
+			case 'port':
+				return loc({ en: 'Port', ja: '港', vi: 'Bến cảng' });
+			case 'fort':
+				return loc({ en: 'Fort', ja: '砦', vi: 'Pháo đài' });
+			case 'shrine':
+				return loc({ en: 'Shrine', ja: '神殿・塔', vi: 'Thần điện' });
+			case 'wilds':
+				return loc({ en: 'Wilds', ja: '戦場・洞窟', vi: 'Địa hình' });
+		}
+	}
+
+	function charRoleBadge(ch: Character): { label: string; cls: string } {
+		if (ch.rosterGroup === 'playable') {
+			return {
+				label: loc({ en: 'Hero', ja: '仲間', vi: 'Tướng' }),
+				cls: 'border-[#2f6f44]/40 bg-[#e2f0e5] text-[#1f5130]'
+			};
+		}
+		if (ch.rosterGroup === 'boss') {
+			return {
+				label: loc({ en: 'Boss', ja: 'ボス', vi: 'Trùm' }),
+				cls: 'border-trs-crimson/40 bg-[#f6e0dc] text-trs-crimson'
+			};
+		}
+		return {
+			label: loc({ en: 'NPC', ja: 'NPC', vi: 'NPC' }),
+			cls: 'border-trs-gold/60 bg-trs-gold-soft text-trs-heading'
+		};
+	}
 </script>
+
+<svelte:window
+	onhashchange={applyHashFromLocation}
+	onkeydown={(e) => {
+		if (e.key === 'Escape' && inspectedChar) {
+			inspectedChar = null;
+		}
+	}}
+/>
 
 <svelte:head>
 	<title>{t('nav.regions')} — {t('app.title')}</title>
@@ -143,9 +271,9 @@
 		</div>
 	{:else if regionsData}
 		<!-- Interactive World Map + Selected Region Inspector -->
-		<section class="grid grid-cols-1 gap-6 xl:grid-cols-12">
+		<section class="grid grid-cols-1 items-start gap-6 xl:grid-cols-12">
 			<!-- World Map Canvas -->
-			<div class="trs-scroll-frame overflow-hidden xl:col-span-8">
+			<div class="trs-scroll-frame overflow-hidden xl:sticky xl:top-20 xl:col-span-8">
 				<div class="flex items-center justify-between border-b border-trs-border bg-trs-surface-alt px-4 py-3">
 					<div class="flex items-center gap-2">
 						<Compass class="size-4 text-trs-gold-strong" aria-hidden="true" />
@@ -189,7 +317,7 @@
 							{@const isActive = reg.id === selectedRegion?.id}
 							<button
 								type="button"
-								onclick={() => (selectedRegionId = reg.id)}
+								onclick={() => selectRegion(reg.id)}
 								style="left: {reg.x}%; top: {reg.y}%;"
 								class="group absolute -translate-x-1/2 -translate-y-1/2 focus:outline-none"
 								aria-label={loc(reg.name)}
@@ -235,11 +363,28 @@
 
 						{#if showCloseupInInspector}
 							<div class="border-b border-trs-border bg-[#dfd3ae] p-2">
-								<img
-									src={assetUrl(selectedRegion.overlay)}
-									alt={loc(selectedRegion.name)}
-									class="pixelated aspect-4/3 w-full rounded object-contain"
-								/>
+								<div class="relative aspect-4/3 w-full overflow-hidden rounded border border-trs-border/70 bg-[#2b1e10]">
+									<div
+										class="relative h-full w-full transition-transform duration-300"
+										style="transform: scale(1.9); transform-origin: {selectedRegion.x}% {selectedRegion.y}%;"
+									>
+										<img
+											src={assetUrl('world/world_map.webp')}
+											alt={loc(selectedRegion.name)}
+											class="pixelated block h-full w-full object-cover"
+										/>
+										<img
+											src={assetUrl(overlayMaskPath(selectedRegion.overlay))}
+											alt=""
+											aria-hidden="true"
+											class="pixelated pointer-events-none absolute inset-0 h-full w-full object-cover opacity-80 mix-blend-screen"
+										/>
+									</div>
+									<span
+										class="pointer-events-none absolute h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#fff7dc] bg-trs-gold shadow-[0_0_10px_rgba(200,154,60,0.95)]"
+										style="left: {selectedRegion.x}%; top: {selectedRegion.y}%;"
+									></span>
+								</div>
 							</div>
 						{/if}
 
@@ -273,7 +418,7 @@
 						{#each regionsData.regions as reg (reg.id)}
 							<button
 								type="button"
-								onclick={() => (selectedRegionId = reg.id)}
+								onclick={() => selectRegion(reg.id)}
 								class="flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left text-xs transition {selectedRegion?.id ===
 								reg.id
 									? 'border-trs-gold bg-trs-gold-soft font-bold text-trs-heading'
@@ -287,6 +432,186 @@
 				</div>
 			</div>
 		</section>
+
+		{#if selectedRegion}
+			<!-- Named Places & Regional Characters Showcase -->
+			<section class="grid grid-cols-1 items-start gap-6 xl:grid-cols-12">
+				<!-- Named Places (Cities, Towns, Forts & Unfinished-Story Areas) -->
+				<div class="trs-card space-y-4 p-5 xl:col-span-5">
+					<div class="flex flex-wrap items-center justify-between gap-2 border-b border-trs-border pb-3">
+						<div class="flex items-center gap-2">
+							<MapPin class="size-5 text-trs-gold-strong" aria-hidden="true" />
+							<h2 class="font-display text-lg font-bold text-trs-heading">
+								{loc({
+									en: 'Named Places',
+									ja: '地域の都市・拠点一覧',
+									vi: 'Các Địa danh & Thành trì'
+								})}
+							</h2>
+						</div>
+						<div class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
+							<span class="rounded-full border border-trs-border bg-trs-surface-alt px-2 py-0.5 text-trs-heading">
+								{accessiblePlacesCount} {loc({ en: 'Accessible', ja: '訪問可能', vi: 'Khả dụng' })}
+							</span>
+							{#if inaccessiblePlacesCount > 0}
+								<span class="rounded-full border border-trs-crimson/40 bg-[#f6e0dc] px-2 py-0.5 text-trs-crimson">
+									{inaccessiblePlacesCount} {loc({ en: 'Unfinished Story', ja: '未開放', vi: 'Chưa thể tới' })}
+								</span>
+							{/if}
+						</div>
+					</div>
+
+					{#if inaccessiblePlacesCount > 0}
+						<div class="flex items-start gap-2 rounded-lg border border-dashed border-trs-crimson/40 bg-[#f3e3ca]/80 p-3 text-xs leading-relaxed text-trs-ink">
+							<Lock class="mt-0.5 size-3.5 shrink-0 text-trs-crimson" aria-hidden="true" />
+							<span>
+								{loc({
+									en: 'Places marked Inaccessible belong to cut multi-route tales (such as Theo, Cyril, and Sennet routes in MG1_GMCHAP01), lore-only realms, or unreferenced ROM maps.',
+									ja: '「未開放」の場所は、開発中に削減されたルート（MG1_GMCHAP01 の未実装編）や会話設定のみの都市・未使用マップです。',
+									vi: 'Các địa danh đánh dấu "Chưa thể tới" thuộc tuyến truyện bị cắt (như tuyến Theo, Cyril, Sennet trong MG1_GMCHAP01), bối cảnh thoại hoặc bản đồ ROM chưa hoàn thiện.'
+								})}
+							</span>
+						</div>
+					{/if}
+
+					<div class="space-y-2.5">
+						{#each regionPlaces as place (place.id)}
+							<div
+								class="rounded-lg border p-3 transition {place.accessible
+									? 'border-trs-border/80 bg-trs-surface-alt/70 hover:border-trs-gold'
+									: 'border-dashed border-trs-crimson/40 bg-[#f1e1c6]/70'}"
+							>
+								<div class="flex flex-wrap items-start justify-between gap-2">
+									<div class="flex flex-wrap items-center gap-1.5">
+										<span class="rounded border border-trs-border bg-trs-surface px-1.5 py-0.5 text-[10px] font-bold uppercase text-trs-muted">
+											{placeKindLabel(place.kind)}
+										</span>
+										<h3 class="text-sm font-bold text-trs-heading">{loc(place.name)}</h3>
+									</div>
+
+									{#if place.accessible && place.mapId}
+										<a
+											href="{base}/maps/?id={place.mapId}"
+											class="inline-flex shrink-0 items-center gap-1 rounded border border-trs-gold/70 bg-trs-gold-soft px-2 py-0.5 font-mono text-[11px] font-bold text-trs-heading hover:bg-trs-gold/30"
+										>
+											<span>{place.mapId}</span>
+											<ExternalLink class="size-3" aria-hidden="true" />
+										</a>
+									{:else if !place.accessible}
+										<span class="inline-flex shrink-0 items-center gap-1 rounded border border-trs-crimson/40 bg-[#f6e0dc] px-2 py-0.5 text-[10px] font-bold text-trs-crimson">
+											<Lock class="size-3" aria-hidden="true" />
+											{loc({
+												en: 'Inaccessible — Unfinished Story',
+												ja: '進入不可（未実装）',
+												vi: 'Chưa thể tới — Truyện dang dở'
+											})}
+										</span>
+									{/if}
+								</div>
+								<p class="mt-1.5 text-xs leading-relaxed text-trs-muted">{loc(place.note)}</p>
+							</div>
+						{/each}
+					</div>
+				</div>
+
+				<!-- Characters of This Region (Heroes, Bosses & NPCs Only) -->
+				<div class="trs-card space-y-4 p-5 xl:col-span-7">
+					<div class="flex flex-wrap items-center justify-between gap-3 border-b border-trs-border pb-3">
+						<div class="flex items-center gap-2">
+							<Users class="size-5 text-trs-gold-strong" aria-hidden="true" />
+							<h2 class="font-display text-lg font-bold text-trs-heading">
+								{loc({
+									en: 'Characters of this Region',
+									ja: 'この地域の登場人物',
+									vi: 'Nhân vật thuộc vùng này'
+								})}
+							</h2>
+						</div>
+
+						<!-- Role Filter Pills (Heroes / Bosses / NPCs Only) -->
+						<div class="flex flex-wrap items-center gap-1.5">
+							{#each [
+								{ id: 'all' as const, label: loc({ en: 'All', ja: '全員', vi: 'Tất cả' }), count: roleCounts.all },
+								{ id: 'playable' as const, label: loc({ en: 'Heroes', ja: '仲間', vi: 'Tướng' }), count: roleCounts.playable },
+								{ id: 'boss' as const, label: loc({ en: 'Bosses', ja: 'ボス', vi: 'Trùm' }), count: roleCounts.boss },
+								{ id: 'npc' as const, label: loc({ en: 'NPCs', ja: 'NPC', vi: 'NPC' }), count: roleCounts.npc }
+							] as tab (tab.id)}
+								<button
+									type="button"
+									onclick={() => (roleFilter = tab.id)}
+									class="rounded-full border px-2.5 py-0.5 text-xs font-semibold transition {roleFilter === tab.id
+										? 'border-trs-gold bg-trs-gold-soft text-trs-heading'
+										: 'border-trs-border bg-trs-surface text-trs-muted hover:border-trs-gold/60'}"
+								>
+									{tab.label} ({tab.count})
+								</button>
+							{/each}
+						</div>
+					</div>
+
+					{#if filteredRegionCharacters.length === 0}
+						<div class="rounded-lg border border-trs-border/60 bg-trs-surface-alt/50 p-6 text-center text-sm text-trs-muted">
+							{loc({
+								en: 'No characters in this category for the selected region.',
+								ja: 'この地域の該当区分にキャラクターは登録されていません。',
+								vi: 'Không có nhân vật nào trong nhóm này tại vùng đất đã chọn.'
+							})}
+						</div>
+					{:else}
+						<div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+							{#each filteredRegionCharacters as ch (ch.id)}
+								{@const badge = charRoleBadge(ch)}
+								{@const pPath = ch.portraitPath ?? ch.portraits?.[0]?.path ?? null}
+								{@const subLabel = ch.titles?.[0]
+									? loc(ch.titles[0])
+									: ch.defaultClassId != null && classMap.get(ch.defaultClassId)
+										? loc(classMap.get(ch.defaultClassId)!.name)
+										: ''}
+								{@const joinText = ch.joinInfo?.text
+									? loc(ch.joinInfo.text)
+									: ch.lore?.origin
+										? loc(ch.lore.origin)
+										: ''}
+								<button
+									type="button"
+									onclick={() => (inspectedChar = ch)}
+									class="group flex items-center gap-3 rounded-lg border border-trs-border/80 bg-trs-surface-alt/70 p-2.5 text-left transition hover:border-trs-gold hover:bg-trs-gold-soft/40"
+								>
+									<PortraitBox
+										portraitId={ch.portraitId}
+										portraitPath={pPath}
+										alt={loc(ch.name)}
+										size="sm"
+										transparentBg={Boolean((pPath ?? '').includes('portraits_bf'))}
+										tone={ch.rosterGroup === 'boss' ? 'boss' : ch.isPlayable ? 'ally' : 'gold'}
+									/>
+									<div class="min-w-0 flex-1">
+										<div class="flex items-center justify-between gap-1.5">
+											<span class="truncate text-sm font-bold text-trs-heading group-hover:underline">
+												{loc(ch.name)}
+											</span>
+											<span class="shrink-0 rounded-full border px-1.5 py-0.5 text-[10px] font-bold {badge.cls}">
+												{badge.label}
+											</span>
+										</div>
+										{#if subLabel}
+											<div class="truncate text-[11px] font-medium text-trs-muted">
+												{subLabel}
+											</div>
+										{/if}
+										{#if joinText}
+											<div class="mt-0.5 truncate text-[10px] text-trs-muted">
+												{joinText}
+											</div>
+										{/if}
+									</div>
+								</button>
+							{/each}
+						</div>
+					{/if}
+				</div>
+			</section>
+		{/if}
 
 		<!-- Kingdoms & Factions Directory -->
 		<section class="space-y-4">
@@ -321,7 +646,7 @@
 									<button
 										type="button"
 										onclick={() => {
-											selectedRegionId = linkedReg.id;
+											selectRegion(linkedReg.id);
 											window.scrollTo({ top: 0, behavior: 'smooth' });
 										}}
 										class="rounded-md border border-trs-border bg-trs-surface-alt px-2 py-0.5 text-[11px] font-semibold text-trs-heading hover:border-trs-gold"
@@ -337,3 +662,19 @@
 		</section>
 	{/if}
 </div>
+
+{#if inspectedChar}
+	<CharacterStatusSheet
+		character={inspectedChar}
+		classesById={classMap}
+		itemsById={itemMap}
+		skillsById={skillMap}
+		charactersById={charMap}
+		{relationships}
+		onSelectCharacter={(cid) => {
+			const next = charMap.get(cid);
+			if (next) inspectedChar = next;
+		}}
+		onClose={() => (inspectedChar = null)}
+	/>
+{/if}

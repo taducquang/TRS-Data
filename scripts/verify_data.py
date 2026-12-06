@@ -1287,6 +1287,42 @@ def main() -> int:
         if re.search(r"SLPS_031\.77|0x[0-9A-Fa-f]{4,}|TRS-Remake|MasterCatalog\.cs|CombatResolver\.cs", mech_raw):
             errors.append("mechanics.json: contains developer/ROM jargon")
 
+    # 10b. Regions enrichment (places + playable/boss/npc characters + inaccessible story notices)
+    reg_path = data_dir / "regions.json"
+    reg_data = json.loads(reg_path.read_text("utf-8")) if reg_path.exists() else {}
+    reg_list = reg_data.get("regions") or []
+    map_id_set = {m.get("mapId") for m in maps_idx if m.get("mapId")}
+    inaccessible_count = 0
+    if len(reg_list) != 9:
+        errors.append(f"regions.json: expected 9 regions, got {len(reg_list)}")
+    for r in reg_list:
+        rid = r.get("id", "?")
+        assert_trilingual_field(r.get("name"), f"regions.{rid}.name", errors)
+        assert_trilingual_field(r.get("summary"), f"regions.{rid}.summary", errors)
+        cids = r.get("characterIds") or []
+        places = r.get("places") or []
+        if not cids:
+            errors.append(f"regions.json: {rid} has empty characterIds")
+        if not places:
+            errors.append(f"regions.json: {rid} has empty places")
+        for cid in cids:
+            ch = char_by_id.get(cid)
+            if not ch:
+                errors.append(f"regions.json: {rid} unknown charId {cid}")
+            elif ch.get("rosterGroup") not in ("playable", "boss", "npc"):
+                errors.append(f"regions.json: {rid} disallowed rosterGroup '{ch.get('rosterGroup')}' for charId {cid}")
+        for p in places:
+            pid = p.get("id", "?")
+            assert_trilingual_field(p.get("name"), f"regions.{rid}.places.{pid}.name", errors)
+            assert_trilingual_field(p.get("note"), f"regions.{rid}.places.{pid}.note", errors)
+            if p.get("accessible") is False:
+                inaccessible_count += 1
+            mid = p.get("mapId")
+            if mid is not None and mid not in map_id_set:
+                errors.append(f"regions.json: {rid}.places.{pid} unknown mapId {mid}")
+    if inaccessible_count < 9:
+        errors.append(f"regions.json: expected >= 9 inaccessible/unfinished-story places, got {inaccessible_count}")
+
     # 11. Size budgets (<250 MB total static/, <25 MB max single file)
     total_bytes = 0
     max_file = ("", 0)

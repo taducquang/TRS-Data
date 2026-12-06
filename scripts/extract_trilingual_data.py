@@ -3752,8 +3752,23 @@ def main():
         ),
         "utf-8",
     )
+    # Preserve curated places & characterIds already enriched in existing regions.json if present
+    existing_regions_path = out_data / "regions.json"
+    regions_out = [dict(r) for r in REGIONS_DATA]
+    if existing_regions_path.exists():
+        try:
+            prev = json.loads(existing_regions_path.read_text("utf-8"))
+            prev_by_id = {r["id"]: r for r in prev.get("regions", []) if isinstance(r, dict) and "id" in r}
+            for r in regions_out:
+                p = prev_by_id.get(r["id"], {})
+                if "characterIds" in p and "characterIds" not in r:
+                    r["characterIds"] = p["characterIds"]
+                if "places" in p and "places" not in r:
+                    r["places"] = p["places"]
+        except Exception:
+            pass
     (out_data / "regions.json").write_text(
-        json.dumps({"regions": REGIONS_DATA, "factions": FACTIONS_DATA}, ensure_ascii=False, indent=2),
+        json.dumps({"regions": regions_out, "factions": FACTIONS_DATA}, ensure_ascii=False, indent=2),
         "utf-8",
     )
 

@@ -354,6 +354,24 @@ export interface RelationshipsData {
 	auras: SupportAura[];
 }
 
+export type RegionPlaceKind =
+	| 'capital'
+	| 'city'
+	| 'town'
+	| 'port'
+	| 'fort'
+	| 'shrine'
+	| 'wilds';
+
+export interface RegionPlace {
+	id: string;
+	kind: RegionPlaceKind;
+	accessible: boolean;
+	mapId?: string | null;
+	name: LocalizedText;
+	note: LocalizedText;
+}
+
 export interface RegionEntry {
 	id: string;
 	overlay: string;
@@ -363,6 +381,8 @@ export interface RegionEntry {
 	name: LocalizedText;
 	factionId: string;
 	summary: LocalizedText;
+	places?: RegionPlace[];
+	characterIds?: number[];
 }
 
 export interface FactionEntry {
