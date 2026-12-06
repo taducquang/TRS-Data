@@ -572,7 +572,7 @@
 										? 'border-[#2c2010] bg-[#c89a3c] text-[#2b1e10]'
 										: 'border-trs-border bg-trs-surface text-trs-heading hover:border-trs-gold hover:bg-trs-gold-soft/60'}"
 								>
-									#{sNum}
+									{sNum}
 								</a>
 							{/each}
 						</div>
@@ -602,7 +602,6 @@
 												title="Jump / copy #{activeFileId}/scene-{sNum}"
 											>
 												<span>Scene #{sNum}</span>
-												<span class="font-mono text-[11px] text-trs-muted">#</span>
 											</a>
 											{#if isUnusedDialogueScene(activeFileId, entry.recordId)}
 												<span class="rounded-full border border-amber-700/45 bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">

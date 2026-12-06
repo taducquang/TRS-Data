@@ -2688,14 +2688,24 @@ CHARACTER_FACTS: dict[int, list[dict[str, Any]]] = {
             157,
         ),
         _fact(
-            ("Secret Ending Reveal: The Real Bishop Law Died at Sea", "終盤の衝撃：本物のロウ司祭は海で命を落としていた", "Bí mật cuối game: Giám mục Law thật đã tử nạn trên biển"),
+            ("Secret Identity: White Sage Morse in Disguise", "正体のヒント：モースの賢者が姿を変えていた", "Bí mật thân phận: Bạch Hiền triết Morse hóa thân"),
             (
-                "In Interlude 40, {char:37} confronts {char:1004} and exposes the truth: the real priest died at sea in an attack by {char:146}’s men, and an enigmatic unseen entity kept his body animated just to watch over {char:20}.",
-                "終盤幕間40で{char:37}が真実を看破した通り、本物のロウ司祭はかつて{char:146}一味に海で殺害されており、何者かが{char:20}を見守るために彼の肉体を動かし続けていました。",
-                "Ở hoạt cảnh 40, {char:37} vạch trần sự thật: vị giám mục thật đã bị thuộc hạ của {char:146} sát hại trên biển, còn một thực thể bí ẩn khác đang duy trì thân xác ông để âm thầm dẫn dắt và che chở {char:20}.",
+                "In the original Japanese (and Vietnamese) script, when {char:37} visits Mahl Church in Interlude 40, {char:1004} has no memory of sailing to Granada — proving he remained safely at the church while White Sage Morse (reported absent by apprentice {char:261} and hinting \"visit the Tower and ask him yourself\" in Interlude 63) borrowed {char:1004}’s guise to guide {char:37} and protect {char:20}. Note: Aethin’s EN v1.04 fan patch instead rewrites this scene so an entity animates his corpse after an attack by {char:146}’s men.",
+                "原作日本語版（およびベトナム語版）の幕間40では、{char:1004}はグラナダへ航海した記憶がなく「ずっとマール教会にいた」と語ります。このことから、旅先で{char:37}を導き{char:20}を見守り、第63話で「モースの塔を訪れて聞いてみよ」と示唆した「物知りなロウ司祭」の正体は、弟子{char:261}が不在を語っていた大賢者モースその人であることが窺えます（※英語ファンパッチv1.04では{char:146}一味に殺害された体を操る別存在として改変訳されています）。",
+                "Trong bản gốc tiếng Nhật (và tiếng Việt) ở hoạt cảnh 40, {char:1004} hoàn toàn không nhớ từng ra khơi tới Granada mà khẳng định mình luôn ở giáo đường Mahl — hé lộ vị tăng lữ thông thái đồng hành dẫn dắt {char:37} và bảo hộ {char:20} (người mà đồ đệ {char:261} nói đang đi xa và chính ông gợi ý ở cảnh 63 \"hãy tới Tháp Morse mà hỏi\") thực chất là Bạch Hiền triết Morse hóa thân (bản dịch fan EN v1.04 lại viết lại thành thực thể nhập xác sau vụ tập kích của {char:146}).",
             ),
             "MG1_GEVMSG40",
             415,
+        ),
+        _fact(
+            ("The Emiyu Lore Continuation with Runan & Holmes", "モースの語る「エミユ族」の真相は幕間36へ続く", "Mạch thoại nối tiếp về cổ tộc Emiyu ở hoạt cảnh 36"),
+            (
+                "What {char:37} learns after his \"one last thing\" prompt at the end of Interlude 40 is told directly to {char:1} in Interlude 36: there {char:37} recounts the 1,500-year history of the ancient near-immortal Emiyu race and {char:132} — explicitly naming White Sage Morse as the source who told him the secret in the original Japanese script.",
+                "幕間40の最後で{char:37}が問いかけた先の話題は幕間36へと繋がっており、{char:37}は神々の祭壇の{char:132}と1500年前の古代種族「エミユ」の真実を{char:1}へ語ります（日本語原作ではその話の出所が「モースから聞いた話」と明言されています）。",
+                "Câu chuyện dang dở cuối hoạt cảnh 40 được {char:37} kể tiếp cho {char:1} ở hoạt cảnh 36: tại đây {char:37} hé lộ lịch sử 1.500 năm của cổ tộc bất tử Emiyu cùng công chúa {char:132} — và trong nguyên tác tiếng Nhật, {char:37} nói thẳng người kể bí mật đó cho anh chính là Bạch Hiền triết Morse.",
+            ),
+            "MG1_GEVMSG36",
+            369,
         ),
     ],
     25: [
