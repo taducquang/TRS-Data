@@ -64,14 +64,8 @@
             "vi": "Đưa Runan hoặc Sasha (trừ Garo) vào nhà (16, 7) ở Màn 1 để học miễn phí kỹ năng Sea Fighter."
           },
           "characterIds": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            150,
-            152
+            152,
+            1013
           ]
         },
         {
@@ -98,12 +92,14 @@
           },
           "characterIds": [
             122,
-            45,
-            40,
             16,
             39,
+            40,
             43,
-            44,
+            45,
+            41,
+            11,
+            1005,
             1014
           ]
         },
@@ -131,8 +127,6 @@
           },
           "characterIds": [
             8,
-            9,
-            10,
             65,
             137
           ]
@@ -160,11 +154,9 @@
             "vi": "Cho Luca vào nhà Tây Bắc (2, 2) lấy cung trước rồi mới dùng Sasha/Runan thu phục Raquel."
           },
           "characterIds": [
-            15,
-            14,
             74,
-            18,
-            21
+            44,
+            18
           ]
         },
         {
@@ -191,9 +183,7 @@
           },
           "characterIds": [
             7,
-            12,
-            138,
-            139
+            21
           ]
         },
         {
@@ -219,9 +209,8 @@
             "vi": "Mel gia nhập tại đây mở đường cho việc thuyết phục Roger ở trận công thành Màn 7."
           },
           "characterIds": [
-            19,
-            21,
-            140
+            140,
+            150
           ]
         },
         {
@@ -247,12 +236,13 @@
             "vi": "Nơi có Đấu trường đầu tiên (13, 17), võ đường Arena Fighter (16, 19) và người bán sáo Wyvern Flute (17, 17)."
           },
           "characterIds": [
+            5,
+            6,
+            68,
             1002,
-            17,
-            18,
+            19,
             141,
-            160,
-            1005
+            160
           ]
         },
         {
@@ -278,51 +268,41 @@
             "vi": "Đội Holmes có thể đụng độ các trận giao tranh luyện quân tại đây khi quay lại đảo Welt."
           },
           "characterIds": [
-            17,
-            1,
-            37
+            17
           ]
         }
       ],
       "characterIds": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        150,
         152,
+        1013,
         122,
-        45,
-        40,
         16,
         39,
+        40,
         43,
-        44,
+        45,
+        41,
+        11,
+        1005,
         1014,
         8,
-        9,
-        10,
         65,
         137,
-        15,
-        14,
         74,
+        44,
         18,
-        21,
         7,
-        12,
-        138,
-        139,
-        19,
+        21,
         140,
+        150,
+        5,
+        6,
+        68,
         1002,
-        17,
+        19,
         141,
         160,
-        1005,
-        37
+        17
       ]
     },
     {
@@ -392,10 +372,8 @@
             37,
             1003,
             2,
-            30,
-            133,
-            148,
-            78
+            29,
+            53
           ]
         },
         {
@@ -420,14 +398,7 @@
             "ja": "第9章でナルサス加入時に30,000G以上持っていると所持金を半分盗まれるので注意が必要です。",
             "vi": "Tránh giữ trên 30.000G khi thu phục Narcus ở Màn 9 nếu không muốn bị lấy mất một nửa ngân quỹ."
           },
-          "characterIds": [
-            38,
-            11,
-            22,
-            13,
-            158,
-            138
-          ]
+          "characterIds": []
         },
         {
           "id": "granada_bay",
@@ -451,11 +422,7 @@
             "ja": "帝国海軍の封鎖線を突破し、いよいよグラナダ本土奪還へ踏み出します。",
             "vi": "Đánh bại hạm đội Đế quốc ở đây mở thông đường đổ bộ vào giải phóng thành Granada."
           },
-          "characterIds": [
-            37,
-            134,
-            135
-          ]
+          "characterIds": []
         },
         {
           "id": "granada_west_senay",
@@ -479,12 +446,7 @@
             "ja": "甲板と架け橋のみの狭い足場が続くため、飛行兵や海賊、遠距離攻撃が活躍します。",
             "vi": "Địa hình boong tàu chật hẹp rất thuận lợi cho lính bay, hải tặc và cung thủ."
           },
-          "characterIds": [
-            37,
-            29,
-            53,
-            136
-          ]
+          "characterIds": []
         },
         {
           "id": "granada_inland",
@@ -508,31 +470,15 @@
             "ja": "内陸への街道だけが世界図に描かれたまま残っています。",
             "vi": "Tuyến đường bộ phía bắc thành Granada chỉ đóng vai trò nền cảnh."
           },
-          "characterIds": [
-            29,
-            53
-          ]
+          "characterIds": []
         }
       ],
       "characterIds": [
         37,
         1003,
         2,
-        30,
-        133,
-        148,
-        78,
-        38,
-        11,
-        22,
-        13,
-        158,
-        138,
-        134,
-        135,
         29,
-        53,
-        136
+        53
       ]
     },
     {
@@ -599,12 +545,6 @@
             "vi": "Nhà (4, 21) dạy kỹ năng City Fighter; giữ mạng Sharon và hoàn tất điều kiện sẽ thu phục Sharon, Billford và Mintz."
           },
           "characterIds": [
-            23,
-            24,
-            28,
-            41,
-            143,
-            144,
             1010
           ]
         },
@@ -631,11 +571,9 @@
             "vi": "Kết hợp Kho báu Thị trưởng và Đấu trường giúp đội Holmes tăng tiến sức mạnh vượt bậc."
           },
           "characterIds": [
-            65,
-            50,
-            263,
             264,
-            1013
+            50,
+            263
           ]
         },
         {
@@ -662,10 +600,10 @@
           },
           "characterIds": [
             33,
-            34,
+            85,
+            30,
             75,
-            88,
-            1015
+            88
           ]
         },
         {
@@ -691,9 +629,9 @@
             "vi": "Giải cứu Bud và chiêu mộ Rishel cùng phép riêng *Sunflame cực mạnh tại đây."
           },
           "characterIds": [
-            32,
-            35,
-            155
+            89,
+            266,
+            130
           ]
         },
         {
@@ -719,10 +657,7 @@
             "vi": "Holmes rút thanh Thánh kiếm *Agneyastra ở Màn 33, xác nhận huyết thống hoàng gia Salia."
           },
           "characterIds": [
-            37,
-            22,
-            89,
-            266
+            261
           ]
         },
         {
@@ -750,41 +685,27 @@
           "characterIds": [
             22,
             35,
-            83,
-            89,
-            130,
-            261
+            127
           ]
         }
       ],
       "characterIds": [
-        23,
-        24,
-        28,
-        41,
-        143,
-        144,
         1010,
-        65,
+        264,
         50,
         263,
-        264,
-        1013,
         33,
-        34,
+        85,
+        30,
         75,
         88,
-        1015,
-        32,
-        35,
-        155,
-        37,
-        22,
         89,
         266,
-        83,
         130,
-        261
+        261,
+        22,
+        35,
+        127
       ]
     },
     {
@@ -851,9 +772,7 @@
             "vi": "Trận mở màn trên bộ của đội Holmes sau lần chia quân 1, mở đường biển tới đảo Isla."
           },
           "characterIds": [
-            72,
-            84,
-            137
+            161
           ]
         },
         {
@@ -879,11 +798,6 @@
             "vi": "Qua Màn 8 sẽ kích hoạt ngay lần chia quân thứ nhất tại Cảng Torus."
           },
           "characterIds": [
-            37,
-            38,
-            20,
-            29,
-            53,
             253
           ]
         },
@@ -937,9 +851,7 @@
             "vi": "Hạ trùm Arch Mogall để nhận phép *God Hand và mở khóa hoàn toàn Tháp Morse."
           },
           "characterIds": [
-            105,
-            37,
-            20
+            105
           ]
         },
         {
@@ -965,8 +877,6 @@
             "vi": "Địa điểm cày cấp và cày sao ★ vũ khí an toàn nhất mà không lo mất tướng như Đấu trường."
           },
           "characterIds": [
-            37,
-            20,
             132
           ]
         },
@@ -992,26 +902,16 @@
             "ja": "未使用データページでこれらのマップ地形を確認できます。",
             "vi": "Bạn có thể xem toàn bộ bố cục các đảo bị cắt trong mục Dữ liệu Chưa dùng."
           },
-          "characterIds": [
-            136
-          ]
+          "characterIds": []
         }
       ],
       "characterIds": [
-        72,
-        84,
-        137,
-        37,
-        38,
-        20,
-        29,
-        53,
+        161,
         253,
         87,
         146,
         105,
-        132,
-        136
+        132
       ]
     },
     {
@@ -1080,7 +980,11 @@
           "characterIds": [
             25,
             27,
+            23,
+            31,
             48,
+            81,
+            145,
             168
           ]
         },
@@ -1107,10 +1011,9 @@
             "vi": "Đưa Mintz vào nhà (12, 12) lấy sách Canto Scroll, học Forest Fighter tại (13, 16) và tìm Cửa hàng Bí mật tại (12, 16)."
           },
           "characterIds": [
-            147,
-            163,
-            28,
-            1012
+            24,
+            1012,
+            163
           ]
         },
         {
@@ -1136,8 +1039,7 @@
             "vi": "Giữ được 3 ngôi nhà phía trên để nhận Bolganone, Physic và Silver Axe ngay trước lần chia quân thứ hai."
           },
           "characterIds": [
-            68,
-            1004
+            1011
           ]
         },
         {
@@ -1163,9 +1065,8 @@
             "vi": "Hiện rõ là tòa thành ven biển phía Tây Bắc Granada."
           },
           "characterIds": [
-            129,
-            49,
-            1008
+            1008,
+            1004
           ]
         },
         {
@@ -1191,29 +1092,26 @@
             "vi": "Bản đồ Cảng Marl (BM09) và kịch bản thoại (MB1_MB25) vẫn còn nguyên trong đĩa game."
           },
           "characterIds": [
-            14,
-            87,
-            81
+            14
           ]
         }
       ],
       "characterIds": [
         25,
         27,
+        23,
+        31,
         48,
+        81,
+        145,
         168,
-        147,
-        163,
-        28,
+        24,
         1012,
-        68,
-        1004,
-        129,
-        49,
+        163,
+        1011,
         1008,
-        14,
-        87,
-        81
+        1004,
+        14
       ]
     },
     {
@@ -1284,9 +1182,9 @@
             3,
             4,
             36,
-            175,
-            116,
-            1001
+            1001,
+            13,
+            32
           ]
         },
         {
@@ -1311,11 +1209,7 @@
             "ja": "北東の3軒の民家（ナイトプルフ・守りの護符・魔よけの盾）を確実に回収しましょう。",
             "vi": "Đừng bỏ lỡ 3 ngôi nhà góc Đông Bắc tặng Knight Crest, Miracle Charm và Magic Shield."
           },
-          "characterIds": [
-            164,
-            1,
-            1001
-          ]
+          "characterIds": []
         },
         {
           "id": "reeve_rimne",
@@ -1339,11 +1233,7 @@
             "ja": "街の民家(14, 10)で破邪の剣、(10, 11)でエリクサーを手に入れてから神殿へ突入できます。",
             "vi": "Ghé nhà (14, 10) nhận Slayer Sword và (10, 11) nhận Elixir trước khi tiến vào điện thờ."
           },
-          "characterIds": [
-            10,
-            156,
-            1011
-          ]
+          "characterIds": []
         },
         {
           "id": "reeve_palace",
@@ -1368,10 +1258,8 @@
             "vi": "Nhà (2, 9) góc Tây Bắc dạy miễn phí kỹ năng Arena Fighter ngay sát Đấu trường (1, 2)."
           },
           "characterIds": [
-            63,
-            78,
-            1,
-            1001
+            10,
+            1006
           ]
         },
         {
@@ -1396,11 +1284,7 @@
             "ja": "ここでリュナンは聖剣バルナストラを手にし、邪神との決戦へ臨みます。",
             "vi": "Runan chính thức kế thừa Thánh kiếm *Varunastra để chuẩn bị cho trận quyết chiến."
           },
-          "characterIds": [
-            1,
-            10,
-            239
-          ]
+          "characterIds": []
         },
         {
           "id": "reeve_norzelia",
@@ -1425,8 +1309,7 @@
             "vi": "Biểu tượng khói bốc nghi ngút trên đỉnh núi Bắc khắc họa nơi Đại Công tước Gramud và Thái tử Arless ngã xuống."
           },
           "characterIds": [
-            252,
-            1009
+            252
           ]
         },
         {
@@ -1451,9 +1334,7 @@
             "ja": "ノルゼリアとリーヴェ王宮を結ぶ北方山道の要塞アイコンとして描かれています。",
             "vi": "Tháp canh biên giới nằm dọc đường núi nối Norzelia với Kinh đô Reeve."
           },
-          "characterIds": [
-            1006
-          ]
+          "characterIds": []
         }
       ],
       "characterIds": [
@@ -1461,19 +1342,12 @@
         3,
         4,
         36,
-        175,
-        116,
         1001,
-        164,
+        13,
+        32,
         10,
-        156,
-        1011,
-        63,
-        78,
-        239,
-        252,
-        1009,
-        1006
+        1006,
+        252
       ]
     },
     {
@@ -1540,14 +1414,7 @@
             "vi": "Dùng quân bay hoặc Desert Fighter đào hết 10 ô cát trước khi chiếm thành của Zepp."
           },
           "characterIds": [
-            31,
-            70,
-            169,
-            170,
-            171,
-            172,
-            173,
-            174
+            70
           ]
         },
         {
@@ -1574,9 +1441,20 @@
           },
           "characterIds": [
             179,
+            129,
+            147,
             63,
+            47,
+            28,
             77,
-            143
+            76,
+            78,
+            79,
+            80,
+            133,
+            148,
+            158,
+            1009
           ]
         },
         {
@@ -1601,13 +1479,7 @@
             "ja": "民家(6, 8)・(17, 7)で「ギルドの鍵」を使うと闇魔法の秘密の店が開きます。",
             "vi": "Mang Guild Key vào nhà (6, 8) / (17, 7) để mua các quyển phép Hắc ám độc quyền."
           },
-          "characterIds": [
-            12,
-            156,
-            79,
-            80,
-            238
-          ]
+          "characterIds": []
         },
         {
           "id": "canaan_yoda_village",
@@ -1634,6 +1506,7 @@
           "characterIds": [
             69,
             38,
+            9,
             1015
           ]
         },
@@ -1660,37 +1533,34 @@
             "vi": "Loạt bản đồ chưa sử dụng cho thấy mặt trận Đông Canaan từng dự kiến kéo dài hơn."
           },
           "characterIds": [
-            76,
-            77,
-            78,
-            251
+            116,
+            134
           ]
         }
       ],
       "characterIds": [
-        31,
         70,
-        169,
-        170,
-        171,
-        172,
-        173,
-        174,
         179,
+        129,
+        147,
         63,
+        47,
+        28,
         77,
-        143,
-        12,
-        156,
-        79,
-        80,
-        238,
-        69,
-        38,
-        1015,
         76,
         78,
-        251
+        79,
+        80,
+        133,
+        148,
+        158,
+        1009,
+        69,
+        38,
+        9,
+        1015,
+        116,
+        134
       ]
     },
     {
@@ -1757,9 +1627,7 @@
             "vi": "Địa hình đèo núi hẹp đòi hỏi đội hình giữ vị trí chặt trước quái vật."
           },
           "characterIds": [
-            37,
-            38,
-            20
+            84
           ]
         },
         {
@@ -1784,11 +1652,7 @@
             "ja": "不要な仲間を店員にすると武器屋・道具屋が半額になるほか、ギルドの鍵の合成もここで行えます。",
             "vi": "Cử 2 nhân vật làm thuê để mở ưu đãi giảm giá 50% vĩnh viễn hoặc rèn Thief’s Dagger + Bridge Key thành Guild Key."
           },
-          "characterIds": [
-            37,
-            20,
-            1004
-          ]
+          "characterIds": []
         },
         {
           "id": "leda_kranion",
@@ -1813,10 +1677,11 @@
             "vi": "Kranion có giáp rất cao — hãy tập trung hỏa lực phép thuật và vũ khí khắc rồng."
           },
           "characterIds": [
-            73,
             254,
-            139,
-            20
+            15,
+            34,
+            73,
+            72
           ]
         },
         {
@@ -1841,12 +1706,7 @@
             "ja": "1ターン目からアトロムが仲間に加わり、イスラ海とレダ・メーメル洞窟を結ぶ南の要港です。",
             "vi": "Attrom gia nhập ngay lượt 1; nối tuyến hải trình từ Biển Isla sang Leda và Hang Mermel."
           },
-          "characterIds": [
-            85,
-            167,
-            75,
-            20
-          ]
+          "characterIds": []
         },
         {
           "id": "leda_palace",
@@ -1871,24 +1731,20 @@
             "vi": "Việc Sennet và Tia gia nhập ở màn cuối cùng bộ Thánh kiếm hoàn chỉnh là dấu tích từ chiến dịch riêng bị cắt."
           },
           "characterIds": [
-            47,
+            20,
             49,
             83
           ]
         }
       ],
       "characterIds": [
-        37,
-        38,
-        20,
-        1004,
-        73,
+        84,
         254,
-        139,
-        85,
-        167,
-        75,
-        47,
+        15,
+        34,
+        73,
+        72,
+        20,
         49,
         83
       ]
@@ -1957,9 +1813,15 @@
             "vi": "Đánh bại Rachis và dọn sạch quân ma để tiến lên phía Bắc vào khu thánh địa."
           },
           "characterIds": [
-            251,
-            69,
-            47
+            131,
+            135,
+            136,
+            143,
+            144,
+            155,
+            164,
+            169,
+            175
           ]
         },
         {
@@ -1986,8 +1848,10 @@
           },
           "characterIds": [
             100,
-            139,
-            162
+            101,
+            156,
+            162,
+            167
           ]
         },
         {
@@ -2014,7 +1878,8 @@
           },
           "characterIds": [
             12,
-            162
+            138,
+            151
           ]
         },
         {
@@ -2042,10 +1907,9 @@
           "characterIds": [
             255,
             139,
-            162,
-            47,
-            49,
-            83
+            238,
+            239,
+            251
           ]
         },
         {
@@ -2071,25 +1935,42 @@
             "vi": "Gần trọn góc Đông Bắc lục địa Lieberia thuộc đế quốc Zoa dù chiến dịch thực tế chỉ đi qua bốn màn cuối."
           },
           "characterIds": [
-            139,
-            138,
-            131
+            170,
+            171,
+            172,
+            173,
+            174
           ]
         }
       ],
       "characterIds": [
-        251,
-        69,
-        47,
+        131,
+        135,
+        136,
+        143,
+        144,
+        155,
+        164,
+        169,
+        175,
         100,
-        139,
+        101,
+        156,
         162,
+        167,
         12,
-        255,
-        49,
-        83,
         138,
-        131
+        151,
+        255,
+        139,
+        238,
+        239,
+        251,
+        170,
+        171,
+        172,
+        173,
+        174
       ]
     }
   ],

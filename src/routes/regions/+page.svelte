@@ -726,7 +726,7 @@
 										<div class="space-y-1 pt-0.5">
 											<div class="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-trs-muted">
 												<Users class="size-3 text-trs-gold-strong" aria-hidden="true" />
-												<span>{loc({ en: 'Characters', ja: '登場人物', vi: 'Nhân vật' })}</span>
+												<span>{loc({ en: 'Native Characters', ja: '出身人物', vi: 'Nhân vật xuất thân' })}</span>
 											</div>
 											<div class="flex flex-wrap gap-1.5">
 												{#each placeChars as ch (ch.id)}

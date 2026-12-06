@@ -1403,6 +1403,7 @@ def main() -> int:
                 errors.append(f"regions.json: {rid} unknown charId {cid}")
             elif ch.get("rosterGroup") not in ("playable", "boss", "npc"):
                 errors.append(f"regions.json: {rid} disallowed rosterGroup '{ch.get('rosterGroup')}' for charId {cid}")
+        populated_places = 0
         for p in places:
             pid = p.get("id", "?")
             assert_trilingual_field(p.get("name"), f"regions.{rid}.places.{pid}.name", errors)
@@ -1421,8 +1422,8 @@ def main() -> int:
             if mid is not None and mid not in map_id_set:
                 errors.append(f"regions.json: {rid}.places.{pid} unknown mapId {mid}")
             pcids = p.get("characterIds") or []
-            if not pcids:
-                errors.append(f"regions.json: {rid}.places.{pid} missing characterIds")
+            if pcids:
+                populated_places += 1
             for cid in pcids:
                 ch = char_by_id.get(cid)
                 if not ch:
@@ -1431,29 +1432,77 @@ def main() -> int:
                     errors.append(f"regions.json: {rid}.places.{pid} disallowed rosterGroup '{ch.get('rosterGroup')}' for charId {cid}")
     if inaccessible_count < 9:
         errors.append(f"regions.json: expected >= 9 inaccessible/unfinished-story places, got {inaccessible_count}")
+    all_place_cids = {
+        cid
+        for r in reg_list
+        for pl in (r.get("places") or [])
+        for cid in (pl.get("characterIds") or [])
+    }
+    total_populated = sum(
+        1
+        for r in reg_list
+        for pl in (r.get("places") or [])
+        if (pl.get("characterIds") or [])
+    )
+    if total_populated < 30:
+        errors.append(f"regions.json: expected >= 30 places with native characterIds, got {total_populated}")
+    missing_playable_origins = sorted(
+        ch["id"]
+        for ch in chars
+        if ch.get("rosterGroup") == "playable" and ch["id"] not in all_place_cids
+    )
+    if missing_playable_origins:
+        errors.append(f"regions.json: playable characters missing from place origins: {missing_playable_origins}")
     reg_by_id = {r.get("id"): r for r in reg_list}
     welt_places = {pl.get("id"): pl for pl in (reg_by_id.get("welt", {}).get("places") or [])}
     saura_pl = welt_places.get("welt_saura") or {}
     verje_pl = welt_places.get("welt_verje") or {}
     bv_pl = welt_places.get("welt_bandit_valley") or {}
+    welt_castle_pl = welt_places.get("welt_castle") or {}
+    loto_pl = welt_places.get("welt_loto_forest") or {}
     if saura_pl.get("mapId") != "BM01" or (saura_pl.get("x"), saura_pl.get("y")) != (40.6, 72.1):
         errors.append(f"regions.json: welt.welt_saura expected BM01 at (40.6, 72.1), got {saura_pl}")
+    if any(cid in (saura_pl.get("characterIds") or []) for cid in (1, 3, 4, 1001)):
+        errors.append(f"regions.json: welt.welt_saura must not include visiting Razelians (1, 3, 4, 1001), got {saura_pl.get('characterIds')}")
     if (verje_pl.get("x"), verje_pl.get("y")) != (45.5, 80.5) or 122 not in (verje_pl.get("characterIds") or []):
         errors.append(f"regions.json: welt.welt_verje expected (45.5, 80.5) with Marlon (#122), got {verje_pl}")
     if bv_pl.get("mapId") != "BM02" or (bv_pl.get("x"), bv_pl.get("y")) != (47.2, 85.4):
         errors.append(f"regions.json: welt.welt_bandit_valley expected BM02 at (47.2, 85.4), got {bv_pl}")
+    for cid in (5, 68, 1002):
+        if cid not in (welt_castle_pl.get("characterIds") or []):
+            errors.append(f"regions.json: welt.welt_castle missing native charId {cid}")
+    if 17 not in (loto_pl.get("characterIds") or []) or 37 in (loto_pl.get("characterIds") or []):
+        errors.append(f"regions.json: welt.welt_loto_forest must include Tom (#17) and exclude Holmes (#37), got {loto_pl.get('characterIds')}")
     if any(pl.get("mapId") == "BM08" for pl in welt_places.values()):
         errors.append("regions.json: welt must not contain Shrine of Neuron (BM08)")
+    granada_places = {pl.get("id"): pl for pl in (reg_by_id.get("granada", {}).get("places") or [])}
+    granada_citadel = granada_places.get("granada_citadel") or {}
+    for cid in (37, 1003, 2, 29, 53):
+        if cid not in (granada_citadel.get("characterIds") or []):
+            errors.append(f"regions.json: granada.granada_citadel missing native charId {cid}")
     isla_places = {pl.get("id"): pl for pl in (reg_by_id.get("isla", {}).get("places") or [])}
     neuron_pl = isla_places.get("isla_neuron") or {}
     if neuron_pl.get("mapId") != "BM08" or (neuron_pl.get("x"), neuron_pl.get("y")) != (44.2, 64.5):
         errors.append(f"regions.json: isla.isla_neuron expected BM08 at (44.2, 64.5), got {neuron_pl}")
     reeve_reg = reg_by_id.get("reeve", {})
+    reeve_places = {pl.get("id"): pl for pl in (reeve_reg.get("places") or [])}
+    razelia_pl = reeve_places.get("reeve_razelia") or {}
+    for cid in (1, 3, 4, 1001):
+        if cid not in (razelia_pl.get("characterIds") or []):
+            errors.append(f"regions.json: reeve.reeve_razelia missing native charId {cid}")
     if 122 in (reeve_reg.get("characterIds") or []) or any((pl.get("mapId") == "BM108") for pl in (reeve_reg.get("places") or [])):
         errors.append("regions.json: reeve must not include Marlon (#122) or BM108")
     salia_places = {pl.get("id"): pl for pl in (reg_by_id.get("salia", {}).get("places") or [])}
     if 88 not in ((salia_places.get("salia_brahd") or {}).get("characterIds") or []):
         errors.append("regions.json: salia.salia_brahd must include General Zachariah (#88)")
+    canaan_places = {pl.get("id"): pl for pl in (reg_by_id.get("canaan", {}).get("places") or [])}
+    yoda_pl = canaan_places.get("canaan_yoda_village") or {}
+    for cid in (69, 38, 9):
+        if cid not in (yoda_pl.get("characterIds") or []):
+            errors.append(f"regions.json: canaan.canaan_yoda_village missing native charId {cid}")
+    leda_places = {pl.get("id"): pl for pl in (reg_by_id.get("leda", {}).get("places") or [])}
+    if 37 in ((leda_places.get("leda_ligria") or {}).get("characterIds") or []):
+        errors.append("regions.json: leda.leda_ligria must not include visiting Holmes (#37)")
 
     # 11. Size budgets (<250 MB total static/, <25 MB max single file)
     total_bytes = 0
