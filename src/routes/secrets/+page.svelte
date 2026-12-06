@@ -40,7 +40,7 @@
 		WalkthroughData
 	} from '$lib/types';
 
-	type SecretTab = 'secrets' | 'treasures' | 'skills' | 'shops' | 'morse' | 'others';
+	type SecretTab = 'secrets' | 'treasures' | 'skills' | 'shops' | 'arenas' | 'morse' | 'others';
 	type OcusFilter = 'all' | 'top' | 'good' | 'avoid';
 
 	interface ShopsData {
@@ -1432,7 +1432,7 @@
 
 	onMount(async () => {
 		const qTab = page.url.searchParams.get('tab');
-		if (qTab && ['secrets', 'treasures', 'skills', 'shops', 'morse', 'others'].includes(qTab)) {
+		if (qTab && ['secrets', 'treasures', 'skills', 'shops', 'arenas', 'morse', 'others'].includes(qTab)) {
 			activeTab = qTab as SecretTab;
 		}
 		try {
@@ -1724,7 +1724,18 @@
 				: 'border-transparent text-trs-muted hover:border-trs-border-strong hover:text-trs-ink'}"
 		>
 			<ShoppingBag class="size-4" aria-hidden="true" />
-			<span>{loc({ en: 'Secret Shops & Arenas', ja: '秘密の店・闘技場', vi: 'Cửa hàng bí mật & Đấu trường' })}</span>
+			<span>{loc({ en: 'Secret Shops', ja: '秘密の店', vi: 'Cửa hàng bí mật' })}</span>
+		</button>
+		<button
+			type="button"
+			onclick={() => (activeTab = 'arenas')}
+			class="-mb-px flex items-center gap-2 border-b-2 px-4 py-3 font-semibold transition {activeTab ===
+			'arenas'
+				? 'border-trs-gold text-trs-heading'
+				: 'border-transparent text-trs-muted hover:border-trs-border-strong hover:text-trs-ink'}"
+		>
+			<Swords class="size-4" aria-hidden="true" />
+			<span>{loc({ en: 'Arenas', ja: '闘技場', vi: 'Đấu trường' })}</span>
 		</button>
 		<button
 			type="button"
@@ -3558,17 +3569,19 @@
 												href="{base}/database/?tab={it?.itemGroup === 'weapon' ? 'weapons' : 'items'}&q={encodeURIComponent(it ? loc(it.name) : '')}"
 												class="flex min-w-0 items-center gap-2 font-semibold text-trs-heading hover:underline"
 											>
-												{#if it?.artworkPath}
-													<img
-														src={assetUrl(it.artworkPath)}
-														alt={loc(it.name)}
-														loading="lazy"
-														class="pixelated size-6 shrink-0 rounded border border-trs-border bg-[#efe4c2] object-contain"
-													/>
-												{:else if it}
+												{#if it}
+													{#if it.artworkPath}
+														<img
+															src={assetUrl(it.artworkPath)}
+															alt={loc(it.name)}
+															loading="lazy"
+															class="pixelated size-10 shrink-0 rounded border border-trs-border/60 bg-[#efe4c2]/60 object-contain p-0.5"
+														/>
+													{/if}
 													<span
-														class="pixelated inline-block shrink-0 rounded border border-trs-border bg-[#efe4c2]"
-														style={spriteIconStyle(itemIconIndex(it), 1)}
+														class="pixelated inline-block shrink-0 rounded border border-trs-border/60 bg-[#efe4c2]/80"
+														style={spriteIconStyle(itemIconIndex(it), 2)}
+														aria-hidden="true"
 													></span>
 												{/if}
 												<span class="truncate">{it ? loc(it.name) : '—'}</span>
@@ -3586,7 +3599,10 @@
 						{/each}
 					</div>
 				</section>
+			</div>
 
+		{:else if activeTab === 'arenas'}
+			<div class="space-y-6">
 				<!-- Verified Arenas (with Whole Map + Arena Pin) -->
 				<section class="trs-card space-y-4 p-5">
 					<div>
