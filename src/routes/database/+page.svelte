@@ -202,8 +202,18 @@
 		return it.itemGroup ? it.itemGroup === 'weapon' : it.type <= 9;
 	}
 
-	function getItemOwner(it: TrsItem): Character | undefined {
-		return it.exclusiveCharId ? charsById.get(it.exclusiveCharId) : undefined;
+	function getItemOwners(it: TrsItem): Character[] {
+		const ids = it.exclusiveCharIds?.length
+			? it.exclusiveCharIds
+			: it.exclusiveCharId
+				? [it.exclusiveCharId]
+				: [];
+		const out: Character[] = [];
+		for (const cid of ids) {
+			const ch = charsById.get(cid);
+			if (ch) out.push(ch);
+		}
+		return out;
 	}
 
 	function weaponTypeLabel(typeIdx: number): string {
@@ -259,8 +269,9 @@
 
 	function itemSearchMatch(it: TrsItem, q: string): boolean {
 		if (!q) return true;
-		const owner = getItemOwner(it);
-		const ownerNames = owner ? `${owner.name.en} ${owner.name.ja} ${owner.name.vi}` : '';
+		const ownerNames = getItemOwners(it)
+			.map((c) => `${c.name.en} ${c.name.ja} ${c.name.vi}`)
+			.join(' ');
 		const usage = it.usageNote ? `${it.usageNote.en} ${it.usageNote.ja} ${it.usageNote.vi}` : '';
 		const hay = `${it.id} ${it.name.en} ${it.name.ja} ${it.name.vi} ${it.description.en} ${it.description.ja} ${it.description.vi} ${usage} ${ownerNames} ${weaponTypeLabel(it.type)}`.toLowerCase();
 		return hay.includes(q);
@@ -977,7 +988,7 @@
 														<span class="font-mono text-xs text-trs-muted">#{row.id}</span>
 													{:else if col.key === 'name'}
 														{@const taughtSkill = getTaughtSkillInfo(row.id)}
-														{@const ownerChar = getItemOwner(row)}
+														{@const ownerChars = getItemOwners(row)}
 														<div class="flex items-center gap-3">
 															{#if row.artworkPath}
 																<img
@@ -1029,25 +1040,27 @@
 																		{loc(row.usageNote)}
 																	</p>
 																{/if}
-																{#if ownerChar}
+																{#if ownerChars.length > 0}
 																	<div class="mt-1.5 flex flex-wrap items-center gap-1.5">
-																		<button
-																			type="button"
-																			onclick={(e) => {
-																				e.stopPropagation();
-																				hideItemHover();
-																				inspectedChar = ownerChar;
-																			}}
-																			class="inline-flex items-center gap-1.5 rounded-full border border-[#1d754e]/45 bg-[#eff8f3] px-2 py-0.5 text-[11px] font-bold text-[#1d754e] hover:border-[#1d754e]"
-																		>
-																			<PortraitBox
-																				portraitId={ownerChar.portraitId}
-																				portraitPath={ownerChar.portraitPath}
-																				transparentBg={isBfPath(ownerChar.portraitPath)}
-																				size="xs"
-																			/>
-																			<span>{loc(ownerChar.name)}</span>
-																		</button>
+																		{#each ownerChars as oc (oc.id)}
+																			<button
+																				type="button"
+																				onclick={(e) => {
+																					e.stopPropagation();
+																					hideItemHover();
+																					inspectedChar = oc;
+																				}}
+																				class="inline-flex items-center gap-1.5 rounded-full border border-[#1d754e]/45 bg-[#eff8f3] px-2 py-0.5 text-[11px] font-bold text-[#1d754e] hover:border-[#1d754e]"
+																			>
+																				<PortraitBox
+																					portraitId={oc.portraitId}
+																					portraitPath={oc.portraitPath}
+																					transparentBg={isBfPath(oc.portraitPath)}
+																					size="xs"
+																				/>
+																				<span>{loc(oc.name)}</span>
+																			</button>
+																		{/each}
 																	</div>
 																{/if}
 															</div>
@@ -1669,7 +1682,7 @@
 
 <!-- Viewport-clamped Item / Weapon Hover Popover (single active language) -->
 {#if hoveredItem}
-	{@const owner = getItemOwner(hoveredItem)}
+	{@const owners = getItemOwners(hoveredItem)}
 	{@const isWeapon = isWeaponItem(hoveredItem)}
 	{@const hoveredTaughtSkill = getTaughtSkillInfo(hoveredItem.id)}
 	<div
@@ -1718,17 +1731,17 @@
 							Wlv {hoveredItem.grade}
 						</span>
 					{/if}
-					{#if owner}
+					{#each owners as oc (oc.id)}
 						<span class="inline-flex items-center gap-1 rounded-full border border-[#1d754e]/40 bg-[#eff8f3] px-2 py-0.5 text-[10px] font-bold text-[#1d754e]">
 							<PortraitBox
-								portraitId={owner.portraitId}
-								portraitPath={owner.portraitPath}
-								transparentBg={isBfPath(owner.portraitPath)}
+								portraitId={oc.portraitId}
+								portraitPath={oc.portraitPath}
+								transparentBg={isBfPath(oc.portraitPath)}
 								size="xs"
 							/>
-							<span>{loc(owner.name)}</span>
+							<span>{loc(oc.name)}</span>
 						</span>
-					{/if}
+					{/each}
 				</div>
 			</div>
 		</div>

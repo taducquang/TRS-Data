@@ -238,6 +238,7 @@ export interface TrsItem {
 	wpic: number;
 	iconIndex?: number;
 	exclusiveCharId: number;
+	exclusiveCharIds?: number[];
 	usageNote?: LocalizedText;
 	effectId: number;
 	pricePerUse: number;

@@ -499,6 +499,13 @@ def main() -> int:
         ne_row = item_by_id_chk.get(non_excl_id, {})
         if ne_row.get("exclusiveCharId") or ne_row.get("relatedCharIds") or ne_row.get("usageNote"):
             errors.append(f"items.json: non-exclusive item#{non_excl_id} must not have exclusiveCharId, relatedCharIds, or usageNote")
+    wundergust_row = item_by_id_chk.get(92, {})
+    if wundergust_row.get("exclusiveCharId") != 7 or wundergust_row.get("exclusiveCharIds") != [7, 50]:
+        errors.append(f"items.json: item#92 (*Wundergust) expected exclusiveCharId=7 and exclusiveCharIds=[7, 50], got {wundergust_row}")
+    assert_trilingual_field(wundergust_row.get("usageNote"), "item#92.usageNote", errors)
+    w_note_en = str((wundergust_row.get("usageNote") or {}).get("en") or "")
+    if "Eisenbach" not in w_note_en or "Maruj" not in w_note_en:
+        errors.append("items.json: item#92 (*Wundergust) usageNote must mention both Eisenbach and Maruj")
 
     # 3b. Authentic PS1 items_sheet.webp & exact iconIndex checks
     item_sheet_p = static_dir / "assets/ui/icons/items_sheet.webp"

@@ -2880,15 +2880,19 @@
     "grade": 0,
     "wpic": 0,
     "artworkPath": "assets/sprites/portraits_bf/BF888.webp",
-    "exclusiveCharId": 50,
+    "exclusiveCharId": 7,
     "effectId": 0,
     "pricePerUse": 0,
     "shopPrice": 0,
     "iconIndex": 91,
+    "exclusiveCharIds": [
+      7,
+      50
+    ],
     "usageNote": {
-      "en": "Exclusive to Wind Sage Eisenbach; high-tier holy wind magic.",
-      "ja": "風の賢者アイゼンバッハ専用の聖風魔法。",
-      "vi": "Phép gió thánh cấp cao độc quyền của Hiền triết Gió Eisenbach."
+      "en": "Initially exclusive to Wind Sage Eisenbach; after Eisenbach breaks its seal in Map 5, exclusive ownership transfers permanently to Maruj.",
+      "ja": "初期状態は風の賢者アイゼンバッハ専用。第5章でアイゼンバッハが封印を解くことで、以後はマリュージュ専用魔法へと切り替わります。",
+      "vi": "Ban đầu độc quyền của Hiền triết Gió Eisenbach; sau khi Eisenbach giải ấn ở Màn 5, quyền sử dụng độc quyền được chuyển hẳn sang cho Maruj."
     }
   },
   {
