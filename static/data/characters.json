@@ -40893,14 +40893,14 @@
         },
         {
           "title": {
-            "en": "Ancestral Link to Guenchaos’s Beloved Tita",
-            "ja": "グエンカオスの妹ティータとの血縁",
-            "vi": "Mối liên hệ huyết thống với Tita của Guenchaos"
+            "en": "Ancestral Link to Guenchaos’s Wife Tita",
+            "ja": "グエンカオスの妻ティータとの血縁",
+            "vi": "Mối liên hệ huyết thống với Tita — vợ của Guenchaos"
           },
           "text": {
-            "en": "When confronting {char:139} in Map 40, {char:49} reveals that a portrait her grandmother saved during Leda Castle’s fall was the very image of {char:139}’s younger sister Tita.",
-            "ja": "最終章で{char:139}と対峙した際、幼い頃に祖母が見せた「レダ城炎上時に持ち出した絵」が{char:139}の亡き妹ティータであったと明かします。",
-            "vi": "Khi đối mặt {char:139} ở Màn 40, {char:49} kể lại bức chân dung bà ngoại cô giữ từ ngày thành Leda sụp đổ chính là em gái Tita của {char:139}."
+            "en": "When confronting {char:139} in Map 40, {char:49} reveals that a portrait her grandmother saved during Leda Castle’s fall depicted her grandmother’s younger sister Tita alongside her husband—the young Earth Shrine priest who became {char:139}.",
+            "ja": "最終章で{char:139}と対峙した際、幼い頃に祖母が見せた「レダ城炎上時に持ち出した絵」には祖母の妹ティータと、その夫であった若き日の{char:139}が描かれていたと明かします。",
+            "vi": "Khi đối mặt {char:139} ở Màn 40, {char:49} kể lại bức chân dung bà ngoại cô giữ từ ngày thành Leda sụp đổ vẽ em gái bà là Tita bên cạnh người chồng—chính là vị tu sĩ Đền Đất trẻ tuổi sau này thành {char:139}."
           },
           "dialogueRef": {
             "fileId": "MB1_MB58",
@@ -40914,9 +40914,9 @@
             "vi": "Thánh nữ Đất, Ma Long Kranion & {item:146}"
           },
           "text": {
-            "en": "Descendant of Leda’s royal line bound to Earth Dragon {char:254} and the {item:146}—the very lineage whose 15-year-old Princess Tita (her grandmother’s sister and {char:139}’s own sister) was forced by King Grauss into becoming {char:254} during the War of Destruction before {char:49} takes up {item:30} to end the curse.",
-            "ja": "レダ王家に連なる大地の巫女であり、{item:146}と守護竜{char:254}の宿命を受け継ぐ存在。かつて破壊戦争でグラウス王が妹ティータ（{char:49}の縁者で{char:139}の妹）を{char:254}へ強制竜化させた悲劇を乗り越え、{item:30}で呪縛に終止符を打ちます。",
-            "vi": "Hậu duệ hoàng tộc Leda mang sứ mệnh Thánh nữ Đất gắn với {item:146} và Địa Long {char:254}. Gia tộc cô mang bi kịch từ Cuộc chiến Hủy diệt khi Vua Grauss ép Công chúa Tita năm 15 tuổi (em gái của {char:139} và bà cố họ của {char:49}) hóa thành {char:254}, trước khi {char:49} cầm {item:30} chấm dứt lời nguyền."
+            "en": "Descendant of Leda’s royal line bound to Earth Dragon {char:254} and the {item:146}. Unlike her great-aunt Princess Tita ({char:139}’s wife, whom King Grauss forced into becoming {char:254} 40 years earlier), {char:49} never transforms into {char:254} and instead wields {item:30} in Map 40.",
+            "ja": "レダ王家に連なる大地の巫女であり、{item:146}と守護竜{char:254}の宿命を受け継ぐ存在。40年前にグラウス王によって{char:254}へ強制竜化された大叔母ティータ（{char:139}の妻）とは異なり、{char:49}自身は竜化せず最終決戦で{item:30}を振るいます。",
+            "vi": "Hậu duệ hoàng tộc Leda mang sứ mệnh Thánh nữ Đất gắn với {item:146} và Địa Long {char:254}. Khác với bà cố họ Công chúa Tita (vợ của {char:139}, bị Vua Grauss ép hóa thành {char:254} 40 năm trước), bản thân {char:49} chưa bao giờ hóa rồng mà cầm {item:30} chiến đấu ở Màn 40."
           },
           "dialogueRef": {
             "fileId": "MG1_GEVMSG63",
@@ -66142,18 +66142,18 @@
       "facts": [
         {
           "title": {
-            "en": "Former Disciple of Sage Morse & Sole Earth-Shrine Survivor",
-            "ja": "モースの元弟子・大地の神殿唯一の生き残り",
-            "vi": "Cựu đệ tử của Morse & Kẻ sống sót duy nhất của Đền Đất"
+            "en": "Former Disciple of Sage Morse & Husband of Princess Tita",
+            "ja": "モースの元弟子・ティータ王女の夫",
+            "vi": "Cựu đệ tử của Morse & Chồng của Công chúa Tita"
           },
           "text": {
-            "en": "Formerly trained alongside Wind Sage {char:50} under White Sage Morse before Kranion’s slaughter killed every other cleric at Leda’s Earth Shrine, including his sister Tita ({char:49}’s kin).",
-            "ja": "かつて風の賢者{char:50}と共に白の賢者モースの門下で修業していましたが、魔竜クラニオンの襲撃で妹ティータ（{char:49}の縁者）を含む一族を失い闇へ墜ちました。",
-            "vi": "Xưa từng đồng môn với Hiền triết Gió {char:50} dưới trướng Bạch Hiền triết Morse, trước khi thảm họa Kranion cướp đi toàn bộ người thân ở Đền Đất bao gồm em gái Tita (họ hàng của {char:49})."
+            "en": "Formerly trained alongside Wind Sage {char:50} under White Sage Morse as Leda’s next Earth Sage, until King Grauss forced {char:139}’s wife Princess Tita ({char:49}’s great-aunt) into becoming {char:254}—wiping out the Earth Shrine clerics and trapping Tita forever in dragon form.",
+            "ja": "かつて風の賢者{char:50}と共に白の賢者モースの門下で修業した大地の賢者候補でしたが、グラウス王が妻ティータ王女（{char:49}の大叔母）を{char:254}へ強制竜化させたことで大地の神殿は全滅し、闇へ墜ちました。",
+            "vi": "Xưa từng đồng môn với Hiền triết Gió {char:50} dưới trướng Bạch Hiền triết Morse với tư cách ứng viên Hiền triết Đất, cho đến khi Vua Grauss ép vợ ông là Công chúa Tita (bà cố họ của {char:49}) hóa thành {char:254}, hủy diệt Đền Đất và giam cầm Tita vĩnh viễn trong hình hài rồng."
           },
           "dialogueRef": {
-            "fileId": "MG1_GEVMSG63",
-            "sceneId": 65708
+            "fileId": "MB1_MB56",
+            "sceneId": 2
           }
         }
       ]
@@ -103579,11 +103579,11 @@
     "appearances": [
       {
         "file": "UDATAS01.DAT",
-        "mapId": "BM29",
+        "mapId": "BM08",
         "chapterTitle": {
-          "en": "Map 36 (BM29) — City of Love & Sorrow",
-          "ja": "第36章 (BM29) — 愛と悲しみの街",
-          "vi": "Chương 36 (BM29) — Thành phố của Yêu thương & Bi thương"
+          "en": "Map 8 (BM08) — Holy Dragon Neuron",
+          "ja": "第8章 (BM08) — 聖竜ニューロン",
+          "vi": "Chương 8 (BM08) — Thánh Long Neuron"
         },
         "index": 11,
         "level": 1,
@@ -103799,33 +103799,6 @@
         ]
       },
       {
-        "file": "UDATAS01.DAT",
-        "mapId": "BM29",
-        "chapterTitle": {
-          "en": "Map 36 (BM29) — City of Love & Sorrow",
-          "ja": "第36章 (BM29) — 愛と悲しみの街",
-          "vi": "Chương 36 (BM29) — Thành phố của Yêu thương & Bi thương"
-        },
-        "index": 12,
-        "level": 1,
-        "classId": 136,
-        "aiByte": 2,
-        "items": [
-          {
-            "itemId": 112,
-            "uses": 0
-          },
-          {
-            "itemId": 110,
-            "uses": 0
-          },
-          {
-            "itemId": 159,
-            "uses": 0
-          }
-        ]
-      },
-      {
         "file": "UDATAS07.DAT",
         "mapId": null,
         "chapterTitle": {
@@ -103876,37 +103849,57 @@
         "vi": "Tứ Thánh Long xứ Lieberia"
       },
       "roleSummary": {
-        "en": "Earth Dragon — Witch Dragon Kranion of Leda",
-        "ja": "四聖竜の一柱・地竜（魔竜）クラニオン",
-        "vi": "Địa Long Kranion — Ma Long xứ Leda"
+        "en": "Earth Dragon — Witch Dragon Kranion (Princess Tita of Leda)",
+        "ja": "四聖竜の一柱・地竜（魔竜）クラニオン（レダ王女ティータ）",
+        "vi": "Địa Long Kranion — Ma Long (Công chúa Tita xứ Leda)"
       },
       "biography": {
-        "en": "Originally the Earth Guardian Dragon and defender of Leda, corrupted into the Witch Dragon Kranion after King Grauss tried to summon it forty years ago—devastating Leda and Salia before resurfacing at Mt. Kranion in Map 21.",
-        "ja": "本来はレダを守護する大地の竜でありながら、40年前の戦乱でグラウス王に召喚されたのち暴走し「魔竜」と呼ばれた存在。第21章クラニオン山でホームズ隊の前に立ち塞がります。",
-        "vi": "Vốn là Thần Long Đất bảo hộ Leda nhưng bị tha hóa thành Ma Long sau cuộc chiến bốn mươi năm trước khi Vua Grauss triệu hồi bất thành, tàn phá Leda và Salia cho tới trận đụng độ ở Chương 21."
+        "en": "Originally Leda’s Earth Guardian Dragon, transformed from 15-year-old Princess Tita—King Grauss’s youngest daughter, Tia’s great-aunt, and Guenchaos’s wife—when Grauss forced her into the forbidden summoning curse forty years ago. Permanently trapped without her mind as the Witch Dragon, she clashes with Holmes in Map 21 before Guenchaos calls her away.",
+        "ja": "本来はレダを守護する大地の竜。40年前の破壊戦争でグラウス王が15歳の末娘ティータ（ティーエの大叔母にしてグエンカオスの妻）を禁呪で強制竜化させた姿であり、人の心と姿を失ったまま「魔竜」として第21章でホームズ隊の前に立ち塞がります。",
+        "vi": "Vốn là Thần Long Đất bảo hộ Leda, do Công chúa Tita năm 15 tuổi—con gái út Vua Grauss, bà cố họ của Tia và là vợ của Guenchaos—bị ép chịu lời nguyền triệu hồi bốn mươi năm trước. Mắc kẹt vĩnh viễn trong hình hài Ma Long mất trí nhớ, cô đụng độ đội Holmes ở Chương 21 trước khi Guenchaos gọi rút lui."
       },
       "storyArc": {
-        "en": "Boss of Map 21 (BM102) — The Demon Dragon Kranion.",
-        "ja": "第21章（BM102）「魔竜クラニオン」のボス。",
-        "vi": "Boss Chương 21 (BM102) — Ma Long Kranion."
+        "en": "Boss of Map 21 (BM102) — The Demon Dragon Kranion (retreats when Guenchaos calls her away).",
+        "ja": "第21章（BM102）「魔竜クラニオン」のボス（グエンカオスの呼びかけで撤退）。",
+        "vi": "Boss Chương 21 (BM102) — Ma Long Kranion (rút lui khi được Guenchaos gọi về)."
       },
-      "endingNote": null,
+      "endingNote": {
+        "en": "Following Gerxel’s defeat in Map 40, Earth Mother Miradona purifies the Dark Temple and grants both Guenchaos and Tita their eternal rest (MB1_MB74).",
+        "ja": "最終決戦でガーゼルが倒れた後、大地の母ミラドナが神殿を浄化し、グエンカオスとティータに永遠の安らぎを与えます（MB1_MB74）。",
+        "vi": "Sau khi Gerxel bị đánh bại ở Màn 40, Đất Mẹ Miradona thanh tẩy Thánh điện Bóng tối và ban cho cả Guenchaos lẫn Tita giấc ngủ ngàn thu (MB1_MB74)."
+      },
       "notableQuotes": [],
       "facts": [
         {
           "title": {
-            "en": "Earth Guardian Dragon & Tragedy of Princess Tita",
-            "ja": "大地の守護竜・ティータ王女の悲劇と{item:146}",
-            "vi": "Địa Hộ Long & Bi kịch Công chúa Tita"
+            "en": "Map 21 Kranion Is Princess Tita (Not Tia)",
+            "ja": "第21章のクラニオンはティータ王女（ティーエではない）",
+            "vi": "Kranion ở Màn 21 là Công chúa Tita (không phải Tia)"
           },
           "text": {
-            "en": "Earth Guardian Dragon bound to the {item:146} and Earth Maiden lineage; during the War of Destruction, Leda’s King Grauss forced 15-year-old Princess Tita ({char:139}’s younger sister and {char:49}’s great-aunt) to transform into {char:254}, slaughtering the Earth Shrine clerics and driving {char:139} to seek Gerxel’s Dark Shrine—until {char:49} confronts it with {item:30}.",
-            "ja": "{item:146}と大地の巫女の血筋に結びつく大地の守護竜。破壊戦争の際、レダ国王グラウスが15歳の王女ティータ（{char:139}の妹であり{char:49}の縁者）を{char:254}へ強制竜化させた結果、大地の神殿の神官たちは全滅し{char:139}が闇に堕ちる引き金となりました。",
-            "vi": "Địa Hộ Long gắn với {item:146} và huyết thống Thánh nữ Đất. Trong Cuộc chiến Hủy diệt, Vua Grauss ép Công chúa Tita mới 15 tuổi (em gái {char:139} và họ hàng của {char:49}) hóa thành {char:254}, tàn sát các tu sĩ Đền Đất khiến {char:139} sa ngã trước khi {char:49} dùng {item:30} khép lại bi kịch."
+            "en": "The Earth Dragon {char:254} fought on Map 21 (BM102) is 15-year-old Princess Tita of Leda ({char:49}’s great-aunt and {char:139}’s wife)—not {char:49}, who appears separately as an allied NPC on the same map. Forced by King Grauss into the {item:146} summoning curse 40 years ago, Tita instantly slew Grauss and remained permanently trapped in dragon form without her mind.",
+            "ja": "第21章（BM102）に現れる地竜{char:254}の正体は、40年前にグラウス王によって{item:146}の禁呪で強制竜化された15歳のレダ王女ティータ（{char:49}の大叔母・{char:139}の妻）であり、同じマップにNPCとして登場する{char:49}本人ではありません。術者グラウスが即死したため人へ戻れず、理性を失ったまま魔竜となりました。",
+            "vi": "Địa Long {char:254} xuất hiện ở Màn 21 (BM102) chính là Công chúa Tita năm 15 tuổi xứ Leda (bà cố họ của {char:49} và là vợ của {char:139})—không phải {char:49}, người cùng lúc xuất hiện riêng với tư cách NPC đồng minh ngay trên bản đồ đó. Bị Vua Grauss ép chịu lời nguyền {item:146} cách đó 40 năm, Tita lập tức sát hại Grauss và bị giam vĩnh viễn trong lốt Ma Long mất lý trí."
           },
           "dialogueRef": {
-            "fileId": "MG1_GEVMSG63",
-            "sceneId": 65708
+            "fileId": "MB1_MB113",
+            "sceneId": 1
+          }
+        },
+        {
+          "title": {
+            "en": "Fate After Map 21 & Miradona’s Eternal Rest",
+            "ja": "第21章以降の行方とミラドナによる安息",
+            "vi": "Số phận sau Màn 21 & Giấc ngủ ngàn thu từ Miradona"
+          },
+          "text": {
+            "en": "Mid-battle on Map 21, {char:139} gently calls Tita away ({char:254} retreats rather than dying there) and watches over her while attempting to ascend alongside her as gods (MB1_MB56). Kranion never fights again—after Gerxel’s defeat in Map 40, {char:132} purifies the Dark Temple and grants both {char:139} and Tita their eternal rest.",
+            "ja": "第21章の戦闘中、{char:139}の優しい呼びかけに応じてティータは戦場を離脱し、以後戦闘には再登場しません。40年間彼女を見守り続けた{char:139}は共に神となることを望みましたが（MB1_MB56）、第40章でガーゼルが倒された後、{char:132}によって{char:139}とティータに永遠の安らぎが与えられます。",
+            "vi": "Giữa trận Màn 21, {char:139} dịu dàng gọi Tita rút lui ({char:254} rời chiến trường chứ không bị giết tại đó) và tiếp tục dõi theo cô trong kế hoạch cùng nhau thành thần (MB1_MB56). Kranion không bao giờ tái chiến nữa—sau khi Gerxel bị hạ ở Màn 40, {char:132} thanh tẩy Thánh điện Bóng tối và ban cho cả {char:139} lẫn Tita sự yên nghỉ vĩnh hằng."
+          },
+          "dialogueRef": {
+            "fileId": "MB1_MB74",
+            "sceneId": 65536
           }
         }
       ]

@@ -1743,6 +1743,31 @@ def main() -> int:
     if salia_ruin.get("accessible") is not False or salia_ruin.get("mapId") is not None or (salia_ruin.get("x"), salia_ruin.get("y")) != (51.0, 20.9):
         errors.append(f"regions.json: salia.salia_unnamed_ruin expected accessible=False mapId=None at (51.0, 20.9), got {salia_ruin}")
 
+    # Guardian Dragons BM29 cleanup + Kranion / Tia / Guenchaos Princess Tita lore checks
+    bm29_data = json.loads((data_dir / "maps/BM29.json").read_text("utf-8"))
+    bm29_cids = [r.get("charId") for r in (bm29_data.get("rosters") or [])]
+    if 251 not in bm29_cids or 252 not in bm29_cids:
+        errors.append(f"BM29.json: expected spawned dragons #251 Rachis and #252 Mousa, got {bm29_cids}")
+    if 253 in bm29_cids or 254 in bm29_cids or bm29_cids.count(251) > 1:
+        errors.append("BM29.json: unspawned UDATAS01.DAT dragons (#253/#254 or duplicate #251) must be excluded")
+    neuron_apps = {(a.get("file"), a.get("mapId")) for a in ((char_by_id.get(253) or {}).get("appearances") or [])}
+    if ("UDATAS01.DAT", "BM08") not in neuron_apps or any(m == "BM29" for _, m in neuron_apps):
+        errors.append(f"characters.json: #253 Neuron appearances expected BM08 and no BM29, got {neuron_apps}")
+    kranion_apps = {(a.get("file"), a.get("mapId")) for a in ((char_by_id.get(254) or {}).get("appearances") or [])}
+    if ("UDATA54.DAT", "BM102") not in kranion_apps or any(m == "BM29" for _, m in kranion_apps):
+        errors.append(f"characters.json: #254 Kranion appearances expected BM102 and no BM29, got {kranion_apps}")
+    for t_cid in (49, 139, 254):
+        t_facts = ((char_by_id.get(t_cid) or {}).get("lore") or {}).get("facts") or []
+        for tf in t_facts:
+            for ltxt in ((tf.get("title") or {}).get("en", ""), (tf.get("text") or {}).get("en", "")):
+                low = ltxt.lower()
+                if any(bad in low for bad in ("{char:139}’s younger sister", "{char:139}'s younger sister", "{char:139}’s own sister", "{char:139}'s own sister", "his sister tita")):
+                    errors.append(f"characters.json: #{t_cid} lore fact must refer to Tita as {{char:139}}'s wife, not sister: {ltxt[:100]}")
+    kran_facts = ((char_by_id.get(254) or {}).get("lore") or {}).get("facts") or []
+    kran_blob = " ".join((tf.get("text") or {}).get("en", "") for tf in kran_facts)
+    if len(kran_facts) < 2 or "Princess Tita" not in kran_blob or "Map 21" not in kran_blob or "eternal rest" not in kran_blob:
+        errors.append("characters.json: #254 Kranion must have >=2 facts explaining Princess Tita in Map 21 and eternal rest (MB1_MB74)")
+
     # 11. Size budgets (<250 MB total static/, <25 MB max single file)
     total_bytes = 0
     max_file = ("", 0)
