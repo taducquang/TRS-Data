@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Export compact PS1 battle BGM and SFX assets from extracted ROM audio to static/assets/audio/."""
+"""Export exact PS1 B.BIN / BGM00.AR battle BGM and SFX assets to static/assets/audio/."""
 
 from __future__ import annotations
 
 import argparse
 import json
 import shutil
-import subprocess
 from pathlib import Path
 
 BGM_MAP = {
@@ -15,52 +14,38 @@ BGM_MAP = {
     "arena": ("bgm_rendered/BGM99_1.ogg", "bgm/battle_arena.ogg"),
 }
 
-# Acoustic-matched PS1 SE_ALL WAV stems mapped to logical battle sound cues.
+# Exact PS1 func_80035BE8 / func_80035C18 seId -> BGM00_{seId + 1}.ogg mapping
+# verified from SLPS_031.77 func_80034890 & B.BIN (b_func_801037E0, b_func_800FB184, b_func_80156628, b_func_80156728).
 SFX_MAP = {
-    "ui": "SE_ALL_006.wav",
-    "step": "SE_ALL_008.wav",
-    "swing": "SE_ALL_011.wav",
-    "critSwing": "SE_ALL_012.wav",
-    "hit": "SE_ALL_014.wav",
-    "heavyHit": "SE_ALL_016.wav",
-    "quickHit": "SE_ALL_018.wav",
-    "crit": "SE_ALL_019.wav",
-    "bow": "SE_ALL_021.wav",
-    "critBoom": "SE_ALL_022.wav",
-    "magic": "SE_ALL_023.wav",
-    "dodge": "SE_ALL_024.wav",
-    "shield": "SE_ALL_027.wav",
-    "skill": "SE_ALL_028.wav",
-    "ko": "SE_ALL_034.wav",
-    "hpTick": "SE_ALL_009.wav",
+    "ui": "bgm_rendered/BGM00_1.ogg",         # seId 0x00 (cursor / confirm)
+    "bowDraw": "bgm_rendered/BGM00_3.ogg",    # seId 0x02 (bow draw)
+    "handAxe": "bgm_rendered/BGM00_10.ogg",   # seId 0x09 (hand axe throw)
+    "bow": "bgm_rendered/BGM00_21.ogg",       # seId 0x14 (bow release)
+    "hitSword": "bgm_rendered/BGM00_22.ogg",  # seId 0x15 (sword/axe hit)
+    "critSword": "bgm_rendered/BGM00_23.ogg", # seId 0x16 (sword/axe crit)
+    "hitSpear": "bgm_rendered/BGM00_24.ogg",  # seId 0x17 (spear hit)
+    "critSpear": "bgm_rendered/BGM00_25.ogg", # seId 0x18 (spear crit)
+    "hitMagic": "bgm_rendered/BGM00_26.ogg",  # seId 0x19 (magic/breath hit)
+    "dodge": "bgm_rendered/BGM00_27.ogg",     # seId 0x1A (miss / dodge)
+    "noDamage": "bgm_rendered/BGM00_28.ogg",  # seId 0x1B (0-damage clang)
+    "skill": "bgm_rendered/BGM00_29.ogg",     # seId 0x1C (skill activation)
+    "critFlash": "bgm_rendered/BGM00_30.ogg", # seId 0x1D (critical flash chime)
+    "recoil": "bgm_rendered/BGM00_31.ogg",    # seId 0x1E (self-damage / recoil)
+    "statUp": "bgm_rendered/BGM00_33.ogg",    # seId 0x20 (stat / level cue)
+    "ko": "bgm_rendered/BGM00_39.ogg",        # seId 0x26 (unit KO / defeat)
+    "stepFoot": "bgm_rendered/BGM00_40.ogg",  # seId 0x27 (infantry footstep)
+    "stepArmor": "bgm_rendered/BGM00_41.ogg", # seId 0x28 (heavy armor step)
+    "stepWing": "bgm_rendered/BGM00_42.ogg",  # seId 0x29 (pegasus wingbeat)
+    "stepDragon": "bgm_rendered/BGM00_43.ogg",# seId 0x2A (wyvern/dragon wingbeat)
+    "stepHorse": "bgm_rendered/BGM00_45.ogg", # seId 0x2C (cavalry hoofbeat)
+    "hpTick": "bgm_rendered/BGM00_46.ogg",    # seId 0x2D (HP bar drain/heal tick)
+    "javelin": "bgm_rendered/BGM00_47.ogg",   # seId 0x2E (javelin throw)
+    "shield": "bgm_rendered/BGM00_51.ogg",    # seId 0x32 (Big Shield / guard proc)
+    "swoop": "bgm_rendered/BGM00_53.ogg",     # seId 0x34 (flying swoop charge)
+    "swing": "bgm_rendered/BGM00_57.ogg",     # seId 0x38 (melee slash swing)
+    "magicCast": "bgm_rendered/BGM00_60.ogg", # seId 0x3B (magic spell cast)
+    "breathCast": "bgm_rendered/BGM00_61.ogg",# seId 0x3C (dragon breath cast)
 }
-
-
-def encode_ogg_or_copy(src: Path, dst_ogg: Path, use_ffmpeg: bool) -> str:
-    """Convert WAV to compact Ogg Vorbis using ffmpeg when available, else copy WAV."""
-    dst_ogg.parent.mkdir(parents=True, exist_ok=True)
-    if use_ffmpeg:
-        res = subprocess.run(
-            [
-                "ffmpeg",
-                "-y",
-                "-loglevel",
-                "error",
-                "-i",
-                str(src),
-                "-c:a",
-                "libvorbis",
-                "-q:a",
-                "4",
-                str(dst_ogg),
-            ],
-            check=False,
-        )
-        if res.returncode == 0 and dst_ogg.exists() and dst_ogg.stat().st_size > 0:
-            return dst_ogg.name
-    dst_wav = dst_ogg.with_suffix(".wav")
-    shutil.copy2(src, dst_wav)
-    return dst_wav.name
 
 
 def main() -> int:
@@ -72,8 +57,6 @@ def main() -> int:
     extracted = Path(args.extracted)
     out_audio = Path(args.out_assets) / "audio"
     audio_root = extracted / "audio"
-    se_dir = audio_root / "sfx" / "SE_ALL"
-    has_ffmpeg = shutil.which("ffmpeg") is not None
 
     bgm_out: dict[str, str] = {}
     for key, (rel_src, rel_dst) in BGM_MAP.items():
@@ -85,25 +68,31 @@ def main() -> int:
         shutil.copy2(src, dst)
         bgm_out[key] = f"assets/audio/{rel_dst}"
 
+    sfx_dir = out_audio / "sfx"
+    sfx_dir.mkdir(parents=True, exist_ok=True)
+    expected_files = {f"{cue}.ogg" for cue in SFX_MAP} | {"manifest.json"}
+    for stale in sfx_dir.iterdir():
+        if stale.is_file() and stale.name not in expected_files:
+            stale.unlink()
+
     sfx_out: dict[str, str] = {}
-    for cue, wav_name in SFX_MAP.items():
-        src = se_dir / wav_name
+    for cue, rel_src in SFX_MAP.items():
+        src = audio_root / rel_src
         if not src.exists():
-            raise FileNotFoundError(f"Missing extracted SFX file: {src}")
-        dst_ogg = out_audio / "sfx" / f"{cue}.ogg"
-        written_name = encode_ogg_or_copy(src, dst_ogg, has_ffmpeg)
-        sfx_out[cue] = f"assets/audio/sfx/{written_name}"
+            raise FileNotFoundError(f"Missing extracted PS1 BGM00 SFX file: {src}")
+        dst_ogg = sfx_dir / f"{cue}.ogg"
+        shutil.copy2(src, dst_ogg)
+        sfx_out[cue] = f"assets/audio/sfx/{dst_ogg.name}"
 
     manifest = {
         "bgm": bgm_out,
         "sfx": sfx_out,
     }
-    manifest_path = out_audio / "sfx" / "manifest.json"
-    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    manifest_path = sfx_dir / "manifest.json"
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
     total_bytes = sum(p.stat().st_size for p in out_audio.rglob("*") if p.is_file())
-    print(f"Exported {len(bgm_out)} BGM and {len(sfx_out)} SFX files -> {out_audio} ({total_bytes / 1024:.1f} KB)")
+    print(f"Exported {len(bgm_out)} BGM and {len(sfx_out)} exact PS1 SFX files -> {out_audio} ({total_bytes / 1024:.1f} KB)")
     return 0
 
 

@@ -1132,6 +1132,11 @@ def main() -> int:
     portrait_anims = anims.get("portraitAnims", [])
     if not battle:
         errors.append("animations.json: empty battle list")
+    bad_bgs = [bg for bg in anims.get("battleBackgrounds", []) if "_layer" in bg or bg.startswith("skill_")]
+    if bad_bgs:
+        errors.append(f"animations.json: battleBackgrounds has polluted layers/skill BGs: {bad_bgs[:10]}")
+    if len(anims.get("skillBackgrounds") or []) < 16:
+        errors.append(f"animations.json: expected >=16 skillBackgrounds, got {len(anims.get('skillBackgrounds') or [])}")
     bad_battle = [b["id"] for b in battle if b.get("frameCount", 0) < 90]
     if bad_battle:
         errors.append(f"animations.json: battle entries with frameCount < 90: {bad_battle[:10]}")
@@ -1912,8 +1917,10 @@ def main() -> int:
     if (38, 57) not in cls92_pals:
         errors.append(f"battle_sprites_map.json: class 92 missing Shigen (#38) UPAL 57 palette, got {sorted(cls92_pals)}")
     bpal = json.loads((data_dir / "battle_palettes.json").read_text("utf-8"))
-    if len(bpal.get("upals") or {}) < 180 or len(bpal.get("buCluts") or {}) < 300:
-        errors.append(f"battle_palettes.json: expected >=180 upals and >=300 buCluts, got {len(bpal.get('upals') or {})}/{len(bpal.get('buCluts') or {})}")
+    if len(bpal.get("upals") or {}) < 180 or len(bpal.get("buCluts") or {}) < 530:
+        errors.append(f"battle_palettes.json: expected >=180 upals and >=530 buCluts, got {len(bpal.get('upals') or {})}/{len(bpal.get('buCluts') or {})}")
+    if len(bpal.get("wpnpals") or {}) < 75 or len(bpal.get("glowWeaponIds") or []) != 14:
+        errors.append(f"battle_palettes.json: expected >=75 wpnpals and 14 glowWeaponIds, got {len(bpal.get('wpnpals') or {})}/{len(bpal.get('glowWeaponIds') or [])}")
 
     # Battle audio BGM & SFX assets check
     audio_dir = static_dir / "assets" / "audio"

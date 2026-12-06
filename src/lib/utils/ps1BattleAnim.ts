@@ -3,7 +3,11 @@ import type { BattlePalettesData } from '$lib/types';
 export interface TrackStep {
 	flags: number;
 	seqIndex: number;
+	nextStep?: number;
 	durationTicks: number;
+	u3?: number;
+	u4?: number;
+	u5?: number;
 	frameIndex: number;
 	frameFlags: number;
 	param?: number;
@@ -22,6 +26,9 @@ export interface AnimTrack {
 	anchorX: number;
 	anchorY: number;
 	stepCount?: number;
+	loopMotion?: number;
+	splineMode?: number;
+	motionCount?: number;
 	steps: TrackStep[];
 	motions?: TrackMotion[];
 }
@@ -41,6 +48,22 @@ export interface BattleUnitBset {
 	basFrameCount?: number;
 	maxTileId?: number;
 	totalFrameCount?: number;
+	flags?: number;
+	startX?: number;
+	startY?: number;
+	width?: number;
+	height?: number;
+	moveType?: number;
+	moveSpeed?: number;
+	bgFadeSpeed?: number;
+	projType?: number;
+	hitFrameM1_0?: number;
+	hitFrameM1_1?: number;
+	hitFrameM1_8?: number;
+	skillBgId?: number;
+	bgTint?: number;
+	hitFrameSpecial8?: number;
+	hitFrameSpecial2?: number;
 }
 
 export interface BattleAnimJson {
@@ -56,6 +79,7 @@ export interface BattleAnimJson {
 
 const u16ArrayCache = new Map<string, Uint16Array>();
 const recoloredSheetCache = new Map<string, HTMLCanvasElement>();
+const RECOLOR_CACHE_LIMIT = 140;
 const footprintCache = new Map<string, SpriteFootprint>();
 
 export interface SpriteFootprint {
@@ -69,14 +93,24 @@ export interface SpriteFootprint {
 export interface ScriptSignal {
 	impact: boolean;
 	flash: boolean;
-	dim: boolean;
 	sfx: boolean;
-	shake: boolean;
+	clearTint: boolean;
+	dim: boolean;
+	pause: boolean;
 }
 
-/**
- * Decode a base64 string of little-endian uint16 PS1 ABGR1555 palette colors.
- */
+export interface TrackEvalState {
+	step: TrackStep | null;
+	stepIndex: number;
+	finished: boolean;
+	impact: boolean;
+	flash: boolean;
+	sfx: boolean;
+	clearTint: boolean;
+	dim: boolean;
+	pause: boolean;
+}
+
 export function decodeBase64U16(b64: string): Uint16Array {
 	const cached = u16ArrayCache.get(b64);
 	if (cached) return cached;
@@ -84,9 +118,7 @@ export function decodeBase64U16(b64: string): Uint16Array {
 	const len = Math.floor(bin.length / 2);
 	const out = new Uint16Array(len);
 	for (let i = 0; i < len; i++) {
-		const lo = bin.charCodeAt(i * 2);
-		const hi = bin.charCodeAt(i * 2 + 1);
-		out[i] = lo | (hi << 8);
+		out[i] = bin.charCodeAt(i * 2) | (bin.charCodeAt(i * 2 + 1) << 8);
 	}
 	u16ArrayCache.set(b64, out);
 	return out;
@@ -94,7 +126,6 @@ export function decodeBase64U16(b64: string): Uint16Array {
 
 /**
  * Convert a PS1 ABGR1555 value to exact WebP/PNG floor-quantized RGB tuple.
- * Matches TRS.Extractor TimImage.Abgr1555ToRgba: (channel5 * 255) / 31 truncated.
  */
 export function abgr1555ToRgbFloor(c15: number): [number, number, number] {
 	return [
@@ -104,51 +135,95 @@ export function abgr1555ToRgbFloor(c15: number): [number, number, number] {
 	];
 }
 
-/**
- * Pack an RGB triplet into a 24-bit integer key for O(1) Uint32Array LUT lookup.
- */
+function hexToRgbTuple(hex: string): [number, number, number] {
+	const clean = hex.startsWith('#') ? hex.slice(1) : hex;
+	return [
+		parseInt(clean.slice(0, 2), 16) || 0,
+		parseInt(clean.slice(2, 4), 16) || 0,
+		parseInt(clean.slice(4, 6), 16) || 0
+	];
+}
+
 function rgbKey(r: number, g: number, b: number): number {
 	return (r << 16) | (g << 8) | b;
 }
 
+function cacheRecoloredCanvas(key: string, canvas: HTMLCanvasElement) {
+	if (recoloredSheetCache.size >= RECOLOR_CACHE_LIMIT) {
+		const oldest = recoloredSheetCache.keys().next().value;
+		if (oldest !== undefined) recoloredSheetCache.delete(oldest);
+	}
+	recoloredSheetCache.set(key, canvas);
+}
+
 /**
- * Recolor a battle sprite sheet with a character's PS1 UPAL palette (indices 0..207).
- * Returns the original HTMLImageElement if upalId is 0 or palette data is unavailable.
+ * Recolor a battle sprite sheet with a character's PS1 UPAL palette (indices 0..207)
+ * AND PS1 WPNPAL.AR weapon palette (indices 208..223) + glowing weapon blade shimmer.
  */
 export function getRecoloredSpriteSource(
 	img: HTMLImageElement,
 	buId: string,
 	upalId: number,
-	palettes: BattlePalettesData | null | undefined
+	palettes: BattlePalettesData | null | undefined,
+	weaponId = 0,
+	glowPhase = 0
 ): HTMLImageElement | HTMLCanvasElement {
-	if (!upalId || upalId <= 0 || !palettes) return img;
+	if (!palettes) return img;
 	const baseB64 = palettes.buCluts?.[buId];
-	const upalB64 = palettes.upals?.[String(upalId)];
-	if (!baseB64 || !upalB64) return img;
+	if (!baseB64) return img;
 
-	const cacheKey = `${buId}:${upalId}`;
+	const upalB64 = upalId > 0 ? palettes.upals?.[String(upalId)] : undefined;
+	const wpnpal = weaponId > 0 ? palettes.wpnpals?.[String(weaponId)] : undefined;
+	const isGlowWeapon = Boolean(weaponId > 0 && palettes.glowWeaponIds?.includes(weaponId));
+	const phase = isGlowWeapon ? ((glowPhase % 4) + 4) % 4 : 0;
+
+	if (!upalB64 && !wpnpal && phase === 0) {
+		return img;
+	}
+
+	const cacheKey = `${buId}:${upalB64 ? upalId : 0}:${wpnpal ? weaponId : 0}:g${phase}`;
 	const cached = recoloredSheetCache.get(cacheKey);
 	if (cached) return cached;
 
 	const base = decodeBase64U16(baseB64);
-	const upal = decodeBase64U16(upalB64);
-	const limit = Math.min(208, base.length, upal.length);
-
-	// Build RGB->RGB replacement map. If multiple CLUT indices share an RGB,
-	// prefer slots where UPAL actually alters the color.
+	const upal = upalB64 ? decodeBase64U16(upalB64) : null;
 	const map = new Map<number, [number, number, number]>();
-	for (let i = 0; i < limit; i++) {
-		const b15 = base[i];
-		if (b15 === 0) continue;
-		const u15 = upal[i];
-		const [sr, sg, sb] = abgr1555ToRgbFloor(b15);
-		const [dr, dg, db] = u15 !== 0 ? abgr1555ToRgbFloor(u15) : [sr, sg, sb];
-		const sk = rgbKey(sr, sg, sb);
-		const prev = map.get(sk);
-		if (!prev || (prev[0] === sr && prev[1] === sg && prev[2] === sb && (dr !== sr || dg !== sg || db !== sb))) {
-			map.set(sk, [dr, dg, db]);
+
+	// 1) UPAL body/hair/armor recoloring (indices 1..207)
+	if (upal) {
+		const limit = Math.min(208, base.length, upal.length);
+		for (let i = 1; i < limit; i++) {
+			const b15 = base[i];
+			if (b15 === 0) continue;
+			const u15 = upal[i];
+			const [sr, sg, sb] = abgr1555ToRgbFloor(b15);
+			const [dr, dg, db] = u15 !== 0 ? abgr1555ToRgbFloor(u15) : [sr, sg, sb];
+			const sk = rgbKey(sr, sg, sb);
+			const prev = map.get(sk);
+			if (!prev || (prev[0] === sr && prev[1] === sg && prev[2] === sb && (dr !== sr || dg !== sg || db !== sb))) {
+				map.set(sk, [dr, dg, db]);
+			}
 		}
 	}
+
+	// 2) WPNPAL.AR blade/weapon recoloring (CLUT indices 208..223) + PS1 sacred shimmer
+	if ((wpnpal || phase > 0) && base.length >= 224) {
+		const boost = phase === 1 ? 26 : phase === 2 ? 48 : phase === 3 ? 22 : 0;
+		for (let j = 0; j < 16; j++) {
+			const b15 = base[208 + j];
+			if (b15 === 0) continue;
+			const [sr, sg, sb] = abgr1555ToRgbFloor(b15);
+			let [dr, dg, db] = wpnpal && wpnpal[j] ? hexToRgbTuple(wpnpal[j]) : [sr, sg, sb];
+			if (boost > 0 && j >= 2) {
+				dr = Math.min(255, dr + boost);
+				dg = Math.min(255, dg + boost);
+				db = Math.min(255, db + boost);
+			}
+			map.set(rgbKey(sr, sg, sb), [dr, dg, db]);
+		}
+	}
+
+	if (map.size === 0) return img;
 
 	const canvas = document.createElement('canvas');
 	canvas.width = img.naturalWidth || img.width;
@@ -169,13 +244,10 @@ export function getRecoloredSpriteSource(
 		}
 	}
 	ctx.putImageData(imageData, 0, 0);
-	recoloredSheetCache.set(cacheKey, canvas);
+	cacheRecoloredCanvas(cacheKey, canvas);
 	return canvas;
 }
 
-/**
- * Decode PS1 4-byte chained M2_* script indices at script + 0x4A4.
- */
 export function getChainedScriptNames(script: AnimScript | null | undefined): string[] {
 	const raw = script?.chainedScripts;
 	if (!raw) return [];
@@ -200,25 +272,30 @@ export function getChainedScriptNames(script: AnimScript | null | undefined): st
 	return out;
 }
 
-/**
- * Convert unsigned byte to signed int8 (-128..127), matching PS1 lbu+sra.
- */
 function toSigned8(v: number): number {
 	const b = v & 0xff;
 	return b >= 128 ? b - 256 : b;
 }
 
 /**
- * Compute linear / Catmull-Rom spline evaluation matching PS1 b_func_8014EEB8 & b_func_8014EB2C.
+ * Exact PS1 3-mode motion spline evaluator (b_func_8014EB2C + b_func_8014EEB8):
+ *  - splineMode 0: Cubic Bezier (p[idx..idx+3], stride 3)
+ *  - splineMode 1: Catmull-Rom (p[idx-1..idx+2], stride 1)
+ *  - splineMode 2: Linear (p[idx..idx+1], stride 1)
  */
 export function evaluateMotionAtTick(
 	motions: TrackMotion[] | undefined,
-	tick: number
+	tick: number,
+	splineMode = 0,
+	loopMotion = 0
 ): { dx: number; dy: number; rotRad: number } {
 	if (!motions || motions.length === 0) {
 		return { dx: 0, dy: 0, rotRad: 0 };
 	}
-	if (motions.length < 4) {
+
+	const count = motions.length;
+	const minPoints = splineMode === 2 ? 2 : 4;
+	if (count < minPoints) {
 		const m0 = motions[0];
 		return {
 			dx: m0.dx || 0,
@@ -227,86 +304,209 @@ export function evaluateMotionAtTick(
 		};
 	}
 
+	const stride = splineMode === 0 ? 3 : 1;
 	let idx = 0;
 	let acc = 0;
-	const maxIdx = Math.max(0, motions.length - 1);
 	const stepsToRun = Math.max(0, Math.floor(tick));
+
 	for (let t = 0; t < stepsToRun; t++) {
-		const rate = Math.abs(motions[idx]?.endOrEasing || 3276) || 3276;
-		acc += rate;
-		while (acc > 0x7fff && idx < maxIdx) {
-			acc -= 0x7fff;
-			idx += 1;
-		}
-		if (idx >= maxIdx) {
+		const nextIdx = idx + stride;
+		if (nextIdx < count) {
+			const rate = Math.abs(motions[idx]?.endOrEasing || 3276) || 3276;
+			acc += rate;
+			if (acc > 0x7fff) {
+				acc -= 0x7fff;
+				idx = nextIdx;
+			}
+		} else if (loopMotion !== 0) {
+			idx = 0;
 			acc = 0;
+		} else {
 			break;
 		}
 	}
 
-	const u = Math.min(1, Math.max(0, acc / 32768));
+	const u = Math.min(1, Math.max(0, acc / 32767));
+	const lastIdx = count - 1;
+
+	const interpRot = (rA: number, rB: number, t: number): number => {
+		let targetB = rB;
+		if (Math.abs(rA - rB) > 0x800) {
+			targetB = rB - 0x1000;
+		}
+		return ((rA + (targetB - rA) * t) * Math.PI * 2) / 4096;
+	};
+
+	if (splineMode === 0) {
+		if (idx + 3 >= count) {
+			const mLast = motions[lastIdx];
+			return {
+				dx: mLast.dx || 0,
+				dy: mLast.durationTicks || 0,
+				rotRad: ((mLast.velOrY || 0) * Math.PI * 2) / 4096
+			};
+		}
+		const p0 = motions[idx];
+		const p1 = motions[idx + 1];
+		const p2 = motions[idx + 2];
+		const p3 = motions[idx + 3];
+		const inv = 1 - u;
+		const b0 = inv * inv * inv;
+		const b1 = 3 * inv * inv * u;
+		const b2 = 3 * inv * u * u;
+		const b3 = u * u * u;
+		return {
+			dx: b0 * p0.dx + b1 * p1.dx + b2 * p2.dx + b3 * p3.dx,
+			dy: b0 * p0.durationTicks + b1 * p1.durationTicks + b2 * p2.durationTicks + b3 * p3.durationTicks,
+			rotRad: interpRot(p0.velOrY, p3.velOrY, u)
+		};
+	}
+
+	if (splineMode === 2) {
+		if (idx >= lastIdx) {
+			const mLast = motions[lastIdx];
+			return {
+				dx: mLast.dx || 0,
+				dy: mLast.durationTicks || 0,
+				rotRad: ((mLast.velOrY || 0) * Math.PI * 2) / 4096
+			};
+		}
+		const p0 = motions[idx];
+		const p1 = motions[idx + 1];
+		return {
+			dx: p0.dx + (p1.dx - p0.dx) * u,
+			dy: p0.durationTicks + (p1.durationTicks - p0.durationTicks) * u,
+			rotRad: interpRot(p0.velOrY, p1.velOrY, u)
+		};
+	}
+
+	// splineMode === 1: Catmull-Rom
+	if (idx >= lastIdx) {
+		const mLast = motions[lastIdx];
+		return {
+			dx: mLast.dx || 0,
+			dy: mLast.durationTicks || 0,
+			rotRad: ((mLast.velOrY || 0) * Math.PI * 2) / 4096
+		};
+	}
 	const p0 = motions[Math.max(0, idx - 1)];
 	const p1 = motions[idx];
-	const p2 = motions[Math.min(maxIdx, idx + 1)];
-	const p3 = motions[Math.min(maxIdx, idx + 2)];
-
+	const p2 = motions[idx + 1];
+	const p3 = motions[Math.min(lastIdx, idx + 2)];
 	const catmull = (a: number, b: number, c: number, d: number, t: number): number => {
 		const t2 = t * t;
 		const t3 = t2 * t;
-		return (
-			0.5 *
-			(2 * b +
-				(-a + c) * t +
-				(2 * a - 5 * b + 4 * c - d) * t2 +
-				(-a + 3 * b - 3 * c + d) * t3)
-		);
+		return 0.5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3);
 	};
-
-	const dx = catmull(p0.dx, p1.dx, p2.dx, p3.dx, u);
-	const dy = catmull(p0.durationTicks, p1.durationTicks, p2.durationTicks, p3.durationTicks, u);
-	const rot = p1.velOrY + (p2.velOrY - p1.velOrY) * u;
 	return {
-		dx,
-		dy,
-		rotRad: (rot * Math.PI * 2) / 4096
+		dx: catmull(p0.dx, p1.dx, p2.dx, p3.dx, u),
+		dy: catmull(p0.durationTicks, p1.durationTicks, p2.durationTicks, p3.durationTicks, u),
+		rotRad: interpRot(p1.velOrY, p2.velOrY, u)
 	};
 }
 
 /**
- * Resolve active step of a PS1 battle track at tick, matching b_func_8014EBFC:
- * - seqIndex === 0 holds the current step (rather than wrapping endlessly).
- * - seqIndex >= 1 transitions to stepIndex = seqIndex - 1; >= steps.length hides track.
+ * Exact PS1 b_func_8014EBFC track step simulator:
+ *  - Plays step `stepIdx` for `durationTicks` frames (transitions when countdown reaches 0).
+ *  - Supports sub-looping opcode (frameFlags & 0x04): jumps back `u4` steps `u3` times.
+ *  - Supports explicit step-index jumps (`nextStep - 1`), including skipping blank slots (Andrew BU565!).
+ *  - `nextStep === 0` holds the current step (never disappearing on transition).
  */
-export function resolvePs1StepAtTick(
-	tr: AnimTrack,
-	tick: number
-): TrackStep | null {
-	if (!tr.active || !tr.steps?.length) return null;
+export function evaluateTrackAtTick(tr: AnimTrack, targetTick: number): TrackEvalState {
+	const empty: TrackEvalState = {
+		step: null,
+		stepIndex: 0,
+		finished: true,
+		impact: false,
+		flash: false,
+		sfx: false,
+		clearTint: false,
+		dim: false,
+		pause: false
+	};
+	if (!tr.active || !tr.steps?.length) return empty;
+
+	const steps = tr.steps;
+	const evalTick = Math.max(0, Math.floor(targetTick));
 	let stepIdx = 0;
-	let rem = Math.max(0, Math.floor(tick));
-	// Safety cap avoids infinite cycle on self-looping steps (e.g. M0_0 T0 seq=1)
-	let safety = 0;
-	while (safety++ < 512) {
-		const st = tr.steps[stepIdx];
-		if (!st) return null;
-		const dur = st.durationTicks > 0 ? st.durationTicks : st.seqIndex === 0 ? 1 : 0;
-		if (st.seqIndex === 0) {
-			return st;
+	let countdown = steps[0].durationTicks || 0;
+	const loopCounters = new Int32Array(steps.length);
+
+	let impact = Boolean((steps[0].frameFlags || 0) & 0x01);
+	let flash = Boolean((steps[0].frameFlags || 0) & 0x02);
+	let sfx = Boolean((steps[0].frameFlags || 0) & 0x08);
+	let pause = Boolean((steps[0].frameFlags || 0) & 0x10);
+	let clearTint = Boolean((steps[0].frameFlags || 0) & 0x20);
+	let dim = Boolean((steps[0].frameFlags || 0) & 0x40);
+	let finished = false;
+
+	for (let t = 0; t < evalTick; t++) {
+		impact = false;
+		flash = false;
+		sfx = false;
+		pause = false;
+		clearTint = false;
+		dim = false;
+
+		if (countdown > 0) {
+			countdown -= 1;
+			continue;
 		}
-		if (rem < dur) {
-			return st;
+
+		const cur = steps[stepIdx];
+		if (!cur) {
+			finished = true;
+			break;
 		}
-		rem -= dur;
-		const nextIdx = st.seqIndex - 1;
-		if (nextIdx >= tr.steps.length) {
-			return null;
+		const ff = cur.frameFlags || 0;
+		const nxtRaw = cur.nextStep ?? cur.seqIndex ?? 0;
+		let nextIdx = nxtRaw - 1;
+
+		// Sub-loop opcode (b_func_8014EBFC lines 28-39)
+		if (ff & 0x04) {
+			if (loopCounters[stepIdx] === 0) {
+				loopCounters[stepIdx] = cur.u3 ?? 0;
+				nextIdx = stepIdx - (cur.u4 ?? 0);
+			} else {
+				loopCounters[stepIdx] -= 1;
+				if (loopCounters[stepIdx] !== 0) {
+					nextIdx = stepIdx - (cur.u4 ?? 0);
+				}
+			}
 		}
-		if (nextIdx === stepIdx) {
-			return st;
+
+		if (nextIdx >= 0 && nextIdx < steps.length) {
+			stepIdx = nextIdx;
+			const nextStep = steps[stepIdx];
+			countdown = nextStep.durationTicks || 0;
+			const nff = nextStep.frameFlags || 0;
+			if (nff & 0x01) impact = true;
+			if (nff & 0x02) flash = true;
+			if (nff & 0x08) sfx = true;
+			if (nff & 0x10) pause = true;
+			if (nff & 0x20) clearTint = true;
+			if (nff & 0x40) dim = true;
+		} else {
+			finished = true;
+			break;
 		}
-		stepIdx = nextIdx;
 	}
-	return tr.steps[stepIdx] ?? tr.steps[0] ?? null;
+
+	return {
+		step: steps[stepIdx] ?? null,
+		stepIndex: stepIdx,
+		finished,
+		impact,
+		flash,
+		sfx,
+		clearTint,
+		dim,
+		pause
+	};
+}
+
+export function resolvePs1StepAtTick(tr: AnimTrack, tick: number): TrackStep | null {
+	return evaluateTrackAtTick(tr, tick).step;
 }
 
 /**
@@ -317,20 +517,19 @@ export function getScriptSignalAtTick(
 	scriptName: string,
 	tick: number
 ): ScriptSignal {
-	const out: ScriptSignal = { impact: false, flash: false, dim: false, sfx: false, shake: false };
+	const out: ScriptSignal = { impact: false, flash: false, sfx: false, clearTint: false, dim: false, pause: false };
 	const sc = animJson?.scripts?.[scriptName];
 	if (!sc) return out;
 	const evalTick = Math.max(0, Math.floor(tick));
 	for (const tr of sc.tracks ?? []) {
 		if (!tr.active || !tr.steps?.length) continue;
-		const st = resolvePs1StepAtTick(tr, evalTick);
-		if (!st) continue;
-		const ff = st.frameFlags || 0;
-		if (ff & 0x01) out.impact = true;
-		if (ff & 0x02) out.flash = true;
-		if (ff & 0x10) out.dim = true;
-		if (ff & 0x20) out.sfx = true;
-		if (ff & 0x40) out.shake = true;
+		const st = evaluateTrackAtTick(tr, evalTick);
+		if (st.impact) out.impact = true;
+		if (st.flash) out.flash = true;
+		if (st.sfx) out.sfx = true;
+		if (st.clearTint) out.clearTint = true;
+		if (st.dim) out.dim = true;
+		if (st.pause) out.pause = true;
 	}
 	return out;
 }
@@ -350,7 +549,7 @@ export function getScriptActiveMotionDx(
 	const evalTick = loop ? ((Math.floor(tick) % totalDur) + totalDur) % totalDur : Math.max(0, Math.floor(tick));
 	const primary = (sc.tracks ?? []).find((t) => t.active && t.steps?.length);
 	if (!primary?.motions?.length) return 0;
-	return evaluateMotionAtTick(primary.motions, evalTick).dx;
+	return evaluateMotionAtTick(primary.motions, evalTick, primary.splineMode ?? 0, primary.loopMotion ?? 0).dx;
 }
 
 /**
@@ -369,12 +568,13 @@ export function measureSpriteFootprint(
 	const fh = animJson?.frameHeight ?? 128;
 	const cols = animJson?.cols ?? 8;
 	const pivY = animJson?.bset?.pivotY ?? 64;
+	const moveType = animJson?.bset?.moveType ?? 0;
 	const fallback: SpriteFootprint = {
 		footOffsetY: pivY >= 86 ? 46 : 34,
 		shadowOffsetX: 0,
 		shadowRadiusX: pivY >= 86 ? 30 : 18,
 		spriteHeight: 72,
-		isFloating: pivY >= 120
+		isFloating: moveType === 3 || pivY >= 120
 	};
 
 	if (typeof document === 'undefined' || !animJson?.scripts?.['M0_0']) {
@@ -400,7 +600,7 @@ export function measureSpriteFootprint(
 
 	let drewAny = false;
 	for (const tr of active) {
-		const st = resolvePs1StepAtTick(tr, 0) ?? tr.steps.find((s) => (s.flags & 0x01) !== 0);
+		const st = evaluateTrackAtTick(tr, 0).step ?? tr.steps.find((s) => (s.flags & 0x01) !== 0);
 		if (!st || (st.flags & 0x01) === 0) continue;
 		const fi = st.frameIndex;
 		if (fi < 0 || fi >= (animJson.frameCount ?? 98)) continue;
@@ -436,7 +636,6 @@ export function measureSpriteFootprint(
 		return fallback;
 	}
 
-	// Scan the lower body/boots region to avoid wide spears/capes skewing the ground shadow center
 	const lowerThresholdY = maxY - Math.max(10, Math.round((maxY - minY) * 0.35));
 	let minXLow = size;
 	let maxXLow = -1;
@@ -451,12 +650,12 @@ export function measureSpriteFootprint(
 	const sMinX = maxXLow >= minXLow ? minXLow : minXAll;
 	const sMaxX = maxXLow >= minXLow ? maxXLow : maxXAll;
 	const spriteHeight = Math.max(24, maxY - minY + 1);
-	const isFloating = pivY >= 120 || spriteHeight >= 112;
+	const isFloating = moveType === 3 || moveType === 8 || pivY >= 120 || spriteHeight >= 112;
 
 	const result: SpriteFootprint = {
 		footOffsetY: maxY - origin,
 		shadowOffsetX: Math.round((sMinX + sMaxX) / 2 - origin),
-		shadowRadiusX: Math.max(13, Math.min(36, Math.round(((sMaxX - sMinX + 1) * 0.44)))),
+		shadowRadiusX: Math.max(13, Math.min(38, Math.round((sMaxX - sMinX + 1) * 0.44))),
 		spriteHeight,
 		isFloating
 	};
@@ -464,9 +663,6 @@ export function measureSpriteFootprint(
 	return result;
 }
 
-/**
- * Compute effective script playback duration in PS1 30fps ticks.
- */
 export function getScriptDurationTicks(animJson: BattleAnimJson | null | undefined, scriptName: string): number {
 	const sc = animJson?.scripts?.[scriptName];
 	if (!sc) return 28;
@@ -486,6 +682,7 @@ export interface DrawBattleScriptOptions {
 	flipX?: boolean;
 	alpha?: number;
 	filter?: string;
+	whiteFlash?: boolean;
 	includeChained?: boolean;
 	loop?: boolean;
 	overrideOriginYOffset?: number;
@@ -499,22 +696,88 @@ interface ResolvedRenderStep {
 	motTick: number;
 }
 
-/**
- * Find a guaranteed visible step for a base body track when an animation step hides or ends,
- * preventing single-frame fighter disappearance.
- */
-function findFallbackVisibleStep(tr: AnimTrack, tick: number): TrackStep | null {
-	if (!tr.steps?.length) return null;
-	// First walk back from steps around tick, preferring the most recent visible frame
-	const vis = tr.steps.filter((s) => (s.flags & 0x01) !== 0 && s.frameIndex >= 0);
-	if (vis.length === 0) return null;
-	return vis[Math.min(vis.length - 1, Math.max(0, Math.floor(tick / 4)))] ?? vis[vis.length - 1];
+const nonEmptyFramesCache = new WeakMap<BattleAnimJson, Set<number>>();
+
+function getNonEmptyFrames(
+	sheetSource: HTMLImageElement | HTMLCanvasElement,
+	animJson: BattleAnimJson,
+	fw: number,
+	fh: number,
+	cols: number,
+	frameCount: number
+): Set<number> | null {
+	const cached = nonEmptyFramesCache.get(animJson);
+	if (cached) return cached;
+	if (typeof document === 'undefined') return null;
+
+	const w = sheetSource instanceof HTMLImageElement ? sheetSource.naturalWidth : sheetSource.width;
+	const h = sheetSource instanceof HTMLImageElement ? sheetSource.naturalHeight : sheetSource.height;
+	if (!w || !h) return null;
+
+	const probe = document.createElement('canvas');
+	probe.width = w;
+	probe.height = h;
+	const pctx = probe.getContext('2d', { willReadFrequently: true });
+	if (!pctx) return null;
+
+	pctx.drawImage(sheetSource, 0, 0);
+	const data = pctx.getImageData(0, 0, w, h).data;
+	const nonEmpty = new Set<number>();
+
+	for (let fi = 0; fi < frameCount; fi++) {
+		const cx = (fi % cols) * fw;
+		const cy = Math.floor(fi / cols) * fh;
+		let hasPixel = false;
+		for (let y = cy; y < Math.min(h, cy + fh) && !hasPixel; y += 2) {
+			const rowOff = y * w;
+			for (let x = cx; x < Math.min(w, cx + fw); x += 2) {
+				if (data[(rowOff + x) * 4 + 3] > 8) {
+					hasPixel = true;
+					break;
+				}
+			}
+		}
+		if (hasPixel) nonEmpty.add(fi);
+	}
+
+	nonEmptyFramesCache.set(animJson, nonEmpty);
+	return nonEmpty;
+}
+
+function findNearestVisibleStep(
+	tr: AnimTrack,
+	fromIdx: number,
+	frameCount: number,
+	nonEmpty: Set<number> | null
+): TrackStep | null {
+	const steps = tr.steps;
+	for (let i = fromIdx + 1; i < steps.length; i++) {
+		const s = steps[i];
+		if ((s.flags & 0x01) !== 0 && s.frameIndex >= 0 && s.frameIndex < frameCount && (!nonEmpty || nonEmpty.has(s.frameIndex))) {
+			return s;
+		}
+	}
+	for (let i = fromIdx - 1; i >= 0; i--) {
+		const s = steps[i];
+		if ((s.flags & 0x01) !== 0 && s.frameIndex >= 0 && s.frameIndex < frameCount && (!nonEmpty || nonEmpty.has(s.frameIndex))) {
+			return s;
+		}
+	}
+	return null;
+}
+
+function trackHasExplicitLoop(tr: AnimTrack): boolean {
+	for (let i = 0; i < tr.steps.length; i++) {
+		const s = tr.steps[i];
+		const nxt = (s.nextStep ?? s.seqIndex ?? 0) - 1;
+		if (nxt >= 0 && nxt <= i) return true;
+	}
+	return false;
 }
 
 /**
- * Render a PS1 battle animation script (and its chained M2_* overlays) at `tick`
- * with exact PS1 anchor subtraction (-anchorX, -anchorY), LIFO Z-order sorting,
- * H/V step flips (flags & 0x40 / 0x80), scale (flags & 0x08), and blending.
+ * Render a PS1 battle animation script (and chained M2_* overlays) matching
+ * b_func_8014EBFC + b_func_8014EEB8 + b_func_8014F22C + b_func_80150164 1:1.
  */
 export function drawPs1BattleScript(
 	ctx: CanvasRenderingContext2D,
@@ -547,59 +810,53 @@ export function drawPs1BattleScript(
 	}
 
 	const totalDur = getScriptDurationTicks(animJson, script.name || scriptName);
-	const evalTick = opts.loop
-		? ((Math.floor(tick) % totalDur) + totalDur) % totalDur
-		: Math.max(0, Math.floor(tick));
+	const rawTick = Math.max(0, Math.floor(tick));
+	const nonEmpty = animJson ? getNonEmptyFrames(sheetSource, animJson, fw, fh, cols, frameCount) : null;
 
 	const resolved: ResolvedRenderStep[] = [];
-	let baseVisibleCount = 0;
 
 	for (const tr of script.tracks ?? []) {
 		if (!tr.active || !tr.steps?.length) continue;
-		const st = resolvePs1StepAtTick(tr, evalTick);
+		// Tracks with explicit loops (like M0_0 idle) loop seamlessly over rawTick without modulo seams;
+		// non-looping idle/move tracks wrap cleanly when `opts.loop` is set.
+		const trackTick =
+			opts.loop && !trackHasExplicitLoop(tr) ? rawTick % Math.max(1, totalDur) : rawTick;
+		const evalRes = evaluateTrackAtTick(tr, trackTick);
+		let st = evalRes.step;
 		if (st && (st.flags & 0x01) !== 0 && st.frameIndex >= 0 && st.frameIndex < frameCount) {
-			resolved.push({
-				track: tr,
-				step: st,
-				zOrder: tr.stepCount ?? 0,
-				chainOrder: 0,
-				motTick: evalTick
-			});
-			baseVisibleCount += 1;
+			if (nonEmpty && !nonEmpty.has(st.frameIndex)) {
+				// Prevent PS1 placeholder empty BAS cells (e.g. BU288 frame 6/13/18) from blinking unit invisible
+				st = tr.trackIndex === 0 ? findNearestVisibleStep(tr, evalRes.stepIndex, frameCount, nonEmpty) : null;
+			}
+			if (st) {
+				resolved.push({
+					track: tr,
+					step: st,
+					zOrder: tr.stepCount ?? 0,
+					chainOrder: 0,
+					motTick: trackTick
+				});
+			}
 		}
 	}
 
-	// Never let a unit disappear for a frame due to end-of-script or blank track transitions
-	if (baseVisibleCount === 0) {
-		const idleScript = animJson?.scripts?.['M0_0'];
-		let restored = false;
-		if (idleScript) {
-			for (const tr of idleScript.tracks ?? []) {
-				if (!tr.active || !tr.steps?.length) continue;
-				const st = resolvePs1StepAtTick(tr, 0) ?? findFallbackVisibleStep(tr, 0);
-				if (st && st.frameIndex >= 0 && st.frameIndex < frameCount) {
+	// Never drop to blank air if a script's setup/tail step has flags===0 (fallback to M0_0 idle pose)
+	if (resolved.length === 0 && scriptName !== 'M0_0' && animJson?.scripts?.['M0_0']) {
+		for (const tr of animJson.scripts['M0_0'].tracks ?? []) {
+			if (!tr.active || !tr.steps?.length) continue;
+			const evalRes = evaluateTrackAtTick(tr, 0);
+			let st = evalRes.step;
+			if (st && (st.flags & 0x01) !== 0 && st.frameIndex >= 0 && st.frameIndex < frameCount) {
+				if (nonEmpty && !nonEmpty.has(st.frameIndex)) {
+					st = findNearestVisibleStep(tr, evalRes.stepIndex, frameCount, nonEmpty);
+				}
+				if (st) {
 					resolved.push({
 						track: tr,
 						step: st,
 						zOrder: tr.stepCount ?? 0,
 						chainOrder: 0,
 						motTick: 0
-					});
-					restored = true;
-				}
-			}
-		}
-		if (!restored) {
-			for (const tr of script.tracks ?? []) {
-				if (!tr.active || !tr.steps?.length) continue;
-				const st = findFallbackVisibleStep(tr, evalTick);
-				if (st && st.frameIndex < frameCount) {
-					resolved.push({
-						track: tr,
-						step: st,
-						zOrder: tr.stepCount ?? 0,
-						chainOrder: 0,
-						motTick: evalTick
 					});
 				}
 			}
@@ -613,22 +870,22 @@ export function drawPs1BattleScript(
 			if (!cScript) return;
 			for (const tr of cScript.tracks ?? []) {
 				if (!tr.active || !tr.steps?.length) continue;
-				const st = resolvePs1StepAtTick(tr, evalTick);
+				const evalRes = evaluateTrackAtTick(tr, rawTick);
+				const st = evalRes.step;
 				if (st && (st.flags & 0x01) !== 0 && st.frameIndex >= 0 && st.frameIndex < frameCount) {
 					resolved.push({
 						track: tr,
 						step: st,
 						zOrder: tr.stepCount ?? 0,
 						chainOrder: cIdx + 1,
-						motTick: evalTick
+						motTick: rawTick
 					});
 				}
 			}
 		});
 	}
 
-	// PS1 ClearOTagR + LIFO AddPrim draw order: higher zOrder renders behind lower zOrder;
-	// at equal zOrder, higher chainOrder / higher trackIndex renders first (behind Track 0).
+	// PS1 ClearOTagR + LIFO AddPrim draw order: higher zOrder renders behind lower zOrder
 	resolved.sort((a, b) => {
 		if (b.zOrder !== a.zOrder) return b.zOrder - a.zOrder;
 		if (b.chainOrder !== a.chainOrder) return b.chainOrder - a.chainOrder;
@@ -642,7 +899,12 @@ export function drawPs1BattleScript(
 		const sx = col * fw;
 		const sy = row * fh;
 
-		const mot = evaluateMotionAtTick(track.motions, motTick);
+		const mot = evaluateMotionAtTick(
+			track.motions,
+			motTick,
+			track.splineMode ?? 0,
+			track.loopMotion ?? 0
+		);
 		const ax = toSigned8(track.anchorX);
 		const ay = toSigned8(track.anchorY);
 		const scale = st.flags & 0x08 && st.param ? Math.max(0.15, st.param / 4096) : 1;
@@ -650,30 +912,40 @@ export function drawPs1BattleScript(
 		const vFlipStep = Boolean(st.flags & 0x80);
 		const isSemi = Boolean(st.flags & 0x04);
 		const isAdditive = Boolean(st.flags & 0x10);
+		const multiCount = st.flags & 0x02 ? Math.max(1, st.u3 ?? 1) : 1;
+		const copyDx = st.flags & 0x02 ? toSigned8(st.u4 ?? 0) : 0;
+		const copyDy = st.flags & 0x02 ? toSigned8(st.u5 ?? 0) : 0;
 
-		ctx.save();
-		ctx.globalAlpha = isSemi ? baseAlpha * 0.65 : baseAlpha;
-		if (isSemi && isAdditive) {
-			ctx.globalCompositeOperation = 'lighter';
-		}
-		if (opts.filter) ctx.filter = opts.filter;
+		for (let copy = multiCount - 1; copy >= 0; copy--) {
+			const copyAlpha = copy === 0 ? 1 : Math.max(0.2, 1 - copy * 0.25);
+			ctx.save();
+			ctx.globalAlpha = (isSemi ? baseAlpha * 0.68 : baseAlpha) * copyAlpha;
+			if (isSemi && isAdditive) {
+				ctx.globalCompositeOperation = 'lighter';
+			}
+			if (opts.whiteFlash) {
+				ctx.filter = 'brightness(3.2) contrast(1.4)';
+			} else if (opts.filter) {
+				ctx.filter = opts.filter;
+			}
 
-		ctx.translate(Math.round(originX), Math.round(originY + (opts.overrideOriginYOffset ?? 0)));
-		if (flipX) ctx.scale(-1, 1);
-		if (mot.dx !== 0 || mot.dy !== 0) {
-			ctx.translate(mot.dx, -mot.dy);
-		}
-		if (mot.rotRad !== 0) {
-			ctx.rotate(mot.rotRad);
-		}
-		if (scale !== 1) {
-			ctx.scale(scale, scale);
-		}
-		if (hFlipStep || vFlipStep) {
-			ctx.scale(hFlipStep ? -1 : 1, vFlipStep ? -1 : 1);
-		}
+			ctx.translate(Math.round(originX), Math.round(originY + (opts.overrideOriginYOffset ?? 0)));
+			if (flipX) ctx.scale(-1, 1);
+			if (mot.dx !== 0 || mot.dy !== 0 || copy > 0) {
+				ctx.translate(mot.dx + copy * copyDx, -mot.dy - copy * copyDy);
+			}
+			if (mot.rotRad !== 0) {
+				ctx.rotate(mot.rotRad);
+			}
+			if (scale !== 1) {
+				ctx.scale(scale, scale);
+			}
+			if (hFlipStep || vFlipStep) {
+				ctx.scale(hFlipStep ? -1 : 1, vFlipStep ? -1 : 1);
+			}
 
-		ctx.drawImage(sheetSource, sx, sy, fw, fh, -ax, -ay, fw, fh);
-		ctx.restore();
+			ctx.drawImage(sheetSource, sx, sy, fw, fh, -ax, -ay, fw, fh);
+			ctx.restore();
+		}
 	}
 }

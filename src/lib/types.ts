@@ -636,6 +636,7 @@ export interface AnimationsManifest {
 	portraits: string[];
 	portraitAnims?: PortraitAnimEntry[];
 	battleBackgrounds: string[];
+	skillBackgrounds?: string[];
 }
 
 export type AnimationsData = AnimationsManifest;
@@ -794,6 +795,9 @@ export interface BattleSpriteMapData {
 
 export interface BattlePalettesData {
 	colorCount: number;
+	buClutColorCount?: number;
 	upals: Record<string, string>;
 	buCluts: Record<string, string>;
+	wpnpals?: Record<string, string[]>;
+	glowWeaponIds?: number[];
 }

@@ -286,8 +286,84 @@ export const DUEL_PRESETS: DuelPreset[] = [
 			charisma: false,
 			spriteOverride: ''
 		}
+	},
+	{
+		id: 'bud_vs_andrew',
+		label: {
+			en: 'Bud vs Andrew',
+			ja: 'バド vs アンドリュー',
+			vi: 'Bud vs Andrew'
+		},
+		subtitle: {
+			en: 'Thief vs Wyvern Knight · Aerial & Ground Test',
+			ja: 'シーフ vs ドラゴンナイト・空中戦',
+			vi: 'Đạo chích vs Long Kỵ · Thử nghiệm trên không'
+		},
+		bg: 'BG02',
+		range: 1,
+		left: {
+			charId: 32,
+			classId: 96,
+			level: 12,
+			weaponId: 4, // Steel Sword
+			terrainId: 0,
+			kills: 20,
+			supportBonus: 5,
+			charisma: false,
+			spriteOverride: ''
+		},
+		right: {
+			charId: 171,
+			classId: 29,
+			level: 18,
+			weaponId: 3, // Silver Sword (BU565 wyvern wings + rider test)
+			terrainId: 0,
+			kills: 15,
+			supportBonus: 0,
+			charisma: false,
+			spriteOverride: ''
+		}
 	}
 ];
+
+export interface SacredVfxProfile {
+	primary: string;
+	secondary: string;
+	skillBg: string;
+}
+
+export const SACRED_WEAPON_VFX: Record<number, SacredVfxProfile> = {
+	27: { primary: '#5ea8ff', secondary: '#c7e9ff', skillBg: 'skill_BG11_EP1' }, // *Varunastra (Water / Sea)
+	28: { primary: '#38d989', secondary: '#c6ffe3', skillBg: 'skill_BG18_EP1' }, // *Vayavyastra (Wind / Gale)
+	29: { primary: '#ff5e4d', secondary: '#ffd5a8', skillBg: 'skill_BG22_EP1' }, // *Agneyastra (Fire / Flame)
+	30: { primary: '#f6c844', secondary: '#fff3ba', skillBg: 'skill_BG16_EP1' }, // *Bhaumastra (Earth / Light)
+	20: { primary: '#b56eff', secondary: '#eed6ff', skillBg: 'skill_BG22_EP1' }, // *Schram
+	21: { primary: '#ffd24c', secondary: '#fff8cc', skillBg: 'skill_BG16_EP1' }, // *Sol
+	22: { primary: '#e04f7d', secondary: '#ffc7d9', skillBg: 'skill_BG40_EP1' }, // *Lukuud
+	23: { primary: '#9b72ff', secondary: '#dfd4ff', skillBg: 'skill_BG14_EP1' }, // *Dullahan
+	40: { primary: '#63b3ff', secondary: '#d4ecff', skillBg: 'skill_BG41_EP1' }, // *Canaan Spear
+	45: { primary: '#ff705c', secondary: '#ffd8cc', skillBg: 'skill_BG22_EP1' }, // *Salia Spear
+	46: { primary: '#ffd659', secondary: '#fff5c4', skillBg: 'skill_BG16_EP1' }  // *Leda Spear
+};
+
+export function resolveSkillCutinBg(skillProcId: number | null, weaponId: number): string {
+	if (weaponId && SACRED_WEAPON_VFX[weaponId]) {
+		return SACRED_WEAPON_VFX[weaponId].skillBg;
+	}
+	switch (skillProcId) {
+		case 0:
+			return 'skill_BG16_EP1'; // Earth Saint (Sanctuary)
+		case 1:
+		case 10:
+			return 'skill_BG22_EP1'; // Dragon Saint / Rising Dragon
+		case 2:
+			return 'skill_BG14_EP1'; // Heaven Saint (Starlight)
+		case 4:
+			return 'skill_BG12_EP1'; // Blazing Wind (Sylph)
+		default:
+			return 'skill_BG40_EP1'; // Speedlines crit/skill
+	}
+}
 
 const COMBAT_PROC_SKILL_IDS = [0, 1, 2, 4, 10] as const; // Earth, Dragon, Heaven, Blazing Wind, Rising Dragon
 const BRAVE_WEAPON_IDS = new Set([12, 38, 53, 68, 87]); // Master Sword/Spear/Axe/Bow + *Dire Thunder
@@ -412,7 +488,9 @@ function computeEffectiveMultiplier(
 function resolvePs1WeaponKeys(weapon: TrsItem | null | undefined): { wId: number; catKey: number } {
 	if (!weapon) return { wId: 0, catKey: 0 };
 	let wId = weapon.id;
-	if (weapon.type === 1 && weapon.maxRange >= 2) {
+	if (weapon.type === 0 && (weapon.maxRange >= 2 || isMagicWeapon(weapon))) {
+		wId = 13; // Magic / ranged sword (Levin Sword, etc.)
+	} else if (weapon.type === 1 && weapon.maxRange >= 2) {
 		wId = 37; // Javelin / ranged spear
 	} else if (weapon.type === 2 && weapon.maxRange >= 2) {
 		wId = 48; // Hand Axe / ranged axe
@@ -720,6 +798,7 @@ export function simulateDuel(
 	const strikes: DuelStrike[] = [];
 	const maxRounds = options.mode === 'ko' ? 20 : 1;
 	let forcedUsed = false;
+	const atkSwingCount: Record<DuelSide, number> = { left: 0, right: 0 };
 
 	const roll100 = () => Math.floor(Math.random() * 100);
 
@@ -841,8 +920,9 @@ export function simulateDuel(
 			def.curHp = defHpAfter;
 		}
 
+		const swingIdx = atkSwingCount[atkSide]++;
 		const scriptName: DuelStrike['scriptName'] =
-			skillProcId !== null ? 'M1_8' : crit ? 'M1_1' : 'M1_0';
+			skillProcId !== null || crit ? 'M1_8' : swingIdx % 2 === 1 ? 'M1_1' : 'M1_0';
 
 		// Build localized summary log
 		const tagPartsEn: string[] = [];
