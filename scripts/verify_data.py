@@ -1450,8 +1450,8 @@ def main() -> int:
                     if rk < prev_rank:
                         errors.append(f"regions.json: {rid}.places.{pid} characterIds not sorted playable -> boss -> npc (charId {cid})")
                     prev_rank = rk
-    if inaccessible_count < 3:
-        errors.append(f"regions.json: expected >= 3 inaccessible/unfinished-story places, got {inaccessible_count}")
+    if inaccessible_count < 5:
+        errors.append(f"regions.json: expected >= 5 inaccessible/unfinished-story places, got {inaccessible_count}")
     all_place_cids = {
         cid
         for r in reg_list
@@ -1510,6 +1510,8 @@ def main() -> int:
         errors.append("regions.json: welt must not contain Shrine of Neuron (BM08)")
     granada_places = {pl.get("id"): pl for pl in (reg_by_id.get("granada", {}).get("places") or [])}
     granada_citadel = granada_places.get("granada_citadel") or {}
+    if granada_citadel.get("mapId") != "BM105" or (granada_citadel.get("x"), granada_citadel.get("y")) != (79.2, 63.3):
+        errors.append(f"regions.json: granada.granada_citadel expected BM105 at (79.2, 63.3), got {granada_citadel}")
     for cid in (37, 1003, 2, 29, 53):
         if cid not in (granada_citadel.get("characterIds") or []):
             errors.append(f"regions.json: granada.granada_citadel missing native charId {cid}")
@@ -1526,55 +1528,75 @@ def main() -> int:
         errors.append("regions.json: isla must not contain Taurus Caverns (BM61)")
     if "isla_mermel" in isla_places or any(pl.get("mapId") == "BM69" for pl in isla_places.values()):
         errors.append("regions.json: isla must not contain Mermel Caverns (BM69)")
-    if (isla_places.get("isla_cut_atolls") or {}).get("accessible") is not True:
-        errors.append("regions.json: isla.isla_cut_atolls must be accessible=True (Southern Sea & Outer Isles)")
+    swamp_pl = isla_places.get("isla_swamp") or {}
+    if swamp_pl.get("accessible") is not True or (swamp_pl.get("x"), swamp_pl.get("y")) != (49.2, 61.1):
+        errors.append(f"regions.json: isla.isla_swamp expected accessible=True at (49.2, 61.1), got {swamp_pl}")
     il_pl = isla_places.get("isla_il_village") or {}
-    if il_pl.get("mapId") != "BM76" or (il_pl.get("x"), il_pl.get("y")) != (77.1, 84.3):
-        errors.append(f"regions.json: isla.isla_il_village expected BM76 at (77.1, 84.3), got {il_pl}")
+    if il_pl.get("mapId") != "BM76" or (il_pl.get("x"), il_pl.get("y")) != (77.5, 85.6):
+        errors.append(f"regions.json: isla.isla_il_village expected BM76 at (77.5, 85.6), got {il_pl}")
     for cid in (69, 38, 9):
         if cid not in (il_pl.get("characterIds") or []):
             errors.append(f"regions.json: isla.isla_il_village missing native charId {cid}")
     neuron_pl = isla_places.get("isla_neuron") or {}
-    if neuron_pl.get("mapId") != "BM08" or (neuron_pl.get("x"), neuron_pl.get("y")) != (44.2, 64.5):
-        errors.append(f"regions.json: isla.isla_neuron expected BM08 at (44.2, 64.5), got {neuron_pl}")
+    if neuron_pl.get("mapId") != "BM08" or (neuron_pl.get("x"), neuron_pl.get("y")) != (44.2, 65.6):
+        errors.append(f"regions.json: isla.isla_neuron expected BM08 at (44.2, 65.6), got {neuron_pl}")
     reeve_reg = reg_by_id.get("reeve", {})
     reeve_places = {pl.get("id"): pl for pl in (reeve_reg.get("places") or [])}
+    zems_pl = reeve_places.get("reeve_zemselia") or {}
+    if zems_pl.get("mapId") != "BM13" or (zems_pl.get("x"), zems_pl.get("y")) != (59.2, 50.0):
+        errors.append(f"regions.json: reeve.reeve_zemselia expected BM13 at (59.2, 50.0), got {zems_pl}")
+    halpha_pl = reeve_places.get("reeve_halpha") or {}
+    if halpha_pl.get("mapId") != "BM28" or (halpha_pl.get("x"), halpha_pl.get("y")) != (62.5, 54.4):
+        errors.append(f"regions.json: reeve.reeve_halpha expected BM28 at (62.5, 54.4), got {halpha_pl}")
     razelia_pl = reeve_places.get("reeve_razelia") or {}
+    if razelia_pl.get("mapId") != "BM16" or (razelia_pl.get("x"), razelia_pl.get("y")) != (67.5, 56.7):
+        errors.append(f"regions.json: reeve.reeve_razelia expected BM16 at (67.5, 56.7), got {razelia_pl}")
     for cid in (1, 3, 4, 1001):
         if cid not in (razelia_pl.get("characterIds") or []):
             errors.append(f"regions.json: reeve.reeve_razelia missing native charId {cid}")
-    mermel_pl = reeve_places.get("reeve_mermel") or {}
-    if mermel_pl.get("mapId") != "BM69" or (mermel_pl.get("x"), mermel_pl.get("y")) != (40.9, 20.4) or 105 not in (mermel_pl.get("characterIds") or []):
-        errors.append(f"regions.json: reeve.reeve_mermel expected BM69 at (40.9, 20.4) with #105, got {mermel_pl}")
+    river_pl = reeve_places.get("reeve_river") or {}
+    if river_pl.get("mapId") != "BM17" or (river_pl.get("x"), river_pl.get("y")) != (69.2, 47.8):
+        errors.append(f"regions.json: reeve.reeve_river expected BM17 at (69.2, 47.8), got {river_pl}")
     reeve_pal = reeve_places.get("reeve_palace") or {}
-    if (reeve_pal.get("x"), reeve_pal.get("y")) != (51.2, 21.2):
-        errors.append(f"regions.json: reeve.reeve_palace expected (51.2, 21.2) without overlap, got {reeve_pal}")
+    if reeve_pal.get("mapId") != "BM18" or (reeve_pal.get("x"), reeve_pal.get("y")) != (69.2, 45.6):
+        errors.append(f"regions.json: reeve.reeve_palace expected BM18 at (69.2, 45.6), got {reeve_pal}")
+    if 122 in (reeve_reg.get("characterIds") or []) or any((pl.get("mapId") == "BM108") for pl in (reeve_reg.get("places") or [])):
+        errors.append("regions.json: reeve must not include Marlon (#122) or BM108")
     zoa_places = {pl.get("id"): pl for pl in (reg_by_id.get("zoa", {}).get("places") or [])}
     fire_pl = zoa_places.get("zoa_fire_temple") or {}
     if (fire_pl.get("x"), fire_pl.get("y")) != (57.1, 14.3):
         errors.append(f"regions.json: zoa.zoa_fire_temple expected (57.1, 14.3), got {fire_pl}")
-    if 122 in (reeve_reg.get("characterIds") or []) or any((pl.get("mapId") == "BM108") for pl in (reeve_reg.get("places") or [])):
-        errors.append("regions.json: reeve must not include Marlon (#122) or BM108")
+    gerxel_pl = zoa_places.get("zoa_gerxel_altar") or {}
+    if (gerxel_pl.get("x"), gerxel_pl.get("y")) != (66.0, 16.9):
+        errors.append(f"regions.json: zoa.zoa_gerxel_altar expected (66.0, 16.9), got {gerxel_pl}")
+    if "zoa_zemselia" in zoa_places:
+        errors.append("regions.json: zoa must not contain zoa_zemselia (moved to reeve.reeve_zemselia)")
     salia_places = {pl.get("id"): pl for pl in (reg_by_id.get("salia", {}).get("places") or [])}
     if 88 not in ((salia_places.get("salia_brahd") or {}).get("characterIds") or []):
         errors.append("regions.json: salia.salia_brahd must include General Zachariah (#88)")
     canaan_places = {pl.get("id"): pl for pl in (reg_by_id.get("canaan", {}).get("places") or [])}
     if "canaan_yoda_village" in canaan_places:
         errors.append("regions.json: canaan must not contain canaan_yoda_village (moved to isla_il_village)")
+    canaan_cap = canaan_places.get("canaan_capital") or {}
+    if canaan_cap.get("accessible") is not False or (canaan_cap.get("x"), canaan_cap.get("y")) != (85.8, 38.9):
+        errors.append(f"regions.json: canaan.canaan_capital expected accessible=False at (85.8, 38.9), got {canaan_cap}")
     leda_places = {pl.get("id"): pl for pl in (reg_by_id.get("leda", {}).get("places") or [])}
     if any(pl.get("mapId") == "BM65" for pl in leda_places.values()):
         errors.append("regions.json: leda must not contain Port Mars (BM65)")
     if 37 in ((leda_places.get("leda_ligria") or {}).get("characterIds") or []):
         errors.append("regions.json: leda.leda_ligria must not include visiting Holmes (#37)")
+    mermel_pl = leda_places.get("leda_mermel") or {}
+    if mermel_pl.get("mapId") != "BM69" or (mermel_pl.get("x"), mermel_pl.get("y")) != (40.8, 21.1) or 105 not in (mermel_pl.get("characterIds") or []):
+        errors.append(f"regions.json: leda.leda_mermel expected BM69 at (40.8, 21.1) with #105, got {mermel_pl}")
 
     # 10c. Anti-hallucination lore, region origin & joinInfo.mapId regression checks
     welt_places = {pl.get("id"): pl for pl in (reg_by_id.get("welt", {}).get("places") or [])}
     marl_places = {pl.get("id"): pl for pl in (reg_by_id.get("marl", {}).get("places") or [])}
     mars_cids = set((welt_places.get("welt_mars_temple") or {}).get("characterIds") or [])
-    oaks_cids = set((salia_places.get("salia_oaks") or {}).get("characterIds") or [])
+    oaks_cids = set((marl_places.get("marl_oaks") or {}).get("characterIds") or [])
     for cid in (50, 263):
         if cid not in mars_cids or cid in oaks_cids:
-            errors.append(f"regions.json: #{cid} must belong to welt.welt_mars_temple, not salia.salia_oaks")
+            errors.append(f"regions.json: #{cid} must belong to welt.welt_mars_temple, not marl.marl_oaks")
         bio_en = str(((char_by_id.get(cid) or {}).get("lore") or {}).get("biography", {}).get("en") or "")
         if "Temple of Mars" not in bio_en or any(bad in bio_en for bad in ("Oaks", "traffick", "Map 14")):
             errors.append(f"characters.json: #{cid} biography contains stale/fabricated Oaks lore or misses Temple of Mars")
@@ -1647,12 +1669,11 @@ def main() -> int:
             errors.append(f"regions.json: unused unit #{un_cid} must not appear in salia_brahd or any region place")
 
     norzelia_pl = reeve_places.get("reeve_norzelia") or {}
-    if norzelia_pl.get("accessible") is not True or norzelia_pl.get("mapId") != "BM29":
-        errors.append(f"regions.json: reeve.reeve_norzelia expected accessible=True and mapId='BM29', got {norzelia_pl}")
-    if (marl_places.get("marl_palace") or {}).get("accessible") is not True:
-        errors.append("regions.json: marl.marl_palace expected accessible=True")
-    if (zoa_places.get("zoa_zemselia") or {}).get("mapId") is not None:
-        errors.append(f"regions.json: zoa.zoa_zemselia expected mapId=None (BM29 moved to Norzelia), got {zoa_places.get('zoa_zemselia')}")
+    if norzelia_pl.get("accessible") is not True or norzelia_pl.get("mapId") != "BM29" or (norzelia_pl.get("x"), norzelia_pl.get("y")) != (77.5, 47.8):
+        errors.append(f"regions.json: reeve.reeve_norzelia expected accessible=True BM29 at (77.5, 47.8), got {norzelia_pl}")
+    marl_pal = marl_places.get("marl_palace") or {}
+    if marl_pal.get("accessible") is not False or (marl_pal.get("x"), marl_pal.get("y")) != (22.5, 50.0) or 129 not in (marl_pal.get("characterIds") or []):
+        errors.append(f"regions.json: marl.marl_palace expected accessible=False at (22.5, 50.0) with #129, got {marl_pal}")
 
     # 11. Size budgets (<250 MB total static/, <25 MB max single file)
     total_bytes = 0

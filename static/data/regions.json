@@ -11,7 +11,7 @@
         "w": 37,
         "h": 25
       },
-      "chapters": "Maps 1–7",
+      "chapters": "Maps 1–7, 11–12",
       "name": {
         "en": "Kingdom of Welt",
         "ja": "ウェルト王国",
@@ -365,15 +365,15 @@
     {
       "id": "granada",
       "overlay": "world/regions/GM20.webp",
-      "x": 22,
-      "y": 49,
+      "x": 76,
+      "y": 69,
       "viewport": {
-        "x": 12,
-        "y": 34,
-        "w": 24,
-        "h": 25
+        "x": 64,
+        "y": 55,
+        "w": 25,
+        "h": 28
       },
-      "chapters": "Prologue, Maps 9, 27–29",
+      "chapters": "Maps 28–29",
       "name": {
         "en": "Port Granada & Torus",
         "ja": "港町グラナダ・トーラス",
@@ -381,49 +381,44 @@
       },
       "factionId": "runan",
       "summary": {
-        "en": "Southern maritime stronghold where Runan held off the Zoa Empire for a year before retreating to Welt, anchored by Port Torus and naval battles off Granada.",
-        "ja": "リュナンがゾーア帝国を1年間防ぎ切った南方の港湾拠点。トーラス港の決戦を経て、終盤にはホームズ隊による海戦と奪還作戦が展開される。",
-        "vi": "Pháo đài cảng phương Nam nơi Runan cầm chân Đế quốc Zoa suốt một năm trước khi rút sang Welt, gắn liền với cảng Torus và hải chiến giải phóng Granada."
+        "en": "Southeastern maritime republic of the Granada Sea and Citadel & Port of Granada — ancestral homeland of Holmes, Admiral Vals, and the Sea Lion fleet.",
+        "ja": "ホームズとヴァルス提督、そして海獅子海賊団の本拠地である南東の海洋都市グラナダとグラナダ沖。",
+        "vi": "Cộng hòa hải dương vùng Đông Nam gồm Vùng biển Granada và Pháo đài Cảng Granada — quê hương của Holmes, Đô đốc Vals và hạm đội Sư tử Biển."
       },
       "facts": [
         {
-          "en": "Ruled by Admiral Vals (Holmes’s father); Granada Citadel stood against Zoa’s armada for an entire year after Lazeria fell.",
-          "ja": "ホームズの父ヴァルス提督が守る要港。ラゼリア陥落後も1年間帝国軍の包囲に耐え抜きました。",
-          "vi": "Do Đô đốc Vals (cha của Holmes) trấn giữ; Granada đứng vững suốt 1 năm trước hạm đội Zoa sau khi Lazeria thất thủ."
+          "en": "In Maps 28–29, Holmes sails across Granada Sea (BM107) to defeat Admiral Praeva before reclaiming his home Citadel of Granada (BM105) from General Shion.",
+          "ja": "第28〜29章ではグラナダ沖の海戦（BM107）を経て、故郷グラナダの要塞（BM105）を奪還します。",
+          "vi": "Trong Màn 28–29, Holmes đánh tan hạm đội Đô đốc Praeva ngoài khơi Granada (BM107) trước khi giải phóng thành phố cảng quê hương (BM105)."
         },
         {
-          "en": "Port Torus serves as the maritime crossroads between Welt Island and the mainland, hosting the 1st Party Split and Map 9.",
-          "ja": "トーラスの港はウェルト島と大陸を結ぶ要衝であり、第1回軍編成と第9章の激戦の舞台です。",
-          "vi": "Cảng Torus là cửa ngõ hàng hải nối đảo Welt với đại lục — nơi diễn ra lần chia quân đầu tiên và trận Màn 9."
-        },
-        {
-          "en": "On Map 9 (BM90) east of Port Torus, digging at (22, 13) yields the Guild Key for the campaign’s earliest Secret Shop at (4, 2).",
-          "ja": "第9章(BM90)の(22, 13)で「ギルドの鍵」を掘り出すと、(4, 2)の秘密の店へ入れます。",
-          "vi": "Ở Màn 9 (BM90), đào ô (22, 13) lấy Guild Key để mở Cửa hàng Bí mật đầu tiên tại (4, 2)."
+          "en": "Though the opening prologue shows Runan’s escape from Granada, world map coordinates place Granada squarely on the southeastern bay south of Arcana and east of Il Island.",
+          "ja": "プロローグの脱出劇で幕を開けるグラナダは、ワールドマップ（ROMノード#1）では南東湾岸に位置しています。",
+          "vi": "Theo tọa độ gốc trên bản đồ thế giới (nút ROM #1), Granada nằm ở vịnh Đông Nam phía nam Sa mạc Arcana."
         }
       ],
       "places": [
         {
           "id": "granada_citadel",
-          "kind": "capital",
+          "kind": "port",
           "accessible": true,
           "mapId": "BM105",
-          "x": 22.6,
-          "y": 49.4,
+          "x": 79.2,
+          "y": 63.3,
           "name": {
             "en": "Citadel & Port of Granada",
-            "ja": "グラナダ要塞",
-            "vi": "Thành trì & Cảng Granada"
+            "ja": "グラナダ要塞・グラナダ港",
+            "vi": "Pháo đài & Cảng Granada"
           },
           "note": {
-            "en": "Prologue siege bastion (BM00) and site of Holmes’s triumphant Map 29 liberation (BM105 — Flag of the Sea Lion).",
-            "ja": "序章（BM00）の防衛拠点であり、第29章（BM105「海獅子の旗」）でホームズが解放する故郷。",
-            "vi": "Thành lũy phòng thủ ở Phần mở đầu (BM00) và điểm kết chiến dịch giải phóng quê hương của Holmes ở Màn 29 (BM105)."
+            "en": "Southeastern port city (Map 29 — Flag of the Sea Lion) reclaimed by Holmes from imperial occupation alongside Garo, Xeno, Juni, and Admiral Vals.",
+            "ja": "第29章「海獅子の旗」の舞台。ホームズとガロ・ゼノ・ユニが帝国軍から故郷を奪還する港湾都市。",
+            "vi": "Thành phố cảng Đông Nam (Màn 29 — Lá cờ Sư tử Biển) được Holmes, Garo, Xeno và Juni giành lại từ quân đế quốc."
           },
           "fact": {
-            "en": "Map 29 features one of the two late-game Arenas as well as Renee’s tearful rescue against Xyon and Theodora.",
-            "ja": "第29章には終盤の闘技場があり、シオンやテオドラとの決戦を経てレネが仲間になります。",
-            "vi": "Màn 29 có đấu trường giai đoạn cuối cùng trận công thành giải cứu Renee khỏi Xyon."
+            "en": "ROM node #1 sits on the southeastern mainland coast overlooking the Granada Sea.",
+            "ja": "ROMノード#1として南東海岸の要衝に配置されています。",
+            "vi": "Nút ROM #1 tọa lạc tại mũi cảng Đông Nam trông ra Biển Granada."
           },
           "characterIds": [
             2,
@@ -434,82 +429,30 @@
           ]
         },
         {
-          "id": "granada_torus",
-          "kind": "port",
-          "accessible": true,
-          "mapId": "BM90",
-          "x": 23.5,
-          "y": 53.6,
-          "name": {
-            "en": "Port Torus & Village",
-            "ja": "トーラス村・港町トーラス",
-            "vi": "Làng & Cảng Torus"
-          },
-          "note": {
-            "en": "Mainland landing harbor (Post-Map 8 Interlude & Map 9) where Runan and Holmes first divide their armies.",
-            "ja": "第1回軍編成ポイント。第9章「二つの道」の港湾戦が行われる街。",
-            "vi": "Thương cảng đổ bộ (Chia quân 1 & Màn 9) nơi Runan và Holmes tách làm hai hướng."
-          },
-          "fact": {
-            "en": "Hold less than 30,000G before recruiting Narcus on Map 9 or he steals half your army’s gold when joining!",
-            "ja": "第9章でナルサス加入時に30,000G以上持っていると所持金を半分盗まれるので注意が必要です。",
-            "vi": "Tránh giữ trên 30.000G khi thu phục Narcus ở Màn 9 nếu không muốn bị lấy mất một nửa ngân quỹ."
-          },
-          "characterIds": [
-            158
-          ]
-        },
-        {
           "id": "granada_bay",
           "kind": "port",
           "accessible": true,
           "mapId": "BM107",
-          "x": 18.5,
-          "y": 52.8,
+          "x": 72.5,
+          "y": 76.7,
           "name": {
-            "en": "Granada Sea (Naval Battle)",
+            "en": "Granada Sea",
             "ja": "グラナダ沖",
-            "vi": "Vùng biển ngoài khơi Granada"
+            "vi": "Biển Granada"
           },
           "note": {
-            "en": "Coastal sea lane (Map 28) where Holmes’s fleet breaks Praeva and Challan’s Imperial blockade.",
-            "ja": "第28章「グラナダの海戦」。プラーヴァ将軍率いる帝国艦隊を撃破する海域。",
-            "vi": "Vùng hải chiến (Màn 28) nơi hạm đội Holmes chọc thủng vòng phong tỏa của Praeva."
+            "en": "Open southern gulf north of Il Island (Map 28 — The Naval Battle of Granada) where Holmes clashes with Generals Challan and Praeva.",
+            "ja": "第28章「グラナダ沖の海戦」の海域。イル島の北でシャラン・プレーヴァ両将と大海戦を繰り広げます。",
+            "vi": "Vùng hải chiến phía bắc đảo Il (Màn 28 — Hải chiến Granada) nơi Holmes chạm trán Challan và Praeva."
           },
           "fact": {
-            "en": "Securing this bay clears the final sea approach directly onto Granada Citadel’s beaches.",
-            "ja": "帝国海軍の封鎖線を突破し、いよいよグラナダ本土奪還へ踏み出します。",
-            "vi": "Đánh bại hạm đội Đế quốc ở đây mở thông đường đổ bộ vào giải phóng thành Granada."
+            "en": "ROM node #33 marks the sea lane between East Senay Sea, Il Island, and Port Granada.",
+            "ja": "ROMノード#33として東セネー海とイル島・グラナダを結ぶ海上ポイントにあります。",
+            "vi": "Nút ROM #33 nằm trên tuyến hải hành nối Đông Biển Senay, đảo Il và Cảng Granada."
           },
           "characterIds": [
             134,
             135
-          ]
-        },
-        {
-          "id": "granada_west_senay",
-          "kind": "wilds",
-          "accessible": true,
-          "mapId": "BM112",
-          "x": 28.5,
-          "y": 55.5,
-          "name": {
-            "en": "West Senay Sea",
-            "ja": "セネー海西",
-            "vi": "Biển Tây Senay"
-          },
-          "note": {
-            "en": "Open-sea boarding clash (Map 27 — The Lion of the Sea) against Captain Bismarck on the voyage back toward Granada.",
-            "ja": "第27章「海の獅子」。グラナダへ向かう途上のセネー海西でビスマルク艦と戦う洋上戦。",
-            "vi": "Trận đánh áp mạn trên biển Tây Senay (Màn 27 — Sư tử Biển cả) chạm trán Bismarck."
-          },
-          "fact": {
-            "en": "Narrow ship planks limit mounted cavalry; flyers, pirates, and archers control the boarding decks.",
-            "ja": "甲板と架け橋のみの狭い足場が続くため、飛行兵や海賊、遠距離攻撃が活躍します。",
-            "vi": "Địa hình boong tàu chật hẹp rất thuận lợi cho lính bay, hải tặc và cung thủ."
-          },
-          "characterIds": [
-            136
           ]
         }
       ],
@@ -518,25 +461,23 @@
         37,
         53,
         29,
-        136,
         134,
         135,
-        158,
         1003
       ]
     },
     {
       "id": "salia",
       "overlay": "world/regions/GM11.webp",
-      "x": 43,
-      "y": 46,
+      "x": 45,
+      "y": 36,
       "viewport": {
-        "x": 27,
-        "y": 31,
-        "w": 34,
-        "h": 23
+        "x": 33,
+        "y": 19,
+        "w": 27,
+        "h": 35
       },
-      "chapters": "Maps 10, 14–15, 22–23, 32–33",
+      "chapters": "Maps 10, 15, 17–19, 22–23, 31–33",
       "name": {
         "en": "Principality of Salia",
         "ja": "サリア公国",
@@ -544,49 +485,44 @@
       },
       "factionId": "salia",
       "summary": {
-        "en": "Central-western principality stretching from Free City Senay, Oaks, and Brahd Oasis to Old Castle Salia and the Temple of Salia.",
-        "ja": "自由都市セネー・オークス・ブラードのオアシスからサリア古城・神殿までを擁する中西部の要地。",
-        "vi": "Công quốc Trung Tây trải rộng từ Thành phố Tự do Senay, Oaks và Ốc đảo Brahd đến Cổ thành Salia và Thần điện Salia."
+        "en": "Central heartland stretching from Free City Senay and Brahd Oasis across Selba Plains, Castle Salia, Arsos Village, Fort Balt, and the Bridge of Seals to the Temple of Salia.",
+        "ja": "自由都市セネーとブラードからセルバ平原・サリア王城・アルソス村・バルト要塞・封印の橋を経て炎の神殿へ至る大陸中央の王国。",
+        "vi": "Vương quốc trung tâm trải dài từ Thành phố tự do Senay và Ốc đảo Brahd qua Đồng bằng Selba, Thành Salia, làng Arsos, Pháo đài Balt, Cầu Phong Ấn tới Thần điện Salia."
       },
       "facts": [
         {
-          "en": "Holds both the thriving Free City of Senay / Brahd trade corridor and Salia’s ancient royal sanctuary of *Agneyastra.",
-          "ja": "自由都市セネーやブラードといった交易都市群と、聖剣アグネアストラゆかりのサリア神殿を併せ持つ地域です。",
-          "vi": "Nắm giữ tuyến giao thương Senay–Oaks–Brahd lẫn Cổ thành và Thần điện bảo hộ thánh kiếm *Agneyastra."
+          "en": "Salia spans both Holmes’s liberation of Oasis Brahd (Map 15) and Castle Salia (Maps 22–23), and Runan’s campaign across Senay (Map 10), Selba (Map 17), Fort Balt (Map 18), and Salia Border Village (Map 19).",
+          "ja": "サリア領内ではホームズ軍によるブラード（第15章）・サリア王城奪還戦（第22〜23章）と、リュナン軍のセネー・セルバ・バルト攻略戦（第10・17〜19章）が展開します。",
+          "vi": "Lãnh thổ Salia là nơi diễn ra cả chiến dịch giải phóng Brahd (Màn 15), Thành Salia (Màn 22–23) của Holmes lẫn trận Senay, Selba, Balt và Làng biên giới của Runan (Màn 10, 17–19)."
         },
         {
-          "en": "Brahd Oasis (Map 15 & Map 22 revisit) hosts 8 repeatable 7,000G Skill Guilds, an Arena, and a VIP Guild Key Secret Shop — while General Zachariah guards it in Map 22.",
-          "ja": "オアシスの街ブラード（第15章・第22章）には8種の7,000G訓練所や秘密の店があり、第22章ではザカリア将軍との決戦・加入の舞台になります。",
-          "vi": "Ốc đảo Brahd (Màn 15 & Màn 22) tập hợp 8 võ đường 7.000G, Cửa hàng Bí mật và trận thu phục Lão tướng Zachariah ở Màn 22."
-        },
-        {
-          "en": "Clearing Map 32–33 opens Old Castle Salia and its Temple so Holmes can awaken the Sacred Sword *Agneyastra.",
-          "ja": "第32〜33章ではサリア神殿へ至り、ホームズが聖剣アグネアストラを手にします。",
-          "vi": "Vượt qua Màn 32–33 tại Thần điện Salia giúp Holmes rút thanh Thánh kiếm *Agneyastra."
+          "en": "In Maps 31–33, Holmes’s army crosses the Bridge of Seals and enters the Fire Shrine (Temple of Salia) to awaken the Sacred Sword *Agneyastra.",
+          "ja": "第31〜33章ではホームズ軍が封印の橋を越え、炎の神殿（サリア神殿）で聖剣アグニヤストラを覚醒させます。",
+          "vi": "Từ Màn 31–33, quân Holmes vượt Cầu Phong Ấn tiến vào Thần điện Lửa (Đền Salia) để đánh thức Thánh kiếm *Agneyastra."
         }
       ],
       "places": [
         {
           "id": "salia_senay",
-          "kind": "city",
+          "kind": "town",
           "accessible": true,
           "mapId": "BM10",
-          "x": 31.5,
-          "y": 42.3,
+          "x": 37.5,
+          "y": 50.0,
           "name": {
             "en": "Free City & Fort Senay",
             "ja": "自由都市セネー・セネー砦",
             "vi": "Thành phố Tự do & Pháo đài Senay"
           },
           "note": {
-            "en": "Coastal republic & border fort (Map 10) where Runan battles Pavlov, Ernst, and Mintz while defending townsfolk.",
-            "ja": "第10章「自由と正義」の舞台。パブロフやエルンスト、ミンツと戦う商業都市セネー。",
-            "vi": "Thành bang tự do và pháo đài biên giới (Màn 10) nơi Runan chạm trán Pavlov, Ernst và Mintz."
+            "en": "Southern border stronghold (Map 10 — Freedom and Justice) where Runan battles Pavlov, Ernst, and Mintz while freeing Carina from Governor Pyron.",
+            "ja": "第10章「自由と正義」の舞台。リュナン軍がパブロフ・エルンスト・ミンツと戦い、カリーナを救出する自由都市。",
+            "vi": "Thành phố tự do biên giới phía nam (Màn 10) nơi Runan đối đầu Pavlov, Ernst, Mintz và giải cứu Carina."
           },
           "fact": {
-            "en": "Visit house (4, 21) for City Fighter, rescue Leonie, and preserve Sharon & Mintz to recruit them.",
-            "ja": "(4, 21)で「街の戦士」を習得可能。条件を満たすとシャロン・ビルフォード・ミンツらが仲間に加わります。",
-            "vi": "Nhà (4, 21) dạy kỹ năng City Fighter; giữ mạng Sharon và hoàn tất điều kiện sẽ thu phục Sharon, Billford và Mintz."
+            "en": "ROM node #87 on the southern bay of central Salia.",
+            "ja": "ROMノード#87としてサリア南岸に配置されています。",
+            "vi": "Nút ROM #87 nằm ở vùng vịnh phía nam miền trung Salia."
           },
           "characterIds": [
             144,
@@ -594,52 +530,26 @@
           ]
         },
         {
-          "id": "salia_oaks",
-          "kind": "town",
-          "accessible": true,
-          "mapId": "BM55",
-          "x": 37.5,
-          "y": 49.0,
-          "name": {
-            "en": "Town of Oaks (Ocus)",
-            "ja": "オークスの街",
-            "vi": "Thị trấn Oaks (Ocus)"
-          },
-          "note": {
-            "en": "Merchant town (Map 14 — Holmes the Hero) featuring the Mayor’s 5-chest Treasury (BM73) and Plum’s kidnapping event.",
-            "ja": "第14章。町長の宝物庫（5つの宝箱／BM73）やプラムの踊り子救出イベントが起きる街。",
-            "vi": "Thị trấn thương mại (Màn 14) với Kho báu 5 rương của Thị trưởng (BM73) và sự kiện giải cứu Plum tại nhà (8, 8)."
-          },
-          "fact": {
-            "en": "Placing Bartz into the northern house before entering town unlocks a scene; also contains an early Arena for Holmes.",
-            "ja": "町長の屋敷の宝箱と町内の闘技場により、ホームズ隊が一気に強化される重要拠点です。",
-            "vi": "Kết hợp Kho báu Thị trưởng và Đấu trường giúp đội Holmes tăng tiến sức mạnh vượt bậc."
-          },
-          "characterIds": [
-            264
-          ]
-        },
-        {
           "id": "salia_brahd",
           "kind": "city",
           "accessible": true,
           "mapId": "BM104",
-          "x": 44.2,
-          "y": 38.5,
+          "x": 37.5,
+          "y": 34.4,
           "name": {
             "en": "Oasis City of Brahd",
-            "ja": "オアシスの街ブラード",
+            "ja": "砂漠の町ブラード",
             "vi": "Ốc đảo Brahd"
           },
           "note": {
-            "en": "Salian oasis crossroads visited by Holmes in Map 15 (BM104) and defended by General Zachariah in Map 22 (BM108).",
-            "ja": "第15章（BM104）および第22章（BM108「老将ザカリア」）の舞台となる砂漠のオアシス都市。",
-            "vi": "Thành phố ốc đảo huyết mạch: Holmes ghé qua ở Màn 15 (BM104) và giải cứu Lão tướng Zachariah tại đây ở Màn 22 (BM108)."
+            "en": "Strategic oasis crossroads visited by Holmes in Map 15 (BM104 — Frau, San, Renee, Arena & shops) and later defended by General Silva and Zachariah.",
+            "ja": "第15章「オアシスの町ブラード」の舞台（フラウ・サン加入、闘技場・ショップ）。後にシルヴァ将軍が守備を固めます。",
+            "vi": "Ốc đảo chiến lược mà Holmes ghé thăm ở Màn 15 (thu phục Frau, San; có Đấu trường & cửa hàng) và được Nữ tướng Silva cùng Zachariah bảo vệ."
           },
           "fact": {
-            "en": "Packed with 8 repeatable 7,000G Skill Guilds, an Arena, and a VIP Guild Key Secret Shop (house 12, 19); Map 22 brings General Zachariah onto your side.",
-            "ja": "8種類の7,000Gスキル訓練所・闘技場・秘密の店(12, 19)が揃い、第22章で老将ザカリアが仲間になります。",
-            "vi": "Quy tụ 8 võ đường 7.000G, Đấu trường và Cửa hàng Bí mật (12, 19); Màn 22 giúp thu phục Lão tướng Zachariah."
+            "en": "ROM nodes #95/#185 sit in western Salia due north of Free City Senay.",
+            "ja": "ROMノード#95/#185としてセネーの真北に位置しています。",
+            "vi": "Nút ROM #95/#185 nằm ngay phía bắc Thành phố Tự do Senay."
           },
           "characterIds": [
             85,
@@ -651,360 +561,26 @@
           ]
         },
         {
-          "id": "salia_old_castle",
-          "kind": "fort",
-          "accessible": true,
-          "mapId": "BM103",
-          "x": 53.0,
-          "y": 44.3,
-          "name": {
-            "en": "Old Castle Salia",
-            "ja": "サリア古城",
-            "vi": "Cổ thành Salia"
-          },
-          "note": {
-            "en": "Ruined bastion of Salia’s kings (Map 23 — Tears of the Maiden) where Rishel & Bud confront Viceroy Ahab.",
-            "ja": "第23章「少女の涙」。リシェルとバドが総督エイハブに挑むサリア古城。",
-            "vi": "Cổ thành Salia đổ nát (Màn 23 — Giọt lệ Thiếu nữ) nơi Rishel và Bud đối đầu Toàn quyền Ahab."
-          },
-          "fact": {
-            "en": "Narcus rescues Bud cleanly while Rishel joins automatically — securing the powerful *Sunflame tome.",
-            "ja": "ナルサスでバドを救出しリシェルが仲間になり、専用魔法★サンフレイムを入手できます。",
-            "vi": "Giải cứu Bud và chiêu mộ Rishel cùng phép riêng *Sunflame cực mạnh tại đây."
-          },
-          "characterIds": [
-            155,
-            130,
-            89,
-            266
-          ]
-        },
-        {
-          "id": "salia_temple",
-          "kind": "shrine",
-          "accessible": true,
-          "mapId": "BM78",
-          "x": 58.5,
-          "y": 48.5,
-          "name": {
-            "en": "Temple of Salia & Sacred Sword Shrine",
-            "ja": "サリアの神殿",
-            "vi": "Thần điện Salia"
-          },
-          "note": {
-            "en": "Sacred swamp & inner temple (Maps 32 & 33 — BM78 / BM30) housing *Agneyastra, the Sacred Sword of Fire.",
-            "ja": "第32〜33章（BM78・BM30）。聖剣アグネアストラが祀られたサリアの神殿。",
-            "vi": "Thánh địa đầm lầy (Màn 32 & 33 — BM78 / BM30) nơi cất giữ Thánh kiếm Lửa *Agneyastra."
-          },
-          "fact": {
-            "en": "Holmes draws *Agneyastra from the pedestal on Map 33, proving his true royal Salian heritage.",
-            "ja": "第33章でホームズが聖剣アグネアストラを引き抜き、サリア王家の血脈が明かされます。",
-            "vi": "Holmes rút thanh Thánh kiếm *Agneyastra ở Màn 33, xác nhận huyết thống hoàng gia Salia."
-          },
-          "characterIds": [
-            238,
-            101
-          ]
-        },
-        {
-          "id": "salia_academy",
-          "kind": "capital",
-          "accessible": false,
-          "mapId": null,
-          "x": 47.0,
-          "y": 46.5,
-          "name": {
-            "en": "Royal Capital of Salia & Magic Academy",
-            "ja": "サリア王都・魔道学院",
-            "vi": "Vương đô Salia & Học viện Ma pháp"
-          },
-          "note": {
-            "en": "Inaccessible: Salia’s inland royal capital and famed Magic Academy are often recounted by Meriah, Rishel, and Alfred, though never entered on the world map.",
-            "ja": "進入不可：メリア・リシェル・アルフレッドらの会話で語られるサリアの王都と魔道学院。本編のワールドマップでは訪れることができません。",
-            "vi": "Chưa thể tới: vương đô nội địa và Học viện Ma pháp danh tiếng của Salia chỉ được nhắc qua lời kể của Meriah, Rishel và Alfred."
-          },
-          "fact": {
-            "en": "Early design plans sketched a Salia Magic Academy storyline starring Alfred, Rishel, and Meriah.",
-            "ja": "初期構想ではアルフレッド・リシェル・メリアが学んだ魔道学院編が想定されていました。",
-            "vi": "Trong phác thảo ban đầu từng có nhánh truyện về Học viện Ma pháp nơi Alfred, Rishel và Meriah theo học."
-          },
-          "characterIds": [
-            22,
-            35,
-            127
-          ]
-        }
-      ],
-      "characterIds": [
-        85,
-        75,
-        22,
-        30,
-        35,
-        33,
-        88,
-        155,
-        238,
-        127,
-        144,
-        101,
-        1010,
-        130,
-        89,
-        264,
-        266,
-        131
-      ]
-    },
-    {
-      "id": "isla",
-      "overlay": "world/regions/GM32.webp",
-      "x": 46,
-      "y": 62,
-      "viewport": {
-        "x": 36,
-        "y": 53,
-        "w": 54,
-        "h": 38
-      },
-      "chapters": "Maps 8, 11–13, 16, Morse Tower",
-      "name": {
-        "en": "Isla Sea & Morse Tower",
-        "ja": "イスラ島・セネー海・モースの塔",
-        "vi": "Đảo Isla, Biển Senay & Tháp Morse"
-      },
-      "factionId": "holmes",
-      "summary": {
-        "en": "Pirate-contested central sea, Isla Island (Shrine of Holy Dragon Neuron & Isla Swamp), Taurus & Mermel caverns, and the southeastern island holding Morse Tower (1F–6F).",
-        "ja": "聖竜ネウロンの祠（第8章）やイスラ沼のあるイスラ島、トーラス・メーメル洞窟、そして南東の離島のモースの塔（1F〜6F）を擁する海域。",
-        "vi": "Đảo Isla (nơi đặt Đền Thần Rồng Neuron ở Màn 8 & Đầm lầy Isla), hang Taurus, hang Mermel cùng Tháp Morse (Tầng 1–6) trên đảo Đông Nam."
-      },
-      "facts": [
-        {
-          "en": "On central Isla Island sits the Shrine of Holy Dragon Neuron (Map 8), right north of Port Saura — where Holmes rescues Katri and triggers Party Split 1.",
-          "ja": "ソラの港の北に浮かぶイスラ島に「聖竜ネウロンの祠」（第8章）があり、カトリ救出と第1回軍編成の舞台となります。",
-          "vi": "Ngay phía Bắc Cảng Saura là Đảo Isla với Đền Thần Rồng Neuron (Màn 8), nơi Holmes cứu Katri và chia quân lần 1."
-        },
-        {
-          "en": "The 6-floor Morse Tower on the SE island houses the Revival Shrine at its summit — able to revive fallen allies using *Dakruon / *Revival.",
-          "ja": "南東の離島のモースの塔（1F〜6F）最奥には蘇生の神殿があり、★ダクリュオンで倒れた仲間を蘇生できます。",
-          "vi": "Tháp Morse 6 tầng ở hòn đảo Đông Nam có Thần điện Hồi sinh trên đỉnh, hồi sinh đồng đội tử trận bằng *Dakruon."
-        },
-        {
-          "en": "Crucial Route Rule: ONLY Holmes’s army can enter Morse Tower or fight repeatable monster skirmishes here.",
-          "ja": "重要仕様：モースの塔およびフリー遭遇戦に挑戦できるのは「ホームズ隊のみ」です。",
-          "vi": "Quy tắc tuyến: CHỈ đạo quân của Holmes mới vào được Tháp Morse và các trận giao tranh quái vật tự do."
-        }
-      ],
-      "places": [
-        {
-          "id": "isla_neuron",
-          "kind": "shrine",
-          "accessible": true,
-          "mapId": "BM08",
-          "x": 44.2,
-          "y": 64.5,
-          "name": {
-            "en": "Isla Island & Shrine of Holy Dragon Neuron",
-            "ja": "イスラ島・聖竜ネウロンの祠",
-            "vi": "Đảo Isla & Đền Thần Rồng Neuron"
-          },
-          "note": {
-            "en": "Island sanctuary directly north of Port Saura (Map 8 — Holy Dragon Neuron), where Holmes rescues Katri and reunites with Runan.",
-            "ja": "ソラの港の真北に浮かぶイスラ島（第8章）。カトリの封印儀式から救出したホームズとリュナンが合流する地。",
-            "vi": "Thánh địa trên Đảo Isla ngay phía Bắc Cảng Saura (Màn 8), nơi Holmes cứu Katri và hội ngộ Runan."
-          },
-          "fact": {
-            "en": "Clearing Map 8 triggers Party Split 1 immediately at Port Torus.",
-            "ja": "第8章クリア直後に第1回軍編成（リュナン隊とホームズ隊の分岐）が発生します。",
-            "vi": "Qua Màn 8 sẽ kích hoạt ngay lần chia quân thứ nhất tại Cảng Torus."
-          },
-          "characterIds": [
-            253
-          ]
-        },
-        {
-          "id": "isla_senay_sea",
-          "kind": "wilds",
-          "accessible": true,
-          "mapId": "BM106",
-          "x": 49.5,
-          "y": 62.0,
-          "name": {
-            "en": "Isla Swamp & East Senay Sea",
-            "ja": "イスラの沼・セネー海",
-            "vi": "Đầm lầy Isla & Biển Đông Senay"
-          },
-          "note": {
-            "en": "Eastern Isla marsh & pirate waters (Map 13 — The Sea Serpent of Senay) where dancer Krishna escapes Maerchen amid Kraken attacks.",
-            "ja": "第13章「セネーの海蛇」。踊り子クリシーヌと盗賊頭メルヘン、クラーケンが激突する海域とイスラ東部の湿地。",
-            "vi": "Đầm lầy Đông Isla & vùng biển (Màn 13) nơi vũ công Krishna thoát khỏi Maerchen giữa bầy thủy quái Kraken."
-          },
-          "fact": {
-            "en": "Keep Krishna alive and talk with Holmes or Shigen; you can either defeat or spare Maerchen for his theft utility later.",
-            "ja": "クリシーヌを救出し、メルヘンから戦利品や盗賊運用を狙えます。",
-            "vi": "Giải cứu vũ công Krishna và quyết định đánh bại hoặc tha cho Maerchen."
-          },
-          "characterIds": [
-            87,
-            146
-          ]
-        },
-        {
-          "id": "isla_il_village",
-          "kind": "town",
-          "accessible": true,
-          "mapId": "BM76",
-          "x": 77.1,
-          "y": 84.3,
-          "name": {
-            "en": "Il Village (Yoda’s 9 Dojos)",
-            "ja": "イルの村（ヨーダの道場）",
-            "vi": "Làng Il (9 Võ đường Yoda)"
-          },
-          "note": {
-            "en": "Island village beside Morse Tower where Swordmaster Yoda teaches Holmes's army across 9 dojos (Map 30, BM76).",
-            "ja": "モースの塔の隣に位置するイル島の村。剣豪ヨーダが9つの道場でホームズ隊を鍛える（MAP30・BM76）。",
-            "vi": "Ngôi làng trên đảo cạnh Tháp Morse, nơi Kiếm thánh Yoda huấn luyện đội quân Holmes qua 9 võ đường (Chương 30, BM76)."
-          },
-          "characterIds": [
-            9,
-            38,
-            69,
-            1015
-          ],
-          "fact": {
-            "en": "Protect every dojo from rampaging Ogres; you can revisit Map 30 later to train up to 9 different units.",
-            "ja": "オーガによる道場破壊を防げば、合計9つの強力な奥義スキルを味方に習得させられます。",
-            "vi": "Bảo vệ 9 võ đường khỏi bầy Ogre phá nhà và tận dụng tối đa mọi kỹ năng quý giá."
-          }
-        },
-        {
-          "id": "isla_morse",
-          "kind": "shrine",
-          "accessible": true,
-          "mapId": "BM81",
-          "x": 81.2,
-          "y": 82.0,
-          "name": {
-            "en": "Morse Tower (1F–6F) & Revival Shrine",
-            "ja": "モースの塔（1F〜6F）・蘇生の神殿",
-            "vi": "Tháp Morse (Tầng 1–6) & Thần điện Hồi sinh"
-          },
-          "note": {
-            "en": "Six-floor undead tower accessible ONLY to Holmes’s army, ending at the Revival Shrine where *Dakruon / *Revival can restore fallen allies.",
-            "ja": "ホームズ隊のみ進入可能な6層の塔。最奥の蘇生の神殿では★ダクリュオン等で仲間を蘇生できます。",
-            "vi": "Tòa tháp 6 tầng CHỈ đội Holmes mới vào được, đỉnh tháp là Thần điện Hồi sinh giúp hồi sinh đồng đội đã tử trận."
-          },
-          "fact": {
-            "en": "Safest place for Holmes’s army to grind EXP and 50–100 weapon kill stars without Arena permadeath risk.",
-            "ja": "闘技場のロスト危険なしで安全に経験値と武器撃破数★を稼げる特訓スポットです。",
-            "vi": "Địa điểm cày cấp và cày sao ★ vũ khí an toàn nhất mà không lo mất tướng như Đấu trường."
-          },
-          "characterIds": [
-            261,
-            132
-          ]
-        },
-        {
-          "id": "isla_cut_atolls",
-          "kind": "wilds",
-          "accessible": true,
-          "mapId": null,
-          "x": 65.0,
-          "y": 77.0,
-          "name": {
-            "en": "Southern Sea & Outer Isles",
-            "ja": "南海・外海航路",
-            "vi": "Biển Nam & Quần đảo Ngoài khơi"
-          },
-          "note": {
-            "en": "Southern sea lanes and outer isles stretching between Isla Island, Leda, and Mermel Caverns, patrolled by pirate fleets and sea monsters during Holmes's voyages.",
-            "ja": "イスラ島・レダ・メーメル洞窟のあいだに広がる南海の航路と外海の島々。ホームズ隊の航海中に海賊艦隊や魔物との遭遇戦が起きる海域。",
-            "vi": "Vùng biển phía nam và các đảo ngoài khơi nối giữa Đảo Isla, Leda và Hang Mermel, nơi hạm đội của Holmes chạm trán hải tặc và quái vật biển."
-          },
-          "fact": {
-            "en": "Holmes's maritime campaign crosses these southern sea lanes repeatedly while clearing monster infestations and coastal corsairs.",
-            "ja": "ホームズ隊は魔物や海賊の掃討のため、この南海航路を幾度も行き来することになります。",
-            "vi": "Hạm đội của Holmes nhiều lần băng qua vùng hải lộ phương nam này để truy quét hải tặc và quái vật."
-          },
-          "characterIds": []
-        }
-      ],
-      "characterIds": [
-        9,
-        87,
-        146,
-        38,
-        69,
-        253,
-        1015,
-        261,
-        132
-      ]
-    },
-    {
-      "id": "marl",
-      "overlay": "world/regions/GM10.webp",
-      "x": 41,
-      "y": 35,
-      "viewport": {
-        "x": 16,
-        "y": 20,
-        "w": 45,
-        "h": 25
-      },
-      "chapters": "Maps 17–19",
-      "name": {
-        "en": "Marl & Selba Plains",
-        "ja": "マール・セルバ平原",
-        "vi": "Vùng Marl & Thảo nguyên Selba"
-      },
-      "factionId": "marl",
-      "summary": {
-        "en": "Central plains and Black Forest corridor stretching from independent Marl Palace through Selba Plains and Fort Balt toward Reeve.",
-        "ja": "マール公国からセルバ平原・黒の森・バルト要塞・ハルファ砦を経てリーヴェへ抜ける中央平原地帯。",
-        "vi": "Hành lang đồng bằng trung tâm từ Hoàng cung Marl qua Thảo nguyên Selba, Pháo đài Balt (Rừng Đen) và Pháo đài Halfa tiến về Reeve."
-      },
-      "facts": [
-        {
-          "en": "Spanning Selba’s open horse plains and the dense Black Forest around Fort Balt, Marl connects western Salia with northern Reeve.",
-          "ja": "セルバ平原とバルト要塞を取り巻く黒の森を擁し、サリアとリーヴェを結ぶ要衝地帯です。",
-          "vi": "Gồm đồng cỏ kỵ binh Selba và khu Rừng Đen bao quanh Pháo đài Balt, nối Salia với cố quốc Reeve."
-        },
-        {
-          "en": "Defended by Lord Lionheart of Selba’s plainsmen and General Barbarossa of Canaan’s Black Knights at Fort Balt.",
-          "ja": "セルバのライオンハートとバルト要塞のバルバロッサ将軍という名将たちが激突・共闘する地域です。",
-          "vi": "Gắn với hai danh tướng lừng danh là Lãnh chúa Lionheart của Selba và Tướng Barbarossa trấn giữ Pháo đài Balt."
-        },
-        {
-          "en": "Meanwhile off-screen, Prince Richard liberates independent Marl Palace and rescues Princess Tia before meeting Runan’s vanguard.",
-          "ja": "本編の裏ではマール王子リチャードがティーエ王女を救出し、後に同盟軍として駆け付けます。",
-          "vi": "Ngoài màn hình chính, Hoàng tử Richard giải phóng Marl và cứu Công chúa Tia trước khi hợp lực cùng Runan."
-        }
-      ],
-      "places": [
-        {
-          "id": "marl_selba",
+          "id": "salia_selba",
           "kind": "wilds",
           "accessible": true,
           "mapId": "BM11",
-          "x": 37.5,
-          "y": 34.0,
+          "x": 42.5,
+          "y": 41.1,
           "name": {
             "en": "Selba Plains",
-            "ja": "セルバ草原",
-            "vi": "Thảo nguyên Selba"
+            "ja": "セルバ平原",
+            "vi": "Đồng bằng Selba"
           },
           "note": {
-            "en": "Horse-lord pastureland (Map 17) guarded by Lord Lionheart, Shirou, and Estelle.",
-            "ja": "第17章「平原の戦士たち」。ライオンハートとシロウが守るセルバの大草原。",
-            "vi": "Thảo nguyên rộng lớn (Màn 17) nơi Lãnh chúa Lionheart và Shirou xuất trận."
+            "en": "Horse-lord pastureland (Map 17 — Warriors of the Plains) guarded by Lord Lionheart, Shirou, and Leonie.",
+            "ja": "第17章「草原の戦士たち」の舞台。ライオンハートやシロウら騎馬隊が守る広大な平原。",
+            "vi": "Thảo nguyên du mục rộng lớn (Màn 17 — Những chiến binh thảo nguyên) do Lionheart, Shirou và Leonie trấn giữ."
           },
           "fact": {
-            "en": "House (17, 22) teaches Plains Fighter; Sasha’s arrival triggers her emotional reunion with Estelle and Lionheart’s allegiance.",
-            "ja": "民家(17, 22)で「平原の戦士」を習得でき、サシャやエステルとの対話が鍵となります。",
-            "vi": "Nhà (17, 22) dạy kỹ năng Plains Fighter; hội thoại giữa Sasha và Lionheart giúp kéo quân Selba về phe ta."
+            "en": "ROM node #93 sits directly between Brahd, Castle Salia, and Fort Balt.",
+            "ja": "ROMノード#93としてブラード・サリア王城・バルト要塞の中間に広がっています。",
+            "vi": "Nút ROM #93 nằm giữa Brahd, Thành Salia và Pháo đài Balt."
           },
           "characterIds": [
             23,
@@ -1017,26 +593,82 @@
           ]
         },
         {
-          "id": "marl_balt",
+          "id": "salia_old_castle",
+          "kind": "capital",
+          "accessible": true,
+          "mapId": "BM103",
+          "x": 45.8,
+          "y": 27.8,
+          "name": {
+            "en": "Castle Salia",
+            "ja": "サリア王城",
+            "vi": "Thành Salia"
+          },
+          "note": {
+            "en": "Royal seat of Salia (Maps 22 & 23 — BM108 & BM103) stormed by Holmes and Lionheart to defeat Viceroy Ahab, recruit Rishel, and rescue King Dagnell & Queen Maria.",
+            "ja": "第22〜23章の決戦地（BM108・BM103）。ホームズとライオンハートがアハブ総督を討ち、リシェル加入やダグネル王・マリア王妃救出を果たす王城。",
+            "vi": "Kinh thành Salia (Màn 22 & 23 — BM108 & BM103), nơi Holmes và Lionheart hạ Tổng đốc Ahab, thu phục Rishel và giải cứu Vua Dagnell cùng Hoàng hậu Maria."
+          },
+          "fact": {
+            "en": "ROM node #90 stands north of Selba Plains and Arsos Village; home to the Salian royal family and Magic Academy lineage.",
+            "ja": "ROMノード#90としてセルバ平原の北方に築かれた王城。",
+            "vi": "Nút ROM #90 tọa lạc ở phía bắc Đồng bằng Selba."
+          },
+          "characterIds": [
+            20,
+            22,
+            35,
+            155,
+            130,
+            89,
+            266
+          ]
+        },
+        {
+          "id": "salia_arsos",
+          "kind": "town",
+          "accessible": true,
+          "mapId": null,
+          "x": 47.5,
+          "y": 34.4,
+          "name": {
+            "en": "Arsos Village",
+            "ja": "アルソス村",
+            "vi": "Làng Arsos"
+          },
+          "note": {
+            "en": "Small highland village south of Castle Salia passed on the road linking Selba Plains, Castle Salia, and Salia Border Village.",
+            "ja": "サリア王城の南東に位置するアルソス村。セルバ平原やサリアの村を結ぶ街道沿いの集落。",
+            "vi": "Ngôi làng nhỏ Arsos nằm phía đông nam Thành Salia trên tuyến đường nối Thảo nguyên Selba và Làng biên giới Salia."
+          },
+          "fact": {
+            "en": "Named village landmark in ROM node #91.",
+            "ja": "ROMノード#91「アルソス村」としてマップ上に配置されています。",
+            "vi": "Địa danh làng xuất hiện trực tiếp trên bản đồ thế giới (nút ROM #91)."
+          },
+          "characterIds": []
+        },
+        {
+          "id": "salia_balt",
           "kind": "fort",
           "accessible": true,
           "mapId": "BM12",
-          "x": 55.5,
-          "y": 37.8,
+          "x": 50.8,
+          "y": 45.6,
           "name": {
-            "en": "Fort Balt & The Black Forest",
-            "ja": "バルト要塞・黒い森",
-            "vi": "Pháo đài Balt & Khu Rừng Đen"
+            "en": "Fort Balt & Black Forest",
+            "ja": "バルト要塞・黒の森",
+            "vi": "Pháo đài Balt & Rừng Đen"
           },
           "note": {
-            "en": "Heavily fortified forest stronghold (Map 18) held by General Barbarossa’s Black Knights and Shadow Summoner Mahovah.",
-            "ja": "第18章「黒い森」。バルバロッサ将軍が守るバルト要塞と黒い森の決戦場。",
-            "vi": "Pháo đài rừng rậm (Màn 18) do danh tướng Barbarossa và pháp sư triệu hồi Mahovah trấn giữ."
+            "en": "Heavily fortified forest bastion (Map 18 — The Black Forest) defended by General Barbarossa’s Black Knights while Billford and Martha shelter nearby.",
+            "ja": "第18章「黒の森」の舞台。名将バルバロッサ率いる黒騎士団が籠城し、ビルフォードやマーサのイベントが起きる要塞。",
+            "vi": "Pháo đài rừng rậm kiên cố (Màn 18 — Rừng Đen) do Đại tướng Barbarossa trấn giữ."
           },
           "fact": {
-            "en": "Visit Martha’s house (12, 12) with Mintz for a Canto Scroll, train Forest Fighter at (13, 16), and find the Secret Shop at forest tile (12, 16).",
-            "ja": "ミンツで(12, 12)のマーサを訪ねると再移動の書、森の隠しマス(12, 16)には秘密の店があります。",
-            "vi": "Đưa Mintz vào nhà (12, 12) lấy sách Canto Scroll, học Forest Fighter tại (13, 16) và tìm Cửa hàng Bí mật tại (12, 16)."
+            "en": "ROM node #83 sits near the southeastern woodland border of Salia.",
+            "ja": "ROMノード#83としてサリア南東部の森林帯に位置します。",
+            "vi": "Nút ROM #83 ở rìa rừng phía đông nam Salia."
           },
           "characterIds": [
             24,
@@ -1045,26 +677,26 @@
           ]
         },
         {
-          "id": "marl_salia_village",
+          "id": "salia_village",
           "kind": "town",
           "accessible": true,
           "mapId": "BM92",
-          "x": 47.2,
-          "y": 28.4,
+          "x": 52.5,
+          "y": 38.9,
           "name": {
             "en": "Salia Border Village",
             "ja": "サリアの村",
-            "vi": "Làng Biên giới Salia"
+            "vi": "Làng biên giới Salia"
           },
           "note": {
-            "en": "Mountain border village (Map 19 — A Chance Encounter) where Knight Raphael protects Claris and the village elders.",
-            "ja": "第19章「偶然の出会い」。聖騎士ラファエルがクラリスと村人たちを守る山あいの村。",
-            "vi": "Ngôi làng vùng núi biên giới (Màn 19 — Cuộc hội ngộ tình cờ) nơi Hiệp sĩ Raphael bảo vệ Claris và dân làng."
+            "en": "Quiet eastern Salia settlement (Map 19 — A Chance Encounter) where King Lofal (Raphael) aids Runan against Cunedd’s ambush.",
+            "ja": "第19章「思いがけない再会」の舞台。隠遁していたロファール王（ラファエル）がクネド軍との戦いでリュナンに合流する村。",
+            "vi": "Ngôi làng biên giới phía đông Salia (Màn 19 — Cuộc hội ngộ bất ngờ) nơi Vua Lofal hỗ trợ Runan đẩy lùi Cunedd."
           },
           "fact": {
-            "en": "Saving the 3 northern houses rewards Bolganone, Physic, and Silver Axe before the 2nd Party Split.",
-            "ja": "3軒の民家を守り切るとボルガノン・リブロー・銀の斧を入手でき、次で第2回軍編成を迎えます。",
-            "vi": "Giữ được 3 ngôi nhà phía trên để nhận Bolganone, Physic và Silver Axe ngay trước lần chia quân thứ hai."
+            "en": "ROM node #82 lies northeast of Fort Balt near the Canaan frontier.",
+            "ja": "ROMノード#82としてバルト要塞の北に配置されています。",
+            "vi": "Nút ROM #82 nằm phía bắc Pháo đài Balt gần biên giới phía đông."
           },
           "characterIds": [
             161,
@@ -1072,26 +704,352 @@
           ]
         },
         {
-          "id": "marl_palace",
-          "kind": "capital",
+          "id": "salia_seal_bridge",
+          "kind": "fort",
           "accessible": true,
-          "mapId": null,
-          "x": 22.8,
-          "y": 25.4,
+          "mapId": "BM79",
+          "x": 52.5,
+          "y": 25.6,
           "name": {
-            "en": "Marl Royal Palace",
-            "ja": "マール王宮",
-            "vi": "Hoàng cung Marl"
+            "en": "Bridge of Seals",
+            "ja": "封印の橋",
+            "vi": "Cầu Phong Ấn"
           },
           "note": {
-            "en": "Capital palace of independent Mahl (Runan & Holmes interludes), where Prince Richard and Sir Albert receive both armies and rescue Princess Tia.",
-            "ja": "独立国マールの王都（幕間イベントで訪問）。リチャード王子とアルバート卿がリュナン・ホームズ両軍を迎え、ティーエ王女を保護します。",
-            "vi": "Kinh đô vương quốc độc lập Mahl (ghé thăm qua hoạt cảnh giữa màn), nơi Hoàng tử Richard và Ngài Albert tiếp đón hai lộ quân và giải cứu Công chúa Tia."
+            "en": "Ancient canyon bridge (Map 31 — Traitor...) where Zieg betrays Holmes’s brigade and Sierra can be recruited.",
+            "ja": "第31章「裏切り…」の舞台。ジークが離反し、シエラが仲間になり得る封印の橋。",
+            "vi": "Cây cầu cổ (Màn 31 — Kẻ phản bội...) nơi Zieg phản bội đạo quân Holmes và người chơi có thể thu phục Sierra."
           },
           "fact": {
-            "en": "Shown as a fortified castle north of Granada on the mainland coast.",
-            "ja": "大陸西岸の城塞として描かれており、リチャード王子たちの根拠地です。",
-            "vi": "Hiện rõ là tòa thành ven biển phía Tây Bắc Granada."
+            "en": "ROM node #105 spans the northern mountain gorge leading straight to the Temple of Salia.",
+            "ja": "ROMノード#105としてサリア王城北東の渓谷にかかり、炎の神殿へと続きます。",
+            "vi": "Nút ROM #105 bắc qua hẻm núi phía đông bắc Thành Salia dẫn vào Đền Lửa."
+          },
+          "characterIds": []
+        },
+        {
+          "id": "salia_temple",
+          "kind": "shrine",
+          "accessible": true,
+          "mapId": "BM30",
+          "x": 55.8,
+          "y": 23.3,
+          "name": {
+            "en": "Temple of Salia (Fire Shrine)",
+            "ja": "炎の神殿・サリア神殿",
+            "vi": "Thần điện Lửa (Đền Salia)"
+          },
+          "note": {
+            "en": "Volcanic mountain shrine (Maps 32 & 33 — BM78 / BM30) housing *Agneyastra, the Sacred Sword of Salia, guarded by Perishte and Baal.",
+            "ja": "第32〜33章「サリア神殿」「聖剣サリア」（BM78・BM30）の舞台。炎の聖剣アグニヤストラが祀られる神殿。",
+            "vi": "Thánh đường núi lửa (Màn 32 & 33 — BM78 / BM30) lưu giữ Thánh kiếm *Agneyastra do Perishte và Baal canh giữ."
+          },
+          "fact": {
+            "en": "ROM node #7 stands on the northern mountain crest northeast of the Bridge of Seals.",
+            "ja": "ROMノード#7として封印の橋の北東、山岳地帯に築かれた神殿です。",
+            "vi": "Nút ROM #7 tọa lạc trên dãy núi phía đông bắc Cầu Phong Ấn."
+          },
+          "characterIds": [
+            238,
+            101
+          ]
+        }
+      ],
+      "characterIds": [
+        85,
+        24,
+        20,
+        23,
+        31,
+        25,
+        75,
+        22,
+        30,
+        35,
+        33,
+        27,
+        88,
+        155,
+        238,
+        145,
+        161,
+        163,
+        151,
+        144,
+        101,
+        168,
+        1010,
+        130,
+        89,
+        1011,
+        1012,
+        266,
+        131
+      ]
+    },
+    {
+      "id": "isla",
+      "overlay": "world/regions/GM32.webp",
+      "x": 60,
+      "y": 74,
+      "viewport": {
+        "x": 38,
+        "y": 56,
+        "w": 50,
+        "h": 35
+      },
+      "chapters": "Maps 8, 27, 30 & Morse Tower",
+      "name": {
+        "en": "Isla Sea & Morse Tower",
+        "ja": "イスラ島・セネー海・モースの塔",
+        "vi": "Đảo Isla, Biển Senay & Tháp Morse"
+      },
+      "factionId": "holmes",
+      "summary": {
+        "en": "Southern island chain spanning Isla Island (Shrine of Neuron), Isla Swamp, the East Senay Sea, Il Village (Yoda’s 9 Dojos), and the 6-story Morse Tower.",
+        "ja": "ナーロン神殿のイスラ島と湿地帯から東セネー海を経て、イルの村（ヨーダの9道場）とモースの塔へ連なる南方諸島。",
+        "vi": "Quần đảo phương Nam gồm đảo Isla (Đền Thánh long Neuron), Đầm lầy Isla, Đông Biển Senay, Làng Il (9 Võ đường Yoda) và Tháp Morse."
+      },
+      "facts": [
+        {
+          "en": "Map 8 awakens Holy Dragon Neuron at Isla’s central island shrine, while Map 27 fights Sergeant Bismarck in the East Senay Sea before reaching Granada.",
+          "ja": "第8章でイスラ島の神殿にナーロンが覚醒し、第27章では東セネー海でビスマルクの海賊艦隊を迎撃します。",
+          "vi": "Màn 8 diễn ra tại Đền Neuron trên đảo Isla, còn Màn 27 là trận thủy chiến với Bismarck tại Đông Biển Senay."
+        },
+        {
+          "en": "Il Island at the southeastern archipelago houses Yoda’s Dojo Village (Map 30) and the 6-floor Morse Tower Revival Shrine.",
+          "ja": "南東端のイル島にはヨーダの道場（第30章）と蘇生・修行の場であるモースの塔が並んでいます。",
+          "vi": "Đảo Il ở phía đông nam quy tụ Võ đường Yoda (Màn 30) cùng Tháp Phục Sinh Morse 6 tầng."
+        }
+      ],
+      "places": [
+        {
+          "id": "isla_neuron",
+          "kind": "shrine",
+          "accessible": true,
+          "mapId": "BM08",
+          "x": 44.2,
+          "y": 65.6,
+          "name": {
+            "en": "Isla Island & Shrine of Holy Dragon Neuron",
+            "ja": "イスラ島・ナーロン神殿",
+            "vi": "Đảo Isla & Đền Thánh long Neuron"
+          },
+          "note": {
+            "en": "Central island shrine (Map 8 — Holy Dragon Neuron) where Katri unlocks the Fire Dragon seal against undead hordes.",
+            "ja": "第8章「聖竜ナーロン」の舞台。カトリが炎の竜の力を目覚めさせる中央海域の島。",
+            "vi": "Hòn đảo trung tâm biển Senay (Màn 8 — Thánh long Neuron) nơi Katri đánh thức sức mạnh Hỏa Long."
+          },
+          "fact": {
+            "en": "ROM node #32 sits squarely on the central island between Welt and the mainland.",
+            "ja": "ROMノード#32としてウェルトと本土の間の中央島に配置されています。",
+            "vi": "Nút ROM #32 nằm chính giữa hòn đảo trung tâm biển Senay."
+          },
+          "characterIds": [
+            253
+          ]
+        },
+        {
+          "id": "isla_swamp",
+          "kind": "wilds",
+          "accessible": true,
+          "mapId": null,
+          "x": 49.2,
+          "y": 61.1,
+          "name": {
+            "en": "Isla Swamp",
+            "ja": "イスラの湿地",
+            "vi": "Đầm lầy Isla"
+          },
+          "note": {
+            "en": "Eastern marshland of Isla Island where repeatable monster skirmishes take place once Holmes roams the southern seas.",
+            "ja": "イスラ島東部の湿地帯。フリーマップの魔物戦が発生する沼地エリア。",
+            "vi": "Vùng đầm lầy phía đông đảo Isla, nơi diễn ra các trận đánh quái vật tự do trên bản đồ thế giới."
+          },
+          "fact": {
+            "en": "ROM node #31 on the northeastern shore of Isla Island.",
+            "ja": "ROMノード#31としてイスラ島北東岸に配置されています。",
+            "vi": "Nút ROM #31 tọa lạc trên bờ đông bắc đảo Isla."
+          },
+          "characterIds": []
+        },
+        {
+          "id": "isla_senay_sea",
+          "kind": "port",
+          "accessible": true,
+          "mapId": "BM112",
+          "x": 57.5,
+          "y": 74.4,
+          "name": {
+            "en": "East Senay Sea",
+            "ja": "東セネー海",
+            "vi": "Đông Biển Senay"
+          },
+          "note": {
+            "en": "Eastern sea crossing (Map 27 — The Lion of the Sea) where Holmes and Shigen repel Sergeant Bismarck’s pirate assault.",
+            "ja": "第27章「海の獅子」の海域。ホームズとシゲンが海賊ビスマルクの奇襲を撃退します。",
+            "vi": "Vùng biển phía đông (Màn 27 — Sư tử Biển) nơi Holmes và Shigen đánh bại hải tặc Bismarck."
+          },
+          "fact": {
+            "en": "ROM node #3 marks the eastern sea lane between Isla Island and Granada Sea.",
+            "ja": "ROMノード#3としてイスラ島とグラナダ沖を結ぶ東セネー海域を示します。",
+            "vi": "Nút ROM #3 nằm trên hải tuyến phía đông đảo Isla hướng sang Granada."
+          },
+          "characterIds": [
+            136
+          ]
+        },
+        {
+          "id": "isla_il_village",
+          "kind": "town",
+          "accessible": true,
+          "mapId": "BM76",
+          "x": 77.5,
+          "y": 85.6,
+          "name": {
+            "en": "Il Village (Yoda’s 9 Dojos)",
+            "ja": "イルの村・9道場",
+            "vi": "Làng Il (9 Võ đường Yoda)"
+          },
+          "note": {
+            "en": "Southeastern island haven (Map 30 — The Legendary Swordsman) where Yoda teaches Astra beside the 9 combat-skill Dojos and shelters Julia and Shigen.",
+            "ja": "第30章「伝説の剣豪」の舞台。剣豪ヨーダがジュリアとシゲンを育て、9つの奥義道場が建つイルの村。",
+            "vi": "Ngôi làng hòn đảo Đông Nam (Màn 30 — Kiếm khách huyền thoại) nơi Yoda nuôi nấng Julia, Shigen và gìn giữ 9 võ đường."
+          },
+          "fact": {
+            "en": "ROM node #34 on the southern shore of Il Island.",
+            "ja": "ROMノード#34としてイル島南部に位置しています。",
+            "vi": "Nút ROM #34 nằm trên đảo Il ở góc Đông Nam."
+          },
+          "characterIds": [
+            9,
+            38,
+            69,
+            1015
+          ]
+        },
+        {
+          "id": "isla_morse",
+          "kind": "shrine",
+          "accessible": true,
+          "mapId": "BM81",
+          "x": 80.8,
+          "y": 83.3,
+          "name": {
+            "en": "Morse Tower (1F–6F) & Revival Shrine",
+            "ja": "モースの塔（1F〜6F）・復活の神殿",
+            "vi": "Tháp Morse (Tầng 1–6) & Điện Hồi sinh"
+          },
+          "note": {
+            "en": "Six-tier sorcerer tower on Il Island (BM81) guarded by Mimae and Miradona, housing the Secret Revival Shrine on floor 5F.",
+            "ja": "イル島にそびえる6層構造の試練の塔（BM81）。ミメやミラドーナが守り、5階には死者を蘇らせる復活の神殿があります。",
+            "vi": "Ngọn tháp 6 tầng trên đảo Il (BM81) do Mimae và Miradona trấn giữ, ẩn chứa Điện Hồi sinh ở tầng 5F."
+          },
+          "fact": {
+            "en": "ROM node #35 right east of Il Village on Il Island.",
+            "ja": "ROMノード#35としてイルの村の東隣に建っています。",
+            "vi": "Nút ROM #35 nằm sát phía đông Làng Il trên cùng hòn đảo."
+          },
+          "characterIds": [
+            261,
+            132
+          ]
+        }
+      ],
+      "characterIds": [
+        9,
+        38,
+        69,
+        136,
+        253,
+        1015,
+        261,
+        132
+      ]
+    },
+    {
+      "id": "marl",
+      "overlay": "world/regions/GM10.webp",
+      "x": 24,
+      "y": 49,
+      "viewport": {
+        "x": 15,
+        "y": 36,
+        "w": 22,
+        "h": 29
+      },
+      "chapters": "Maps 9, 13–14",
+      "name": {
+        "en": "Marl & Selba Plains",
+        "ja": "マール・セルバ平原",
+        "vi": "Vùng Marl & Thảo nguyên Selba"
+      },
+      "factionId": "marl",
+      "summary": {
+        "en": "Western coastal kingdom stretching from Mahl Royal Palace, Port Mahl, and Venet (Schram) east along the Senay coast toward Town of Oaks and the West Senay Sea.",
+        "ja": "マール王宮・マールの港・自由都市ベネト（シュラム）から東のセネー海岸・オークスの町・西セネー海へと続く大陸西岸の王国。",
+        "vi": "Vương quốc ven biển phía Tây trải từ Hoàng cung Mahl, Cảng Mahl và thành Venet (Schram) sang bờ biển Senay, thị trấn Oaks và Tây Biển Senay."
+      },
+      "facts": [
+        {
+          "en": "Holmes's western expedition crosses the West Senay Sea (Map 13) and liberates Town of Oaks (Map 14) after clearing Port Torus / Senay Coast (Map 9).",
+          "ja": "ホームズ隊の西方遠征はセネー海岸（第9章）を経て、西セネー海（第13章）とオークスの町（第14章）の戦いを繰り広げます。",
+          "vi": "Lộ quân Holmes vượt bờ biển Senay (Màn 9) sang Tây Biển Senay (Màn 13) và giải phóng thị trấn Oaks (Màn 14)."
+        },
+        {
+          "en": "Mahl Royal Palace, Port Mahl, and the guild city of Venet (Schram) appear in story interludes rather than playable world map travel.",
+          "ja": "マール王宮・マールの港・ベネト（シュラム）は幕間会話で描かれる舞台であり、ワールドマップ上で部隊を移動して訪れることはできません。",
+          "vi": "Hoàng cung Mahl, Cảng Mahl và thành Venet (Schram) chỉ xuất hiện qua hoạt cảnh cốt truyện, không thể di chuyển trực tiếp tới trên bản đồ thế giới."
+        }
+      ],
+      "places": [
+        {
+          "id": "marl_venet",
+          "kind": "town",
+          "accessible": false,
+          "mapId": null,
+          "x": 20.8,
+          "y": 41.1,
+          "name": {
+            "en": "Town of Venet (Schram)",
+            "ja": "自由都市ベネト（シュラム）",
+            "vi": "Thành Venet (Schram)"
+          },
+          "note": {
+            "en": "Inaccessible: autonomous northwestern coastal town & assassin guild stronghold of Schram (home of Vega and Krishna's faction), unvisitable on the world map.",
+            "ja": "進入不可：ヴェガやクリシュナの出身地として知られる大陸西岸の都市ベネト（シュラム周辺）。ワールドマップでの移動先としては開放されません。",
+            "vi": "Chưa thể tới: đô thị tự trị Venet (vùng Schram, quê hương của Vega và Krishna) ở bờ Tây Bắc, không thể di chuyển tới trên bản đồ thế giới."
+          },
+          "fact": {
+            "en": "Plotted in ROM world node #125 on the northwestern peninsula north of Mahl Royal Palace.",
+            "ja": "ROMデータではマール王宮北西の半島（ノード#125）に配置されています。",
+            "vi": "Nằm trên bán đảo Tây Bắc phía bắc Hoàng cung Mahl theo dữ liệu ROM (#125)."
+          },
+          "characterIds": [
+            14
+          ]
+        },
+        {
+          "id": "marl_palace",
+          "kind": "capital",
+          "accessible": false,
+          "mapId": null,
+          "x": 22.5,
+          "y": 50.0,
+          "name": {
+            "en": "Mahl Royal Palace",
+            "ja": "マール王宮",
+            "vi": "Hoàng cung Mahl"
+          },
+          "note": {
+            "en": "Inaccessible: capital palace of independent Mahl seen only in Runan and Holmes story interludes; cannot be visited directly by the player.",
+            "ja": "進入不可：独立国マールの王都。リュナン・ホームズ両軍の幕間イベントで描かれますが、プレイヤーがワールドマップから直接訪れることはできません。",
+            "vi": "Chưa thể tới: kinh đô vương quốc độc lập Mahl, chỉ xuất hiện trong các hoạt cảnh giữa màn của Runan và Holmes chứ người chơi không thể tự hành quân tới."
+          },
+          "fact": {
+            "en": "Seat of Prince Richard and Sir Albert (and temporary sanctuary where Tia and Bishop Law meet the heroes); ROM node #128.",
+            "ja": "リチャード王子とアルバート卿の本拠地（ROMノード#128）。ティーエやロウ司祭とも関わりが深い王宮です。",
+            "vi": "Nơi đóng đô của Hoàng tử Richard và Ngài Albert (nút ROM #128), gắn với hoạt cảnh giải cứu Tia và Giám mục Law."
           },
           "characterIds": [
             129,
@@ -1104,59 +1062,128 @@
           "kind": "port",
           "accessible": false,
           "mapId": null,
-          "x": 20.8,
-          "y": 40.3,
+          "x": 24.2,
+          "y": 54.4,
           "name": {
-            "en": "Port Marl & Schram",
-            "ja": "マールの港・シュラム",
-            "vi": "Cảng Marl & Thành Schram"
+            "en": "Port Mahl",
+            "ja": "マールの港",
+            "vi": "Cảng Mahl"
           },
           "note": {
-            "en": "Inaccessible: coastal port of Marl and the surrounding free merchant & assassin guild town of Schram (home to Vega and Krishna's faction), unvisitable in the final campaign.",
-            "ja": "進入不可：マールの海港およびヴェガやクリシュナの出身地である自由都市シュラム周辺。本編では進入できない地域です。",
-            "vi": "Chưa thể tới: thương cảng Marl và thành phố bang hội Schram (nơi xuất thân của Vega và Krishna), không thể ghé thăm trong chiến dịch chính."
+            "en": "Inaccessible: royal trading harbor south of Mahl Royal Palace linking western shipping lanes toward the Senay Sea.",
+            "ja": "進入不可：マール王宮の南に位置する貿易港。西セネー海へ抜ける港湾拠点ですが、本編では移動先になりません。",
+            "vi": "Chưa thể tới: thương cảng hoàng gia phía nam Hoàng cung Mahl, nối với tuyến hàng hải Tây Biển Senay."
           },
           "fact": {
-            "en": "Lore dialogues describe Port Marl as once the liveliest trading harbor on the West Senay Sea before the Istorian occupation.",
-            "ja": "作中の会話では、イスラによる占領以前は西セネー海で最も栄えた貿易港だったと語られています。",
-            "vi": "Lời thoại trong game kể rằng Cảng Marl từng là thương cảng sầm uất nhất Tây Biển Senay trước khi bị chiếm đóng."
+            "en": "Placed at ROM node #123 just south of Mahl Royal Palace along the western bay.",
+            "ja": "ROMノード#123としてマール王宮南側の湾岸に配置されています。",
+            "vi": "Tọa lạc ngay phía nam Hoàng cung Mahl trên vịnh Tây (nút ROM #123)."
+          },
+          "characterIds": []
+        },
+        {
+          "id": "marl_oaks",
+          "kind": "town",
+          "accessible": true,
+          "mapId": "BM55",
+          "x": 30.8,
+          "y": 43.3,
+          "name": {
+            "en": "Town of Oaks (Ocus)",
+            "ja": "オークスの町",
+            "vi": "Thị trấn Oaks (Ocus)"
+          },
+          "note": {
+            "en": "Western merchant town (Map 14 — Holmes the Hero) governed by the Mayor of Ocus, featuring the 5-chest Treasury (BM73) and Plum’s rescue chain.",
+            "ja": "第14章「英雄ホームズ」の舞台となる商業都市（宝物庫BM73）。町長やプラム救出イベントが発生します。",
+            "vi": "Thị trấn thương mại (Màn 14 — Anh hùng Holmes) với kho báu 5 rương (BM73) của Thị trưởng Ocus và sự kiện giải cứu Plum."
+          },
+          "fact": {
+            "en": "ROM node #19 sits just inland northwest of the Senay Coast.",
+            "ja": "ROMノード#19としてセネー海岸の北西内陸に配置されています。",
+            "vi": "Nút ROM #19 nằm ở vùng nội địa ngay phía tây bắc bờ biển Senay."
           },
           "characterIds": [
-            14
+            264
+          ]
+        },
+        {
+          "id": "marl_senay_coast",
+          "kind": "port",
+          "accessible": true,
+          "mapId": "BM90",
+          "x": 30.8,
+          "y": 50.0,
+          "name": {
+            "en": "Senay Coast (Port Torus)",
+            "ja": "セネー海岸",
+            "vi": "Bờ biển Senay (Cảng Torus)"
+          },
+          "note": {
+            "en": "Western coastal crossing (Map 9 — Two Paths) where Runan and Holmes first divide their armies at Port Torus and clash with Seamus’s garrison.",
+            "ja": "第9章「ふたつの道」の舞台。リュナンとホームズが軍を二分し、港の守備隊セームスと交戦する海岸線。",
+            "vi": "Bờ biển phía Tây (Màn 9 — Hai ngả đường) nơi Runan và Holmes chia quân lần đầu và giao chiến với Seamus."
+          },
+          "fact": {
+            "en": "ROM node #86 directly links the Mahl coastline to Free City Senay across the eastern pass.",
+            "ja": "ROMノード#86としてマール海岸から自由都市セネーへと続く玄関口です。",
+            "vi": "Nút ROM #86 kết nối trực tiếp vùng duyên hải Mahl với thành Senay."
+          },
+          "characterIds": [
+            158
+          ]
+        },
+        {
+          "id": "marl_west_senay",
+          "kind": "port",
+          "accessible": true,
+          "mapId": "BM106",
+          "x": 32.5,
+          "y": 61.1,
+          "name": {
+            "en": "West Senay Sea",
+            "ja": "西セネー海",
+            "vi": "Tây Biển Senay"
+          },
+          "note": {
+            "en": "Turbulent western strait (Map 13 — The Sea Serpent of Senay) where Holmes boards Maerchen’s pirate fleet and recruits Krishna.",
+            "ja": "第13章「セネー海の海蛇」の舞台。ホームズ艦隊がマーチェン海賊団を討ち、クリシュナを仲間にする海域。",
+            "vi": "Eo biển phía Tây (Màn 13 — Hải xà vùng Senay) nơi hạm đội Holmes tấn công tàu cướp Maerchen và thu phục Krishna."
+          },
+          "fact": {
+            "en": "ROM node #4 marks the maritime crossing between Port Torus, Isla Island, and the western mainland.",
+            "ja": "ROMノード#4としてトーラス港とイスラ島を結ぶ西セネー海域を示しています。",
+            "vi": "Nút ROM #4 đánh dấu hải lộ nối giữa Cảng Torus, đảo Isla và lục địa phía Tây."
+          },
+          "characterIds": [
+            87,
+            146
           ]
         }
       ],
       "characterIds": [
-        24,
-        23,
-        31,
-        25,
-        27,
+        87,
+        146,
         14,
-        145,
-        161,
-        163,
-        151,
-        168,
         129,
+        158,
         1004,
-        1011,
-        1012,
+        264,
         1008
       ]
     },
     {
       "id": "reeve",
       "overlay": "world/regions/GM01.webp",
-      "x": 44,
-      "y": 21,
+      "x": 68,
+      "y": 49,
       "viewport": {
-        "x": 24,
-        "y": 9,
-        "w": 38,
-        "h": 21
+        "x": 54,
+        "y": 36,
+        "w": 28,
+        "h": 29
       },
-      "chapters": "Maps 24, 26A/B, 35–37",
+      "chapters": "Maps 24–26, 34–37",
       "name": {
         "en": "Kingdom of Reeve",
         "ja": "リーヴェ王国",
@@ -1164,49 +1191,102 @@
       },
       "factionId": "reeve",
       "summary": {
-        "en": "Homeland of Prince Runan and the royal house of Reeve, spanning Razelia, the River of Reeve, Rimne, Reeve Palace, and the Holy Water Shrine.",
-        "ja": "リュナンとグラムド王家の故国。ラゼリア、リーヴェの大河、リムネー、リーヴェ王宮、水の神殿を擁する。",
-        "vi": "Cố quốc của Vương tử Runan và hoàng tộc Reeve, trải dài từ Razelia, Đại hà Reeve, Thị trấn Rimne đến Hoàng cung Reeve và Thần điện Nước."
+        "en": "Homeland of Prince Runan and the royal house of Reeve in the eastern mainland, spanning Zemselia, Fort Halpha, Razelia, the River of Reeve, Reeve Palace, Holy Water Shrine, Rimne, and Ruins of Norzelia.",
+        "ja": "リュナン王子の故郷ラゼリアを含むリーヴェ王国領。ゼムセリア・ハルファ砦・ラゼリア・リーヴェの川・リーヴェ王宮・水の神殿・リムネー・ノルゼリアまでを網羅する東部本土。",
+        "vi": "Quê hương của Hoàng tử Runan và hoàng tộc Reeve ở lục địa phía Đông, trải dài từ Zemselia, Pháo đài Halpha, Razelia, Sông Reeve, Hoàng cung Reeve, Thánh thủy từ đường, Rimne tới Phế tích Norzelia."
       },
       "facts": [
         {
-          "en": "Historically led by the House of Reeve and Grand Duke Gramud of Razelia until the Tragedy of Norzelia sparked continental war.",
-          "ja": "聖剣リーヴェを守護する王家とラゼリア公グラムドが治めていましたが、「ノルゼリアの悲劇」を機に帝国へ占領されました。",
-          "vi": "Do hoàng tộc Reeve và Đại Công tước Gramud xứ Razelia trị vì cho tới khi Bi kịch Norzelia châm ngòi đại chiến."
+          "en": "Across Maps 24–26A/B, Runan fights Duke Dholm at Zemselia (BM13), breaks through Zepp’s Condor Squad at Fort Halpha (Map 25, bordering Arcana Desert), and liberates Razelia (BM16/BM19).",
+          "ja": "第24〜26章でリュナン軍はゼムセリア（第24章）、ハルファ砦（第25章）、そして祖国ラゼリア（第26章A/B）を次々と解放します。",
+          "vi": "Trong các Màn 24–26A/B, Runan đánh bại Công tước Dholm tại Zemselia (BM13), vượt qua Phi đội Condor ở Pháo đài Halpha (Màn 25) rồi giải phóng cố đô Razelia (BM16/BM19)."
         },
         {
-          "en": "Map 24 (Reeve River) and Map 26A/B (Razelia) mark Runan’s homecoming campaign before uniting all forces for Capital Reeve in Map 35 & Map 37.",
-          "ja": "第24章（リーヴェの大河）と第26章（ラゼリア解放）を経て、第35章・第37章でついに王都リーヴェと水の神殿を奪還します。",
-          "vi": "Qua Màn 24 (Đại hà Reeve) và Màn 26 (giải phóng Razelia), Runan tiến về Hoàng cung Reeve (Màn 35) và rút Thánh kiếm tại Màn 37."
-        },
-        {
-          "en": "Northern ruins of Norzelia still smolder on the world map — burned two years earlier by dragonfire during the failed peace summit.",
-          "ja": "ワールドマップ北西のノルゼリアには、2年前の竜の炎の悲劇を物語る煙がいまも立ち上っています。",
-          "vi": "Phế tích Norzelia phía Bắc vẫn còn làn khói bốc lên trên bản đồ thế giới sau thảm họa hỏa long hai năm trước."
+          "en": "In the late campaign (Maps 34–37), the army crosses the River of Reeve (BM17), enters Reeve Palace (BM18), honors Norzelia’s ruins (BM29), and claims *Varunastra at the Water Shrine (BM21).",
+          "ja": "終盤第34〜37章ではリーヴェの川（第34章）・王宮（第35章）・ノルゼリア（第36章）・水の神殿（第37章）を経て聖剣バルナストラを手にします。",
+          "vi": "Giai đoạn cuối (Màn 34–37), quân đồng minh vượt Sông Reeve (BM17), tiến vào Hoàng cung (BM18), qua Phế tích Norzelia (BM29) và rút Thánh kiếm *Varunastra ở Thủy Thần điện (BM21)."
         }
       ],
       "places": [
         {
-          "id": "reeve_razelia",
-          "kind": "capital",
+          "id": "reeve_zemselia",
+          "kind": "city",
           "accessible": true,
-          "mapId": "BM16",
-          "x": 29.8,
-          "y": 24.2,
+          "mapId": "BM13",
+          "x": 59.2,
+          "y": 50.0,
           "name": {
-            "en": "Duchy & City of Razelia (Lazeria)",
-            "ja": "ラゼリア公国・王都",
-            "vi": "Công quốc & Thành phố Razelia"
+            "en": "City of Zemselia",
+            "ja": "ゼムセリア",
+            "vi": "Thành phố Zemselia"
           },
           "note": {
-            "en": "Prince Runan’s hometown, liberated across Ghost Operation (Map 26A / BM16) or The Black Scion (Map 26B / BM19).",
-            "ja": "リュナン公子の故郷。第26章A（BM16）／第26章B（BM19）で帝国総督レンツェンハイマーから解放される。",
-            "vi": "Quê hương của Vương tử Runan, được giải phóng trong Màn 26A (BM16) hoặc Màn 26B (BM19)."
+            "en": "Western frontier city and river crossing of Reeve (Map 24 — BM13) defended by Duke Dholm and later abandoned by Lentzenheimer.",
+            "ja": "第24章「リーヴェの河」の舞台となるリーヴェ西部の都。ドールム公爵が川岸防衛線を張る拠点。",
+            "vi": "Thành phố cửa ngõ phía tây Reeve (Màn 24 — BM13) do Công tước Dholm trấn thủ."
           },
           "fact": {
-            "en": "Visit house (7, 6) with Kreiss or Arkis to recruit Lina, and unlock the Guild Key Secret Shop at (19, 6) on Map 26A.",
-            "ja": "第26章Aでは(7, 6)でリナが加入し、(19, 6)の秘密の店で貴重品を購入できます。",
-            "vi": "Đưa Kreiss hoặc Arkis vào nhà (7, 6) ở Màn 26A để chiêu mộ Lina và ghé Cửa hàng Bí mật tại (19, 6)."
+            "en": "ROM node #80 sits at the western gateway into Reeve north of Fort Halpha.",
+            "ja": "ROMノード#80としてハルファ砦の北西に位置するリーヴェ側の拠点です。",
+            "vi": "Nút ROM #80 tọa lạc ngay cửa ngõ phía tây bắc dẫn vào lãnh thổ Reeve."
+          },
+          "characterIds": [
+            164,
+            175
+          ]
+        },
+        {
+          "id": "reeve_halpha",
+          "kind": "fort",
+          "accessible": true,
+          "mapId": "BM28",
+          "x": 62.5,
+          "y": 54.4,
+          "name": {
+            "en": "Fort Halpha (Halpha Keep)",
+            "ja": "ハルファ砦",
+            "vi": "Pháo đài Halpha"
+          },
+          "note": {
+            "en": "Border fortress overlooking the desert approach (Map 25 — Desert Storm) held by General Zepp and the Condor Squad; leads east into Razelia (Map 26A/B).",
+            "ja": "第25章「砂塵の嵐」の要塞拠点（Halpha Keep）。ゼップ将軍とコンドル隊を破った後、東のラゼリアへ2ルートで進軍します。",
+            "vi": "Pháo đài biên giới (Màn 25 — Halpha Keep) do Tướng Zepp và Phi đội Condor phòng ngự; sau trận này mở hai hướng tiến thẳng sang Razelia ở Màn 26."
+          },
+          "fact": {
+            "en": "ROM node #79 sits immediately west-northwest of Razelia and north of Arcana Desert.",
+            "ja": "ROMノード#79としてラゼリアのすぐ北西、アルカナ砂漠の北岸に隣接しています。",
+            "vi": "Nút ROM #79 nằm ngay phía tây bắc Razelia và sát rìa bắc Sa mạc Arcana."
+          },
+          "characterIds": [
+            171,
+            174,
+            172,
+            170,
+            173,
+            169
+          ]
+        },
+        {
+          "id": "reeve_razelia",
+          "kind": "city",
+          "accessible": true,
+          "mapId": "BM16",
+          "x": 67.5,
+          "y": 56.7,
+          "name": {
+            "en": "Duchy & City of Razelia (Lazeria)",
+            "ja": "公都ラゼリア",
+            "vi": "Công quốc & Thành Razelia (Lazeria)"
+          },
+          "note": {
+            "en": "Prince Runan’s hometown directly east of Fort Halpha, liberated via Ghost Operation (Map 26A / BM16) or The Black Scion (Map 26B / BM19).",
+            "ja": "リュナン王子の故郷（ハルファ砦の東）。第26章A「ゴースト作戦」（BM16）または第26章B「闇の使徒」（BM19）で解放されます。",
+            "vi": "Quê hương Hoàng tử Runan nằm ngay phía đông Pháo đài Halpha, được giải phóng qua Chiến dịch Bóng Ma (Màn 26A / BM16) hoặc Hậu duệ Bóng tối (Màn 26B / BM19)."
+          },
+          "fact": {
+            "en": "ROM nodes #38/#139 mark Razelia at the center-south of the Reeve basin, right east of Fort Halpha.",
+            "ja": "ROMノード#38/#139としてハルファ砦の東に並ぶ城塞都市です。",
+            "vi": "Nút ROM #38/#139 đánh dấu vị trí thành Razelia ở ngay phía đông Pháo đài Halpha."
           },
           "characterIds": [
             4,
@@ -1223,73 +1303,49 @@
           "id": "reeve_river",
           "kind": "wilds",
           "accessible": true,
-          "mapId": "BM13",
-          "x": 36.4,
-          "y": 23.8,
+          "mapId": "BM17",
+          "x": 69.2,
+          "y": 47.8,
           "name": {
             "en": "River of Reeve",
-            "ja": "リーヴェの大河",
-            "vi": "Đại hà Reeve"
+            "ja": "リーヴェの川",
+            "vi": "Sông Reeve"
           },
           "note": {
-            "en": "Wide river crossing (Map 24) guarded by Duke Dholm, marking Runan’s crossing back toward Razelia.",
-            "ja": "第24章「リーヴェの大河」。ドルム公の守備隊と砲撃を突破して故国へ戻る渡河戦。",
-            "vi": "Khúc sông lớn (Màn 24) do Công tước Dholm trấn giữ trên tuyến vượt sông trở lại Razelia."
+            "en": "Strategic river basin south of Reeve Palace (Map 34 — Total War, BM17) where Ernst makes his final stand defending Canaan’s crossing.",
+            "ja": "リーヴェ王宮の南に位置する大河（第34章「総力戦」BM17）。エルンスト将軍が最後の決戦に臨む河岸です。",
+            "vi": "Khúc sông lớn phía nam Hoàng cung Reeve (Màn 34 — Tổng lực chiến, BM17), nơi Tướng quân Ernst chiến đấu đến hơi thở cuối cùng."
           },
           "fact": {
-            "en": "All 3 houses in the NE village (Knight Crest, Miracle Charm, Magic Shield) carry rich rewards if defended quickly.",
-            "ja": "北東の3軒の民家（ナイトプルフ・守りの護符・魔よけの盾）を確実に回収しましょう。",
-            "vi": "Đừng bỏ lỡ 3 ngôi nhà góc Đông Bắc tặng Knight Crest, Miracle Charm và Magic Shield."
+            "en": "ROM node #39 sits directly on the river channel just south of Reeve Palace (node #47).",
+            "ja": "ROMノード#39としてリーヴェ王宮（#47）の南の河川上に配置されています。",
+            "vi": "Nút ROM #39 nằm ngay trên lòng sông phía nam Hoàng cung Reeve (#47)."
           },
           "characterIds": [
-            164
+            143
           ]
-        },
-        {
-          "id": "reeve_rimne",
-          "kind": "town",
-          "accessible": true,
-          "mapId": "BM20",
-          "x": 53.5,
-          "y": 26.2,
-          "name": {
-            "en": "Town of Rimne",
-            "ja": "リムネーの町",
-            "vi": "Thị trấn Rimne"
-          },
-          "note": {
-            "en": "Sanctuary town outside the Holy Water Shrine (BM20), where villagers tell of High Priest Maios and the Slayer Sword gift.",
-            "ja": "水の神殿（BM20）の門前町。マイオス司祭や姉妹シエラ・ミリアの伝承が語られ、破邪の剣を授かる街。",
-            "vi": "Thị trấn ngay trước Thần điện Nước (BM20), nơi lưu giữ chuyện về Đại tư tế Maios và thanh kiếm Slayer Sword."
-          },
-          "fact": {
-            "en": "Visit house (14, 10) for the Slayer Sword and (10, 11) for an Elixir before descending into the inner shrine.",
-            "ja": "街の民家(14, 10)で破邪の剣、(10, 11)でエリクサーを手に入れてから神殿へ突入できます。",
-            "vi": "Ghé nhà (14, 10) nhận Slayer Sword và (10, 11) nhận Elixir trước khi tiến vào điện thờ."
-          },
-          "characterIds": []
         },
         {
           "id": "reeve_palace",
           "kind": "capital",
           "accessible": true,
           "mapId": "BM18",
-          "x": 51.2,
-          "y": 21.2,
+          "x": 69.2,
+          "y": 45.6,
           "name": {
             "en": "Royal Capital & Palace of Reeve",
-            "ja": "リーヴェ王宮・王都",
-            "vi": "Kinh đô & Hoàng cung Reeve"
+            "ja": "リーヴェ王都・王宮",
+            "vi": "Vương đô & Hoàng cung Reeve"
           },
           "note": {
-            "en": "Capital fortress of the Reeve Kingdom (Map 35 — Julius...), site of Prince Julius’s tragic final farewell.",
-            "ja": "第35章「ジュリアス…」。ユリウス王子の葛藤と決断が描かれるリーヴェ王宮。",
-            "vi": "Hoàng cung vương quốc Reeve (Màn 35 — Julius...) gắn với bi kịch của Hoàng tử Julius."
+            "en": "Royal fortress of Reeve (Map 35 — Julius..., BM18) where Prince Julius wages his final battle against the coalition.",
+            "ja": "リーヴェ王国の王都（第35章「ユリウス…」BM18）。ユリウス皇子との決戦の地。",
+            "vi": "Hoàng thành Reeve (Màn 35 — Julius..., BM18), nơi diễn ra trận quyết chiến bi tráng với Hoàng tử Julius."
           },
           "fact": {
-            "en": "Northwestern barracks (2, 9) teach a second free Arena Fighter skill right beside the Map 35 Arena (1, 2).",
-            "ja": "北西(2, 9)に2つ目の無料「闘技の戦士」民家があり、隣接する闘技場(1, 2)でそのまま活用できます。",
-            "vi": "Nhà (2, 9) góc Tây Bắc dạy miễn phí kỹ năng Arena Fighter ngay sát Đấu trường (1, 2)."
+            "en": "ROM node #47 stands immediately north of the River of Reeve crossing.",
+            "ja": "ROMノード#47としてリーヴェの川を渡った北岸に建つ王宮です。",
+            "vi": "Nút ROM #47 tọa lạc ngay bờ bắc của Sông Reeve."
           },
           "characterIds": [
             10,
@@ -1301,78 +1357,76 @@
           "kind": "shrine",
           "accessible": true,
           "mapId": "BM21",
-          "x": 56.1,
-          "y": 23.5,
+          "x": 72.5,
+          "y": 41.1,
           "name": {
-            "en": "Holy Water Shrine & Sacred Sword Reeve",
-            "ja": "水の神殿・聖剣リーヴェ",
-            "vi": "Thần điện Nước & Thánh kiếm Reeve"
+            "en": "Holy Water Shrine",
+            "ja": "水の神殿",
+            "vi": "Thánh thủy từ đường"
           },
           "note": {
-            "en": "Sacred subterranean shrine (Map 37 — BM21) where Runan draws the Sacred Sword *Varunastra.",
-            "ja": "第37章「聖剣リーヴェ」。水の神殿の最奥でリュナンが聖剣バルナストラを解放する聖地。",
-            "vi": "Nội điện Thần điện Nước (Màn 37 — BM21) nơi Runan rút thanh Thánh kiếm *Varunastra."
+            "en": "Sacred subterranean shrine (Map 37 — BM21) where Runan awakens the Sacred Sword *Varunastra after rescuing Enteh and breaking Nevkha’s seal.",
+            "ja": "第37章「聖剣リーヴェ」（BM21）の舞台。ネフカを倒し聖剣バルナストラを手にする水の神殿。",
+            "vi": "Ngôi đền linh thiêng (Màn 37 — BM21) nơi Runan hạ gục Nevkha và rút thanh Thánh kiếm *Varunastra."
           },
           "fact": {
-            "en": "Runan learns the truth of his royal heritage and claims his ultimate *Yutona-resonant blade for the finale.",
-            "ja": "ここでリュナンは聖剣バルナストラを手にし、邪神との決戦へ臨みます。",
-            "vi": "Runan chính thức kế thừa Thánh kiếm *Varunastra để chuẩn bị cho trận quyết chiến."
+            "en": "ROM node #50 north of Rimne along the northern headwaters.",
+            "ja": "ROMノード#50としてリムネーの北に位置する聖域です。",
+            "vi": "Nút ROM #50 nằm ngay phía bắc thị trấn Rimne."
           },
           "characterIds": [
             239
           ]
         },
         {
+          "id": "reeve_rimne",
+          "kind": "town",
+          "accessible": true,
+          "mapId": "BM20",
+          "x": 74.2,
+          "y": 43.3,
+          "name": {
+            "en": "Town of Rimne",
+            "ja": "リムネーの町",
+            "vi": "Thị trấn Rimne"
+          },
+          "note": {
+            "en": "Sanctuary town outside the Holy Water Shrine (BM20), where townsfolk guide Runan toward Enteh and host late-game shops.",
+            "ja": "水の神殿の門前町（BM20）。終盤の補給拠点としてショップを利用できます。",
+            "vi": "Thị trấn cửa ngõ bên ngoài Thánh thủy từ đường (BM20), cung cấp cửa hàng tiếp tế chặng cuối."
+          },
+          "fact": {
+            "en": "ROM node #78 between Reeve Palace and the Ruins of Norzelia.",
+            "ja": "ROMノード#78としてリーヴェ王宮とノルゼリアの中間に位置します。",
+            "vi": "Nút ROM #78 nằm giữa Hoàng cung Reeve và Phế tích Norzelia."
+          },
+          "characterIds": []
+        },
+        {
           "id": "reeve_norzelia",
           "kind": "city",
           "accessible": true,
           "mapId": "BM29",
-          "x": 29.5,
-          "y": 14.2,
+          "x": 77.5,
+          "y": 47.8,
           "name": {
             "en": "Ruins of Norzelia",
             "ja": "ノルゼリア",
             "vi": "Phế tích Norzelia"
           },
           "note": {
-            "en": "Ruined northern city (Map 36 — City of Love & Sorrow) burned two years earlier by Guardian Dragon Mousa, where Runan and Sennet unite against Guenchaos, Rachis appears, and Enteh awakens Mousa.",
-            "ja": "第36章「愛と哀しみの都」。2年前に聖竜ミュースの炎で廃墟となった北方の都。リュナンとセネトが合流し、グエンカオスが操るラキスと戦う中でエンテがミュースを覚醒させる。",
-            "vi": "Cố đô phương Bắc (Màn 36 — Thành phố Tình yêu & Bi thương) từng bị Thánh long Mousa thiêu rụi hai năm trước, nơi Runan và Sennet hội quân đối đầu Guenchaos và Rachis trước khi Enteh thức tỉnh Mousa."
+            "en": "Ruined city (Map 36 — City of Love & Sorrow, BM29) burned two years earlier by Guardian Dragon Mousa, where Runan and Sennet unite against Guenchaos, Rachis appears, and Enteh awakens Mousa.",
+            "ja": "第36章「愛と哀しみの都」（BM29）。2年前に聖竜ミュースの炎で廃墟となった地で、リュナンとセネトが合流しエンテがミュースを覚醒させます。",
+            "vi": "Cố đô hoang tàn (Màn 36 — Thành phố Tình yêu & Bi thương, BM29) từng bị Thánh long Mousa thiêu rụi, nơi Runan và Sennet hội quân và Enteh thức tỉnh Mousa."
           },
           "fact": {
-            "en": "Drawn with rising smoke on the northern peaks; the summit massacre of Duke Gramud and Prince Arless ignited the continental war.",
-            "ja": "和平会談に臨んだグラムド公とカナン皇太子アーレスが竜の炎に倒れた悲劇の地として煙が描かれています。",
-            "vi": "Biểu tượng khói bốc nghi ngút trên đỉnh núi Bắc khắc họa nơi Đại Công tước Gramud và Thái tử Arless ngã xuống."
+            "en": "ROM node #49 due east of Rimne along the road bordering Canaan.",
+            "ja": "ROMノード#49としてリムネーの東方に位置しています。",
+            "vi": "Nút ROM #49 nằm về phía đông Rimne gần ranh giới Canaan."
           },
           "characterIds": [
             252
           ]
-        },
-        {
-          "id": "reeve_mermel",
-          "kind": "ruin",
-          "accessible": true,
-          "mapId": "BM69",
-          "x": 40.9,
-          "y": 20.4,
-          "name": {
-            "en": "Mermel Caverns",
-            "ja": "メーメル洞窟",
-            "vi": "Hang động Mermel"
-          },
-          "note": {
-            "en": "Map 16 (BM69) — Monster-infested mountain cavern in northern Reeve haunted by the Lord of Mermel; repeatable skirmish dungeon famous for rare random chests.",
-            "ja": "MAP16（BM69）— リーヴェ北部山岳にある魔物の巣窟メーメル洞窟。メーメルロードが潜み、レアアイテム入りのランダム宝箱で知られる遭遇戦ダンジョン。",
-            "vi": "Chương 16 (BM69) — Hang núi đầy quái vật ở bắc Reeve do Chúa tể Mermel trấn giữ; hầm ngục đụng độ nổi tiếng với các rương báu ngẫu nhiên hiếm."
-          },
-          "characterIds": [
-            105
-          ],
-          "fact": {
-            "en": "Defeating the Arch Mogall (*God Hand drop) permanently opens Morse Tower on the World Map.",
-            "ja": "ボスのアークモーガルを倒すと★神の拳をドロップし、モースの塔が解放されます。",
-            "vi": "Hạ trùm Arch Mogall để nhận phép *God Hand và mở khóa hoàn toàn Tháp Morse."
-          }
         }
       ],
       "characterIds": [
@@ -1383,11 +1437,18 @@
         36,
         13,
         1,
+        171,
         164,
+        143,
         116,
-        105,
+        175,
+        174,
         252,
         239,
+        172,
+        170,
+        173,
+        169,
         1006,
         1001
       ]
@@ -1395,15 +1456,15 @@
     {
       "id": "canaan",
       "overlay": "world/regions/GM12.webp",
-      "x": 70,
-      "y": 44,
+      "x": 82,
+      "y": 47,
       "viewport": {
-        "x": 56,
-        "y": 34,
-        "w": 32,
-        "h": 19
+        "x": 66,
+        "y": 31,
+        "w": 26,
+        "h": 35
       },
-      "chapters": "Maps 25, 30–31, 34",
+      "chapters": "Map 25 (Desert Frontier)",
       "name": {
         "en": "Kingdom of Canaan",
         "ja": "カナン王国",
@@ -1411,25 +1472,20 @@
       },
       "factionId": "canaan",
       "summary": {
-        "en": "Mighty eastern martial kingdom led by King Bahanuk and his Black Knights, spanning Arcana Desert, Yoda’s Dojo village, Castle Canaan, and the Bridge of Seals.",
-        "ja": "バハヌーク王と黒騎士団を擁する東方の軍事大国。アルカナ砂漠・ヨーダの道場・カナン王都・封印の橋を擁する。",
-        "vi": "Cường quốc võ đạo phương Đông dưới trướng Vua Bahanuk, trải dài từ Sa mạc Arcana qua Làng 9 Võ Đường của Yoda, Hoàng thành Canaan đến Cầu Phong Ấn."
+        "en": "Southeastern imperial domain spanning the shifting dunes of Arcana Desert up to the distant Royal Capital of Canaan.",
+        "ja": "アルカナ砂漠の砂丘地帯から東端のカナン王都へと至るカナン帝国の領土。",
+        "vi": "Lãnh thổ Đế quốc Canaan ở phía Đông, trải dài từ Sa mạc Arcana tới Kinh đô Canaan ở cực đông lục địa."
       },
       "facts": [
         {
-          "en": "Across the Arcana Desert (Map 25) lie 10 buried treasures plus a hidden desert Secret Shop selling rare staves.",
-          "ja": "アルカナ砂漠（第25章）には10個の財宝が埋まっており、秘密の店では召喚やワープ等の貴重な杖を販売しています。",
-          "vi": "Sa mạc Arcana (Màn 25) chôn giấu 10 kho báu cùng Cửa hàng Bí mật bán các loại gậy phép hiếm."
+          "en": "Runan’s army traverses Arcana Desert and uncovers its 10 buried desert treasures after confronting Fort Halpha in Map 25.",
+          "ja": "第25章ではアルカナ砂漠一帯で10箇所の埋蔵宝を入手できます。",
+          "vi": "Ở Màn 25, quân Runan tìm thấy 10 kho báu chôn vùi dưới lớp cát của Sa mạc Arcana."
         },
         {
-          "en": "Yoda’s mountain village (Map 30 — BM76) houses 9 free Skill Dojos teaching the game’s rarest mastery arts, including Dragon/Earth/Heaven Saint, Awareness, and Continue.",
-          "ja": "第30章（BM76）の村には全9軒の無料スキル道場があり、聖星系スキルや見切り・連続などの奥義を習得できます。",
-          "vi": "Ngôi làng ở Màn 30 (BM76) có tới 9 võ đường dạy miễn phí các kỹ năng tối thượng như Hộ Tinh, Awareness và Continue."
-        },
-        {
-          "en": "Inside Castle Canaan’s town (Map 31 — BM79), houses (6, 8) & (17, 7) conceal the ONLY Secret Shop in TearRing Saga selling Dark Magic tomes.",
-          "ja": "第31章（BM79）の民家(6, 8)・(17, 7)は、作中で唯一「闇魔法」を購入できる秘密の店です。",
-          "vi": "Màn 31 (BM79) cất giữ Cửa hàng Bí mật DUY NHẤT bán sách phép Hắc ám tại nhà (6, 8) và (17, 7)."
+          "en": "The Royal Capital of Canaan (ROM node #54) lies at the far eastern edge and is never visited directly in the playable campaign; Canaan’s commanders fight across Reeve, Salia, and Fort Halpha.",
+          "ja": "カナン王都（ROMノード#54）は本土最東端に位置し、本編で直接移動先となることはありません。",
+          "vi": "Kinh đô Canaan (nút ROM #54) nằm ở rìa cực đông và không thể hành quân tới trực tiếp trong chiến dịch chính."
         }
       ],
       "places": [
@@ -1438,54 +1494,48 @@
           "kind": "wilds",
           "accessible": true,
           "mapId": "BM28",
-          "x": 62.8,
-          "y": 44.5,
+          "x": 70.8,
+          "y": 61.1,
           "name": {
-            "en": "Arcana Desert & Fort Halfa",
-            "ja": "アルカナ砂漠・ハルファ砦",
-            "vi": "Sa mạc Arcana & Pháo đài Halfa"
+            "en": "Arcana Desert",
+            "ja": "アルカナ砂漠",
+            "vi": "Sa mạc Arcana"
           },
           "note": {
-            "en": "Arid western border desert (Map 25 — Desert Storm) hiding 10 buried treasures and a desert Secret Shop.",
-            "ja": "第25章「砂嵐」。10個の埋もれた財宝と秘密の店が存在するカナンの西端砂漠。",
-            "vi": "Vùng sa mạc biên giới (Màn 25 — Bão cát sa mạc) cất giấu 10 kho báu chôn dưới cát và Cửa hàng Bí mật."
+            "en": "Sun-baked desert south of Fort Halpha (Map 25 — BM28) hiding 10 buried desert treasures and Rebecca’s route.",
+            "ja": "ハルファ砦の南に広がる砂漠地帯（第25章 BM28）。10個の埋蔵宝やレベッカゆかりの地。",
+            "vi": "Sa mạc nắng cháy phía nam Pháo đài Halpha (Màn 25 — BM28), nơi ẩn giấu 10 kho báu dưới cát và gắn với Rebecca."
           },
           "fact": {
-            "en": "Recruit Rebecca/Letena cleanly and use flyers or Desert Fighters to unearth all 10 hidden tiles before seizing Zepp’s fort.",
-            "ja": "制圧前に飛行系や「砂漠の戦士」持ちで10箇所の砂漠財宝と(2, 21)の秘密の店を回りましょう。",
-            "vi": "Dùng quân bay hoặc Desert Fighter đào hết 10 ô cát trước khi chiếm thành của Zepp."
+            "en": "ROM node #48 sits on the southern desert headland between Razelia and Granada.",
+            "ja": "ROMノード#48としてラゼリア〜グラナダ間の砂漠半島に位置します。",
+            "vi": "Nút ROM #48 nằm trên vùng sa mạc giữa Razelia và Granada."
           },
           "characterIds": [
-            70,
-            171,
-            174,
-            172,
-            170,
-            173,
-            169
+            70
           ]
         },
         {
           "id": "canaan_capital",
           "kind": "capital",
-          "accessible": true,
-          "mapId": "BM17",
-          "x": 69.5,
-          "y": 44.1,
+          "accessible": false,
+          "mapId": null,
+          "x": 85.8,
+          "y": 38.9,
           "name": {
             "en": "Royal Capital & Castle Canaan",
-            "ja": "カナン王都",
-            "vi": "Kinh đô & Hoàng thành Canaan"
+            "ja": "カナン王都・カナン城",
+            "vi": "Kinh đô & Thành Canaan"
           },
           "note": {
-            "en": "Grand martial citadel of King Bahanuk (Map 34 — Total War) where Hagar joins and the eastern campaign reaches its climax.",
-            "ja": "第34章「総力戦」。バハヌーク王の居城であり、カナン決戦が繰り広げられる王都。",
-            "vi": "Kinh đô võ đạo của Vua Bahanuk (Màn 34 — Tổng lực chiến), nơi Hagar gia nhập giữa chiến trường ác liệt."
+            "en": "Inaccessible: eastern seat of Emperor Bahanuk, Crown Prince Barker, Julius, Sennet, Neyfa, and the Three Stars of Canaan; never directly entered on the world map.",
+            "ja": "進入不可：バハヌーク皇帝と三ツ星・セネト・ネイファらの故郷である帝国首都。ワールドマップの移動先としては開放されません。",
+            "vi": "Chưa thể tới: kinh đô phương Đông của Hoàng đế Bahanuk, Tam Tinh Canaan, Sennet và Neyfa; không mở điểm hành quân trên bản đồ thế giới."
           },
           "fact": {
-            "en": "Hold Mintz alive until Hagar spawns on Turn 10 so Mintz can recruit the armored ballistician.",
-            "ja": "10ターン目に登場するハガーをミンツで説得して仲間に加えられます。",
-            "vi": "Đưa Mintz nói chuyện khi Hagar xuất hiện ở lượt 10 để thu phục pháo thủ trọng giáp này."
+            "en": "ROM node #54 at the far eastern coast, corresponding to cut eastern routes in MG1_GMCHAP01.",
+            "ja": "ROMノード#54として大陸最東端に描かれる王都。",
+            "vi": "Nút ROM #54 tọa lạc tại vùng duyên hải cực đông lục địa."
           },
           "characterIds": [
             77,
@@ -1503,30 +1553,6 @@
             76,
             78
           ]
-        },
-        {
-          "id": "canaan_seal_bridge",
-          "kind": "shrine",
-          "accessible": true,
-          "mapId": "BM79",
-          "x": 73.2,
-          "y": 41.2,
-          "name": {
-            "en": "Bridge of Seals & Dark Magic Town",
-            "ja": "封印の橋・裏切りの町",
-            "vi": "Cầu Phong Ấn & Thị trấn Hắc Phép"
-          },
-          "note": {
-            "en": "Frontline capital approaches (Map 31 — Traitor... / BM79) where Sierra defects to Holmes and Zieg reveals his betrayal.",
-            "ja": "第31章「裏切り者…」。シエラが仲間になり、ジークの裏切りが発覚する激戦地。",
-            "vi": "Mặt trận Màn 31 (BM79 — Kẻ phản bội...) nơi Sierra gia nhập và Zieg lộ thân phận phản bội."
-          },
-          "fact": {
-            "en": "Bring the Guild Key to house (6, 8) / (17, 7) to buy rare Dark Magic tomes sold nowhere else.",
-            "ja": "民家(6, 8)・(17, 7)で「ギルドの鍵」を使うと闇魔法の秘密の店が開きます。",
-            "vi": "Mang Guild Key vào nhà (6, 8) / (17, 7) để mua các quyển phép Hắc ám độc quyền."
-          },
-          "characterIds": []
         }
       ],
       "characterIds": [
@@ -1534,19 +1560,13 @@
         28,
         70,
         47,
-        171,
         179,
         147,
         79,
         63,
-        174,
-        172,
         148,
         80,
-        170,
-        173,
         133,
-        169,
         48,
         1009,
         76,
@@ -1556,15 +1576,15 @@
     {
       "id": "leda",
       "overlay": "world/regions/GM22.webp",
-      "x": 67,
-      "y": 57,
+      "x": 31,
+      "y": 20,
       "viewport": {
-        "x": 56,
-        "y": 48,
-        "w": 28,
-        "h": 20
+        "x": 16,
+        "y": 9,
+        "w": 30,
+        "h": 22
       },
-      "chapters": "Maps 12, 20–21, Fort Ligria",
+      "chapters": "Maps 16, 20–21",
       "name": {
         "en": "Kingdom of Leda",
         "ja": "レダ王国",
@@ -1572,49 +1592,127 @@
       },
       "factionId": "leda",
       "summary": {
-        "en": "Southeastern kingdom of Erial’s mountains, Fort Ligria, the Valley of Leda & Mt. Kranion, and Leda’s royal heritage tied to the Maidens of Yutona.",
-        "ja": "エリアル山とリグリア砦、魔竜クラニオンが暴れるレダの谷、そしてユトナの巫女ゆかりのレダ王国を擁する南東地域。",
-        "vi": "Vương quốc Đông Nam với Đèo núi Erial, Pháo đài Ligria, Thung lũng Leda & Núi Kranion gắn liền với huyết mạch các Thánh nữ Yutona."
+        "en": "Northwestern mountain realms of Istoria, Erial, and the Kingdom of Leda, spanning Mermel Caverns, Fort Ligria, Erial Mountain Pass, and Mt. Kranion.",
+        "ja": "大陸北西の山岳地帯に広がるレダ王国・エリアル・イストリア周辺。メーメル洞窟、リグリア砦、エリアル山道、そして魔竜クラニオンが巣食うレダの谷を含む地域。",
+        "vi": "Vùng núi Tây Bắc gồm vương quốc Leda, Erial và Istoria, trải từ Hang Mermel, Pháo đài Ligria, Đèo Erial tới Thung lũng Leda & Núi Kranion."
       },
       "facts": [
         {
-          "en": "Includes Erial’s border pass (Map 20), Fort Ligria (BM72 — shopkeeper 50% discount trade-off & Guild Key forge), and Valley of Leda (Map 21).",
-          "ja": "第20章のエリアル山、半額ショップ店員や鍛冶屋で有名なリグリア砦（BM72）、第21章のレダの谷（クラニオン戦）が含まれます。",
-          "vi": "Bao gồm Đèo Erial (Màn 20), Pháo đài Ligria (BM72 — thợ rèn Guild Key & giảm giá 50%) và Thung lũng Leda (Màn 21)."
+          "en": "Ledan Pegasus Knights Martel, Verna, and Frau hail from this northern realm, while Sage Alfred sheltered Princess Tia and Prince Sennet after Kranion’s earlier assault.",
+          "ja": "ペガサス三姉妹や大賢者アルフレッドゆかりの地であり、魔竜クラニオンに焼き払われたレダ王国の爪痕が残ります。",
+          "vi": "Quê hương của ba chị em Kỵ sĩ Thiên mã và gắn liền với biến cố Rồng Đất Kranion từng tàn phá vương quốc Leda."
         },
         {
-          "en": "On Map 21 at the Valley of Leda, Holmes and Verna face Earth Dragon Kranion and Emperor Guenchaos.",
-          "ja": "第21章ではヴァーナとホームズ隊が魔竜クラニオンおよびグエンカオスと激突します。",
-          "vi": "Ở Màn 21 tại Thung lũng Leda, Holmes cùng Verna đối đầu Ma Long Kranion và Hoàng đế Guenchaos."
-        },
-        {
-          "en": "Sennet — rightful heir linked to Leda and Canaan — originally had a planned campaign listed in MG1_GMCHAP01 before arriving in the finale.",
-          "ja": "セネトは元々MG1_GMCHAP01で専用ルートが予定されていた王位継承者です。",
-          "vi": "Hoàng tử Sennet vốn có tuyến truyện riêng trong dữ liệu cắt MG1_GMCHAP01 trước khi hợp quân ở màn cuối."
+          "en": "Holmes’s squad fights through Mermel Caverns (Map 16), Fort Ligria (BM72), Erial Pass (Map 20), and Leda Valley (Map 21) in the northwest highlands.",
+          "ja": "ホームズ隊は北西高地でメーメル洞窟（第16章）・リグリア砦（BM72）・エリアル山道（第20章）・レダの谷（第21章）を攻略します。",
+          "vi": "Quân Holmes chinh chiến qua Hang Mermel (Màn 16), Pháo đài Ligria (BM72), Đèo Erial (Màn 20) và Thung lũng Leda (Màn 21)."
         }
       ],
       "places": [
+        {
+          "id": "leda_istoria",
+          "kind": "city",
+          "accessible": false,
+          "mapId": null,
+          "x": 22.5,
+          "y": 25.6,
+          "name": {
+            "en": "Castle Istoria",
+            "ja": "イストリア",
+            "vi": "Thành Istoria"
+          },
+          "note": {
+            "en": "Inaccessible: allied kingdom of Istoria in the far northwest, referenced when Princess Tia travels toward Erial and Leda.",
+            "ja": "進入不可：大陸北西端のイストリア王国。ティーエ王女の足取りとともに語られますが、ワールドマップでは立ち入れません。",
+            "vi": "Chưa thể tới: vương quốc đồng minh Istoria ở cực Tây Bắc, được nhắc tới trong hành trình của Công chúa Tia."
+          },
+          "fact": {
+            "en": "ROM node #103 west of Erial in the northwestern highlands.",
+            "ja": "ROMノード#103としてエリアルの西方に配置されています。",
+            "vi": "Nút ROM #103 nằm phía tây Erial trên cao nguyên Tây Bắc."
+          },
+          "characterIds": []
+        },
+        {
+          "id": "leda_erial",
+          "kind": "town",
+          "accessible": false,
+          "mapId": null,
+          "x": 29.2,
+          "y": 25.6,
+          "name": {
+            "en": "Town of Erial",
+            "ja": "エリアル",
+            "vi": "Thành Erial"
+          },
+          "note": {
+            "en": "Inaccessible: highland domain of Lord Temujin and his daughter Katrina, where Sennet and Neyfa grew up after fleeing Canaan.",
+            "ja": "進入不可：テムジン卿とカトリーナが治める高地領。セネトとネイファが密かに育てられた地です。",
+            "vi": "Chưa thể tới: lãnh địa cao nguyên Erial của Tướng quân Temujin và Katrina, nơi Sennet và Neyfa lớn lên."
+          },
+          "fact": {
+            "en": "ROM node #102 sits just southwest of Leda’s capital valley.",
+            "ja": "ROMノード#102としてレダの谷の南西に位置しています。",
+            "vi": "Nút ROM #102 nằm ngay phía tây nam Thung lũng Leda."
+          },
+          "characterIds": [
+            127,
+            81
+          ]
+        },
+        {
+          "id": "leda_kranion",
+          "kind": "capital",
+          "accessible": true,
+          "mapId": "BM102",
+          "x": 29.2,
+          "y": 14.4,
+          "name": {
+            "en": "Valley & Castle of Leda (Mt. Kranion)",
+            "ja": "レダの谷・レダ王城",
+            "vi": "Thung lũng & Hoàng thành Leda (Núi Kranion)"
+          },
+          "note": {
+            "en": "Sacred northern valley (Map 21 — The Demon Dragon Kranion) where Verna joins, Tia, Sennet, and Alfred arrive as allies, and Earth Dragon Kranion is slain.",
+            "ja": "第21章「魔竜クラニオン」の舞台。フェルナ加入やティーエ・セネト・アルフレッド救援とともに魔竜クラニオンを討つレダの王城周辺。",
+            "vi": "Thung lũng hoàng gia phía bắc (Màn 21 — Ma long Kranion) nơi Verna gia nhập cùng sự chi viện của Tia, Sennet và Alfred."
+          },
+          "fact": {
+            "en": "ROM nodes #5/#171 mark Leda’s northernmost citadel beside the scarred volcanic valley.",
+            "ja": "ROMノード#5/#171として大陸北西の最深部に位置します。",
+            "vi": "Nút ROM #5/#171 đánh dấu cố đô cực bắc của xứ Leda."
+          },
+          "characterIds": [
+            83,
+            72,
+            34,
+            15,
+            49,
+            73,
+            254
+          ]
+        },
         {
           "id": "leda_frontier_pass",
           "kind": "wilds",
           "accessible": true,
           "mapId": "BM25",
-          "x": 59.5,
-          "y": 49.2,
+          "x": 34.2,
+          "y": 21.1,
           "name": {
-            "en": "Erial Mountain Pass",
-            "ja": "エリアル山・国境戦",
-            "vi": "Đèo núi Erial"
+            "en": "Erial Mountain Pass & Caverns",
+            "ja": "エリアル山道・洞窟",
+            "vi": "Đèo núi & Hang động Erial"
           },
           "note": {
-            "en": "Rocky border approach (Map 20 — Frontier Battle) leading Holmes’s brigade into Leda & Erial.",
-            "ja": "第20章「国境の戦い」。エリアル山を越えてレダ方面へ踏み込む山岳戦。",
-            "vi": "Trận đánh đèo núi biên giới (Màn 20) mở đường cho hải đoàn Holmes tiến vào Leda."
+            "en": "Mountain approach (Map 20 — Frontier Battle) fought by Holmes’s brigade through dark magic ambushes to enter Leda.",
+            "ja": "第20章「辺境の戦い」の舞台。レダへの進軍路を守る魔物と暗黒魔道士の包囲網。",
+            "vi": "Tuyến đường đèo núi (Màn 20 — Trận chiến biên thùy) dẫn quân Holmes tiến vào Leda."
           },
           "fact": {
-            "en": "Watch for long-range siege threats and monster ambushes along the narrow Erial ridges.",
-            "ja": "山岳の狭路を活かして魔物群の進軍を食い止める防衛拠点です。",
-            "vi": "Địa hình đèo núi hẹp đòi hỏi đội hình giữ vị trí chặt trước quái vật."
+            "en": "Matches ROM nodes #84/#101/#148 directly northeast of Erial and Fort Ligria.",
+            "ja": "ROMノード#84/#101/#148としてエリアル〜レダ間を結ぶ山道です。",
+            "vi": "Khớp các nút ROM #84/#101/#148 giữa Erial và Thung lũng Leda."
           },
           "characterIds": [
             84
@@ -1625,83 +1723,49 @@
           "kind": "fort",
           "accessible": true,
           "mapId": "BM72",
-          "x": 63.2,
-          "y": 54.5,
+          "x": 35.8,
+          "y": 25.6,
           "name": {
-            "en": "Fort Ligria (Erial)",
+            "en": "Fort Ligria",
             "ja": "リグリア砦",
-            "vi": "Pháo đài Ligria (Erial)"
+            "vi": "Pháo đài Ligria"
           },
           "note": {
-            "en": "Garrison fortress (BM72) famous for its 50% discount shopkeeper offer and Master/Guild forging.",
-            "ja": "リグリア砦（BM72）。半額ショップ店員イベント（終盤まで2名離脱）と貴重な鍛冶イベントが発生。",
-            "vi": "Pháo đài (BM72) nổi tiếng với sự kiện thương nhân giảm giá 50% và lò rèn vật phẩm quý."
+            "en": "Highland garrison fortress (BM72) famous for its 50% discount shopkeeper support offer, Arena, and Master/Guild forging.",
+            "ja": "半額ショップ支援イベントや闘技場、各種鍛冶が利用可能な拠点（BM72）。",
+            "vi": "Pháo đài chiến lược (BM72) nổi tiếng với sự kiện chủ tiệm giảm giá 50%, Đấu trường và rèn vũ khí."
           },
           "fact": {
-            "en": "Sending two unneeded units to work the Armory & Item Shop grants permanent 50% discounts — or forge Thief’s Dagger + Bridge Key into a Guild Key.",
-            "ja": "不要な仲間を店員にすると武器屋・道具屋が半額になるほか、ギルドの鍵の合成もここで行えます。",
-            "vi": "Cử 2 nhân vật làm thuê để mở ưu đãi giảm giá 50% vĩnh viễn hoặc rèn Thief’s Dagger + Bridge Key thành Guild Key."
+            "en": "ROM node #112 positioned between Erial, Erial Mountain Pass, and Mermel Caverns.",
+            "ja": "ROMノード#112としてエリアル東方の要衝に建っています。",
+            "vi": "Nút ROM #112 án ngữ giao điểm giữa Erial, Đèo Erial và Hang Mermel."
           },
-          "characterIds": [
-            81
-          ]
+          "characterIds": []
         },
         {
-          "id": "leda_kranion",
+          "id": "leda_mermel",
           "kind": "wilds",
           "accessible": true,
-          "mapId": "BM102",
-          "x": 66.9,
-          "y": 55.9,
+          "mapId": "BM69",
+          "x": 40.8,
+          "y": 21.1,
           "name": {
-            "en": "Valley of Leda & Mt. Kranion",
-            "ja": "レダの谷・クラニオン",
-            "vi": "Thung lũng Leda & Núi Kranion"
+            "en": "Mermel Caverns",
+            "ja": "メーメルの洞窟",
+            "vi": "Hang Mermel"
           },
           "note": {
-            "en": "Dragon-scarred highland valley (Map 21) where Earth Dragon Kranion descends and Pegasus Knight Verna joins.",
-            "ja": "第21章「魔竜クラニオン」。魔竜クラニオンが出現し、ヴァーナが駆け付けるレダの谷。",
-            "vi": "Thung lũng núi lửa (Màn 21) nơi Ma Long Kranion giáng thế và kỵ sĩ Verna chi viện."
+            "en": "Monster-infested cavern (Map 16 — Monsters from the Darkness) haunted by the Lord of Mermel; repeatable skirmishes let Holmes’s army farm weapons and EXP.",
+            "ja": "第16章「闇からの使者」の舞台。メーメルの主と魔物が潜み、反復出撃で経験値・アイテム稼ぎが可能な洞窟。",
+            "vi": "Hang động đầy ma vật (Màn 16) nơi Chúa tể Mermel ẩn náu và cho phép luyện quân nhiều lần."
           },
           "fact": {
-            "en": "Bring strong magic or Dragon-effective weapons; Kranion’s Dragonscale and Breath ignore low-RES tanks.",
-            "ja": "クラニオンは極めて硬いため魔法攻撃や特効兵器での集中突破が不可欠です。",
-            "vi": "Kranion có giáp rất cao — hãy tập trung hỏa lực phép thuật và vũ khí khắc rồng."
+            "en": "ROM nodes #10/#157 sit due east of Erial Pass on the northern border.",
+            "ja": "ROMノード#10/#157としてエリアル山道東方の洞窟に配置されています。",
+            "vi": "Nút ROM #10/#157 nằm ở phía đông Đèo Erial dọc rặng núi bắc."
           },
           "characterIds": [
-            72,
-            34,
-            15,
-            73,
-            254
-          ]
-        },
-        {
-          "id": "leda_palace",
-          "kind": "capital",
-          "accessible": false,
-          "mapId": null,
-          "x": 78.2,
-          "y": 62.8,
-          "name": {
-            "en": "Royal Palace & Harbor of Leda",
-            "ja": "レダ王宮",
-            "vi": "Hoàng cung & Cảng Leda"
-          },
-          "note": {
-            "en": "Inaccessible: royal court and sacred harbor of Leda, seat of Princess Tia and Prince Sennet's royal lineage, never directly visited in the playable campaign.",
-            "ja": "進入不可：ティーエとセネトの王家が治めるレダの王宮と王港。本編の移動先には含まれていません。",
-            "vi": "Chưa thể tới: hoàng cung và hải cảng thiêng liêng của hoàng tộc Leda (quê hương công chúa Tia và hoàng tử Sennet)."
-          },
-          "fact": {
-            "en": "Sennet and Tia's late arrival in Map 40 bearing complete Sacred Weapons reflects Leda's distant campaign in the east.",
-            "ja": "セネトとティーエが最終章で聖剣を携えて合流するのは、彼らが西方とは別に東方で戦っていたためです。",
-            "vi": "Việc Sennet và Tia gia nhập ở màn cuối cùng bộ Thánh kiếm hoàn chỉnh phản ánh mặt trận riêng của họ ở phương đông."
-          },
-          "characterIds": [
-            83,
-            20,
-            49
+            105
           ]
         }
       ],
@@ -1709,25 +1773,26 @@
         83,
         72,
         34,
-        20,
         15,
         84,
         49,
         73,
+        127,
         254,
+        105,
         81
       ]
     },
     {
       "id": "zoa",
       "overlay": "world/regions/GM02.webp",
-      "x": 68,
-      "y": 22,
+      "x": 62,
+      "y": 15,
       "viewport": {
-        "x": 52,
-        "y": 9,
-        "w": 39,
-        "h": 33
+        "x": 51,
+        "y": 8,
+        "w": 22,
+        "h": 17
       },
       "chapters": "Maps 38–40",
       "name": {
@@ -1737,20 +1802,20 @@
       },
       "factionId": "zoa",
       "summary": {
-        "en": "Northeastern imperial heartland from the City of Zemselia to the Temple of Fire, Corridor of Darkness, and the Inner Temple of Gerxel for the final merged campaign.",
-        "ja": "ゼムセリアの都から火の神殿・暗黒の回廊・邪神ガーゼルの祭壇へと至る北東の帝国中枢。合流した全軍の最終決戦地。",
-        "vi": "Trung tâm Đế quốc Zoa ở Đông Bắc từ Thành phố Zemselia đến Thần điện Lửa, Hành lang Bóng tối và Tế đàn Gerxel của trận quyết chiến cuối cùng."
+        "en": "Far northern mountain citadel of Zoa & Mt. Cielo — encompassing the Temple of Fire, Corridor of Darkness, and Inner Temple of Gerxel for the final merged campaign.",
+        "ja": "最北の霊峰・暗黒神殿領域。火の神殿・暗黒の回廊・邪神ガーゼルの祭壇へと続く合流軍の最終決戦地。",
+        "vi": "Khu thánh địa núi Bắc cực hạn (Đế quốc Zoa & Đỉnh Cielo), gồm Thần điện Lửa, Hành lang Bóng tối và Tế đàn Tà thần Gerxel của ba trận cuối cùng."
       },
       "facts": [
         {
-          "en": "Centuries of persecution drove the Zoan tribe into these harsh northern peaks, fueling Emperor Guenchaos’s pact to awaken Gerxel.",
-          "ja": "迫害されたゾーアの民が北東の過酷な地で生き延びた歴史が、グエンカオスによる邪神復活の原点となりました。",
-          "vi": "Lịch sử bị xua đuổi lên vùng núi Đông Bắc khắc nghiệt khiến Hoàng đế Guenchaos lập giao ước hồi sinh Tà thần Gerxel."
+          "en": "Persecuted Zoans retreated into these jagged northern peaks, fueling Emperor Guenchaos’s centuries-long scheme to resurrect Evil God Gerxel.",
+          "ja": "迫害されたゾーアの民が北方の過酷な霊峰に潜み、グエンカオスによる邪神復活の舞台となりました。",
+          "vi": "Lịch sử bị xua đuổi lên dãy núi Bắc hiểm trở khiến Guenchaos nuôi mộng hồi sinh Tà thần Gerxel tại đây."
         },
         {
-          "en": "Following the battle at Norzelia (Map 36) and the Holy Water Shrine (Map 37), the final march storms Map 38 (Temple of Fire), Map 39 (Corridor of Darkness), and Map 40 (Inner Temple of Gerxel).",
-          "ja": "第36章ノルゼリアと第37章聖水の祠を経て、第38章火の神殿・第39章暗黒の回廊・第40章ガーゼル祭壇の連続決戦へ突入します。",
-          "vi": "Sau trận Norzelia (Màn 36) và Thánh thủy từ đường (Màn 37), đại quân tiến thẳng vào Màn 38 (Đền Lửa), Màn 39 (Hành lang Bóng tối) và Màn 40 (Tế đàn Gerxel)."
+          "en": "After winning at Norzelia (Map 36) and Holy Water Shrine (Map 37), the merged coalition storms Map 38 (Temple of Fire), Map 39 (Corridor of Darkness), and Map 40 (Inner Temple of Gerxel).",
+          "ja": "第36章ノルゼリア・第37章水の神殿を経て、全軍合流のまま第38章火の神殿・第39章暗黒の回廊・第40章ガーゼル祭壇の最終3連戦へ挑みます。",
+          "vi": "Sau Màn 36 Norzelia và Màn 37 Thủy Thần điện, liên quân tiến thẳng vào Màn 38 (Đền Lửa), Màn 39 (Hành lang Bóng tối) và Màn 40 (Tế đàn Gerxel)."
         },
         {
           "en": "In Map 40, all four heroes bearing *Yutona Sacred Swords (Runan, Holmes, Sennet, Tia) unite to shatter Gerxel’s dark barrier.",
@@ -1759,33 +1824,6 @@
         }
       ],
       "places": [
-        {
-          "id": "zoa_zemselia",
-          "kind": "city",
-          "accessible": true,
-          "mapId": null,
-          "x": 85.0,
-          "y": 37.4,
-          "name": {
-            "en": "City of Zemselia",
-            "ja": "ゼムセリアの都",
-            "vi": "Thành phố Zemselia"
-          },
-          "note": {
-            "en": "Imperial city of Zoa referenced across the eastern campaign; ruled by the house of Duke Dholm, Lentzenheimer, and Imperial forces.",
-            "ja": "東部戦線の物語で語られるゾーア帝国の都。ドールム公爵家やレンツェンハイマーをはじめとする帝国諸侯の本拠地。",
-            "vi": "Đô thành của Đế quốc Zoa được nhắc tới suốt chiến dịch phương Đông, nơi đóng giữ của gia tộc Công tước Dholm và Lentzenheimer."
-          },
-          "fact": {
-            "en": "Following the victory at Norzelia, the coalition bypasses Zemselia’s garrisons and marches straight into Gerxel’s outer temples.",
-            "ja": "ノルゼリアの戦いを経て、同盟軍はゼムセリア方面の帝国防衛網を抜けてガーゼル神殿外郭へと進軍します。",
-            "vi": "Sau chiến thắng ở Norzelia, liên quân vượt qua tuyến phòng thủ phía Zemselia để tiến thẳng vào Thần điện Gerxel."
-          },
-          "characterIds": [
-            143,
-            175
-          ]
-        },
         {
           "id": "zoa_fire_temple",
           "kind": "shrine",
@@ -1799,14 +1837,14 @@
             "vi": "Thần điện Lửa & Ngoại thành Gerxel"
           },
           "note": {
-            "en": "Dark outer citadel (Map 38 — Fading Life) where both armies merge and rescue Kate.",
-            "ja": "第38章「消えゆく命」。ケイト救出とともに全軍が最後の神殿へと踏み込む火の神殿。",
-            "vi": "Ngoại thành Thần điện Lửa (Màn 38 — Sinh mệnh tàn phai), nơi giải cứu Kate trước trận áp chót."
+            "en": "Northern mountain temple (Map 38 — Fading Life) where both armies merge, Kate confronts Zieg’s fate, and Ezrael & Carla guard the outer threshold.",
+            "ja": "第38章「消えゆく命」の舞台。リュナン・ホームズ両軍が合流し、ケイトのイベントとともに外郭を突破する神殿。",
+            "vi": "Ngôi đền núi phía Bắc (Màn 38 — Sinh mệnh tàn phai), nơi hai đạo quân hội ngộ, giải cứu Kate và vượt qua Ezrael cùng Carla."
           },
           "fact": {
-            "en": "Send Sasha toward Kate before combat escalates; clearing Map 38 bridges straight into the Corridor of Darkness.",
-            "ja": "ケイトとの再会イベントとともに邪神神殿の外郭を突破します。",
-            "vi": "Đưa Sasha lại gần Kate để giải cứu cô an toàn trước khi tiến sâu vào hầm ngầm."
+            "en": "Western peak temple complex in the northern mountain range leading toward the Inner Temple of Gerxel.",
+            "ja": "北部山脈の西側神殿アイコンに位置し、邪神の本殿へと続きます。",
+            "vi": "Quần thể đền thờ phía tây trên đỉnh núi Bắc mở đường vào Nội điện Gerxel."
           },
           "characterIds": [
             156,
@@ -1819,22 +1857,22 @@
           "kind": "wilds",
           "accessible": true,
           "mapId": "BM31",
-          "x": 62.5,
-          "y": 19.5,
+          "x": 61.5,
+          "y": 16.0,
           "name": {
             "en": "Corridor of Darkness",
             "ja": "暗黒の回廊",
             "vi": "Hành lang Bóng tối"
           },
           "note": {
-            "en": "Subterranean labyrinth (Map 39 — Within the Darkness...) guarded by Zieg’s final shadow knights and dark bishops.",
-            "ja": "第39章「暗黒の中で…」。ジークとの最終決着と暗黒司祭が待ち受ける地下回廊。",
+            "en": "Subterranean labyrinth (Map 39 — Within the Darkness...) guarded by Zieg’s shadow knights and status-staff bishops.",
+            "ja": "第39章「暗黒の中で…」の地下回廊。ジークとの決着と暗黒司祭たちの妨害が待つ難所。",
             "vi": "Mê cung ngầm (Màn 39) nơi giải quyết ân oán cuối cùng với Zieg trước cửa Tế đàn."
           },
           "fact": {
-            "en": "Watch for Warp sorcerers and Status staves in narrow corridors; prepare Restore and high-RES strikers.",
-            "ja": "ワープや状態異常の杖を持つ司祭が危険なため、レストの杖や高魔防ユニットが必須です。",
-            "vi": "Cẩn thận các tư tế dùng phép dịch chuyển Warp và gậy trạng thái dọc hành lang hẹp."
+            "en": "Underground passage linking the outer Temple of Fire to the Inner Temple of Gerxel.",
+            "ja": "火の神殿から最奥の祭壇へと続く地下通路。",
+            "vi": "Hành lang ngầm nối Thần điện Lửa với Nội điện Gerxel."
           },
           "characterIds": [
             12
@@ -1853,14 +1891,14 @@
             "vi": "Nội điện & Tế đàn Tà thần Gerxel"
           },
           "note": {
-            "en": "Volcanic heart of Zoa (Map 40 — Evil God and Goddess) where Runan, Holmes, Sennet, and Tia seal Evil God Gerxel.",
-            "ja": "第40章最終決戦「邪神と女神」。四人の主人公と巫女が邪神ガーゼルを封印する最深部。",
+            "en": "Volcanic northern sanctuary (Map 40 — Evil God and Goddess) where Runan, Holmes, Sennet, and Tia seal Evil God Gerxel.",
+            "ja": "第40章最終決戦「邪神と女神」。4人の英雄と4人の巫女が邪神ガーゼルを封印する最深部。",
             "vi": "Tế đàn cuối cùng (Màn 40 — Tà thần và Nữ thần) nơi 4 anh hùng và Tứ Thánh Nữ phong ấn Gerxel."
           },
           "fact": {
-            "en": "Only *Yutona-blessed Sacred Swords (Runan, Holmes, Sennet, Tia) can pierce Gerxel’s final barrier.",
+            "en": "Only *Yutona Sacred Swords (Runan, Holmes, Sennet, Tia) can pierce Gerxel’s final dark barrier.",
             "ja": "ラスボス・ガーゼルには4人の主人公が持つ聖剣による攻撃でしか決定打を与えられません。",
-            "vi": "Trùm cuối Gerxel chỉ chịu sát thương quyết định từ 4 thanh Thánh kiếm của Runan, Holmes, Sennet và Tia."
+            "vi": "Trùm cuối Gerxel chỉ chịu sát thương quyết định từ 4 thanh Thánh kiếm."
           },
           "characterIds": [
             255,
@@ -1873,11 +1911,9 @@
         156,
         12,
         162,
-        143,
         100,
         255,
         139,
-        175,
         251
       ]
     }
