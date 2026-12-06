@@ -401,6 +401,7 @@ export interface FactionEntry {
 	id: string;
 	color: string;
 	leader: string;
+	leaderIds?: number[];
 	name: LocalizedText;
 	summary: LocalizedText;
 }

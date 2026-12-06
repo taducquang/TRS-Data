@@ -1302,6 +1302,12 @@ def main() -> int:
     for f in fac_list:
         if f.get("id") == "wellt":
             errors.append("regions.json: faction has disallowed 'wellt' typo")
+        lids = f.get("leaderIds") or []
+        if not lids:
+            errors.append(f"regions.json: faction {f.get('id')} missing leaderIds")
+        for lid in lids:
+            if lid not in char_by_id:
+                errors.append(f"regions.json: faction {f.get('id')} unknown leaderId {lid}")
     for r in reg_list:
         rid = r.get("id", "?")
         if r.get("factionId") == "wellt":

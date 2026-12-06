@@ -713,7 +713,7 @@
       "overlay": "world/regions/GM10.webp",
       "x": 41,
       "y": 35,
-      "viewport": { "x": 17, "y": 20, "w": 42, "h": 31 },
+      "viewport": { "x": 16, "y": 20, "w": 43, "h": 32 },
       "chapters": "Maps 17–23",
       "name": {
         "en": "Marl & Selba Plains",
@@ -838,26 +838,49 @@
           }
         },
         {
-          "id": "marl_capital_schram",
+          "id": "marl_palace",
           "kind": "capital",
           "accessible": false,
           "mapId": null,
           "x": 22.8,
           "y": 25.4,
           "name": {
-            "en": "Marl Royal Palace, Port Marl (BM09) & Schram (Inaccessible)",
-            "ja": "マール王宮・港町マール(BM09)・シュラム（未開放）",
-            "vi": "Hoàng cung Marl, Cảng Marl (BM09) & Thành phố Schram (Chưa thể tới)"
+            "en": "Marl Royal Palace",
+            "ja": "マール王宮",
+            "vi": "Hoàng cung Marl"
           },
           "note": {
-            "en": "Inaccessible due to unfinished story scope: unused Port Marl (BM09 / MB1_MB25), Schram Guild Town (Vega & Krishna lore), and Cyril's Tale content were cut from the campaign.",
-            "ja": "未使用マップ BM09（MB1_MB25）やシュラム自治都市、シリル編の構想が未実装のため本編では進入不可。",
-            "vi": "Không thể đặt chân: Cảng Marl (BM09 trong ROM) cùng thành Schram và cốt truyện Cyril bị cắt giảm nên không mở trên bản đồ."
+            "en": "Inaccessible due to unfinished story scope: capital seat of independent Marl where Prince Richard rescues Princess Tia off-screen before allying with Runan.",
+            "ja": "未実装の別視点ルートのため進入不可。リチャード王子がティーエ王女を救出し、後にリュナン軍と同盟を結ぶ独立国マールの王都です。",
+            "vi": "Không thể đặt chân do tuyến truyện phụ diễn ra ngoài màn hình: kinh đô nơi Hoàng tử Richard giải cứu Công chúa Tia trước khi liên minh với Runan."
           },
           "fact": {
-            "en": "Port Marl (BM09) actually has a full battle map & event script (MB1_MB25) preserved inside the disc image even though the route was replaced.",
-            "ja": "港町マール(BM09)は製品版ディスク内にマップデータと会話スクリプト(MB1_MB25)が残存している没ルートです。",
-            "vi": "Cảng Marl (BM09) thực tế còn nguyên dữ liệu bản đồ và kịch bản thoại (MB1_MB25) trong đĩa game dù bị loại khỏi hành trình."
+            "en": "Visible as a fortified coastal castle northwest of Welt Island, liberated in Prince Richard's off-screen campaign.",
+            "ja": "ウェルト島北西の大陸西岸に描かれており、リチャード王子の軍勢が本編の裏で奪還します。",
+            "vi": "Hiện rõ là tòa thành ven biển Tây Bắc đảo Welt, được giải phóng trong chiến dịch ngoài màn hình của Hoàng tử Richard."
+          }
+        },
+        {
+          "id": "marl_port",
+          "kind": "port",
+          "accessible": false,
+          "mapId": null,
+          "x": 20.8,
+          "y": 40.3,
+          "name": {
+            "en": "Port Marl & Schram Guild Town",
+            "ja": "マールの港・シュラム",
+            "vi": "Cảng Marl & Thành Schram"
+          },
+          "note": {
+            "en": "Inaccessible due to unfinished story scope: unused Port Marl (BM09 / MB1_MB25), Schram (Vega & Krishna's guild town), and Cyril's Tale chapters were cut.",
+            "ja": "未使用マップ BM09（MB1_MB25）やシュラム自治都市、シリル編の構想が未実装のため本編では進入不可。",
+            "vi": "Không thể đặt chân: Cảng Marl (BM09 trong ROM), thành phố thương hội Schram và tuyến truyện Cyril bị cắt giảm khỏi chiến dịch."
+          },
+          "fact": {
+            "en": "Port Marl (BM09) still has a complete map layout and script (MB1_MB25) preserved inside the game disc even though the stage was cut.",
+            "ja": "港町マール(BM09)は製品版ディスク内にマップデータと会話スクリプト(MB1_MB25)が残存している没ステージです。",
+            "vi": "Cảng Marl (BM09) vẫn còn nguyên bản đồ và kịch bản thoại (MB1_MB25) bên trong đĩa game dù màn chơi đã bị loại bỏ."
           }
         }
       ]
@@ -867,7 +890,7 @@
       "overlay": "world/regions/GM01.webp",
       "x": 44,
       "y": 21,
-      "viewport": { "x": 22, "y": 7, "w": 40, "h": 28 },
+      "viewport": { "x": 20, "y": 7, "w": 42, "h": 28 },
       "chapters": "Maps 20–26",
       "name": {
         "en": "Kingdom of Reeve",
@@ -1038,26 +1061,72 @@
           }
         },
         {
-          "id": "reeve_razelia_balt",
+          "id": "reeve_lazeria",
           "kind": "capital",
           "accessible": false,
           "mapId": null,
-          "x": 29.6,
-          "y": 14.4,
+          "x": 22.8,
+          "y": 25.4,
           "name": {
-            "en": "Duchy of Lazeria (Razelia), Arless & Balt Fortress (Inaccessible)",
-            "ja": "ラゼリア公国・アーレス公国・バルト要塞（未開放地域）",
-            "vi": "Công quốc Lazeria (Razelia), Arless & Pháo đài Balt (Chưa thể tới)"
+            "en": "Duchy of Lazeria (Razelia)",
+            "ja": "ラゼリア公国",
+            "vi": "Công quốc Lazeria (Razelia)"
           },
           "note": {
-            "en": "Inaccessible due to unfinished story scope: Runan's home duchy of Razelia, allied Arless, King Lofal's fateful Balt Fortress, and cut maps (BM130–131) cannot be entered on the map.",
-            "ja": "リュナンの故地ラゼリアやアーレス、ロファール王散華の地バルト要塞（および未使用 BM130–131）は進入不可。",
-            "vi": "Không thể đặt chân: cố hương Lazeria của Runan, Arless, pháo đài Balt và các bản đồ cắt BM130–131 không mở trên bản đồ."
+            "en": "Inaccessible due to pre-war conquest & cut chapters: Prince Runan's homeland and allied Duchy of Arless were overrun by Zoa and Canaan before Chapter 1.",
+            "ja": "開戦前にゾーア・カナン軍に占領されたリュナンの故郷。本編では南・東方面からリーヴェ奪還へ向かうため直接進入できません。",
+            "vi": "Không thể đặt chân: quê hương của Vương tử Runan bị liên quân Zoa-Canaan đánh chiếm ngay trước Màn 1; chiến dịch tiến quân từ phía Nam nên không đi qua đây."
           },
           "fact": {
-            "en": "Balt Fortress, Lazeria, and Norzelia sit clearly drawn on the northwest ridge of the Lieberia world map, marking territories lost before Chapter 1.",
-            "ja": "ワールドマップ北西にラゼリアやバルト要塞のアイコンが描かれていますが、物語開始前に陥落したため進入不可となっています。",
-            "vi": "Các biểu tượng thành trì Lazeria và pháo đài Balt hiện rõ ở góc Tây Bắc bản đồ Lieberia, đánh dấu vùng đất thất thủ trước Màn 1."
+            "en": "Ruled by Grand Duke Gramud (Runan's father); falling here forced young Runan into a year-long siege at Granada and exile to Welt.",
+            "ja": "リュナンの父グラムド大公が治めていた地で、陥落後にリュナンはグラナダ・ウェルトへと落ち延びました。",
+            "vi": "Do Đại Công tước Gramud (cha Runan) cai quản; nơi đây thất thủ khiến Runan phải cố thủ ở Granada suốt một năm rồi rút sang Welt."
+          }
+        },
+        {
+          "id": "reeve_norzelia",
+          "kind": "city",
+          "accessible": false,
+          "mapId": null,
+          "x": 29.8,
+          "y": 24.2,
+          "name": {
+            "en": "Norzelia",
+            "ja": "ノルゼリア",
+            "vi": "Thành phố Norzelia"
+          },
+          "note": {
+            "en": "Inaccessible because the city was destroyed in dragonfire two years before the campaign during the Tragedy of Norzelia.",
+            "ja": "物語開始の約2年前に起こった「ノルゼリアの悲劇」で聖竜ミュースの炎に焼かれ灰となったため、ゲーム中に立ち寄ることはできません。",
+            "vi": "Không thể đặt chân vì thành phố đã bị thiêu rụi hoàn toàn hai năm trước đó trong biến cố “Bi kịch Norzelia”."
+          },
+          "fact": {
+            "en": "Tragedy of Norzelia: Peace talks between Duke Gramud and Canaan's Crown Prince Arless ended in catastrophe when Reeve's guardian dragon Muse burned the summit — sparking the continental war.",
+            "ja": "和平会談に臨んだグラムド公とカナン皇太子アーレスが竜の炎に呑まれた悲劇の地で、帝国との全面戦争の引き金となりました。",
+            "vi": "Bi kịch Norzelia: Cuộc đàm phán hòa bình giữa Đại Công tước Gramud và Thái tử Arless tan thành tro bụi bởi Thần long Muse, châm ngòi chiến tranh toàn lục địa."
+          }
+        },
+        {
+          "id": "reeve_balt",
+          "kind": "fort",
+          "accessible": false,
+          "mapId": null,
+          "x": 29.5,
+          "y": 14.2,
+          "name": {
+            "en": "Balt Fortress",
+            "ja": "バルト要塞",
+            "vi": "Pháo đài Balt"
+          },
+          "note": {
+            "en": "Inaccessible due to unfinished northwestern border routes & pre-game defeat: tied to King Lofal of Welt's disappearance and cut northern maps (BM130–131).",
+            "ja": "開戦前のバルト戦役（ウェルトのロファール王失踪）と北西未開放ルート（未使用 BM130–131 等）に関わる北部国境要塞です。",
+            "vi": "Không thể đặt chân do tuyến biên giới Tây Bắc bị cắt (BM130–131) và chiến dịch thất bại trước khi game bắt đầu."
+          },
+          "fact": {
+            "en": "Drawn clearly along the northern frontier peaks; both King Lofal's tragic stand and General Barbarossa's border reputation trace back to Balt Fortress.",
+            "ja": "大陸北西の山岳に要塞アイコンが描かれており、ロファール王の失踪や名将バルバロッサの武名に深く関わります。",
+            "vi": "Nằm trên dãy núi biên giới phía Bắc — nơi Vua Lofal của Welt mất tích và gắn với danh tiếng phòng thủ của Tướng Barbarossa."
           }
         }
       ]
@@ -1530,6 +1599,7 @@
       "id": "runan",
       "color": "#c0392b",
       "leader": "Runan",
+      "leaderIds": [1],
       "name": {
         "en": "Runan's Liberation Army",
         "ja": "リュナン解放軍",
@@ -1545,6 +1615,7 @@
       "id": "holmes",
       "color": "#2b6cb0",
       "leader": "Holmes",
+      "leaderIds": [37],
       "name": {
         "en": "Holmes's Sea Brigade",
         "ja": "ホームズ隊",
@@ -1560,6 +1631,7 @@
       "id": "welt",
       "color": "#2f855a",
       "leader": "Sasha / Liza",
+      "leaderIds": [5, 1002],
       "name": {
         "en": "Royal House of Welt",
         "ja": "ウェルト王家",
@@ -1575,6 +1647,7 @@
       "id": "canaan",
       "color": "#744210",
       "leader": "Bahanuk / Julius / Barbarossa",
+      "leaderIds": [179, 63, 147],
       "name": {
         "en": "Kingdom of Canaan & Black Knights",
         "ja": "カナン王国・黒騎士団",
@@ -1590,6 +1663,7 @@
       "id": "zoa",
       "color": "#6b21a8",
       "leader": "Guenchaos / Gerxel",
+      "leaderIds": [139, 255],
       "name": {
         "en": "Zoa Empire & Cult of Gerxel",
         "ja": "ゾーア帝国・ガーゼル教団",

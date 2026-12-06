@@ -1913,6 +1913,7 @@ FACTIONS_DATA = [
         "id": "runan",
         "color": "#c0392b",
         "leader": "Runan",
+        "leaderIds": [1],
         "name": {"en": "Runan's Liberation Army", "ja": "リュナン解放軍", "vi": "Quân Giải phóng Runan"},
         "summary": {
             "en": "Led by Prince Runan of Razelia/Reeve and strategist Eugen. Forms the primary liberation vanguard across Welt, Salia, Reeve, and Canaan.",
@@ -1924,6 +1925,7 @@ FACTIONS_DATA = [
         "id": "holmes",
         "color": "#2b6cb0",
         "leader": "Holmes",
+        "leaderIds": [37],
         "name": {"en": "Holmes's Sea Brigade", "ja": "ホームズ隊", "vi": "Hải đoàn Holmes"},
         "summary": {
             "en": "Led by Prince Holmes of Granada with Katri, Shigen, and veteran mercenaries. Handles naval operations, Brahd, Isla, Leda, and Morse Tower.",
@@ -1935,6 +1937,7 @@ FACTIONS_DATA = [
         "id": "welt",
         "color": "#2f855a",
         "leader": "Sasha / Liza",
+        "leaderIds": [5, 1002],
         "name": {"en": "Royal House of Welt", "ja": "ウェルト王家", "vi": "Hoàng gia Welt"},
         "summary": {
             "en": "Allied island monarchy granting Runan shelter and Princess Sasha's knights (Kate, Raffin, Lee, Esther) to repel bandit and imperial threats.",
@@ -1946,6 +1949,7 @@ FACTIONS_DATA = [
         "id": "canaan",
         "color": "#744210",
         "leader": "Bahanuk / Julius / Barbarossa",
+        "leaderIds": [179, 63, 147],
         "name": {"en": "Kingdom of Canaan & Black Knights", "ja": "カナン王国・黒騎士団", "vi": "Vương quốc Canaan & Hắc Kỵ Sĩ"},
         "summary": {
             "en": "Proud warrior nation divided by loyalty to King Bahanuk, Prince Julius, General Barbarossa, and noble knights like Neyfa, Sennet, and Mintz.",
@@ -1957,6 +1961,7 @@ FACTIONS_DATA = [
         "id": "zoa",
         "color": "#6b21a8",
         "leader": "Guenchaos / Gerxel",
+        "leaderIds": [139, 255],
         "name": {"en": "Zoa Empire & Cult of Gerxel", "ja": "ゾーア帝国・ガーゼル教団", "vi": "Đế quốc Zoa & Giáo phái Gerxel"},
         "summary": {
             "en": "Primary antagonistic empire and dark priesthood orchestrating the continental war to awaken the dark god Gerxel using the four Maidens.",

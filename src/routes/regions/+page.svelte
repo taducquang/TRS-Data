@@ -47,6 +47,7 @@
 	let showRegionOverlay = $state(true);
 	let showAllOverlays = $state(false);
 	let showPins = $state(true);
+	let showRegionFacts = $state(false);
 
 	let hoveredPlaceId = $state<string | null>(null);
 	let pinnedPlaceId = $state<string | null>(null);
@@ -175,6 +176,16 @@
 			case 'wilds':
 				return loc({ en: 'Wilds', ja: '戦場・洞窟', vi: 'Địa hình' });
 		}
+	}
+
+	function shortPlaceName(name: string): string {
+		let s = name.replace(/\s*[（(][^()（）]*[)）]\s*/g, '').trim();
+		if (s.length > 20 && s.includes(' & ')) {
+			s = s.split(' & ')[0].trim();
+		} else if (s.length > 16 && s.includes('・')) {
+			s = s.split('・')[0].trim();
+		}
+		return s;
 	}
 
 	function charRoleBadge(ch: Character): { label: string; cls: string } {
@@ -367,6 +378,22 @@
 								<span class="rounded-full bg-trs-gold-soft px-2.5 py-0.5 font-mono text-[11px] font-bold text-trs-heading">
 									{selectedRegion.chapters}
 								</span>
+								{#if selectedRegion.facts && selectedRegion.facts.length > 0}
+									<button
+										type="button"
+										onclick={() => (showRegionFacts = !showRegionFacts)}
+										class="inline-flex items-center gap-1 rounded border border-trs-border bg-trs-surface px-2 py-0.5 text-[11px] font-semibold text-trs-ink transition hover:border-trs-gold {showRegionFacts
+											? 'border-trs-gold bg-trs-gold-soft text-trs-heading'
+											: ''}"
+									>
+										<Sparkles class="size-3 text-trs-gold-strong" aria-hidden="true" />
+										<span>
+											{showRegionFacts
+												? loc({ en: 'Hide Region Facts', ja: '地域解説を隠す', vi: 'Ẩn sự thật vùng' })
+												: loc({ en: 'Show Region Facts', ja: '地域解説を表示', vi: 'Xem sự thật vùng' })}
+										</span>
+									</button>
+								{/if}
 							</div>
 							<h2 class="mt-2 font-display text-xl font-bold text-trs-heading">
 								{loc(selectedRegion.name)}
@@ -385,13 +412,40 @@
 										></span>
 										<span class="text-xs font-bold text-trs-heading">{loc(fac.name)}</span>
 									</div>
-									<div class="mt-1 text-xs text-trs-muted">
-										{loc({ en: 'Leader:', ja: '指導者:', vi: 'Thủ lĩnh:' })} {fac.leader}
+									<div class="mt-2 flex flex-wrap items-center gap-1.5">
+										<span class="text-[11px] text-trs-muted">
+											{loc({ en: 'Leaders:', ja: '指導者:', vi: 'Thủ lĩnh:' })}
+										</span>
+										{#each fac.leaderIds ?? [] as lid (lid)}
+											{@const leaderChar = charMap.get(lid)}
+											{#if leaderChar}
+												{@const lp = leaderChar.portraitPath ?? leaderChar.portraits?.[0]?.path ?? null}
+												<button
+													type="button"
+													onclick={() => (inspectedChar = leaderChar)}
+													class="inline-flex items-center gap-1.5 rounded-full border border-trs-border bg-trs-surface px-1.5 py-0.5 text-[11px] font-semibold text-trs-heading hover:border-trs-gold"
+												>
+													<PortraitBox
+														portraitId={leaderChar.portraitId}
+														portraitPath={lp}
+														alt={loc(leaderChar.name)}
+														size="xs"
+														transparentBg={Boolean((lp ?? '').includes('portraits_bf'))}
+														tone={leaderChar.rosterGroup === 'boss'
+															? 'boss'
+															: leaderChar.isPlayable
+																? 'ally'
+																: 'gold'}
+													/>
+													<span>{loc(leaderChar.name)}</span>
+												</button>
+											{/if}
+										{/each}
 									</div>
 								</div>
 							{/if}
 
-							{#if selectedRegion.facts && selectedRegion.facts.length > 0}
+							{#if showRegionFacts && selectedRegion.facts && selectedRegion.facts.length > 0}
 								<div class="space-y-2 rounded-lg border border-[#c89a3c]/50 bg-[#fdf6e2]/90 p-3">
 									<div class="flex items-center gap-1.5 text-[11px] font-bold tracking-wide text-[#6e440c] uppercase">
 										<Sparkles class="size-3.5 text-trs-gold-strong" aria-hidden="true" />
@@ -439,10 +493,10 @@
 		</section>
 
 		{#if selectedRegion}
-			<!-- Dedicated Region Map with Landmark Map Icon Pins + Named Places Showcase -->
-			<section class="grid grid-cols-1 items-start gap-6 xl:grid-cols-12">
-				<!-- Zoomed Region Map with Place Icon Pins -->
-				<div class="trs-scroll-frame overflow-hidden xl:sticky xl:top-20 xl:col-span-7">
+			<!-- Centered Region Map with Tight Place Icon Pins + Places List Directly Below -->
+			<section class="space-y-6">
+				<!-- Centered Zoomed Region Map -->
+				<div class="trs-scroll-frame mx-auto w-full max-w-4xl overflow-hidden">
 					<div class="flex flex-wrap items-center justify-between gap-2 border-b border-trs-border bg-trs-surface-alt px-4 py-3">
 						<div class="flex items-center gap-2">
 							<Compass class="size-4 text-trs-gold-strong" aria-hidden="true" />
@@ -459,7 +513,7 @@
 						</span>
 					</div>
 
-					<div class="p-3 bg-[#dfd3ae]">
+					<div class="bg-[#dfd3ae] p-3">
 						<div
 							class="relative w-full overflow-hidden rounded-lg border border-[#8f7a3e] bg-[#2b1e10] shadow-inner"
 							style="aspect-ratio: {regionViewport.w * 4} / {regionViewport.h * 3};"
@@ -491,10 +545,10 @@
 									onclick={() =>
 										(pinnedPlaceId = pinnedPlaceId === place.id ? null : place.id)}
 									style="left: {leftPct}%; top: {topPct}%;"
-									class="group absolute z-20 -translate-x-1/2 -translate-y-1/2 focus:outline-none"
+									class="group absolute z-20 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center focus:outline-none"
 								>
 									<span
-										class="flex items-center gap-1 rounded-full border p-1.5 shadow-lg transition-all {place.accessible
+										class="inline-flex size-7 shrink-0 items-center justify-center rounded-full border shadow-lg transition-all {place.accessible
 											? isActive
 												? 'scale-125 border-[#2b1e10] bg-[#c89a3c] text-[#2b1e10] ring-4 ring-[#fde68a]/70'
 												: 'border-[#2c2010] bg-[#faf5e8]/95 text-[#6e440c] hover:scale-110 hover:bg-[#f6e8c2]'
@@ -503,29 +557,29 @@
 												: 'border-dashed border-[#9e2a2b] bg-[#fdf2f0]/95 text-[#9e2a2b] hover:scale-110'}"
 									>
 										{#if place.id === 'isla_morse'}
-											<TowerControl class="size-3.5 shrink-0" aria-hidden="true" />
+											<TowerControl class="size-3.5" aria-hidden="true" />
 										{:else if place.kind === 'capital'}
-											<Crown class="size-3.5 shrink-0" aria-hidden="true" />
+											<Crown class="size-3.5" aria-hidden="true" />
 										{:else if place.kind === 'city'}
-											<Building2 class="size-3.5 shrink-0" aria-hidden="true" />
+											<Building2 class="size-3.5" aria-hidden="true" />
 										{:else if place.kind === 'town'}
-											<Home class="size-3.5 shrink-0" aria-hidden="true" />
+											<Home class="size-3.5" aria-hidden="true" />
 										{:else if place.kind === 'port'}
-											<Anchor class="size-3.5 shrink-0" aria-hidden="true" />
+											<Anchor class="size-3.5" aria-hidden="true" />
 										{:else if place.kind === 'fort'}
-											<Shield class="size-3.5 shrink-0" aria-hidden="true" />
+											<Shield class="size-3.5" aria-hidden="true" />
 										{:else if place.kind === 'shrine'}
-											<Landmark class="size-3.5 shrink-0" aria-hidden="true" />
+											<Landmark class="size-3.5" aria-hidden="true" />
 										{:else}
-											<Mountain class="size-3.5 shrink-0" aria-hidden="true" />
+											<Mountain class="size-3.5" aria-hidden="true" />
 										{/if}
 									</span>
 									<span
-										class="pointer-events-none mt-1 hidden whitespace-nowrap rounded border border-[#8f7a3e] bg-[#2b1e10]/90 px-1.5 py-0.5 text-[10px] font-bold text-[#faf5e8] shadow sm:inline-block {isActive
+										class="pointer-events-none mt-1 hidden max-w-[140px] truncate rounded border border-[#8f7a3e] bg-[#2b1e10]/90 px-1.5 py-0.5 text-[10px] font-bold text-[#faf5e8] shadow sm:inline-block {isActive
 											? 'ring-1 ring-[#c89a3c]'
 											: ''}"
 									>
-										{place.mapId ?? loc({ en: 'Unfinished', ja: '未実装', vi: 'Đang cắt' })}
+										{shortPlaceName(loc(place.name))}
 									</span>
 								</button>
 							{/each}
@@ -534,9 +588,9 @@
 								{@const tipLeft = ((activePlace.x - regionViewport.x) / regionViewport.w) * 100}
 								{@const tipTop = ((activePlace.y - regionViewport.y) / regionViewport.h) * 100}
 								<div
-									class="pointer-events-none absolute z-30 max-w-[230px] -translate-x-1/2 rounded-lg border border-[#8f7a3e] bg-[#faf5e8]/95 px-2.5 py-1.5 text-xs shadow-xl {tipTop <
+									class="pointer-events-none absolute z-30 max-w-[240px] -translate-x-1/2 rounded-lg border border-[#8f7a3e] bg-[#faf5e8]/95 px-2.5 py-1.5 text-xs shadow-xl {tipTop <
 									28
-										? 'translate-y-6'
+										? 'translate-y-7'
 										: '-translate-y-[calc(100%+20px)]'}"
 									style="left: {Math.min(78, Math.max(22, tipLeft))}%; top: {tipTop}%;"
 								>
@@ -548,6 +602,10 @@
 											<span class="font-mono text-[10px] font-bold text-[#1d754e]">
 												{activePlace.mapId}
 											</span>
+										{:else}
+											<span class="text-[10px] font-bold text-[#9e2a2b]">
+												{loc({ en: 'Unfinished Story', ja: '未開放', vi: 'Chưa thể tới' })}
+											</span>
 										{/if}
 									</div>
 									<div class="mt-0.5 font-bold leading-snug text-trs-heading">
@@ -558,7 +616,7 @@
 						</div>
 
 						<!-- Map Icon Legend -->
-						<div class="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-lg border border-trs-border/70 bg-trs-surface/90 px-3 py-2 text-[11px] font-medium text-trs-ink">
+						<div class="mt-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-lg border border-trs-border/70 bg-trs-surface/90 px-3 py-2 text-[11px] font-medium text-trs-ink">
 							<span class="inline-flex items-center gap-1"><Crown class="size-3 text-[#6e440c]" /> {placeKindLabel('capital')}</span>
 							<span class="inline-flex items-center gap-1"><Building2 class="size-3 text-[#6e440c]" /> {placeKindLabel('city')}</span>
 							<span class="inline-flex items-center gap-1"><Home class="size-3 text-[#6e440c]" /> {placeKindLabel('town')}</span>
@@ -571,16 +629,16 @@
 					</div>
 				</div>
 
-				<!-- Named Places (Cities, Towns, Forts & Unfinished-Story Areas) -->
-				<div class="trs-card space-y-4 p-5 xl:col-span-5">
+				<!-- Places (Cities, Towns, Forts & Unfinished-Story Areas) Below Region Map -->
+				<div class="trs-card space-y-4 p-5">
 					<div class="flex flex-wrap items-center justify-between gap-2 border-b border-trs-border pb-3">
 						<div class="flex items-center gap-2">
 							<MapPin class="size-5 text-trs-gold-strong" aria-hidden="true" />
 							<h2 class="font-display text-lg font-bold text-trs-heading">
 								{loc({
-									en: 'Named Places',
-									ja: '地域の都市・拠点一覧',
-									vi: 'Các Địa danh & Thành trì'
+									en: 'Places',
+									ja: '場所・都市一覧',
+									vi: 'Các Địa điểm'
 								})}
 							</h2>
 						</div>
@@ -601,15 +659,15 @@
 							<Lock class="mt-0.5 size-3.5 shrink-0 text-trs-crimson" aria-hidden="true" />
 							<span>
 								{loc({
-									en: 'Places marked Inaccessible belong to cut multi-route tales (such as Theo, Cyril, and Sennet routes in MG1_GMCHAP01), lore-only realms, or unreferenced ROM maps.',
-									ja: '「未開放」の場所は、開発中に削減されたルート（MG1_GMCHAP01 の未実装編）や会話設定のみの都市・未使用マップです。',
-									vi: 'Các địa danh đánh dấu "Chưa thể tới" thuộc tuyến truyện bị cắt (như tuyến Theo, Cyril, Sennet trong MG1_GMCHAP01), bối cảnh thoại hoặc bản đồ ROM chưa hoàn thiện.'
+									en: 'Places marked Inaccessible belong to cut multi-route tales (such as Theo, Cyril, and Sennet routes in MG1_GMCHAP01), pre-war ruins (such as Norzelia and Lazeria), or unreferenced ROM maps.',
+									ja: '「未開放」の場所は、開戦前に滅びた都市（ノルゼリアやラゼリア等）、開発中に削減されたルート（MG1_GMCHAP01 の未実装編）、または未使用マップです。',
+									vi: 'Các địa danh đánh dấu "Chưa thể tới" là vùng bị tàn phá trước chiến tranh (như Norzelia, Lazeria), tuyến truyện bị cắt (MG1_GMCHAP01) hoặc bản đồ ROM chưa hoàn thiện.'
 								})}
 							</span>
 						</div>
 					{/if}
 
-					<div class="space-y-2.5">
+					<div class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
 						{#each regionPlaces as place (place.id)}
 							{@const isHighlighted = activePlaceId === place.id}
 							<div
@@ -626,7 +684,7 @@
 									}
 								}}
 								tabindex="0"
-								class="cursor-pointer rounded-lg border p-3 transition {place.accessible
+								class="flex cursor-pointer flex-col justify-between gap-2 rounded-lg border p-3 transition {place.accessible
 									? isHighlighted
 										? 'border-trs-gold bg-trs-gold-soft/50 ring-2 ring-trs-gold/40'
 										: 'border-trs-border/80 bg-trs-surface-alt/70 hover:border-trs-gold'
@@ -634,54 +692,57 @@
 										? 'border-dashed border-trs-crimson bg-[#f6e0dc]/70 ring-2 ring-trs-crimson/30'
 										: 'border-dashed border-trs-crimson/40 bg-[#f1e1c6]/70'}"
 							>
-								<div class="flex flex-wrap items-start justify-between gap-2">
-									<div class="flex flex-wrap items-center gap-1.5">
-										<span class="inline-flex items-center gap-1 rounded border border-trs-border bg-trs-surface px-1.5 py-0.5 text-[10px] font-bold uppercase text-trs-muted">
-											{#if place.id === 'isla_morse'}
-												<TowerControl class="size-3 text-[#6e440c]" aria-hidden="true" />
-											{:else if place.kind === 'capital'}
-												<Crown class="size-3 text-[#6e440c]" aria-hidden="true" />
-											{:else if place.kind === 'city'}
-												<Building2 class="size-3 text-[#6e440c]" aria-hidden="true" />
-											{:else if place.kind === 'town'}
-												<Home class="size-3 text-[#6e440c]" aria-hidden="true" />
-											{:else if place.kind === 'port'}
-												<Anchor class="size-3 text-[#6e440c]" aria-hidden="true" />
-											{:else if place.kind === 'fort'}
-												<Shield class="size-3 text-[#6e440c]" aria-hidden="true" />
-											{:else if place.kind === 'shrine'}
-												<Landmark class="size-3 text-[#6e440c]" aria-hidden="true" />
-											{:else}
-												<Mountain class="size-3 text-[#6e440c]" aria-hidden="true" />
-											{/if}
-											{placeKindLabel(place.kind)}
-										</span>
-										<h3 class="text-sm font-bold text-trs-heading">{loc(place.name)}</h3>
-									</div>
+								<div>
+									<div class="flex flex-wrap items-start justify-between gap-2">
+										<div class="flex flex-wrap items-center gap-1.5">
+											<span class="inline-flex items-center gap-1 rounded border border-trs-border bg-trs-surface px-1.5 py-0.5 text-[10px] font-bold uppercase text-trs-muted">
+												{#if place.id === 'isla_morse'}
+													<TowerControl class="size-3 text-[#6e440c]" aria-hidden="true" />
+												{:else if place.kind === 'capital'}
+													<Crown class="size-3 text-[#6e440c]" aria-hidden="true" />
+												{:else if place.kind === 'city'}
+													<Building2 class="size-3 text-[#6e440c]" aria-hidden="true" />
+												{:else if place.kind === 'town'}
+													<Home class="size-3 text-[#6e440c]" aria-hidden="true" />
+												{:else if place.kind === 'port'}
+													<Anchor class="size-3 text-[#6e440c]" aria-hidden="true" />
+												{:else if place.kind === 'fort'}
+													<Shield class="size-3 text-[#6e440c]" aria-hidden="true" />
+												{:else if place.kind === 'shrine'}
+													<Landmark class="size-3 text-[#6e440c]" aria-hidden="true" />
+												{:else}
+													<Mountain class="size-3 text-[#6e440c]" aria-hidden="true" />
+												{/if}
+												{placeKindLabel(place.kind)}
+											</span>
+											<h3 class="text-sm font-bold text-trs-heading">{loc(place.name)}</h3>
+										</div>
 
-									{#if place.accessible && place.mapId}
-										<a
-											href="{base}/maps/?id={place.mapId}"
-											onclick={(e) => e.stopPropagation()}
-											class="inline-flex shrink-0 items-center gap-1 rounded border border-trs-gold/70 bg-trs-gold-soft px-2 py-0.5 font-mono text-[11px] font-bold text-trs-heading hover:bg-trs-gold/30"
-										>
-											<span>{place.mapId}</span>
-											<ExternalLink class="size-3" aria-hidden="true" />
-										</a>
-									{:else if !place.accessible}
-										<span class="inline-flex shrink-0 items-center gap-1 rounded border border-trs-crimson/40 bg-[#f6e0dc] px-2 py-0.5 text-[10px] font-bold text-trs-crimson">
-											<Lock class="size-3" aria-hidden="true" />
-											{loc({
-												en: 'Inaccessible — Unfinished Story',
-												ja: '進入不可（未実装）',
-												vi: 'Chưa thể tới — Truyện dang dở'
-											})}
-										</span>
-									{/if}
+										{#if place.accessible && place.mapId}
+											<a
+												href="{base}/maps/?id={place.mapId}"
+												onclick={(e) => e.stopPropagation()}
+												class="inline-flex shrink-0 items-center gap-1 rounded border border-trs-gold/70 bg-trs-gold-soft px-2 py-0.5 font-mono text-[11px] font-bold text-trs-heading hover:bg-trs-gold/30"
+											>
+												<span>{place.mapId}</span>
+												<ExternalLink class="size-3" aria-hidden="true" />
+											</a>
+										{:else if !place.accessible}
+											<span class="inline-flex shrink-0 items-center gap-1 rounded border border-trs-crimson/40 bg-[#f6e0dc] px-2 py-0.5 text-[10px] font-bold text-trs-crimson">
+												<Lock class="size-3" aria-hidden="true" />
+												{loc({
+													en: 'Inaccessible',
+													ja: '進入不可',
+													vi: 'Chưa thể tới'
+												})}
+											</span>
+										{/if}
+									</div>
+									<p class="mt-1.5 text-xs leading-relaxed text-trs-muted">{loc(place.note)}</p>
 								</div>
-								<p class="mt-1.5 text-xs leading-relaxed text-trs-muted">{loc(place.note)}</p>
+
 								{#if place.fact}
-									<div class="mt-2 flex items-start gap-1.5 rounded border border-[#c89a3c]/40 bg-[#fdf6e2]/90 px-2.5 py-1.5 text-[11px] leading-snug text-trs-ink">
+									<div class="flex items-start gap-1.5 rounded border border-[#c89a3c]/40 bg-[#fdf6e2]/90 px-2.5 py-1.5 text-[11px] leading-snug text-trs-ink">
 										<Sparkles class="mt-0.5 size-3 shrink-0 text-trs-gold-strong" aria-hidden="true" />
 										<span>{loc(place.fact)}</span>
 									</div>
@@ -807,16 +868,49 @@
 				{#each regionsData.factions as fac (fac.id)}
 					<article class="trs-card overflow-hidden">
 						<div class="h-1.5 w-full" style="background-color: {fac.color}"></div>
-						<div class="space-y-2.5 p-5">
-							<div class="flex items-start justify-between gap-2">
+						<div class="space-y-3 p-5">
+							<div class="flex flex-wrap items-start justify-between gap-2">
 								<h3 class="font-display text-lg font-bold text-trs-heading">
 									{loc(fac.name)}
 								</h3>
+							</div>
+
+							<!-- Clickable Faction Leaders with Portrait Icons -->
+							{#if (fac.leaderIds ?? []).length > 0}
+								<div class="flex flex-wrap items-center gap-1.5">
+									{#each fac.leaderIds ?? [] as lid (lid)}
+										{@const leaderChar = charMap.get(lid)}
+										{#if leaderChar}
+											{@const lp = leaderChar.portraitPath ?? leaderChar.portraits?.[0]?.path ?? null}
+											<button
+												type="button"
+												onclick={() => (inspectedChar = leaderChar)}
+												class="inline-flex items-center gap-1.5 rounded-full border border-trs-border bg-trs-surface-alt px-2 py-0.5 text-[11px] font-semibold text-trs-ink transition hover:border-trs-gold hover:bg-trs-gold-soft/60"
+											>
+												<PortraitBox
+													portraitId={leaderChar.portraitId}
+													portraitPath={lp}
+													alt={loc(leaderChar.name)}
+													size="xs"
+													transparentBg={Boolean((lp ?? '').includes('portraits_bf'))}
+													tone={leaderChar.rosterGroup === 'boss'
+														? 'boss'
+														: leaderChar.isPlayable
+															? 'ally'
+															: 'gold'}
+												/>
+												<span>{loc(leaderChar.name)}</span>
+											</button>
+										{/if}
+									{/each}
+								</div>
+							{:else}
 								<span class="inline-flex items-center gap-1 rounded-full border border-trs-border bg-trs-surface-alt px-2.5 py-0.5 text-[11px] font-semibold text-trs-ink">
 									<Shield class="size-3 text-trs-gold-strong" aria-hidden="true" />
 									{fac.leader}
 								</span>
-							</div>
+							{/if}
+
 							<p class="text-sm leading-relaxed text-trs-muted">{loc(fac.summary)}</p>
 							<div class="flex flex-wrap gap-1.5 pt-1">
 								{#each regionsData.regions.filter((r) => r.factionId === fac.id) as linkedReg}
