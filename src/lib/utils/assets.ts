@@ -1,3 +1,4 @@
+import { version } from '$app/environment';
 import { base } from '$app/paths';
 
 const dataCache = new Map<string, Promise<unknown>>();
@@ -32,7 +33,7 @@ export function assetUrl(relPath: string): string {
  */
 export function fetchData<T>(relPath: string): Promise<T> {
 	const clean = relPath.replace(/^\/+/, '').replace(/^data\//, '');
-	const url = `${base}/data/${clean}`;
+	const url = `${base}/data/${clean}?v=${encodeURIComponent(version)}`;
 
 	const cached = dataCache.get(url);
 	if (cached) {

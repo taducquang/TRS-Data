@@ -14,21 +14,24 @@
 		Map as MapIcon,
 		Menu,
 		MessageSquareText,
+		RefreshCw,
 		Scale,
 		Search,
 		Shield,
 		Users,
 		X
 	} from 'lucide-svelte';
-	import { i18n, t } from '$lib/stores/i18n.svelte';
+	import { i18n, loc, t } from '$lib/stores/i18n.svelte';
 	import type { Lang } from '$lib/types';
 	import CommandPalette from './CommandPalette.svelte';
 
 	interface Props {
 		children: Snippet;
+		updateAvailable?: boolean;
+		onReload?: () => void;
 	}
 
-	let { children }: Props = $props();
+	let { children, updateAvailable = false, onReload }: Props = $props();
 
 	let mobileMenuOpen = $state(false);
 	let commandOpen = $state(false);
@@ -200,6 +203,37 @@
 			</div>
 		{/if}
 	</header>
+
+	{#if updateAvailable}
+		<div
+			role="status"
+			class="border-b border-[#b8a567] bg-[#f6efd9] px-4 py-2 text-xs text-[#2b1e10] shadow-xs sm:px-6"
+		>
+			<div class="mx-auto flex w-full max-w-[1380px] flex-wrap items-center justify-between gap-2">
+				<span class="font-medium">
+					{loc({
+						en: 'A new wiki update is available.',
+						ja: 'Wikiの新しいアップデートがあります。',
+						vi: 'Đã có bản cập nhật mới cho wiki.'
+					})}
+				</span>
+				<button
+					type="button"
+					onclick={() => onReload?.()}
+					class="inline-flex items-center gap-1.5 rounded-md border border-[#2c2010] bg-[#c89a3c] px-2.5 py-1 text-[11px] font-bold text-[#2b1e10] transition hover:bg-[#d8aa4a]"
+				>
+					<RefreshCw class="size-3" aria-hidden="true" />
+					<span>
+						{loc({
+							en: 'Refresh now',
+							ja: '今すぐ更新',
+							vi: 'Tải lại ngay'
+						})}
+					</span>
+				</button>
+			</div>
+		</div>
+	{/if}
 
 	<!-- Centered Reading Container -->
 	<main id="page-content" class="mx-auto w-full max-w-[1380px] flex-1 px-4 py-6 sm:px-6">

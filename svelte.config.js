@@ -15,6 +15,10 @@ const config = {
 		paths: {
 			base: process.env.BASE_PATH || ''
 		},
+		version: {
+			name: process.env.GITHUB_SHA ? process.env.GITHUB_SHA.slice(0, 12) : Date.now().toString(),
+			pollInterval: 60_000
+		},
 		prerender: {
 			handleHttpError: 'warn',
 			handleMissingId: 'ignore'
