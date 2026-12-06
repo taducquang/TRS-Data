@@ -148,19 +148,11 @@
     "grade": 0,
     "wpic": 0,
     "artworkPath": "assets/sprites/portraits_bf/BF805.webp",
-    "exclusiveCharId": 1,
+    "exclusiveCharId": 0,
     "effectId": 3,
     "pricePerUse": 100,
     "shopPrice": 2500,
-    "iconIndex": 4,
-    "relatedCharIds": [
-      1
-    ],
-    "usageNote": {
-      "en": "Personal noble sword locked to Runan; deals bonus effective damage against armored knights and cavalry.",
-      "ja": "リュナン専用の細剣。重装系（アーマー）と騎馬系ユニットに特効を持ちます。",
-      "vi": "Kiếm quý tộc dành riêng cho Runan; gây sát thương khắc chế giáp nặng và kỵ binh."
-    }
+    "iconIndex": 4
   },
   {
     "id": 6,
@@ -626,13 +618,10 @@
     "pricePerUse": 0,
     "shopPrice": 0,
     "iconIndex": 19,
-    "relatedCharIds": [
-      14
-    ],
     "usageNote": {
-      "en": "Vega’s signature cursed/sacred blade; halves all incoming damage in combat and deals effective damage to monsters.",
+      "en": "Exclusive to Vega; halves all incoming damage in combat and deals effective damage to monsters.",
       "ja": "ヴェガ専用の魔剣。戦闘中に受けるダメージを半減し、モンスター系に特効を持ちます。",
-      "vi": "Thanh kiếm riêng của Vega; giảm một nửa sát thương gánh chịu trong giao tranh và khắc chế quái vật."
+      "vi": "Thanh kiếm độc quyền của Vega; giảm một nửa sát thương gánh chịu trong giao tranh và khắc chế quái vật."
     }
   },
   {
@@ -727,13 +716,10 @@
     "pricePerUse": 0,
     "shopPrice": 0,
     "iconIndex": 22,
-    "relatedCharIds": [
-      38
-    ],
     "usageNote": {
-      "en": "Shigen’s personal katana; automatically revives him once if defeated while equipped, consuming 1 use.",
+      "en": "Exclusive to Shigen; automatically revives him once if defeated while equipped, consuming 1 use.",
       "ja": "シゲン専用の刀。装備中に撃破されても耐久を1消費してその場で復活します。",
-      "vi": "Thanh kiếm riêng của Shigen; tự động hồi sinh một lần khi bị hạ nếu đang trang bị (tốn 1 độ bền)."
+      "vi": "Thanh kiếm độc quyền của Shigen; tự động hồi sinh một lần khi bị hạ nếu đang trang bị (tốn 1 độ bền)."
     }
   },
   {
@@ -859,15 +845,10 @@
     "pricePerUse": 0,
     "shopPrice": 0,
     "iconIndex": 26,
-    "relatedCharIds": [
-      1,
-      10,
-      252
-    ],
     "usageNote": {
-      "en": "Runan’s personal Sacred Sword, awakened from the Water Shrine using Enteh’s Ring of Reeve; halves incoming dragon breath damage and breaks dragon-scale barriers.",
-      "ja": "リュナン専用の聖剣。エンテから託されたリーヴェの腕輪で水の神殿から覚醒させ、竜のブレスを半減し竜の鱗を貫きます。",
-      "vi": "Thánh kiếm riêng của Runan, được thức tỉnh tại Thần điện Nước nhờ Nhẫn Reeve của Enteh; giảm sát thương hơi thở rồng và xuyên vảy rồng."
+      "en": "Exclusive to Runan; awakened at the Water Shrine, halves incoming dragon breath damage and pierces dragon scales.",
+      "ja": "リュナン専用の聖剣。水の神殿で覚醒し、竜のブレスを半減し竜の鱗を貫通します。",
+      "vi": "Thánh kiếm độc quyền của Runan; thức tỉnh tại Thần điện Nước, giảm sát thương hơi thở rồng và xuyên vảy rồng."
     }
   },
   {
@@ -900,15 +881,10 @@
     "pricePerUse": 0,
     "shopPrice": 0,
     "iconIndex": 27,
-    "relatedCharIds": [
-      47,
-      48,
-      251
-    ],
     "usageNote": {
-      "en": "Sennet’s personal Sacred Sword tied to the Ring of Canaan and Neyfa; halves dragon breath damage and pierces Guardian Dragon scales.",
-      "ja": "セネト専用の聖剣。カナンの腕輪と妹ネイファの絆により覚醒し、竜のブレスを軽減して竜の鱗を貫通します。",
-      "vi": "Thánh kiếm riêng của Sennet gắn với Nhẫn Canaan và em gái Neyfa; xuyên vảy Hộ Long và giảm sát thương hơi thở rồng."
+      "en": "Exclusive to Sennet; halves incoming dragon breath damage and pierces Guardian Dragon scales.",
+      "ja": "セネト専用の聖剣。竜のブレスを軽減し、守護竜の鱗を貫通します。",
+      "vi": "Thánh kiếm độc quyền của Sennet; xuyên vảy Hộ Long và giảm sát thương hơi thở rồng."
     }
   },
   {
@@ -941,15 +917,10 @@
     "pricePerUse": 0,
     "shopPrice": 0,
     "iconIndex": 28,
-    "relatedCharIds": [
-      37,
-      20,
-      253
-    ],
     "usageNote": {
-      "en": "Holmes’s personal Sacred Sword, awakened at the Fire Shrine with Katri’s Ring of Salia; halves dragon breath attacks and pierces dragon scales.",
-      "ja": "ホームズ専用の聖剣。カトリから託されたサリアの腕輪で炎の神殿から目覚め、竜のブレスを半減し竜の鱗を貫きます。",
-      "vi": "Thánh kiếm riêng của Holmes, khai ấn tại Thần điện Lửa bằng Nhẫn Salia của Katri; giảm sát thương hơi thở rồng và xuyên vảy rồng."
+      "en": "Exclusive to Holmes; awakened at the Fire Shrine, halves incoming dragon breath attacks and pierces dragon scales.",
+      "ja": "ホームズ専用の聖剣。炎の神殿で目覚め、竜のブレスを半減し竜の鱗を貫通します。",
+      "vi": "Thánh kiếm độc quyền của Holmes; khai ấn tại Thần điện Lửa, giảm sát thương hơi thở rồng và xuyên vảy rồng."
     }
   },
   {
@@ -982,14 +953,10 @@
     "pricePerUse": 0,
     "shopPrice": 0,
     "iconIndex": 29,
-    "relatedCharIds": [
-      49,
-      254
-    ],
     "usageNote": {
-      "en": "Tia’s personal Sacred Sword linked to the Earth Shrine of Leda; pierces Guardian Dragon scales and weakens dragon breath attacks.",
-      "ja": "ティーエ専用の大地の聖剣。レダ王家の巫女として携え、竜の鱗を貫通しブレス攻撃を軽減します。",
-      "vi": "Thánh kiếm riêng của Tia gắn với Thần điện Đất xứ Leda; xuyên vảy Hộ Long và làm suy yếu hơi thở rồng."
+      "en": "Exclusive to Tia; linked to Leda’s Earth Shrine, pierces Guardian Dragon scales and weakens dragon breath attacks.",
+      "ja": "ティーエ専用の大地の聖剣。レダの守護を受け、竜の鱗を貫通しブレス攻撃を軽減します。",
+      "vi": "Thánh kiếm độc quyền của Tia gắn với Thần điện Đất xứ Leda; xuyên vảy Hộ Long và làm suy yếu hơi thở rồng."
     }
   },
   {
@@ -2758,13 +2725,10 @@
     "pricePerUse": 0,
     "shopPrice": 0,
     "iconIndex": 86,
-    "relatedCharIds": [
-      72
-    ],
     "usageNote": {
-      "en": "Alicia’s exclusive thunder tome; strikes twice per attack phase.",
+      "en": "Exclusive to Alicia; strikes twice per attack phase.",
       "ja": "アリシア専用の雷魔法。1回の攻撃で2連撃を放ちます。",
-      "vi": "Sách phép sét riêng của Alicia; tung 2 đòn liên tiếp mỗi lần tấn công."
+      "vi": "Sách phép sét độc quyền của Alicia; tung 2 đòn liên tiếp mỗi lần tấn công."
     }
   },
   {
@@ -2921,13 +2885,10 @@
     "pricePerUse": 0,
     "shopPrice": 0,
     "iconIndex": 91,
-    "relatedCharIds": [
-      50
-    ],
     "usageNote": {
-      "en": "High-tier personal wind magic wielded exclusively by Wind Sage Eisenbach.",
+      "en": "Exclusive to Wind Sage Eisenbach; high-tier holy wind magic.",
       "ja": "風の賢者アイゼンバッハ専用の聖風魔法。",
-      "vi": "Phép gió thánh cấp cao dành riêng cho Hiền triết Gió Eisenbach."
+      "vi": "Phép gió thánh cấp cao độc quyền của Hiền triết Gió Eisenbach."
     }
   },
   {
@@ -3022,13 +2983,10 @@
     "pricePerUse": 0,
     "shopPrice": 0,
     "iconIndex": 94,
-    "relatedCharIds": [
-      35
-    ],
     "usageNote": {
-      "en": "Rishel’s exclusive fire tome; grants +10 DEF while equipped, attacks at 1–3 range, and deals effective damage to monsters.",
+      "en": "Exclusive to Rishel; grants +10 DEF while equipped, attacks at 1–3 range, and deals effective damage to monsters.",
       "ja": "リシェル専用の炎魔法。装備中DEF+10、射程1〜3、モンスター特効を持ちます。",
-      "vi": "Sách phép lửa riêng của Rishel; tăng +10 DEF khi cầm, tầm đánh 1–3 ô và khắc chế quái vật."
+      "vi": "Sách phép lửa độc quyền của Rishel; tăng +10 DEF khi cầm, tầm đánh 1–3 ô và khắc chế quái vật."
     }
   },
   {
@@ -3092,13 +3050,10 @@
     "pricePerUse": 0,
     "shopPrice": 0,
     "iconIndex": 96,
-    "relatedCharIds": [
-      22
-    ],
     "usageNote": {
-      "en": "Meriel’s exclusive starlight tome; grants +30 AVO while equipped and hits monsters effectively.",
+      "en": "Exclusive to Meriel; grants +30 AVO while equipped and hits monsters effectively.",
       "ja": "メリエル専用の光魔法。装備中AVO+30、モンスター特効を持ちます。",
-      "vi": "Sách phép sao riêng của Meriel; tăng +30 AVO khi cầm và khắc chế quái vật."
+      "vi": "Sách phép sao độc quyền của Meriel; tăng +30 AVO khi cầm và khắc chế quái vật."
     }
   },
   {
@@ -3162,13 +3117,10 @@
     "pricePerUse": 0,
     "shopPrice": 0,
     "iconIndex": 98,
-    "relatedCharIds": [
-      22
-    ],
     "usageNote": {
-      "en": "Meriel’s map-wide holy tome; damages all enemies on the battlefield once every 5 turns.",
+      "en": "Exclusive to Meriel; damages all enemies on the battlefield once every 5 turns.",
       "ja": "メリエル専用の全体攻撃魔法。5ターンごとにマップ上の全敵へダメージを与えます。",
-      "vi": "Sách phép toàn bản đồ riêng của Meriel; tấn công mọi kẻ địch mỗi 5 lượt."
+      "vi": "Sách phép toàn bản đồ độc quyền của Meriel; tấn công mọi kẻ địch mỗi 5 lượt."
     }
   },
   {
@@ -3728,13 +3680,10 @@
     "pricePerUse": 0,
     "shopPrice": 0,
     "iconIndex": 116,
-    "relatedCharIds": [
-      65
-    ],
     "usageNote": {
-      "en": "Plum’s exclusive defense staff; halves incoming damage taken by an adjacent ally until damaged/worn.",
+      "en": "Exclusive to Plum; halves incoming damage taken by an adjacent ally until damaged/worn.",
       "ja": "プラム専用の補助杖。隣接する味方が受けるダメージを半減させます。",
-      "vi": "Gậy hộ thể riêng của Plum; giúp đồng minh đứng cạnh giảm một nửa sát thương gánh chịu."
+      "vi": "Gậy hộ thể độc quyền của Plum; giúp đồng minh đứng cạnh giảm một nửa sát thương gánh chịu."
     }
   },
   {
@@ -3767,13 +3716,10 @@
     "pricePerUse": 0,
     "shopPrice": 0,
     "iconIndex": 117,
-    "relatedCharIds": [
-      30
-    ],
     "usageNote": {
-      "en": "Renee’s exclusive holy staff; banishes up to MAG number of monsters on the map.",
+      "en": "Exclusive to Renee; banishes up to MAG number of monsters on the map.",
       "ja": "レネ専用の破邪杖。自身のMAGの値と同じ数だけマップ上の魔物を消滅させます。",
-      "vi": "Gậy trừ tà riêng của Renee; tiêu diệt số lượng quái vật trên bản đồ tối đa bằng chỉ số MAG."
+      "vi": "Gậy trừ tà độc quyền của Renee; tiêu diệt số lượng quái vật trên bản đồ tối đa bằng chỉ số MAG."
     }
   },
   {
@@ -3806,13 +3752,10 @@
     "pricePerUse": 0,
     "shopPrice": 0,
     "iconIndex": 118,
-    "relatedCharIds": [
-      31
-    ],
     "usageNote": {
-      "en": "Letena’s exclusive silence staff; seals all enemy magic across the entire map for 1 turn.",
+      "en": "Exclusive to Letena; seals all enemy magic across the entire map for 1 turn.",
       "ja": "レティナ専用の沈黙杖。1ターンの間マップ上の全敵の魔法を封じます。",
-      "vi": "Gậy phong ấn riêng của Letena; khóa toàn bộ phép thuật của kẻ địch trên bản đồ trong 1 lượt."
+      "vi": "Gậy phong ấn độc quyền của Letena; khóa toàn bộ phép thuật của kẻ địch trên bản đồ trong 1 lượt."
     }
   },
   {
@@ -3845,13 +3788,10 @@
     "pricePerUse": 0,
     "shopPrice": 0,
     "iconIndex": 119,
-    "relatedCharIds": [
-      75
-    ],
     "usageNote": {
-      "en": "Lyria’s exclusive empowerment staff; raises an adjacent ally’s STR by +10.",
+      "en": "Exclusive to Lyria; raises an adjacent ally’s STR by +10.",
       "ja": "リーリエ専用の強化杖。隣接する味方のSTRを+10上昇させます。",
-      "vi": "Gậy cường hóa riêng của Lyria; tăng +10 STR cho một đồng minh đứng cạnh."
+      "vi": "Gậy cường hóa độc quyền của Lyria; tăng +10 STR cho một đồng minh đứng cạnh."
     }
   },
   {
@@ -3884,13 +3824,10 @@
     "pricePerUse": 0,
     "shopPrice": 0,
     "iconIndex": 120,
-    "relatedCharIds": [
-      21
-    ],
     "usageNote": {
-      "en": "Mel’s exclusive magic-boost staff; raises an adjacent ally’s MAG by +7.",
+      "en": "Exclusive to Mel; raises an adjacent ally’s MAG by +7.",
       "ja": "メル専用の魔力杖。隣接する味方のMAGを+7上昇させます。",
-      "vi": "Gậy tăng ma lực riêng của Mel; tăng +7 MAG cho một đồng minh đứng cạnh."
+      "vi": "Gậy tăng ma lực độc quyền của Mel; tăng +7 MAG cho một đồng minh đứng cạnh."
     }
   },
   {
@@ -4109,13 +4046,10 @@
     "pricePerUse": 0,
     "shopPrice": 0,
     "iconIndex": 127,
-    "relatedCharIds": [
-      30
-    ],
     "usageNote": {
-      "en": "Renee’s exclusive teleportation staff; warps an adjacent ally to any passable tile.",
+      "en": "Exclusive to Renee; warps an adjacent ally to any passable tile.",
       "ja": "レネ専用の転送杖。隣接する味方をマップ上の指定地点へ転移させます。",
-      "vi": "Gậy dịch chuyển riêng của Renee; đưa đồng minh đứng cạnh tới bất kỳ ô trống nào trên bản đồ."
+      "vi": "Gậy dịch chuyển độc quyền của Renee; đưa đồng minh đứng cạnh tới bất kỳ ô trống nào trên bản đồ."
     }
   },
   {
@@ -4582,16 +4516,10 @@
     "pricePerUse": 0,
     "shopPrice": 0,
     "iconIndex": 142,
-    "relatedCharIds": [
-      48,
-      251,
-      47,
-      139
-    ],
     "usageNote": {
-      "en": "Forged by Goddess Yutona for Wind Maiden Neyfa to bind and control Wind Guardian Dragon Rachis. Seized by Guenchaos to force Neyfa’s transformation in Maps 17 & 36 until Sennet reclaims it to awaken *Vayavyastra.",
-      "ja": "ユトナ神が風の巫女ネイファに守護竜ラキスを操らせるため鍛えた腕輪。グエンカオスに悪用され第17・36章でネイファが強制竜化させられますが、セネトが取り戻し聖剣バヤストラを覚醒させます。",
-      "vi": "Do Nữ thần Yutona rèn cho Thánh nữ Gió Neyfa để chế ngự Phong Hộ Long Rachis. Bị Guenchaos lợi dụng ép Neyfa hóa rồng ở Màn 17 & 36 trước khi Sennet đoạt lại để khai ấn *Vayavyastra."
+      "en": "Exclusive to Neyfa; forged by Goddess Yutona to bind Wind Guardian Dragon Rachis. Note: this ring cannot be used by the player in gameplay even though it is exclusive to Neyfa (story/event item only).",
+      "ja": "ネイファ専用の指輪。ユトナ神が風竜ラキスと結びつけた腕輪ですが、ネイファ専用であってもゲーム中でプレイヤーが使用することはできません（イベント専用品）。",
+      "vi": "Độc quyền của Neyfa; do Nữ thần Yutona rèn để gắn kết với Phong Hộ Long Rachis. Lưu ý: vật phẩm này không thể sử dụng trong gameplay dù là đồ riêng của Neyfa (chỉ mang tính cốt truyện/sự kiện)."
     }
   },
   {
@@ -4624,15 +4552,10 @@
     "pricePerUse": 0,
     "shopPrice": 0,
     "iconIndex": 143,
-    "relatedCharIds": [
-      10,
-      252,
-      1
-    ],
     "usageNote": {
-      "en": "Forged by Goddess Yutona for Water Maiden Enteh (Princess Maeve) to command Water Guardian Dragon Mousa. Entrusted to Runan so he can unseal *Varunastra at the Water Shrine.",
-      "ja": "ユトナ神が水の巫女エンテ（メーヴ王女）に水竜ムーサを操らせるため鍛えた腕輪。後にリュナンへ託され、水の神殿で聖剣バルナストラを覚醒させる鍵となります。",
-      "vi": "Do Nữ thần Yutona rèn cho Thánh nữ Nước Enteh (Công chúa Maeve) để điều khiển Thủy Hộ Long Mousa. Cô trao chiếc nhẫn cho Runan để thức tỉnh thanh *Varunastra tại Thần điện Nước."
+      "en": "Exclusive to Enteh; forged by Goddess Yutona to bind Water Guardian Dragon Mousa. Note: this ring cannot be used by the player in gameplay even though it is exclusive to Enteh (story/event item only).",
+      "ja": "エンテ専用の指輪。ユトナ神が水竜ムーサと結びつけた腕輪ですが、エンテ専用であってもゲーム中でプレイヤーが使用することはできません（イベント専用品）。",
+      "vi": "Độc quyền của Enteh; do Nữ thần Yutona rèn để gắn kết với Thủy Hộ Long Mousa. Lưu ý: vật phẩm này không thể sử dụng trong gameplay dù là đồ riêng của Enteh (chỉ mang tính cốt truyện/sự kiện)."
     }
   },
   {
@@ -4665,16 +4588,10 @@
     "pricePerUse": 0,
     "shopPrice": 0,
     "iconIndex": 144,
-    "relatedCharIds": [
-      20,
-      253,
-      37,
-      88
-    ],
     "usageNote": {
-      "en": "Forged by Goddess Yutona for Fire Maiden Katri (Princess Maria of Salia) and rescued with her by General Zachariah; lets Katri transform into Fire Dragon Neuron (Map 8), and is entrusted to Holmes to awaken *Agneyastra at the Fire Shrine.",
-      "ja": "ユトナ神が炎の巫女カトリ（マリア王女）に炎竜ニューロンを操らせるため鍛えた腕輪（ザカリアが託した品）。第8章でカトリが竜化し、後にホームズへ託され聖剣アグニストラを覚醒させます。",
-      "vi": "Do Nữ thần Yutona rèn cho Thánh nữ Lửa Katri (Công chúa Maria) và được Tướng Zachariah trao từ thuở nhỏ. Nhẫn giúp Katri hóa thành Hỏa Long Neuron (Màn 8), sau đó trao cho Holmes để khai ấn *Agneyastra."
+      "en": "Exclusive to Katri; forged by Goddess Yutona to bind Fire Guardian Dragon Neuron. Unlike the other rings, Katri can use it in battle (Map 8) to transform into Fire Dragon Neuron.",
+      "ja": "カトリ専用の指輪。ユトナ神が炎竜ニューロンと結びつけた腕輪で、他の指輪と異なり第8章などの戦闘中にカトリが使用して炎竜ニューロンへ竜化できます。",
+      "vi": "Độc quyền của Katri; do Nữ thần Yutona rèn để gắn kết với Hỏa Hộ Long Neuron. Khác với ba chiếc nhẫn còn lại, Katri có thể sử dụng nhẫn trong trận đấu (Màn 8) để hóa thân thành Hỏa Long Neuron."
     }
   },
   {
@@ -4707,15 +4624,10 @@
     "pricePerUse": 0,
     "shopPrice": 0,
     "iconIndex": 145,
-    "relatedCharIds": [
-      49,
-      254,
-      139
-    ],
     "usageNote": {
-      "en": "Forged by Goddess Yutona for Leda’s Earth Maiden lineage and linked to Earth Dragon Kranion. King Grauss once forced Princess Tita (Guenchaos’s sister) into Kranion with it before Tia inherits the Earth Maiden’s duty.",
-      "ja": "ユトナ神がレダの大地の巫女に地竜クラニオンを操らせるため鍛えた腕輪。破壊戦争でグラウス王がティータ王女を強制竜化させた因縁を持ち、現在は末裔ティーエに受け継がれています。",
-      "vi": "Do Nữ thần Yutona rèn cho dòng dõi Thánh nữ Đất xứ Leda để điều khiển Địa Long Kranion. Xưa Vua Grauss từng dùng nó ép Công chúa Tita hóa thành Kranion, trước khi sứ mệnh truyền tới Tia."
+      "en": "Exclusive to Tia; forged by Goddess Yutona for Leda’s Earth Maiden lineage and linked to Earth Guardian Dragon Kranion. Note: this ring cannot be used by the player in gameplay even though it is exclusive to Tia (story/event item only).",
+      "ja": "ティーエ専用の指輪。ユトナ神がレダの大地の巫女に託し地竜クラニオンと結びつけた腕輪ですが、ティーエ専用であってもゲーム中でプレイヤーが使用することはできません（イベント専用品）。",
+      "vi": "Độc quyền của Tia; do Nữ thần Yutona rèn cho dòng dõi Thánh nữ Đất xứ Leda gắn với Địa Long Kranion. Lưu ý: vật phẩm này không thể sử dụng trong gameplay dù là đồ riêng của Tia (chỉ mang tính cốt truyện/sự kiện)."
     }
   },
   {
@@ -5585,13 +5497,10 @@
     "pricePerUse": 0,
     "shopPrice": 0,
     "iconIndex": 173,
-    "relatedCharIds": [
-      5
-    ],
     "usageNote": {
-      "en": "Unique promotion item used solely by Sasha (given by Kate on Map 2) to promote from Princess to Pegasus Knight.",
+      "en": "Exclusive to Sasha (given by Kate on Map 2); promotes Sasha from Princess to Pegasus Knight.",
       "ja": "サーシャ専用のクラスチェンジアイテム（第2章でケイトから受領）。プリンセスからペガサスナイトへ昇格します。",
-      "vi": "Vật phẩm thăng cấp riêng cho Sasha (nhận từ Kate ở Màn 2), giúp cô thăng từ Princess lên Pegasus Knight."
+      "vi": "Vật phẩm thăng cấp độc quyền của Sasha (nhận từ Kate ở Màn 2), giúp cô thăng từ Princess lên Pegasus Knight."
     }
   },
   {
@@ -6429,12 +6338,7 @@
     "effectId": 0,
     "pricePerUse": 8000,
     "shopPrice": 8000,
-    "iconIndex": 174,
-    "usageNote": {
-      "en": "Consumable crest that raises any ally’s level cap by +10 (max Lv 40), usable up to two times per character.",
-      "ja": "任意の味方ユニットのレベル上限を+10（最大Lv40）引き上げる秘伝書。1人につき2回まで使用可能。",
-      "vi": "Bí kíp giúp tăng trần cấp thêm +10 (tối đa Lv 40) cho bất kỳ đồng minh nào, dùng tối đa 2 lần mỗi nhân vật."
-    }
+    "iconIndex": 174
   },
   {
     "id": 202,
@@ -6465,12 +6369,7 @@
     "effectId": 0,
     "pricePerUse": 0,
     "shopPrice": 0,
-    "iconIndex": 175,
-    "usageNote": {
-      "en": "Portable charm carried by any unit; grants +5 HIT and +5 AVO to allies within a 3-tile aura.",
-      "ja": "所持者の周囲3マス以内の味方にHIT・AVO+5の支援オーラを与える鏡。誰でも携行できます。",
-      "vi": "Bảo vật ai cũng mang theo được; tạo hào quang +5 HIT và +5 AVO cho đồng minh trong bán kính 3 ô."
-    }
+    "iconIndex": 175
   },
   {
     "id": 203,
@@ -6532,18 +6431,7 @@
     "effectId": 0,
     "pricePerUse": 0,
     "shopPrice": 0,
-    "iconIndex": 173,
-    "relatedCharIds": [
-      5,
-      15,
-      34,
-      73
-    ],
-    "usageNote": {
-      "en": "Promotion item usable by Lv 10+ Pegasus Knights (Sasha, Martel, Frau, and Verna) to promote into Wyvern Knight.",
-      "ja": "Lv10以上のペガサスナイト（サーシャ、マルテル、フラウ、ヴェルナ）がドラゴンナイトへ昇格できる笛。",
-      "vi": "Vật phẩm thăng cấp cho các Pegasus Knight đạt Lv 10+ (Sasha, Martel, Frau và Verna) lên Wyvern Knight."
-    }
+    "iconIndex": 173
   },
   {
     "id": 205,

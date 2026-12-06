@@ -480,17 +480,25 @@ def main() -> int:
         r_row = item_by_id_chk.get(ring_id, {})
         if r_row.get("exclusiveCharId") != ring_owner:
             errors.append(f"items.json: ring#{ring_id} expected exclusiveCharId={ring_owner}, got {r_row.get('exclusiveCharId')!r}")
-        if not r_row.get("relatedCharIds"):
-            errors.append(f"items.json: ring#{ring_id} missing relatedCharIds")
+        if r_row.get("relatedCharIds"):
+            errors.append(f"items.json: ring#{ring_id} must not set relatedCharIds")
         assert_trilingual_field(r_row.get("usageNote"), f"item#{ring_id}.usageNote", errors)
+        if ring_id in (143, 144, 146) and "cannot be used" not in str((r_row.get("usageNote") or {}).get("en") or "").lower():
+            errors.append(f"items.json: non-usable ring#{ring_id} usageNote must state it cannot be used")
     for sw_id, sw_owner in ((27, 1), (28, 47), (29, 37), (30, 49)):
         s_row = item_by_id_chk.get(sw_id, {})
         if s_row.get("exclusiveCharId") != sw_owner:
             errors.append(f"items.json: sacredSword#{sw_id} expected exclusiveCharId={sw_owner}, got {s_row.get('exclusiveCharId')!r}")
+        if s_row.get("relatedCharIds"):
+            errors.append(f"items.json: sacredSword#{sw_id} must not set relatedCharIds")
         assert_trilingual_field(s_row.get("usageNote"), f"item#{sw_id}.usageNote", errors)
-    if item_by_id_chk.get(174, {}).get("exclusiveCharId") != 5:
-        errors.append(f"items.json: item#174 (*Pegasus Flute) expected exclusiveCharId=5")
+    if item_by_id_chk.get(174, {}).get("exclusiveCharId") != 5 or item_by_id_chk.get(174, {}).get("relatedCharIds"):
+        errors.append("items.json: item#174 (*Pegasus Flute) expected exclusiveCharId=5 and no relatedCharIds")
     assert_trilingual_field(item_by_id_chk.get(174, {}).get("usageNote"), "item#174.usageNote", errors)
+    for non_excl_id in (5, 201, 202, 204):
+        ne_row = item_by_id_chk.get(non_excl_id, {})
+        if ne_row.get("exclusiveCharId") or ne_row.get("relatedCharIds") or ne_row.get("usageNote"):
+            errors.append(f"items.json: non-exclusive item#{non_excl_id} must not have exclusiveCharId, relatedCharIds, or usageNote")
 
     # 3b. Authentic PS1 items_sheet.webp & exact iconIndex checks
     item_sheet_p = static_dir / "assets/ui/icons/items_sheet.webp"

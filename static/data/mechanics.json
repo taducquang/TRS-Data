@@ -832,9 +832,9 @@
         "vi": "Mỗi chiếc Nhẫn của Yutona vừa khống chế một Hộ Long vừa mở ấn cho thanh Thánh kiếm riêng tương ứng: Runan (*Varunastra), Holmes (*Agneyastra), Sennet (*Vayavyastra) và Tia (*Bhaumastra)."
       },
       "details": {
-        "en": "Forged by Goddess Yutona for her four daughters/maidens: Ring of Reeve (Enteh) awakens Runan’s *Varunastra at the Water Shrine; Ring of Salia (Katri) awakens Holmes’s *Agneyastra at the Fire Shrine; Ring of Canaan (Neyfa) pairs with Sennet’s *Vayavyastra; and Ring of Leda ties Earth Dragon Kranion’s curse to Tia’s *Bhaumastra. All four Sacred Swords pierce dragon scales and weaken breath attacks. Note also hero/special locks like Runan’s Rapier and Sasha’s *Pegasus Flute.",
-        "ja": "ユトナ神が鍛えた腕輪と聖剣の対応は、リーヴェの腕輪（エンテ→リュナン☆聖剣リーヴェ）、サリアの腕輪（カトリ→ホームズ☆聖剣サリア）、カナンの腕輪（ネイファ→セネト☆聖剣カナン）、レダの腕輪（大地の巫女→ティーエ☆聖剣レダ）。聖剣はいずれも竜の鱗を貫通しブレスを軽減するほか、レイピア（リュナン）や☆天馬の笛（サーシャ）等の固有装備も多数存在する。",
-        "vi": "Các cặp Nhẫn – Thánh kiếm do Nữ thần Yutona tạo tác gồm: Nhẫn Reeve (Enteh → Runan dùng *Varunastra), Nhẫn Salia (Katri → Holmes dùng *Agneyastra), Nhẫn Canaan (Neyfa → Sennet dùng *Vayavyastra), và Nhẫn Leda (Tia giữ *Bhaumastra). Cả 4 thanh Thánh kiếm đều xuyên vảy rồng và giảm sát thương hơi thở rồng; bên cạnh đó là các trang bị riêng như Rapier (Runan) hay *Pegasus Flute (Sasha)."
+        "en": "Forged by Goddess Yutona for her four maidens: Ring of Reeve (exclusive to Enteh, awakens Runan’s *Varunastra), Ring of Salia (exclusive to Katri, awakens Holmes’s *Agneyastra), Ring of Canaan (exclusive to Neyfa, pairs with Sennet’s *Vayavyastra), and Ring of Leda (exclusive to Tia, pairs with Tia’s *Bhaumastra). While each ring is exclusive to its Maiden, only Katri’s Ring of Salia can be used in battle (Map 8)—the Rings of Canaan, Reeve, and Leda cannot be used in gameplay. Only true single-character locks (such as the four Sacred Swords and Sasha’s *Pegasus Flute) are marked exclusive.",
+        "ja": "ユトナ神が鍛えた腕輪と聖剣の対応は、リーヴェの腕輪（エンテ専用→リュナン☆聖剣リーヴェ）、サリアの腕輪（カトリ専用→ホームズ☆聖剣サリア）、カナンの腕輪（ネイファ専用→セネト☆聖剣カナン）、レダの腕輪（ティーエ専用→ティーエ☆聖剣レダ）。各腕輪はいずれも対応する巫女専用品ですが、戦闘中に使用できるのは第8章などのカトリのサリアの腕輪のみで、残り3つの腕輪はゲーム中で使用できません（固有装備は聖剣やサーシャの☆天馬の笛など完全専用品のみ）。",
+        "vi": "Các cặp Nhẫn – Thánh kiếm do Nữ thần Yutona tạo tác gồm: Nhẫn Reeve (độc quyền của Enteh → Runan dùng *Varunastra), Nhẫn Salia (độc quyền của Katri → Holmes dùng *Agneyastra), Nhẫn Canaan (độc quyền của Neyfa → Sennet dùng *Vayavyastra), và Nhẫn Leda (độc quyền của Tia → Tia giữ *Bhaumastra). Dù cả bốn chiếc nhẫn đều là vật phẩm riêng của từng Thánh nữ, chỉ Nhẫn Salia của Katri dùng được trong chiến đấu (Màn 8), còn Nhẫn Canaan, Reeve và Leda không thể sử dụng trong gameplay. Chỉ các trang bị khóa cứng một nhân vật (như 4 Thánh kiếm hay *Pegasus Flute của Sasha) mới gắn nhãn độc quyền."
       },
       "charIds": [
         1,
@@ -856,7 +856,6 @@
         145,
         143,
         146,
-        5,
         174
       ]
     },
