@@ -103,16 +103,6 @@
 		img: HTMLImageElement | null;
 	}
 
-	interface FloatingPopup {
-		id: number;
-		x: number;
-		y: number;
-		text: string;
-		color: string;
-		age: number;
-		maxAge: number;
-	}
-
 	type ArenaPhase = 'idle' | 'ready' | 'skillCutin' | 'approach' | 'strike' | 'hpDrain' | 'koFade' | 'revive' | 'between' | 'postHold' | 'settled';
 	type ProjPhase = 'none' | 'flying' | 'missPass' | 'impact' | 'done';
 
@@ -205,7 +195,6 @@
 		flashAlpha: number;
 		flashColor: string;
 		koSide: DuelSide | null;
-		popups: FloatingPopup[];
 	}
 
 	let {
@@ -307,7 +296,6 @@
 	let leftSpriteAssets = $state<LoadedSpriteAssets | null>(null);
 	let rightSpriteAssets = $state<LoadedSpriteAssets | null>(null);
 
-	let nextPopupId = 1;
 	const spriteJsonCache = new Map<string, BattleAnimJson>();
 	const spriteImgCache = new Map<string, HTMLImageElement>();
 
@@ -392,8 +380,7 @@
 		shakeCrit: false,
 		flashAlpha: 0,
 		flashColor: '#ffffff',
-		koSide: null,
-		popups: []
+		koSide: null
 	};
 
 	const SKY_ONLY_BGS = new Set(['BG21', 'BG70']);
@@ -891,7 +878,6 @@
 		arena.shakeMs = 0;
 		arena.shakeCrit = false;
 		arena.flashAlpha = 0;
-		arena.popups = [];
 		if (clearLog) {
 			battleLog = [];
 			lastResult = null;
@@ -1522,7 +1508,6 @@
 		arena.reviveTargetHp = 0;
 		arena.leftAlphaFade = 1;
 		arena.rightAlphaFade = 1;
-		arena.popups = [];
 		battleLog = [];
 		isPlaying = sim.strikes.length > 0;
 		if (sim.strikes.length > 0) {
@@ -1557,7 +1542,6 @@
 		arena.reviveTargetHp = 0;
 		arena.leftAlphaFade = 1;
 		arena.rightAlphaFade = 1;
-		arena.popups = [];
 		battleLog = [];
 		isPlaying = true;
 		arena.phase = 'ready';
@@ -1568,20 +1552,11 @@
 		arena.rightTick = 0;
 	}
 
-	function spawnImpactEffects(strike: DuelStrike, x: number, y: number, atkWpn: TrsItem | null) {
+	function spawnImpactEffects(strike: DuelStrike, atkWpn: TrsItem | null) {
 		liveMessage = strike.log;
 
 		if (strike.miss) {
 			audioCtrl.playSfx('dodge', 0.78);
-			arena.popups.push({
-				id: nextPopupId++,
-				x,
-				y: y - 36,
-				text: 'MISS',
-				color: '#e2e8f0',
-				age: 0,
-				maxAge: 950
-			});
 			return;
 		}
 
@@ -1603,28 +1578,6 @@
 		arena.flashAlpha = strike.crit ? 0.52 : strike.skillProcId !== null ? 0.42 : 0.22;
 		const sacredVfx = atkWpn ? SACRED_WEAPON_VFX[atkWpn.id] : undefined;
 		arena.flashColor = sacredVfx?.secondary ?? (strike.skillProcId !== null ? '#bae6fd' : strike.crit ? '#fef08a' : '#ffffff');
-
-		if (strike.damage === 0) {
-			arena.popups.push({
-				id: nextPopupId++,
-				x,
-				y: y - 36,
-				text: 'NO DAMAGE',
-				color: '#cbd5e1',
-				age: 0,
-				maxAge: 950
-			});
-		} else if (strike.shieldProc) {
-			arena.popups.push({
-				id: nextPopupId++,
-				x,
-				y: y - 36,
-				text: 'SHIELD',
-				color: '#93c5fd',
-				age: 0,
-				maxAge: 950
-			});
-		}
 	}
 
 	const LOOPING_SCRIPTS = new Set(['M0_0', 'M0_1']);
@@ -1992,10 +1945,10 @@
 					const projMeta = arena.projMeta ?? (arena.projMeta = getPs1ProjectileMeta(atkAssets?.json, activeAtkScript));
 					const isRangedStrike = isRangedOrMagic;
 
-					const triggerStrikeImpact = (defWorldX: number) => {
+					const triggerStrikeImpact = (_defWorldX: number) => {
 						if (arena.impactFired) return;
 						arena.impactFired = true;
-						spawnImpactEffects(curStrike, defWorldX - arena.camX, GROUND_Y - 36, atkWpn);
+						spawnImpactEffects(curStrike, atkWpn);
 
 						if (curStrike.dullahanRevive) {
 							arena.pendingDullahanRevive = true;
@@ -2262,16 +2215,6 @@
 						} else {
 							rightCurrentHp = arena.reviveTargetHp;
 						}
-						const revWorldX = arena.reviveSide === 'left' ? arena.leftWorldX : arena.rightWorldX;
-						arena.popups.push({
-							id: nextPopupId++,
-							x: revWorldX - arena.camX,
-							y: GROUND_Y - 62,
-							text: 'REVIVE!',
-							color: '#7dd3fc',
-							age: 0,
-							maxAge: 1100
-						});
 						audioCtrl.playSfx('statUp', 0.88);
 						arena.phase = 'hpDrain';
 						arena.phaseElapsedMs = 0;
@@ -2346,9 +2289,6 @@
 					activeBanner = null;
 				}
 			}
-			arena.popups = arena.popups
-				.map((pp) => ({ ...pp, age: pp.age + rawDt, y: pp.y - rawDt * 0.025 }))
-				.filter((pp) => pp.age < pp.maxAge);
 
 			// --- Draw Arena Canvas (280x175 zoomed 16:10 viewport panning 640x240 PS1 battle BG) ---
 			const cw = canvas.width;
@@ -2688,20 +2628,6 @@
 				ctx.globalAlpha = arena.flashAlpha;
 				ctx.fillStyle = arena.flashColor;
 				ctx.fillRect(0, 0, cw, ch);
-				ctx.restore();
-			}
-
-			// Floating damage / miss popups
-			for (const pp of arena.popups) {
-				ctx.save();
-				ctx.globalAlpha = Math.max(0, 1 - Math.pow(pp.age / pp.maxAge, 1.8));
-				ctx.font = 'bold 15px monospace';
-				ctx.textAlign = 'center';
-				ctx.lineWidth = 3.5;
-				ctx.strokeStyle = '#120b04';
-				ctx.strokeText(pp.text, Math.round(pp.x), Math.round(pp.y));
-				ctx.fillStyle = pp.color;
-				ctx.fillText(pp.text, Math.round(pp.x), Math.round(pp.y));
 				ctx.restore();
 			}
 
