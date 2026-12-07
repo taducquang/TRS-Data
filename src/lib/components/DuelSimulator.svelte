@@ -25,12 +25,16 @@
 	import { itemIconIndex, skillIconStyle, spriteIconStyle, terrainIconIndex } from '$lib/utils/icons';
 	import {
 		drawPs1BattleScript,
+		drawPs1ProjectileImpact,
+		drawPs1ProjectileTrack0,
+		getPs1ProjectileMeta,
 		getRecoloredSpriteSource,
 		getScriptActiveMotionDx,
 		getScriptDurationTicks,
 		getScriptSignalAtTick,
 		measureSpriteFootprint,
 		type BattleAnimJson,
+		type Ps1ProjectileMeta,
 		type SpriteFootprint
 	} from '$lib/utils/ps1BattleAnim';
 	import {
@@ -107,6 +111,7 @@
 	}
 
 	type ArenaPhase = 'idle' | 'ready' | 'skillCutin' | 'approach' | 'strike' | 'hpDrain' | 'koFade' | 'between' | 'postHold';
+	type ProjPhase = 'none' | 'flying' | 'missPass' | 'impact' | 'done';
 
 	interface AfterimageSnapshot {
 		script: string;
@@ -123,6 +128,20 @@
 		impactFired: boolean;
 		attackSfxFired: boolean;
 		meleeWhooshFired: boolean;
+		projState: ProjPhase;
+		projElapsedMs: number;
+		projDurMs: number;
+		projMissMs: number;
+		projImpactTick: number;
+		projImpactAccMs: number;
+		projStartX: number;
+		projStartY: number;
+		projEndX: number;
+		projEndY: number;
+		projX: number;
+		projY: number;
+		projAngleRad: number;
+		projMeta: Ps1ProjectileMeta | null;
 		stepSfxAccMs: number;
 		swoopSfxFired: boolean;
 		approachNeedsMove: boolean;
@@ -288,6 +307,20 @@
 		impactFired: false,
 		attackSfxFired: false,
 		meleeWhooshFired: false,
+		projState: 'none',
+		projElapsedMs: 0,
+		projDurMs: 0,
+		projMissMs: 0,
+		projImpactTick: 0,
+		projImpactAccMs: 0,
+		projStartX: 0,
+		projStartY: 0,
+		projEndX: 0,
+		projEndY: 0,
+		projX: 0,
+		projY: 0,
+		projAngleRad: 0,
+		projMeta: null,
 		stepSfxAccMs: 0,
 		swoopSfxFired: false,
 		approachNeedsMove: true,
@@ -720,6 +753,13 @@
 		arena.impactFired = false;
 		arena.attackSfxFired = false;
 		arena.meleeWhooshFired = false;
+		arena.projState = 'none';
+		arena.projElapsedMs = 0;
+		arena.projDurMs = 0;
+		arena.projMissMs = 0;
+		arena.projImpactTick = 0;
+		arena.projImpactAccMs = 0;
+		arena.projMeta = null;
 		arena.stepSfxAccMs = 0;
 		arena.swoopSfxFired = false;
 		arena.approachNeedsMove = true;
@@ -1060,21 +1100,6 @@
 		return 'M0_0';
 	}
 
-	function scriptHasChainedOverlay(assets: LoadedSpriteAssets | null, scriptName: string): boolean {
-		const chained = assets?.json?.scripts?.[scriptName]?.chainedScripts;
-		if (!chained) return false;
-		if (Array.isArray(chained)) return chained.some((b) => Number(b) > 0);
-		if (typeof chained === 'string') {
-			try {
-				const bin = atob(chained);
-				for (let i = 0; i < bin.length; i++) if (bin.charCodeAt(i) > 0) return true;
-			} catch {
-				return false;
-			}
-		}
-		return false;
-	}
-
 	function scriptDurationTicks(assets: LoadedSpriteAssets | null, scriptName: string): number {
 		return getScriptDurationTicks(assets?.json, scriptName);
 	}
@@ -1218,6 +1243,13 @@
 		arena.impactFired = false;
 		arena.attackSfxFired = false;
 		arena.meleeWhooshFired = false;
+		arena.projState = 'none';
+		arena.projElapsedMs = 0;
+		arena.projDurMs = 0;
+		arena.projMissMs = 0;
+		arena.projImpactTick = 0;
+		arena.projImpactAccMs = 0;
+		arena.projMeta = null;
 		arena.lastSignalTickL = -1;
 		arena.lastSignalTickR = -1;
 		arena.afterimageSide = null;
@@ -1523,7 +1555,6 @@
 		idleMode: 'breathe' | 'ready' = 'breathe',
 		tintRgb: [number, number, number] | null = null,
 		includeChained = true,
-		defenderOrigin: { x: number; y: number } | null = null,
 		projectileScaleX = 1
 	) {
 		if (!assets?.img || alpha <= 0.01) return;
@@ -1537,7 +1568,6 @@
 			loop: LOOPING_SCRIPTS.has(scriptName),
 			idleMode,
 			tintRgb,
-			defenderOrigin,
 			projectileScaleX
 		});
 	}
@@ -1620,9 +1650,6 @@
 
 			let targetCamX = range === 2 ? sideCamX(firstAttacker) : range1CamX;
 			let targetDimAlpha = 0;
-			let arrowProgress: number | null = null;
-			let arrowFrom: DuelSide = 'left';
-			let arrowKind: 'bow' | 'thrown' = 'bow';
 			let approachProgress = 0;
 
 			const curStrike = arena.queue[arena.queueIdx] ?? null;
@@ -1771,26 +1798,20 @@
 						}
 						arena.phase = 'strike';
 						arena.phaseElapsedMs = 0;
+						arena.projState = 'none';
+						arena.projElapsedMs = 0;
+						arena.projDurMs = 0;
+						arena.projMissMs = 0;
+						arena.projImpactTick = 0;
+						arena.projImpactAccMs = 0;
 						const sc = pickScriptName(atkAssets, [curStrike.scriptName, 'M1_0', 'M0_0']);
+						arena.projMeta = getPs1ProjectileMeta(atkAssets?.json, sc);
 						if (curStrike.attacker === 'left') {
 							arena.leftScript = sc;
 							arena.leftTick = 0;
 						} else {
 							arena.rightScript = sc;
 							arena.rightTick = 0;
-						}
-						if (!arena.attackSfxFired) {
-							arena.attackSfxFired = true;
-							const clsEn = (atkClass?.name?.en ?? '').toLowerCase();
-							const isDragonBreath = Boolean(atkClass?.unitTypeFlags?.[7]) || /dragon|mamon/.test(clsEn);
-							if (isMagic && isDragonBreath) audioCtrl.playSfx('breathCast', 0.78);
-							else if (isMagic && atkWpn?.type === 7) audioCtrl.playSfx('magicCast', 0.76);
-							else if (isBow) audioCtrl.playSfx('bow', 0.74);
-							else if (range === 2) {
-								if (atkWpn?.type === 2) audioCtrl.playSfx('handAxe', 0.76);
-								else if (atkWpn?.type === 1) audioCtrl.playSfx('javelin', 0.76);
-								else if (atkWpn?.type === 0) audioCtrl.playSfx('swing', 0.72);
-							}
 						}
 					}
 				} else if (arena.phase === 'strike') {
@@ -1799,62 +1820,12 @@
 					const impactTick = getScriptImpactTick(atkAssets?.json, activeAtkScript);
 					const strikeDur = Math.max(380, strikeTicks * tickIntervalMs);
 					const p = Math.min(1, arena.phaseElapsedMs / strikeDur);
-					const impactRatio = Math.min(0.82, Math.max(0.28, impactTick / Math.max(1, strikeTicks)));
-					const panThreshold = Math.max(0.14, impactRatio - 0.3);
+					const projMeta = arena.projMeta ?? (arena.projMeta = getPs1ProjectileMeta(atkAssets?.json, activeAtkScript));
+					const isRangedStrike = isRangedOrMagic;
 
-					targetCamX =
-						range === 2
-							? p < panThreshold
-								? sideCamX(curStrike.attacker)
-								: sideCamX(curStrike.defender)
-							: range1CamX;
-
-					if (arena.skillTargetDim > 0) targetDimAlpha = arena.skillTargetDim;
-					else if (curStrike.crit) targetDimAlpha = 0.24;
-
-					const atkTick = curStrike.attacker === 'left' ? arena.leftTick : arena.rightTick;
-					sampleAfterimage(
-						activeAtkScript,
-						atkTick,
-						curStrike.attacker === 'left' ? arena.leftWorldX : arena.rightWorldX,
-						curStrike.attacker === 'left' ? arena.leftHoverDy : arena.rightHoverDy
-					);
-
-					// Exact PS1 b_func_801020C0:541-555 melee slash SFX 8 ticks before impact (Sword 0x0C, Axe 0x10; Spear is silent)
-					if (!arena.meleeWhooshFired && !isRangedOrMagic && atkTick >= Math.max(0, impactTick - 8)) {
-						arena.meleeWhooshFired = true;
-						if (atkWpn?.type === 0) audioCtrl.playSfx('slashSword', 0.66);
-						else if (atkWpn?.type === 2) audioCtrl.playSfx('slashAxe', 0.68);
-					}
-
-					const lastSig = curStrike.attacker === 'left' ? arena.lastSignalTickL : arena.lastSignalTickR;
-					if (atkTick !== lastSig) {
-						if (curStrike.attacker === 'left') arena.lastSignalTickL = atkTick;
-						else arena.lastSignalTickR = atkTick;
-						const sig = getScriptSignalAtTick(atkAssets?.json, activeAtkScript, atkTick);
-						if (sig.dim && (curStrike.crit || curStrike.scriptName === 'M1_8')) {
-							targetDimAlpha = Math.max(targetDimAlpha, 0.30);
-						}
-						if (sig.flash) {
-							arena.flashAlpha = Math.max(arena.flashAlpha, 0.24);
-							arena.flashColor = '#ffffff';
-						}
-						if (sig.impact) arena.shakeMs = Math.max(arena.shakeMs, 120);
-						if (sig.clearTint) {
-							targetDimAlpha = 0;
-						}
-					}
-
-					const hasM2Overlay = scriptHasChainedOverlay(atkAssets, activeAtkScript);
-					if (isRangedOrMagic && !isMagic && !hasM2Overlay && p >= 0.22 && p <= 0.68) {
-						arrowProgress = (p - 0.22) / 0.46;
-						arrowFrom = curStrike.attacker;
-						arrowKind = isBow ? 'bow' : 'thrown';
-					}
-
-					if (!arena.impactFired && (atkTick >= impactTick || p >= 0.72)) {
+					const triggerStrikeImpact = (defWorldX: number) => {
+						if (arena.impactFired) return;
 						arena.impactFired = true;
-						const defWorldX = curStrike.defender === 'left' ? arena.leftWorldX : arena.rightWorldX;
 						spawnImpactEffects(curStrike, defWorldX - arena.camX, GROUND_Y - 42, atkWpn);
 
 						leftCurrentHp =
@@ -1882,9 +1853,170 @@
 								arena.rightWhiteFlashMs = 110;
 							}
 						}
+					};
+
+					if (arena.skillTargetDim > 0) targetDimAlpha = arena.skillTargetDim;
+					else if (curStrike.crit) targetDimAlpha = 0.24;
+
+					const atkTick = curStrike.attacker === 'left' ? arena.leftTick : arena.rightTick;
+					sampleAfterimage(
+						activeAtkScript,
+						atkTick,
+						curStrike.attacker === 'left' ? arena.leftWorldX : arena.rightWorldX,
+						curStrike.attacker === 'left' ? arena.leftHoverDy : arena.rightHoverDy
+					);
+
+					const lastSig = curStrike.attacker === 'left' ? arena.lastSignalTickL : arena.lastSignalTickR;
+					if (atkTick !== lastSig) {
+						if (curStrike.attacker === 'left') arena.lastSignalTickL = atkTick;
+						else arena.lastSignalTickR = atkTick;
+						const sig = getScriptSignalAtTick(atkAssets?.json, activeAtkScript, atkTick);
+						if (sig.dim && (curStrike.crit || curStrike.scriptName === 'M1_8')) {
+							targetDimAlpha = Math.max(targetDimAlpha, 0.30);
+						}
+						if (sig.flash) {
+							arena.flashAlpha = Math.max(arena.flashAlpha, 0.24);
+							arena.flashColor = '#ffffff';
+						}
+						if (sig.impact) arena.shakeMs = Math.max(arena.shakeMs, 120);
+						if (sig.clearTint) {
+							targetDimAlpha = 0;
+						}
 					}
 
-					if (p >= 1) {
+					const atkWorldX = curStrike.attacker === 'left' ? arena.leftWorldX : arena.rightWorldX;
+					const atkHoverDy = curStrike.attacker === 'left' ? arena.leftHoverDy : arena.rightHoverDy;
+					const defWorldX = curStrike.defender === 'left' ? arena.leftWorldX : arena.rightWorldX;
+					const defHoverDy = curStrike.defender === 'left' ? arena.leftHoverDy : arena.rightHoverDy;
+					let strikeDone = false;
+
+					if (!isRangedStrike) {
+						// Pure melee strike
+						targetCamX = range === 2 ? sideCamX(curStrike.attacker) : range1CamX;
+						// Exact PS1 b_func_801020C0:541-555 melee slash SFX 8 ticks before impact (Sword 0x0C, Axe 0x10; Spear is silent)
+						if (!arena.meleeWhooshFired && atkTick >= Math.max(0, impactTick - 8)) {
+							arena.meleeWhooshFired = true;
+							if (atkWpn?.type === 0) audioCtrl.playSfx('slashSword', 0.66);
+							else if (atkWpn?.type === 2) audioCtrl.playSfx('slashAxe', 0.68);
+						}
+						if (!arena.impactFired && (atkTick >= impactTick || p >= 0.72)) {
+							triggerStrikeImpact(defWorldX);
+						}
+						strikeDone = p >= 1 && arena.impactFired;
+					} else {
+						// PS1 Ranged / Magic 3-stage lifecycle (windup -> flight -> M0_7 target impact)
+						const launchTick = Math.max(2, Math.min(impactTick, Math.max(4, strikeTicks - 4)));
+
+						if (arena.projState === 'none') {
+							targetCamX = range === 2 ? sideCamX(curStrike.attacker) : range1CamX;
+							if (atkTick >= launchTick || p >= 0.85) {
+								if (!arena.attackSfxFired) {
+									arena.attackSfxFired = true;
+									const clsEn = (atkClass?.name?.en ?? '').toLowerCase();
+									const isDragonBreath = Boolean(atkClass?.unitTypeFlags?.[7]) || /dragon|mamon/.test(clsEn);
+									if (isMagic && isDragonBreath) audioCtrl.playSfx('breathCast', 0.78);
+									else if (isMagic && atkWpn?.type === 7) audioCtrl.playSfx('magicCast', 0.76);
+									else if (isBow) audioCtrl.playSfx('bow', 0.74);
+									else if (atkWpn?.type === 2) audioCtrl.playSfx('handAxe', 0.76);
+									else if (atkWpn?.type === 1) audioCtrl.playSfx('javelin', 0.76);
+									else if (atkWpn?.type === 0) audioCtrl.playSfx('swing', 0.72);
+								}
+
+								const facingLeft = curStrike.attacker === 'right';
+								const lDx = projMeta?.launchDx ?? -20;
+								const lDy = projMeta?.launchDy ?? 38;
+								arena.projStartX = atkWorldX + (facingLeft ? lDx : -lDx);
+								arena.projStartY = GROUND_Y - lDy + atkHoverDy;
+								arena.projEndX = defWorldX;
+								arena.projEndY = GROUND_Y - 40 + defHoverDy;
+								arena.projX = arena.projStartX;
+								arena.projY = arena.projStartY;
+								arena.projAngleRad = 0;
+
+								const travelDist = Math.max(40, Math.abs(arena.projEndX - arena.projStartX));
+								if (projMeta?.hasTr0) {
+									arena.projDurMs = Math.max(150, Math.min(640, Math.round((travelDist / 16) * tickIntervalMs)));
+								} else if (projMeta?.hasCrossScreenM2) {
+									arena.projDurMs = 520;
+								} else {
+									arena.projDurMs = range === 2 ? 340 : 120;
+								}
+								arena.projElapsedMs = 0;
+								arena.projState = 'flying';
+							}
+						} else if (arena.projState === 'flying') {
+							arena.projElapsedMs += dt;
+							const fp = Math.min(1, arena.projElapsedMs / Math.max(1, arena.projDurMs));
+							const pType = projMeta?.projType ?? 0;
+							const arcH = pType === 1 ? 26 : pType === 2 ? 42 : pType === 3 || pType === 4 ? 46 : 0;
+							const dxSpan = arena.projEndX - arena.projStartX;
+							const dySpan = arena.projEndY - arena.projStartY;
+							arena.projX = arena.projStartX + dxSpan * fp;
+							arena.projY = arena.projStartY + dySpan * fp - Math.sin(fp * Math.PI) * arcH;
+							const vx = dxSpan;
+							const vy = dySpan - Math.PI * Math.cos(fp * Math.PI) * arcH;
+							arena.projAngleRad =
+								curStrike.attacker === 'left' ? Math.atan2(vy, vx) : Math.atan2(-vy, -vx);
+
+							if (range === 2) {
+								if (projMeta?.hasTr0) {
+									targetCamX = Math.max(0, Math.min(MAX_CAM_X, Math.round(arena.projX - CANVAS_W / 2)));
+								} else {
+									targetCamX = fp < 0.2 ? sideCamX(curStrike.attacker) : sideCamX(curStrike.defender);
+								}
+							} else {
+								targetCamX = range1CamX;
+							}
+
+							if (fp >= 1) {
+								if (projMeta?.hasImpactAnim) {
+									arena.projState = 'impact';
+									arena.projImpactTick = 0;
+									arena.projImpactAccMs = 0;
+								} else {
+									triggerStrikeImpact(arena.projEndX);
+									if (curStrike.miss) {
+										arena.projState = 'missPass';
+										arena.projMissMs = 0;
+									} else {
+										arena.projState = 'done';
+									}
+								}
+							}
+						} else if (arena.projState === 'missPass') {
+							arena.projElapsedMs += dt;
+							arena.projMissMs += dt;
+							const stepTicks = dt / tickIntervalMs;
+							arena.projX += dir * 16 * stepTicks;
+							arena.projY += 1.2 * stepTicks;
+							targetCamX = range === 2 ? sideCamX(curStrike.defender) : range1CamX;
+							if (arena.projMissMs >= 280) {
+								arena.projState = 'done';
+							}
+						} else if (arena.projState === 'impact') {
+							targetCamX = range === 2 ? sideCamX(curStrike.defender) : range1CamX;
+							arena.projImpactAccMs += dt;
+							while (arena.projImpactAccMs >= tickIntervalMs) {
+								arena.projImpactAccMs -= tickIntervalMs;
+								arena.projImpactTick += 1;
+							}
+							const impDelay = projMeta?.impactDelayTicks ?? 0;
+							if (!arena.impactFired && arena.projImpactTick >= impDelay) {
+								triggerStrikeImpact(defWorldX);
+							}
+							const m07Dur = projMeta?.m07DurTicks ?? 24;
+							if (arena.impactFired && arena.projImpactTick >= m07Dur) {
+								arena.projState = 'done';
+							}
+						} else {
+							targetCamX = range === 2 ? sideCamX(curStrike.defender) : range1CamX;
+						}
+
+						strikeDone = arena.projState === 'done' && arena.impactFired;
+					}
+
+					if (strikeDone) {
+						arena.projState = 'none';
 						const needDrain =
 							Math.round(displayLeftHp) !== leftStats.hp ||
 							Math.round(displayRightHp) !== rightStats.hp;
@@ -2123,8 +2255,6 @@
 			const rightTintRgb = arena.skillTintSide === 'right' ? activeSkillTint : null;
 			const idlePoseMode: 'breathe' | 'ready' = arena.phase === 'ready' ? 'ready' : 'breathe';
 			const projScale = range === 2 ? Math.abs(arena.rightWorldX - arena.leftWorldX) / 280 : 1;
-			const leftDefOrigin = curStrike?.attacker === 'left' ? { x: rightScreenX, y: rightOriginY } : null;
-			const rightDefOrigin = curStrike?.attacker === 'right' ? { x: leftScreenX, y: leftOriginY } : null;
 
 			// PS1 b_func_80151590: 4-ghost sprite afterimages behind activating unit (Earth/Dragon Saint, Blazing Wind, Continue)
 			if (arena.afterimageSide && arena.afterimageRgb && arena.afterimageHistory.length > 0) {
@@ -2141,17 +2271,17 @@
 					const gX = Math.round(snap.worldX - camCropX);
 					const gY = GROUND_Y - (isAtkSc(snap.script) ? tFp.attackFootOffsetY : tFp.footOffsetY) + snap.hoverDy;
 					const gAlpha = 0.25 + ((hi + 1) / (nHist + 1)) * 0.45;
-					drawFighterSprite(ctx, tAssets, tWpnId, tGlow, snap.script, snap.tick, gX, gY, tFlip, tFilter, false, gAlpha, idlePoseMode, arena.afterimageRgb, false, null, 1);
+					drawFighterSprite(ctx, tAssets, tWpnId, tGlow, snap.script, snap.tick, gX, gY, tFlip, tFilter, false, gAlpha, idlePoseMode, arena.afterimageRgb, false, 1);
 				}
 			}
 
 			const attackerIsRight = curStrike?.attacker === 'right';
 			if (attackerIsRight) {
-				drawFighterSprite(ctx, leftSpriteAssets, leftWpnId, leftGlow, arena.leftScript, arena.leftTick, leftScreenX, leftOriginY, flipLeft, '', arena.leftWhiteFlashMs > 0, leftAlpha, idlePoseMode, leftTintRgb, true, null, 1);
-				drawFighterSprite(ctx, rightSpriteAssets, rightWpnId, rightGlow, arena.rightScript, arena.rightTick, rightScreenX, rightOriginY, flipRight, p2BaseFilter, arena.rightWhiteFlashMs > 0, rightAlpha, idlePoseMode, rightTintRgb, true, rightDefOrigin, projScale);
+				drawFighterSprite(ctx, leftSpriteAssets, leftWpnId, leftGlow, arena.leftScript, arena.leftTick, leftScreenX, leftOriginY, flipLeft, '', arena.leftWhiteFlashMs > 0, leftAlpha, idlePoseMode, leftTintRgb, true, 1);
+				drawFighterSprite(ctx, rightSpriteAssets, rightWpnId, rightGlow, arena.rightScript, arena.rightTick, rightScreenX, rightOriginY, flipRight, p2BaseFilter, arena.rightWhiteFlashMs > 0, rightAlpha, idlePoseMode, rightTintRgb, true, projScale);
 			} else {
-				drawFighterSprite(ctx, rightSpriteAssets, rightWpnId, rightGlow, arena.rightScript, arena.rightTick, rightScreenX, rightOriginY, flipRight, p2BaseFilter, arena.rightWhiteFlashMs > 0, rightAlpha, idlePoseMode, rightTintRgb, true, null, 1);
-				drawFighterSprite(ctx, leftSpriteAssets, leftWpnId, leftGlow, arena.leftScript, arena.leftTick, leftScreenX, leftOriginY, flipLeft, '', arena.leftWhiteFlashMs > 0, leftAlpha, idlePoseMode, leftTintRgb, true, leftDefOrigin, projScale);
+				drawFighterSprite(ctx, rightSpriteAssets, rightWpnId, rightGlow, arena.rightScript, arena.rightTick, rightScreenX, rightOriginY, flipRight, p2BaseFilter, arena.rightWhiteFlashMs > 0, rightAlpha, idlePoseMode, rightTintRgb, true, 1);
+				drawFighterSprite(ctx, leftSpriteAssets, leftWpnId, leftGlow, arena.leftScript, arena.leftTick, leftScreenX, leftOriginY, flipLeft, '', arena.leftWhiteFlashMs > 0, leftAlpha, idlePoseMode, leftTintRgb, true, projScale);
 			}
 
 			// PS1 Big Shield (#6) translucent guard barrier in front of defender (b_func_801037E0:264)
@@ -2179,23 +2309,41 @@
 				ctx.restore();
 			}
 
-			// Crisp physical arrow/thrown spear streak ONLY when an animation lacks its own M2_* projectile
-			if (arrowProgress !== null) {
-				const sx = (arrowFrom === 'left' ? arena.leftWorldX + 18 : arena.rightWorldX - 18) - camCropX;
-				const ex = (arrowFrom === 'left' ? arena.rightWorldX - 8 : arena.leftWorldX + 8) - camCropX;
-				const px = sx + (ex - sx) * arrowProgress;
-				const py = GROUND_Y - 40 - Math.sin(arrowProgress * Math.PI) * 14;
-				const dirArrow = arrowFrom === 'left' ? 1 : -1;
-				ctx.save();
-				ctx.strokeStyle = arrowKind === 'bow' ? '#f5f5f4' : '#d6d3d1';
-				ctx.lineWidth = 2;
-				ctx.beginPath();
-				ctx.moveTo(px - dirArrow * 8, py);
-				ctx.lineTo(px + dirArrow * 6, py);
-				ctx.stroke();
-				ctx.fillStyle = '#fde68a';
-				ctx.fillRect(Math.round(px + dirArrow * 5), Math.round(py - 1), 3, 3);
-				ctx.restore();
+			// Authentic PS1 M0_7 Track 0 projectile sprite (spear throw, bow arrow, hand axe, fireball) & M0_7 target impact spell effects
+			if (curStrike && (arena.projState === 'flying' || arena.projState === 'missPass' || arena.projState === 'impact')) {
+				const atkIsL = curStrike.attacker === 'left';
+				const atkA = atkIsL ? leftSpriteAssets : rightSpriteAssets;
+				const atkWId = atkIsL ? leftWpnId : rightWpnId;
+				const atkG = atkIsL ? leftGlow : rightGlow;
+				const atkF = atkIsL ? flipLeft : flipRight;
+				const atkFilt = atkIsL ? '' : p2BaseFilter;
+				if (atkA?.img && atkA.json) {
+					const atkSrc = getRecoloredSpriteSource(atkA.img, atkA.meta.id, atkA.upalId, palettes, atkWId, atkG);
+					if ((arena.projState === 'flying' || arena.projState === 'missPass') && arena.projMeta?.hasTr0) {
+						const projTick = Math.floor(arena.projElapsedMs / tickIntervalMs);
+						drawPs1ProjectileTrack0(
+							ctx,
+							atkSrc,
+							atkA.json,
+							projTick,
+							arena.projX - camCropX,
+							arena.projY,
+							{ flipX: atkF, filter: atkFilt, flightAngleRad: arena.projAngleRad }
+						);
+					} else if (arena.projState === 'impact' && arena.projMeta?.hasImpactAnim) {
+						const defScrX = curStrike.defender === 'left' ? leftScreenX : rightScreenX;
+						const defOrigY = curStrike.defender === 'left' ? leftOriginY : rightOriginY;
+						drawPs1ProjectileImpact(
+							ctx,
+							atkSrc,
+							atkA.json,
+							arena.projImpactTick,
+							defScrX,
+							defOrigY,
+							{ flipX: atkF, filter: atkFilt }
+						);
+					}
+				}
 			}
 
 			// Impact flash

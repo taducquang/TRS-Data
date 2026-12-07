@@ -64,6 +64,7 @@ export interface BattleUnitBset {
 	bgTint?: number;
 	hitFrameSpecial8?: number;
 	hitFrameSpecial2?: number;
+	rawWords?: number[];
 }
 
 export interface BattleAnimJson {
@@ -776,8 +777,22 @@ export interface DrawBattleScriptOptions {
 	overrideOriginYOffset?: number;
 	idleMode?: 'breathe' | 'ready';
 	tintRgb?: [number, number, number] | null;
-	defenderOrigin?: { x: number; y: number } | null;
 	projectileScaleX?: number;
+}
+
+export interface Ps1ProjectileMeta {
+	hasTr0: boolean;
+	hasTr1: boolean;
+	m07ChainedNames: string[];
+	hasImpactAnim: boolean;
+	hasCrossScreenM2: boolean;
+	projType: number;
+	launchDx: number;
+	launchDy: number;
+	launchAngleUnits: number;
+	hasMotionSpin: boolean;
+	impactDelayTicks: number;
+	m07DurTicks: number;
 }
 
 interface ResolvedRenderStep {
@@ -1071,17 +1086,8 @@ export function drawPs1BattleScript(
 			chainOrder > 0 && track.motions?.length
 				? Math.max(0, ...track.motions.map((m) => Math.abs(m.dx || 0)))
 				: 0;
-		const isTargetImpact =
-			chainOrder > 0 &&
-			Boolean(opts.defenderOrigin) &&
-			(track.stepCount ?? 0) === 12 &&
-			maxAbsDx < 80 &&
-			(track.steps[0]?.durationTicks ?? 0) >= 40;
-		const baseOriginX = isTargetImpact && opts.defenderOrigin ? opts.defenderOrigin.x : originX;
-		const baseOriginY =
-			isTargetImpact && opts.defenderOrigin
-				? opts.defenderOrigin.y
-				: originY + (opts.overrideOriginYOffset ?? 0);
+		const baseOriginX = originX;
+		const baseOriginY = originY + (opts.overrideOriginYOffset ?? 0);
 		const projScaleX =
 			chainOrder > 0 && maxAbsDx >= 120 && opts.projectileScaleX && opts.projectileScaleX !== 1
 				? opts.projectileScaleX
@@ -1124,10 +1130,9 @@ export function drawPs1BattleScript(
 			}
 
 			ctx.translate(Math.round(baseOriginX), Math.round(baseOriginY));
-			if (flipX && !isTargetImpact) ctx.scale(-1, 1);
+			if (flipX) ctx.scale(-1, 1);
 			if (effDx !== 0 || mot.dy !== 0 || copy > 0) {
-				const dxSign = flipX && isTargetImpact ? -1 : 1;
-				ctx.translate((effDx + copy * copyDx) * dxSign, -mot.dy - copy * copyDy);
+				ctx.translate(effDx + copy * copyDx, -mot.dy - copy * copyDy);
 			}
 			if (mot.rotRad !== 0) {
 				ctx.rotate(mot.rotRad);
@@ -1144,6 +1149,231 @@ export function drawPs1BattleScript(
 			} else {
 				ctx.drawImage(sheetSource, sx, sy, fw, fh, -ax, -ay, fw, fh);
 			}
+			ctx.restore();
+		}
+	}
+}
+
+/**
+ * Inspect PS1 B.BIN M0_7 projectile tracks, M2_* impact chains, and bset timings for a battle script.
+ */
+export function getPs1ProjectileMeta(
+	animJson: BattleAnimJson | null | undefined,
+	scriptName: string
+): Ps1ProjectileMeta | null {
+	if (!animJson?.scripts) return null;
+	const bset = animJson.bset;
+	const m07 = animJson.scripts['M0_7'];
+	const tr0 = m07?.tracks?.find((t) => t.trackIndex === 0 && t.active && (t.steps?.length ?? 0) > 0) ?? null;
+	const tr1 = m07?.tracks?.find((t) => t.trackIndex === 1 && t.active && (t.steps?.length ?? 0) > 0) ?? null;
+	const m07ChainedNames = getChainedScriptNames(m07);
+
+	const atkSc = animJson.scripts[scriptName] ?? animJson.scripts['M1_0'];
+	const atkChains = getChainedScriptNames(atkSc);
+	let hasCrossScreenM2 = false;
+	for (const cn of atkChains) {
+		const m2 = animJson.scripts[cn];
+		if (!m2) continue;
+		for (const tr of m2.tracks ?? []) {
+			if (!tr.active || !tr.motions?.length) continue;
+			if (tr.motions.some((m) => Math.abs(m.dx || 0) >= 120)) {
+				hasCrossScreenM2 = true;
+				break;
+			}
+		}
+		if (hasCrossScreenM2) break;
+	}
+
+	const m07DurRaw = m07 ? getScriptDurationTicks(animJson, 'M0_7') : 24;
+	const rawWords = bset?.rawWords;
+	const rawDelay = rawWords && rawWords.length > 2 ? rawWords[2] & 0xff : 0;
+	const impactDelayTicks =
+		rawDelay > 0 && rawDelay < m07DurRaw
+			? rawDelay
+			: rawDelay >= m07DurRaw
+				? Math.max(0, Math.min(12, Math.floor(m07DurRaw * 0.25)))
+				: 0;
+
+	const m0 = tr0?.motions?.[0];
+	return {
+		hasTr0: Boolean(tr0),
+		hasTr1: Boolean(tr1),
+		m07ChainedNames,
+		hasImpactAnim: Boolean(tr1) || m07ChainedNames.length > 0,
+		hasCrossScreenM2,
+		projType: bset?.projType ?? 0,
+		launchDx: m0?.dx ?? -20,
+		launchDy: m0?.durationTicks ?? 36,
+		launchAngleUnits: m0?.velOrY ?? 0,
+		hasMotionSpin: (tr0?.motions?.length ?? 0) >= 2,
+		impactDelayTicks,
+		m07DurTicks: Math.max(12, Math.min(200, m07DurRaw))
+	};
+}
+
+/**
+ * Draw exact PS1 M0_7 Track 0 projectile sprite (arrow, thrown spear, spinning hand axe, fireball)
+ * at screen coordinates with ROM trajectory rotation or spline spin.
+ */
+export function drawPs1ProjectileTrack0(
+	ctx: CanvasRenderingContext2D,
+	sheetSource: HTMLImageElement | HTMLCanvasElement,
+	animJson: BattleAnimJson | null | undefined,
+	tick: number,
+	screenX: number,
+	screenY: number,
+	opts: { flipX?: boolean; filter?: string; flightAngleRad?: number } = {}
+): void {
+	const m07 = animJson?.scripts?.['M0_7'];
+	if (!m07 || !animJson) return;
+	const tr0 = m07.tracks?.find((t) => t.trackIndex === 0 && t.active && (t.steps?.length ?? 0) > 0);
+	if (!tr0) return;
+
+	const evalRes = evaluateTrackAtTick(tr0, Math.max(0, Math.floor(tick)), 'breathe');
+	const st = evalRes.step ?? tr0.steps.find((s) => (s.flags & 0x01) !== 0);
+	if (!st || (st.flags & 0x01) === 0) return;
+
+	const fw = animJson.frameWidth ?? 128;
+	const fh = animJson.frameHeight ?? 128;
+	const cols = animJson.cols ?? 8;
+	const frameCount = animJson.frameCount ?? 98;
+	const frameIdx = resolveSheetFrameIndex(animJson, st.frameIndex);
+	if (frameIdx < 0 || frameIdx >= frameCount) return;
+
+	const sx = (frameIdx % cols) * fw;
+	const sy = Math.floor(frameIdx / cols) * fh;
+	const ax = toSigned8(tr0.anchorX);
+	const ay = toSigned8(tr0.anchorY);
+	const isSemi = Boolean(st.flags & 0x04);
+	const abr = (st.flags >> 4) & 0x03;
+
+	ctx.save();
+	if (isSemi) {
+		ctx.globalCompositeOperation = abr === 2 ? 'multiply' : 'lighter';
+		ctx.globalAlpha = abr === 1 ? 0.82 : abr === 3 ? 0.28 : 0.6;
+	}
+	if (opts.filter) ctx.filter = opts.filter;
+
+	ctx.translate(Math.round(screenX), Math.round(screenY));
+	if ((tr0.motions?.length ?? 0) >= 2) {
+		const mot = evaluateMotionAtTick(tr0.motions, Math.max(0, Math.floor(tick)), tr0.splineMode ?? 0, tr0.loopMotion ?? 0);
+		if (opts.flipX) ctx.scale(-1, 1);
+		if (mot.rotRad !== 0) ctx.rotate(mot.rotRad);
+	} else {
+		if (opts.flightAngleRad) ctx.rotate(opts.flightAngleRad);
+		if (opts.flipX) ctx.scale(-1, 1);
+	}
+	ctx.drawImage(sheetSource, sx, sy, fw, fh, -ax, -ay, fw, fh);
+	ctx.restore();
+}
+
+/**
+ * Draw exact PS1 M0_7 Track 1 + chained M2_* target-side impact effect anchored at the defender.
+ */
+export function drawPs1ProjectileImpact(
+	ctx: CanvasRenderingContext2D,
+	sheetSource: HTMLImageElement | HTMLCanvasElement,
+	animJson: BattleAnimJson | null | undefined,
+	tick: number,
+	defScreenX: number,
+	defOriginY: number,
+	opts: { flipX?: boolean; filter?: string } = {}
+): void {
+	const m07 = animJson?.scripts?.['M0_7'];
+	if (!m07 || !animJson) return;
+
+	const fw = animJson.frameWidth ?? 128;
+	const fh = animJson.frameHeight ?? 128;
+	const cols = animJson.cols ?? 8;
+	const frameCount = animJson.frameCount ?? 98;
+	const flipX = Boolean(opts.flipX);
+	const rawTick = Math.max(0, Math.floor(tick));
+	const resolved: ResolvedRenderStep[] = [];
+
+	// Optional M0_7 Track 1 (e.g. Fire / basic spell target explosion)
+	const tr1 = m07.tracks?.find((t) => t.trackIndex === 1 && t.active && (t.steps?.length ?? 0) > 0);
+	if (tr1) {
+		const ev = evaluateTrackAtTick(tr1, rawTick);
+		if (!ev.finished && ev.step && (ev.step.flags & 0x01) !== 0) {
+			const fi = resolveSheetFrameIndex(animJson, ev.step.frameIndex);
+			if (fi >= 0 && fi < frameCount) {
+				resolved.push({ track: tr1, step: ev.step, zOrder: tr1.stepCount ?? 0, chainOrder: 0, motTick: rawTick });
+			}
+		}
+	}
+
+	// Chained M2_* target impact scripts
+	const chained = getChainedScriptNames(m07);
+	chained.forEach((cName, cIdx) => {
+		const cScript = animJson.scripts[cName];
+		if (!cScript) return;
+		for (const tr of cScript.tracks ?? []) {
+			if (!tr.active || !tr.steps?.length) continue;
+			const ev = evaluateTrackAtTick(tr, rawTick);
+			if (ev.finished) continue;
+			const st = ev.step;
+			if (st && (st.flags & 0x01) !== 0) {
+				const fi = resolveSheetFrameIndex(animJson, st.frameIndex);
+				if (fi >= 0 && fi < frameCount) {
+					resolved.push({ track: tr, step: st, zOrder: tr.stepCount ?? 0, chainOrder: cIdx + 1, motTick: rawTick });
+				}
+			}
+		}
+	});
+
+	resolved.sort((a, b) => {
+		if (b.zOrder !== a.zOrder) return b.zOrder - a.zOrder;
+		if (b.chainOrder !== a.chainOrder) return b.chainOrder - a.chainOrder;
+		return b.track.trackIndex - a.track.trackIndex;
+	});
+
+	for (const { track, step: st, motTick } of resolved) {
+		const frameIdx = resolveSheetFrameIndex(animJson, st.frameIndex);
+		const sx = (frameIdx % cols) * fw;
+		const sy = Math.floor(frameIdx / cols) * fh;
+		const mot = evaluateMotionAtTick(track.motions, motTick, track.splineMode ?? 0, track.loopMotion ?? 0);
+		const ax = toSigned8(track.anchorX);
+		const ay = toSigned8(track.anchorY);
+		const scale = st.flags & 0x08 && st.param ? Math.max(0.15, st.param / 4096) : 1;
+		const hFlipStep = Boolean(st.flags & 0x40);
+		const vFlipStep = Boolean(st.flags & 0x80);
+		const isSemi = Boolean(st.flags & 0x04);
+		const abr = (st.flags >> 4) & 0x03;
+		const multiCount = st.flags & 0x02 ? Math.max(1, st.u3 ?? 1) : 1;
+		const copyDx = st.flags & 0x02 ? toSigned8(st.u4 ?? 0) : 0;
+		const copyDy = st.flags & 0x02 ? toSigned8(st.u5 ?? 0) : 0;
+
+		for (let copy = multiCount - 1; copy >= 0; copy--) {
+			const copyAlpha = copy === 0 ? 1 : Math.max(0.18, 1 - copy * 0.28);
+			let blendComp: GlobalCompositeOperation = 'source-over';
+			let semiAlphaMult = 1;
+			if (isSemi) {
+				if (abr === 1) {
+					blendComp = 'lighter';
+					semiAlphaMult = 0.78;
+				} else if (abr === 2) {
+					blendComp = 'multiply';
+					semiAlphaMult = 0.42;
+				} else if (abr === 3) {
+					blendComp = 'lighter';
+					semiAlphaMult = 0.24;
+				} else {
+					semiAlphaMult = 0.52;
+				}
+			}
+			ctx.save();
+			ctx.globalCompositeOperation = blendComp;
+			ctx.globalAlpha = semiAlphaMult * copyAlpha;
+			if (opts.filter) ctx.filter = opts.filter;
+			ctx.translate(Math.round(defScreenX), Math.round(defOriginY));
+			if (flipX) ctx.scale(-1, 1);
+			if (mot.dx !== 0 || mot.dy !== 0 || copy > 0) {
+				ctx.translate(mot.dx + copy * copyDx, -mot.dy - copy * copyDy);
+			}
+			if (mot.rotRad !== 0) ctx.rotate(mot.rotRad);
+			if (scale !== 1) ctx.scale(scale, scale);
+			if (hFlipStep || vFlipStep) ctx.scale(hFlipStep ? -1 : 1, vFlipStep ? -1 : 1);
+			ctx.drawImage(sheetSource, sx, sy, fw, fh, -ax, -ay, fw, fh);
 			ctx.restore();
 		}
 	}
