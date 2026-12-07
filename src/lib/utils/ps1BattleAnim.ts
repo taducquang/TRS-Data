@@ -90,6 +90,10 @@ export interface SpriteFootprint {
 	shadowRadiusX: number;
 	attackShadowOffsetX: number;
 	attackShadowRadiusX: number;
+	backExtentX: number;
+	frontExtentX: number;
+	attackBackExtentX: number;
+	attackFrontExtentX: number;
 	spriteHeight: number;
 	isFloating: boolean;
 }
@@ -615,6 +619,8 @@ export function measureSpriteFootprint(
 	const pivY = animJson?.bset?.pivotY ?? 64;
 	const moveType = animJson?.bset?.moveType ?? 0;
 	const fallbackFootY = pivY >= 86 ? 46 : 34;
+	const fallbackBackX = pivY >= 86 ? 48 : 20;
+	const fallbackFrontX = pivY >= 86 ? 54 : 24;
 	const fallback: SpriteFootprint = {
 		footOffsetY: fallbackFootY,
 		attackFootOffsetY: fallbackFootY,
@@ -622,6 +628,10 @@ export function measureSpriteFootprint(
 		shadowRadiusX: pivY >= 86 ? 30 : 18,
 		attackShadowOffsetX: 0,
 		attackShadowRadiusX: pivY >= 86 ? 30 : 18,
+		backExtentX: fallbackBackX,
+		frontExtentX: fallbackFrontX,
+		attackBackExtentX: fallbackBackX,
+		attackFrontExtentX: fallbackFrontX,
 		spriteHeight: 72,
 		isFloating: moveType === 3 || moveType === 8 || pivY >= 120
 	};
@@ -694,7 +704,7 @@ export function measureSpriteFootprint(
 		}
 		const sMinX = maxXLow >= minXLow ? minXLow : minXAll;
 		const sMaxX = maxXLow >= minXLow ? maxXLow : maxXAll;
-		return { minY, maxY, sMinX, sMaxX };
+		return { minY, maxY, sMinX, sMaxX, minXAll, maxXAll };
 	};
 
 	const idleBounds = scanBounds(cctx.getImageData(0, 0, size, size).data);
@@ -708,11 +718,15 @@ export function measureSpriteFootprint(
 	const footOffsetY = idleBounds.maxY - origin;
 	const shadowOffsetX = Math.round((idleBounds.sMinX + idleBounds.sMaxX) / 2 - origin);
 	const shadowRadiusX = Math.max(13, Math.min(38, Math.round((idleBounds.sMaxX - idleBounds.sMinX + 1) * 0.44)));
+	const backExtentX = Math.max(10, idleBounds.maxXAll - origin);
+	const frontExtentX = Math.max(12, origin - idleBounds.minXAll);
 
 	// Measure planted M1_0 attack claws/feet Y & shadow (grounds flying riders like BU565 Andrew)
 	let attackFootOffsetY = footOffsetY;
 	let attackShadowOffsetX = shadowOffsetX;
 	let attackShadowRadiusX = shadowRadiusX;
+	let attackBackExtentX = backExtentX;
+	let attackFrontExtentX = frontExtentX;
 	const atkSc = animJson.scripts['M1_0'];
 	if (atkSc?.tracks?.length) {
 		cctx.clearRect(0, 0, size, size);
@@ -743,6 +757,8 @@ export function measureSpriteFootprint(
 				attackFootOffsetY = atkBounds.maxY - origin;
 				attackShadowOffsetX = Math.round((atkBounds.sMinX + atkBounds.sMaxX) / 2 - origin);
 				attackShadowRadiusX = Math.max(13, Math.min(40, Math.round((atkBounds.sMaxX - atkBounds.sMinX + 1) * 0.44)));
+				attackBackExtentX = Math.max(10, atkBounds.maxXAll - origin);
+				attackFrontExtentX = Math.max(12, origin - atkBounds.minXAll);
 			}
 		}
 	}
@@ -754,6 +770,10 @@ export function measureSpriteFootprint(
 		shadowRadiusX,
 		attackShadowOffsetX,
 		attackShadowRadiusX,
+		backExtentX,
+		frontExtentX,
+		attackBackExtentX,
+		attackFrontExtentX,
 		spriteHeight,
 		isFloating
 	};

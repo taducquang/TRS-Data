@@ -273,7 +273,9 @@
 	const SHAKE_DUR_MS = 200;
 
 	function getStartPositions(r: 1 | 2): { leftX: number; rightX: number } {
-		return r === 2 ? { leftX: 104, rightX: 536 } : { leftX: 252, rightX: 388 };
+		return r === 2
+			? { leftX: 96, rightX: 544 }
+			: { leftX: CENTER_CAM_X + 38, rightX: CENTER_CAM_X + CANVAS_W - 38 };
 	}
 
 	const PS1_SHAKE_TABLE: readonly [number, number][] = [
@@ -325,8 +327,8 @@
 		stepSfxAccMs: 0,
 		swoopSfxFired: false,
 		approachNeedsMove: true,
-		approachStartX: 252,
-		approachTargetX: 252,
+		approachStartX: 218,
+		approachTargetX: 218,
 		approachStartDy: 0,
 		approachTargetDy: 0,
 		lastSignalTickL: -1,
@@ -351,8 +353,8 @@
 		drainToHp: 0,
 		drainTargetSide: 'right',
 		drainAccMs: 0,
-		leftWorldX: 252,
-		rightWorldX: 388,
+		leftWorldX: 218,
+		rightWorldX: 422,
 		camX: CENTER_CAM_X,
 		range1BaseCamX: CENTER_CAM_X,
 		flyingSoloStart: false,
@@ -690,10 +692,24 @@
 		return true;
 	}
 
+	function getSideRange1EdgeOffset(
+		assets: LoadedSpriteAssets | null,
+		weaponId: number,
+		groundedFly: boolean
+	): number {
+		const fp = getFootprintForAssets(assets, weaponId);
+		const back = groundedFly ? fp.attackBackExtentX : fp.backExtentX;
+		return Math.max(38, Math.min(72, back + 14));
+	}
+
 	function getClashDistance(): number {
 		const wL = leftSpriteAssets?.json?.bset?.width || 64;
 		const wR = rightSpriteAssets?.json?.bset?.width || 64;
-		return Math.max(58, Math.round((wL + wR) / 2));
+		const fpL = getFootprintForAssets(leftSpriteAssets, leftWeapon?.id ?? 0);
+		const fpR = getFootprintForAssets(rightSpriteAssets, rightWeapon?.id ?? 0);
+		const frontL = hasGroundedM1Pose(leftSpriteAssets) ? fpL.attackFrontExtentX : fpL.frontExtentX;
+		const frontR = hasGroundedM1Pose(rightSpriteAssets) ? fpR.attackFrontExtentX : fpR.frontExtentX;
+		return Math.max(58, Math.round((wL + wR) / 2), Math.round((frontL + frontR) * 0.85));
 	}
 
 	function isRange1FlyingSoloStart(r: 1 | 2, first: DuelSide, lFly: boolean, rFly: boolean): boolean {
@@ -742,9 +758,10 @@
 			return;
 		}
 
-		const pos = getStartPositions(1);
-		arena.leftWorldX = pos.leftX;
-		arena.rightWorldX = pos.rightX;
+		const edgeL = getSideRange1EdgeOffset(leftSpriteAssets, leftWeapon?.id ?? 0, hasGroundedM1Pose(leftSpriteAssets));
+		const edgeR = getSideRange1EdgeOffset(rightSpriteAssets, rightWeapon?.id ?? 0, hasGroundedM1Pose(rightSpriteAssets));
+		arena.leftWorldX = CENTER_CAM_X + edgeL;
+		arena.rightWorldX = CENTER_CAM_X + CANVAS_W - edgeR;
 		arena.camX = CENTER_CAM_X;
 		arena.range1BaseCamX = CENTER_CAM_X;
 		arena.leftHoverDy = lFly ? FLY_LOW_ALT : 0;
@@ -1551,6 +1568,10 @@
 				shadowRadiusX: 18,
 				attackShadowOffsetX: 0,
 				attackShadowRadiusX: 18,
+				backExtentX: 20,
+				frontExtentX: 24,
+				attackBackExtentX: 20,
+				attackFrontExtentX: 24,
 				spriteHeight: 72,
 				isFloating: false
 			};
@@ -1656,12 +1677,12 @@
 					const dxL =
 						getScriptActiveMotionDx(leftSpriteAssets?.json, 'M0_4', arena.leftTick, false) *
 						(flipLeft ? -1 : 1);
-					if (Math.abs(dxL) > 4) range1DodgePan = Math.max(-44, Math.min(44, Math.round(dxL * 0.65)));
+					if (Math.abs(dxL) > 4) range1DodgePan = Math.max(-48, Math.min(48, Math.round(dxL * 0.85)));
 				} else if (arena.rightScript === 'M0_4') {
 					const dxR =
 						getScriptActiveMotionDx(rightSpriteAssets?.json, 'M0_4', arena.rightTick, false) *
 						(flipRight ? -1 : 1);
-					if (Math.abs(dxR) > 4) range1DodgePan = Math.max(-44, Math.min(44, Math.round(dxR * 0.65)));
+					if (Math.abs(dxR) > 4) range1DodgePan = Math.max(-48, Math.min(48, Math.round(dxR * 0.85)));
 				}
 			}
 			const range1SoloCamX = sideCamX(firstAttacker);
@@ -1753,7 +1774,14 @@
 					}
 				} else if (arena.phase === 'approach') {
 					const isSoloSwoop = range === 1 && arena.flyingSoloStart && !arena.flyingHasLanded;
-					const approachDur = isRangedOrMagic ? 110 : isSoloSwoop ? 540 : arena.approachNeedsMove ? 340 : 110;
+					const moveDist = Math.abs(arena.approachTargetX - arena.approachStartX);
+					const approachDur = isRangedOrMagic
+						? 110
+						: isSoloSwoop
+							? 540
+							: arena.approachNeedsMove
+								? Math.max(280, Math.min(480, Math.round(240 + moveDist * 1.35)))
+								: 110;
 					const p = Math.min(1, arena.phaseElapsedMs / approachDur);
 					approachProgress = p;
 					const isFlyingAtk = isSideFlying(atkClass, atkAssets);
