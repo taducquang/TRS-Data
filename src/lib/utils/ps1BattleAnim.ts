@@ -425,7 +425,7 @@ export function evaluateMotionAtTick(
 export function evaluateTrackAtTick(
 	tr: AnimTrack,
 	targetTick: number,
-	mode: 'normal' | 'breathe' | 'ready' = 'normal'
+	mode: 'normal' | 'breathe' | 'ready' | 'holdLast' = 'normal'
 ): TrackEvalState {
 	const empty: TrackEvalState = {
 		step: null,
@@ -503,8 +503,8 @@ export function evaluateTrackAtTick(
 			if (nff & 0x10) pause = true;
 			if (nff & 0x20) clearTint = true;
 			if (nff & 0x40) dim = true;
-		} else if (mode === 'ready') {
-			// Hold final combat-ready unsheathe pose cleanly until approach begins
+		} else if (mode === 'ready' || (mode === 'holdLast' && nxtRaw === 0)) {
+			// Hold final body pose cleanly when PS1 track terminates via nextStep===0 (var_s1 === -1)
 			break;
 		} else {
 			finished = true;
@@ -577,6 +577,24 @@ export function getScriptActiveMotionDx(
 }
 
 /**
+ * Map a POS.EXT logical frameIndex to the extracted spritesheet cell index.
+ * 185/530 PS1 battle archives have a trailing blank sentinel at `basFrameCount` (`frameCount === totalFrameCount + 2`),
+ * shifting all POS.EXT frames (`>= basFrameCount`) by +1 in the extracted `sheet.webp`.
+ */
+export function resolveSheetFrameIndex(
+	animJson: BattleAnimJson | null | undefined,
+	frameIndex: number
+): number {
+	const bas = animJson?.bset?.basFrameCount ?? 0;
+	const tot = animJson?.bset?.totalFrameCount ?? 0;
+	const fc = animJson?.frameCount ?? 0;
+	if (bas > 0 && tot > 0 && fc === tot + 2 && frameIndex >= bas) {
+		return frameIndex + 1;
+	}
+	return frameIndex;
+}
+
+/**
  * Measure exact rendered pixel footprint of M0_0 frame 0 so units stand on the true ground plane
  * and cast accurately centered shadows matching their stance width.
  */
@@ -628,7 +646,7 @@ export function measureSpriteFootprint(
 	for (const tr of active) {
 		const st = evaluateTrackAtTick(tr, 0).step ?? tr.steps.find((s) => (s.flags & 0x01) !== 0);
 		if (!st || (st.flags & 0x01) === 0) continue;
-		const fi = st.frameIndex;
+		const fi = resolveSheetFrameIndex(animJson, st.frameIndex);
 		if (fi < 0 || fi >= (animJson.frameCount ?? 98)) continue;
 		const sx = (fi % cols) * fw;
 		const sy = Math.floor(fi / cols) * fh;
@@ -690,7 +708,7 @@ export function measureSpriteFootprint(
 		for (const tr of atkActive) {
 			const st = evaluateTrackAtTick(tr, 0).step ?? tr.steps.find((s) => (s.flags & 0x01) !== 0);
 			if (!st || (st.flags & 0x01) === 0) continue;
-			const fi = st.frameIndex;
+			const fi = resolveSheetFrameIndex(animJson, st.frameIndex);
 			if (fi < 0 || fi >= (animJson.frameCount ?? 98)) continue;
 			cctx.drawImage(
 				sheetSource,
@@ -823,18 +841,21 @@ function findNearestVisibleStep(
 	tr: AnimTrack,
 	fromIdx: number,
 	frameCount: number,
-	nonEmpty: Set<number> | null
+	nonEmpty: Set<number> | null,
+	animJson: BattleAnimJson | null | undefined
 ): TrackStep | null {
 	const steps = tr.steps;
 	for (let i = fromIdx + 1; i < steps.length; i++) {
 		const s = steps[i];
-		if ((s.flags & 0x01) !== 0 && s.frameIndex >= 0 && s.frameIndex < frameCount && (!nonEmpty || nonEmpty.has(s.frameIndex))) {
+		const sheetFi = resolveSheetFrameIndex(animJson, s.frameIndex);
+		if ((s.flags & 0x01) !== 0 && sheetFi >= 0 && sheetFi < frameCount && (!nonEmpty || nonEmpty.has(sheetFi))) {
 			return s;
 		}
 	}
 	for (let i = fromIdx - 1; i >= 0; i--) {
 		const s = steps[i];
-		if ((s.flags & 0x01) !== 0 && s.frameIndex >= 0 && s.frameIndex < frameCount && (!nonEmpty || nonEmpty.has(s.frameIndex))) {
+		const sheetFi = resolveSheetFrameIndex(animJson, s.frameIndex);
+		if ((s.flags & 0x01) !== 0 && sheetFi >= 0 && sheetFi < frameCount && (!nonEmpty || nonEmpty.has(sheetFi))) {
 			return s;
 		}
 	}
@@ -886,8 +907,8 @@ export function drawPs1BattleScript(
 
 	const totalDur = getScriptDurationTicks(animJson, script.name || scriptName);
 	const resolvedName = script.name || scriptName;
-	const evalMode: 'normal' | 'breathe' | 'ready' =
-		resolvedName === 'M0_0' ? (opts.idleMode ?? 'normal') : 'normal';
+	const evalMode: 'normal' | 'breathe' | 'ready' | 'holdLast' =
+		resolvedName === 'M0_0' ? (opts.idleMode ?? 'normal') : 'holdLast';
 	const rawTick = Math.max(0, Math.floor(tick));
 	const nonEmpty = animJson ? getNonEmptyFrames(sheetSource, animJson, fw, fh, cols, frameCount) : null;
 
@@ -905,12 +926,14 @@ export function drawPs1BattleScript(
 		const evalRes = evaluateTrackAtTick(tr, trackTick, evalMode);
 		if (evalRes.finished) continue;
 		let st = evalRes.step;
-		if (st && (st.flags & 0x01) !== 0 && st.frameIndex >= 0 && st.frameIndex < frameCount) {
-			if (nonEmpty && !nonEmpty.has(st.frameIndex)) {
-				// Prevent PS1 placeholder empty BAS cells (e.g. BU288 frame 6/13/18) from blinking unit invisible
-				st = tr.trackIndex === 0 ? findNearestVisibleStep(tr, evalRes.stepIndex, frameCount, nonEmpty) : null;
+		if (st && (st.flags & 0x01) !== 0) {
+			let sheetFi = resolveSheetFrameIndex(animJson, st.frameIndex);
+			if (sheetFi < 0 || sheetFi >= frameCount || (nonEmpty && !nonEmpty.has(sheetFi))) {
+				// Prevent PS1 placeholder empty BAS cells from blinking unit invisible
+				st = tr.trackIndex === 0 ? findNearestVisibleStep(tr, evalRes.stepIndex, frameCount, nonEmpty, animJson) : null;
+				if (st) sheetFi = resolveSheetFrameIndex(animJson, st.frameIndex);
 			}
-			if (st) {
+			if (st && sheetFi >= 0 && sheetFi < frameCount) {
 				// BU565 & all 18 Dragon Knights have unsynced non-looping wing splines in M0_0 (tr0 swings out 13px from tr1/2/3).
 				// Freeze M0_0 track motion at tick 0 when loopMotion===0 && >=2 points so dragon wings stay firmly attached.
 				const freezeIdleMotion =
@@ -933,11 +956,13 @@ export function drawPs1BattleScript(
 			const evalRes = evaluateTrackAtTick(tr, 0);
 			if (evalRes.finished) continue;
 			let st = evalRes.step;
-			if (st && (st.flags & 0x01) !== 0 && st.frameIndex >= 0 && st.frameIndex < frameCount) {
-				if (nonEmpty && !nonEmpty.has(st.frameIndex)) {
-					st = findNearestVisibleStep(tr, evalRes.stepIndex, frameCount, nonEmpty);
+			if (st && (st.flags & 0x01) !== 0) {
+				let sheetFi = resolveSheetFrameIndex(animJson, st.frameIndex);
+				if (sheetFi < 0 || sheetFi >= frameCount || (nonEmpty && !nonEmpty.has(sheetFi))) {
+					st = findNearestVisibleStep(tr, evalRes.stepIndex, frameCount, nonEmpty, animJson);
+					if (st) sheetFi = resolveSheetFrameIndex(animJson, st.frameIndex);
 				}
-				if (st) {
+				if (st && sheetFi >= 0 && sheetFi < frameCount) {
 					resolved.push({
 						track: tr,
 						step: st,
@@ -960,14 +985,17 @@ export function drawPs1BattleScript(
 				const evalRes = evaluateTrackAtTick(tr, rawTick);
 				if (evalRes.finished) continue;
 				const st = evalRes.step;
-				if (st && (st.flags & 0x01) !== 0 && st.frameIndex >= 0 && st.frameIndex < frameCount) {
-					resolved.push({
-						track: tr,
-						step: st,
-						zOrder: tr.stepCount ?? 0,
-						chainOrder: cIdx + 1,
-						motTick: rawTick
-					});
+				if (st && (st.flags & 0x01) !== 0) {
+					const sheetFi = resolveSheetFrameIndex(animJson, st.frameIndex);
+					if (sheetFi >= 0 && sheetFi < frameCount) {
+						resolved.push({
+							track: tr,
+							step: st,
+							zOrder: tr.stepCount ?? 0,
+							chainOrder: cIdx + 1,
+							motTick: rawTick
+						});
+					}
 				}
 			}
 		});
@@ -981,7 +1009,7 @@ export function drawPs1BattleScript(
 	});
 
 	for (const { track, step: st, chainOrder, motTick } of resolved) {
-		const frameIdx = st.frameIndex;
+		const frameIdx = resolveSheetFrameIndex(animJson, st.frameIndex);
 		const col = frameIdx % cols;
 		const row = Math.floor(frameIdx / cols);
 		const sx = col * fw;

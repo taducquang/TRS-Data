@@ -107,17 +107,6 @@
 		maxAge: number;
 	}
 
-	interface SparkParticle {
-		x: number;
-		y: number;
-		vx: number;
-		vy: number;
-		color: string;
-		size: number;
-		age: number;
-		maxAge: number;
-	}
-
 	type ArenaPhase = 'idle' | 'ready' | 'skillCutin' | 'approach' | 'strike' | 'hpDrain' | 'koFade' | 'between' | 'postHold';
 
 	interface ArenaAnimState {
@@ -159,6 +148,9 @@
 		leftWorldX: number;
 		rightWorldX: number;
 		camX: number;
+		range1BaseCamX: number;
+		flyingSoloStart: boolean;
+		flyingHasLanded: boolean;
 		bgDimAlpha: number;
 		skillTargetDim: number;
 		skillCutinDurMs: number;
@@ -174,7 +166,6 @@
 		flashColor: string;
 		koSide: DuelSide | null;
 		popups: FloatingPopup[];
-		sparks: SparkParticle[];
 	}
 
 	let {
@@ -239,7 +230,8 @@
 		typeof document !== 'undefined' ? loadDuelHistory() : []
 	);
 	const GROUND_Y = 218;
-	const FLY_IDLE_ALT = -24;
+	const FLY_HIGH_ALT = -40;
+	const FLY_LOW_ALT = -10;
 
 	function getStartPositions(r: 1 | 2): { leftX: number; rightX: number } {
 		return r === 2 ? { leftX: 112, rightX: 528 } : { leftX: 248, rightX: 392 };
@@ -310,6 +302,9 @@
 		leftWorldX: 248,
 		rightWorldX: 392,
 		camX: 128,
+		range1BaseCamX: 128,
+		flyingSoloStart: false,
+		flyingHasLanded: false,
 		bgDimAlpha: 0,
 		skillTargetDim: 0,
 		skillCutinDurMs: 320,
@@ -324,8 +319,7 @@
 		flashAlpha: 0,
 		flashColor: '#ffffff',
 		koSide: null,
-		popups: [],
-		sparks: []
+		popups: []
 	};
 
 	const charactersById = $derived(new Map(characters.map((c) => [c.id, c])));
@@ -512,14 +506,9 @@
 			arena.leftAlphaFade = leftStats.hp <= 0 ? 0 : 1;
 			arena.rightAlphaFade = rightStats.hp <= 0 ? 0 : 1;
 			arena.koSide = leftStats.hp <= 0 ? 'left' : rightStats.hp <= 0 ? 'right' : null;
-			const pos = getStartPositions(_r);
-			arena.leftWorldX = pos.leftX;
-			arena.rightWorldX = pos.rightX;
-			arena.camX = _r === 2 ? (_f === 'left' ? 0 : 256) : 128;
-			const lFly = (_lAs?.json?.bset?.moveType === 3 || _lAs?.json?.bset?.moveType === 8 || leftClass?.classType === 2) && _lCh > 0;
-			const rFly = (_rAs?.json?.bset?.moveType === 3 || _rAs?.json?.bset?.moveType === 8 || rightClass?.classType === 2) && _rCh > 0;
-			arena.leftHoverDy = lFly && _lCl > 0 ? FLY_IDLE_ALT : 0;
-			arena.rightHoverDy = rFly && _rCl > 0 ? FLY_IDLE_ALT : 0;
+			const lFly = (_lAs?.json?.bset?.moveType === 3 || _lAs?.json?.bset?.moveType === 8 || leftClass?.classType === 2) && _lCh > 0 && _lCl > 0;
+			const rFly = (_rAs?.json?.bset?.moveType === 3 || _rAs?.json?.bset?.moveType === 8 || rightClass?.classType === 2) && _rCh > 0 && _rCl > 0;
+			applyIdleLayout(_r, _f, lFly, rFly);
 		}
 	});
 
@@ -631,13 +620,62 @@
 		return Math.max(58, Math.round((wL + wR) / 2));
 	}
 
-	function resetArenaPositions() {
-		const pos = getStartPositions(range);
+	function isRange1FlyingSoloStart(r: 1 | 2, first: DuelSide, lFly: boolean, rFly: boolean): boolean {
+		return r === 1 && ((first === 'left' && lFly) || (first === 'right' && rFly));
+	}
+
+	function applyIdleLayout(r: 1 | 2, first: DuelSide, lFly: boolean, rFly: boolean) {
+		const soloFly = isRange1FlyingSoloStart(r, first, lFly, rFly);
+		arena.flyingSoloStart = soloFly;
+		arena.flyingHasLanded = false;
+
+		if (r === 2) {
+			const pos = getStartPositions(2);
+			arena.leftWorldX = pos.leftX;
+			arena.rightWorldX = pos.rightX;
+			arena.camX = first === 'left' ? 0 : 256;
+			arena.range1BaseCamX = 128;
+			arena.leftHoverDy = lFly ? FLY_LOW_ALT : 0;
+			arena.rightHoverDy = rFly ? FLY_LOW_ALT : 0;
+			return;
+		}
+
+		if (soloFly) {
+			const clashDist = getClashDistance();
+			if (first === 'right') {
+				arena.leftWorldX = 188;
+				arena.rightWorldX = 480;
+				arena.camX = 256;
+				arena.range1BaseCamX = Math.max(0, Math.min(256, Math.round((188 + (188 + clashDist)) * 0.5 - 192)));
+				arena.leftHoverDy = lFly ? FLY_LOW_ALT : 0;
+				arena.rightHoverDy = FLY_HIGH_ALT;
+			} else {
+				arena.leftWorldX = 160;
+				arena.rightWorldX = 452;
+				arena.camX = 0;
+				arena.range1BaseCamX = Math.max(0, Math.min(256, Math.round(((452 - clashDist) + 452) * 0.5 - 192)));
+				arena.leftHoverDy = FLY_HIGH_ALT;
+				arena.rightHoverDy = rFly ? FLY_LOW_ALT : 0;
+			}
+			return;
+		}
+
+		const pos = getStartPositions(1);
 		arena.leftWorldX = pos.leftX;
 		arena.rightWorldX = pos.rightX;
-		arena.camX = range === 2 ? (firstAttacker === 'left' ? 0 : 256) : 128;
-		arena.leftHoverDy = isSideFlying(leftClass, leftSpriteAssets) ? FLY_IDLE_ALT : 0;
-		arena.rightHoverDy = isSideFlying(rightClass, rightSpriteAssets) ? FLY_IDLE_ALT : 0;
+		arena.camX = 128;
+		arena.range1BaseCamX = 128;
+		arena.leftHoverDy = lFly ? FLY_LOW_ALT : 0;
+		arena.rightHoverDy = rFly ? FLY_LOW_ALT : 0;
+	}
+
+	function resetArenaPositions() {
+		applyIdleLayout(
+			range,
+			firstAttacker,
+			isSideFlying(leftClass, leftSpriteAssets),
+			isSideFlying(rightClass, rightSpriteAssets)
+		);
 	}
 
 	function stopPlaybackResetArena(clearLog = false) {
@@ -677,7 +715,6 @@
 		arena.shakeCrit = false;
 		arena.flashAlpha = 0;
 		arena.popups = [];
-		arena.sparks = [];
 		if (clearLog) {
 			battleLog = [];
 			lastResult = null;
@@ -1289,7 +1326,6 @@
 		arena.leftAlphaFade = 1;
 		arena.rightAlphaFade = 1;
 		arena.popups = [];
-		arena.sparks = [];
 		battleLog = [];
 		isPlaying = sim.strikes.length > 0;
 		if (sim.strikes.length > 0) {
@@ -1321,7 +1357,6 @@
 		arena.leftAlphaFade = 1;
 		arena.rightAlphaFade = 1;
 		arena.popups = [];
-		arena.sparks = [];
 		battleLog = [];
 		isPlaying = true;
 		arena.phase = 'ready';
@@ -1368,28 +1403,6 @@
 		arena.flashAlpha = strike.crit ? 0.52 : strike.skillProcId !== null ? 0.42 : 0.22;
 		const sacredVfx = atkWpn ? SACRED_WEAPON_VFX[atkWpn.id] : undefined;
 		arena.flashColor = sacredVfx?.secondary ?? (strike.skillProcId !== null ? '#bae6fd' : strike.crit ? '#fef08a' : '#ffffff');
-
-		const count = strike.crit || strike.skillProcId !== null ? 18 : 10;
-		for (let i = 0; i < count; i++) {
-			const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
-			const spd = (strike.crit ? 95 : 65) + Math.random() * 85;
-			arena.sparks.push({
-				x,
-				y: y - 16,
-				vx: Math.cos(ang) * spd,
-				vy: Math.sin(ang) * spd - 20,
-				color:
-					sacredVfx?.primary ??
-					(strike.skillProcId !== null
-						? '#38bdf8'
-						: strike.crit
-							? '#facc15'
-							: '#fb923c'),
-				size: strike.crit ? 3 : 2,
-				age: 0,
-				maxAge: 360 + Math.random() * 140
-			});
-		}
 
 		if (strike.damage === 0) {
 			arena.popups.push({
@@ -1539,10 +1552,11 @@
 				}
 			}
 
-			// Range 1 camera stays strictly static unless a defender's M0_4 dodge shifts backward;
-			// Range 2 frames 1 fighter at a time (0 = Left, 256 = Right) and pans with the attack.
+			const sideCamX = (s: DuelSide) => (s === 'left' ? 0 : 256);
+			// Range 1 camera stays strictly static unless defender's M0_4 dodge shifts backward,
+			// OR flying-unit first attacker begins solo in the sky and swoops down to the shared 2-unit screen.
 			let range1DodgePan = 0;
-			if (range === 1) {
+			if (range === 1 && (!arena.flyingSoloStart || arena.flyingHasLanded)) {
 				if (arena.leftScript === 'M0_4') {
 					const dxL =
 						getScriptActiveMotionDx(leftSpriteAssets?.json, 'M0_4', arena.leftTick, false) *
@@ -1555,8 +1569,9 @@
 					if (Math.abs(dxR) > 4) range1DodgePan = Math.max(-44, Math.min(44, Math.round(dxR * 0.65)));
 				}
 			}
-			const range1CamX = Math.max(0, Math.min(256, 128 + range1DodgePan));
-			const sideCamX = (s: DuelSide) => (s === 'left' ? 0 : 256);
+			const range1SoloCamX = sideCamX(firstAttacker);
+			const range1SharedCamX = Math.max(0, Math.min(256, arena.range1BaseCamX + range1DodgePan));
+			const range1CamX = arena.flyingSoloStart && !arena.flyingHasLanded ? range1SoloCamX : range1SharedCamX;
 
 			let targetCamX = range === 2 ? sideCamX(firstAttacker) : range1CamX;
 			let targetDimAlpha = 0;
@@ -1628,7 +1643,8 @@
 						enterApproachPhase(curStrike);
 					}
 				} else if (arena.phase === 'approach') {
-					const approachDur = isRangedOrMagic ? 110 : arena.approachNeedsMove ? 340 : 110;
+					const isSoloSwoop = range === 1 && arena.flyingSoloStart && !arena.flyingHasLanded;
+					const approachDur = isRangedOrMagic ? 110 : isSoloSwoop ? 540 : arena.approachNeedsMove ? 340 : 110;
 					const p = Math.min(1, arena.phaseElapsedMs / approachDur);
 					approachProgress = p;
 					const isFlyingAtk = isSideFlying(atkClass, atkAssets);
@@ -1668,10 +1684,11 @@
 						}
 					}
 
-					targetCamX = range === 2 ? sideCamX(curStrike.attacker) : range1CamX;
+					targetCamX = range === 2 ? sideCamX(curStrike.attacker) : isSoloSwoop ? range1SharedCamX : range1CamX;
 					targetDimAlpha = arena.skillTargetDim;
 
 					if (p >= 1) {
+						if (isSoloSwoop) arena.flyingHasLanded = true;
 						if (!isRangedOrMagic && arena.approachNeedsMove) {
 							if (curStrike.attacker === 'left') {
 								arena.leftWorldX = arena.approachTargetX;
@@ -1837,7 +1854,10 @@
 			}
 
 			// Smooth camera & background dimming transitions
-			const camLerp = range === 2 ? Math.min(1, rawDt * 0.022) : Math.min(1, rawDt * 0.014);
+			const camLerp =
+				range === 2 || (arena.flyingSoloStart && !arena.flyingHasLanded)
+					? Math.min(1, rawDt * 0.022)
+					: Math.min(1, rawDt * 0.014);
 			arena.camX += (targetCamX - arena.camX) * camLerp;
 			arena.bgDimAlpha += (targetDimAlpha - arena.bgDimAlpha) * Math.min(1, rawDt * 0.016);
 			if (arena.leftRecoilMs > 0) arena.leftRecoilMs = Math.max(0, arena.leftRecoilMs - rawDt);
@@ -1891,15 +1911,6 @@
 			arena.popups = arena.popups
 				.map((pp) => ({ ...pp, age: pp.age + rawDt, y: pp.y - rawDt * 0.025 }))
 				.filter((pp) => pp.age < pp.maxAge);
-			arena.sparks = arena.sparks
-				.map((sp) => ({
-					...sp,
-					age: sp.age + rawDt,
-					x: sp.x + (sp.vx * rawDt) / 1000,
-					y: sp.y + (sp.vy * rawDt) / 1000,
-					vy: sp.vy + rawDt * 0.22
-				}))
-				.filter((sp) => sp.age < sp.maxAge);
 
 			// --- Draw Arena Canvas (384x240 logical viewport panning 640x240 PS1 battle BG) ---
 			const cw = canvas.width;
@@ -2001,16 +2012,20 @@
 
 			// Use M1_0 planted-claw footOffsetY during swoop attack (grounds dragon riders like BU565 Andrew)
 			const isAtkSc = (sc: string) => sc === 'M1_0' || sc === 'M1_1' || sc === 'M1_8';
-			const blendFootY = (side: DuelSide, fp: SpriteFootprint, sc: string, hoverDy: number) => {
+			const blendFootY = (side: DuelSide, fp: SpriteFootprint, sc: string) => {
 				if (isAtkSc(sc)) return fp.attackFootOffsetY;
-				if (arena.phase === 'approach' && curStrike?.attacker === side && Math.abs(hoverDy) < Math.abs(FLY_IDLE_ALT) * 0.65) {
+				const sideFly =
+					side === 'left'
+						? isSideFlying(leftClass, leftSpriteAssets)
+						: isSideFlying(rightClass, rightSpriteAssets);
+				if (arena.phase === 'approach' && curStrike?.attacker === side && sideFly) {
 					const t = Math.max(0, Math.min(1, (approachProgress - 0.55) / 0.45));
 					return fp.footOffsetY + (fp.attackFootOffsetY - fp.footOffsetY) * t;
 				}
 				return fp.footOffsetY;
 			};
-			const leftOriginY = GROUND_Y - blendFootY('left', fpL, arena.leftScript, arena.leftHoverDy) + arena.leftHoverDy;
-			const rightOriginY = GROUND_Y - blendFootY('right', fpR, arena.rightScript, arena.rightHoverDy) + arena.rightHoverDy;
+			const leftOriginY = GROUND_Y - blendFootY('left', fpL, arena.leftScript) + arena.leftHoverDy;
+			const rightOriginY = GROUND_Y - blendFootY('right', fpR, arena.rightScript) + arena.rightHoverDy;
 			const p2BaseFilter = sameSpriteAndPalette ? 'hue-rotate(155deg) saturate(1.15)' : '';
 
 			const skillGlowInt = arena.skillAuraMs > 0 ? Math.min(1, arena.skillAuraMs / 460) : 0;
@@ -2046,15 +2061,6 @@
 				ctx.stroke();
 				ctx.fillStyle = '#fde68a';
 				ctx.fillRect(Math.round(px + dirArrow * 5), Math.round(py - 1), 3, 3);
-				ctx.restore();
-			}
-
-			// Impact particles
-			for (const sp of arena.sparks) {
-				ctx.save();
-				ctx.globalAlpha = Math.max(0, 1 - sp.age / sp.maxAge);
-				ctx.fillStyle = sp.color;
-				ctx.fillRect(Math.round(sp.x), Math.round(sp.y), sp.size, sp.size);
 				ctx.restore();
 			}
 
