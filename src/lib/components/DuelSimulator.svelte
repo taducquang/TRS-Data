@@ -2,12 +2,15 @@
 	import { onDestroy } from 'svelte';
 	import {
 		Check,
+		ChevronDown,
 		Copy,
 		Dices,
 		Flame,
 		History,
+		Info,
 		Pause,
 		RotateCcw,
+		Search,
 		Shield,
 		SlidersHorizontal,
 		Sparkles,
@@ -110,7 +113,7 @@
 		maxAge: number;
 	}
 
-	type ArenaPhase = 'idle' | 'ready' | 'skillCutin' | 'approach' | 'strike' | 'hpDrain' | 'koFade' | 'between' | 'postHold';
+	type ArenaPhase = 'idle' | 'ready' | 'skillCutin' | 'approach' | 'strike' | 'hpDrain' | 'koFade' | 'between' | 'postHold' | 'settled';
 	type ProjPhase = 'none' | 'flying' | 'missPass' | 'impact' | 'done';
 
 	interface AfterimageSnapshot {
@@ -244,6 +247,10 @@
 	let showRightStatTune = $state<boolean>(false);
 	let showAllWeaponsLeft = $state<boolean>(false);
 	let showAllWeaponsRight = $state<boolean>(false);
+	let previewFocusSide = $state<DuelSide>('left');
+	let openPicker = $state<{ side: DuelSide; field: 'char' | 'weapon' | 'terrain' } | null>(null);
+	let pickerQuery = $state<string>('');
+	let openInfoTip = $state<string | null>(null);
 
 	let battleLog = $state<DuelStrike[]>([]);
 	let lastResult = $state<{
@@ -269,13 +276,11 @@
 	const GROUND_Y = 156;
 	const FLY_HIGH_ALT = -26;
 	const FLY_LOW_ALT = 0;
-	const FLY_RANGED_ALT = -8;
+	const FLY_RANGED_ALT = -14;
 	const SHAKE_DUR_MS = 200;
 
 	function getStartPositions(r: 1 | 2): { leftX: number; rightX: number } {
-		return r === 2
-			? { leftX: 96, rightX: 544 }
-			: { leftX: CENTER_CAM_X + 38, rightX: CENTER_CAM_X + CANVAS_W - 38 };
+		return r === 2 ? { leftX: 76, rightX: 564 } : { leftX: 168, rightX: 472 };
 	}
 
 	const PS1_SHAKE_TABLE: readonly [number, number][] = [
@@ -327,8 +332,8 @@
 		stepSfxAccMs: 0,
 		swoopSfxFired: false,
 		approachNeedsMove: true,
-		approachStartX: 218,
-		approachTargetX: 218,
+		approachStartX: 168,
+		approachTargetX: 168,
 		approachStartDy: 0,
 		approachTargetDy: 0,
 		lastSignalTickL: -1,
@@ -353,10 +358,10 @@
 		drainToHp: 0,
 		drainTargetSide: 'right',
 		drainAccMs: 0,
-		leftWorldX: 218,
-		rightWorldX: 422,
-		camX: CENTER_CAM_X,
-		range1BaseCamX: CENTER_CAM_X,
+		leftWorldX: 168,
+		rightWorldX: 472,
+		camX: 80,
+		range1BaseCamX: 80,
 		flyingSoloStart: false,
 		flyingHasLanded: false,
 		bgDimAlpha: 0,
@@ -431,6 +436,37 @@
 	});
 
 	const allWeapons = $derived(items.filter(isWeaponUsable));
+
+	function togglePicker(side: DuelSide, field: 'char' | 'weapon' | 'terrain') {
+		if (openPicker?.side === side && openPicker?.field === field) {
+			openPicker = null;
+			pickerQuery = '';
+		} else {
+			openPicker = { side, field };
+			pickerQuery = '';
+			openInfoTip = null;
+		}
+	}
+
+	function toggleInfoTip(key: string) {
+		openInfoTip = openInfoTip === key ? null : key;
+		openPicker = null;
+	}
+
+	function filterCharactersByQuery(q: string): Character[] {
+		const trimmed = q.trim().toLowerCase();
+		if (!trimmed) return selectableCharacters;
+		return selectableCharacters.filter((c) => {
+			const hay = `${c.name.en} ${c.name.ja} ${c.name.vi} ${c.rosterGroup ?? ''}`.toLowerCase();
+			return hay.includes(trimmed);
+		});
+	}
+
+	function filterWeaponsByQuery(list: TrsItem[], q: string): TrsItem[] {
+		const trimmed = q.trim().toLowerCase();
+		if (!trimmed) return list;
+		return list.filter((w) => `${w.name.en} ${w.name.ja} ${w.name.vi}`.toLowerCase().includes(trimmed));
+	}
 
 	function getSideClasses(charId: number): TrsClass[] {
 		const ch = charactersById.get(charId);
@@ -561,6 +597,7 @@
 	$effect(() => {
 		const _r = range;
 		const _f = firstAttacker;
+		const _pf = previewFocusSide;
 		const _lCh = leftConfig.charId;
 		const _lCl = leftConfig.classId;
 		const _rCh = rightConfig.charId;
@@ -575,7 +612,7 @@
 			arena.koSide = leftStats.hp <= 0 ? 'left' : rightStats.hp <= 0 ? 'right' : null;
 			const lFly = (_lAs?.json?.bset?.moveType === 3 || _lAs?.json?.bset?.moveType === 8 || leftClass?.classType === 2) && _lCh > 0 && _lCl > 0;
 			const rFly = (_rAs?.json?.bset?.moveType === 3 || _rAs?.json?.bset?.moveType === 8 || rightClass?.classType === 2) && _rCh > 0 && _rCl > 0;
-			applyIdleLayout(_r, _f, lFly, rFly);
+			applyIdleLayout(_r, _f, lFly, rFly, _pf);
 		}
 	});
 
@@ -716,7 +753,18 @@
 		return r === 1 && ((first === 'left' && lFly) || (first === 'right' && rFly));
 	}
 
-	function applyIdleLayout(r: 1 | 2, first: DuelSide, lFly: boolean, rFly: boolean) {
+	function getRange1FocusCamX(focus: DuelSide, lx: number, rx: number): number {
+		const raw = focus === 'left' ? lx - 88 : rx - (CANVAS_W - 88);
+		return Math.max(0, Math.min(MAX_CAM_X, Math.round(raw)));
+	}
+
+	function applyIdleLayout(
+		r: 1 | 2,
+		first: DuelSide,
+		lFly: boolean,
+		rFly: boolean,
+		focus: DuelSide = first
+	) {
 		const soloFly = isRange1FlyingSoloStart(r, first, lFly, rFly);
 		arena.flyingSoloStart = soloFly;
 		arena.flyingHasLanded = false;
@@ -735,22 +783,22 @@
 		if (soloFly) {
 			const clashDist = getClashDistance();
 			if (first === 'right') {
-				arena.leftWorldX = 212;
-				arena.rightWorldX = 512;
+				arena.leftWorldX = 160;
+				arena.rightWorldX = 516;
 				arena.camX = MAX_CAM_X;
 				arena.range1BaseCamX = Math.max(
 					0,
-					Math.min(MAX_CAM_X, Math.round((212 + (212 + clashDist)) * 0.5 - CANVAS_W / 2))
+					Math.min(MAX_CAM_X, Math.round((160 + (160 + clashDist)) * 0.5 - CANVAS_W / 2))
 				);
 				arena.leftHoverDy = lFly ? FLY_LOW_ALT : 0;
 				arena.rightHoverDy = FLY_HIGH_ALT;
 			} else {
-				arena.leftWorldX = 128;
-				arena.rightWorldX = 428;
+				arena.leftWorldX = 124;
+				arena.rightWorldX = 480;
 				arena.camX = 0;
 				arena.range1BaseCamX = Math.max(
 					0,
-					Math.min(MAX_CAM_X, Math.round((428 - clashDist + 428) * 0.5 - CANVAS_W / 2))
+					Math.min(MAX_CAM_X, Math.round((480 - clashDist + 480) * 0.5 - CANVAS_W / 2))
 				);
 				arena.leftHoverDy = FLY_HIGH_ALT;
 				arena.rightHoverDy = rFly ? FLY_LOW_ALT : 0;
@@ -760,10 +808,13 @@
 
 		const edgeL = getSideRange1EdgeOffset(leftSpriteAssets, leftWeapon?.id ?? 0, hasGroundedM1Pose(leftSpriteAssets));
 		const edgeR = getSideRange1EdgeOffset(rightSpriteAssets, rightWeapon?.id ?? 0, hasGroundedM1Pose(rightSpriteAssets));
-		arena.leftWorldX = CENTER_CAM_X + edgeL;
-		arena.rightWorldX = CENTER_CAM_X + CANVAS_W - edgeR;
-		arena.camX = CENTER_CAM_X;
-		arena.range1BaseCamX = CENTER_CAM_X;
+		const lx = edgeL >= 46 ? 160 : 168;
+		const rx = edgeR >= 46 ? 480 : 472;
+		const camFocus = getRange1FocusCamX(focus, lx, rx);
+		arena.leftWorldX = lx;
+		arena.rightWorldX = rx;
+		arena.camX = camFocus;
+		arena.range1BaseCamX = camFocus;
 		arena.leftHoverDy = lFly ? FLY_LOW_ALT : 0;
 		arena.rightHoverDy = rFly ? FLY_LOW_ALT : 0;
 	}
@@ -773,7 +824,8 @@
 			range,
 			firstAttacker,
 			isSideFlying(leftClass, leftSpriteAssets),
-			isSideFlying(rightClass, rightSpriteAssets)
+			isSideFlying(rightClass, rightSpriteAssets),
+			previewFocusSide
 		);
 	}
 
@@ -958,6 +1010,7 @@
 	function onChangeWeapon(side: DuelSide, wid: number) {
 		stopPlaybackResetArena(true);
 		activePresetId = 'custom';
+		previewFocusSide = side;
 		if (side === 'left') {
 			leftConfig = { ...leftConfig, weaponId: wid, spriteOverride: '' };
 		} else {
@@ -971,6 +1024,7 @@
 		activePresetId = preset.id;
 		range = preset.range;
 		firstAttacker = 'left';
+		previewFocusSide = 'left';
 		const meta = getBgMeta(preset.bg);
 		selectedBg = preset.bg;
 		leftConfig = { ...preset.left, terrainId: meta.terrainId };
@@ -982,6 +1036,7 @@
 	}
 
 	function resetHpOnly() {
+		previewFocusSide = firstAttacker;
 		stopPlaybackResetArena(true);
 		leftCurrentHp = null;
 		rightCurrentHp = null;
@@ -991,6 +1046,7 @@
 	}
 
 	function swapSides() {
+		previewFocusSide = firstAttacker;
 		stopPlaybackResetArena(true);
 		activePresetId = 'custom';
 		const prevLeft = leftConfig;
@@ -1048,6 +1104,7 @@
 	function onSelectCharacterForSide(side: DuelSide, nextCharId: number) {
 		stopPlaybackResetArena(true);
 		activePresetId = 'custom';
+		previewFocusSide = side;
 		const ch = charactersById.get(nextCharId);
 		const sideClasses = getSideClasses(nextCharId);
 		const clsId = sideClasses[0]?.id ?? ch?.defaultClassId ?? 67;
@@ -1083,6 +1140,7 @@
 	function onChangeClass(side: DuelSide, nextClassId: number) {
 		stopPlaybackResetArena(true);
 		activePresetId = 'custom';
+		previewFocusSide = side;
 		const cfg = side === 'left' ? leftConfig : rightConfig;
 		const wpns = getSideWeapons(cfg.charId, nextClassId, false);
 		const keepWpn = wpns.some((w) => w.id === cfg.weaponId) ? cfg.weaponId : (wpns[0]?.id ?? cfg.weaponId);
@@ -1386,6 +1444,7 @@
 		};
 
 		audioCtrl.unlock();
+		previewFocusSide = firstAttacker;
 		resetArenaPositions();
 		duelFinished = false;
 
@@ -1459,6 +1518,7 @@
 			return;
 		}
 		audioCtrl.unlock();
+		previewFocusSide = firstAttacker;
 		resetArenaPositions();
 		duelFinished = false;
 		audioCtrl.playBgm(bgmTrack);
@@ -1572,6 +1632,8 @@
 				frontExtentX: 24,
 				attackBackExtentX: 20,
 				attackFrontExtentX: 24,
+				riderSaddleDx: 0,
+				riderSaddleDy: 0,
 				spriteHeight: 72,
 				isFloating: false
 			};
@@ -1593,10 +1655,13 @@
 		tintFilter: string,
 		whiteFlash: boolean,
 		alpha: number,
-		idleMode: 'breathe' | 'ready' = 'breathe',
+		idleMode: 'breathe' | 'ready' | 'combatIdle' | 'holdLast' = 'breathe',
 		tintRgb: [number, number, number] | null = null,
 		includeChained = true,
-		projectileScaleX = 1
+		projectileScaleX = 1,
+		airborneMount = false,
+		riderSaddleDx = 0,
+		riderSaddleDy = 0
 	) {
 		if (!assets?.img || alpha <= 0.01) return;
 		const source = getRecoloredSpriteSource(assets.img, assets.meta.id, assets.upalId, palettes, weaponId, glowPhase);
@@ -1609,7 +1674,10 @@
 			loop: LOOPING_SCRIPTS.has(scriptName),
 			idleMode,
 			tintRgb,
-			projectileScaleX
+			projectileScaleX,
+			airborneMount,
+			riderSaddleDx,
+			riderSaddleDy
 		});
 	}
 
@@ -1626,7 +1694,7 @@
 		let frameAccMs = 0;
 
 		const renderFrame = (now: number) => {
-			const elapsed = Math.min(80, now - lastNow);
+			const elapsed = Math.min(180, Math.max(0, now - lastNow));
 			lastNow = now;
 			if (targetFps === 30) {
 				frameAccMs += elapsed;
@@ -1635,21 +1703,23 @@
 					return;
 				}
 			}
-			const rawDt = targetFps === 30 ? Math.min(80, frameAccMs || elapsed) : elapsed;
+			const rawDt = targetFps === 30 ? Math.min(180, frameAccMs || elapsed) : elapsed;
 			frameAccMs = 0;
 			const dt = rawDt * speed;
 			const tickIntervalMs = 1000 / 30;
 
-			// Advance sprite script ticks (~30 ticks/s base)
-			arena.leftAccMs += dt;
-			while (arena.leftAccMs >= tickIntervalMs) {
-				arena.leftAccMs -= tickIntervalMs;
-				arena.leftTick += 1;
-			}
-			arena.rightAccMs += dt;
-			while (arena.rightAccMs >= tickIntervalMs) {
-				arena.rightAccMs -= tickIntervalMs;
-				arena.rightTick += 1;
+			if (arena.phase !== 'settled') {
+				// Advance sprite script ticks (~30 ticks/s base); freeze once settled after battle end
+				arena.leftAccMs += dt;
+				while (arena.leftAccMs >= tickIntervalMs) {
+					arena.leftAccMs -= tickIntervalMs;
+					arena.leftTick += 1;
+				}
+				arena.rightAccMs += dt;
+				while (arena.rightAccMs >= tickIntervalMs) {
+					arena.rightAccMs -= tickIntervalMs;
+					arena.rightTick += 1;
+				}
 			}
 
 			// Revert defender dodge animation cleanly back to idle M0_0 once finished
@@ -1689,13 +1759,21 @@
 			const range1SharedCamX = Math.max(0, Math.min(MAX_CAM_X, arena.range1BaseCamX + range1DodgePan));
 			const range1CamX = arena.flyingSoloStart && !arena.flyingHasLanded ? range1SoloCamX : range1SharedCamX;
 
-			let targetCamX = range === 2 ? sideCamX(firstAttacker) : range1CamX;
+			let targetCamX =
+				arena.phase === 'settled'
+					? arena.camX
+					: range === 2
+						? sideCamX(firstAttacker)
+						: range1CamX;
 			let targetDimAlpha = 0;
 			let approachProgress = 0;
 
 			const curStrike = arena.queue[arena.queueIdx] ?? null;
 
-			if (isPlaying && arena.phase === 'ready') {
+			if (arena.phase === 'settled') {
+				targetCamX = arena.camX;
+				targetDimAlpha = 0;
+			} else if (isPlaying && arena.phase === 'ready') {
 				arena.phaseElapsedMs += dt;
 				targetCamX =
 					range === 2 ? sideCamX(curStrike?.attacker ?? firstAttacker) : range1CamX;
@@ -1712,7 +1790,7 @@
 						: range1CamX;
 				targetDimAlpha = 0;
 				if (arena.phaseElapsedMs >= 2000) {
-					arena.phase = 'idle';
+					arena.phase = 'settled';
 					arena.phaseElapsedMs = 0;
 					isPlaying = false;
 					audioCtrl.stopBgm();
@@ -1780,7 +1858,7 @@
 						: isSoloSwoop
 							? 540
 							: arena.approachNeedsMove
-								? Math.max(280, Math.min(480, Math.round(240 + moveDist * 1.35)))
+								? Math.max(360, Math.min(620, Math.round(280 + moveDist * 1.45)))
 								: 110;
 					const p = Math.min(1, arena.phaseElapsedMs / approachDur);
 					approachProgress = p;
@@ -1821,7 +1899,19 @@
 						}
 					}
 
-					targetCamX = range === 2 ? sideCamX(curStrike.attacker) : isSoloSwoop ? range1SharedCamX : range1CamX;
+					if (range === 2) {
+						targetCamX = sideCamX(curStrike.attacker);
+					} else if (isSoloSwoop) {
+						targetCamX = range1SharedCamX;
+					} else if (!isRangedOrMagic && arena.approachNeedsMove) {
+						const atkX = curStrike.attacker === 'left' ? arena.leftWorldX : arena.rightWorldX;
+						const defX = curStrike.defender === 'left' ? arena.leftWorldX : arena.rightWorldX;
+						const clashMidX = (arena.approachTargetX + defX) * 0.5;
+						const focusX = atkX * (1 - p * 0.4) + clashMidX * (p * 0.4);
+						targetCamX = Math.max(0, Math.min(MAX_CAM_X, Math.round(focusX - CANVAS_W / 2)));
+					} else {
+						targetCamX = range1CamX;
+					}
 					targetDimAlpha = arena.skillTargetDim;
 
 					if (arena.phase === 'approach' && arena.approachNeedsMove) {
@@ -1843,6 +1933,12 @@
 								arena.rightWorldX = arena.approachTargetX;
 								arena.rightHoverDy = arena.approachTargetDy;
 							}
+							if (range === 1) {
+								arena.range1BaseCamX = Math.max(
+									0,
+									Math.min(MAX_CAM_X, Math.round((arena.leftWorldX + arena.rightWorldX) * 0.5 - CANVAS_W / 2))
+								);
+							}
 						}
 						arena.phase = 'strike';
 						arena.phaseElapsedMs = 0;
@@ -1852,7 +1948,11 @@
 						arena.projMissMs = 0;
 						arena.projImpactTick = 0;
 						arena.projImpactAccMs = 0;
-						const sc = pickScriptName(atkAssets, [curStrike.scriptName, 'M1_0', 'M0_0']);
+						const preferThrow = range === 2 && Boolean(getPs1ProjectileMeta(atkAssets?.json, 'M1_0')?.hasTr0);
+						const sc = pickScriptName(
+							atkAssets,
+							preferThrow ? ['M1_0', curStrike.scriptName, 'M0_0'] : [curStrike.scriptName, 'M1_0', 'M0_0']
+						);
 						arena.projMeta = getPs1ProjectileMeta(atkAssets?.json, sc);
 						if (curStrike.attacker === 'left') {
 							arena.leftScript = sc;
@@ -2117,9 +2217,9 @@
 
 			// Smooth camera & background dimming transitions
 			const camLerp =
-				range === 2 || (arena.flyingSoloStart && !arena.flyingHasLanded)
-					? Math.min(1, rawDt * 0.022)
-					: Math.min(1, rawDt * 0.014);
+				range === 2 || arena.phase === 'approach' || (arena.flyingSoloStart && !arena.flyingHasLanded)
+					? Math.min(1, rawDt * 0.024)
+					: Math.min(1, rawDt * 0.015);
 			arena.camX += (targetCamX - arena.camX) * camLerp;
 			arena.bgDimAlpha += (targetDimAlpha - arena.bgDimAlpha) * Math.min(1, rawDt * 0.016);
 			if (arena.leftRecoilMs > 0) arena.leftRecoilMs = Math.max(0, arena.leftRecoilMs - rawDt);
@@ -2266,26 +2366,31 @@
 				) * (flipRight ? -1 : 1);
 
 			const isAtkSc = (sc: string) => sc === 'M1_0' || sc === 'M1_1' || sc === 'M1_8';
-			const isGroundedL = groundedFlyL || isAtkSc(arena.leftScript);
-			const isGroundedR = groundedFlyR || isAtkSc(arena.rightScript);
+			const isGroundedL = range === 1 && (groundedFlyL || isAtkSc(arena.leftScript));
+			const isGroundedR = range === 1 && (groundedFlyR || isAtkSc(arena.rightScript));
 
-			// Realistic PS1 dark ground shadows scaled to each sprite's stance footprint (strictly grounded)
+			const leftAlpha = arena.phase === 'koFade' ? arena.leftAlphaFade : arena.koSide === 'left' || (!isPlaying && leftStats.hp <= 0) ? 0 : 1;
+			const rightAlpha = arena.phase === 'koFade' ? arena.rightAlphaFade : arena.koSide === 'right' || (!isPlaying && rightStats.hp <= 0) ? 0 : 1;
+
+			// Realistic PS1 dark ground shadows scaled to each sprite's stance footprint (fades out cleanly on KO)
 			const drawGroundShadow = (
 				sx: number,
 				shadowOffsetX: number,
 				radiusX: number,
 				flip: boolean,
-				isFloating: boolean
+				isFloating: boolean,
+				alpha: number
 			) => {
+				if (alpha <= 0.01) return;
 				const cx = sx + (flip ? -shadowOffsetX : shadowOffsetX);
 				const rx = isFloating ? Math.max(12, Math.round(radiusX * 0.78)) : radiusX;
 				const ry = isFloating ? 4 : Math.max(4, Math.min(7, Math.round(rx * 0.24)));
 				ctx.save();
-				ctx.fillStyle = 'rgba(10, 8, 6, 0.22)';
+				ctx.fillStyle = `rgba(10, 8, 6, ${(0.22 * alpha).toFixed(3)})`;
 				ctx.beginPath();
 				ctx.ellipse(cx, GROUND_Y + 1, rx + 2, ry + 1, 0, 0, Math.PI * 2);
 				ctx.fill();
-				ctx.fillStyle = 'rgba(10, 8, 6, 0.46)';
+				ctx.fillStyle = `rgba(10, 8, 6, ${(0.46 * alpha).toFixed(3)})`;
 				ctx.beginPath();
 				ctx.ellipse(cx, GROUND_Y + 1, rx, ry, 0, 0, Math.PI * 2);
 				ctx.fill();
@@ -2296,31 +2401,31 @@
 				isGroundedL ? fpL.attackShadowOffsetX : fpL.shadowOffsetX,
 				isGroundedL ? fpL.attackShadowRadiusX : fpL.shadowRadiusX,
 				flipLeft,
-				isGroundedL ? false : fpL.isFloating
+				isGroundedL ? false : fpL.isFloating,
+				leftAlpha
 			);
 			drawGroundShadow(
 				rightScreenX + motDxR,
 				isGroundedR ? fpR.attackShadowOffsetX : fpR.shadowOffsetX,
 				isGroundedR ? fpR.attackShadowRadiusX : fpR.shadowRadiusX,
 				flipRight,
-				isGroundedR ? false : fpR.isFloating
+				isGroundedR ? false : fpR.isFloating,
+				rightAlpha
 			);
 
 			const glowPhase = Math.floor((now / 95) % 8);
 			const leftGlow = palettes?.glowWeaponIds?.includes(leftWpnId) ? glowPhase : 0;
 			const rightGlow = palettes?.glowWeaponIds?.includes(rightWpnId) ? glowPhase : 0;
 
-			const leftAlpha = arena.phase === 'koFade' ? arena.leftAlphaFade : arena.koSide === 'left' || (!isPlaying && leftStats.hp <= 0) ? 0 : 1;
-			const rightAlpha = arena.phase === 'koFade' ? arena.rightAlphaFade : arena.koSide === 'right' || (!isPlaying && rightStats.hp <= 0) ? 0 : 1;
-
-			// Use M1_0 planted-claw footOffsetY when grounded or attacking (grounds flying riders like BU565 Andrew)
+			// Use M1_0 planted-claw footOffsetY when grounded or attacking at Range 1; Range 2 fliers stay airborne
 			const blendFootY = (side: DuelSide, fp: SpriteFootprint, sc: string) => {
 				const grounded = side === 'left' ? groundedFlyL : groundedFlyR;
-				if (isAtkSc(sc) || (grounded && sc === 'M0_0')) return fp.attackFootOffsetY;
 				const sideFly =
 					side === 'left'
 						? isSideFlying(leftClass, leftSpriteAssets)
 						: isSideFlying(rightClass, rightSpriteAssets);
+				if (range === 2 && sideFly) return fp.footOffsetY;
+				if (isAtkSc(sc) || (grounded && sc === 'M0_0')) return fp.attackFootOffsetY;
 				if (arena.phase === 'approach' && curStrike?.attacker === side && sideFly) {
 					const t = Math.max(0, Math.min(1, (approachProgress - 0.55) / 0.45));
 					return fp.footOffsetY + (fp.attackFootOffsetY - fp.footOffsetY) * t;
@@ -2341,8 +2446,11 @@
 			}
 			const leftTintRgb = arena.skillTintSide === 'left' ? activeSkillTint : null;
 			const rightTintRgb = arena.skillTintSide === 'right' ? activeSkillTint : null;
-			const idlePoseMode: 'breathe' | 'ready' = arena.phase === 'ready' ? 'ready' : 'breathe';
+			const idlePoseMode: 'breathe' | 'ready' | 'combatIdle' =
+				arena.phase === 'idle' ? 'breathe' : arena.phase === 'ready' ? 'ready' : 'combatIdle';
 			const projScale = range === 2 ? Math.abs(arena.rightWorldX - arena.leftWorldX) / 280 : 1;
+			const airborneL = range === 2 && hasGroundedM1Pose(leftSpriteAssets) && isAtkSc(renderScriptL);
+			const airborneR = range === 2 && hasGroundedM1Pose(rightSpriteAssets) && isAtkSc(renderScriptR);
 
 			// PS1 b_func_80151590: 4-ghost sprite afterimages behind activating unit (Earth/Dragon Saint, Blazing Wind, Continue)
 			if (arena.afterimageSide && arena.afterimageRgb && arena.afterimageHistory.length > 0) {
@@ -2360,7 +2468,7 @@
 					const gX = Math.round(snap.worldX - camCropX);
 					const gSc = tGrounded && snap.script === 'M0_0' ? 'M1_0' : snap.script;
 					const gTick = tGrounded && snap.script === 'M0_0' ? 0 : snap.tick;
-					const gY = GROUND_Y - (isAtkSc(gSc) ? tFp.attackFootOffsetY : tFp.footOffsetY) + snap.hoverDy;
+					const gY = GROUND_Y - (isAtkSc(gSc) && !(range === 2 && hasGroundedM1Pose(tAssets)) ? tFp.attackFootOffsetY : tFp.footOffsetY) + snap.hoverDy;
 					const gAlpha = 0.25 + ((hi + 1) / (nHist + 1)) * 0.45;
 					drawFighterSprite(ctx, tAssets, tWpnId, tGlow, gSc, gTick, gX, gY, tFlip, tFilter, false, gAlpha, idlePoseMode, arena.afterimageRgb, false, 1);
 				}
@@ -2368,11 +2476,11 @@
 
 			const attackerIsRight = curStrike?.attacker === 'right';
 			if (attackerIsRight) {
-				drawFighterSprite(ctx, leftSpriteAssets, leftWpnId, leftGlow, renderScriptL, renderTickL, leftScreenX, leftOriginY, flipLeft, '', arena.leftWhiteFlashMs > 0, leftAlpha, idlePoseMode, leftTintRgb, includeChainedL, 1);
-				drawFighterSprite(ctx, rightSpriteAssets, rightWpnId, rightGlow, renderScriptR, renderTickR, rightScreenX, rightOriginY, flipRight, p2BaseFilter, arena.rightWhiteFlashMs > 0, rightAlpha, idlePoseMode, rightTintRgb, includeChainedR, projScale);
+				drawFighterSprite(ctx, leftSpriteAssets, leftWpnId, leftGlow, renderScriptL, renderTickL, leftScreenX, leftOriginY, flipLeft, '', arena.leftWhiteFlashMs > 0, leftAlpha, idlePoseMode, leftTintRgb, includeChainedL, 1, airborneL, fpL.riderSaddleDx, fpL.riderSaddleDy);
+				drawFighterSprite(ctx, rightSpriteAssets, rightWpnId, rightGlow, renderScriptR, renderTickR, rightScreenX, rightOriginY, flipRight, p2BaseFilter, arena.rightWhiteFlashMs > 0, rightAlpha, idlePoseMode, rightTintRgb, includeChainedR, projScale, airborneR, fpR.riderSaddleDx, fpR.riderSaddleDy);
 			} else {
-				drawFighterSprite(ctx, rightSpriteAssets, rightWpnId, rightGlow, renderScriptR, renderTickR, rightScreenX, rightOriginY, flipRight, p2BaseFilter, arena.rightWhiteFlashMs > 0, rightAlpha, idlePoseMode, rightTintRgb, includeChainedR, 1);
-				drawFighterSprite(ctx, leftSpriteAssets, leftWpnId, leftGlow, renderScriptL, renderTickL, leftScreenX, leftOriginY, flipLeft, '', arena.leftWhiteFlashMs > 0, leftAlpha, idlePoseMode, leftTintRgb, includeChainedL, projScale);
+				drawFighterSprite(ctx, rightSpriteAssets, rightWpnId, rightGlow, renderScriptR, renderTickR, rightScreenX, rightOriginY, flipRight, p2BaseFilter, arena.rightWhiteFlashMs > 0, rightAlpha, idlePoseMode, rightTintRgb, includeChainedR, 1, airborneR, fpR.riderSaddleDx, fpR.riderSaddleDy);
+				drawFighterSprite(ctx, leftSpriteAssets, leftWpnId, leftGlow, renderScriptL, renderTickL, leftScreenX, leftOriginY, flipLeft, '', arena.leftWhiteFlashMs > 0, leftAlpha, idlePoseMode, leftTintRgb, includeChainedL, projScale, airborneL, fpL.riderSaddleDx, fpL.riderSaddleDy);
 			}
 
 			// PS1 Big Shield (#6) translucent guard barrier in front of defender (b_func_801037E0:264)
@@ -2473,6 +2581,26 @@
 		audioCtrl.destroy();
 	});
 </script>
+
+<svelte:window
+	onclick={(e) => {
+		const target = e.target as HTMLElement | null;
+		if (openPicker && !target?.closest('[data-duel-picker]')) {
+			openPicker = null;
+			pickerQuery = '';
+		}
+		if (openInfoTip && !target?.closest('[data-duel-infotip]')) {
+			openInfoTip = null;
+		}
+	}}
+	onkeydown={(e) => {
+		if (e.key === 'Escape') {
+			openPicker = null;
+			pickerQuery = '';
+			openInfoTip = null;
+		}
+	}}
+/>
 
 <div class="space-y-5">
 	<!-- Presets Bar -->
@@ -2683,6 +2811,10 @@
 					<span>{loc({ en: 'First:', ja: '先攻:', vi: 'Đánh trước:' })}</span>
 					<select
 						bind:value={firstAttacker}
+						onchange={() => {
+							previewFocusSide = firstAttacker;
+							if (arena.phase === 'settled') stopPlaybackResetArena(false);
+						}}
 						class="min-w-[5.5rem] cursor-pointer rounded-lg border border-[#b8a567] bg-[#f6efd9] py-1 pr-8 pl-2.5 text-xs font-semibold text-[#2b1e10]"
 					>
 						<option value="left">{loc(leftChar?.name ?? { en: 'Left', ja: '左', vi: 'Trái' })}</option>
@@ -2694,6 +2826,9 @@
 					<span>{loc({ en: 'Range:', ja: '射程:', vi: 'Tầm:' })}</span>
 					<select
 						bind:value={range}
+						onchange={() => {
+							if (arena.phase === 'settled') stopPlaybackResetArena(false);
+						}}
 						class="min-w-[3.75rem] cursor-pointer rounded-lg border border-[#b8a567] bg-[#f6efd9] py-1 pr-8 pl-2.5 text-xs font-semibold text-[#2b1e10]"
 					>
 						<option value={1}>1</option>
@@ -3034,6 +3169,9 @@
 			{@const sideClasses = getSideClasses(cfg.charId)}
 			{@const sideWeapons = getSideWeapons(cfg.charId, cfg.classId, showAllWpns)}
 			{@const spriteMatch = isLeft ? leftSpriteMatch : rightSpriteMatch}
+			{@const selWeapon = isLeft ? leftWeapon : rightWeapon}
+			{@const selTerrain = isLeft ? leftTerrain : rightTerrain}
+			{@const terList = terrains.filter((tr) => tr.id !== 25)}
 			<section class="rounded-2xl border border-[#b8a567] bg-[#f6efd9] p-4 shadow-sm">
 				<div class="flex items-center justify-between border-b border-[#c89a3c]/40 pb-2.5">
 					<h3 class="text-sm font-bold text-[#6e440c]">
@@ -3055,35 +3193,104 @@
 				</div>
 
 				<div class="mt-3 grid gap-3 sm:grid-cols-2">
-					<label class="block text-xs">
+					<!-- Searchable Character Picker with In-Game Portraits (No #ID) -->
+					<div class="relative text-xs" data-duel-picker>
 						<span class="font-semibold text-[#523e24]">{loc({ en: 'Character', ja: 'キャラクター', vi: 'Nhân vật' })}</span>
-						<select
-							value={cfg.charId}
-							onchange={(e) => onSelectCharacterForSide(side, Number(e.currentTarget.value))}
-							class="mt-1 w-full truncate rounded-xl border border-[#b8a567] bg-[#eee4c4] py-1.5 pr-8 pl-2.5 text-xs font-semibold text-[#2b1e10]"
+						<button
+							type="button"
+							aria-haspopup="listbox"
+							aria-expanded={openPicker?.side === side && openPicker?.field === 'char'}
+							onclick={() => togglePicker(side, 'char')}
+							class="mt-1 flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl border border-[#b8a567] bg-[#eee4c4] px-2.5 py-1.5 text-left text-xs font-semibold text-[#2b1e10] hover:bg-[#e7dbb6]"
 						>
-							{#each selectableCharacters as cand (cand.id)}
-								<option value={cand.id}>
-									#{cand.id} {loc(cand.name)} {cand.isPlayable ? '' : `(${cand.rosterGroup ?? 'npc'})`}
-								</option>
-							{/each}
-						</select>
-					</label>
+							<span class="flex min-w-0 items-center gap-2">
+								{#if ch?.portraitPath ?? ch?.talkPortraitPath}
+									<img
+										src={assetUrl(ch?.portraitPath ?? ch?.talkPortraitPath ?? '')}
+										alt=""
+										class="size-6 shrink-0 rounded border border-[#b8a567]/80 bg-[#efe4c2] object-cover object-top"
+									/>
+								{/if}
+								<span class="truncate">
+									{ch ? loc(ch.name) : '—'}
+									{#if ch && !ch.isPlayable}
+										<span class="ml-1 text-[10px] font-normal text-[#7c5821]">({ch.rosterGroup ?? 'npc'})</span>
+									{/if}
+								</span>
+							</span>
+							<ChevronDown class="size-3.5 shrink-0 text-[#7c5821]" />
+						</button>
 
+						{#if openPicker?.side === side && openPicker?.field === 'char'}
+							{@const filteredChars = filterCharactersByQuery(pickerQuery)}
+							<div class="absolute right-0 left-0 z-40 mt-1 overflow-hidden rounded-xl border border-[#b8a567] bg-[#f6efd9] shadow-xl">
+								<div class="flex items-center gap-1.5 border-b border-[#b8a567]/60 bg-[#eee4c4] px-2.5 py-1.5">
+									<Search class="size-3.5 shrink-0 text-[#7c5821]" />
+									<input
+										type="text"
+										bind:value={pickerQuery}
+										placeholder={loc({ en: 'Search character...', ja: 'キャラ検索…', vi: 'Tìm nhân vật...' })}
+										class="w-full bg-transparent text-xs text-[#2b1e10] outline-none placeholder:text-[#8c7853]"
+									/>
+								</div>
+								<ul role="listbox" class="max-h-60 overflow-y-auto py-1">
+									{#each filteredChars as cand (cand.id)}
+										{@const pPath = cand.portraitPath ?? cand.talkPortraitPath ?? null}
+										<li>
+											<button
+												type="button"
+												role="option"
+												aria-selected={cand.id === cfg.charId}
+												onclick={() => {
+													onSelectCharacterForSide(side, cand.id);
+													openPicker = null;
+													pickerQuery = '';
+												}}
+												class="flex w-full cursor-pointer items-center gap-2 px-2.5 py-1.5 text-left text-xs transition-colors hover:bg-[#e4d8b4] {cand.id === cfg.charId
+													? 'bg-[#e4d8b4]/90 font-bold text-[#6e440c]'
+													: 'font-medium text-[#2b1e10]'}"
+											>
+												{#if pPath}
+													<img
+														src={assetUrl(pPath)}
+														alt=""
+														class="size-6 shrink-0 rounded border border-[#b8a567]/70 bg-[#efe4c2] object-cover object-top"
+													/>
+												{:else}
+													<span class="size-6 shrink-0 rounded border border-[#b8a567]/60 bg-[#e4d8b4]"></span>
+												{/if}
+												<span class="min-w-0 flex-1 truncate">{loc(cand.name)}</span>
+												{#if !cand.isPlayable}
+													<span class="shrink-0 rounded bg-[#eee4c4] px-1.5 py-0.5 text-[10px] text-[#7c5821]">{cand.rosterGroup ?? 'npc'}</span>
+												{/if}
+											</button>
+										</li>
+									{:else}
+										<li class="px-3 py-2 text-center text-[11px] text-[#7c5821]">
+											{loc({ en: 'No matching characters', ja: '該当なし', vi: 'Không tìm thấy nhân vật' })}
+										</li>
+									{/each}
+								</ul>
+							</div>
+						{/if}
+					</div>
+
+					<!-- Class Selector (No #ID) -->
 					<label class="block text-xs">
 						<span class="font-semibold text-[#523e24]">{loc({ en: 'Class', ja: 'クラス', vi: 'Lớp nhân vật' })}</span>
 						<select
 							value={cfg.classId}
 							onchange={(e) => onChangeClass(side, Number(e.currentTarget.value))}
-							class="mt-1 w-full truncate rounded-xl border border-[#b8a567] bg-[#eee4c4] py-1.5 pr-8 pl-2.5 text-xs font-semibold text-[#2b1e10]"
+							class="mt-1 h-[38px] w-full truncate rounded-xl border border-[#b8a567] bg-[#eee4c4] py-1.5 pr-8 pl-2.5 text-xs font-semibold text-[#2b1e10]"
 						>
 							{#each sideClasses as cl (cl.id)}
-								<option value={cl.id}>#{cl.id} {loc(cl.name)}</option>
+								<option value={cl.id}>{loc(cl.name)}</option>
 							{/each}
 						</select>
 					</label>
 
-					<label class="block text-xs">
+					<!-- Weapon Picker with In-Game Weapon Icons -->
+					<div class="relative text-xs" data-duel-picker>
 						<div class="flex items-center justify-between">
 							<span class="font-semibold text-[#523e24]">{loc({ en: 'Weapon', ja: '武器', vi: 'Vũ khí' })}</span>
 							<button
@@ -3099,43 +3306,147 @@
 									: loc({ en: 'Show all weapons', ja: '全武器を表示', vi: 'Hiện tất cả' })}
 							</button>
 						</div>
-						<select
-							value={cfg.weaponId}
-							onchange={(e) => onChangeWeapon(side, Number(e.currentTarget.value))}
-							class="mt-1 w-full truncate rounded-xl border border-[#b8a567] bg-[#eee4c4] py-1.5 pr-8 pl-2.5 text-xs font-semibold text-[#2b1e10]"
+						<button
+							type="button"
+							aria-haspopup="listbox"
+							aria-expanded={openPicker?.side === side && openPicker?.field === 'weapon'}
+							onclick={() => togglePicker(side, 'weapon')}
+							class="mt-1 flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl border border-[#b8a567] bg-[#eee4c4] px-2.5 py-1.5 text-left text-xs font-semibold text-[#2b1e10] hover:bg-[#e7dbb6]"
 						>
-							{#each sideWeapons as wpn (wpn.id)}
-								<option value={wpn.id}>
-									{loc(wpn.name)} (Mt {wpn.atk}, Hit {wpn.hit}, Crt {wpn.crit})
-								</option>
-							{/each}
-						</select>
-					</label>
+							<span class="flex min-w-0 items-center gap-2">
+								{#if selWeapon}
+									<span class="shrink-0" style={spriteIconStyle(itemIconIndex(selWeapon), 1.15)}></span>
+									<span class="truncate">
+										{loc(selWeapon.name)}
+										<span class="font-normal text-[#6e5530]">(Mt {selWeapon.atk}, Hit {selWeapon.hit}, Crt {selWeapon.crit})</span>
+									</span>
+								{:else}
+									<span>—</span>
+								{/if}
+							</span>
+							<ChevronDown class="size-3.5 shrink-0 text-[#7c5821]" />
+						</button>
 
-					<label class="block text-xs">
+						{#if openPicker?.side === side && openPicker?.field === 'weapon'}
+							{@const filteredWpns = filterWeaponsByQuery(sideWeapons, pickerQuery)}
+							<div class="absolute right-0 left-0 z-40 mt-1 overflow-hidden rounded-xl border border-[#b8a567] bg-[#f6efd9] shadow-xl">
+								{#if sideWeapons.length > 8}
+									<div class="flex items-center gap-1.5 border-b border-[#b8a567]/60 bg-[#eee4c4] px-2.5 py-1.5">
+										<Search class="size-3.5 shrink-0 text-[#7c5821]" />
+										<input
+											type="text"
+											bind:value={pickerQuery}
+											placeholder={loc({ en: 'Search weapon...', ja: '武器検索…', vi: 'Tìm vũ khí...' })}
+											class="w-full bg-transparent text-xs text-[#2b1e10] outline-none placeholder:text-[#8c7853]"
+										/>
+									</div>
+								{/if}
+								<ul role="listbox" class="max-h-60 overflow-y-auto py-1">
+									{#each filteredWpns as wpn (wpn.id)}
+										<li>
+											<button
+												type="button"
+												role="option"
+												aria-selected={wpn.id === cfg.weaponId}
+												onclick={() => {
+													onChangeWeapon(side, wpn.id);
+													openPicker = null;
+													pickerQuery = '';
+												}}
+												class="flex w-full cursor-pointer items-center gap-2 px-2.5 py-1.5 text-left text-xs transition-colors hover:bg-[#e4d8b4] {wpn.id === cfg.weaponId
+													? 'bg-[#e4d8b4]/90 font-bold text-[#6e440c]'
+													: 'font-medium text-[#2b1e10]'}"
+											>
+												<span class="shrink-0" style={spriteIconStyle(itemIconIndex(wpn), 1.15)}></span>
+												<span class="min-w-0 flex-1 truncate">{loc(wpn.name)}</span>
+												<span class="shrink-0 font-mono text-[10px] text-[#6e5530]">
+													Mt {wpn.atk} · Hit {wpn.hit} · Crt {wpn.crit}
+												</span>
+											</button>
+										</li>
+									{:else}
+										<li class="px-3 py-2 text-center text-[11px] text-[#7c5821]">
+											{loc({ en: 'No matching weapons', ja: '該当なし', vi: 'Không tìm thấy vũ khí' })}
+										</li>
+									{/each}
+								</ul>
+							</div>
+						{/if}
+					</div>
+
+					<!-- Terrain Picker with In-Game Terrain Icons -->
+					<div class="relative text-xs" data-duel-picker>
 						<span class="font-semibold text-[#523e24]">{loc({ en: 'Terrain', ja: '地形', vi: 'Địa hình' })}</span>
-						<select
-							value={cfg.terrainId}
-							onchange={(e) => {
-								const tid = Number(e.currentTarget.value);
-								if (isLeft) leftConfig = { ...leftConfig, terrainId: tid };
-								else rightConfig = { ...rightConfig, terrainId: tid };
-							}}
-							class="mt-1 w-full truncate rounded-xl border border-[#b8a567] bg-[#eee4c4] py-1.5 pr-8 pl-2.5 text-xs font-semibold text-[#2b1e10]"
+						<button
+							type="button"
+							aria-haspopup="listbox"
+							aria-expanded={openPicker?.side === side && openPicker?.field === 'terrain'}
+							onclick={() => togglePicker(side, 'terrain')}
+							class="mt-1 flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl border border-[#b8a567] bg-[#eee4c4] px-2.5 py-1.5 text-left text-xs font-semibold text-[#2b1e10] hover:bg-[#e7dbb6]"
 						>
-							{#each terrains.filter((tr) => tr.id !== 25) as ter (ter.id)}
-								<option value={ter.id}>
-									{ter.id === 26
-										? loc({ en: 'Arena', ja: '闘技場', vi: 'Đấu trường' })
-										: loc(ter.name)} (+{ter.avoid}% Avo, +{ter.def} Def)
-								</option>
-							{/each}
-						</select>
-					</label>
+							<span class="flex min-w-0 items-center gap-2">
+								{#if selTerrain}
+									<span
+										class="inline-block shrink-0 rounded-sm"
+										style={skillIconStyle(terrainIconIndex(selTerrain.id, selTerrain.id === 26), 1.0)}
+									></span>
+									<span class="truncate">
+										{selTerrain.id === 26
+											? loc({ en: 'Arena', ja: '闘技場', vi: 'Đấu trường' })
+											: loc(selTerrain.name)}
+										<span class="font-normal text-[#6e5530]">(+{selTerrain.avoid}% Avo, +{selTerrain.def} Def)</span>
+									</span>
+								{:else}
+									<span>—</span>
+								{/if}
+							</span>
+							<ChevronDown class="size-3.5 shrink-0 text-[#7c5821]" />
+						</button>
+
+						{#if openPicker?.side === side && openPicker?.field === 'terrain'}
+							<div class="absolute right-0 left-0 z-40 mt-1 overflow-hidden rounded-xl border border-[#b8a567] bg-[#f6efd9] shadow-xl">
+								<ul role="listbox" class="max-h-60 overflow-y-auto py-1">
+									{#each terList as ter (ter.id)}
+										<li>
+											<button
+												type="button"
+												role="option"
+												aria-selected={ter.id === cfg.terrainId}
+												onclick={() => {
+													previewFocusSide = side;
+													if (arena.phase === 'settled') stopPlaybackResetArena(false);
+													if (isLeft) leftConfig = { ...leftConfig, terrainId: ter.id };
+													else rightConfig = { ...rightConfig, terrainId: ter.id };
+													openPicker = null;
+													pickerQuery = '';
+												}}
+												class="flex w-full cursor-pointer items-center gap-2 px-2.5 py-1.5 text-left text-xs transition-colors hover:bg-[#e4d8b4] {ter.id === cfg.terrainId
+													? 'bg-[#e4d8b4]/90 font-bold text-[#6e440c]'
+													: 'font-medium text-[#2b1e10]'}"
+											>
+												<span
+													class="inline-block shrink-0 rounded-sm"
+													style={skillIconStyle(terrainIconIndex(ter.id, ter.id === 26), 1.0)}
+												></span>
+												<span class="min-w-0 flex-1 truncate">
+													{ter.id === 26
+														? loc({ en: 'Arena', ja: '闘技場', vi: 'Đấu trường' })
+														: loc(ter.name)}
+												</span>
+												<span class="shrink-0 font-mono text-[10px] text-[#6e5530]">
+													+{ter.avoid}% Avo · +{ter.def} Def
+												</span>
+											</button>
+										</li>
+									{/each}
+								</ul>
+							</div>
+						{/if}
+					</div>
 				</div>
 
-				<!-- Level / Kills / Support / Sprite / Facing row -->
-				<div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-[78px_78px_86px_minmax(0,1fr)]">
+				<!-- Level / Kills / Support / Sprite row -->
+				<div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-[84px_92px_98px_minmax(0,1fr)]">
 					<label class="block text-xs">
 						<span class="font-semibold text-[#523e24]">Level (1–40)</span>
 						<input
@@ -3145,6 +3456,7 @@
 							value={cfg.level}
 							oninput={(e) => {
 								const lv = Math.max(1, Math.min(40, Number(e.currentTarget.value) || 1));
+								if (arena.phase === 'settled') stopPlaybackResetArena(false);
 								if (isLeft) {
 									leftConfig = { ...leftConfig, level: lv, customStats: undefined };
 									leftCurrentHp = null;
@@ -3157,8 +3469,27 @@
 						/>
 					</label>
 
-					<label class="block text-xs">
-						<span class="font-semibold text-[#523e24]">{loc({ en: 'Kills (★)', ja: '撃破数(★)', vi: 'Kill (★)' })}</span>
+					<div class="relative text-xs">
+						<div class="flex items-center gap-1" data-duel-infotip>
+							<span class="font-semibold text-[#523e24]">{loc({ en: 'Kills (★)', ja: '撃破数(★)', vi: 'Kill (★)' })}</span>
+							<button
+								type="button"
+								onclick={() => toggleInfoTip(`${side}-kills`)}
+								class="inline-flex cursor-pointer items-center text-[#8f661d] hover:text-[#6e440c]"
+								aria-label="Kills info"
+							>
+								<Info class="size-3.5" />
+							</button>
+							{#if openInfoTip === `${side}-kills`}
+								<div class="absolute top-6 left-0 z-40 w-60 rounded-xl border border-[#b8a567] bg-[#f6efd9] p-2.5 text-[11px] leading-snug text-[#2b1e10] shadow-lg">
+									{loc({
+										en: 'Weapon kill-stars grant +1% CRT per kill above 50★ (capped at +50% CRT at 100★). Nullified if defender has Awareness.',
+										ja: '撃破数50★超で1★につき必殺+1%（100★で最大+50%）。見切り持ちには無効。',
+										vi: 'Sao tiêu diệt từ 51★ trở lên tăng +1% CRT mỗi sao (tối đa +50% CRT ở 100★). Bị vô hiệu nếu đối thủ có Awareness.'
+									})}
+								</div>
+							{/if}
+						</div>
 						<input
 							type="number"
 							min="0"
@@ -3166,15 +3497,35 @@
 							value={cfg.kills}
 							oninput={(e) => {
 								const k = Math.max(0, Math.min(100, Number(e.currentTarget.value) || 0));
+								if (arena.phase === 'settled') stopPlaybackResetArena(false);
 								if (isLeft) leftConfig = { ...leftConfig, kills: k };
 								else rightConfig = { ...rightConfig, kills: k };
 							}}
 							class="mt-1 w-full rounded-lg border border-[#b8a567] bg-[#eee4c4] px-2 py-1 font-mono text-xs text-[#2b1e10]"
 						/>
-					</label>
+					</div>
 
-					<label class="block text-xs">
-						<span class="font-semibold text-[#523e24]">{loc({ en: 'Support %', ja: '支援 %', vi: 'Hỗ trợ %' })}</span>
+					<div class="relative text-xs">
+						<div class="flex items-center gap-1" data-duel-infotip>
+							<span class="font-semibold text-[#523e24]">{loc({ en: 'Support %', ja: '支援 %', vi: 'Hỗ trợ %' })}</span>
+							<button
+								type="button"
+								onclick={() => toggleInfoTip(`${side}-support`)}
+								class="inline-flex cursor-pointer items-center text-[#8f661d] hover:text-[#6e440c]"
+								aria-label="Support bonus info"
+							>
+								<Info class="size-3.5" />
+							</button>
+							{#if openInfoTip === `${side}-support`}
+								<div class="absolute top-6 left-0 z-40 w-60 rounded-xl border border-[#b8a567] bg-[#f6efd9] p-2.5 text-[11px] leading-snug text-[#2b1e10] shadow-lg">
+									{loc({
+										en: 'Adjacent support partners within 3 tiles add +3% to +15% each (up to +30%) to Hit, Avoid, Crit, and Crit Avoid.',
+										ja: '周囲3マス以内の支援相手から命中・回避・必殺・必殺回避に各+3%〜+15%（最大+30%）加算。',
+										vi: 'Đồng đội hỗ trợ trong phạm vi 3 ô tăng +3% đến +15% mỗi người (tối đa +30%) vào Hit, Avoid, Crit và Crit Avoid.'
+									})}
+								</div>
+							{/if}
+						</div>
 						<input
 							type="number"
 							min="0"
@@ -3182,12 +3533,13 @@
 							value={cfg.supportBonus}
 							oninput={(e) => {
 								const s = Math.max(0, Math.min(30, Number(e.currentTarget.value) || 0));
+								if (arena.phase === 'settled') stopPlaybackResetArena(false);
 								if (isLeft) leftConfig = { ...leftConfig, supportBonus: s };
 								else rightConfig = { ...rightConfig, supportBonus: s };
 							}}
 							class="mt-1 w-full rounded-lg border border-[#b8a567] bg-[#eee4c4] px-2 py-1 font-mono text-xs text-[#2b1e10]"
 						/>
-					</label>
+					</div>
 
 					<label class="block text-xs">
 						<span class="font-semibold text-[#523e24]">{loc({ en: 'Battle Sprite', ja: '戦闘アニメ', vi: 'Sprite trận' })}</span>
@@ -3195,6 +3547,7 @@
 							value={cfg.spriteOverride}
 							onchange={(e) => {
 								const ov = e.currentTarget.value;
+								if (arena.phase === 'settled') stopPlaybackResetArena(false);
 								if (isLeft) leftConfig = { ...leftConfig, spriteOverride: ov };
 								else rightConfig = { ...rightConfig, spriteOverride: ov };
 							}}
@@ -3209,13 +3562,14 @@
 				</div>
 
 				<div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-					<div class="flex flex-wrap items-center gap-3">
+					<div class="relative flex flex-wrap items-center gap-1.5" data-duel-infotip>
 						<label class="inline-flex cursor-pointer items-center gap-1.5 font-semibold text-[#523e24]">
 							<input
 								type="checkbox"
 								checked={cfg.charisma}
 								onchange={(e) => {
 									const v = e.currentTarget.checked;
+									if (arena.phase === 'settled') stopPlaybackResetArena(false);
 									if (isLeft) leftConfig = { ...leftConfig, charisma: v };
 									else rightConfig = { ...rightConfig, charisma: v };
 								}}
@@ -3223,6 +3577,23 @@
 							/>
 							<span>Charisma (+5%)</span>
 						</label>
+						<button
+							type="button"
+							onclick={() => toggleInfoTip(`${side}-charisma`)}
+							class="inline-flex cursor-pointer items-center text-[#8f661d] hover:text-[#6e440c]"
+							aria-label="Charisma bonus info"
+						>
+							<Info class="size-3.5" />
+						</button>
+						{#if openInfoTip === `${side}-charisma`}
+							<div class="absolute bottom-6 left-0 z-40 w-60 rounded-xl border border-[#b8a567] bg-[#f6efd9] p-2.5 text-[11px] leading-snug text-[#2b1e10] shadow-lg">
+								{loc({
+									en: 'Charisma aura (skill / nearby leader within 3 tiles) grants +5% Hit, Avoid, Crit, and Crit Avoid.',
+									ja: 'カリスマ（周囲3マスの味方に命中・回避・必殺・必殺回避+5%）を適用します。',
+									vi: 'Hào quang Charisma (kỹ năng / đồng minh trong 3 ô) cộng +5% vào Hit, Avoid, Crit và Crit Avoid.'
+								})}
+							</div>
+						{/if}
 					</div>
 
 					<!-- Compact Stat Summary -->

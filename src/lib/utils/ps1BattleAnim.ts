@@ -94,6 +94,8 @@ export interface SpriteFootprint {
 	frontExtentX: number;
 	attackBackExtentX: number;
 	attackFrontExtentX: number;
+	riderSaddleDx: number;
+	riderSaddleDy: number;
 	spriteHeight: number;
 	isFloating: boolean;
 }
@@ -422,6 +424,20 @@ export function evaluateMotionAtTick(
 	};
 }
 
+function trackHasExplicitLoop(tr: AnimTrack): boolean {
+	for (let i = 0; i < tr.steps.length; i++) {
+		const s = tr.steps[i];
+		const nxt = (s.nextStep ?? s.seqIndex ?? 0) - 1;
+		if (nxt >= 0 && nxt <= i) return true;
+	}
+	return false;
+}
+
+function trackEndsWithHold(tr: AnimTrack): boolean {
+	if (!tr.steps?.length || trackHasExplicitLoop(tr)) return false;
+	return tr.steps.some((s) => (s.nextStep ?? s.seqIndex ?? 0) === 0);
+}
+
 /**
  * Exact PS1 b_func_8014EBFC track step simulator:
  *  - Plays step `stepIdx` for `durationTicks` frames (transitions when countdown reaches 0).
@@ -432,7 +448,7 @@ export function evaluateMotionAtTick(
 export function evaluateTrackAtTick(
 	tr: AnimTrack,
 	targetTick: number,
-	mode: 'normal' | 'breathe' | 'ready' | 'holdLast' = 'normal'
+	mode: 'normal' | 'breathe' | 'ready' | 'combatIdle' | 'holdLast' = 'normal'
 ): TrackEvalState {
 	const empty: TrackEvalState = {
 		step: null,
@@ -450,6 +466,27 @@ export function evaluateTrackAtTick(
 	const steps = tr.steps;
 	const evalTick = Math.max(0, Math.floor(targetTick));
 	const subLoopIdx = steps.findIndex((s) => Boolean((s.frameFlags || 0) & 0x04));
+
+	// One-shot M0_0 tracks without an explicit loop (e.g. Krishna BU580):
+	// stand still in frame 0 while idle ('breathe'), or hold final ready stance while waiting in combat ('combatIdle').
+	if (subLoopIdx < 0 && trackEndsWithHold(tr)) {
+		if (mode === 'breathe') {
+			const st0 = steps.find((s) => (s.flags & 0x01) !== 0) ?? steps[0];
+			const idx0 = Math.max(0, steps.indexOf(st0));
+			return { ...empty, step: st0, stepIndex: idx0, finished: false };
+		}
+		if (mode === 'combatIdle') {
+			let lastVisIdx = 0;
+			for (let i = steps.length - 1; i >= 0; i--) {
+				if ((steps[i].flags & 0x01) !== 0) {
+					lastVisIdx = i;
+					break;
+				}
+			}
+			return { ...empty, step: steps[lastVisIdx], stepIndex: lastVisIdx, finished: false };
+		}
+	}
+
 	let stepIdx = mode === 'ready' && subLoopIdx >= 0 && subLoopIdx + 1 < steps.length ? subLoopIdx + 1 : 0;
 	let countdown = steps[stepIdx].durationTicks || 0;
 	const loopCounters = new Int32Array(steps.length);
@@ -486,7 +523,7 @@ export function evaluateTrackAtTick(
 
 		// Sub-loop opcode (b_func_8014EBFC lines 28-39)
 		if (ff & 0x04) {
-			if (mode === 'breathe') {
+			if (mode === 'breathe' || mode === 'combatIdle') {
 				nextIdx = Math.max(0, stepIdx - (cur.u4 ?? 0));
 			} else if (loopCounters[stepIdx] === 0) {
 				loopCounters[stepIdx] = cur.u3 ?? 0;
@@ -510,8 +547,10 @@ export function evaluateTrackAtTick(
 			if (nff & 0x10) pause = true;
 			if (nff & 0x20) clearTint = true;
 			if (nff & 0x40) dim = true;
-		} else if (mode === 'ready' || (mode === 'holdLast' && nxtRaw === 0)) {
+		} else if (mode !== 'normal' && nxtRaw === 0) {
 			// Hold final body pose cleanly when PS1 track terminates via nextStep===0 (var_s1 === -1)
+			break;
+		} else if (mode === 'ready' || mode === 'combatIdle') {
 			break;
 		} else {
 			finished = true;
@@ -632,6 +671,8 @@ export function measureSpriteFootprint(
 		frontExtentX: fallbackFrontX,
 		attackBackExtentX: fallbackBackX,
 		attackFrontExtentX: fallbackFrontX,
+		riderSaddleDx: 0,
+		riderSaddleDy: 0,
 		spriteHeight: 72,
 		isFloating: moveType === 3 || moveType === 8 || pivY >= 120
 	};
@@ -763,6 +804,32 @@ export function measureSpriteFootprint(
 		}
 	}
 
+	// Measure saddle offset between airborne M0_0 rider (tr1) and M1_0 attack rider (tr1) for flying ranged attacks
+	let riderSaddleDx = 0;
+	let riderSaddleDy = 0;
+	if ((moveType === 3 || moveType === 8) && atkSc?.tracks?.length) {
+		const m0Tr1 = sc.tracks.find((t) => t.trackIndex === 1 && t.active && t.steps?.length);
+		const m1Tr1 = atkSc.tracks.find((t) => t.trackIndex === 1 && t.active && t.steps?.length);
+		const m0Step = m0Tr1?.steps.find((s) => (s.flags & 0x01) !== 0);
+		const m1Step = m1Tr1?.steps.find((s) => (s.flags & 0x01) !== 0);
+		if (m0Tr1 && m1Tr1 && m0Step && m1Step) {
+			const fi0 = resolveSheetFrameIndex(animJson, m0Step.frameIndex);
+			const fi1 = resolveSheetFrameIndex(animJson, m1Step.frameIndex);
+			if (fi0 >= 0 && fi0 < (animJson.frameCount ?? 98) && fi1 >= 0 && fi1 < (animJson.frameCount ?? 98)) {
+				cctx.clearRect(0, 0, size, size);
+				cctx.drawImage(sheetSource, (fi0 % cols) * fw, Math.floor(fi0 / cols) * fh, fw, fh, origin - toSigned8(m0Tr1.anchorX), origin - toSigned8(m0Tr1.anchorY), fw, fh);
+				const b0 = scanBounds(cctx.getImageData(0, 0, size, size).data);
+				cctx.clearRect(0, 0, size, size);
+				cctx.drawImage(sheetSource, (fi1 % cols) * fw, Math.floor(fi1 / cols) * fh, fw, fh, origin - toSigned8(m1Tr1.anchorX), origin - toSigned8(m1Tr1.anchorY), fw, fh);
+				const b1 = scanBounds(cctx.getImageData(0, 0, size, size).data);
+				if (b0 && b1) {
+					riderSaddleDx = Math.round(((b0.minXAll + b0.maxXAll) * 0.5) - ((b1.minXAll + b1.maxXAll) * 0.5));
+					riderSaddleDy = Math.round(b0.maxY - b1.maxY);
+				}
+			}
+		}
+	}
+
 	const result: SpriteFootprint = {
 		footOffsetY,
 		attackFootOffsetY,
@@ -774,6 +841,8 @@ export function measureSpriteFootprint(
 		frontExtentX,
 		attackBackExtentX,
 		attackFrontExtentX,
+		riderSaddleDx,
+		riderSaddleDy,
 		spriteHeight,
 		isFloating
 	};
@@ -804,9 +873,12 @@ export interface DrawBattleScriptOptions {
 	includeChained?: boolean;
 	loop?: boolean;
 	overrideOriginYOffset?: number;
-	idleMode?: 'breathe' | 'ready';
+	idleMode?: 'breathe' | 'ready' | 'combatIdle' | 'holdLast';
 	tintRgb?: [number, number, number] | null;
 	projectileScaleX?: number;
+	airborneMount?: boolean;
+	riderSaddleDx?: number;
+	riderSaddleDy?: number;
 }
 
 export interface Ps1ProjectileMeta {
@@ -830,6 +902,8 @@ interface ResolvedRenderStep {
 	zOrder: number;
 	chainOrder: number;
 	motTick: number;
+	anchorShiftX?: number;
+	anchorShiftY?: number;
 }
 
 let tintScratchCanvas: HTMLCanvasElement | null = null;
@@ -941,15 +1015,6 @@ function findNearestVisibleStep(
 	return null;
 }
 
-function trackHasExplicitLoop(tr: AnimTrack): boolean {
-	for (let i = 0; i < tr.steps.length; i++) {
-		const s = tr.steps[i];
-		const nxt = (s.nextStep ?? s.seqIndex ?? 0) - 1;
-		if (nxt >= 0 && nxt <= i) return true;
-	}
-	return false;
-}
-
 /**
  * Render a PS1 battle animation script (and chained M2_* overlays) matching
  * b_func_8014EBFC + b_func_8014EEB8 + b_func_8014F22C + b_func_80150164 1:1.
@@ -986,44 +1051,100 @@ export function drawPs1BattleScript(
 
 	const totalDur = getScriptDurationTicks(animJson, script.name || scriptName);
 	const resolvedName = script.name || scriptName;
-	const evalMode: 'normal' | 'breathe' | 'ready' | 'holdLast' =
+	const evalMode: 'normal' | 'breathe' | 'ready' | 'combatIdle' | 'holdLast' =
 		resolvedName === 'M0_0' ? (opts.idleMode ?? 'normal') : 'holdLast';
 	const rawTick = Math.max(0, Math.floor(tick));
 	const nonEmpty = animJson ? getNonEmptyFrames(sheetSource, animJson, fw, fh, cols, frameCount) : null;
 
 	const resolved: ResolvedRenderStep[] = [];
+	const m00Idle = animJson?.scripts?.['M0_0'];
+	const useAirborneMount = Boolean(opts.airborneMount && resolvedName !== 'M0_0' && m00Idle?.tracks?.length);
 
-	for (const tr of script.tracks ?? []) {
-		if (!tr.active || !tr.steps?.length) continue;
-		// Tracks with explicit loops (like M0_0 idle) loop seamlessly over rawTick without modulo seams;
-		// non-looping idle/move tracks wrap cleanly when `opts.loop` is set.
-		const hasSubLoop = tr.steps.some((s) => Boolean((s.frameFlags || 0) & 0x04));
-		const trackTick =
-			opts.loop && !trackHasExplicitLoop(tr) && !(evalMode !== 'normal' && hasSubLoop)
-				? rawTick % Math.max(1, totalDur)
-				: rawTick;
-		const evalRes = evaluateTrackAtTick(tr, trackTick, evalMode);
-		if (evalRes.finished) continue;
-		let st = evalRes.step;
-		if (st && (st.flags & 0x01) !== 0) {
-			let sheetFi = resolveSheetFrameIndex(animJson, st.frameIndex);
-			if (sheetFi < 0 || sheetFi >= frameCount || (nonEmpty && !nonEmpty.has(sheetFi))) {
-				// Prevent PS1 placeholder empty BAS cells from blinking unit invisible
-				st = tr.trackIndex === 0 ? findNearestVisibleStep(tr, evalRes.stepIndex, frameCount, nonEmpty, animJson) : null;
-				if (st) sheetFi = resolveSheetFrameIndex(animJson, st.frameIndex);
+	if (useAirborneMount && m00Idle) {
+		const m00Dur = getScriptDurationTicks(animJson, 'M0_0');
+		for (const tr of m00Idle.tracks ?? []) {
+			if (!tr.active || !tr.steps?.length || tr.trackIndex === 1) continue;
+			const mtTick = !trackHasExplicitLoop(tr) && !trackEndsWithHold(tr) ? rawTick % Math.max(1, m00Dur) : rawTick;
+			const evalRes = evaluateTrackAtTick(tr, mtTick, 'breathe');
+			if (evalRes.finished) continue;
+			let st = evalRes.step;
+			if (st && (st.flags & 0x01) !== 0) {
+				let sheetFi = resolveSheetFrameIndex(animJson, st.frameIndex);
+				if (sheetFi < 0 || sheetFi >= frameCount || (nonEmpty && !nonEmpty.has(sheetFi))) {
+					st = tr.trackIndex === 0 ? findNearestVisibleStep(tr, evalRes.stepIndex, frameCount, nonEmpty, animJson) : null;
+					if (st) sheetFi = resolveSheetFrameIndex(animJson, st.frameIndex);
+				}
+				if (st && sheetFi >= 0 && sheetFi < frameCount) {
+					const freezeMt = (tr.loopMotion ?? 0) === 0 && (tr.motions?.length ?? 0) >= 2;
+					resolved.push({
+						track: tr,
+						step: st,
+						zOrder: tr.stepCount ?? 0,
+						chainOrder: 0,
+						motTick: freezeMt ? 0 : mtTick
+					});
+				}
 			}
-			if (st && sheetFi >= 0 && sheetFi < frameCount) {
-				// BU565 & all 18 Dragon Knights have unsynced non-looping wing splines in M0_0 (tr0 swings out 13px from tr1/2/3).
-				// Freeze M0_0 track motion at tick 0 when loopMotion===0 && >=2 points so dragon wings stay firmly attached.
-				const freezeIdleMotion =
-					resolvedName === 'M0_0' && (tr.loopMotion ?? 0) === 0 && (tr.motions?.length ?? 0) >= 2;
-				resolved.push({
-					track: tr,
-					step: st,
-					zOrder: tr.stepCount ?? 0,
-					chainOrder: 0,
-					motTick: freezeIdleMotion ? 0 : trackTick
-				});
+		}
+		const shiftX = opts.riderSaddleDx ?? 0;
+		const shiftY = opts.riderSaddleDy ?? 0;
+		const m00Tr1Z = m00Idle.tracks?.find((t) => t.trackIndex === 1)?.stepCount;
+		for (const tr of script.tracks ?? []) {
+			if (!tr.active || !tr.steps?.length || (tr.trackIndex !== 1 && tr.trackIndex !== 2)) continue;
+			const evalRes = evaluateTrackAtTick(tr, rawTick, 'holdLast');
+			if (evalRes.finished) continue;
+			let st = evalRes.step;
+			if (st && (st.flags & 0x01) !== 0) {
+				let sheetFi = resolveSheetFrameIndex(animJson, st.frameIndex);
+				if (sheetFi < 0 || sheetFi >= frameCount || (nonEmpty && !nonEmpty.has(sheetFi))) {
+					st = findNearestVisibleStep(tr, evalRes.stepIndex, frameCount, nonEmpty, animJson);
+					if (st) sheetFi = resolveSheetFrameIndex(animJson, st.frameIndex);
+				}
+				if (st && sheetFi >= 0 && sheetFi < frameCount) {
+					resolved.push({
+						track: tr,
+						step: st,
+						zOrder: tr.trackIndex === 1 && m00Tr1Z !== undefined ? m00Tr1Z : (tr.stepCount ?? 0),
+						chainOrder: 0,
+						motTick: rawTick,
+						anchorShiftX: shiftX,
+						anchorShiftY: shiftY
+					});
+				}
+			}
+		}
+	} else {
+		for (const tr of script.tracks ?? []) {
+			if (!tr.active || !tr.steps?.length) continue;
+			// Tracks with explicit loops loop cleanly without modulo seams; one-shot hold tracks hold their stance.
+			const hasSubLoop = tr.steps.some((s) => Boolean((s.frameFlags || 0) & 0x04));
+			const trackTick =
+				opts.loop && !trackHasExplicitLoop(tr) && !trackEndsWithHold(tr) && !(evalMode !== 'normal' && hasSubLoop)
+					? rawTick % Math.max(1, totalDur)
+					: rawTick;
+			const evalRes = evaluateTrackAtTick(tr, trackTick, evalMode);
+			if (evalRes.finished) continue;
+			let st = evalRes.step;
+			if (st && (st.flags & 0x01) !== 0) {
+				let sheetFi = resolveSheetFrameIndex(animJson, st.frameIndex);
+				if (sheetFi < 0 || sheetFi >= frameCount || (nonEmpty && !nonEmpty.has(sheetFi))) {
+					// Prevent PS1 placeholder empty BAS cells from blinking unit invisible
+					st = tr.trackIndex === 0 ? findNearestVisibleStep(tr, evalRes.stepIndex, frameCount, nonEmpty, animJson) : null;
+					if (st) sheetFi = resolveSheetFrameIndex(animJson, st.frameIndex);
+				}
+				if (st && sheetFi >= 0 && sheetFi < frameCount) {
+					// BU565 & all 18 Dragon Knights have unsynced non-looping wing splines in M0_0 (tr0 swings out 13px from tr1/2/3).
+					// Freeze M0_0 track motion at tick 0 when loopMotion===0 && >=2 points so dragon wings stay firmly attached.
+					const freezeIdleMotion =
+						resolvedName === 'M0_0' && (tr.loopMotion ?? 0) === 0 && (tr.motions?.length ?? 0) >= 2;
+					resolved.push({
+						track: tr,
+						step: st,
+						zOrder: tr.stepCount ?? 0,
+						chainOrder: 0,
+						motTick: freezeIdleMotion ? 0 : trackTick
+					});
+				}
 			}
 		}
 	}
@@ -1087,7 +1208,7 @@ export function drawPs1BattleScript(
 		return b.track.trackIndex - a.track.trackIndex;
 	});
 
-	for (const { track, step: st, chainOrder, motTick } of resolved) {
+	for (const { track, step: st, chainOrder, motTick, anchorShiftX = 0, anchorShiftY = 0 } of resolved) {
 		const frameIdx = resolveSheetFrameIndex(animJson, st.frameIndex);
 		const col = frameIdx % cols;
 		const row = Math.floor(frameIdx / cols);
@@ -1174,9 +1295,9 @@ export function drawPs1BattleScript(
 			}
 
 			if (modulatedCell) {
-				ctx.drawImage(modulatedCell, 0, 0, fw, fh, -ax, -ay, fw, fh);
+				ctx.drawImage(modulatedCell, 0, 0, fw, fh, -ax + anchorShiftX, -ay + anchorShiftY, fw, fh);
 			} else {
-				ctx.drawImage(sheetSource, sx, sy, fw, fh, -ax, -ay, fw, fh);
+				ctx.drawImage(sheetSource, sx, sy, fw, fh, -ax + anchorShiftX, -ay + anchorShiftY, fw, fh);
 			}
 			ctx.restore();
 		}
