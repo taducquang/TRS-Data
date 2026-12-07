@@ -4203,6 +4203,318 @@
         "gender": 2,
         "buId": "BU532"
       }
+    ],
+    "128": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "gender": 2,
+        "buId": "BU523"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 235,
+        "gender": 2,
+        "buId": "BU523"
+      }
+    ],
+    "129": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "gender": 2,
+        "buId": "BU524"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 235,
+        "gender": 2,
+        "buId": "BU524"
+      }
+    ],
+    "130": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "gender": 2,
+        "buId": "BU525"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 235,
+        "gender": 2,
+        "buId": "BU525"
+      }
+    ],
+    "131": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "gender": 2,
+        "buId": "BU526"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 112,
+        "gender": 2,
+        "buId": "BU526"
+      }
+    ],
+    "134": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "gender": 2,
+        "buId": "BU533"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 112,
+        "gender": 2,
+        "buId": "BU533"
+      }
+    ],
+    "135": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "gender": 2,
+        "buId": "BU531"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 112,
+        "gender": 2,
+        "buId": "BU531"
+      }
+    ],
+    "136": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "gender": 2,
+        "buId": "BU535"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 112,
+        "gender": 2,
+        "buId": "BU535"
+      }
+    ],
+    "137": [
+      {
+        "charId": 0,
+        "weaponKey": 0,
+        "gender": 2,
+        "buId": "BU536"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 112,
+        "gender": 2,
+        "buId": "BU536"
+      }
+    ],
+    "146": [
+      {
+        "charId": 0,
+        "weaponKey": 113,
+        "gender": 2,
+        "buId": "BU377"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 114,
+        "gender": 2,
+        "buId": "BU378"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 116,
+        "gender": 2,
+        "buId": "BU379"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 117,
+        "gender": 2,
+        "buId": "BU380"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 119,
+        "gender": 2,
+        "buId": "BU381"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 120,
+        "gender": 2,
+        "buId": "BU382"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 121,
+        "gender": 2,
+        "buId": "BU383"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 128,
+        "gender": 2,
+        "buId": "BU384"
+      }
+    ],
+    "148": [
+      {
+        "charId": 0,
+        "weaponKey": 113,
+        "gender": 2,
+        "buId": "BU377"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 114,
+        "gender": 2,
+        "buId": "BU378"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 116,
+        "gender": 2,
+        "buId": "BU379"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 117,
+        "gender": 2,
+        "buId": "BU380"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 119,
+        "gender": 2,
+        "buId": "BU381"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 120,
+        "gender": 2,
+        "buId": "BU382"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 121,
+        "gender": 2,
+        "buId": "BU383"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 128,
+        "gender": 2,
+        "buId": "BU384"
+      }
+    ],
+    "150": [
+      {
+        "charId": 0,
+        "weaponKey": 113,
+        "gender": 2,
+        "buId": "BU377"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 114,
+        "gender": 2,
+        "buId": "BU378"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 116,
+        "gender": 2,
+        "buId": "BU379"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 117,
+        "gender": 2,
+        "buId": "BU380"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 119,
+        "gender": 2,
+        "buId": "BU381"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 120,
+        "gender": 2,
+        "buId": "BU382"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 121,
+        "gender": 2,
+        "buId": "BU383"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 128,
+        "gender": 2,
+        "buId": "BU384"
+      }
+    ],
+    "152": [
+      {
+        "charId": 0,
+        "weaponKey": 113,
+        "gender": 2,
+        "buId": "BU377"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 114,
+        "gender": 2,
+        "buId": "BU378"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 116,
+        "gender": 2,
+        "buId": "BU379"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 117,
+        "gender": 2,
+        "buId": "BU380"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 119,
+        "gender": 2,
+        "buId": "BU381"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 120,
+        "gender": 2,
+        "buId": "BU382"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 121,
+        "gender": 2,
+        "buId": "BU383"
+      },
+      {
+        "charId": 0,
+        "weaponKey": 128,
+        "gender": 2,
+        "buId": "BU384"
+      }
     ]
   },
   "palettes": {
@@ -5160,5 +5472,235 @@
         "upalId": 213
       }
     ]
+  },
+  "extraBattle": {
+    "BU523": {
+      "id": "BU523",
+      "groupId": "bu523",
+      "ownerName": {
+        "en": "Gargoyle",
+        "ja": "ガーゴイル",
+        "vi": "Quỷ Đá"
+      },
+      "frameCount": 72,
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "cols": 8,
+      "rows": 9,
+      "scriptNames": [
+        "M0_0",
+        "M0_1",
+        "M0_10",
+        "M0_2",
+        "M0_4",
+        "M1_0",
+        "M1_1",
+        "M1_8",
+        "M2_0",
+        "M2_3"
+      ],
+      "preview": "assets/sprites/battle/BU523/preview.webp",
+      "sheet": "assets/sprites/battle/BU523/sheet.webp",
+      "data": "assets/sprites/battle/BU523/animations.json"
+    },
+    "BU524": {
+      "id": "BU524",
+      "groupId": "bu524",
+      "ownerName": {
+        "en": "Earthborn",
+        "ja": "オーガ",
+        "vi": "Thổ Quái"
+      },
+      "frameCount": 26,
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "cols": 8,
+      "rows": 4,
+      "scriptNames": [
+        "M0_0",
+        "M0_1",
+        "M0_4",
+        "M1_0",
+        "M1_1",
+        "M1_8"
+      ],
+      "preview": "assets/sprites/battle/BU524/preview.webp",
+      "sheet": "assets/sprites/battle/BU524/sheet.webp",
+      "data": "assets/sprites/battle/BU524/animations.json"
+    },
+    "BU525": {
+      "id": "BU525",
+      "groupId": "bu525",
+      "ownerName": {
+        "en": "Stoneborn",
+        "ja": "ゴーレム",
+        "vi": "Thạch Quái"
+      },
+      "frameCount": 26,
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "cols": 8,
+      "rows": 4,
+      "scriptNames": [
+        "M0_0",
+        "M0_1",
+        "M0_4",
+        "M1_0",
+        "M1_1",
+        "M1_8"
+      ],
+      "preview": "assets/sprites/battle/BU525/preview.webp",
+      "sheet": "assets/sprites/battle/BU525/sheet.webp",
+      "data": "assets/sprites/battle/BU525/animations.json"
+    },
+    "BU526": {
+      "id": "BU526",
+      "groupId": "bu526",
+      "ownerName": {
+        "en": "Dracozombie",
+        "ja": "ドラゴンゾンビ",
+        "vi": "Xác Rồng"
+      },
+      "frameCount": 14,
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "cols": 8,
+      "rows": 2,
+      "scriptNames": [
+        "M0_0",
+        "M0_1",
+        "M0_10",
+        "M0_2",
+        "M0_4",
+        "M0_7",
+        "M1_0",
+        "M1_1",
+        "M1_8"
+      ],
+      "preview": "assets/sprites/battle/BU526/preview.webp",
+      "sheet": "assets/sprites/battle/BU526/sheet.webp",
+      "data": "assets/sprites/battle/BU526/animations.json"
+    },
+    "BU531": {
+      "id": "BU531",
+      "groupId": "bu531",
+      "ownerName": {
+        "en": "Water Dragon",
+        "ja": "ウォータドラゴン",
+        "vi": "Thủy Long"
+      },
+      "frameCount": 14,
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "cols": 8,
+      "rows": 2,
+      "scriptNames": [
+        "M0_0",
+        "M0_1",
+        "M0_10",
+        "M0_2",
+        "M0_4",
+        "M0_7",
+        "M0_8",
+        "M0_9",
+        "M1_0",
+        "M1_1",
+        "M1_8"
+      ],
+      "preview": "assets/sprites/battle/BU531/preview.webp",
+      "sheet": "assets/sprites/battle/BU531/sheet.webp",
+      "data": "assets/sprites/battle/BU531/animations.json"
+    },
+    "BU533": {
+      "id": "BU533",
+      "groupId": "bu533",
+      "ownerName": {
+        "en": "Wind Dragon",
+        "ja": "ウインドドラゴン",
+        "vi": "Phong Long"
+      },
+      "frameCount": 22,
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "cols": 8,
+      "rows": 3,
+      "scriptNames": [
+        "M0_0",
+        "M0_1",
+        "M0_10",
+        "M0_2",
+        "M0_4",
+        "M0_7",
+        "M0_8",
+        "M0_9",
+        "M1_0",
+        "M1_1",
+        "M1_8"
+      ],
+      "preview": "assets/sprites/battle/BU533/preview.webp",
+      "sheet": "assets/sprites/battle/BU533/sheet.webp",
+      "data": "assets/sprites/battle/BU533/animations.json"
+    },
+    "BU535": {
+      "id": "BU535",
+      "groupId": "bu535",
+      "ownerName": {
+        "en": "Earth Dragon",
+        "ja": "アースドラゴン",
+        "vi": "Địa Long"
+      },
+      "frameCount": 22,
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "cols": 8,
+      "rows": 3,
+      "scriptNames": [
+        "M0_0",
+        "M0_1",
+        "M0_10",
+        "M0_2",
+        "M0_4",
+        "M0_7",
+        "M0_8",
+        "M0_9",
+        "M1_0",
+        "M1_1",
+        "M1_8"
+      ],
+      "preview": "assets/sprites/battle/BU535/preview.webp",
+      "sheet": "assets/sprites/battle/BU535/sheet.webp",
+      "data": "assets/sprites/battle/BU535/animations.json"
+    },
+    "BU536": {
+      "id": "BU536",
+      "groupId": "bu536",
+      "ownerName": {
+        "en": "Fire Dragon",
+        "ja": "ファイアドラゴン",
+        "vi": "Hỏa Long"
+      },
+      "frameCount": 28,
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "cols": 8,
+      "rows": 4,
+      "scriptNames": [
+        "M0_0",
+        "M0_1",
+        "M0_10",
+        "M0_2",
+        "M0_4",
+        "M0_7",
+        "M0_8",
+        "M0_9",
+        "M1_0",
+        "M1_1",
+        "M1_8",
+        "M2_0"
+      ],
+      "preview": "assets/sprites/battle/BU536/preview.webp",
+      "sheet": "assets/sprites/battle/BU536/sheet.webp",
+      "data": "assets/sprites/battle/BU536/animations.json"
+    }
   }
 }

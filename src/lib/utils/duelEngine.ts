@@ -59,13 +59,17 @@ export interface DuelStrike {
 	round: number;
 	attacker: DuelSide;
 	defender: DuelSide;
-	scriptName: 'M1_0' | 'M1_1' | 'M1_8';
+	scriptName: 'M1_0' | 'M1_1' | 'M1_8' | 'M0_2' | 'M0_8' | 'M0_9';
 	hit: boolean;
 	crit: boolean;
 	miss: boolean;
 	shieldProc: boolean;
 	schramHalved: boolean;
 	dullahanRevive: boolean;
+	devilBackfire?: boolean;
+	showSkillBanner: boolean;
+	burstIndex?: number;
+	burstTotal?: number;
 	skillProcId: number | null;
 	skillProcName: LocalizedText | null;
 	damage: number;
@@ -388,6 +392,14 @@ export const SKILL_VISUAL_PROFILES: Record<number, SkillVisualProfile> = {
 		afterimageRgb: null,
 		afterimageStep: 0,
 		bannerColor: '#fde047',
+		bgDimAlpha: 0,
+		cutinMs: 500
+	},
+	3: {
+		tintRgb: [0x80, 0x50, 0x46], // 0x00465080 Geomancy (D_80163D70[3] -> 0x800CC428)
+		afterimageRgb: null,
+		afterimageStep: 0,
+		bannerColor: '#fdba74',
 		bgDimAlpha: 0,
 		cutinMs: 500
 	},
@@ -808,19 +820,89 @@ export function saveDuelHistory(entries: SavedDuelHistoryEntry[]): void {
 	document.cookie = `${DUEL_HISTORY_KEY}=${encoded}; SameSite=Lax; path=/; max-age=31536000`;
 }
 
-const COMBAT_PROC_SKILL_IDS = [0, 1, 2, 4, 10] as const; // Earth, Dragon, Heaven, Blazing Wind, Rising Dragon
-const BRAVE_WEAPON_IDS = new Set([12, 38, 53, 68, 87]); // Master Sword/Spear/Axe/Bow + *Dire Thunder
+const COMBAT_PROC_SKILL_IDS = [0, 1, 2, 3, 4, 10] as const; // Earth, Dragon, Heaven, Geomancy, Blazing Wind, Rising Dragon
+const BIOME_AVOID_MASKS = [64, 64, 0, 2, 1, 4, 16, 16, 8, 1024] as const;
 
 function clamp(v: number, lo: number, hi: number): number {
 	return Math.max(lo, Math.min(hi, v));
 }
 
-export function isWeaponUsable(it: TrsItem): boolean {
-	return !it.isStub && it.itemGroup === 'weapon' && it.type >= 0 && it.type <= 7 && it.maxRange > 0;
+function getWeaponBurstMultiplier(weapon: TrsItem | null | undefined): number {
+	if (!weapon) return 1;
+	if (weapon.effectId === 1) return 2; // Brave Sword/Lance/Axe/Bow/Crossbow/*Salia Spear/*Dire Thunder
+	if (weapon.effectId === 28) return 4; // Chu-ko-nu
+	return 1;
+}
+
+/**
+ * Combat weapon eligibility (SLPS_031.77 / B.BIN combat.c):
+ * Types 0..8 (Sword, Lance, Axe, Bow, Fire, Thunder, Wind, Light, Dark) are combat weapons;
+ * Type 9 (Staves) and Type 10 (Items) cannot initiate or counter attacks.
+ */
+export function isWeaponUsable(it: TrsItem | null | undefined): boolean {
+	return Boolean(it && !it.isStub && it.itemGroup === 'weapon' && it.type >= 0 && it.type <= 8 && it.maxRange > 0);
 }
 
 export function isMagicWeapon(it: TrsItem | null | undefined): boolean {
-	return Boolean(it && it.type >= 4 && it.type <= 7);
+	return Boolean(it && ((it.type >= 4 && it.type <= 8) || it.effectId === 8));
+}
+
+function getBiomeIndexForTerrain(terrainId: number): number {
+	switch (terrainId) {
+		case 0:
+			return 3; // Plains -> Plain Fighter (#33)
+		case 1:
+		case 5:
+		case 6:
+		case 7:
+		case 8:
+		case 9:
+		case 10:
+		case 11:
+			return 0; // Castle / Town / Indoor -> City Fighter (#38)
+		case 24:
+			return 1; // Fort -> City Fighter (#38)
+		case 12:
+		case 13:
+			return 4; // Forest / Dense Forest -> Forest Fighter (#32)
+		case 16:
+		case 17:
+			return 5; // Mountain / Cliff -> Mountain Fighter (#34)
+		case 18:
+			return 6; // Wasteland -> Frontier Fighter (#36)
+		case 20:
+		case 21:
+			return 7; // Sand / Swamp -> Frontier Fighter (#36)
+		case 14:
+		case 15:
+		case 19:
+			return 8; // River / Shallows / Sea -> Sea Fighter (#35)
+		case 26:
+			return 9; // Arena -> Arena Fighter (#42)
+		default:
+			return 2;
+	}
+}
+
+function getBiomeHitAvoidBonus(skills: number[], terrainId: number): number {
+	const biomeIdx = getBiomeIndexForTerrain(terrainId);
+	if (biomeIdx === 9) {
+		return skills.includes(42) ? 20 : 0;
+	}
+	const mask = BIOME_AVOID_MASKS[biomeIdx] ?? 0;
+	if (!mask) return 0;
+	let bonus = 0;
+	if ((mask & (1 << 0)) !== 0 && skills.includes(32)) bonus += 10; // Forest Fighter
+	if ((mask & (1 << 1)) !== 0 && skills.includes(33)) bonus += 10; // Plain Fighter
+	if ((mask & (1 << 2)) !== 0 && skills.includes(34)) bonus += 10; // Mountain Fighter
+	if ((mask & (1 << 3)) !== 0 && skills.includes(35)) bonus += 10; // Sea Fighter
+	if ((mask & (1 << 4)) !== 0 && skills.includes(36)) bonus += 10; // Frontier Fighter
+	if ((mask & (1 << 6)) !== 0 && skills.includes(38)) bonus += 10; // City Fighter
+	return bonus;
+}
+
+function getAntiEvilBonus(skills: number[], targetClass: TrsClass | null | undefined): number {
+	return skills.includes(41) && Boolean(targetClass?.unitTypeFlags?.[9]) ? 20 : 0;
 }
 
 /**
@@ -891,11 +973,9 @@ export function getFighterSkillIds(
 }
 
 /**
- * Determine if an attack deals 3x effective weapon might against a target class.
- * Based on ROM weapon effectId / unitTypeFlags heuristics:
- *  - effectId 3 (Rapier): effective vs Cavalry [1]/[2] & Armor [0]
- *  - effectId 19 (Sacred Dragon-slayers *Varunastra/*Vayavyastra/*Agneyastra/*Bhaumastra) or Wyrmslayer: vs Dragons [7]/[9]
- *  - Monster-effective tomes (*Schram, *Sunflame, *Starlight, Light): vs Monsters [9]/[10]
+ * Determine if an attack deals 3x effective weapon might against a target class
+ * using SLPS_031.77 func_8002CF24 unitTypeFlags bit indices:
+ *  [0] Cavalry (0x001), [2] Armor (0x004), [7] Dragon/Wyvern (0x080), [8] Flying (0x100), [9] Monster (0x200)
  */
 function computeEffectiveMultiplier(
 	weapon: TrsItem | null | undefined,
@@ -903,25 +983,36 @@ function computeEffectiveMultiplier(
 ): number {
 	if (!weapon || !defClass) return 1;
 	const flags = defClass.unitTypeFlags ?? [];
-	const descEn = (weapon.description?.en ?? '').toLowerCase();
-	const isArmor = Boolean(flags[0]);
-	const isCavalry = Boolean(flags[1] || flags[2] || flags[5]);
-	const isFlying = Boolean(flags[3] || flags[4]);
-	const isMonster = Boolean(flags[9] || flags[10]);
+	const isCavalry = Boolean(flags[0]);
+	const isArmor = Boolean(flags[2]);
+	const isDragon = Boolean(flags[7]);
+	const isFlying = Boolean(flags[8] || defClass.classType === 2);
+	const isMonster = Boolean(flags[9]);
 
-	if (weapon.effectId === 3 || descEn.includes('armor')) {
-		if (isArmor || isCavalry) return 3;
-	}
-	if (descEn.includes('flying') || descEn.includes('wing')) {
-		if (isFlying) return 3;
-	}
-	if (descEn.includes('monster') && isMonster) {
-		return 3;
-	}
 	if (weapon.type === 3 && isFlying) {
-		// Bows deal 3x effective damage to fliers in TRS
-		return 3;
+		return 3; // Bows are effective vs Flying
 	}
+	switch (weapon.effectId) {
+		case 2:
+			return isArmor ? 3 : 1; // Estoc, Armorslayer, Hammer
+		case 3:
+			return isCavalry || isArmor ? 3 : 1; // Rapier, Mainstar
+		case 4:
+			return isCavalry ? 3 : 1; // Halberd, Horseslayer
+		case 5:
+		case 19:
+			return isDragon ? 3 : 1; // Wyrmslayer & Sacred Dragon-slayers (*Varunastra/*Vayavyastra/*Agneyastra/*Bhaumastra)
+		case 6:
+			return isFlying || isDragon ? 3 : 1; // Flying/Wing slayer
+		case 7:
+		case 11:
+		case 12:
+			return weapon.effectId === 11 || weapon.effectId === 12 ? (isMonster ? 3 : 1) : isMonster ? 3 : 1;
+		default:
+			break;
+	}
+	const descEn = (weapon.description?.en ?? '').toLowerCase();
+	if (descEn.includes('monster') && isMonster) return 3;
 	return 1;
 }
 
@@ -987,7 +1078,11 @@ export function resolveBattleSprite(
 	if (!anims?.battle?.length) {
 		return { item: null, upalId, candidates: [] };
 	}
-	const byId = new Map(anims.battle.map((b) => [b.id, b]));
+	const byId = new Map<string, BattleAnimationManifestItem>();
+	for (const b of anims.battle) byId.set(b.id, b);
+	for (const eb of Object.values(spriteMap?.extraBattle ?? {})) {
+		if (!byId.has(eb.id)) byId.set(eb.id, eb);
+	}
 	const candidates: BattleAnimationManifestItem[] = [];
 	const seenIds = new Set<string>();
 	const pushId = (id: string | undefined) => {
@@ -999,7 +1094,13 @@ export function resolveBattleSprite(
 		}
 	};
 
-	const entries = spriteMap?.classes?.[String(classId)] ?? [];
+	const rawEntries = spriteMap?.classes?.[String(classId)] ?? [];
+	const entries =
+		rawEntries.length > 0
+			? rawEntries
+			: [146, 148, 150, 152].includes(classId)
+				? (spriteMap?.classes?.['110'] ?? [])
+				: [];
 	const { wId, catKey } = resolvePs1WeaponKeys(weapon, range);
 	const fem = isFemale ? 1 : 0;
 
@@ -1019,11 +1120,12 @@ export function resolveBattleSprite(
 	for (const e of entries) if (e.charId === 0 && (e.gender ?? 2) === 2 && e.weaponKey === catKey) pushId(e.buId);
 	for (const e of entries) if (e.charId === 0 && e.weaponKey === catKey) pushId(e.buId);
 
-	// Cross-class fallback if user equipped an off-class weapon via "Show all weapons"
-	const hasWeaponInClass = Boolean(
-		weapon && entries.some((e) => e.weaponKey === wId || e.weaponKey === catKey)
-	);
-	if (!hasWeaponInClass && weapon && spriteMap?.classes) {
+	// 7) remaining entries IN THIS CLASS preferring matching/unisex gender (BEFORE cross-class fallback!)
+	for (const e of entries) if ((e.gender ?? 2) === fem || (e.gender ?? 2) === 2) pushId(e.buId);
+	for (const e of entries) pushId(e.buId);
+
+	// 8) Cross-class fallback ONLY if this class genuinely has zero battle sprite entries in B.BIN
+	if (candidates.length === 0 && weapon && spriteMap?.classes) {
 		const allLists = Object.values(spriteMap.classes);
 		for (const list of allLists) {
 			for (const e of list) if ((e.gender ?? 2) === fem && e.weaponKey === wId) pushId(e.buId);
@@ -1035,10 +1137,6 @@ export function resolveBattleSprite(
 			for (const e of list) if (e.weaponKey === wId || e.weaponKey === catKey) pushId(e.buId);
 		}
 	}
-
-	// 7) remaining entries in class preferring matching/unisex gender
-	for (const e of entries) if ((e.gender ?? 2) === fem || (e.gender ?? 2) === 2) pushId(e.buId);
-	for (const e of entries) pushId(e.buId);
 
 	// Also surface character-specific entries from related classes in candidate list (after primary class matches)
 	if (charId > 0 && spriteMap?.classes) {
@@ -1097,19 +1195,23 @@ export function computeForecast(
 	params: MechanicsCalculatorParams = DEFAULT_DUEL_PARAMS
 ): CombatForecast {
 	const magic = isMagicWeapon(atkWeapon);
-	const canAtkRange = Boolean(atkWeapon && range >= atkWeapon.minRange && range <= atkWeapon.maxRange);
-	const canCounter = Boolean(defWeapon && range >= defWeapon.minRange && range <= defWeapon.maxRange);
+	const canAtkRange = Boolean(
+		isWeaponUsable(atkWeapon) && atkWeapon && range >= atkWeapon.minRange && range <= atkWeapon.maxRange
+	);
+	const canCounter = Boolean(
+		isWeaponUsable(defWeapon) && defWeapon && range >= defWeapon.minRange && range <= defWeapon.maxRange
+	);
 
 	const offenseStat = magic ? atkStats.mag : atkStats.str;
 	const effMult = computeEffectiveMultiplier(atkWeapon, defClass);
 	const wMt = (atkWeapon?.atk ?? 0) * effMult;
 	const atkPower = offenseStat + wMt;
 
-	const defBase = magic ? defStats.mag : defStats.def;
+	const defBase = magic ? Math.floor(defStats.mag / 2) : defStats.def;
 	const terrDef = defTerrain?.def ?? 0;
 	const defTotal = defBase + terrDef;
 
-	const schramFactor = defWeapon?.id === 20 ? 0.5 : 1; // *Schram halves incoming damage
+	const schramFactor = defWeapon?.effectId === 12 ? 0.5 : 1; // *Schram / *Leda Spear / *Dolharken halve incoming damage
 	const rawDmg = Math.max(0, atkPower - defTotal);
 	const rawCritDmg =
 		params.critDamageMode === '2x_attack'
@@ -1126,27 +1228,37 @@ export function computeForecast(
 	const atkCharismaBonus = atkConfig.charisma ? params.charismaBonus : 0;
 	const defCharismaBonus = defConfig.charisma ? params.charismaBonus : 0;
 
+	const atkBiome = getBiomeHitAvoidBonus(atkSkills, atkConfig.terrainId);
+	const defBiome = getBiomeHitAvoidBonus(defSkills, defTerrain?.id ?? defConfig.terrainId);
+	const atkAntiEvil = getAntiEvilBonus(atkSkills, defClass);
+	const defAntiEvil = getAntiEvilBonus(defSkills, atkClass);
+
 	const rawHit =
 		(atkWeapon?.hit ?? 0) +
 		atkStats.skl * params.sklHitMult +
 		atkConfig.supportBonus +
-		atkCharismaBonus;
+		atkCharismaBonus +
+		atkBiome +
+		atkAntiEvil;
 	const rawAvoid =
-		defStats.agi * params.asAvoidMult +
+		Math.max(0, defAS) * params.asAvoidMult +
 		defStats.luk * params.lukAvoidMult +
 		(defTerrain?.avoid ?? 0) +
 		defConfig.supportBonus +
-		defCharismaBonus;
+		defCharismaBonus +
+		defBiome +
+		defAntiEvil;
 	const hit = canAtkRange ? clamp(clamp(rawHit, 0, 200) - clamp(rawAvoid, 0, 200), 0, 100) : 0;
 
 	const defAwareness = defSkills.includes(7);
+	const atkAwareness = atkSkills.includes(7);
 	const kills = clamp(atkConfig.kills, 0, 100);
 	const starBonus =
 		kills > params.starKillThreshold
 			? Math.min(params.starCritMax, (kills - params.starKillThreshold) * params.starCritPerKill)
 			: 0;
 	const lifeOrDeath =
-		atkSkills.includes(8) && atkStats.maxHp > 0
+		!defAwareness && atkSkills.includes(8) && atkStats.maxHp > 0
 			? Math.floor((100 * (atkStats.maxHp - atkStats.hp)) / atkStats.maxHp)
 			: 0;
 	const rawCrit =
@@ -1155,17 +1267,21 @@ export function computeForecast(
 		starBonus +
 		atkConfig.supportBonus +
 		atkCharismaBonus +
+		atkAntiEvil +
 		lifeOrDeath;
 	const critEva =
 		defStats.luk * params.lukCritEvaMult + defConfig.supportBonus + defCharismaBonus;
 	const crit = !canAtkRange || defAwareness ? 0 : clamp(rawCrit - critEva, 0, 100);
 
-	const braveHits = atkWeapon && BRAVE_WEAPON_IDS.has(atkWeapon.id) ? 2 : 1;
+	const braveHits = getWeaponBurstMultiplier(atkWeapon);
 
 	const skillProcs: CombatForecast['skillProcs'] = [];
 	if (!defAwareness) {
 		for (const sid of COMBAT_PROC_SKILL_IDS) {
 			if (atkSkills.includes(sid)) {
+				if (sid === 1 && magic) continue; // Dragon Saint is physical only
+				if (sid === 4 && (range !== 1 || magic || atkWeapon?.effectId === 8)) continue; // Blazing Wind melee physical only
+				if (sid === 10 && (range !== 1 || magic || (atkClass?.classType ?? 0) !== 0)) continue; // Rising Dragon foot melee physical
 				const sk = skillsById.get(sid);
 				if (sk) {
 					skillProcs.push({
@@ -1183,7 +1299,7 @@ export function computeForecast(
 			}
 		}
 	}
-	if (defSkills.includes(6)) {
+	if (!atkAwareness && !magic && atkWeapon?.effectId !== 8 && defSkills.includes(6)) {
 		const sk = skillsById.get(6);
 		if (sk) {
 			skillProcs.push({ skillId: 6, name: sk.name, rate: clamp(defConfig.level, 0, 100) });
@@ -1219,7 +1335,7 @@ export interface SimulateSideInput {
 }
 
 /**
- * Simulate one round or a full fight to KO, generating per-strike animation commands & logs.
+ * Simulate one round or a full fight to KO using exact PS1 B.BIN (b_func_8010BD94 / b_func_8010F8F0) rules.
  */
 export function simulateDuel(
 	leftInput: SimulateSideInput,
@@ -1255,13 +1371,40 @@ export function simulateDuel(
 	};
 
 	const canUseAtRange = (w: TrsItem | null | undefined): boolean =>
-		Boolean(w && options.range >= w.minRange && options.range <= w.maxRange);
+		Boolean(isWeaponUsable(w) && w && options.range >= w.minRange && options.range <= w.maxRange);
 
 	const strikes: DuelStrike[] = [];
 	const maxRounds = options.mode === 'ko' ? 200 : 1;
 	let forcedCritUsed = false;
 	let forcedSkillUsed = false;
 	const atkSwingCount: Record<DuelSide, number> = { left: 0, right: 0 };
+
+	const getSkillName = (sid: number): LocalizedText => {
+		const found = options.skillsById.get(sid)?.name;
+		if (found) return found;
+		switch (sid) {
+			case 0:
+				return { en: 'Earth Saint', ja: '地の聖星', vi: 'Địa Thánh Tinh' };
+			case 1:
+				return { en: 'Dragon Saint', ja: '竜の聖星', vi: 'Long Thánh Tinh' };
+			case 2:
+				return { en: 'Heaven Saint', ja: '天の聖星', vi: 'Thiên Thánh Tinh' };
+			case 3:
+				return { en: 'Geomancy', ja: '風水', vi: 'Phong Thủy' };
+			case 4:
+				return { en: 'Blazing Wind', ja: '烈風', vi: 'Liệt Phong' };
+			case 5:
+				return { en: 'Gale', ja: '疾風', vi: 'Tật Phong' };
+			case 6:
+				return { en: 'Big Shield', ja: '大盾', vi: 'Đại Thuẫn' };
+			case 9:
+				return { en: 'Continue', ja: '連続', vi: 'Liên Kích' };
+			case 10:
+				return { en: 'Rising Dragon', ja: '昇竜', vi: 'Thăng Long' };
+			default:
+				return { en: `Skill ${sid}`, ja: `スキル ${sid}`, vi: `Kỹ năng ${sid}` };
+		}
+	};
 
 	const sideCanEverDealDamage = (atkSide: DuelSide, defSide: DuelSide): boolean => {
 		const atk = state[atkSide];
@@ -1286,7 +1429,7 @@ export function simulateDuel(
 		if (fc.hit <= 0) return false;
 		if (fc.dmg > 0 || (fc.crit > 0 && fc.critDmg > 0)) return true;
 		if (!def.skills.includes(7)) {
-			if (atk.skills.includes(1) || atk.skills.includes(10) || atk.skills.includes(2) || atk.skills.includes(4)) {
+			if (atk.skills.includes(3) || atk.skills.includes(10) || atk.skills.includes(0) || atk.skills.includes(4)) {
 				return true;
 			}
 		}
@@ -1298,11 +1441,26 @@ export function simulateDuel(
 
 	const roll100 = () => Math.floor(rng() * 100);
 
-	const runSingleAttack = (
+	interface BurstSkillState {
+		primarySkillId: number | null;
+		burstCount: number;
+		earthSaint: boolean;
+		dragonSaint: boolean;
+		heavenSaint: boolean;
+		geomancy: boolean;
+		blazingWind: boolean;
+		risingDragon: boolean;
+		continueActive: boolean;
+	}
+
+	const executeOneStrike = (
 		round: number,
 		atkSide: DuelSide,
 		defSide: DuelSide,
-		overrideTriggerSkillId: number | null = null
+		burstIdx: number,
+		burstTotal: number,
+		burstState: BurstSkillState,
+		vantageSkillId: number | null
 	) => {
 		const atk = state[atkSide];
 		const def = state[defSide];
@@ -1330,57 +1488,48 @@ export function simulateDuel(
 		if (!forecast.canAttack) return;
 
 		const isForcedCrit = Boolean(options.forceCrit) && !forcedCritUsed;
-		const isForcedSkill = Boolean(options.forceSkill) && !forcedSkillUsed;
+		const isForcedSkillHit = Boolean(options.forceSkill) && burstState.primarySkillId !== null;
+		const defAwareness = def.skills.includes(7);
+		const atkAwareness = atk.skills.includes(7);
 
-		const rollHit = isForcedCrit || isForcedSkill ? 0 : roll100();
-		const hit = forecast.hit > 0 && rollHit < forecast.hit;
+		// In PS1 b_func_8010BD94, Continue/Dragon Saint persist across all hits of the burst;
+		// Earth/Heaven/Geomancy/Blazing Wind/Rising Dragon apply cleanly on strike 0 (or guaranteed on forced hit).
+		const applySaintOnThisHit = burstIdx === 0;
+		const earthSaint = applySaintOnThisHit && burstState.earthSaint;
+		const heavenSaint = applySaintOnThisHit && burstState.heavenSaint;
+		const geomancy = applySaintOnThisHit && burstState.geomancy;
+		const blazingWind = applySaintOnThisHit && burstState.blazingWind;
+		const risingDragon = applySaintOnThisHit && burstState.risingDragon;
+
+		const effectiveHit = earthSaint
+			? clamp(forecast.hit + (def.terrain?.avoid ?? 0), 0, 100)
+			: forecast.hit;
+
+		const rollHit = isForcedCrit || (isForcedSkillHit && burstIdx === 0) ? 0 : roll100();
+		const hit = effectiveHit > 0 && rollHit < effectiveHit;
 
 		const rollCrit = isForcedCrit ? 0 : roll100();
-		const crit = hit && !def.skills.includes(7) && (isForcedCrit || rollCrit < forecast.crit);
-
-		// Check offensive combat skill proc
-		let skillProcId: number | null = null;
-		let skillProcName: LocalizedText | null = null;
-		let triggerForcedContinue = false;
-		if (!def.skills.includes(7)) {
-			const available = atk.skills.filter((id) => (COMBAT_PROC_SKILL_IDS as readonly number[]).includes(id));
-			if (isForcedSkill) {
-				const chosen = available[0] ?? (atk.skills.includes(9) ? 9 : atk.skills.includes(5) ? 5 : 2);
-				skillProcId = chosen;
-				skillProcName =
-					options.skillsById.get(chosen)?.name ??
-					(chosen === 9
-						? { en: 'Continue', ja: '連続', vi: 'Liên kích' }
-						: { en: 'Heaven Saint', ja: '天聖星', vi: 'Thiên Thánh' });
-				if (chosen === 9) triggerForcedContinue = true;
-				forcedSkillUsed = true;
-			} else if (hit && available.length > 0) {
-				const procRate = clamp(Math.max(0, atk.stats.skl - def.stats.skl) + 3, 3, 100);
-				if (roll100() < procRate) {
-					skillProcId = available[0];
-					skillProcName = options.skillsById.get(skillProcId)?.name ?? null;
-				}
-			}
-		}
-		if (skillProcId === null && overrideTriggerSkillId !== null) {
-			skillProcId = overrideTriggerSkillId;
-			skillProcName =
-				options.skillsById.get(overrideTriggerSkillId)?.name ??
-				(overrideTriggerSkillId === 9
-					? { en: 'Continue', ja: '連続', vi: 'Liên kích' }
-					: overrideTriggerSkillId === 5
-						? { en: 'Gale', ja: '疾風', vi: 'Tật Phong' }
-						: null);
-		}
+		const guaranteedCrit = !defAwareness && (earthSaint || blazingWind);
+		const crit = hit && !defAwareness && (isForcedCrit || guaranteedCrit || rollCrit < forecast.crit);
 		if (isForcedCrit) forcedCritUsed = true;
 
-		// Big Shield (#6) check for defender (physical hits only)
+		let skillProcId: number | null = burstState.primarySkillId;
+		if (skillProcId === null && burstIdx === 0 && vantageSkillId !== null) {
+			skillProcId = vantageSkillId;
+		}
+		// Only show the skill banner/SFX/cutin pause on strike 0 of the burst (or standalone vantage)
+		const showSkillBanner =
+			skillProcId !== null && (burstIdx === 0 || (skillProcId !== 9 && skillProcId !== 1));
+		const skillProcName: LocalizedText | null = skillProcId !== null ? getSkillName(skillProcId) : null;
+
 		const shieldProc =
 			hit &&
 			!forecast.isMagic &&
+			atk.weapon?.effectId !== 8 &&
+			!atkAwareness &&
 			def.skills.includes(6) &&
 			!isForcedCrit &&
-			!isForcedSkill &&
+			!isForcedSkillHit &&
 			roll100() < clamp(def.config.level, 0, 100);
 
 		let damage = 0;
@@ -1390,65 +1539,84 @@ export function simulateDuel(
 		let defHpAfter = defHpBefore;
 		let schramHalved = false;
 		let dullahanRevive = false;
+		let devilBackfire = false;
 
 		if (hit) {
-			const schram = def.weapon?.id === 20;
-			let baseRaw = forecast.atk;
-			const effDef = forecast.def;
-			if (skillProcId === 2 || skillProcId === 10) {
-				baseRaw *= 2;
-			} else if (skillProcId === 4) {
-				baseRaw += atk.stats.agi;
-			}
-			const appliedDef = skillProcId === 1 || skillProcId === 10 ? 0 : effDef;
-			let dmgVal = crit ? forecast.critDmg : Math.max(0, baseRaw - appliedDef);
-			if (skillProcId !== null && (COMBAT_PROC_SKILL_IDS as readonly number[]).includes(skillProcId) && crit) {
-				dmgVal = Math.max(0, baseRaw * 2 - appliedDef);
-			}
-			if (shieldProc) {
-				dmgVal = Math.max(0, dmgVal - 20);
-			}
-			if (schram) {
-				// computeForecast already halved non-proc damage; re-apply consistently if skill boosted
-				if (skillProcId !== null || shieldProc) {
-					dmgVal = Math.floor(dmgVal / 2);
+			// Check Devil Lance / Devil backfire (b_func_8010BD94 lines 776-847)
+			const isDevilWeapon = atk.weapon?.effectId === 22;
+			const devilImmune = Boolean(atk.cls && [31, 32, 44, 64].includes(atk.cls.id));
+			if (isDevilWeapon && !devilImmune && roll100() < clamp(31 - atk.stats.luk, 0, 100)) {
+				devilBackfire = true;
+				const selfDef = forecast.isMagic ? atk.stats.mag : atk.stats.def;
+				damage = Math.max(0, forecast.atk - selfDef);
+				atkHpAfter = Math.max(0, atkHpBefore - Math.min(atkHpBefore, damage));
+				atk.curHp = atkHpAfter;
+			} else {
+				const lunaOrGeomancy = geomancy || atk.weapon?.effectId === 13;
+				const appliedDef = lunaOrGeomancy ? 0 : forecast.def;
+				const critMult = crit ? 2 : 1;
+				const rdMult = risingDragon ? 3 : 1;
+				let dmgVal = Math.max(0, forecast.atk * critMult * rdMult - appliedDef);
+
+				if (shieldProc) {
+					dmgVal = Math.max(0, dmgVal - 20);
 				}
-				schramHalved = true;
-			}
-			damage = Math.max(0, dmgVal);
-			defHpAfter = Math.max(0, defHpBefore - damage);
+				if (def.weapon?.effectId === 7 && !forecast.isMagic && atk.weapon?.effectId !== 8) {
+					// Shieldblade flat physical reduction 1..20 (b_func_8010BD94 line 735)
+					dmgVal = Math.max(0, dmgVal - (1 + Math.floor(rng() * 20)));
+				}
+				if (def.weapon?.effectId === 11 && forecast.isMagic) {
+					// Wardblade / *Lukuud magic reduction -7 (line 738)
+					dmgVal = Math.max(0, dmgVal - 7);
+				}
+				if (def.weapon?.effectId === 12) {
+					// *Schram / *Leda Spear / *Dolharken halves incoming damage (line 752)
+					dmgVal = Math.floor(dmgVal / 2);
+					schramHalved = true;
+				}
 
-			// Earth Saint (#0) lifesteal
-			if (skillProcId === 0 && damage > 0) {
-				const healed = Math.min(damage, defHpBefore);
-				atkHpAfter = Math.min(atk.stats.maxHp, atkHpBefore + healed);
-			}
+				damage = Math.min(defHpBefore, Math.max(0, dmgVal));
+				defHpAfter = Math.max(0, defHpBefore - damage);
 
-			// *Dullahan (#23) auto-revive once on lethal blow
-			if (defHpAfter === 0 && def.weapon?.id === 23 && !def.dullahanUsed) {
-				def.dullahanUsed = true;
-				dullahanRevive = true;
-				defHpAfter = def.stats.maxHp;
-			}
+				// Heaven Saint (#2) or Lifesteal weapon (effectId 27: *Sol, *Canaan Spear, Moonlight, Nosferatu)
+				if ((heavenSaint || atk.weapon?.effectId === 27) && damage > 0) {
+					atkHpAfter = Math.min(atk.stats.maxHp, atkHpBefore + damage);
+				}
 
-			atk.curHp = atkHpAfter;
-			def.curHp = defHpAfter;
+				// *Dullahan (itemId 23 / effectId 15) auto-revive once on lethal blow
+				if (defHpAfter === 0 && (def.weapon?.id === 23 || def.weapon?.effectId === 15) && !def.dullahanUsed) {
+					def.dullahanUsed = true;
+					dullahanRevive = true;
+					defHpAfter = def.stats.maxHp;
+				}
+
+				atk.curHp = atkHpAfter;
+				def.curHp = defHpAfter;
+			}
 		}
 
+		// Exact PS1 b_func_8010108C attack script selection
 		const swingIdx = atkSwingCount[atkSide]++;
-		const isMajorProc =
-			skillProcId !== null && (COMBAT_PROC_SKILL_IDS as readonly number[]).includes(skillProcId);
-		const scriptName: DuelStrike['scriptName'] =
-			isMajorProc || crit ? 'M1_8' : swingIdx % 2 === 1 ? 'M1_1' : 'M1_0';
+		let scriptName: DuelStrike['scriptName'] = swingIdx % 2 === 1 ? 'M1_1' : 'M1_0';
+		if (risingDragon) scriptName = 'M0_2';
+		else if (geomancy) scriptName = 'M0_8';
+		else if (blazingWind) scriptName = 'M0_9';
+		else if (crit || earthSaint || heavenSaint) scriptName = 'M1_8';
 
 		// Build localized summary log
 		const tagPartsEn: string[] = [];
 		const tagPartsJa: string[] = [];
 		const tagPartsVi: string[] = [];
 		if (skillProcName) {
-			tagPartsEn.push(skillProcName.en);
-			tagPartsJa.push(skillProcName.ja);
-			tagPartsVi.push(skillProcName.vi);
+			const suffixBurst = burstTotal > 1 ? ` ${burstIdx + 1}/${burstTotal}` : '';
+			tagPartsEn.push(`${skillProcName.en}${suffixBurst}`);
+			tagPartsJa.push(`${skillProcName.ja}${suffixBurst}`);
+			tagPartsVi.push(`${skillProcName.vi}${suffixBurst}`);
+		}
+		if (devilBackfire) {
+			tagPartsEn.push('Devil Backfire');
+			tagPartsJa.push('悪魔の呪い');
+			tagPartsVi.push('Phản sát thương');
 		}
 		if (crit) {
 			tagPartsEn.push('CRITICAL');
@@ -1460,7 +1628,7 @@ export function simulateDuel(
 			tagPartsJa.push('大盾 −20');
 			tagPartsVi.push('Đại Thuẫn −20');
 		}
-		if (schramHalved && hit) {
+		if (schramHalved && hit && !devilBackfire) {
 			tagPartsEn.push('*Schram ½');
 			tagPartsJa.push('☆シュラム半減');
 			tagPartsVi.push('*Schram ½');
@@ -1475,17 +1643,23 @@ export function simulateDuel(
 		const suffixJa = tagPartsJa.length ? `（${tagPartsJa.join('・')}）` : '';
 		const suffixVi = tagPartsVi.length ? ` (${tagPartsVi.join(', ')})` : '';
 
-		const log: LocalizedText = !hit
+		const log: LocalizedText = devilBackfire
 			? {
-					en: `${atk.name.en} attacks — ${def.name.en} dodges! (Roll ${rollHit} ≥ ${forecast.hit}%)${suffixEn}`,
-					ja: `${atk.name.ja}の攻撃 — ${def.name.ja}が回避！（乱数 ${rollHit} ≧ ${forecast.hit}%）${suffixJa}`,
-					vi: `${atk.name.vi} tấn công — ${def.name.vi} né được! (Roll ${rollHit} ≥ ${forecast.hit}%)${suffixVi}`
+					en: `${atk.name.en} suffers ${damage} Devil Backfire damage!${suffixEn}`,
+					ja: `${atk.name.ja}にデビル効果で${damage}ダメージ！${suffixJa}`,
+					vi: `${atk.name.vi} tự nhận ${damage} sát thương phản lại!${suffixVi}`
 				}
-			: {
-					en: `${atk.name.en} strikes ${def.name.en} for ${damage} dmg${suffixEn}.`,
-					ja: `${atk.name.ja}が${def.name.ja}に${damage}ダメージ${suffixJa}。`,
-					vi: `${atk.name.vi} gây ${damage} sát thương lên ${def.name.vi}${suffixVi}.`
-				};
+			: !hit
+				? {
+						en: `${atk.name.en} attacks — ${def.name.en} dodges! (Roll ${rollHit} ≥ ${effectiveHit}%)${suffixEn}`,
+						ja: `${atk.name.ja}の攻撃 — ${def.name.ja}が回避！（乱数 ${rollHit} ≧ ${effectiveHit}%）${suffixJa}`,
+						vi: `${atk.name.vi} tấn công — ${def.name.vi} né được! (Roll ${rollHit} ≥ ${effectiveHit}%)${suffixVi}`
+					}
+				: {
+						en: `${atk.name.en} strikes ${def.name.en} for ${damage} dmg${suffixEn}.`,
+						ja: `${atk.name.ja}が${def.name.ja}に${damage}ダメージ${suffixJa}。`,
+						vi: `${atk.name.vi} gây ${damage} sát thương lên ${def.name.vi}${suffixVi}.`
+					};
 
 		strikes.push({
 			index: strikes.length,
@@ -1499,6 +1673,10 @@ export function simulateDuel(
 			shieldProc,
 			schramHalved,
 			dullahanRevive,
+			devilBackfire,
+			showSkillBanner,
+			burstIndex: burstIdx,
+			burstTotal,
 			skillProcId,
 			skillProcName,
 			damage,
@@ -1510,32 +1688,129 @@ export function simulateDuel(
 			defHpAfter,
 			log
 		});
-
-		return triggerForcedContinue;
 	};
 
-	const runBraveBundle = (
+	const runAttackBurst = (
 		round: number,
 		atkSide: DuelSide,
 		defSide: DuelSide,
 		vantageSkillId: number | null = null
 	) => {
-		const w = state[atkSide].weapon;
-		const count = w && BRAVE_WEAPON_IDS.has(w.id) ? 2 : 1;
-		for (let i = 0; i < count; i++) {
-			const forcedCont = runSingleAttack(round, atkSide, defSide, i === 0 ? vantageSkillId : null);
-			// Continue (#9) bonus strike check
-			if (
-				state[atkSide].curHp > 0 &&
-				state[defSide].curHp > 0 &&
-				state[atkSide].skills.includes(9) &&
-				!state[defSide].skills.includes(7)
-			) {
-				const atkAS = state[atkSide].stats.agi - (w?.weight ?? 0);
-				if (forcedCont || roll100() < clamp(atkAS, 0, 100)) {
-					runSingleAttack(round, atkSide, defSide, 9);
+		const atk = state[atkSide];
+		const def = state[defSide];
+		if (atk.curHp <= 0 || def.curHp <= 0 || !canUseAtRange(atk.weapon)) return;
+
+		const magic = isMagicWeapon(atk.weapon);
+		const atkAS = atk.stats.agi - (atk.weapon?.weight ?? 0);
+		const sklProcRate = clamp(Math.max(0, atk.stats.skl - def.stats.skl) + 3, 3, 100);
+		const defAwareness = def.skills.includes(7);
+
+		const burstState: BurstSkillState = {
+			primarySkillId: null,
+			burstCount: 1,
+			earthSaint: false,
+			dragonSaint: false,
+			heavenSaint: false,
+			geomancy: false,
+			blazingWind: false,
+			risingDragon: false,
+			continueActive: false
+		};
+
+		if (!defAwareness) {
+			const canRisingDragon =
+				atk.skills.includes(10) && !magic && options.range === 1 && (atk.cls?.classType ?? 0) === 0;
+			const canDragonSaint = atk.skills.includes(1) && !magic;
+			const canBlazingWind =
+				atk.skills.includes(4) && !magic && options.range === 1 && atk.weapon?.effectId !== 8;
+
+			if (options.forceSkill && !forcedSkillUsed) {
+				forcedSkillUsed = true;
+				if (canDragonSaint) {
+					burstState.dragonSaint = true;
+					burstState.burstCount = 5;
+					burstState.primarySkillId = 1;
+				} else if (atk.skills.includes(9)) {
+					burstState.continueActive = true;
+					burstState.burstCount = 2;
+					burstState.primarySkillId = 9;
+				} else if (canRisingDragon) {
+					burstState.risingDragon = true;
+					burstState.primarySkillId = 10;
+				} else if (atk.skills.includes(0)) {
+					burstState.earthSaint = true;
+					burstState.primarySkillId = 0;
+				} else if (atk.skills.includes(2)) {
+					burstState.heavenSaint = true;
+					burstState.primarySkillId = 2;
+				} else if (atk.skills.includes(3)) {
+					burstState.geomancy = true;
+					burstState.primarySkillId = 3;
+				} else if (canBlazingWind) {
+					burstState.blazingWind = true;
+					burstState.primarySkillId = 4;
+				} else {
+					burstState.heavenSaint = true;
+					burstState.primarySkillId = 2;
+				}
+			} else {
+				// Exact PS1 b_func_8010BD94 lines 349-480 skill roll order
+				if (atk.skills.includes(9) && roll100() < clamp(atkAS, 0, 100)) {
+					burstState.continueActive = true;
+					burstState.burstCount = 2;
+					burstState.primarySkillId = 9;
+				}
+				if (atk.skills.includes(0) && roll100() < sklProcRate) {
+					burstState.earthSaint = true;
+					burstState.dragonSaint = false;
+					burstState.risingDragon = false;
+					burstState.continueActive = false;
+					burstState.burstCount = 1;
+					burstState.primarySkillId = 0;
+				}
+				if (canDragonSaint && roll100() < sklProcRate) {
+					burstState.dragonSaint = true;
+					burstState.earthSaint = false;
+					burstState.risingDragon = false;
+					burstState.continueActive = false;
+					burstState.burstCount = 5;
+					burstState.primarySkillId = 1;
+				}
+				if (canRisingDragon && roll100() < sklProcRate) {
+					burstState.risingDragon = true;
+					burstState.dragonSaint = false;
+					burstState.earthSaint = false;
+					burstState.continueActive = false;
+					burstState.burstCount = 1;
+					burstState.primarySkillId = 10;
+				}
+				if (atk.skills.includes(2) && roll100() < sklProcRate) {
+					burstState.heavenSaint = true;
+					burstState.primarySkillId ??= 2;
+				}
+				if (atk.skills.includes(3) && roll100() < sklProcRate) {
+					burstState.geomancy = true;
+					burstState.primarySkillId ??= 3;
+				}
+				if (
+					canBlazingWind &&
+					!burstState.continueActive &&
+					!burstState.dragonSaint &&
+					roll100() < sklProcRate
+				) {
+					burstState.blazingWind = true;
+					burstState.primarySkillId ??= 4;
 				}
 			}
+		}
+
+		// Brave (effectId 1 -> 2x) / Chu-ko-nu (effectId 28 -> 4x) multiply burstCount (lines 475-480)
+		const weaponMult = getWeaponBurstMultiplier(atk.weapon);
+		const totalHits = burstState.burstCount * weaponMult;
+
+		for (let b = 0; b < totalHits; b++) {
+			if (atk.curHp <= 0 || def.curHp <= 0) break;
+			executeOneStrike(round, atkSide, defSide, b, totalHits, burstState, vantageSkillId);
 		}
 	};
 
@@ -1552,33 +1827,51 @@ export function simulateDuel(
 		const initAS = state[initSide].stats.agi - (state[initSide].weapon?.weight ?? 0);
 		const respAS = state[respSide].stats.agi - (state[respSide].weapon?.weight ?? 0);
 
-		// Gale (#5) vantage check if defender strikes first
-		const respGaleFirst =
-			respCanAttack &&
+		const initAwareness = state[initSide].skills.includes(7);
+		const respAwareness = state[respSide].skills.includes(7);
+
+		// Charge (#20): melee vs able defender extends round up to 2..5 sub-exchanges (b_func_8010F8F0 line 254)
+		const hasCharge =
+			options.range === 1 &&
 			initCanAttack &&
-			state[respSide].skills.includes(5) &&
-			roll100() < clamp(respAS, 0, 100);
+			respCanAttack &&
+			!respAwareness &&
+			state[initSide].skills.includes(20);
+		const subExchanges = hasCharge ? 2 + Math.floor(rng() * 4) : 1;
 
-		if (respGaleFirst) {
-			runBraveBundle(round, respSide, initSide, 5);
+		for (let ex = 0; ex < subExchanges; ex++) {
+			if (state.left.curHp <= 0 || state.right.curHp <= 0) break;
+
+			// Gale (#5 / Vantage): B.BIN 0x8010FC8C triggers deterministically when Defender AS > Attacker AS
+			const respGaleFirst =
+				ex === 0 &&
+				respCanAttack &&
+				initCanAttack &&
+				!initAwareness &&
+				state[respSide].skills.includes(5) &&
+				respAS > initAS;
+
+			if (respGaleFirst) {
+				runAttackBurst(round, respSide, initSide, 5);
+				if (state[initSide].curHp > 0 && state[respSide].curHp > 0) {
+					runAttackBurst(round, initSide, respSide);
+				}
+			} else {
+				if (initCanAttack) {
+					runAttackBurst(round, initSide, respSide);
+				}
+				if (respCanAttack && state[initSide].curHp > 0 && state[respSide].curHp > 0) {
+					runAttackBurst(round, respSide, initSide);
+				}
+			}
+
+			// Follow-up double attacks (|AS1 - AS2| >= doubleAttackDiff)
 			if (state[initSide].curHp > 0 && state[respSide].curHp > 0) {
-				runBraveBundle(round, initSide, respSide);
-			}
-		} else {
-			if (initCanAttack) {
-				runBraveBundle(round, initSide, respSide);
-			}
-			if (respCanAttack && state[initSide].curHp > 0 && state[respSide].curHp > 0) {
-				runBraveBundle(round, respSide, initSide);
-			}
-		}
-
-		// Follow-up double attacks (|AS1 - AS2| >= doubleAttackDiff)
-		if (state[initSide].curHp > 0 && state[respSide].curHp > 0) {
-			if (initCanAttack && initAS - respAS >= params.doubleAttackDiff) {
-				runBraveBundle(round, initSide, respSide);
-			} else if (respCanAttack && respAS - initAS >= params.doubleAttackDiff) {
-				runBraveBundle(round, respSide, initSide);
+				if (initCanAttack && initAS - respAS >= params.doubleAttackDiff) {
+					runAttackBurst(round, initSide, respSide);
+				} else if (respCanAttack && respAS - initAS >= params.doubleAttackDiff) {
+					runAttackBurst(round, respSide, initSide);
+				}
 			}
 		}
 	}

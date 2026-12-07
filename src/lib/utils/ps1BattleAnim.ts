@@ -674,14 +674,14 @@ export function measureSpriteFootprint(
 		riderSaddleDx: 0,
 		riderSaddleDy: 0,
 		spriteHeight: 72,
-		isFloating: moveType === 3 || moveType === 8 || pivY >= 120
+		isFloating: moveType === 3 || moveType === 8 || (fh <= 128 && pivY >= 120)
 	};
 
 	if (typeof document === 'undefined' || !animJson?.scripts?.['M0_0']) {
 		return fallback;
 	}
 
-	const size = 192;
+	const size = Math.max(192, Math.max(fw, fh) + 128);
 	const origin = size / 2;
 	const c = document.createElement('canvas');
 	c.width = size;
@@ -850,19 +850,71 @@ export function measureSpriteFootprint(
 	return result;
 }
 
+function computeTrackEffectiveDuration(tr: AnimTrack): number {
+	if (!tr.active || !tr.steps?.length) return 0;
+	const steps = tr.steps;
+	let stepIdx = 0;
+	let countdown = steps[0].durationTicks || 0;
+	const loopCounters = new Int32Array(steps.length);
+	let total = 0;
+	for (let t = 0; t < 240; t++) {
+		total = t + 1;
+		if (countdown > 0) {
+			countdown -= 1;
+			continue;
+		}
+		const cur = steps[stepIdx];
+		if (!cur) break;
+		const ff = cur.frameFlags || 0;
+		const nxtRaw = cur.nextStep ?? cur.seqIndex ?? 0;
+		let nextIdx = nxtRaw - 1;
+		if (ff & 0x04) {
+			if (loopCounters[stepIdx] === 0) {
+				loopCounters[stepIdx] = cur.u3 ?? 0;
+				nextIdx = stepIdx - (cur.u4 ?? 0);
+			} else {
+				loopCounters[stepIdx] -= 1;
+				if (loopCounters[stepIdx] !== 0) {
+					nextIdx = stepIdx - (cur.u4 ?? 0);
+				}
+			}
+		}
+		if (nextIdx >= 0 && nextIdx < steps.length) {
+			if (nextIdx <= stepIdx && !(ff & 0x04)) {
+				// Pure cyclic track loop reached
+				break;
+			}
+			stepIdx = nextIdx;
+			countdown = steps[stepIdx].durationTicks || 0;
+		} else {
+			break;
+		}
+	}
+	return Math.max(1, total);
+}
+
 export function getScriptDurationTicks(animJson: BattleAnimJson | null | undefined, scriptName: string): number {
 	const sc = animJson?.scripts?.[scriptName];
 	if (!sc) return 28;
-	if (sc.totalDurationTicks && sc.totalDurationTicks > 0) {
-		return sc.totalDurationTicks;
+	let dur = sc.totalDurationTicks && sc.totalDurationTicks > 0 ? sc.totalDurationTicks : 0;
+	if (!dur) {
+		dur = Math.max(
+			1,
+			...(sc.tracks ?? []).filter((t) => t.active).map((t) => computeTrackEffectiveDuration(t))
+		);
 	}
-	const maxTr = Math.max(
-		1,
-		...(sc.tracks ?? [])
-			.filter((t) => t.active)
-			.map((t) => t.steps.reduce((acc, s) => acc + Math.max(1, s.durationTicks || 1), 0))
-	);
-	return Math.max(1, maxTr);
+	const bset = animJson?.bset;
+	if (bset) {
+		const resolved = sc.name || scriptName;
+		if (resolved === 'M1_0' && (bset.hitFrameM1_0 ?? 0) > 0) {
+			dur = Math.max(dur, (bset.hitFrameM1_0 ?? 0) + 6);
+		} else if (resolved === 'M1_1' && (bset.hitFrameM1_1 ?? 0) > 0) {
+			dur = Math.max(dur, (bset.hitFrameM1_1 ?? 0) + 6);
+		} else if (resolved === 'M1_8' && (bset.hitFrameM1_8 ?? 0) > 0) {
+			dur = Math.max(dur, (bset.hitFrameM1_8 ?? 0) + 6);
+		}
+	}
+	return Math.max(1, dur);
 }
 
 export interface DrawBattleScriptOptions {

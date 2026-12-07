@@ -798,6 +798,7 @@ export interface BattlePaletteMapEntry {
 export interface BattleSpriteMapData {
 	classes: Record<string, BattleSpriteMapEntry[]>;
 	palettes?: Record<string, BattlePaletteMapEntry[]>;
+	extraBattle?: Record<string, BattleAnimationManifestItem>;
 }
 
 export interface BattlePalettesData {
