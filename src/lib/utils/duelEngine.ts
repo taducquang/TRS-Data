@@ -1842,8 +1842,10 @@ export function simulateDuel(
 		for (let ex = 0; ex < subExchanges; ex++) {
 			if (state.left.curHp <= 0 || state.right.curHp <= 0) break;
 
-			// Gale (#5 / Vantage): B.BIN 0x8010FC8C triggers deterministically when Defender AS > Attacker AS
+			// Gale (#5 / Vantage): B.BIN b_func_8010F8F0 lines 260-295 (sp24 == 0) triggers ONLY ONCE
+			// on the opening exchange of the match when Defender AS > Attacker AS (never again in Round 2+)
 			const respGaleFirst =
+				round === 1 &&
 				ex === 0 &&
 				respCanAttack &&
 				initCanAttack &&
