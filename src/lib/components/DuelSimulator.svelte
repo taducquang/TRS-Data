@@ -1228,15 +1228,20 @@
 			if (scriptName === 'M1_0' && (bset.hitFrameM1_0 ?? 0) > 0) return bset.hitFrameM1_0!;
 			if (scriptName === 'M1_1' && (bset.hitFrameM1_1 ?? 0) > 0) return bset.hitFrameM1_1!;
 			if (scriptName === 'M1_8' && (bset.hitFrameM1_8 ?? 0) > 0) return bset.hitFrameM1_8!;
+			if (scriptName === 'M0_2' && (bset.hitFrameSpecial2 ?? 0) > 0) return bset.hitFrameSpecial2!;
+			if ((scriptName === 'M0_8' || scriptName === 'M0_9') && (bset.hitFrameSpecial8 ?? 0) > 0) {
+				return bset.hitFrameSpecial8!;
+			}
 		}
 		const sc = animJson?.scripts?.[scriptName];
 		if (sc) {
 			let earliest = Infinity;
 			for (const tr of sc.tracks ?? []) {
-				if (!tr.active || !tr.steps?.length) continue;
+				// Skip Track 3 (audio/BG tint metadata track whose frameFlags bit 0 is not a weapon impact)
+				if (!tr.active || tr.trackIndex >= 3 || !tr.steps?.length) continue;
 				let acc = 0;
 				for (const st of tr.steps) {
-					if ((st.frameFlags || 0) & 0x01) {
+					if ((st.flags & 0x01) !== 0 && ((st.frameFlags || 0) & 0x01) !== 0) {
 						earliest = Math.min(earliest, acc);
 						break;
 					}
@@ -1738,8 +1743,11 @@
 				targetDimAlpha = 0;
 			} else if (isPlaying && arena.phase === 'ready') {
 				arena.phaseElapsedMs += dt;
+				const openingSide = arena.queue[0]?.attacker ?? firstAttacker;
 				targetCamX =
-					range === 2 ? sideCamX(curStrike?.attacker ?? firstAttacker) : range1CamX;
+					range === 2
+						? sideCamX(openingSide)
+						: getRange1FocusCamX(openingSide, arena.leftWorldX, arena.rightWorldX);
 				targetDimAlpha = 0;
 				if (arena.phaseElapsedMs >= 420) {
 					beginStrikeAtIndex(0);
@@ -1808,7 +1816,13 @@
 				};
 
 				if (arena.phase === 'skillCutin') {
-					targetCamX = range === 2 ? sideCamX(curStrike.attacker) : range1CamX;
+					const notClashedYet = Math.abs(arena.rightWorldX - arena.leftWorldX) > getClashDistance() + 12;
+					targetCamX =
+						range === 2
+							? sideCamX(curStrike.attacker)
+							: notClashedYet
+								? getRange1FocusCamX(curStrike.attacker, arena.leftWorldX, arena.rightWorldX)
+								: range1CamX;
 					targetDimAlpha = arena.skillTargetDim;
 					if (arena.phaseElapsedMs >= arena.skillCutinDurMs) {
 						enterApproachPhase(curStrike);
@@ -1873,7 +1887,7 @@
 						const atkX = curStrike.attacker === 'left' ? arena.leftWorldX : arena.rightWorldX;
 						const defX = curStrike.defender === 'left' ? arena.leftWorldX : arena.rightWorldX;
 						const clashMidX = (arena.approachTargetX + defX) * 0.5;
-						const focusX = atkX * (1 - p * 0.4) + clashMidX * (p * 0.4);
+						const focusX = atkX * (1 - p * 0.25) + clashMidX * (p * 0.25);
 						targetCamX = Math.max(0, Math.min(MAX_CAM_X, Math.round(focusX - CANVAS_W / 2)));
 					} else {
 						targetCamX = range1CamX;
@@ -2034,7 +2048,7 @@
 							if (atkWpn?.type === 0) audioCtrl.playSfx('slashSword', 0.66);
 							else if (atkWpn?.type === 2) audioCtrl.playSfx('slashAxe', 0.68);
 						}
-						if (!arena.impactFired && (atkTick >= impactTick || p >= 0.72)) {
+						if (!arena.impactFired && (atkTick >= impactTick || p >= 0.94)) {
 							triggerStrikeImpact(defWorldX);
 						}
 						strikeDone = p >= 1 && arena.impactFired;
@@ -2235,8 +2249,12 @@
 
 			// Smooth camera & background dimming transitions
 			const camLerp =
-				range === 2 || arena.phase === 'approach' || (arena.flyingSoloStart && !arena.flyingHasLanded)
-					? Math.min(1, rawDt * 0.024)
+				range === 2 ||
+				arena.phase === 'ready' ||
+				arena.phase === 'skillCutin' ||
+				arena.phase === 'approach' ||
+				(arena.flyingSoloStart && !arena.flyingHasLanded)
+					? Math.min(1, rawDt * 0.032)
 					: Math.min(1, rawDt * 0.015);
 			arena.camX += (targetCamX - arena.camX) * camLerp;
 			arena.bgDimAlpha += (targetDimAlpha - arena.bgDimAlpha) * Math.min(1, rawDt * 0.016);
@@ -2517,31 +2535,37 @@
 				drawFighterSprite(ctx, leftSpriteAssets, leftWpnId, leftGlow, renderScriptL, renderTickL, leftScreenX, leftOriginY, flipLeft, '', arena.leftWhiteFlashMs > 0, leftAlpha, idlePoseMode, leftTintRgb, includeChainedL, projScale, airborneL, fpL.riderSaddleDx, fpL.riderSaddleDy);
 			}
 
-			// PS1 B.BIN b_func_8011FFA8: Big Shield (#6) 3 concentric horizontal-halved elliptical rings in D_800CC3DC crimson/gold
+			// PS1 B.BIN b_func_8011FFA8 + b_func_801037E0:264-272: Big Shield (#6) 3 concentric
+			// horizontal-halved elliptical rings in D_800CC3DC crimson/gold projected in front of defender (front + 0x14)
 			if (arena.shieldOverlayMs > 0) {
 				const f = Math.max(0, Math.min(31, Math.floor(((517 - arena.shieldOverlayMs) / 517) * 31)));
 				const shSide = arena.shieldOverlaySide;
-				const shX = shSide === 'left' ? leftScreenX : rightScreenX;
-				const shY = GROUND_Y - 28;
+				const defFp = shSide === 'left' ? fpL : fpR;
+				const frontPush = Math.max(20, Math.round(defFp.frontExtentX * 0.88));
+				const shX = shSide === 'left' ? leftScreenX + frontPush : rightScreenX - frontPush;
+				const shY = GROUND_Y - Math.max(34, Math.round(defFp.spriteHeight * 0.52));
+				const gteScale = 1.9;
 				ctx.save();
 				ctx.globalCompositeOperation = 'lighter';
 				ctx.translate(shX, shY);
-				ctx.scale(0.5, 1);
+				ctx.scale(0.52, 1);
 				const drawRing = (rIn: number, rOut: number, alpha: number, color: string) => {
-					const rMid = (rIn + rOut) * 0.5;
+					const sIn = rIn * gteScale;
+					const sOut = rOut * gteScale;
+					const rMid = (sIn + sOut) * 0.5;
 					ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
 					ctx.strokeStyle = color;
-					ctx.lineWidth = Math.max(1.5, rOut - rIn);
+					ctx.lineWidth = Math.max(2, sOut - sIn);
 					ctx.beginPath();
 					ctx.arc(0, 0, rMid, 0, Math.PI * 2);
 					ctx.stroke();
 				};
-				const outerAlpha = (f < 25 ? 0.55 : 0.55 * (1 - (f - 25) / 6));
+				const outerAlpha = f < 25 ? 0.58 : 0.58 * (1 - (f - 25) / 6);
 				drawRing(6, 21, outerAlpha, '#d43828');
 				const r1 = 1 + (f % 17);
-				drawRing(r1, r1 + 4, 0.72 * (1 - (f % 17) / 17), '#e85d35');
+				drawRing(r1, r1 + 4, 0.76 * (1 - (f % 17) / 17), '#e85d35');
 				const r2 = 1 + (Math.floor(f / 2) % 19);
-				drawRing(r2, r2 + 2, 0.65 * (1 - (Math.floor(f / 2) % 19) / 19), '#f59e0b');
+				drawRing(r2, r2 + 2, 0.68 * (1 - (Math.floor(f / 2) % 19) / 19), '#f59e0b');
 				ctx.restore();
 			}
 

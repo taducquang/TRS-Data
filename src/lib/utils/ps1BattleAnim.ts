@@ -590,7 +590,7 @@ export function getScriptSignalAtTick(
 	for (const tr of sc.tracks ?? []) {
 		if (!tr.active || !tr.steps?.length) continue;
 		const st = evaluateTrackAtTick(tr, evalTick);
-		if (st.impact) out.impact = true;
+		if (st.impact && tr.trackIndex < 3 && ((st.step?.flags ?? 0) & 0x01) !== 0) out.impact = true;
 		if (st.flash) out.flash = true;
 		if (st.sfx) out.sfx = true;
 		if (st.clearTint) out.clearTint = true;
@@ -912,6 +912,10 @@ export function getScriptDurationTicks(animJson: BattleAnimJson | null | undefin
 			dur = Math.max(dur, (bset.hitFrameM1_1 ?? 0) + 6);
 		} else if (resolved === 'M1_8' && (bset.hitFrameM1_8 ?? 0) > 0) {
 			dur = Math.max(dur, (bset.hitFrameM1_8 ?? 0) + 6);
+		} else if (resolved === 'M0_2' && (bset.hitFrameSpecial2 ?? 0) > 0) {
+			dur = Math.max(dur, (bset.hitFrameSpecial2 ?? 0) + 6);
+		} else if ((resolved === 'M0_8' || resolved === 'M0_9') && (bset.hitFrameSpecial8 ?? 0) > 0) {
+			dur = Math.max(dur, (bset.hitFrameSpecial8 ?? 0) + 6);
 		}
 	}
 	return Math.max(1, dur);
