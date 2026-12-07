@@ -353,21 +353,84 @@ export function resolveSkillCutinBg(_skillProcId: number | null, _weaponId: numb
 }
 
 export interface SkillVisualProfile {
-	glowColor: string;
+	tintRgb: [number, number, number];
+	afterimageRgb: [number, number, number] | null;
+	afterimageStep: number;
 	bannerColor: string;
 	bgDimAlpha: number;
 	cutinMs: number;
 }
 
+/**
+ * Exact PS1 B.BIN / SLPS_031.77 skill activation visuals (b_func_80104C7C D_80163D70 + b_func_801013B0 afterimages).
+ * No custom halos or rays: PS1 modulates the fighter sprite's RGB from D_80163D70 upward (+4/frame -> 0xFF)
+ * for 30 frames (500ms) and attaches 4-ghost sprite afterimages (b_func_80151590) for motion skills.
+ */
 export const SKILL_VISUAL_PROFILES: Record<number, SkillVisualProfile> = {
-	0: { glowColor: '#4ade80', bannerColor: '#86efac', bgDimAlpha: 0.28, cutinMs: 380 }, // Earth Saint
-	1: { glowColor: '#f87171', bannerColor: '#fca5a5', bgDimAlpha: 0.34, cutinMs: 400 }, // Dragon Saint
-	2: { glowColor: '#fef08a', bannerColor: '#fde047', bgDimAlpha: 0.34, cutinMs: 400 }, // Heaven Saint
-	4: { glowColor: '#fb923c', bannerColor: '#fdba74', bgDimAlpha: 0.30, cutinMs: 380 }, // Blazing Wind
-	5: { glowColor: '#7dd3fc', bannerColor: '#7dd3fc', bgDimAlpha: 0, cutinMs: 280 }, // Gale
-	6: { glowColor: '#93c5fd', bannerColor: '#93c5fd', bgDimAlpha: 0, cutinMs: 0 }, // Big Shield
-	9: { glowColor: '#fde047', bannerColor: '#fde047', bgDimAlpha: 0, cutinMs: 300 }, // Continue (yellow glow, no dark BG)
-	10: { glowColor: '#c084fc', bannerColor: '#d8b4fe', bgDimAlpha: 0.36, cutinMs: 400 } // Rising Dragon
+	0: {
+		tintRgb: [0x46, 0x80, 0x80], // 0x00808046 Earth Saint
+		afterimageRgb: [0x30, 0x30, 0x90], // b_func_80103088 0x303090
+		afterimageStep: 2,
+		bannerColor: '#86efac',
+		bgDimAlpha: 0,
+		cutinMs: 500
+	},
+	1: {
+		tintRgb: [0x80, 0x80, 0x00], // 0x00008080 Dragon Saint
+		afterimageRgb: [0x98, 0x50, 0x50], // b_func_801013B0 0x985050
+		afterimageStep: 2,
+		bannerColor: '#fca5a5',
+		bgDimAlpha: 0,
+		cutinMs: 500
+	},
+	2: {
+		tintRgb: [0x80, 0x00, 0x00], // 0x00000080 Heaven Saint
+		afterimageRgb: null,
+		afterimageStep: 0,
+		bannerColor: '#fde047',
+		bgDimAlpha: 0,
+		cutinMs: 500
+	},
+	4: {
+		tintRgb: [0x00, 0x80, 0x00], // 0x00008000 Blazing Wind
+		afterimageRgb: [0xa0, 0xa0, 0x50], // b_func_80103088 0xA0A050
+		afterimageStep: 2,
+		bannerColor: '#fdba74',
+		bgDimAlpha: 0,
+		cutinMs: 500
+	},
+	5: {
+		tintRgb: [0x80, 0x80, 0x80], // 0x00808080 Gale (bright white flash)
+		afterimageRgb: null,
+		afterimageStep: 0,
+		bannerColor: '#7dd3fc',
+		bgDimAlpha: 0,
+		cutinMs: 500
+	},
+	6: {
+		tintRgb: [0x00, 0xff, 0x00], // 0x0000FF00 Big Shield
+		afterimageRgb: null,
+		afterimageStep: 0,
+		bannerColor: '#93c5fd',
+		bgDimAlpha: 0,
+		cutinMs: 0
+	},
+	9: {
+		tintRgb: [0x46, 0x80, 0x80], // 0x00808046 Continue
+		afterimageRgb: [0x70, 0x90, 0x70], // b_func_801013B0 0x709070
+		afterimageStep: 3,
+		bannerColor: '#fde047',
+		bgDimAlpha: 0,
+		cutinMs: 500
+	},
+	10: {
+		tintRgb: [0x80, 0x00, 0x80], // 0x00800080 Rising Dragon
+		afterimageRgb: null,
+		afterimageStep: 0,
+		bannerColor: '#d8b4fe',
+		bgDimAlpha: 0,
+		cutinMs: 500
+	}
 };
 
 export function getSkillVisualProfile(skillProcId: number | null, isCrit: boolean): SkillVisualProfile {
@@ -375,9 +438,23 @@ export function getSkillVisualProfile(skillProcId: number | null, isCrit: boolea
 		return SKILL_VISUAL_PROFILES[skillProcId];
 	}
 	if (isCrit) {
-		return { glowColor: '#fef08a', bannerColor: '#fbbf24', bgDimAlpha: 0.26, cutinMs: 320 };
+		return {
+			tintRgb: [0xff, 0xff, 0x90],
+			afterimageRgb: null,
+			afterimageStep: 0,
+			bannerColor: '#fbbf24',
+			bgDimAlpha: 0.24,
+			cutinMs: 260
+		};
 	}
-	return { glowColor: '#fde047', bannerColor: '#7dd3fc', bgDimAlpha: 0, cutinMs: 280 };
+	return {
+		tintRgb: [0x80, 0x80, 0x80],
+		afterimageRgb: null,
+		afterimageStep: 0,
+		bannerColor: '#7dd3fc',
+		bgDimAlpha: 0,
+		cutinMs: 500
+	};
 }
 
 /**
@@ -485,25 +562,169 @@ function base64UrlToBytes(b64u: string): Uint8Array | null {
 	}
 }
 
-export function encodeDuelReplay(payload: DuelReplayPayload): string {
-	const compact = [
-		1,
-		payload.seed >>> 0,
-		payload.mode === 'ko' ? 1 : 0,
-		payload.bg || 'BG01',
-		payload.range === 2 ? 2 : 1,
-		payload.first === 'right' ? 1 : 0,
-		(payload.forceCrit ? 1 : 0) | (payload.forceSkill ? 2 : 0),
-		packFighterCompact(payload.left),
-		packFighterCompact(payload.right)
-	];
-	const jsonStr = JSON.stringify(compact);
-	const bytes = new TextEncoder().encode(jsonStr);
-	return `TRS1-${bytesToBase64Url(bytes)}`;
+function canPackBinaryFighter(f: FighterConfig): boolean {
+	return (
+		f.charId >= 0 &&
+		f.charId <= 65535 &&
+		f.classId >= 0 &&
+		f.classId <= 255 &&
+		f.weaponId >= 0 &&
+		f.weaponId <= 255 &&
+		f.level >= 0 &&
+		f.level <= 63 &&
+		f.terrainId >= 0 &&
+		f.terrainId <= 31 &&
+		f.supportBonus >= 0 &&
+		f.supportBonus <= 31 &&
+		f.kills >= 0 &&
+		f.kills <= 255 &&
+		!f.spriteOverride &&
+		!(f.customStats && Object.keys(f.customStats).length > 0)
+	);
 }
 
+function encodeBgByte(bg: string): number {
+	const mBg = /^BG(\d{2})$/.exec(bg);
+	if (mBg) {
+		const n = Number(mBg[1]);
+		if (n >= 0 && n <= 99) return n;
+	}
+	const mBh = /^BH(\d{2})$/.exec(bg);
+	if (mBh) {
+		const n = Number(mBh[1]);
+		if (n >= 0 && n <= 99) return 100 + n;
+	}
+	return 255;
+}
+
+function decodeBgByte(code: number): string | null {
+	if (code >= 0 && code <= 99) return `BG${String(code).padStart(2, '0')}`;
+	if (code >= 100 && code <= 199) return `BH${String(code - 100).padStart(2, '0')}`;
+	return null;
+}
+
+function writeBinaryFighter(buf: Uint8Array, offset: number, f: FighterConfig): void {
+	const cid = clamp(f.charId, 0, 65535);
+	const lv = clamp(f.level, 0, 63);
+	const ter = clamp(f.terrainId, 0, 31);
+	const sup = clamp(f.supportBonus, 0, 31);
+	const packed = (lv & 0x3f) | ((ter & 0x1f) << 6) | ((sup & 0x1f) << 11);
+	buf[offset] = (cid >> 8) & 0xff;
+	buf[offset + 1] = cid & 0xff;
+	buf[offset + 2] = clamp(f.classId, 0, 255);
+	buf[offset + 3] = clamp(f.weaponId, 0, 255);
+	buf[offset + 4] = (packed >> 8) & 0xff;
+	buf[offset + 5] = packed & 0xff;
+	buf[offset + 6] = clamp(f.kills, 0, 255);
+}
+
+function readBinaryFighter(buf: Uint8Array, offset: number, charisma: boolean): FighterConfig {
+	const charId = (buf[offset] << 8) | buf[offset + 1];
+	const classId = buf[offset + 2];
+	const weaponId = buf[offset + 3];
+	const packed = (buf[offset + 4] << 8) | buf[offset + 5];
+	const level = clamp(packed & 0x3f, 1, 40);
+	const terrainId = clamp((packed >> 6) & 0x1f, 0, 30);
+	const supportBonus = clamp((packed >> 11) & 0x1f, 0, 50);
+	const kills = clamp(buf[offset + 6], 0, 255);
+	return {
+		charId,
+		classId,
+		level,
+		weaponId,
+		terrainId,
+		kills,
+		supportBonus,
+		charisma,
+		spriteOverride: ''
+	};
+}
+
+/**
+ * Encode duel parameters into a compact ~32-char `TRS2-...` binary replay seed.
+ */
+export function encodeDuelReplay(payload: DuelReplayPayload): string {
+	const bgByte = encodeBgByte(payload.bg || 'BG01');
+	const needExtras =
+		bgByte === 255 ||
+		!canPackBinaryFighter(payload.left) ||
+		!canPackBinaryFighter(payload.right);
+
+	const header = new Uint8Array(20);
+	const seed = payload.seed >>> 0 || 1;
+	header[0] = (seed >>> 24) & 0xff;
+	header[1] = (seed >>> 16) & 0xff;
+	header[2] = (seed >>> 8) & 0xff;
+	header[3] = seed & 0xff;
+	header[4] =
+		(payload.mode === 'ko' ? 1 : 0) |
+		(payload.range === 2 ? 2 : 0) |
+		(payload.first === 'right' ? 4 : 0) |
+		(payload.forceCrit ? 8 : 0) |
+		(payload.forceSkill ? 16 : 0) |
+		(payload.left.charisma ? 32 : 0) |
+		(payload.right.charisma ? 64 : 0) |
+		(needExtras ? 128 : 0);
+	header[5] = bgByte;
+	writeBinaryFighter(header, 6, payload.left);
+	writeBinaryFighter(header, 13, payload.right);
+
+	if (!needExtras) {
+		return `TRS2-${bytesToBase64Url(header)}`;
+	}
+
+	const extras: Record<string, unknown> = {};
+	if (bgByte === 255) extras.bg = payload.bg;
+	if (!canPackBinaryFighter(payload.left)) extras.l = packFighterCompact(payload.left);
+	if (!canPackBinaryFighter(payload.right)) extras.r = packFighterCompact(payload.right);
+	const tail = new TextEncoder().encode(JSON.stringify(extras));
+	const combined = new Uint8Array(20 + tail.length);
+	combined.set(header, 0);
+	combined.set(tail, 20);
+	return `TRS2-${bytesToBase64Url(combined)}`;
+}
+
+/**
+ * Decode compact `TRS2-...` binary or legacy `TRS1-...` JSON replay codes.
+ */
 export function decodeDuelReplay(raw: string): DuelReplayPayload | null {
 	const cleaned = raw.trim();
+	if (cleaned.startsWith('TRS2-')) {
+		const bytes = base64UrlToBytes(cleaned.slice(5));
+		if (!bytes || bytes.length < 20) return null;
+		const seed =
+			((bytes[0] << 24) | (bytes[1] << 16) | (bytes[2] << 8) | bytes[3]) >>> 0 || 1;
+		const flags = bytes[4];
+		const mode: DuelMode = flags & 1 ? 'ko' : 'round';
+		const range: 1 | 2 = flags & 2 ? 2 : 1;
+		const first: DuelSide = flags & 4 ? 'right' : 'left';
+		const forceCrit = Boolean(flags & 8);
+		const forceSkill = Boolean(flags & 16);
+		let bg = decodeBgByte(bytes[5]) ?? 'BG01';
+		let left = readBinaryFighter(bytes, 6, Boolean(flags & 32));
+		let right = readBinaryFighter(bytes, 13, Boolean(flags & 64));
+
+		if (flags & 128 && bytes.length > 20) {
+			try {
+				const extras = JSON.parse(new TextDecoder().decode(bytes.slice(20))) as Record<string, unknown>;
+				if (typeof extras.bg === 'string' && /^B[GH][0-9A-Za-z_]+$/.test(extras.bg)) {
+					bg = extras.bg;
+				}
+				if (extras.l) {
+					const unpackedL = unpackFighterCompact(extras.l);
+					if (unpackedL) left = unpackedL;
+				}
+				if (extras.r) {
+					const unpackedR = unpackFighterCompact(extras.r);
+					if (unpackedR) right = unpackedR;
+				}
+			} catch {
+				return null;
+			}
+		}
+		return { seed, mode, bg, range, first, forceCrit, forceSkill, left, right };
+	}
+
 	if (!cleaned.startsWith('TRS1-')) return null;
 	const bytes = base64UrlToBytes(cleaned.slice(5));
 	if (!bytes) return null;
@@ -512,7 +733,7 @@ export function decodeDuelReplay(raw: string): DuelReplayPayload | null {
 		if (!Array.isArray(parsed) || parsed.length < 9 || parsed[0] !== 1) return null;
 		const seed = Number(parsed[1]) >>> 0;
 		const mode: DuelMode = parsed[2] === 1 ? 'ko' : 'round';
-		const bg = typeof parsed[3] === 'string' && /^BG[0-9A-Za-z_]+$/.test(parsed[3]) ? parsed[3] : 'BG01';
+		const bg = typeof parsed[3] === 'string' && /^B[GH][0-9A-Za-z_]+$/.test(parsed[3]) ? parsed[3] : 'BG01';
 		const range: 1 | 2 = parsed[4] === 2 ? 2 : 1;
 		const first: DuelSide = parsed[5] === 1 ? 'right' : 'left';
 		const flags = Number(parsed[6]) || 0;
@@ -706,17 +927,22 @@ function computeEffectiveMultiplier(
 
 /**
  * Resolve PS1 B.BIN exact weapon ID and category key for sprite lookup (b_func_8014D2A0).
+ * 1-2 range weapons only switch to ranged throw sprites (13/37/48) at range 2 (or minRange >= 2).
  */
-function resolvePs1WeaponKeys(weapon: TrsItem | null | undefined): { wId: number; catKey: number } {
+function resolvePs1WeaponKeys(weapon: TrsItem | null | undefined, range: 1 | 2 = 1): { wId: number; catKey: number } {
 	if (!weapon) return { wId: 0, catKey: 0 };
 	let wId = weapon.id;
-	if (weapon.type === 0 && (weapon.maxRange >= 2 || isMagicWeapon(weapon))) {
-		wId = 13; // Magic / ranged sword (Levin Sword, etc.)
-	} else if (weapon.type === 1 && weapon.maxRange >= 2) {
-		wId = 37; // Javelin / ranged spear
-	} else if (weapon.type === 2 && weapon.maxRange >= 2) {
-		wId = 48; // Hand Axe / ranged axe
-	} else if (wId >= 73 && wId <= 76) {
+	const useRangedVariant = range === 2 || weapon.minRange >= 2;
+	if (useRangedVariant) {
+		if (weapon.type === 0 && (weapon.maxRange >= 2 || isMagicWeapon(weapon))) {
+			wId = 13; // Magic / ranged sword (Levin Sword beam at range 2)
+		} else if (weapon.type === 1 && weapon.maxRange >= 2) {
+			wId = 37; // Javelin / ranged spear throw at range 2
+		} else if (weapon.type === 2 && weapon.maxRange >= 2) {
+			wId = 48; // Hand Axe / ranged axe throw at range 2
+		}
+	}
+	if (wId >= 73 && wId <= 76) {
 		wId = 72; // Crossbow / Repeating Crossbow / Arbalest
 	}
 	const catKey = 233 + weapon.type;
@@ -754,7 +980,8 @@ export function resolveBattleSprite(
 	anims: AnimationsManifest | null,
 	spriteMap: BattleSpriteMapData | null,
 	isFemale = false,
-	overrideBuId?: string
+	overrideBuId?: string,
+	range: 1 | 2 = 1
 ): { item: BattleAnimationManifestItem | null; upalId: number; candidates: BattleAnimationManifestItem[] } {
 	const upalId = resolveCharacterUpal(charId, classId, spriteMap);
 	if (!anims?.battle?.length) {
@@ -773,7 +1000,7 @@ export function resolveBattleSprite(
 	};
 
 	const entries = spriteMap?.classes?.[String(classId)] ?? [];
-	const { wId, catKey } = resolvePs1WeaponKeys(weapon);
+	const { wId, catKey } = resolvePs1WeaponKeys(weapon, range);
 	const fem = isFemale ? 1 : 0;
 
 	// Exact PS1 b_func_8014D2A0 6-pass priority search within class:
@@ -1031,10 +1258,43 @@ export function simulateDuel(
 		Boolean(w && options.range >= w.minRange && options.range <= w.maxRange);
 
 	const strikes: DuelStrike[] = [];
-	const maxRounds = options.mode === 'ko' ? 20 : 1;
+	const maxRounds = options.mode === 'ko' ? 200 : 1;
 	let forcedCritUsed = false;
 	let forcedSkillUsed = false;
 	const atkSwingCount: Record<DuelSide, number> = { left: 0, right: 0 };
+
+	const sideCanEverDealDamage = (atkSide: DuelSide, defSide: DuelSide): boolean => {
+		const atk = state[atkSide];
+		const def = state[defSide];
+		if (!canUseAtRange(atk.weapon)) return false;
+		const fc = computeForecast(
+			atk.stats,
+			def.stats,
+			atk.weapon,
+			def.weapon,
+			atk.config,
+			def.config,
+			atk.skills,
+			def.skills,
+			atk.cls,
+			def.cls,
+			def.terrain,
+			options.skillsById,
+			options.range,
+			params
+		);
+		if (fc.hit <= 0) return false;
+		if (fc.dmg > 0 || (fc.crit > 0 && fc.critDmg > 0)) return true;
+		if (!def.skills.includes(7)) {
+			if (atk.skills.includes(1) || atk.skills.includes(10) || atk.skills.includes(2) || atk.skills.includes(4)) {
+				return true;
+			}
+		}
+		return false;
+	};
+	const stalemate =
+		options.mode === 'ko' && !sideCanEverDealDamage('left', 'right') && !sideCanEverDealDamage('right', 'left');
+	const effectiveMaxRounds = stalemate ? 1 : maxRounds;
 
 	const roll100 = () => Math.floor(rng() * 100);
 
@@ -1279,7 +1539,7 @@ export function simulateDuel(
 		}
 	};
 
-	for (let round = 1; round <= maxRounds; round++) {
+	for (let round = 1; round <= effectiveMaxRounds; round++) {
 		if (state.left.curHp <= 0 || state.right.curHp <= 0) break;
 
 		const initSide: DuelSide = options.firstAttacker;

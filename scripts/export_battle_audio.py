@@ -42,8 +42,10 @@ SFX_MAP = {
     "javelin": "bgm_rendered/BGM00_47.ogg",   # seId 0x2E (javelin throw)
     "shield": "bgm_rendered/BGM00_51.ogg",    # seId 0x32 (Big Shield / guard proc)
     "swoop": "bgm_rendered/BGM00_53.ogg",     # seId 0x34 (flying swoop charge)
-    "swing": "bgm_rendered/BGM00_57.ogg",     # seId 0x38 (melee slash swing)
-    "magicCast": "bgm_rendered/BGM00_60.ogg", # seId 0x3B (magic spell cast)
+    "slashSword": "bgm_rendered/BGM00_13.ogg", # seId 0x0C (melee sword whoosh)
+    "slashAxe": "bgm_rendered/BGM00_17.ogg", # seId 0x10 (melee axe whoosh)
+    "swing": "bgm_rendered/BGM00_57.ogg",     # seId 0x38 (magic/ranged sword cast)
+    "magicCast": "bgm_rendered/BGM00_60.ogg", # seId 0x3B (holy magic cast)
     "breathCast": "bgm_rendered/BGM00_61.ogg",# seId 0x3C (dragon breath cast)
 }
 

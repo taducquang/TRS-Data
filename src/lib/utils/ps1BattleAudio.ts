@@ -28,6 +28,8 @@ export type BattleSfxCue =
 	| 'javelin'
 	| 'shield'
 	| 'swoop'
+	| 'slashSword'
+	| 'slashAxe'
 	| 'swing'
 	| 'magicCast'
 	| 'breathCast';
@@ -64,6 +66,8 @@ const DEFAULT_SFX_PATHS: Record<BattleSfxCue, string> = {
 	javelin: 'assets/audio/sfx/javelin.ogg',
 	shield: 'assets/audio/sfx/shield.ogg',
 	swoop: 'assets/audio/sfx/swoop.ogg',
+	slashSword: 'assets/audio/sfx/slashSword.ogg',
+	slashAxe: 'assets/audio/sfx/slashAxe.ogg',
 	swing: 'assets/audio/sfx/swing.ogg',
 	magicCast: 'assets/audio/sfx/magicCast.ogg',
 	breathCast: 'assets/audio/sfx/breathCast.ogg'
@@ -217,6 +221,8 @@ export function createBattleAudioController(): BattleAudioController {
 			'stepWing',
 			'stepDragon',
 			'swoop',
+			'slashSword',
+			'slashAxe',
 			'bowDraw',
 			'bow',
 			'javelin',

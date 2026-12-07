@@ -775,8 +775,7 @@ export interface DrawBattleScriptOptions {
 	loop?: boolean;
 	overrideOriginYOffset?: number;
 	idleMode?: 'breathe' | 'ready';
-	glowColor?: string | null;
-	glowIntensity?: number;
+	tintRgb?: [number, number, number] | null;
 	defenderOrigin?: { x: number; y: number } | null;
 	projectileScaleX?: number;
 }
@@ -787,6 +786,42 @@ interface ResolvedRenderStep {
 	zOrder: number;
 	chainOrder: number;
 	motTick: number;
+}
+
+let tintScratchCanvas: HTMLCanvasElement | null = null;
+let tintScratchCtx: CanvasRenderingContext2D | null = null;
+
+function getModulatedFrameCanvas(
+	sheetSource: HTMLImageElement | HTMLCanvasElement,
+	sx: number,
+	sy: number,
+	fw: number,
+	fh: number,
+	tintRgb: [number, number, number]
+): HTMLCanvasElement | null {
+	if (typeof document === 'undefined') return null;
+	if (!tintScratchCanvas) {
+		tintScratchCanvas = document.createElement('canvas');
+		tintScratchCtx = tintScratchCanvas.getContext('2d', { willReadFrequently: true });
+	}
+	if (!tintScratchCtx) return null;
+	if (tintScratchCanvas.width !== fw || tintScratchCanvas.height !== fh) {
+		tintScratchCanvas.width = fw;
+		tintScratchCanvas.height = fh;
+	}
+	tintScratchCtx.clearRect(0, 0, fw, fh);
+	tintScratchCtx.drawImage(sheetSource, sx, sy, fw, fh, 0, 0, fw, fh);
+	const imgData = tintScratchCtx.getImageData(0, 0, fw, fh);
+	const data = imgData.data;
+	const [tr, tg, tb] = tintRgb;
+	for (let p = 0; p < data.length; p += 4) {
+		if (data[p + 3] === 0) continue;
+		data[p] = Math.min(255, (data[p] * tr) >> 7);
+		data[p + 1] = Math.min(255, (data[p + 1] * tg) >> 7);
+		data[p + 2] = Math.min(255, (data[p + 2] * tb) >> 7);
+	}
+	tintScratchCtx.putImageData(imgData, 0, 0);
+	return tintScratchCanvas;
 }
 
 const nonEmptyFramesCache = new WeakMap<BattleAnimJson, Set<number>>();
@@ -1072,47 +1107,44 @@ export function drawPs1BattleScript(
 				}
 			}
 
-			const drawPass = (isGlowPass: boolean) => {
-				ctx.save();
-				ctx.globalCompositeOperation = isGlowPass ? 'lighter' : blendComp;
-				ctx.globalAlpha = isGlowPass
-					? baseAlpha * copyAlpha * Math.min(0.65, (opts.glowIntensity ?? 0) * 0.45)
-					: baseAlpha * semiAlphaMult * copyAlpha;
+			const activeTint = chainOrder === 0 && !opts.whiteFlash ? opts.tintRgb ?? null : null;
+			const modulatedCell =
+				activeTint && (activeTint[0] !== 128 || activeTint[1] !== 128 || activeTint[2] !== 128)
+					? getModulatedFrameCanvas(sheetSource, sx, sy, fw, fh, activeTint)
+					: null;
 
-				if (opts.whiteFlash) {
-					ctx.filter = 'brightness(3.2) contrast(1.4)';
-				} else if (chainOrder === 0 && opts.glowColor && (opts.glowIntensity ?? 0) > 0.02) {
-					const gBlur = Math.max(2, Math.round(7 * (opts.glowIntensity ?? 1)));
-					const baseF = opts.filter ? `${opts.filter} ` : '';
-					ctx.filter = `${baseF}drop-shadow(0 0 ${gBlur}px ${opts.glowColor}) brightness(${(1 + 0.32 * (opts.glowIntensity ?? 1)).toFixed(2)})`;
-				} else if (opts.filter) {
-					ctx.filter = opts.filter;
-				}
+			ctx.save();
+			ctx.globalCompositeOperation = blendComp;
+			ctx.globalAlpha = baseAlpha * semiAlphaMult * copyAlpha;
 
-				ctx.translate(Math.round(baseOriginX), Math.round(baseOriginY));
-				if (flipX && !isTargetImpact) ctx.scale(-1, 1);
-				if (effDx !== 0 || mot.dy !== 0 || copy > 0) {
-					const dxSign = flipX && isTargetImpact ? -1 : 1;
-					ctx.translate((effDx + copy * copyDx) * dxSign, -mot.dy - copy * copyDy);
-				}
-				if (mot.rotRad !== 0) {
-					ctx.rotate(mot.rotRad);
-				}
-				if (scale !== 1) {
-					ctx.scale(scale, scale);
-				}
-				if (hFlipStep || vFlipStep) {
-					ctx.scale(hFlipStep ? -1 : 1, vFlipStep ? -1 : 1);
-				}
-
-				ctx.drawImage(sheetSource, sx, sy, fw, fh, -ax, -ay, fw, fh);
-				ctx.restore();
-			};
-
-			drawPass(false);
-			if (chainOrder === 0 && copy === 0 && !opts.whiteFlash && opts.glowColor && (opts.glowIntensity ?? 0) > 0.08) {
-				drawPass(true);
+			if (opts.whiteFlash) {
+				ctx.filter = 'brightness(3.2) contrast(1.4)';
+			} else if (opts.filter) {
+				ctx.filter = opts.filter;
 			}
+
+			ctx.translate(Math.round(baseOriginX), Math.round(baseOriginY));
+			if (flipX && !isTargetImpact) ctx.scale(-1, 1);
+			if (effDx !== 0 || mot.dy !== 0 || copy > 0) {
+				const dxSign = flipX && isTargetImpact ? -1 : 1;
+				ctx.translate((effDx + copy * copyDx) * dxSign, -mot.dy - copy * copyDy);
+			}
+			if (mot.rotRad !== 0) {
+				ctx.rotate(mot.rotRad);
+			}
+			if (scale !== 1) {
+				ctx.scale(scale, scale);
+			}
+			if (hFlipStep || vFlipStep) {
+				ctx.scale(hFlipStep ? -1 : 1, vFlipStep ? -1 : 1);
+			}
+
+			if (modulatedCell) {
+				ctx.drawImage(modulatedCell, 0, 0, fw, fh, -ax, -ay, fw, fh);
+			} else {
+				ctx.drawImage(sheetSource, sx, sy, fw, fh, -ax, -ay, fw, fh);
+			}
+			ctx.restore();
 		}
 	}
 }
