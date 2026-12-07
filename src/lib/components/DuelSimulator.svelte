@@ -262,28 +262,29 @@
 	let savedHistory = $state<SavedDuelHistoryEntry[]>(
 		typeof document !== 'undefined' ? loadDuelHistory() : []
 	);
-	const CANVAS_W = 320;
-	const CANVAS_H = 240;
-	const MAX_CAM_X = 640 - CANVAS_W; // 320px pan range across 640px PS1 backdrop
-	const GROUND_Y = 216;
-	const FLY_HIGH_ALT = -40;
-	const FLY_LOW_ALT = -10;
+	const CANVAS_W = 280;
+	const CANVAS_H = 175;
+	const MAX_CAM_X = 640 - CANVAS_W; // 360px pan range across 640px PS1 backdrop
+	const CENTER_CAM_X = Math.round(MAX_CAM_X / 2); // 180
+	const GROUND_Y = 156;
+	const FLY_HIGH_ALT = -26;
+	const FLY_LOW_ALT = 0;
+	const FLY_RANGED_ALT = -8;
+	const SHAKE_DUR_MS = 200;
 
 	function getStartPositions(r: 1 | 2): { leftX: number; rightX: number } {
-		return r === 2 ? { leftX: 116, rightX: 524 } : { leftX: 252, rightX: 388 };
+		return r === 2 ? { leftX: 104, rightX: 536 } : { leftX: 252, rightX: 388 };
 	}
 
 	const PS1_SHAKE_TABLE: readonly [number, number][] = [
-		[5, 5],
-		[-4, -4],
-		[-3, 4],
-		[3, -3],
-		[2, 2],
-		[-2, 3],
-		[1, -3],
-		[-2, 1],
+		[2, 1],
+		[-2, -1],
+		[-1, 1],
+		[1, -1],
 		[1, 1],
-		[-1, 0]
+		[-1, 0],
+		[1, 0],
+		[0, 0]
 	];
 	const PS1_RECOIL_TABLE: readonly number[] = [3, 2, 1, 1, 1, -1, -1, -1, -2, -3];
 
@@ -352,8 +353,8 @@
 		drainAccMs: 0,
 		leftWorldX: 252,
 		rightWorldX: 388,
-		camX: 160,
-		range1BaseCamX: 160,
+		camX: CENTER_CAM_X,
+		range1BaseCamX: CENTER_CAM_X,
 		flyingSoloStart: false,
 		flyingHasLanded: false,
 		bgDimAlpha: 0,
@@ -678,6 +679,17 @@
 		return cls?.classType === 2 || mt === 3 || mt === 8;
 	}
 
+	function hasGroundedM1Pose(assets: LoadedSpriteAssets | null): boolean {
+		const mt = assets?.json?.bset?.moveType ?? 0;
+		return (mt === 3 || mt === 8) && hasActiveTracks(assets, 'M1_0');
+	}
+
+	function isSideGroundedFlying(side: DuelSide, assets: LoadedSpriteAssets | null): boolean {
+		if (range !== 1 || !hasGroundedM1Pose(assets)) return false;
+		if (arena.flyingSoloStart && !arena.flyingHasLanded && firstAttacker === side) return false;
+		return true;
+	}
+
 	function getClashDistance(): number {
 		const wL = leftSpriteAssets?.json?.bset?.width || 64;
 		const wR = rightSpriteAssets?.json?.bset?.width || 64;
@@ -698,26 +710,32 @@
 			arena.leftWorldX = pos.leftX;
 			arena.rightWorldX = pos.rightX;
 			arena.camX = first === 'left' ? 0 : MAX_CAM_X;
-			arena.range1BaseCamX = 160;
-			arena.leftHoverDy = lFly ? FLY_LOW_ALT : 0;
-			arena.rightHoverDy = rFly ? FLY_LOW_ALT : 0;
+			arena.range1BaseCamX = CENTER_CAM_X;
+			arena.leftHoverDy = lFly ? FLY_RANGED_ALT : 0;
+			arena.rightHoverDy = rFly ? FLY_RANGED_ALT : 0;
 			return;
 		}
 
 		if (soloFly) {
 			const clashDist = getClashDistance();
 			if (first === 'right') {
-				arena.leftWorldX = 196;
-				arena.rightWorldX = 480;
+				arena.leftWorldX = 212;
+				arena.rightWorldX = 512;
 				arena.camX = MAX_CAM_X;
-				arena.range1BaseCamX = Math.max(0, Math.min(MAX_CAM_X, Math.round((196 + (196 + clashDist)) * 0.5 - CANVAS_W / 2)));
+				arena.range1BaseCamX = Math.max(
+					0,
+					Math.min(MAX_CAM_X, Math.round((212 + (212 + clashDist)) * 0.5 - CANVAS_W / 2))
+				);
 				arena.leftHoverDy = lFly ? FLY_LOW_ALT : 0;
 				arena.rightHoverDy = FLY_HIGH_ALT;
 			} else {
-				arena.leftWorldX = 160;
-				arena.rightWorldX = 444;
+				arena.leftWorldX = 128;
+				arena.rightWorldX = 428;
 				arena.camX = 0;
-				arena.range1BaseCamX = Math.max(0, Math.min(MAX_CAM_X, Math.round(((444 - clashDist) + 444) * 0.5 - CANVAS_W / 2)));
+				arena.range1BaseCamX = Math.max(
+					0,
+					Math.min(MAX_CAM_X, Math.round((428 - clashDist + 428) * 0.5 - CANVAS_W / 2))
+				);
 				arena.leftHoverDy = FLY_HIGH_ALT;
 				arena.rightHoverDy = rFly ? FLY_LOW_ALT : 0;
 			}
@@ -727,8 +745,8 @@
 		const pos = getStartPositions(1);
 		arena.leftWorldX = pos.leftX;
 		arena.rightWorldX = pos.rightX;
-		arena.camX = 160;
-		arena.range1BaseCamX = 160;
+		arena.camX = CENTER_CAM_X;
+		arena.range1BaseCamX = CENTER_CAM_X;
 		arena.leftHoverDy = lFly ? FLY_LOW_ALT : 0;
 		arena.rightHoverDy = rFly ? FLY_LOW_ALT : 0;
 	}
@@ -1454,7 +1472,7 @@
 			arena.popups.push({
 				id: nextPopupId++,
 				x,
-				y: y - 42,
+				y: y - 36,
 				text: 'MISS',
 				color: '#e2e8f0',
 				age: 0,
@@ -1476,7 +1494,7 @@
 			});
 		}
 
-		arena.shakeMs = 333;
+		arena.shakeMs = SHAKE_DUR_MS;
 		arena.shakeCrit = strike.crit || strike.skillProcId !== null;
 		arena.flashAlpha = strike.crit ? 0.52 : strike.skillProcId !== null ? 0.42 : 0.22;
 		const sacredVfx = atkWpn ? SACRED_WEAPON_VFX[atkWpn.id] : undefined;
@@ -1486,7 +1504,7 @@
 			arena.popups.push({
 				id: nextPopupId++,
 				x,
-				y: y - 44,
+				y: y - 36,
 				text: 'NO DAMAGE',
 				color: '#cbd5e1',
 				age: 0,
@@ -1496,7 +1514,7 @@
 			arena.popups.push({
 				id: nextPopupId++,
 				x,
-				y: y - 44,
+				y: y - 36,
 				text: 'SHIELD',
 				color: '#93c5fd',
 				age: 0,
@@ -1513,7 +1531,7 @@
 			arena.popups.push({
 				id: nextPopupId++,
 				x,
-				y: y - 64,
+				y: y - 52,
 				text: 'REVIVE!',
 				color: '#fde047',
 				age: 0,
@@ -1531,6 +1549,8 @@
 				attackFootOffsetY: 34,
 				shadowOffsetX: 0,
 				shadowRadiusX: 18,
+				attackShadowOffsetX: 0,
+				attackShadowRadiusX: 18,
 				spriteHeight: 72,
 				isFloating: false
 			};
@@ -1826,7 +1846,7 @@
 					const triggerStrikeImpact = (defWorldX: number) => {
 						if (arena.impactFired) return;
 						arena.impactFired = true;
-						spawnImpactEffects(curStrike, defWorldX - arena.camX, GROUND_Y - 42, atkWpn);
+						spawnImpactEffects(curStrike, defWorldX - arena.camX, GROUND_Y - 36, atkWpn);
 
 						leftCurrentHp =
 							curStrike.attacker === 'left' ? curStrike.atkHpAfter : curStrike.defHpAfter;
@@ -1878,7 +1898,7 @@
 							arena.flashAlpha = Math.max(arena.flashAlpha, 0.24);
 							arena.flashColor = '#ffffff';
 						}
-						if (sig.impact) arena.shakeMs = Math.max(arena.shakeMs, 120);
+						if (sig.impact) arena.shakeMs = Math.max(arena.shakeMs, 75);
 						if (sig.clearTint) {
 							targetDimAlpha = 0;
 						}
@@ -1928,7 +1948,7 @@
 								arena.projStartX = atkWorldX + (facingLeft ? lDx : -lDx);
 								arena.projStartY = GROUND_Y - lDy + atkHoverDy;
 								arena.projEndX = defWorldX;
-								arena.projEndY = GROUND_Y - 40 + defHoverDy;
+								arena.projEndY = GROUND_Y - 36 + defHoverDy;
 								arena.projX = arena.projStartX;
 								arena.projY = arena.projStartY;
 								arena.projAngleRad = 0;
@@ -2127,7 +2147,7 @@
 				.map((pp) => ({ ...pp, age: pp.age + rawDt, y: pp.y - rawDt * 0.025 }))
 				.filter((pp) => pp.age < pp.maxAge);
 
-			// --- Draw Arena Canvas (384x240 logical viewport panning 640x240 PS1 battle BG) ---
+			// --- Draw Arena Canvas (280x175 zoomed 16:10 viewport panning 640x240 PS1 battle BG) ---
 			const cw = canvas.width;
 			const ch = canvas.height;
 			ctx.imageSmoothingEnabled = false;
@@ -2136,8 +2156,8 @@
 			let shakeX = 0;
 			let shakeY = 0;
 			if (arena.shakeMs > 0) {
-				const sIdx = Math.max(0, Math.min(PS1_SHAKE_TABLE.length - 1, Math.floor((333 - arena.shakeMs) / 33)));
-				const sMult = arena.shakeCrit ? 1.35 : 1;
+				const sIdx = Math.max(0, Math.min(PS1_SHAKE_TABLE.length - 1, Math.floor((SHAKE_DUR_MS - arena.shakeMs) / 25)));
+				const sMult = arena.shakeCrit ? 1.25 : 0.75;
 				shakeX = Math.round(PS1_SHAKE_TABLE[sIdx][0] * sMult);
 				shakeY = Math.round(PS1_SHAKE_TABLE[sIdx][1] * sMult);
 			}
@@ -2147,7 +2167,22 @@
 			const camCropX = Math.max(0, Math.min(640 - cw, Math.round(arena.camX)));
 			if (bgImg) {
 				if (bgImg.width >= cw && bgImg.height >= ch) {
-					ctx.drawImage(bgImg, camCropX, 0, cw, ch, 0, 0, cw, ch);
+					const bgCropY = Math.max(0, Math.min(bgImg.height - ch, 216 - GROUND_Y));
+					const padL = Math.min(3, camCropX);
+					const padR = Math.min(3, bgImg.width - (camCropX + cw));
+					const padT = Math.min(3, bgCropY);
+					const padB = Math.min(3, bgImg.height - (bgCropY + ch));
+					ctx.drawImage(
+						bgImg,
+						camCropX - padL,
+						bgCropY - padT,
+						cw + padL + padR,
+						ch + padT + padB,
+						-padL,
+						-padT,
+						cw + padL + padR,
+						ch + padT + padB
+					);
 				} else {
 					ctx.drawImage(bgImg, 0, 0, cw, ch);
 				}
@@ -2178,20 +2213,33 @@
 			const rightWpnId = rightWeapon?.id ?? 0;
 			const fpL = getFootprintForAssets(leftSpriteAssets, leftWpnId);
 			const fpR = getFootprintForAssets(rightSpriteAssets, rightWpnId);
+			const groundedFlyL = isSideGroundedFlying('left', leftSpriteAssets);
+			const groundedFlyR = isSideGroundedFlying('right', rightSpriteAssets);
+			const renderScriptL = groundedFlyL && arena.leftScript === 'M0_0' ? 'M1_0' : arena.leftScript;
+			const renderTickL = groundedFlyL && arena.leftScript === 'M0_0' ? 0 : arena.leftTick;
+			const includeChainedL = !(groundedFlyL && arena.leftScript === 'M0_0');
+			const renderScriptR = groundedFlyR && arena.rightScript === 'M0_0' ? 'M1_0' : arena.rightScript;
+			const renderTickR = groundedFlyR && arena.rightScript === 'M0_0' ? 0 : arena.rightTick;
+			const includeChainedR = !(groundedFlyR && arena.rightScript === 'M0_0');
+
 			const motDxL =
 				getScriptActiveMotionDx(
 					leftSpriteAssets?.json,
-					arena.leftScript,
-					arena.leftTick,
-					LOOPING_SCRIPTS.has(arena.leftScript)
+					renderScriptL,
+					renderTickL,
+					LOOPING_SCRIPTS.has(renderScriptL)
 				) * (flipLeft ? -1 : 1);
 			const motDxR =
 				getScriptActiveMotionDx(
 					rightSpriteAssets?.json,
-					arena.rightScript,
-					arena.rightTick,
-					LOOPING_SCRIPTS.has(arena.rightScript)
+					renderScriptR,
+					renderTickR,
+					LOOPING_SCRIPTS.has(renderScriptR)
 				) * (flipRight ? -1 : 1);
+
+			const isAtkSc = (sc: string) => sc === 'M1_0' || sc === 'M1_1' || sc === 'M1_8';
+			const isGroundedL = groundedFlyL || isAtkSc(arena.leftScript);
+			const isGroundedR = groundedFlyR || isAtkSc(arena.rightScript);
 
 			// Realistic PS1 dark ground shadows scaled to each sprite's stance footprint (strictly grounded)
 			const drawGroundShadow = (
@@ -2215,8 +2263,20 @@
 				ctx.fill();
 				ctx.restore();
 			};
-			drawGroundShadow(leftScreenX + motDxL, fpL.shadowOffsetX, fpL.shadowRadiusX, flipLeft, fpL.isFloating);
-			drawGroundShadow(rightScreenX + motDxR, fpR.shadowOffsetX, fpR.shadowRadiusX, flipRight, fpR.isFloating);
+			drawGroundShadow(
+				leftScreenX + motDxL,
+				isGroundedL ? fpL.attackShadowOffsetX : fpL.shadowOffsetX,
+				isGroundedL ? fpL.attackShadowRadiusX : fpL.shadowRadiusX,
+				flipLeft,
+				isGroundedL ? false : fpL.isFloating
+			);
+			drawGroundShadow(
+				rightScreenX + motDxR,
+				isGroundedR ? fpR.attackShadowOffsetX : fpR.shadowOffsetX,
+				isGroundedR ? fpR.attackShadowRadiusX : fpR.shadowRadiusX,
+				flipRight,
+				isGroundedR ? false : fpR.isFloating
+			);
 
 			const glowPhase = Math.floor((now / 95) % 8);
 			const leftGlow = palettes?.glowWeaponIds?.includes(leftWpnId) ? glowPhase : 0;
@@ -2225,10 +2285,10 @@
 			const leftAlpha = arena.phase === 'koFade' ? arena.leftAlphaFade : arena.koSide === 'left' || (!isPlaying && leftStats.hp <= 0) ? 0 : 1;
 			const rightAlpha = arena.phase === 'koFade' ? arena.rightAlphaFade : arena.koSide === 'right' || (!isPlaying && rightStats.hp <= 0) ? 0 : 1;
 
-			// Use M1_0 planted-claw footOffsetY during swoop attack (grounds dragon riders like BU565 Andrew)
-			const isAtkSc = (sc: string) => sc === 'M1_0' || sc === 'M1_1' || sc === 'M1_8';
+			// Use M1_0 planted-claw footOffsetY when grounded or attacking (grounds flying riders like BU565 Andrew)
 			const blendFootY = (side: DuelSide, fp: SpriteFootprint, sc: string) => {
-				if (isAtkSc(sc)) return fp.attackFootOffsetY;
+				const grounded = side === 'left' ? groundedFlyL : groundedFlyR;
+				if (isAtkSc(sc) || (grounded && sc === 'M0_0')) return fp.attackFootOffsetY;
 				const sideFly =
 					side === 'left'
 						? isSideFlying(leftClass, leftSpriteAssets)
@@ -2265,23 +2325,26 @@
 				const tFlip = isLTrail ? flipLeft : flipRight;
 				const tFilter = isLTrail ? '' : p2BaseFilter;
 				const tFp = isLTrail ? fpL : fpR;
+				const tGrounded = isLTrail ? groundedFlyL : groundedFlyR;
 				const nHist = arena.afterimageHistory.length;
 				for (let hi = 0; hi < nHist; hi++) {
 					const snap = arena.afterimageHistory[hi];
 					const gX = Math.round(snap.worldX - camCropX);
-					const gY = GROUND_Y - (isAtkSc(snap.script) ? tFp.attackFootOffsetY : tFp.footOffsetY) + snap.hoverDy;
+					const gSc = tGrounded && snap.script === 'M0_0' ? 'M1_0' : snap.script;
+					const gTick = tGrounded && snap.script === 'M0_0' ? 0 : snap.tick;
+					const gY = GROUND_Y - (isAtkSc(gSc) ? tFp.attackFootOffsetY : tFp.footOffsetY) + snap.hoverDy;
 					const gAlpha = 0.25 + ((hi + 1) / (nHist + 1)) * 0.45;
-					drawFighterSprite(ctx, tAssets, tWpnId, tGlow, snap.script, snap.tick, gX, gY, tFlip, tFilter, false, gAlpha, idlePoseMode, arena.afterimageRgb, false, 1);
+					drawFighterSprite(ctx, tAssets, tWpnId, tGlow, gSc, gTick, gX, gY, tFlip, tFilter, false, gAlpha, idlePoseMode, arena.afterimageRgb, false, 1);
 				}
 			}
 
 			const attackerIsRight = curStrike?.attacker === 'right';
 			if (attackerIsRight) {
-				drawFighterSprite(ctx, leftSpriteAssets, leftWpnId, leftGlow, arena.leftScript, arena.leftTick, leftScreenX, leftOriginY, flipLeft, '', arena.leftWhiteFlashMs > 0, leftAlpha, idlePoseMode, leftTintRgb, true, 1);
-				drawFighterSprite(ctx, rightSpriteAssets, rightWpnId, rightGlow, arena.rightScript, arena.rightTick, rightScreenX, rightOriginY, flipRight, p2BaseFilter, arena.rightWhiteFlashMs > 0, rightAlpha, idlePoseMode, rightTintRgb, true, projScale);
+				drawFighterSprite(ctx, leftSpriteAssets, leftWpnId, leftGlow, renderScriptL, renderTickL, leftScreenX, leftOriginY, flipLeft, '', arena.leftWhiteFlashMs > 0, leftAlpha, idlePoseMode, leftTintRgb, includeChainedL, 1);
+				drawFighterSprite(ctx, rightSpriteAssets, rightWpnId, rightGlow, renderScriptR, renderTickR, rightScreenX, rightOriginY, flipRight, p2BaseFilter, arena.rightWhiteFlashMs > 0, rightAlpha, idlePoseMode, rightTintRgb, includeChainedR, projScale);
 			} else {
-				drawFighterSprite(ctx, rightSpriteAssets, rightWpnId, rightGlow, arena.rightScript, arena.rightTick, rightScreenX, rightOriginY, flipRight, p2BaseFilter, arena.rightWhiteFlashMs > 0, rightAlpha, idlePoseMode, rightTintRgb, true, 1);
-				drawFighterSprite(ctx, leftSpriteAssets, leftWpnId, leftGlow, arena.leftScript, arena.leftTick, leftScreenX, leftOriginY, flipLeft, '', arena.leftWhiteFlashMs > 0, leftAlpha, idlePoseMode, leftTintRgb, true, projScale);
+				drawFighterSprite(ctx, rightSpriteAssets, rightWpnId, rightGlow, renderScriptR, renderTickR, rightScreenX, rightOriginY, flipRight, p2BaseFilter, arena.rightWhiteFlashMs > 0, rightAlpha, idlePoseMode, rightTintRgb, includeChainedR, 1);
+				drawFighterSprite(ctx, leftSpriteAssets, leftWpnId, leftGlow, renderScriptL, renderTickL, leftScreenX, leftOriginY, flipLeft, '', arena.leftWhiteFlashMs > 0, leftAlpha, idlePoseMode, leftTintRgb, includeChainedL, projScale);
 			}
 
 			// PS1 Big Shield (#6) translucent guard barrier in front of defender (b_func_801037E0:264)
@@ -2289,7 +2352,7 @@
 				const shP = 1 - arena.shieldOverlayMs / 520;
 				const shSide = arena.shieldOverlaySide;
 				const shX = (shSide === 'left' ? leftScreenX + 18 : rightScreenX - 18);
-				const shY = GROUND_Y - 38;
+				const shY = GROUND_Y - 34;
 				ctx.save();
 				ctx.globalCompositeOperation = 'lighter';
 				ctx.globalAlpha = Math.sin(shP * Math.PI) * 0.72;
@@ -2689,11 +2752,8 @@
 			</div>
 		</div>
 
-		<!-- Authentic PS1 320x240 TearRing Saga Battle Viewport Container -->
-		<div class="border-y-2 border-[#2c2010] bg-[#161009] px-0 py-2 sm:px-3">
-			<div class="mx-auto w-full max-w-[680px] overflow-hidden rounded-xl border-2 border-[#c89a3c]/80 bg-[#161009] shadow-lg">
-				<!-- Top PS1 Name / Class / Weapon Plates -->
-				<div class="grid grid-cols-1 gap-px border-b-2 border-[#c89a3c]/80 bg-[#c89a3c]/50 sm:grid-cols-2">
+		<!-- Top PS1 Name / Class / Weapon Plates -->
+		<div class="grid grid-cols-1 gap-px border-y border-[#c89a3c]/80 bg-[#c89a3c]/50 sm:grid-cols-2">
 				{#each [
 					{
 						side: 'left' as DuelSide,
@@ -2795,15 +2855,15 @@
 				{/each}
 			</div>
 
-				<!-- 320x240 PS1 Native 4:3 Panoramic Viewport -->
-				<div class="relative bg-[#161009]">
-					<canvas
-						bind:this={canvasEl}
-						width={320}
-						height={240}
-						class="block aspect-[4/3] w-full"
-						style="image-rendering: pixelated;"
-					></canvas>
+			<!-- 280x175 Zoomed 16:10 Panoramic PS1 Battle Viewport -->
+			<div class="relative bg-[#161009]">
+				<canvas
+					bind:this={canvasEl}
+					width={280}
+					height={175}
+					class="block aspect-[16/10] w-full"
+					style="image-rendering: pixelated;"
+				></canvas>
 
 					{#if activeBanner}
 						<div class="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 rounded-md border-2 border-[#c89a3c] bg-[#1a1207]/90 px-4 py-1 text-xs font-extrabold tracking-widest shadow-lg" style="color: {activeBanner.color};">
@@ -2931,8 +2991,6 @@
 					</div>
 				{/each}
 			</div>
-			</div>
-		</div>
 	</section>
 
 	<!-- Two-Column Fighter Configuration -->

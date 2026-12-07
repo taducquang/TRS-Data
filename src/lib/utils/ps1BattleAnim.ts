@@ -88,6 +88,8 @@ export interface SpriteFootprint {
 	attackFootOffsetY: number;
 	shadowOffsetX: number;
 	shadowRadiusX: number;
+	attackShadowOffsetX: number;
+	attackShadowRadiusX: number;
 	spriteHeight: number;
 	isFloating: boolean;
 }
@@ -618,8 +620,10 @@ export function measureSpriteFootprint(
 		attackFootOffsetY: fallbackFootY,
 		shadowOffsetX: 0,
 		shadowRadiusX: pivY >= 86 ? 30 : 18,
+		attackShadowOffsetX: 0,
+		attackShadowRadiusX: pivY >= 86 ? 30 : 18,
 		spriteHeight: 72,
-		isFloating: moveType === 3 || pivY >= 120
+		isFloating: moveType === 3 || moveType === 8 || pivY >= 120
 	};
 
 	if (typeof document === 'undefined' || !animJson?.scripts?.['M0_0']) {
@@ -661,45 +665,54 @@ export function measureSpriteFootprint(
 		return fallback;
 	}
 
-	const imgData = cctx.getImageData(0, 0, size, size).data;
-	let minY = size;
-	let maxY = -1;
-	let minXAll = size;
-	let maxXAll = -1;
-	for (let y = 0; y < size; y++) {
-		for (let x = 0; x < size; x++) {
-			if (imgData[(y * size + x) * 4 + 3] > 24) {
-				if (y < minY) minY = y;
-				if (y > maxY) maxY = y;
-				if (x < minXAll) minXAll = x;
-				if (x > maxXAll) maxXAll = x;
+	const scanBounds = (buf: Uint8ClampedArray) => {
+		let minY = size;
+		let maxY = -1;
+		let minXAll = size;
+		let maxXAll = -1;
+		for (let y = 0; y < size; y++) {
+			for (let x = 0; x < size; x++) {
+				if (buf[(y * size + x) * 4 + 3] > 24) {
+					if (y < minY) minY = y;
+					if (y > maxY) maxY = y;
+					if (x < minXAll) minXAll = x;
+					if (x > maxXAll) maxXAll = x;
+				}
 			}
 		}
-	}
-	if (maxY < 0) {
+		if (maxY < 0) return null;
+		const lowerThresholdY = maxY - Math.max(10, Math.round((maxY - minY) * 0.35));
+		let minXLow = size;
+		let maxXLow = -1;
+		for (let y = lowerThresholdY; y <= maxY; y++) {
+			for (let x = 0; x < size; x++) {
+				if (buf[(y * size + x) * 4 + 3] > 24) {
+					if (x < minXLow) minXLow = x;
+					if (x > maxXLow) maxXLow = x;
+				}
+			}
+		}
+		const sMinX = maxXLow >= minXLow ? minXLow : minXAll;
+		const sMaxX = maxXLow >= minXLow ? maxXLow : maxXAll;
+		return { minY, maxY, sMinX, sMaxX };
+	};
+
+	const idleBounds = scanBounds(cctx.getImageData(0, 0, size, size).data);
+	if (!idleBounds) {
 		footprintCache.set(buId, fallback);
 		return fallback;
 	}
 
-	const lowerThresholdY = maxY - Math.max(10, Math.round((maxY - minY) * 0.35));
-	let minXLow = size;
-	let maxXLow = -1;
-	for (let y = lowerThresholdY; y <= maxY; y++) {
-		for (let x = 0; x < size; x++) {
-			if (imgData[(y * size + x) * 4 + 3] > 24) {
-				if (x < minXLow) minXLow = x;
-				if (x > maxXLow) maxXLow = x;
-			}
-		}
-	}
-	const sMinX = maxXLow >= minXLow ? minXLow : minXAll;
-	const sMaxX = maxXLow >= minXLow ? maxXLow : maxXAll;
-	const spriteHeight = Math.max(24, maxY - minY + 1);
+	const spriteHeight = Math.max(24, idleBounds.maxY - idleBounds.minY + 1);
 	const isFloating = moveType === 3 || moveType === 8;
-	const footOffsetY = maxY - origin;
+	const footOffsetY = idleBounds.maxY - origin;
+	const shadowOffsetX = Math.round((idleBounds.sMinX + idleBounds.sMaxX) / 2 - origin);
+	const shadowRadiusX = Math.max(13, Math.min(38, Math.round((idleBounds.sMaxX - idleBounds.sMinX + 1) * 0.44)));
 
-	// Measure planted M1_0 attack claws/feet Y (crucial for flying dragons like BU565 whose tail hangs lower in M0_0 idle)
+	// Measure planted M1_0 attack claws/feet Y & shadow (grounds flying riders like BU565 Andrew)
 	let attackFootOffsetY = footOffsetY;
+	let attackShadowOffsetX = shadowOffsetX;
+	let attackShadowRadiusX = shadowRadiusX;
 	const atkSc = animJson.scripts['M1_0'];
 	if (atkSc?.tracks?.length) {
 		cctx.clearRect(0, 0, size, size);
@@ -725,17 +738,11 @@ export function measureSpriteFootprint(
 			drewAtk = true;
 		}
 		if (drewAtk) {
-			const atkData = cctx.getImageData(0, 0, size, size).data;
-			let atkMaxY = -1;
-			for (let y = 0; y < size; y++) {
-				for (let x = 0; x < size; x++) {
-					if (atkData[(y * size + x) * 4 + 3] > 24) {
-						if (y > atkMaxY) atkMaxY = y;
-					}
-				}
-			}
-			if (atkMaxY >= 0) {
-				attackFootOffsetY = atkMaxY - origin;
+			const atkBounds = scanBounds(cctx.getImageData(0, 0, size, size).data);
+			if (atkBounds) {
+				attackFootOffsetY = atkBounds.maxY - origin;
+				attackShadowOffsetX = Math.round((atkBounds.sMinX + atkBounds.sMaxX) / 2 - origin);
+				attackShadowRadiusX = Math.max(13, Math.min(40, Math.round((atkBounds.sMaxX - atkBounds.sMinX + 1) * 0.44)));
 			}
 		}
 	}
@@ -743,8 +750,10 @@ export function measureSpriteFootprint(
 	const result: SpriteFootprint = {
 		footOffsetY,
 		attackFootOffsetY,
-		shadowOffsetX: Math.round((sMinX + sMaxX) / 2 - origin),
-		shadowRadiusX: Math.max(13, Math.min(38, Math.round((sMaxX - sMinX + 1) * 0.44))),
+		shadowOffsetX,
+		shadowRadiusX,
+		attackShadowOffsetX,
+		attackShadowRadiusX,
 		spriteHeight,
 		isFloating
 	};
